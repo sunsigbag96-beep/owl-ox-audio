@@ -14,7 +14,9 @@
 | 시험 | 폴더 | 문항 | 과목×성별 파일 | index.json |
 |---|---|---:|---:|---|
 | 주택관리사보 (1차·2차) | `jutaek/` | 1,536 | 10 | https://sunsigbag96-beep.github.io/owl-ox-audio/jutaek/index.json |
+| 주택관리사보 심화 신설단원 (`/52`) | `jutaekdeep/` | 775 | 10 | https://sunsigbag96-beep.github.io/owl-ox-audio/jutaekdeep/index.json |
 | 요양보호사 | `yoyang/` | 470 | 8 | https://sunsigbag96-beep.github.io/owl-ox-audio/yoyang/index.json |
-| 공인중개사 (1차·2차) | `junggae/` | 576 | 12 | https://sunsigbag96-beep.github.io/owl-ox-audio/junggae/index.json |
+| 공인중개사 (1차·2차, 신설 570 포함) | `junggae/` | 1,146 | 12 | https://sunsigbag96-beep.github.io/owl-ox-audio/junggae/index.json |
 
 낭독 대본: `문제. <지문>` → `정답은 오/엑스입니다. 핵심 근거. … 이웃 개념. … 기출 함정. …`
+계산·단답(2026-12-22 추가): 계산 = `문제. <지문>. 주어진 값. …` → `정답은 …입니다. 공식. … 단계별 풀이. … 핵심 근거. …` · 단답 = `문제. <지문>` → `정답은 …입니다. 핵심 근거. …`
