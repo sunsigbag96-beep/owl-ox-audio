@@ -1,0 +1,18 @@
+# 🦉 춘자네 기출문제 OX교실 — 사람 목소리 오디오 호스팅 (owl-ox-audio)
+
+통합 OX 묶음 플레이어가 불러 쓰는 `edge-tts` 사람 목소리 오디오 스프라이트(GitHub Pages 무료 호스팅).
+
+- 여성: `ko-KR-SunHiNeural` (pitch -5Hz) · 남성: `ko-KR-HyunsuMultilingualNeural` (pitch -2Hz) — 편안한 아나운서 톤(2026-12-21 확정)
+- 인코딩: 24kHz 모노 AAC 16kbps `.m4a` (+faststart, 구간 탐색용)
+- 각 시험 폴더의 `index.json`: 문항 ID별 `{ "s": 과목번호, "q": [시작초, 끝초], "e": [시작초, 끝초] }`
+  + `files: {female:[...], male:[...]}` (과목번호 순 파일 이름)
+
+## 시험 목록
+
+| 시험 | 폴더 | 문항 | 과목×성별 파일 | index.json |
+|---|---|---:|---:|---|
+| 주택관리사보 (1차·2차) | `jutaek/` | 1,536 | 10 | https://sunsigbag96-beep.github.io/owl-ox-audio/jutaek/index.json |
+| 요양보호사 | `yoyang/` | 470 | 8 | https://sunsigbag96-beep.github.io/owl-ox-audio/yoyang/index.json |
+| 공인중개사 (1차·2차) | `junggae/` | 576 | 12 | https://sunsigbag96-beep.github.io/owl-ox-audio/junggae/index.json |
+
+낭독 대본: `문제. <지문>` → `정답은 오/엑스입니다. 핵심 근거. … 이웃 개념. … 기출 함정. …`
