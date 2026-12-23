@@ -17,9 +17,9 @@
 | 주택관리사보 심화 신설단원 (`/52`) | `jutaekdeep/` | 775 | 10 | https://sunsigbag96-beep.github.io/owl-ox-audio/jutaekdeep/index.json |
 | 요양보호사 | `yoyang/` | 470 | 8 | https://sunsigbag96-beep.github.io/owl-ox-audio/yoyang/index.json |
 | 공인중개사 (1차·2차, 신설 570 포함) | `junggae/` | 1,146 | 12 | https://sunsigbag96-beep.github.io/owl-ox-audio/junggae/index.json |
-| 주택관리사보 전수대조 합본 — 미보유 1차 배치: 주택관리관계법규 (2026-12-23) | `jutaekfull/` | 795 | 4 | https://sunsigbag96-beep.github.io/owl-ox-audio/jutaekfull/index.json |
+| 주택관리사보 전수대조 합본 — 미보유 배치 1~2차: 주택관리관계법규 795 + 회계원리 690 (2026-12-23) | `jutaekfull/` | 1,485 | 8 | https://sunsigbag96-beep.github.io/owl-ox-audio/jutaekfull/index.json |
 
-`jutaekfull/` 메모(2026-12-23): 합본 6,923문항 중 기존 `jutaek`·`jutaekdeep` 에 없던 문항만 담는다. 파일이 100MB를 넘지 않도록 글자 수 기준으로 청크를 나누며, `index.json` 의 `items[id].s` 는 과목 번호가 아니라 **파일 슬롯**이다(`files[gender][slot]`). 현재 슬롯 3=`s3-female/male.m4a`(관계법규 앞 405문항), 슬롯 5=`s3b-female/male.m4a`(뒤 390문항). 청크0은 슬롯=과목번호(0..4), 추가 청크는 5부터 순서대로이며 `chunks` 필드에 슬롯↔과목 매핑을 적는다. 낭독 대본은 `gen_jutaekfull.py` 와 같고, 화면용 출처 인용("출처: … 공공누리 …")은 낭독에서 빼고 핵심 개념·변형 예시·현행 법령 기준만 읽는다.
+`jutaekfull/` 메모(2026-12-23): 합본 6,923문항 중 기존 `jutaek`·`jutaekdeep` 에 없던 문항만 담는다. 파일이 100MB를 넘지 않도록 글자 수 기준으로 청크를 나누며, `index.json` 의 `items[id].s` 는 과목 번호가 아니라 **파일 슬롯**이다(`files[gender][slot]`). 현재 슬롯 0=`s0-female/male.m4a`(회계원리 앞 395문항), 슬롯 5=`s0b-female/male.m4a`(회계원리 뒤 295문항), 슬롯 3=`s3-female/male.m4a`(관계법규 앞 405문항), 슬롯 11=`s3b-female/male.m4a`(관계법규 뒤 390문항). 2차 배치(회계원리 690문항) 추가 2026-12-23. 청크0은 슬롯=과목번호(0..4), 추가 청크는 5부터 순서대로이며 `chunks` 필드에 슬롯↔과목 매핑을 적는다. 낭독 대본은 `gen_jutaekfull.py` 와 같고, 화면용 출처 인용("출처: … 공공누리 …")은 낭독에서 빼고 핵심 개념·변형 예시·현행 법령 기준만 읽는다.
 
 낭독 대본: `문제. <지문>` → `정답은 오/엑스입니다. 핵심 근거. … 이웃 개념. … 기출 함정. …`
 계산·단답(2026-12-22 추가): 계산 = `문제. <지문>. 주어진 값. …` → `정답은 …입니다. 공식. … 단계별 풀이. … 핵심 근거. …` · 단답 = `문제. <지문>` → `정답은 …입니다. 핵심 근거. …`
