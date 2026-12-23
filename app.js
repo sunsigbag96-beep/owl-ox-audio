@@ -142,7 +142,7 @@
   function defaultSettings() {
     return {
       gender: 'female', rate: featInt('defaultRate', 1.0), goal: featInt('goalDefault', 20),
-      voice: true, wake: true, autoRead: true, listenSi: null, listenUi: null, plan: 'free',
+      voice: true, wake: true, autoRead: true, autoNext: true, listenSi: null, listenUi: null, plan: 'free',
     };
   }
   function defaultAuth() {
@@ -399,6 +399,7 @@
       if (r) S.subjectsRound = r;
     }
     if (S.listen) S.listen.token += 1;
+    resetExplainState();
     stopAudio();
     stopVoice();
     S.playingKind = null;
@@ -444,9 +445,19 @@
   }
 
   // ───────────────────────────────────────────────────── 오디오 엔진 (아나운서 .m4a 스프라이트만)
-  var A = { el: null, cur: null, resolve: null, token: 0 };
+  var A = { el: null, cur: null, resolve: null, token: 0, endTimer: null };
   // 자동 낭독(문제 화면 진입·다음 문제 이동 시 아나운서 음성을 자동 재생) 상태
   var autoReadState = { key: null, blocked: false, unlocked: false };
+  // 자동 다음(해설 낭독 끝 → 다음 문제 자동 이동) 상태
+  var autoNextState = { timer: null, dueAt: 0, explainDone: false };
+  var AUTO_NEXT_DELAY = 1600;
+
+  function clearAutoNext() {
+    if (autoNextState.timer) { clearTimeout(autoNextState.timer); autoNextState.timer = null; }
+    autoNextState.dueAt = 0;
+  }
+  function resetExplainState() { clearAutoNext(); autoNextState.explainDone = false; }
+  function autoNextOn() { return !!S.settings.autoRead && !!S.settings.autoNext; }
 
   function autoReadHintText(on) {
     if (!on) return '자동 낭독을 끄면 다음 문제부터 자동으로 읽지 않아요';
@@ -473,6 +484,7 @@
   }
   function autoPlayQuestion(s, it, key) {
     S.voiceMsg = '';
+    resetExplainState();
     S.playingKind = 'q';
     render();
     playSegment(it, 'q').then(function (res) {
@@ -501,24 +513,58 @@
     A.el.addEventListener('timeupdate', onAudioTime);
     A.el.addEventListener('ended', function () { if (A.cur) finishAudio('done'); });
     A.el.addEventListener('error', function () { if (A.cur) finishAudio('error'); });
+    A.el.addEventListener('ratechange', function () { armEndTimer(); });
+    A.el.addEventListener('seeked', function () { armEndTimer(); syncAudioProgress(); });
+    A.el.addEventListener('playing', function () { armEndTimer(); });
   }
-  function onAudioTime() {
+  // 진행 바·시각을 '지금 듣는 구간(문제 또는 해설) 기준 상대 시각'으로 갱신 (0:00 / 0:05)
+  function syncAudioProgress() {
     var c = A.cur;
-    if (!c) return;
-    if (A.el.currentTime >= c.end + 0.02) {
-      try { A.el.pause(); } catch (e) {}
-      finishAudio('done');
-      return;
-    }
-    var prog = clamp((A.el.currentTime - c.start) / Math.max(0.05, c.end - c.start), 0, 1);
+    if (!c || !A.el) return;
+    var len = Math.max(0.05, c.end - c.start);
+    var rel = clamp(A.el.currentTime - c.start, 0, len);
+    var prog = clamp(rel / len, 0, 1);
     var bar = document.getElementById('audbar');
     if (bar) bar.style.width = (prog * 100).toFixed(1) + '%';
     var lbar = document.getElementById('lProgBar');
     if (lbar) lbar.style.width = (prog * 100).toFixed(1) + '%';
     var tm = document.getElementById('audtime');
-    if (tm) tm.textContent = fmtTime(A.el.currentTime) + ' / ' + fmtTime(c.end);
+    if (tm) tm.textContent = fmtTime(rel) + ' / ' + fmtTime(len);
+  }
+  // 구간 끝 정밀 정지 — timeupdate(모바일·백그라운드에서 250ms~1s 간격)에만 기대지 않고
+  // 구간 끝 시각에 맞춘 setTimeout을 재장전한다. 일찍 깨면 남은 시간으로 다시 걸고, 늦게 깨면 그 자리에서 멈춘다.
+  function armEndTimer() {
+    if (A.endTimer) { clearTimeout(A.endTimer); A.endTimer = null; }
+    var c = A.cur;
+    if (!c || !A.el || A.el.paused) return;
+    var rate = Math.max(0.25, Number(A.el.playbackRate) || 1);
+    var remain = (c.end - A.el.currentTime) / rate;
+    var ms = Math.max(12, Math.round(remain * 1000) - 12);
+    A.endTimer = setTimeout(function () {
+      A.endTimer = null;
+      var cc = A.cur;
+      if (!cc || !A.el) return;
+      if (A.el.ended || A.el.currentTime >= cc.end - 0.025) {
+        try { A.el.pause(); } catch (e) {}
+        finishAudio('done');
+        return;
+      }
+      armEndTimer();
+    }, ms);
+  }
+  function onAudioTime() {
+    var c = A.cur;
+    if (!c) return;
+    if (A.el.currentTime >= c.end - 0.005) {
+      try { A.el.pause(); } catch (e) {}
+      finishAudio('done');
+      return;
+    }
+    syncAudioProgress();
+    armEndTimer();
   }
   function finishAudio(res) {
+    if (A.endTimer) { clearTimeout(A.endTimer); A.endTimer = null; }
     if (!A.cur) return;
     var r = A.resolve;
     A.cur = null; A.resolve = null;
@@ -572,8 +618,10 @@
         if (myToken !== A.token) return;
         try { A.el.playbackRate = Number(S.settings.rate) || 1; } catch (e) {}
         try { A.el.currentTime = seg[0]; } catch (e) {}
+        syncAudioProgress();
         var p = null;
         try { p = A.el.play(); } catch (e) { finishAudio('error'); return; }
+        if (p && p.then) p.then(function () { if (myToken === A.token && A.cur) armEndTimer(); }).catch(function () {});
         if (p && p.catch) {
           p.catch(function (err) {
             if (myToken !== A.token) return;
@@ -581,6 +629,7 @@
             finishAudio(name === 'NotAllowedError' ? 'blocked' : 'error');
           });
         }
+        armEndTimer();
       });
     });
   }
@@ -594,6 +643,7 @@
       V.recog = null;
     }
     V.active = false;
+    if (S.voiceMsg && S.voiceMsg.indexOf('🎤 듣는 중') === 0) S.voiceMsg = '';
   }
   function stopVoice() { abortRecog(); }
 
@@ -640,10 +690,11 @@
         S.voiceMsg = '“' + said + '” — 문제를 다시 읽어 드려요.';
         render();
         if (S.session && !S.session.answered) {
+          resetExplainState();
           S.playingKind = 'q';
           render();
           playSegment(it, 'q').then(function (res) {
-            S.playingKind = null;
+            if (S.playingKind === 'q') S.playingKind = null;
             if (S.session === s && !S.session.answered && res === 'done' && S.settings.voice && srAvailable()) {
               render();
               startStudyVoice();
@@ -673,7 +724,13 @@
       }
       render();
     };
-    rec.onend = function () { V.active = false; V.recog = null; };
+    rec.onend = function () {
+      V.active = false; V.recog = null;
+      if (S.session === s && !s.answered && S.voiceMsg && S.voiceMsg.indexOf('🎤 듣는 중') === 0) {
+        S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 [🎤 음성답하기]를 누르거나 O / X 버튼을 눌러 주세요.';
+        if (S.route.name === 'study') render();
+      }
+    };
     try { rec.start(); } catch (e) { V.active = false; V.recog = null; S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); }
   }
 
@@ -1245,8 +1302,11 @@
     if (!s || s.answered || !s.queue.length) return;
     if (paywallBlocked() && s.mode !== 'trial') { toast('매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 풀 수 있어요.'); render(); return; }
     var e = s.queue[0];
-    if (A.cur && A.cur.kind === 'q') { stopAudio(); S.playingKind = null; }
+    if (A.cur) stopAudio();
+    S.playingKind = null;
+    resetExplainState();
     stopVoice();
+    if (S.voiceMsg && S.voiceMsg.charAt(0) === '🎤') S.voiceMsg = '';
     s.answered = true;
     s.ok = !!ok;
     s.stats.done += 1;
@@ -1267,6 +1327,45 @@
     if (!s || s.answered || !s.queue.length) return;
     if (s.queue[0].it.qt !== 'ox') return;
     gradeCurrent(v === s.queue[0].it.a);
+    afterAnswer(s);
+  }
+  // 정답 공개 직후 — autoRead ON 이면 해설(e)을 자동 재생하고, 해설이 끝나면(자동 다음 ON) 다음 문제로 자동 이동
+  function afterAnswer(s) {
+    if (!s || !s.answered || S.session !== s || !s.queue.length) { render(); return; }
+    var it = s.queue[0].it;
+    if (S.route.name === 'study' && S.settings.autoRead && audioInfo(it) && !S.playingKind) { autoPlayExplain(s, it); return; }
+    render();
+  }
+  function autoPlayExplain(s, it) {
+    if (S.route.name !== 'study' || S.session !== s || !s.answered) return;
+    if (!S.settings.autoRead || !audioInfo(it)) return;
+    clearAutoNext();
+    autoNextState.explainDone = false;
+    S.voiceMsg = '';
+    S.playingKind = 'e';
+    render();
+    playSegment(it, 'e').then(function (res) {
+      if (S.route.name !== 'study' || S.session !== s) return;
+      if (S.playingKind === 'e') S.playingKind = null;
+      if (res === 'done' && s.answered) { onExplainEnd(s); return; }
+      render();
+    });
+  }
+  function onExplainEnd(s) {
+    autoNextState.explainDone = true;
+    if (autoNextOn() && S.session === s && S.route.name === 'study' && s.answered) {
+      clearAutoNext();
+      autoNextState.dueAt = Date.now() + AUTO_NEXT_DELAY;
+      autoNextState.timer = setTimeout(function () {
+        autoNextState.timer = null;
+        autoNextState.dueAt = 0;
+        if (S.session !== s || S.route.name !== 'study') return;
+        if (!autoNextOn() || !s.answered) { render(); return; }
+        nextQuestion();
+      }, AUTO_NEXT_DELAY);
+      render();
+      return;
+    }
     render();
   }
 
@@ -1280,12 +1379,13 @@
     s.draft = raw;
     var r = evalInput(it, raw);
     gradeCurrent(r.ok);
-    render();
+    afterAnswer(s);
   }
 
   function nextQuestion() {
     var s = S.session;
     if (!s) return;
+    resetExplainState();
     stopVoice(); stopAudio();
     S.playingKind = null; S.voiceMsg = '';
     if (s.queue.length) s.queue.shift();
@@ -1310,13 +1410,15 @@
     if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
     if (A.cur && A.cur.kind === kind) { stopAudio(); S.playingKind = null; render(); return; }
     S.voiceMsg = '';
+    resetExplainState();
     S.playingKind = kind;
     render();
     playSegment(it, kind).then(function (res) {
       if (S.route.name !== 'study' || S.session !== s) return;
-      S.playingKind = null;
+      if (S.playingKind === kind) S.playingKind = null;
       if (res === 'blocked') toast('브라우저가 재생을 막았어요 — 버튼을 한 번 더 눌러 주세요.');
       if (res === 'done' && kind === 'q' && S.settings.voice && !s.answered && srAvailable()) { render(); startStudyVoice(); return; }
+      if (res === 'done' && kind === 'e' && s.answered) { onExplainEnd(s); return; }
       render();
     });
   }
@@ -1937,6 +2039,8 @@
     else if (!has) { status = '🎧 이 문항은 아나운서 음성 준비 중 — 화면으로 읽고 답해 주세요'; }
     else if (playing === 'q') { status = '🔊 문제를 읽는 중…'; statusCls = ' live'; }
     else if (playing === 'e') { status = '📖 해설을 읽는 중…'; statusCls = ' live'; }
+    else if (autoNextState.dueAt) { status = '⏭ 해설이 끝났어요 — 곧 다음 문제로 넘어가요…'; statusCls = ' live'; }
+    else if (s.answered && autoNextState.explainDone) { status = '📖 해설을 다 읽었어요 — [다음 문제 →] 를 눌러 주세요'; statusCls = ' live'; }
     else { status = '🎧 아나운서 음성 · ' + voiceName; }
     var fem = audioDisplay('female'), mal = audioDisplay('male');
     var rateBtns = rateOptions().map(function (r) {
@@ -1956,6 +2060,7 @@
       '</div>' +
       '<div class="ab-autoread">' +
         '<button type="button" class="ab-btn autoread' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" aria-pressed="' + (st.autoRead ? 'true' : 'false') + '" title="문제 화면에 들어오거나 다음 문제로 넘어갈 때 아나운서 음성을 자동으로 읽어 드려요">' + (st.autoRead ? '🔊 자동 낭독 ON' : '🔇 자동 낭독 OFF') + '</button>' +
+        '<button type="button" class="ab-btn autoread' + (st.autoNext ? ' on' : '') + '" id="autoNextChip" data-act="toggle-autonext" aria-pressed="' + (st.autoNext ? 'true' : 'false') + '" title="해설을 끝까지 들으면 다음 문제로 자동으로 넘어가요">' + (st.autoNext ? '⏭ 자동 다음 ON' : '⏭ 자동 다음 OFF') + '</button>' +
         '<span class="ar-note" id="autoReadHint">' + esc(autoReadHintText(!!st.autoRead)) + '</span>' +
       '</div>' +
       '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
@@ -3670,6 +3775,7 @@
       document.body.dataset.screen = S.route.name;
       app.innerHTML = html;
       renderTabbar();
+      syncAudioProgress();
       var screen = app.querySelector('.screen');
       if (screen && window.scrollY > 6) screen.classList.add('scrolled');
       if (S.route.name === 'study' || S.route.name === 'listen') requestWake(); else releaseWake();
@@ -3704,12 +3810,25 @@
         saveSettings();
         autoReadState.blocked = false;
         if (!S.settings.autoRead) {
-          if (S.playingKind === 'q') { stopAudio(); S.playingKind = null; }
+          if (S.playingKind === 'q' || S.playingKind === 'e') { stopAudio(); S.playingKind = null; }
+          resetExplainState();
           autoReadState.key = autoReadQuestionKey(S.session);
           toast('자동 낭독을 껐어요 — 다음 문제부터 자동으로 읽지 않아요.');
         } else {
           autoReadState.key = null;
           toast('자동 낭독을 켰어요 — 문제 화면에 들어오면 자동으로 읽어 드려요.');
+        }
+        render();
+        break;
+      }
+      case 'toggle-autonext': {
+        S.settings.autoNext = !S.settings.autoNext;
+        saveSettings();
+        if (!S.settings.autoNext) {
+          clearAutoNext();
+          toast('자동 다음을 껐어요 — 해설이 끝나도 이 문제에 머물러요.');
+        } else {
+          toast('자동 다음을 켰어요 — 해설이 끝나면 다음 문제로 넘어가요.');
         }
         render();
         break;
@@ -4134,6 +4253,7 @@
       if (!S.settings.goal) S.settings.goal = featInt('goalDefault', 20);
       if (!S.settings.plan) S.settings.plan = 'free';
       if (typeof S.settings.autoRead !== 'boolean') S.settings.autoRead = true;
+      if (typeof S.settings.autoNext !== 'boolean') S.settings.autoNext = true;
       if (typeof S.settings.listenSi !== 'number' || typeof S.settings.listenUi !== 'number') {
         var pick = defaultListenUnit();
         S.settings.listenSi = pick ? pick.si : 0;
@@ -4166,6 +4286,7 @@
     state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome } }; },
     welcome: function () { return { seen: welcomeSeen(), key: LS.welcome, route: S.route.name }; },
     autoRead: function () { return { on: !!(S.settings && S.settings.autoRead), key: autoReadState.key, blocked: !!autoReadState.blocked, unlocked: !!autoReadState.unlocked }; },
+    autoNext: function () { return { on: !!(S.settings && S.settings.autoNext), pending: !!autoNextState.timer, dueAt: autoNextState.dueAt, explainDone: !!autoNextState.explainDone }; },
     auth: function () { return S.auth; },
     checkout: function () { return S.checkout; },
     trial: function () { return S.trial; },
@@ -4200,6 +4321,10 @@
         if (s.queue[i].it.id === id) {
           var rest = s.queue.splice(0, i);
           s.queue = s.queue.concat(rest);
+          resetExplainState();
+          stopAudio(); stopVoice();
+          S.playingKind = null; S.voiceMsg = '';
+          autoReadState.key = null;
           s.answered = false; s.ok = null; s.msg = ''; s.given = ''; s.draft = ''; s.hints = {};
           render();
           return true;
