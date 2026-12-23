@@ -663,7 +663,7 @@
     if (!srAvailable()) return '🎤 이 브라우저는 음성 인식을 지원하지 않아요 — O / X 버튼으로 답해 주세요';
     if (!S.settings.voice) return '🎤 음성답하기가 꺼져 있어요 — 버튼을 한 번 누르면 바로 켜져요';
     if (V.gestureNeeded) return '🎤 한 번 누르면 마이크 권한을 묻는 창이 떠요 — “허용”을 누르면 그다음부터는 자동으로 들어요';
-    return '🎤 모르겠으면 “다시” · “한번 더”라고 말하세요';
+    return '🎤 다시 듣기: “다시”·“한번 더” / 답변: “오”·“맞다”·“참” · “엑스”·“거짓”·“틀리다”';
   }
   function voiceErrText(err) {
     if (err === 'service-not-allowed') return '이 브라우저에서는 음성 인식 서비스를 쓸 수 없어요 — O / X 버튼으로 답해 주세요.';
@@ -2922,7 +2922,7 @@
           '<div class="seg dark small" aria-label="목소리"><button type="button" class="' + (S.settings.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (S.settings.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div>' +
           '<div class="seg dark small" aria-label="배속">' + rateBtns + '</div>' +
         '</div>' +
-        '<div class="lc-note">아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')) + ' — 문제를 다 들으면 “오” 또는 “엑스”로 답해 주세요.<br>맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.<br>🎤 모르겠으면 “다시” · “한번 더”라고 말하세요.</div>' +
+        '<div class="lc-note">아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')) + ' — 문제를 다 들으면 말로 답해 주세요.<br>맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “오”·“맞다”·“참” · “엑스”·“거짓”·“틀리다”</div>' +
       '</footer>' +
     '</div>';
   }
