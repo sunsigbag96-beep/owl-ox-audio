@@ -42,12 +42,9 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(fetch(req).catch(function () { return caches.match('./index.html'); }));
     return;
   }
-  e.respondWith(caches.match(req).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { if (res.ok) c.put(req, copy); });
-      return res;
-    });
-  }));
+  e.respondWith(fetch(req).then(function (res) {
+    var copy = res.clone();
+    if (res.ok) caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    return res;
+  }).catch(function () { return caches.match(req); }));
 });
