@@ -142,7 +142,7 @@
   function defaultSettings() {
     return {
       gender: 'female', rate: featInt('defaultRate', 1.0), goal: featInt('goalDefault', 20),
-      voice: true, wake: true, autoRead: true, autoNext: true, listenSi: null, listenUi: null, plan: 'free',
+      voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, listenSi: null, listenUi: null, plan: 'free',
     };
   }
   function defaultAuth() {
@@ -484,6 +484,7 @@
   }
   function autoPlayQuestion(s, it, key) {
     S.voiceMsg = '';
+    stopVoice();
     resetExplainState();
     S.playingKind = 'q';
     render();
@@ -591,6 +592,7 @@
 
   function playSegment(it, kind) {
     initAudio();
+    stopVoice(); // 아나운서 소리가 마이크 인식에 섞이지 않게 — 재생을 시작하면 듣기를 끊는다
     var info = audioInfo(it);
     if (!info) return Promise.resolve('noaudio');
     var seg = kind === 'e' ? info.e : info.q;
@@ -635,17 +637,47 @@
   }
 
   // ───────────────────────────────────────────────────── 음성 답하기 (ko-KR SpeechRecognition — 기계음 낭독 없음)
-  var V = { recog: null, active: false };
+  // Chrome 음성인식은 ① 첫 시작에 사용자 탭(제스처)이 필요할 수 있고 ② 무음·시간 초과로 스스로 끝나며
+  // ③ 오류 코드를 돌려준다. 그래서 한 번 탭하면 armed 가 되어 끝나면 스스로 다시 듣고, 어떤 오류로도
+  // 설정(settings.voice)을 끄지 않는다 — 끄면 버튼이 회색이 되고 다음부터는 아무 반응이 없어 보인다.
+  var V = { recog: null, active: false, armed: false, gestureNeeded: false, retryTimer: null, retryCount: 0, retryMax: 30 };
   function srAvailable() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+  function clearVoiceRetry() { if (V.retryTimer) { clearTimeout(V.retryTimer); V.retryTimer = null; } }
   function abortRecog() {
+    clearVoiceRetry();
     if (V.recog) {
-      try { V.recog.onend = null; V.recog.onresult = null; V.recog.onerror = null; if (V.recog.abort) V.recog.abort(); else V.recog.stop(); } catch (e) {}
+      try { V.recog.onend = null; V.recog.onresult = null; V.recog.onerror = null; V.recog.onstart = null; if (V.recog.abort) V.recog.abort(); else V.recog.stop(); } catch (e) {}
       V.recog = null;
     }
     V.active = false;
     if (S.voiceMsg && S.voiceMsg.indexOf('🎤 듣는 중') === 0) S.voiceMsg = '';
   }
   function stopVoice() { abortRecog(); }
+  function voiceTipText() {
+    if (!srAvailable()) return '🎤 이 브라우저는 음성 인식을 지원하지 않아요 — O / X 버튼으로 답해 주세요';
+    if (!S.settings.voice) return '🎤 음성답하기가 꺼져 있어요 — 버튼을 한 번 누르면 바로 켜져요';
+    if (V.gestureNeeded) return '🎤 한 번 누르면 마이크 권한을 묻는 창이 떠요 — “허용”을 누르면 그다음부터는 자동으로 들어요';
+    return '🎤 모르겠으면 “다시” · “한번 더”라고 말하세요';
+  }
+  function voiceErrText(err) {
+    if (err === 'service-not-allowed') return '이 브라우저에서는 음성 인식 서비스를 쓸 수 없어요 — O / X 버튼으로 답해 주세요.';
+    if (err === 'not-allowed') return '마이크 권한이 막혀 있어요 — 크롬 주소창 왼쪽 🔒(또는 ⓘ) → 권한 → 마이크 → 허용으로 바꾼 뒤 [🎤 음성답하기]를 다시 눌러 주세요.';
+    if (err === 'audio-capture') return '마이크를 찾지 못했어요 — 다른 앱이 마이크를 쓰고 있는지 확인한 뒤 [🎤 음성답하기]를 다시 눌러 주세요.';
+    if (err === 'network') return '음성 인식 서버에 연결하지 못했어요 — 인터넷 연결을 확인한 뒤 [🎤 음성답하기]를 다시 눌러 주세요.';
+    if (err === 'language-not-supported') return '이 기기에서는 한국어 음성 인식을 지원하지 않아요 — O / X 버튼으로 답해 주세요.';
+    return '음성 인식을 하지 못했어요(' + (err || '알 수 없음') + ') — [🎤 음성답하기]를 다시 눌러 주세요.';
+  }
+  function scheduleVoiceRestart(s, delay, msg) {
+    clearVoiceRetry();
+    if (msg != null) S.voiceMsg = msg;
+    V.retryTimer = setTimeout(function () {
+      V.retryTimer = null;
+      if (S.route.name !== 'study' || S.session !== s || !s || s.answered) return;
+      if (!S.settings.voice || !V.armed || !srAvailable()) return;
+      if (S.playingKind || A.cur) return;
+      startStudyVoice({ auto: true });
+    }, delay);
+  }
 
   var AGAIN_RE = /다시|한번만?더|또읽|문제다시|리플레이|못들었|뭐라고|잘안들렸/;
   function parseVoice(raw) {
@@ -665,23 +697,58 @@
     return { cmd: '?', action: 'unknown', heard: said };
   }
 
-  function startStudyVoice() {
+  function startStudyVoice(opts) {
+    opts = opts || {};
+    var gesture = !!opts.gesture;
     var s = S.session;
-    if (!s || s.answered || !s.queue.length) return;
+    if (!s || !s.queue.length) return;
+    if (s.answered) {
+      // 해설을 읽는 중(이미 답한 뒤)에 눌렀을 때 — 예전에는 아무 말 없이 return 해서 '무반응'으로 보였다
+      if (gesture) {
+        clearVoiceRetry();
+        S.voiceMsg = '이미 답했어요 — ' + ((autoNextOn() && S.settings.autoRead) ? '해설이 끝나면 다음 문제에서 음성으로 답할 수 있어요.' : '다음 문제에서 음성으로 답할 수 있어요.');
+        render();
+      }
+      return;
+    }
     var it = s.queue[0].it;
     if (it.qt !== 'ox') { S.voiceMsg = '음성 답하기는 O/X 문제에서만 써요. 입력해서 답해 주세요.'; render(); return; }
     if (!srAvailable()) { S.voiceMsg = '이 기기에서는 음성 답하기를 지원하지 않아요 — O/X 버튼으로 답해 주세요.'; render(); return; }
-    if (!S.settings.voice) { S.voiceMsg = '내 학습에서 음성 답하기를 켜 주세요.'; render(); return; }
-    if (V.active) return;
+    if (gesture) {
+      // 버튼 탭 = 사용자 제스처: 꺼져 있던 음성답하기도 이 자리에서 켜고 바로 마이크 권한을 묻는다
+      if (!S.settings.voice) { S.settings.voice = true; S.settings.voiceUserOff = false; saveSettings(); }
+      V.armed = true; V.gestureNeeded = false; V.retryCount = 0;
+      clearVoiceRetry();
+    }
+    if (!S.settings.voice) {
+      S.voiceMsg = '🎤 음성답하기가 꺼져 있어요 — [🎤 음성답하기]를 누르면 바로 켜져요.';
+      render(); return;
+    }
+    if (V.active) {
+      if (gesture) { S.voiceMsg = '🎤 듣고 있어요 — “오” 또는 “엑스”라고 말해 주세요.'; render(); }
+      return;
+    }
+    if (gesture && (A.cur || S.playingKind)) { // 마이크가 아나운서 소리를 듣지 않도록 재생을 먼저 멈춘다
+      stopAudio(); S.playingKind = null; resetExplainState();
+    }
+    clearVoiceRetry();
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var rec = null;
     try { rec = new SR(); } catch (e) { rec = null; }
     if (!rec) { S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); return; }
     V.recog = rec; V.active = true;
-    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = false;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    var failed = false, gotResult = false;
     S.voiceMsg = '🎤 듣는 중… “오” 또는 “엑스”라고 말해 주세요.';
+    if (gesture) toast('🎤 음성으로 답하기를 시작했어요 — “오” 또는 “엑스”라고 말해 주세요.');
     render();
+    rec.onstart = function () {
+      if (V.recog !== rec) return;
+      V.armed = true; V.gestureNeeded = false;
+    };
     rec.onresult = function (ev) {
+      if (V.recog !== rec) return;
+      gotResult = true;
       var said = '';
       try { said = ev.results[0][0].transcript || ''; } catch (e) {}
       var p = parseVoice(said);
@@ -697,7 +764,7 @@
             if (S.playingKind === 'q') S.playingKind = null;
             if (S.session === s && !S.session.answered && res === 'done' && S.settings.voice && srAvailable()) {
               render();
-              startStudyVoice();
+              startStudyVoice({ auto: true });
               return;
             }
             render();
@@ -706,62 +773,129 @@
         return;
       }
       if (p.cmd === 'O' || p.cmd === 'X') {
+        V.retryCount = 0;
         S.voiceMsg = '“' + said + '” → ' + p.cmd;
         answerOX(p.cmd);
         return;
       }
       S.voiceMsg = '“' + said + '” — 애매해요. “오” 또는 “엑스” 중 하나만 말해 주세요.';
       render();
+      if (S.settings.voice && S.session === s && !s.answered && V.armed) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) scheduleVoiceRestart(s, 1200, null);
+      }
     };
     rec.onerror = function (ev) {
+      if (V.recog !== rec) return;
+      failed = true;
       V.active = false; V.recog = null;
-      var err = ev && ev.error;
-      if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
-        S.settings.voice = false; saveSettings();
-        S.voiceMsg = '마이크를 쓸 수 없어 음성 답하기를 꺼 두었어요 — O/X 버튼으로 답해 주세요.';
+      var err = (ev && ev.error) || '';
+      var resumable = false;
+      if (err === 'no-speech') {
+        S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 말해 주세요.';
+        resumable = true;
+      } else if (err === 'aborted') {
+        S.voiceMsg = '🎤 듣기가 끊겼어요 — 다시 말해 주세요.';
+        resumable = true;
+      } else if (err === 'not-allowed' && !gesture) {
+        // 자동 시작(제스처 없음)이 Chrome 정책에 막힌 경우 — 설정을 끄지 않고, 버튼 한 번으로 깨우게 안내
+        V.gestureNeeded = true;
+        S.voiceMsg = '🎤 한 번만 눌러 주세요 — 그다음부터는 자동으로 들을게요.';
       } else {
-        S.voiceMsg = '음성 인식 오류 — O/X 버튼으로 답해 주세요.';
+        if (err === 'not-allowed') V.gestureNeeded = true;
+        S.voiceMsg = voiceErrText(err);
       }
-      render();
+      if (resumable && S.settings.voice && V.armed && !V.gestureNeeded && !s.answered) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) scheduleVoiceRestart(s, 500, null);
+      }
+      if (S.route.name === 'study') render();
     };
     rec.onend = function () {
-      V.active = false; V.recog = null;
-      if (S.session === s && !s.answered && S.voiceMsg && S.voiceMsg.indexOf('🎤 듣는 중') === 0) {
-        S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 [🎤 음성답하기]를 누르거나 O / X 버튼을 눌러 주세요.';
-        if (S.route.name === 'study') render();
+      if (V.recog === rec) { V.active = false; V.recog = null; }
+      if (S.route.name !== 'study' || S.session !== s) return;
+      if (failed || gotResult || s.answered) return;
+      if (S.settings.voice && V.armed && !V.gestureNeeded) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) {
+          scheduleVoiceRestart(s, 450, '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 말해 주세요.');
+          render();
+          return;
+        }
       }
+      S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 [🎤 음성답하기]를 누르거나 O / X 버튼을 눌러 주세요.';
+      if (S.route.name === 'study') render();
     };
     try { rec.start(); } catch (e) { V.active = false; V.recog = null; S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); }
   }
 
-  function startListenVoice() {
+  function startListenVoice(opts) {
+    opts = opts || {};
+    var gesture = !!opts.gesture;
     var L = S.listen;
-    if (!L || !L.items.length || L.answered || !S.settings.voice) return;
-    if (!srAvailable() || V.active) return;
+    if (!L || !L.items.length || L.answered) return;
+    if (gesture) {
+      if (!S.settings.voice) { S.settings.voice = true; S.settings.voiceUserOff = false; saveSettings(); }
+      V.armed = true; V.gestureNeeded = false; V.retryCount = 0;
+      clearVoiceRetry();
+    }
+    if (!S.settings.voice || !srAvailable() || V.active) return;
+    if (gesture && (A.cur || L.playing)) { stopAudio(); L.playing = false; }
+    clearVoiceRetry();
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     var rec = null;
     try { rec = new SR(); } catch (e) { rec = null; }
     if (!rec) return;
     V.recog = rec; V.active = true;
-    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = false;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    var failed = false, gotResult = false;
+    rec.onstart = function () { if (V.recog === rec) { V.armed = true; V.gestureNeeded = false; } };
     rec.onresult = function (ev) {
+      if (V.recog !== rec) return;
+      gotResult = true;
       var said = '';
       try { said = ev.results[0][0].transcript || ''; } catch (e) {}
       var p = parseVoice(said);
       abortRecog();
       if (!S.listen || S.listen !== L) return;
-      if (p.cmd === 'O' || p.cmd === 'X') listenAnswer(p.cmd);
+      if (p.cmd === 'O' || p.cmd === 'X') { V.retryCount = 0; listenAnswer(p.cmd); }
       else if (p.cmd === 'again') listenStart(L.idx);
-      else { toast('“' + said + '” — “오” 또는 “엑스”라고 말해 주세요.'); startListenVoice(); }
+      else { toast('“' + said + '” — “오” 또는 “엑스”라고 말해 주세요.'); startListenVoice({ auto: true }); }
     };
     rec.onerror = function (ev) {
+      if (V.recog !== rec) return;
+      failed = true;
       V.active = false; V.recog = null;
-      var err = ev && ev.error;
-      if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
-        S.settings.voice = false; saveSettings(); render();
+      var err = (ev && ev.error) || '';
+      if (err === 'not-allowed') V.gestureNeeded = true;
+      if (err === 'no-speech' || err === 'aborted') {
+        if (S.settings.voice && V.armed && !V.gestureNeeded && L.phase === 'wait' && !L.answered) {
+          V.retryCount += 1;
+          if (V.retryCount <= V.retryMax) {
+            clearVoiceRetry();
+            V.retryTimer = setTimeout(function () {
+              V.retryTimer = null;
+              if (S.route.name === 'listen' && S.listen === L && L.phase === 'wait' && !L.answered) startListenVoice({ auto: true });
+            }, 500);
+          }
+        }
+      }
+      if (S.route.name === 'listen') render();
+    };
+    rec.onend = function () {
+      if (V.recog === rec) { V.active = false; V.recog = null; }
+      if (failed || gotResult) return;
+      if (S.route.name === 'listen' && S.listen === L && L.phase === 'wait' && !L.answered && S.settings.voice && V.armed && !V.gestureNeeded) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) {
+          clearVoiceRetry();
+          V.retryTimer = setTimeout(function () {
+            V.retryTimer = null;
+            if (S.route.name === 'listen' && S.listen === L && L.phase === 'wait' && !L.answered) startListenVoice({ auto: true });
+          }, 450);
+        }
       }
     };
-    rec.onend = function () { V.active = false; V.recog = null; };
     try { rec.start(); } catch (e) { V.active = false; V.recog = null; }
   }
 
@@ -1353,6 +1487,7 @@
   }
   function onExplainEnd(s) {
     autoNextState.explainDone = true;
+    if (S.voiceMsg && S.voiceMsg.indexOf('이미 답했어요') === 0) S.voiceMsg = '';
     if (autoNextOn() && S.session === s && S.route.name === 'study' && s.answered) {
       clearAutoNext();
       autoNextState.dueAt = Date.now() + AUTO_NEXT_DELAY;
@@ -1410,6 +1545,7 @@
     if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
     if (A.cur && A.cur.kind === kind) { stopAudio(); S.playingKind = null; render(); return; }
     S.voiceMsg = '';
+    stopVoice();
     resetExplainState();
     S.playingKind = kind;
     render();
@@ -2024,7 +2160,8 @@
 
   function voiceStateInfo() {
     if (!srAvailable()) return { on: false, text: '🎤 음성답하기 · 이 기기 미지원 — O/X 버튼으로 답해 주세요' };
-    if (!S.settings.voice) return { on: false, text: '🎤 음성답하기 꺼짐 — O/X 버튼으로 답해 주세요' };
+    if (!S.settings.voice) return { on: false, text: '🎤 음성답하기 꺼짐 — 여기를 누르면 켜져요' };
+    if (V.gestureNeeded) return { on: false, text: '🎤 음성답하기 꺼짐 — 여기를 한 번 누르면 자동으로 들어요' };
     return { on: true, text: '🎤 음성답하기 켜짐 — “오” 또는 “엑스”로 답해요' };
   }
 
@@ -2051,7 +2188,7 @@
         '<div class="ab-actions">' +
           '<button type="button" class="ab-btn primary" data-act="play" data-v="q"' + (has ? '' : ' disabled') + '>' + (playing === 'q' ? '⏸ 일시정지' : '▶ 문제 듣기') + '</button>' +
           '<button type="button" class="ab-btn" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '📖 해설') + '</button>' +
-          '<button type="button" class="ab-btn voice' + (st.voice ? ' on' : '') + '" id="voiceBtn" data-act="mic" title="마이크로 말로 답하기" aria-pressed="' + (st.voice ? 'true' : 'false') + '">🎤 음성답하기</button>' +
+          '<button type="button" class="ab-btn voice' + (st.voice ? ' on' : ' ready') + (V.gestureNeeded ? ' need' : '') + '" id="voiceBtn" data-act="mic" title="마이크로 말로 답하기 — 꺼져 있으면 누르면 바로 켜져요" aria-pressed="' + (st.voice ? 'true' : 'false') + '">🎤 음성답하기</button>' +
         '</div>' +
         '<div class="ab-opts">' +
           '<div class="seg small" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.short) + '</button></div>' +
@@ -2064,7 +2201,7 @@
         '<span class="ar-note" id="autoReadHint">' + esc(autoReadHintText(!!st.autoRead)) + '</span>' +
       '</div>' +
       '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
-      (st.voice ? '<div class="ab-tip" id="voiceTip">🎤 모르겠으면 “다시” · “한번 더”라고 말하세요</div>' : '') +
+      '<div class="ab-tip' + (!st.voice || V.gestureNeeded ? ' need' : '') + '" id="voiceTip">' + esc(voiceTipText()) + '</div>' +
       '<div class="ab-prog"><i id="audbar" style="width:0%"></i></div>' +
     '</div>';
   }
@@ -2589,7 +2726,9 @@
     if (L.phase === 'wait') {
       return {
         cls: 'live',
-        text: (srAvailable() && S.settings.voice) ? '🎤 듣는 중… “오” 또는 “엑스”라고 말해 주세요' : '문제를 다 들었어요 — 아래 O / X 버튼을 눌러 주세요'
+        text: (srAvailable() && S.settings.voice && !V.gestureNeeded) ? '🎤 듣는 중… “오” 또는 “엑스”라고 말해 주세요'
+          : (srAvailable() && S.settings.voice && V.gestureNeeded ? '🎤 [음성답하기]를 한 번 누르면 바로 들어요'
+          : '문제를 다 들었어요 — 아래 O / X 버튼을 눌러 주세요')
       };
     }
     if (L.phase === 'q') return L.playing ? { cls: 'live', text: '🔊 문제를 읽는 중…' } : { cls: '', text: '⏸ 일시정지 — ▶ 를 누르면 이어 들어요' };
@@ -2633,7 +2772,7 @@
     }).join('');
     var pwBanner = blocked ? '<div class="listen-status no" id="listenPaywall" style="margin-top:10px">🔒 매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 들을 수 있어요</div>' : '';
     var vs = voiceStateInfo();
-    var voiceLabel = '<div class="voice-state ' + (vs.on ? 'on' : 'off') + '" id="listenVoiceLabel"><span class="vs-dot"></span>' + esc(vs.text) + '</div>';
+    var voiceLabel = '<button type="button" class="voice-state ' + (vs.on ? 'on' : 'off') + '" id="listenVoiceLabel" data-act="listen-mic" title="누르면 음성답하기를 켜고 바로 듣기 시작해요"><span class="vs-dot"></span>' + esc(vs.text) + '</button>';
     return '<div class="listen-screen">' +
       topbar({ title: '귀로만 모드', sub: '아나운서 음성 O/X · 손대지 않고 이어 듣기', right: pickRight }) +
       '<main class="listen-main">' +
@@ -3876,7 +4015,8 @@
         break;
       case 'next': nextQuestion(); break;
       case 'play': studyPlay(el.getAttribute('data-v') || 'q'); break;
-      case 'mic': startStudyVoice(); break;
+      case 'mic': startStudyVoice({ gesture: true }); break;
+      case 'listen-mic': startListenVoice({ gesture: true }); break;
       case 'set-gender': {
         var g = el.getAttribute('data-v') === 'male' ? 'male' : 'female';
         if (S.settings.gender === g) break;
@@ -3903,6 +4043,9 @@
       case 'toggle-voice': {
         if (!S.settings.voice && !srAvailable()) { toast('이 기기에서는 음성 답하기를 지원하지 않아요.'); break; }
         S.settings.voice = !S.settings.voice; saveSettings();
+        if (S.settings.voice) { S.settings.voiceUserOff = false; V.armed = true; V.gestureNeeded = false; V.retryCount = 0; }
+        else { S.settings.voiceUserOff = true; V.armed = false; V.gestureNeeded = false; stopVoice(); }
+        saveSettings();
         toast('음성 답하기를 ' + (S.settings.voice ? '켰어요' : '껐어요'));
         render();
         break;
@@ -4254,6 +4397,9 @@
       if (!S.settings.plan) S.settings.plan = 'free';
       if (typeof S.settings.autoRead !== 'boolean') S.settings.autoRead = true;
       if (typeof S.settings.autoNext !== 'boolean') S.settings.autoNext = true;
+      // 2026-12-24 복구: 예전 코드는 마이크 오류(not-allowed 등)가 나면 settings.voice 를 몰래 false 로 저장했다.
+      // 사용자가 직접 설정에서 끈 것(voiceUserOff)이 아니면 한 번 되돌려 버튼이 다시 살아나게 한다.
+      if (S.settings.voice === false && !S.settings.voiceUserOff) { S.settings.voice = true; saveSettings(); }
       if (typeof S.settings.listenSi !== 'number' || typeof S.settings.listenUi !== 'number') {
         var pick = defaultListenUnit();
         S.settings.listenSi = pick ? pick.si : 0;
