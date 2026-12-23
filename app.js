@@ -106,14 +106,17 @@
     trial: null,
     srs: {},
     neighbors: null,
-    authUi: { tab: 'login', agreeTerms: false, marketing: false },
+    authUi: { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null },
     checkout: null,
     fbUi: { stars: 0, cat: '', text: '', submitted: false },
   };
 
   function feats() { return (S.meta && S.meta.features) || {}; }
   function featInt(k, d) { var v = feats()[k]; return (typeof v === 'number' && isFinite(v)) ? v : d; }
-  function goalOptions() { var g = feats().goalOptions; return Array.isArray(g) && g.length ? g : [10, 20, 30, 50, 100]; }
+  function goalOptions() { var g = feats().goalOptions; return Array.isArray(g) && g.length ? g : [20, 50, 80, 100, 120]; }
+  function goalMin() { var n = Number(feats().goalMin); return isFinite(n) && n >= 1 ? n : 5; }
+  function goalMax() { var n = Number(feats().goalMax); return isFinite(n) && n >= 1 ? n : 500; }
+  function clampGoal(v) { var n = Math.round(Number(v) || 0); return clamp(n, goalMin(), goalMax()); }
   function rateOptions() { var r = feats().rates; return Array.isArray(r) && r.length ? r : [1.0, 1.2, 1.5]; }
   function roundNames() { return ((S.meta && S.meta.rounds) || []).map(function (r) { return r.name; }); }
   function roundIndex(name) {
@@ -143,6 +146,7 @@
     return {
       gender: 'female', rate: featInt('defaultRate', 1.0), goal: featInt('goalDefault', 20),
       voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, listenSi: null, listenUi: null, plan: 'free',
+      alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
     };
   }
   function defaultAuth() {
@@ -288,6 +292,7 @@
       case 'review': return mkRoute('study', { mode: 'review' }, '#/review');
       case 'listen': return mkRoute('listen', {}, '#/listen');
       case 'my': return mkRoute('my', {}, '#/my');
+      case 'settings': return mkRoute('settings', {}, '#/settings');
       case 'plans': return mkRoute('plans', {}, '#/plans');
       case 'guide': return mkRoute('guide', {}, '#/guide');
       case 'exam-info': return mkRoute('examInfo', {}, '#/exam-info');
@@ -336,6 +341,7 @@
       case 'wrong': return '#/';
       case 'listen': return '#/';
       case 'my': return '#/';
+      case 'settings': return '#/';
       case 'plans': return '#/my';
       case 'guide': return '#/my';
       case 'examInfo': return '#/';
@@ -980,14 +986,105 @@
   function paywallCfg() { return (S.meta && S.meta.paywall) || {}; }
   function paywallEnabled() { return !!paywallCfg().enabled; }
   function paywallLimit() { var n = Number(paywallCfg().freeDailyLimit); return isFinite(n) ? n : 5; }
-  function hasPlan() { return !!(S.settings && S.settings.plan && S.settings.plan !== 'free'); }
+  function addMonthsYMD(dateStr, n) {
+    var p = String(dateStr || todayKST()).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    m += n;
+    while (m > 12) { m -= 12; y += 1; }
+    var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    if (d > dim) d = dim;
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+  function addYearsYMD(dateStr, n) {
+    var p = String(dateStr || todayKST()).split('-');
+    var y = parseInt(p[0], 10) + n, m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    if (d > dim) d = dim;
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+  // 합격까지 이용권 만료일 = 마지막 회차(2차) 시험일
+  function passExamEndDate() {
+    var names = roundNames(), ss = (S.meta && S.meta.schedule && S.meta.schedule.sessions) || {};
+    for (var i = names.length - 1; i >= 0; i--) {
+      var s = ss[names[i]];
+      if (s && s.examDate) return s.examDate;
+    }
+    return '';
+  }
+  function planExpiryFor(planId, fromYMD) {
+    var day = fromYMD || todayKST();
+    if (planId === 'monthly') return addMonthsYMD(day, 1);
+    if (planId === 'yearly') return addYearsYMD(day, 1);
+    if (planId === 'exam-pass') return passExamEndDate() || addMonthsYMD(day, 10);
+    return '';
+  }
+  function planExpired() {
+    var exp = S.settings && S.settings.planExpiresAt;
+    if (!exp) return false;
+    return String(exp) < todayKST();
+  }
+  function hasPlan() { return !!(S.settings && S.settings.plan && S.settings.plan !== 'free') && !planExpired(); }
   function planOf(id) {
     var plans = paywallCfg().plans || [];
     for (var i = 0; i < plans.length; i++) if (plans[i].id === id) return plans[i];
     return null;
   }
+  function planStartedYMD() {
+    if (S.settings && S.settings.planStartedYMD) return S.settings.planStartedYMD;
+    if (S.settings && S.settings.planStartedAt) {
+      try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(S.settings.planStartedAt)); } catch (e) {}
+    }
+    return '';
+  }
+  function applyPlan(planId) {
+    var pl = planOf(planId);
+    if (!pl) return false;
+    S.settings.plan = planId;
+    S.settings.planStartedAt = Date.now();
+    S.settings.planStartedYMD = todayKST();
+    S.settings.planExpiresAt = planExpiryFor(planId);
+    S.settings.planCanceled = false;
+    saveSettings();
+    return true;
+  }
   function paywallBlocked() {
     return paywallEnabled() && !hasPlan() && todayCount() >= paywallLimit();
+  }
+  // 하루 무료 5문제 — 매일 자정(00:00 KST) 리셋
+  function kstNow() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return { y: +o.year, m: +o.month, d: +o.day, hh: +o.hour, mm: +o.minute, ss: +o.second };
+    } catch (e) {
+      var d = new Date();
+      return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), hh: d.getHours(), mm: d.getMinutes(), ss: d.getSeconds() };
+    }
+  }
+  function freeRemainText() {
+    var k = kstNow();
+    var ms = Math.max(0, ((24 - k.hh) * 3600 - k.mm * 60 - k.ss) * 1000);
+    var hh = Math.floor(ms / 3600000), mm = Math.floor((ms % 3600000) / 60000);
+    return '오늘 ' + todayCount() + ' / ' + paywallLimit() + '문제 사용 · 자정(00:00)까지 ' + pad2(hh) + '시간 ' + pad2(mm) + '분 남음';
+  }
+  // 하루 목표 → 시험일까지 회독 계산 한 줄
+  function goalPaceText(raw) {
+    var goal = parseInt(raw, 10);
+    if (!isFinite(goal) || goal < goalMin() || goal > goalMax()) return '하루 목표를 ' + goalMin() + '~' + goalMax() + ' 문제 사이로 입력하면 회독을 계산해 드려요.';
+    var total = (S.meta && S.meta.total) || 0;
+    if (!total) return '';
+    var parts = [];
+    roundNames().forEach(function (rn) {
+      var sess = sessionOf(rn);
+      if (!sessHasDate(sess)) return;
+      var d = daysUntil(sess.examDate);
+      if (d == null || d < 0) return;
+      var rounds = Math.floor((goal * d / total) * 100) / 100;
+      parts.push(rn + ' 시험일(' + ddayText(sess.examDate) + ')까지 약 ' + rounds.toFixed(1) + '회독');
+    });
+    if (!parts.length) return '';
+    return '이 속도면 ' + parts.join(' · ') + '!';
   }
 
   // ───────────────────────────────────────────────────── 망각곡선 자동 복습 (Anki식 간격 반복 SRS)
@@ -1679,13 +1776,31 @@
   }
 
   // ───────────────────────────────────────────────────── 공통 조각
-  var OWL_SVG = '<svg class="owl-svg" viewBox="0 0 48 48" aria-hidden="true">' +
-    '<rect x="2" y="2" width="44" height="44" rx="14" fill="#14243E"/>' +
-    '<path d="M9 11l5 4-3 3z" fill="#D9A441"/><path d="M39 11l-5 4 3 3z" fill="#D9A441"/>' +
-    '<circle cx="17" cy="22" r="8.5" fill="#F7F8FA"/><circle cx="31" cy="22" r="8.5" fill="#F7F8FA"/>' +
-    '<circle cx="17" cy="22" r="4.2" fill="#14243E"/><circle cx="31" cy="22" r="4.2" fill="#14243E"/>' +
-    '<circle cx="18.4" cy="20.6" r="1.5" fill="#fff"/><circle cx="32.4" cy="20.6" r="1.5" fill="#fff"/>' +
-    '<path d="M24 26l-3.8 5.5h7.6z" fill="#D9A441"/></svg>';
+  // 2026-12-24 부엉이 상표 업그레이드 — 딥 네이비·에메랄드·블루 어떤 배경 위에서도 묻히지 않도록
+  // 아이보리 원형 배지 + 골드 테두리 안에 귀(깃뿔)·둥근 머리·얼굴판·양 날개·배깃털·발까지 또렷한 부엉이 실루엣.
+  // 상표 인상(큰 눈·흰 눈동자 하이라이트·노란 부리·귀)은 그대로 유지한다.
+  var OWL_SVG = '<svg class="owl-svg" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<circle cx="32" cy="32" r="30" fill="#FBF5E6"/>' +
+    '<circle cx="32" cy="32" r="29.4" fill="none" stroke="#E2A83B" stroke-width="2.4"/>' +
+    '<path d="M14.2 22.2 L18.5 13.8 L23.6 19.6 Z" fill="#E2A83B" stroke="#14243E" stroke-width="1.1" stroke-linejoin="round"/>' +
+    '<path d="M49.8 22.2 L45.5 13.8 L40.4 19.6 Z" fill="#E2A83B" stroke="#14243E" stroke-width="1.1" stroke-linejoin="round"/>' +
+    '<ellipse cx="32" cy="43.2" rx="13.6" ry="12.4" fill="#1B2F55"/>' +
+    '<circle cx="32" cy="25.4" r="13.6" fill="#1B2F55"/>' +
+    '<path d="M18.8 35.6 C13.2 38.6 11.6 46.6 15.6 52.4 C19 50.8 20.6 45 21.2 36.8 Z" fill="#31558C" stroke="#14243E" stroke-width=".8"/>' +
+    '<path d="M45.2 35.6 C50.8 38.6 52.4 46.6 48.4 52.4 C45 50.8 43.4 45 42.8 36.8 Z" fill="#31558C" stroke="#14243E" stroke-width=".8"/>' +
+    '<ellipse cx="32" cy="46" rx="8.6" ry="8.3" fill="#F4DCA8"/>' +
+    '<path d="M27.4 43 l2.3 2 2.3-2 2.3 2 2.3-2 M26.6 47.2 l2.4 2 3-2 3 2 2.4-2 M29.2 51.4 l1.4 1.3 1.4-1.3 1.4 1.3 1.4-1.3" fill="none" stroke="#C4923A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="25.3" cy="25.6" r="8.2" fill="#294A78"/>' +
+    '<circle cx="38.7" cy="25.6" r="8.2" fill="#294A78"/>' +
+    '<circle cx="25.3" cy="25.6" r="6.1" fill="#FFFFFF" stroke="#E2A83B" stroke-width="1.1"/>' +
+    '<circle cx="38.7" cy="25.6" r="6.1" fill="#FFFFFF" stroke="#E2A83B" stroke-width="1.1"/>' +
+    '<circle cx="25.8" cy="26.1" r="3.3" fill="#14243E"/>' +
+    '<circle cx="38.2" cy="26.1" r="3.3" fill="#14243E"/>' +
+    '<circle cx="26.9" cy="24.9" r="1.3" fill="#FFFFFF"/>' +
+    '<circle cx="39.3" cy="24.9" r="1.3" fill="#FFFFFF"/>' +
+    '<path d="M32 28.4 L35.4 32.4 L32 36.4 L28.6 32.4 Z" fill="#E9B04A" stroke="#A9711A" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M25.4 54.4 V57.2 M25.4 57.2 l-2.3 2.4 M25.4 57.2 l2.3 2.4 M38.6 54.4 V57.2 M38.6 57.2 l-2.3 2.4 M38.6 57.2 l2.3 2.4" fill="none" stroke="#C8891F" stroke-width="1.8" stroke-linecap="round"/>' +
+    '</svg>';
 
   // 부엉이 시리즈 정체성 — 부엉이 상표(얼굴·눈)는 모든 앱이 그대로 쓰고, config 의 brand.mascotVariant · theme.series 로
   // 시험별 소품(prop) · 히어로 배경 데코(deco) · 시리즈 배지가 자동으로 바뀐다 (core 하드코딩 0).
@@ -1723,12 +1838,21 @@
       '<div class="brand-sub">' + esc((meta.brand && meta.brand.sub) || '') + '</div>' + seriesBadgeHTML() + '</div></div>';
   }
 
+  function gearBtnHTML(ctx) {
+    var hero = ctx === 'hero';
+    return '<button type="button" class="gear-btn' + (hero ? ' hero-gear' : '') + '"' + (hero ? ' id="homeSettingsBtn"' : '') +
+      ' data-act="go" data-href="#/settings" aria-label="설정" title="설정"><span aria-hidden="true">⚙️</span></button>';
+  }
+
   function topbar(o) {
+    var rtName = S.route && S.route.name;
+    var showGear = o.gear !== false && rtName !== 'study' && rtName !== 'listen' && rtName !== 'welcome' && rtName !== 'settings';
+    var right = (o.right || '') + (showGear ? gearBtnHTML('top') : '');
     return '<header class="topbar">' +
       '<button type="button" class="backbtn" data-act="back" aria-label="전단계로 돌아가기" title="전단계로"><span aria-hidden="true">←</span></button>' +
       '<div class="topbar-titles"><div class="topbar-title">' + esc(o.title || '') + '</div>' +
       (o.sub ? '<div class="topbar-sub">' + esc(o.sub) + '</div>' : '') + '</div>' +
-      (o.right ? '<div class="topbar-right">' + o.right + '</div>' : '') +
+      (right ? '<div class="topbar-right">' + right + '</div>' : '') +
       '</header>';
   }
 
@@ -1749,7 +1873,7 @@
     var active = rt.name === 'home' ? 'home'
       : (rt.name === 'subjects' || rt.name === 'subject' || rt.name === 'examInfo') ? 'subjects'
       : rt.name === 'wrong' ? 'wrong'
-      : (rt.name === 'my' || rt.name === 'guide' || rt.name === 'plans' || rt.name === 'auth' || rt.name === 'legal' || rt.name === 'checkout' || rt.name === 'feedback') ? 'my' : '';
+      : (rt.name === 'my' || rt.name === 'settings' || rt.name === 'guide' || rt.name === 'plans' || rt.name === 'auth' || rt.name === 'legal' || rt.name === 'checkout' || rt.name === 'feedback') ? 'my' : '';
     var wc = wrongCount();
     function tab(id, href, label, icon, on, badge) {
       return '<button type="button" class="tab ' + (on ? 'on' : '') + '" data-act="tab" data-href="' + href + '" aria-current="' + (on ? 'page' : 'false') + '">' +
@@ -1802,7 +1926,7 @@
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
           brandBlockHTML() +
-          '<div class="dday-row">' + chips + '</div>' +
+          '<div class="dday-row">' + chips + gearBtnHTML('hero') + '</div>' +
         '</div>' +
       '</section>' +
       '<section class="card data-empty" id="dataEmpty">' +
@@ -1832,9 +1956,8 @@
           '<div class="wc-brand">' + owlMascotHTML() +
             '<div class="wc-brandtxt">' +
               '<div class="wc-kicker">졸음 예방 기출 학습</div>' +
-              '<h1 class="wc-name">' + esc(meta.name) + '</h1>' +
-              '<div class="wc-sub">' + esc((meta.brand && meta.brand.sub) || '') + '</div>' +
-              seriesBadgeHTML() +
+              '<h1 class="wc-name' + (meta.appName ? ' long' : '') + '" id="welcomeAppName">' + esc(meta.appName || meta.name) + '</h1>' +
+              '<div class="wc-sub">' + esc((meta.appName ? meta.name + ' · ' : '') + ((meta.brand && meta.brand.sub) || '')) + '</div>' +
             '</div>' +
           '</div>' +
           '<p class="wc-copy"><span class="wc-copy-a">듣기만 하면 졸립니다.</span> <b>듣고, 답해야 넘어가는 기출 학습.</b></p>' +
@@ -1893,7 +2016,7 @@
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
           brandBlockHTML() +
-          '<div class="dday-row">' + chips + '</div>' +
+          '<div class="dday-row">' + chips + gearBtnHTML('hero') + '</div>' +
         '</div>' +
         '<div class="hero-main">' +
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
@@ -2849,15 +2972,17 @@
   }
 
   function planStatusHTML() {
-    var pw = paywallCfg();
-    if (!paywallEnabled()) {
-      return '<div class="plan-status free" id="planStatus"><span class="ps-dot"></span><div><b>무료 이용 기간</b> <span>· 모든 문항 자유롭게 풀 수 있어요</span></div></div>';
-    }
+    var expiredTxt = planExpired() ? ' · 이용 기간이 끝났어요(' + dateLabel(S.settings.planExpiresAt) + ')' : '';
+    // C1: 이용 중(만료 전) 상태를 무료 분기보다 먼저 — 결제 직후에도 '무료 이용 기간'이 남던 모순 제거
     if (hasPlan()) {
       var pl = planOf(S.settings.plan);
-      return '<div class="plan-status" id="planStatus"><span class="ps-dot"></span><div><b>' + esc(pl ? pl.name : S.settings.plan) + ' 이용 중</b> <span>· 무제한 학습</span></div></div>';
+      var extra = (S.settings.planExpiresAt ? ' · ' + dateLabel(S.settings.planExpiresAt) + '까지' : '') + (S.settings.planCanceled ? ' · 해지 예약' : '');
+      return '<div class="plan-status" id="planStatus"><span class="ps-dot"></span><div><b>' + esc(pl ? pl.name : S.settings.plan) + ' 이용 중</b> <span>· 무제한 학습' + esc(extra) + '</span></div></div>';
     }
-    return '<div class="plan-status free" id="planStatus"><span class="ps-dot"></span><div><b>매일 무료 ' + paywallLimit() + '문제</b> <span>· 오늘 ' + todayCount() + ' / ' + paywallLimit() + '문제 · 한도를 다 쓰면 플랜을 보여 드려요</span></div></div>';
+    if (!paywallEnabled()) {
+      return '<div class="plan-status free" id="planStatus"><span class="ps-dot"></span><div><b>무료 이용 기간</b> <span>· 모든 문항 자유롭게 풀 수 있어요' + esc(expiredTxt) + '</span></div></div>';
+    }
+    return '<div class="plan-status free" id="planStatus"><span class="ps-dot"></span><div><b>매일 무료 ' + paywallLimit() + '문제</b> <span>· 오늘 ' + todayCount() + ' / ' + paywallLimit() + '문제 · 자정(00:00)에 다시 열려요' + esc(expiredTxt) + '</span></div></div>';
   }
 
   // 내 학습: 합격 준비도 게이지 (Pocket Prep식 Readiness) — 투명한 공식·과목별 막대·과락 위험 배지
@@ -2918,6 +3043,30 @@
     '</section>';
   }
 
+  // U7: 결제 후 내 이용권 요약 카드 (플랜명·시작일·만료일/다음 결제일·해지 버튼)
+  function passCardHTML() {
+    if (!hasPlan()) return '';
+    var pl = planOf(S.settings.plan);
+    var exp = S.settings.planExpiresAt || '';
+    var started = planStartedYMD();
+    var isAuto = !!(pl && pl.autoRenew);
+    var canceled = !!S.settings.planCanceled;
+    var name = pl ? pl.name : S.settings.plan;
+    return '<section class="card voucher-card" id="myPassCard">' +
+      '<div class="v-head"><b>🎫 내 이용권</b><span class="badge ' + (canceled ? 'plain' : 'gold') + '" id="passStateBadge">' + (canceled ? '해지 예약' : '이용 중') + '</span></div>' +
+      '<div class="v-row"><span>플랜</span><b id="passPlanName">' + esc(name) + '</b></div>' +
+      (started ? '<div class="v-row"><span>시작일</span><b id="passStart">' + esc(dateLabel(started)) + '</b></div>' : '') +
+      (exp ? '<div class="v-row"><span>' + (isAuto ? '다음 결제일' : '만료일') + '</span><b id="passExpires">' + esc(dateLabel(exp)) + '</b></div>' : '') +
+      '<p class="v-note" id="passNote">' + (canceled ? '해지 예약됨 — ' + esc(dateLabel(exp)) + '까지 이용할 수 있고 다음 결제는 없어요.' : (isAuto ? '매월 같은 날짜에 자동 결제돼요. 다음 결제일 전날까지 해지할 수 있어요.' : '1회 결제 · 이용 기간 동안 추가 결제 없이 이용할 수 있어요.')) + '</p>' +
+      '<div class="v-actions">' +
+        '<button type="button" class="btn line grow" id="myPassPlansBtn" data-act="go" data-href="#/plans">플랜 보기</button>' +
+        (canceled
+          ? '<button type="button" class="btn soft grow" id="myPassResumeBtn" data-act="plan-resume">해지 예약 취소</button>'
+          : '<button type="button" class="btn soft grow" id="myPassCancelBtn" data-act="plan-cancel-open">' + (isAuto ? '구독 해지(미리보기)' : '이용권 해지(미리보기)') + '</button>') +
+      '</div>' +
+    '</section>';
+  }
+
   function viewMy() {
     var st = S.settings;
     var passed = passedCount(), learning = learningCount(), wc = wrongCount();
@@ -2940,6 +3089,7 @@
       readinessCardHTML() +
       reviewSummaryHTML() +
       accountCardHTML() +
+      passCardHTML() +
       '<div class="my-stats">' +
         '<div class="mystat pass"><b>' + fmt(passed) + '</b><span>' + passStreakGoal() + '번 맞혀 패스</span></div>' +
         '<div class="mystat study"><b>' + fmt(learning) + '</b><span>학습 중</span></div>' +
@@ -3011,31 +3161,44 @@
   function viewPlans() {
     var pw = paywallCfg();
     var plans = pw.plans || [];
+    var curId = hasPlan() ? S.settings.plan : '';
+    var curPl = curId ? planOf(curId) : null;
+    var canceled = !!S.settings.planCanceled;
+    var exp = S.settings.planExpiresAt ? dateLabel(S.settings.planExpiresAt) : '';
     var rows = plans.map(function (p, i) {
-      var current = hasPlan() && S.settings.plan === p.id;
+      var current = curId === p.id;
       var rec = p.badge === '추천' && !current;
       return '<div class="card plan-card' + (current ? ' current' : rec ? ' recommended' : '') + '" data-plan="' + esc(p.id) + '">' +
         '<div class="plan-top"><span class="plan-name">' + esc(p.name) + '</span>' +
         (p.badge ? '<span class="plan-badge">' + esc(p.badge) + '</span>' : '') +
         '<span class="plan-price">' + esc(p.price) + '<small>' + esc(p.period) + '</small></span></div>' +
         '<div class="plan-note">' + esc(p.note) + '</div>' +
-        '<button type="button" class="btn ' + (current ? 'soft' : rec ? 'gold' : 'navy') + ' plan-btn" data-act="plan-pick" data-v="' + esc(p.id) + '"' + (current ? ' disabled' : '') + '>' + (current ? '이용 중' : '이 플랜 선택') + '</button>' +
+        '<button type="button" class="btn ' + (current ? 'soft' : rec ? 'gold' : 'navy') + ' plan-btn" data-act="plan-pick" data-v="' + esc(p.id) + '"' + (current ? ' disabled' : '') + '>' + (current ? '이용 중' : (curId ? '이 플랜으로 변경' : '이 플랜 선택')) + '</button>' +
       '</div>';
     }).join('');
     var statusLine;
-    if (!paywallEnabled()) {
-      statusLine = '<div class="plan-status free"><span class="ps-dot"></span><div><b>출시 전 무료 이용 기간</b> <span>· 모든 문항을 자유롭게 풀 수 있어요</span></div></div>';
-    } else if (hasPlan()) {
-      var pl = planOf(S.settings.plan);
-      statusLine = '<div class="plan-status" style="margin-top:10px"><span class="ps-dot"></span><div><b>' + esc(pl ? pl.name : S.settings.plan) + ' 이용 중</b> <span>· 무제한 학습</span></div></div>';
+    if (curId) {
+      var isAuto = !!(curPl && curPl.autoRenew);
+      statusLine = '<div class="plan-status" id="plansStatus"><span class="ps-dot"></span><div><b>' + esc(curPl ? curPl.name : curId) + ' 이용 중</b> <span>· 무제한 학습' +
+        (exp ? ' · ' + (isAuto ? '다음 결제일 ' : '만료일 ') + esc(exp) : '') + (canceled ? ' · 해지 예약' : '') + '</span></div></div>' +
+        '<div class="plan-current-actions">' +
+          (canceled
+            ? '<span class="badge plain">해지 예약됨 · ' + esc(exp) + '까지 이용</span>' + '<button type="button" class="btn line sm" id="plansResumeBtn" data-act="plan-resume">해지 예약 취소</button>'
+            : '<button type="button" class="btn line sm" id="plansCancelBtn" data-act="plan-cancel-open">' + (isAuto ? '구독 해지(미리보기)' : '이용권 해지(미리보기)') + '</button>') +
+        '</div>' +
+        '<p class="fineprint" id="plansStoreNote">실제 출시 후에는 Google Play/App Store 구독 관리에서도 해지할 수 있어요. 지금은 미리보기라 결제·환불이 일어나지 않아요.</p>';
+    } else if (!paywallEnabled()) {
+      var ex2 = planExpired() ? ' · 이전 이용 기간이 ' + dateLabel(S.settings.planExpiresAt) + '에 끝났어요' : '';
+      statusLine = '<div class="plan-status free" id="plansStatus"><span class="ps-dot"></span><div><b>출시 전 무료 이용 기간</b> <span>· 모든 문항을 자유롭게 풀 수 있어요' + esc(ex2) + '</span></div></div>';
     } else {
-      statusLine = '<div class="plan-status free" style="margin-top:10px"><span class="ps-dot"></span><div><b>매일 무료 ' + paywallLimit() + '문제</b> <span>· 오늘 ' + todayCount() + ' / ' + paywallLimit() + ' · 내일 자정에 다시 열려요</span></div></div>';
+      var ex3 = planExpired() ? ' · 이전 이용 기간이 ' + dateLabel(S.settings.planExpiresAt) + '에 끝났어요' : '';
+      statusLine = '<div class="plan-status free" id="plansStatus"><span class="ps-dot"></span><div><b>매일 무료 ' + paywallLimit() + '문제</b> <span>· 오늘 ' + todayCount() + ' / ' + paywallLimit() + ' · 자정(00:00)에 다시 열려요' + esc(ex3) + '</span></div></div>';
     }
     return '<div class="screen narrow">' +
       topbar({ title: '플랜 안내', sub: esc(pw.headline || (S.meta.name + ' 학습 플랜')) }) +
       statusLine +
       '<div class="plan-list">' + rows + '</div>' +
-      '<p class="fineprint">' + esc(pw.note || '') + (pw.pricingStatus ? ' (' + esc(pw.pricingStatus) + ')' : '') + '</p>' +
+      '<p class="fineprint">' + esc(pw.note || '') + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : '') + '</p>' +
     '</div>';
   }
 
@@ -3128,45 +3291,51 @@
   }
 
   // ───────────────────────────────────────────────────── 화면: 로그인 / 회원가입 (#/auth)
+  function resetAuthUi() {
+    S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null };
+  }
   function viewAuth() {
     var u = S.authUi;
-    var tab = u.tab === 'signup' ? 'signup' : 'login';
     var mem = isMember();
+    var top = topbar({ title: '로그인 · 회원가입', sub: '계정에 학습과 이용권을 보관해요' });
+    // U5: 로그인 중이면 가입/로그인 폼을 숨기고 계정 카드만 보여 준다
+    if (mem) {
+      return '<div class="screen narrow">' + top +
+        '<div class="card acct-card member" id="authSigned">' +
+          '<div class="acct-avatar">🦉</div><div class="acct-info"><b>' + esc(S.auth.email || '회원') + '</b><span>이미 로그인돼 있어요 · 아래 버튼으로 로그아웃할 수 있어요</span></div>' +
+          '<button type="button" class="btn sm line" id="authLogoutBtn" data-act="auth-logout">로그아웃</button></div>' +
+        '<div class="cta-row"><button type="button" class="btn navy wide" data-act="go" data-href="#/my">내 학습으로 가기</button></div>' +
+        '<p class="fineprint">다른 계정으로 로그인하려면 먼저 로그아웃해 주세요. 로그인 상태는 이 기기에만 저장돼요.</p>' +
+      '</div>';
+    }
+    var tab = u.tab === 'signup' ? 'signup' : 'login';
     var tabs = '<div class="seg auth-tabs" role="tablist">' +
       '<button type="button" class="' + (tab === 'login' ? 'on' : '') + '" data-act="auth-tab" data-v="login" role="tab" aria-selected="' + (tab === 'login' ? 'true' : 'false') + '">로그인</button>' +
       '<button type="button" class="' + (tab === 'signup' ? 'on' : '') + '" data-act="auth-tab" data-v="signup" role="tab" aria-selected="' + (tab === 'signup' ? 'true' : 'false') + '">회원가입</button>' +
       '</div>';
-    var status = '';
-    if (mem) {
-      status = '<div class="card acct-card member" id="authSigned">' +
-        '<div class="acct-avatar">🦉</div><div class="acct-info"><b>' + esc(S.auth.email || '회원') + '</b><span>이미 로그인돼 있어요</span></div>' +
-        '<button type="button" class="btn sm line" data-act="auth-logout">로그아웃</button></div>';
-    }
+    var errField = u.errField || '';
+    var errHtml = u.err ? '<div class="af-err" id="authErr" role="alert" aria-live="assertive">' + esc(u.err) + '</div>' : '';
+    var desc = errHtml ? ' aria-describedby="authErr"' : '';
+    var emailInput = '<label class="af-label" for="authEmail">이메일</label>' +
+      '<input id="authEmail" class="af-input" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" data-allow-select value="' + esc(u.email || '') + '"' + (errField === 'email' ? ' aria-invalid="true"' : '') + desc + ' required>';
+    var pwInput = '<label class="af-label" for="authPw">비밀번호</label>' +
+      '<input id="authPw" class="af-input" type="password" autocomplete="' + (tab === 'login' ? 'current-password' : 'new-password') + '" placeholder="비밀번호(4자 이상)" data-allow-select value="' + esc(u.pw || '') + '"' + (errField === 'pw' ? ' aria-invalid="true"' : '') + desc + ' required>';
     var demoNote = '<p class="auth-note">지금은 체험용 데모예요 — 실제 서버 인증은 출시 때 연결돼요. 입력한 이메일·비밀번호는 서버로 보내지 않고 이 기기에 로그인 상태만 저장해요.</p>';
     var form;
     if (tab === 'login') {
-      form = '<div class="auth-card card">' +
-        '<label class="af-label" for="authEmail">이메일</label>' +
-        '<input id="authEmail" class="af-input" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" data-allow-select value="' + esc(u.email || '') + '">' +
-        '<label class="af-label" for="authPw">비밀번호</label>' +
-        '<input id="authPw" class="af-input" type="password" autocomplete="current-password" placeholder="비밀번호 (4자 이상)" data-allow-select>' +
-        (u.err ? '<div class="af-err" id="authErr">' + esc(u.err) + '</div>' : '') +
+      form = '<div class="auth-card card">' + emailInput + pwInput + errHtml +
         '<button type="button" class="btn navy wide" id="authLoginBtn" data-act="auth-login">로그인</button>' + demoNote +
       '</div>';
     } else {
       var agree = !!u.agreeTerms;
-      form = '<div class="auth-card card">' +
-        '<label class="af-label" for="authEmail">이메일</label>' +
-        '<input id="authEmail" class="af-input" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" data-allow-select value="' + esc(u.email || '') + '">' +
-        '<label class="af-label" for="authPw">비밀번호</label>' +
-        '<input id="authPw" class="af-input" type="password" autocomplete="new-password" placeholder="비밀번호 (4자 이상)" data-allow-select>' +
+      form = '<div class="auth-card card">' + emailInput + pwInput +
         '<div class="agree-box">' +
-          '<label class="agree-row" for="authAgreeTerms"><input type="checkbox" id="authAgreeTerms" data-chk="agreeTerms"' + (agree ? ' checked' : '') + '><span><b>[필수]</b> 이용약관 및 개인정보처리방침에 동의합니다</span></label>' +
+          '<label class="agree-row" for="authAgreeTerms"><input type="checkbox" id="authAgreeTerms" data-chk="agreeTerms"' + (agree ? ' checked' : '') + (errField === 'terms' ? ' aria-invalid="true"' : '') + '><span><b>[필수]</b> 이용약관 및 개인정보처리방침에 동의합니다</span></label>' +
           '<div class="agree-links"><button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관 보기</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/privacy">개인정보처리방침 보기</button></div>' +
           '<label class="agree-row" for="authAgreeMarketing"><input type="checkbox" id="authAgreeMarketing" data-chk="marketing"' + (u.marketing ? ' checked' : '') + '><span><b>[선택]</b> 이벤트·혜택 등 마케팅 정보 수신에 동의합니다</span></label>' +
         '</div>' +
-        (u.err ? '<div class="af-err" id="authErr">' + esc(u.err) + '</div>' : '') +
-        '<button type="button" class="btn navy wide" id="authSignupBtn" data-act="auth-signup"' + (agree ? '' : ' disabled') + '>회원가입</button>' + demoNote +
+        errHtml +
+        '<button type="button" class="btn navy wide" id="authSignupBtn" data-act="auth-signup">회원가입</button>' + demoNote +
       '</div>';
     }
     var social = '<div class="card social-box">' +
@@ -3179,11 +3348,10 @@
       '<button type="button" class="btn soft wide" id="authDemoBtn" data-act="auth-demo">데모 체험 로그인</button>' +
       '<p class="auth-note">카카오·구글·애플 간편 로그인은 출시 시 실제 계정 연동 예정이에요. 지금은 데모 체험 로그인으로 미리 볼 수 있어요.</p>' +
     '</div>';
-    return '<div class="screen narrow">' +
-      topbar({ title: '로그인 · 회원가입', sub: '계정에 학습과 이용권을 보관해요' }) +
-      status + tabs + form + social +
+    return '<div class="screen narrow">' + top +
+      tabs + form + social +
       '<div class="cta-row"><button type="button" class="btn line wide" id="authGuestBtn" data-act="auth-guest">비회원으로 계속 학습하기</button></div>' +
-      '<p class="fineprint">회원가입은 선택이에요. 비회원으로도 모든 학습 기능을 그대로 이용할 수 있어요. <button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관</button> · <button type="button" class="linkbtn" data-act="go" data-href="#/legal/privacy">개인정보처리방침</button></p>' +
+      '<p class="fineprint">회원가입은 선택이에요. 비회원으로도 매일 무료 5문제를 똑같이 풀 수 있어요. <button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관</button> · <button type="button" class="linkbtn" data-act="go" data-href="#/legal/privacy">개인정보처리방침</button></p>' +
     '</div>';
   }
 
@@ -3192,20 +3360,14 @@
     var pl = planOf(planId);
     if (!pl) return null;
     if (!S.checkout || S.checkout.planId !== planId) {
-      S.checkout = { planId: planId, method: 'store', agreeWithdraw: false, agreeOrder: false };
+      S.checkout = { planId: planId, method: 'store', agreeWithdraw: false, agreeOrder: false, agreeChange: false };
     }
     return S.checkout;
   }
 
   function nextMonthLabel() {
     try {
-      var parts = todayKST().split('-');
-      var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
-      m += 1;
-      if (m > 12) { m = 1; y += 1; }
-      var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
-      if (d > dim) d = dim;
-      return y + '.' + pad2(m) + '.' + pad2(d);
+      return dateLabel(planExpiryFor('monthly'));
     } catch (e) { return '결제일로부터 1개월 뒤'; }
   }
 
@@ -3221,9 +3383,15 @@
     var ck = checkoutState(pl.id);
     var pw = paywallCfg();
     var isAuto = !!pl.autoRenew;
+    var curId = hasPlan() ? S.settings.plan : '';
+    var curPl = curId ? planOf(curId) : null;
+    var curName = curPl ? curPl.name : curId;
+    var curExp = S.settings.planExpiresAt ? dateLabel(S.settings.planExpiresAt) : '';
+    var samePlan = !!curId && curId === pl.id;
+    var changing = !!curId && curId !== pl.id;
     var methods = [
-      { id: 'store', title: '앱스토어 인앱결제', sub: 'Google Play · App Store · 출시 예정' },
-      { id: 'card', title: '카드 · 간편결제 (PG)', sub: 'PG 연동 예정' },
+      { id: 'store', title: '스토어 인앱결제', sub: 'Google Play · App Store · 출시 예정' },
+      { id: 'card', title: '카드 · 간편결제(PG)', sub: 'PG 연동 예정' },
     ];
     var methodHtml = methods.map(function (m) {
       var on = ck.method === m.id;
@@ -3235,26 +3403,41 @@
     if (isAuto) {
       renewalHtml = '<div class="renew-box" id="renewBox">' +
         '<b>🔁 자동갱신 상품이에요</b>' +
-        '<p>다음 결제일: <b>' + nextMonthLabel() + '</b> (' + esc(pl.price) + ', 부가세 포함)에 같은 금액이 자동 결제돼요.</p>' +
-        '<p>해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [내 학습 → 플랜]에서 다음 결제일 전까지 해지할 수 있어요. 해지하면 이미 결제한 기간이 끝날 때까지 이용할 수 있어요.</p>' +
+        '<p>다음 결제일: <b>' + esc(nextMonthLabel()) + '</b> (' + esc(pl.price) + ', 부가세 포함)에 같은 금액이 자동 결제돼요.</p>' +
+        '<p>' + esc(pl.renewalNote || '해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [설정 → 결제 · 이용권]에서 다음 결제일 전날까지 해지할 수 있어요. 해지하면 이미 결제한 기간이 끝날 때까지 이용할 수 있어요.') + '</p>' +
       '</div>';
     } else {
       renewalHtml = '<div class="renew-box off" id="renewBox"><b>1회 결제 · 자동갱신 아님</b><p>한 번 결제하면 이용 기간 동안 추가 결제 없이 이용할 수 있어요.</p></div>';
     }
-    var payDisabled = !(ck.agreeWithdraw && ck.agreeOrder);
+    var discRows = '';
+    if (pl.listPrice && pl.listPrice !== pl.price) {
+      discRows += '<div class="order-row"><span>정가</span><b class="strike">' + esc(pl.listPrice) + '</b></div>';
+      if (pl.discount) discRows += '<div class="order-row"><span>할인</span><b class="disc">' + esc(pl.discount) + '</b></div>';
+    } else if (pl.discount && String(pl.discount).indexOf('할인 없음') !== 0) {
+      discRows += '<div class="order-row"><span>가격 안내</span><b class="disc">' + esc(pl.discount) + '</b></div>';
+    }
+    var changeHtml = '';
+    if (samePlan) {
+      changeHtml += '<div class="warn-box" id="planChangeWarn"><b>이미 이 플랜을 이용 중이에요</b><span>' + esc(curName) + (curExp ? ' · ' + esc(curExp) + '까지' : '') + '. 다른 플랜은 [플랜 보기]에서 골라 주세요.</span></div>';
+    } else if (changing) {
+      changeHtml += '<div class="warn-box" id="planChangeWarn"><b>플랜 변경 확인이 필요해요</b><span>지금 <b>' + esc(curName) + '</b>' + (curExp ? '(' + esc(curExp) + '까지)' : '') + ' 이용 중이에요. 이 플랜으로 바꾸면 남은 기간은 새 플랜의 이용 기간으로 대체돼요.</span></div>';
+    }
+    var agreeChangeHtml = changing
+      ? '<label class="agree-row" for="chkChange"><input type="checkbox" id="chkChange" data-chk="agreeChange"' + (ck.agreeChange ? ' checked' : '') + '><span><b>[필수]</b> 이용 중인 플랜이 새 플랜으로 변경되는 점을 확인했어요</span></label>'
+      : '';
+    var payDisabled = !(ck.agreeWithdraw && ck.agreeOrder) || samePlan || (changing && !ck.agreeChange);
     var acctLine = isMember()
       ? '<div class="ck-acct member" id="checkoutAcct"><span>🦉 <b>' + esc(S.auth.email || '회원') + '</b> 계정으로 결제합니다</span></div>'
       : '<div class="ck-acct guest" id="checkoutAcct"><span>비회원으로 결제합니다 — 로그인·회원가입하면 이용권을 계정에 보관할 수 있어요</span><button type="button" class="linkbtn" id="checkoutAuthLink" data-act="go" data-href="#/auth">로그인 · 회원가입</button></div>';
     return '<div class="screen narrow">' +
       topbar({ title: '결제 확인', sub: '결제 전 주문 내용을 확인해 주세요' }) +
       '<div class="preview-banner" id="previewBanner"><b>🔒 안전 미리보기</b><span>지금은 실제 결제가 일어나지 않아요. 결제 버튼을 누르면 이 기기에서 테스트용으로 이용권만 해제돼요.</span></div>' +
-      acctLine +
+      acctLine + changeHtml +
       '<section class="card order-card" id="orderCard">' +
         '<div class="order-head"><span class="badge navy">' + esc(S.meta.name) + '</span><span class="order-plan">' + esc(pl.name) + '</span></div>' +
         '<div class="order-row"><span>상품명</span><b>' + esc(S.meta.name) + ' ' + esc(pl.name) + '</b></div>' +
         '<div class="order-row"><span>이용 기간</span><b>' + esc(pl.duration || pl.period || '') + '</b></div>' +
-        '<div class="order-row"><span>정가</span><b class="strike">' + esc(pl.listPrice || pl.price) + '</b></div>' +
-        '<div class="order-row"><span>할인</span><b class="disc">' + esc(pl.discount || '') + '</b></div>' +
+        discRows +
         '<div class="order-row total"><span>총 결제 금액 <small>(부가세 포함)</small></span><b id="orderTotal">' + esc(pl.price) + '</b></div>' +
         '<p class="order-sub">' + esc(pl.note || '') + '</p>' +
       '</section>' +
@@ -3266,14 +3449,15 @@
       '</section>' +
       '<section class="card agree-card" id="agreeCard">' +
         '<div class="pay-title">결제 전 확인 · 동의</div>' +
-        '<label class="agree-row" for="chkWithdraw"><input type="checkbox" id="chkWithdraw" data-chk="agreeWithdraw"' + (ck.agreeWithdraw ? ' checked' : '') + '><span><b>[필수]</b> 디지털 콘텐츠 제공 개시(열람·음성 재생) 시 청약철회(환불)가 제한될 수 있음을 확인함 <small>전자상거래법 제17조 제2항 제5호</small></span></label>' +
+        agreeChangeHtml +
+        '<label class="agree-row" for="chkWithdraw"><input type="checkbox" id="chkWithdraw" data-chk="agreeWithdraw"' + (ck.agreeWithdraw ? ' checked' : '') + '><span><b>[필수]</b> 디지털 콘텐츠 제공 개시(열람·음성 재생) 시 청약철회(환불)가 제한될 수 있음을 확인함 <small>「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호</small></span></label>' +
         '<label class="agree-row" for="chkOrder"><input type="checkbox" id="chkOrder" data-chk="agreeOrder"' + (ck.agreeOrder ? ' checked' : '') + '><span><b>[필수]</b> 주문 내용·결제 조건·이용약관·환불 정책을 확인하고 결제에 동의함</span></label>' +
         '<div class="agree-links"><button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/refund">환불·청약철회 정책</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/business">사업자 정보</button></div>' +
       '</section>' +
       '<div class="cta-row">' +
-        '<button type="button" class="btn gold wide" id="payBtn" data-act="pay-confirm"' + (payDisabled ? ' disabled' : '') + '>결제하기 (미리보기) · ' + esc(pl.price) + '</button>' +
+        '<button type="button" class="btn gold wide" id="payBtn" data-act="pay-confirm"' + (payDisabled ? ' disabled' : '') + '>결제하기(미리보기) · ' + esc(pl.price) + '</button>' +
       '</div>' +
-      '<p class="fineprint">결제 버튼은 테스트용 해제(미리보기)로 동작해요 — 실제 결제·청구는 일어나지 않아요. 가격·할인은 ' + esc(pw.pricingStatus || '초안') + '이에요.</p>' +
+      '<p class="fineprint">결제 버튼은 테스트용 해제(미리보기)로 동작해요 — 실제 결제·청구는 일어나지 않아요.' + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : '') + '</p>' +
     '</div>';
   }
 
@@ -3332,7 +3516,7 @@
       '<h3>제6조 (결제)</h3><ul>' +
         '<li>유료 이용권의 결제는 Google Play(Android) 또는 Apple App Store(iOS)의 인앱결제 또는 운영자가 지정한 결제 수단으로 이루어집니다. 결제 수단 정보(카드번호 등)는 결제 사업자가 처리하며 운영자는 이를 수집·보관하지 않습니다.</li>' +
         '<li>가격은 부가가치세를 포함한 금액으로 표시합니다.</li>' +
-        '<li>월 구독 등 자동갱신 상품은 결제 확인 화면에 다음 결제일과 해지 방법(스토어 구독 관리 또는 앱 내 해지)을 안내합니다.</li>' +
+        '<li>월 구독 등 자동갱신 상품은 결제 확인 화면에 다음 결제일과 해지 방법(스토어 구독 관리 또는 앱 내 [설정 → 결제 · 이용권] 해지)을 안내합니다.</li>' +
         '<li>결제 오류·중복 결제의 경우 스토어 고객센터 또는 운영자 문의처로 연락해 주시면 확인 후 환불 등 필요한 조치를 합니다.</li></ul>' +
       '<h3>제7조 (청약철회 및 환불)</h3><ul>' +
         '<li>이용자는 관련 법령과 각 스토어의 환불 정책에 따라 청약철회 또는 환불을 요청할 수 있습니다. 자세한 기준은 [환불·청약철회] 탭에서 확인할 수 있습니다.</li>' +
@@ -3427,8 +3611,8 @@
       '<h3>2. 디지털 콘텐츠 개시 후 청약철회 제한</h3><p>이용권을 구매한 뒤 콘텐츠의 열람·음성 재생 등 제공을 개시한 경우에는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호에 따라 청약철회가 제한될 수 있습니다. 운영자는 결제 전에 이 사실을 고지하고 이용자의 동의를 받습니다.</p>' +
       '<h3>3. 운영자 귀책 사유</h3><p>운영자의 귀책 사유로 서비스가 제공되지 않거나 이용권을 전혀 사용하지 못한 경우 전액 환불을 요청할 수 있습니다.</p>' +
       '<h3>4. 중도 해지 기준</h3><ul>' +
-        '<li>월 구독 등 자동갱신 상품은 다음 결제일 전까지 해지하면 추가 결제가 중단되며, 이미 결제한 이용 기간의 만료일까지 이용할 수 있습니다.</li>' +
-        '<li>해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [내 학습 → 플랜]에서 해지할 수 있습니다.</li>' +
+        '<li>월 구독 등 자동갱신 상품은 다음 결제일 전날까지 해지하면 추가 결제가 중단되며, 이미 결제한 이용 기간의 만료일까지 이용할 수 있습니다.</li>' +
+        '<li>해지 방법: 앱 내 [설정 → 결제 · 이용권] 또는 [내 학습 → 플랜]의 구독 해지 버튼, 또는 Google Play/App Store 구독 관리에서 해지할 수 있습니다.</li>' +
         '<li>중도 해지 시 잔여 기간에 대한 환불은 관계 법령과 스토어 정책에 따릅니다. 1회 결제 상품은 구매 후 콘텐츠를 이용한 경우 잔여 기간 환불이 제한될 수 있습니다.</li></ul>' +
       '<h3>5. 과오납 환급</h3><p>중복 결제·결제 오류로 과오납이 발생한 경우 확인 후 결제 수단으로 환급합니다. 결제 오류·중복 결제는 스토어 고객센터 또는 운영자 문의처로 연락해 주세요.</p>' +
       '<h3>6. 환불 처리 기간·방법</h3><p>환불은 원칙적으로 결제 수단으로 이루어지며 스토어 정책에 따른 기간이 걸릴 수 있습니다. 서비스가 영구 종료되는 경우 최소 30일 전에 안내하고 잔여 기간에 비례하여 환불합니다.</p>' +
@@ -3481,6 +3665,129 @@
         '<button type="button" class="btn line wide" id="legalWithdrawBtn" data-act="open-withdraw">회원 탈퇴</button>' +
         '<p class="fineprint">' + name + ' · ' + esc(L.operator) + ' · 문의 ' + esc(L.email) + '</p>' +
       '</div>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 설정 (#/settings · ⚙️)
+  function alarmPermState() {
+    if (typeof Notification === 'undefined') return { key: 'none', label: '이 브라우저는 웹 알림을 지원하지 않아요' };
+    var p = Notification.permission;
+    if (p === 'granted') return { key: 'granted', label: '허용됨 — 브라우저/앱이 열려 있을 때 알람을 보내 드려요' };
+    if (p === 'denied') return { key: 'denied', label: '차단됨 — 주소창 왼쪽 사이트 설정에서 알림을 허용으로 바꿔 주세요' };
+    return { key: 'default', label: '아직 허용 전 — [알림 권한 허용]을 눌러 주세요' };
+  }
+  function alarmPermToast(res) {
+    if (res === 'granted') toast('알림 권한을 허용했어요 — 브라우저/앱이 열려 있을 때 알람을 보내 드려요.');
+    else if (res === 'denied') toast('알림이 차단됐어요 — 주소창 왼쪽 사이트 설정에서 알림을 허용으로 바꿔 주세요.');
+    else toast('알림 권한을 허용하지 않았어요 — 필요할 때 다시 눌러 주세요.');
+  }
+  // 학습 알람(하루 1번) — 웹에서는 앱/브라우저가 열려 있고 알림 권한이 있을 때만 실제로 뜬다
+  function checkAlarm() {
+    var st = S.settings;
+    if (!st || !st.alarmOn || !st.alarmTime) return false;
+    var parts = String(st.alarmTime).split(':');
+    var am = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    if (!isFinite(am)) return false;
+    var k = kstNow();
+    var today = todayKST();
+    if (k.hh * 60 + k.mm < am || st.alarmLastDate === today) return false;
+    st.alarmLastDate = today; saveSettings();
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        var title = (S.meta && S.meta.appName) || '부엉이 학습';
+        var body = '오늘의 무료 ' + paywallLimit() + '문제를 풀어 볼까요?';
+        try { new Notification(title, { body: body, tag: 'owl-alarm-' + today }); } catch (e) {}
+      }
+    } catch (e) {}
+    return true;
+  }
+  function viewSettings() {
+    var st = S.settings;
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    var pl = hasPlan() ? planOf(st.plan) : null;
+    var canceled = !!st.planCanceled;
+    var exp = st.planExpiresAt ? dateLabel(st.planExpiresAt) : '';
+    var isAuto = !!(pl && pl.autoRenew);
+    // ① 결제 · 이용권
+    var planHtml;
+    if (hasPlan()) {
+      planHtml = '<div class="v-row"><span>이용 중인 플랜</span><b id="setPlanName">' + esc(pl ? pl.name : st.plan) + '</b></div>' +
+        (planStartedYMD() ? '<div class="v-row"><span>시작일</span><b>' + esc(dateLabel(planStartedYMD())) + '</b></div>' : '') +
+        (exp ? '<div class="v-row"><span>' + (isAuto ? '다음 결제일' : '만료일') + '</span><b id="setPlanExpires">' + esc(exp) + '</b></div>' : '') +
+        '<div class="v-row"><span>상태</span><b id="setPlanState">' + (canceled ? '해지 예약 — ' + esc(exp) + '까지 이용' : '이용 중 · 무제한 학습') + '</b></div>' +
+        '<div class="v-actions">' +
+          '<button type="button" class="btn line grow" id="setPlansBtn" data-act="go" data-href="#/plans">플랜 보기</button>' +
+          (canceled
+            ? '<button type="button" class="btn soft grow" id="setResumeBtn" data-act="plan-resume">해지 예약 취소</button>'
+            : '<button type="button" class="btn soft grow" id="setCancelBtn" data-act="plan-cancel-open">' + (isAuto ? '구독 해지(미리보기)' : '이용권 해지(미리보기)') + '</button>') +
+        '</div>' +
+        '<p class="fineprint" id="setStoreNote">실제 출시 후에는 Google Play / App Store 구독 관리에서도 해지할 수 있어요. 지금은 미리보기라 결제·환불이 일어나지 않아요.</p>';
+    } else {
+      planHtml = '<div class="v-row"><span>이용 상태</span><b id="setPlanName">' + (planExpired() ? '이용 기간 만료(' + esc(exp) + ')' : '무료 이용 중') + '</b></div>' +
+        '<p class="v-note" id="setFreePlanNote">' + (paywallEnabled() ? '매일 무료 ' + paywallLimit() + '문제를 풀 수 있어요. 더 풀고 싶으면 플랜을 골라 주세요.' : '지금은 출시 전 무료 이용 기간이에요. 모든 문항을 자유롭게 풀 수 있어요.') + '</p>' +
+        '<div class="v-actions"><button type="button" class="btn gold grow" id="setPlansBtn" data-act="go" data-href="#/plans">플랜 보기 · 가격 확인</button></div>';
+    }
+    // ② 학습 알람
+    var ap = alarmPermState();
+    var alarmHtml = '<div class="set-row"><div class="set-label"><b>학습 알람(하루 1번)</b><span>매일 정한 시각에 오늘의 무료 문제를 알려 드려요</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.alarmOn ? 'on' : '') + '" id="alarmToggle" data-act="alarm-toggle" role="switch" aria-checked="' + (st.alarmOn ? 'true' : 'false') + '" aria-label="학습 알람"></button></div></div>' +
+      '<div class="set-row"><div class="set-label"><label for="alarmTime"><b>알람 시각</b></label><span>기본 08:00 · ' + (st.alarmOn ? '알람 켜짐' : '알람 꺼짐') + '</span></div>' +
+        '<div class="set-control alarm-time"><input type="time" id="alarmTime" class="af-input" data-allow-select value="' + esc(st.alarmTime || '08:00') + '" aria-label="알람 시각">' +
+        '<button type="button" class="btn navy sm" id="alarmSaveBtn" data-act="alarm-save">저장</button></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>알림 권한</b><span id="notifState" data-perm="' + esc(ap.key) + '">' + esc(ap.label) + '</span></div>' +
+        '<div class="set-control"><button type="button" class="btn line sm" id="notifPermBtn" data-act="notif-request">알림 권한 허용</button></div></div>' +
+      '<p class="fineprint" id="alarmHonest">웹에서는 브라우저/앱이 열려 있거나 알림 권한 허용 시 알려 드려요. 정식 앱에서는 푸시 알람으로 매일 정각에 울려요!</p>';
+    // ③ 무료 문제
+    var freeHtml = '<div class="set-row"><div class="set-label"><b>매일 무료 ' + paywallLimit() + '문제</b><span id="freeRemain">' + esc(freeRemainText()) + '</span></div>' +
+        '<div class="set-control"><span class="badge gold">매일 자정 리셋</span></div></div>' +
+      '<p class="fineprint" id="freeNote">매일 자정(00:00)에 무료 ' + paywallLimit() + '문제가 다시 열려요. 오늘 푼 문제는 오늘 ' + todayCount() + ' / ' + paywallLimit() + '문제예요.</p>';
+    // ④ 학습 환경
+    function segRate() {
+      return rateOptions().map(function (r) {
+        return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
+      }).join('');
+    }
+    function segGoal() {
+      var opts = goalOptions().slice();
+      if (opts.indexOf(st.goal) < 0) opts.push(st.goal);
+      opts.sort(function (a, b) { return a - b; });
+      return opts.map(function (n) {
+        return '<button type="button" class="' + (st.goal === n ? 'on' : '') + '" data-act="set-goal" data-v="' + n + '">' + n + '</button>';
+      }).join('');
+    }
+    var studyHtml = '<div class="set-row"><div class="set-label"><b>기본 아나운서 목소리</b><span>' + esc(fem.label) + ' · ' + esc(mal.label) + '</span></div>' +
+        '<div class="set-control"><div class="seg"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>기본 배속</b><span>문제·해설 음성에 바로 적용돼요</span></div>' +
+        '<div class="set-control"><div class="seg">' + segRate() + '</div></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>자동 낭독</b><span>문제 화면에 들어오면 아나운서 음성을 자동으로 재생해요</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.autoRead ? 'on' : '') + '" data-act="toggle-autoread" role="switch" aria-checked="' + (st.autoRead ? 'true' : 'false') + '" aria-label="자동 낭독"></button></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>자동 다음</b><span>해설이 끝나면 다음 문제로 넘어가요</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.autoNext ? 'on' : '') + '" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="자동 다음"></button></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “오 / 엑스”로 답해요</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
+      '<div class="set-row goal-row"><div class="set-label"><b>하루 목표 문제 수</b><span>' + goalMin() + '~' + goalMax() + '문제 · 홈의 오늘 목표 링에 반영돼요</span></div>' +
+        '<div class="set-control"><div class="seg goal-seg">' + segGoal() + '</div></div>' +
+        '<div class="goal-custom"><label class="af-label" for="goalCustomInput">직접 입력(' + goalMin() + '~' + goalMax() + '문제)</label>' +
+          '<div class="goal-custom-row"><input id="goalCustomInput" class="af-input" type="number" inputmode="numeric" min="' + goalMin() + '" max="' + goalMax() + '" step="1" data-allow-select value="' + st.goal + '">' +
+          '<button type="button" class="btn navy" id="goalCustomSave" data-act="goal-custom-save">저장</button></div>' +
+          '<div class="goal-preview" id="goalPreview">' + esc(goalPaceText(st.goal)) + '</div></div></div>';
+    return '<div class="screen narrow settings-screen" id="settingsScreen">' +
+      topbar({ title: '설정', sub: '결제 · 알람 · 학습 환경', gear: false }) +
+      '<section class="section" id="setPlan"><div class="section-head"><h2 class="section-title">결제 · 이용권</h2></div>' +
+        '<div class="card voucher-card" id="setPlanCard">' + planHtml + '</div></section>' +
+      '<section class="section" id="setAlarm"><div class="section-head"><h2 class="section-title">학습 알람 <small>하루 1번</small></h2></div>' +
+        '<div class="card set-card" id="alarmCard">' + alarmHtml + '</div></section>' +
+      '<section class="section" id="setFree"><div class="section-head"><h2 class="section-title">무료 문제 안내</h2></div>' +
+        '<div class="card set-card" id="freeCard">' + freeHtml + '</div></section>' +
+      '<section class="section" id="setStudy"><div class="section-head"><h2 class="section-title">학습 환경</h2></div>' +
+        '<div class="card set-card" id="studyCard">' + studyHtml + '</div></section>' +
+      '<section class="section" id="setAccount"><div class="section-head"><h2 class="section-title">계정 · 법적 고지</h2></div>' +
+        '<div class="card set-card">' +
+          '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setAccountBtn" data-act="go" data-href="#/auth">계정 · 로그인/회원가입 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
+          '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setLegalBtn" data-act="go" data-href="#/legal">법적 고지 (약관·개인정보·환불) <span class="set-chev" aria-hidden="true">›</span></button></div>' +
+          '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setWelcomeBtn" data-act="go" data-href="#/welcome">🏠 대문 다시 보기 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
+        '</div></section>' +
+      '<p class="fineprint">' + esc((S.meta && S.meta.appName) || S.meta.name) + ' · 설정은 이 기기에만 저장돼요.</p>' +
     '</div>';
   }
 
@@ -3792,7 +4099,11 @@
         '<p class="sheet-sub">하루에 풀 문제 수를 골라 주세요. 홈의 오늘 목표 링에 바로 반영돼요.</p>' +
         '<div class="sheet-opts">' + goalOptions().concat([100]).filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (n) {
           return '<button type="button" class="sheet-opt ' + (goal === n ? 'on' : '') + '" data-act="goal-pick" data-v="' + n + '">' + n + '문제<small>' + (goal === n ? '선택 중' : '') + '</small></button>';
-        }).join('') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="goal-custom"><label class="af-label" for="goalSheetInput">직접 입력(' + goalMin() + '~' + goalMax() + '문제)</label>' +
+          '<div class="goal-custom-row"><input id="goalSheetInput" class="af-input" type="number" inputmode="numeric" min="' + goalMin() + '" max="' + goalMax() + '" step="1" data-allow-select value="' + goal + '">' +
+          '<button type="button" class="btn navy" id="goalSheetSave" data-act="goal-custom-save">저장</button></div>' +
+          '<div class="goal-preview" id="goalPreview">' + esc(goalPaceText(goal)) + '</div></div>';
     } else if (k === 'listener') {
       var groups = '';
       S.meta.subjects.forEach(function (su) {
@@ -3831,6 +4142,18 @@
         '<div class="sheet-actions">' +
           '<button type="button" class="btn soft grow" data-act="close-sheet">취소</button>' +
           '<button type="button" class="btn coral grow" id="withdrawConfirmBtn" data-act="withdraw-confirm"' + (wdOk ? '' : ' disabled') + '>회원 탈퇴</button>' +
+        '</div>';
+    } else if (k === 'plancancel') {
+      var cpl = planOf(S.settings.plan) || {};
+      var cexp = S.settings.planExpiresAt ? dateLabel(S.settings.planExpiresAt) : '';
+      inner = '<div class="sheet-grip"></div><h3>구독 해지(미리보기)</h3>' +
+        '<p class="sheet-sub">' + (cpl.autoRenew
+          ? '해지하면 다음 결제가 중단되고, 이미 결제한 기간의 만료일(' + esc(cexp) + ')까지 이용할 수 있어요.'
+          : '이용권을 해지하면 ' + esc(cexp) + '까지 이용할 수 있어요. 남은 기간 환불은 환불·청약철회 정책에 따라요.') +
+        ' 지금은 미리보기라 실제 결제·환불은 일어나지 않아요.</p>' +
+        '<div class="sheet-actions">' +
+          '<button type="button" class="btn soft grow" data-act="close-sheet">유지하기</button>' +
+          '<button type="button" class="btn coral grow" id="planCancelConfirmBtn" data-act="plan-cancel-confirm">해지하기(미리보기)</button>' +
         '</div>';
     } else if (k === 'ask') {
       var ref = S.sheet.ref;
@@ -3900,6 +4223,7 @@
     else if (rt.name === 'wrong') chain = viewWrong(token);
     else if (rt.name === 'listen') chain = viewListen(token);
     else if (rt.name === 'my') chain = Promise.resolve(viewMy());
+    else if (rt.name === 'settings') chain = Promise.resolve(viewSettings());
     else if (rt.name === 'plans') chain = Promise.resolve(viewPlans());
     else if (rt.name === 'guide') chain = Promise.resolve(viewGuide());
     else if (rt.name === 'examInfo') chain = Promise.resolve(viewExamInfo());
@@ -3915,6 +4239,11 @@
       app.innerHTML = html;
       renderTabbar();
       syncAudioProgress();
+      if (S.route.name === 'auth' && S.authUi && S.authUi.focusId) {
+        var fe = document.getElementById(S.authUi.focusId);
+        S.authUi.focusId = null;
+        if (fe) { try { fe.focus(); } catch (e) {} }
+      }
       var screen = app.querySelector('.screen');
       if (screen && window.scrollY > 6) screen.classList.add('scrolled');
       if (S.route.name === 'study' || S.route.name === 'listen') requestWake(); else releaseWake();
@@ -3984,8 +4313,22 @@
       case 'resume': navigate('#/study/resume'); break;
       case 'open-goal': openSheet('goal'); break;
       case 'goal-pick': {
-        S.settings.goal = parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20);
+        S.settings.goal = clampGoal(parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20));
         saveSettings(); closeSheet(); toast('하루 목표를 ' + S.settings.goal + '문제로 바꿨어요.');
+        render();
+        break;
+      }
+      case 'goal-custom-save': {
+        var inp = (S.sheet && S.sheet.kind === 'goal') ? document.getElementById('goalSheetInput') : document.getElementById('goalCustomInput');
+        var rawGoal = inp ? String(inp.value || '').trim() : '';
+        var nGoal = parseInt(rawGoal, 10);
+        if (!/^\d+$/.test(rawGoal) || !isFinite(nGoal) || nGoal < goalMin() || nGoal > goalMax()) {
+          toast('하루 목표는 ' + goalMin() + '~' + goalMax() + ' 사이 숫자로 입력해 주세요.');
+          break;
+        }
+        S.settings.goal = nGoal; saveSettings();
+        if (S.sheet && S.sheet.kind === 'goal') closeSheet();
+        toast('하루 목표를 ' + nGoal + '문제로 바꿨어요.');
         render();
         break;
       }
@@ -4035,7 +4378,7 @@
         break;
       }
       case 'set-goal': {
-        S.settings.goal = parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20); saveSettings();
+        S.settings.goal = clampGoal(parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20)); saveSettings();
         toast('하루 목표를 ' + S.settings.goal + '문제로 바꿨어요.');
         render();
         break;
@@ -4095,31 +4438,37 @@
       case 'plan-pick': {
         var planId = el.getAttribute('data-v');
         if (!planOf(planId)) { toast('플랜을 찾을 수 없어요.'); break; }
-        S.checkout = { planId: planId, method: 'store', agreeWithdraw: false, agreeOrder: false };
+        S.checkout = { planId: planId, method: 'store', agreeWithdraw: false, agreeOrder: false, agreeChange: false };
         navigate('#/checkout/' + planId);
         break;
       }
       case 'auth-tab': {
         var emEl = document.getElementById('authEmail');
+        var pwElT = document.getElementById('authPw');
         if (emEl) S.authUi.email = emEl.value;
+        if (pwElT) S.authUi.pw = pwElT.value;
         S.authUi.tab = el.getAttribute('data-v') === 'signup' ? 'signup' : 'login';
-        S.authUi.err = '';
+        S.authUi.err = ''; S.authUi.errField = ''; S.authUi.focusId = null;
         render();
         break;
       }
       case 'auth-login': {
         var em = String((document.getElementById('authEmail') || {}).value || '').trim();
         var pw = String((document.getElementById('authPw') || {}).value || '');
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || pw.length < 4) {
-          S.authUi.err = '이메일 형식과 비밀번호(4자 이상)를 확인해 주세요.';
-          S.authUi.email = em;
+        var emOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+        var pwOk = pw.trim().length >= 4;
+        if (!emOk || !pwOk) {
+          S.authUi.err = !emOk ? '이메일 형식을 확인해 주세요. (예: example@email.com)' : '비밀번호는 공백을 뺀 4자 이상으로 입력해 주세요.';
+          S.authUi.email = em; S.authUi.pw = pw;
+          S.authUi.errField = !emOk ? 'email' : 'pw';
+          S.authUi.focusId = !emOk ? 'authEmail' : 'authPw';
           render();
           break;
         }
         S.auth = { v: 1, mode: 'member', email: em, provider: 'email', marketing: false, agreedTerms: true, agreedPrivacy: true, joinedAt: Date.now() };
         saveAuth();
-        S.authUi.err = '';
-        toast('로그인했어요 (데모 — 이 기기에만 저장돼요).');
+        resetAuthUi();
+        toast('로그인했어요(데모 — 이 기기에만 저장돼요).');
         afterAuthLand();
         break;
       }
@@ -4128,17 +4477,21 @@
         var pw2 = String((document.getElementById('authPw') || {}).value || '');
         var agT = document.getElementById('authAgreeTerms');
         var agM = document.getElementById('authAgreeMarketing');
-        if (!agT || !agT.checked) { S.authUi.err = '필수 약관에 동의해 주세요.'; render(); break; }
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em2) || pw2.length < 4) {
-          S.authUi.err = '이메일 형식과 비밀번호(4자 이상)를 확인해 주세요.';
-          S.authUi.email = em2;
+        var em2Ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em2);
+        var pw2Ok = pw2.trim().length >= 4;
+        if (!agT || !agT.checked || !em2Ok || !pw2Ok) {
+          S.authUi.errField = !agT || !agT.checked ? 'terms' : (!em2Ok ? 'email' : 'pw');
+          S.authUi.err = S.authUi.errField === 'terms' ? '필수 약관에 동의해 주세요.' : (S.authUi.errField === 'email' ? '이메일 형식을 확인해 주세요. (예: example@email.com)' : '비밀번호는 공백을 뺀 4자 이상으로 입력해 주세요.');
+          S.authUi.email = em2; S.authUi.pw = pw2;
+          S.authUi.agreeTerms = !!(agT && agT.checked);
+          S.authUi.focusId = S.authUi.errField === 'terms' ? 'authAgreeTerms' : (S.authUi.errField === 'email' ? 'authEmail' : 'authPw');
           render();
           break;
         }
         S.auth = { v: 1, mode: 'member', email: em2, provider: 'email', marketing: !!(agM && agM.checked), agreedTerms: true, agreedPrivacy: true, joinedAt: Date.now() };
         saveAuth();
-        S.authUi.err = '';
-        toast('회원가입 완료 (데모) — 실제 서버 인증은 출시 때 연결돼요.');
+        resetAuthUi();
+        toast('회원가입 완료(데모) — 실제 서버 인증은 출시 때 연결돼요.');
         afterAuthLand();
         break;
       }
@@ -4149,20 +4502,68 @@
       case 'auth-demo': {
         S.auth = { v: 1, mode: 'member', email: 'demo@example.com', provider: 'demo', marketing: false, agreedTerms: true, agreedPrivacy: true, joinedAt: Date.now() };
         saveAuth();
-        S.authUi.err = '';
+        resetAuthUi();
         toast('데모 체험 로그인 — 이 기기에만 저장돼요.');
-        render();
+        afterAuthLand();
         break;
       }
       case 'auth-guest': {
         S.auth = defaultAuth(); saveAuth();
+        resetAuthUi();
         toast('비회원으로 계속 학습할게요.');
         navigate('#/');
         break;
       }
       case 'auth-logout': {
         S.auth = defaultAuth(); saveAuth();
+        resetAuthUi();
         toast('로그아웃했어요 — 학습 기록은 이 기기에 그대로 남아 있어요.');
+        render();
+        break;
+      }
+      case 'alarm-toggle': {
+        S.settings.alarmOn = !S.settings.alarmOn; saveSettings();
+        if (S.settings.alarmOn) toast('학습 알람을 켰어요 — 매일 ' + (S.settings.alarmTime || '08:00') + '에 알려 드려요.');
+        else toast('학습 알람을 껐어요.');
+        render();
+        break;
+      }
+      case 'alarm-save': {
+        var atEl = document.getElementById('alarmToggle');
+        var atVal = document.getElementById('alarmTime');
+        var vAt = atVal ? String(atVal.value || '').trim() : '';
+        if (!/^\d{2}:\d{2}$/.test(vAt)) { toast('알람 시각을 골라 주세요.'); break; }
+        S.settings.alarmTime = vAt; saveSettings();
+        toast('학습 알람 시각을 ' + vAt + '로 저장했어요.');
+        render();
+        break;
+      }
+      case 'notif-request': {
+        if (typeof Notification === 'undefined') { toast('이 브라우저는 웹 알림을 지원하지 않아요.'); break; }
+        try {
+          var pr = Notification.requestPermission();
+          if (pr && pr.then) pr.then(function (res) { alarmPermToast(res); render(); }).catch(function () {});
+          else { alarmPermToast(Notification.permission); render(); }
+        } catch (e) { toast('알림 권한을 요청하지 못했어요.'); }
+        break;
+      }
+      case 'plan-cancel-open': {
+        if (!hasPlan()) { toast('이용 중인 플랜이 없어요.'); break; }
+        S.sheet = { kind: 'plancancel' }; renderSheet();
+        break;
+      }
+      case 'plan-cancel-confirm': {
+        if (!hasPlan()) { S.sheet = null; renderSheet(); toast('이용 중인 플랜이 없어요.'); break; }
+        S.settings.planCanceled = true; saveSettings();
+        S.sheet = null; renderSheet();
+        toast('구독을 해지했어요(미리보기) — ' + dateLabel(S.settings.planExpiresAt || '') + '까지 이용할 수 있어요.');
+        render();
+        break;
+      }
+      case 'plan-resume': {
+        if (!hasPlan()) break;
+        S.settings.planCanceled = false; saveSettings();
+        toast('해지 예약을 취소했어요 — 플랜이 그대로 이어져요.');
         render();
         break;
       }
@@ -4184,12 +4585,14 @@
       case 'pay-confirm': {
         if (!S.checkout) break;
         var ck = S.checkout;
-        if (!(ck.agreeWithdraw && ck.agreeOrder)) { toast('필수 동의에 모두 체크해 주세요.'); break; }
         var pl = planOf(ck.planId);
         if (!pl) break;
-        S.settings.plan = ck.planId;
-        S.settings.planStartedAt = Date.now();
-        saveSettings();
+        if (!(ck.agreeWithdraw && ck.agreeOrder)) { toast('필수 동의에 모두 체크해 주세요.'); break; }
+        var curPlanId = hasPlan() ? S.settings.plan : '';
+        if (curPlanId && curPlanId === pl.id) { toast('이미 이 플랜을 이용 중이에요. 다른 플랜은 플랜 화면에서 골라 주세요.'); break; }
+        if (curPlanId && curPlanId !== pl.id && !ck.agreeChange) { toast('플랜 변경 확인에 체크해 주세요.'); break; }
+        applyPlan(ck.planId);
+        S.checkout = null;
         toast('미리보기 완료 — 실제 결제는 일어나지 않았어요. 이 기기에서 ' + pl.name + ' 이용권을 테스트로 열었어요.');
         navigate('#/my');
         break;
@@ -4301,16 +4704,17 @@
     if (S.route.name === 'auth') {
       if (k === 'agreeTerms') {
         S.authUi.agreeTerms = !!t.checked;
-        var ab = document.getElementById('authSignupBtn');
-        if (ab) ab.disabled = !t.checked;
       } else if (k === 'marketing') {
         S.authUi.marketing = !!t.checked;
       }
     } else if (S.route.name === 'checkout' && S.checkout) {
       if (k === 'agreeWithdraw') S.checkout.agreeWithdraw = !!t.checked;
       if (k === 'agreeOrder') S.checkout.agreeOrder = !!t.checked;
+      if (k === 'agreeChange') S.checkout.agreeChange = !!t.checked;
       var pb = document.getElementById('payBtn');
-      if (pb) pb.disabled = !(S.checkout.agreeWithdraw && S.checkout.agreeOrder);
+      var curCkId = hasPlan() ? S.settings.plan : '';
+      var sameCk = !!curCkId && S.checkout.planId === curCkId;
+      if (pb) pb.disabled = !(S.checkout.agreeWithdraw && S.checkout.agreeOrder) || sameCk || (!!curCkId && !sameCk && !S.checkout.agreeChange);
     }
   });
 
@@ -4321,6 +4725,11 @@
     if (t.id === 'askInput' && S.sheet && S.sheet.data) S.sheet.data.text = t.value;
     if (t.id === 'fbText') S.fbUi.text = t.value;
     if (t.id === 'authEmail' && S.route.name === 'auth') S.authUi.email = t.value;
+    if (t.id === 'authPw' && S.route.name === 'auth') S.authUi.pw = t.value;
+    if (t.id === 'goalCustomInput' || t.id === 'goalSheetInput') {
+      var gpv = document.getElementById('goalPreview');
+      if (gpv) gpv.textContent = goalPaceText(t.value);
+    }
     if (t.id === 'withdrawConfirm' && S.sheet && S.sheet.kind === 'withdraw') {
       S.sheet.wdText = t.value;
       S.sheet.wdOk = t.value.trim() === '탈퇴';
@@ -4351,6 +4760,13 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && (S.route.name === 'study' || S.route.name === 'listen')) requestWake();
   });
+
+  // 무료 문제 자정 리셋 카운트다운 · 학습 알람 시각 확인 (30초마다)
+  setInterval(function () {
+    var fr = document.getElementById('freeRemain');
+    if (fr && S.settings && S.route && S.route.name === 'settings') fr.textContent = freeRemainText();
+    checkAlarm();
+  }, 30000);
 
   // ───────────────────────────────────────────────────── 부트
   function boot() {
@@ -4397,6 +4813,11 @@
       if (!S.settings.plan) S.settings.plan = 'free';
       if (typeof S.settings.autoRead !== 'boolean') S.settings.autoRead = true;
       if (typeof S.settings.autoNext !== 'boolean') S.settings.autoNext = true;
+      if (typeof S.settings.alarmOn !== 'boolean') S.settings.alarmOn = false;
+      if (!/^\d{2}:\d{2}$/.test(String(S.settings.alarmTime || ''))) S.settings.alarmTime = '08:00';
+      if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
+      if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
+      S.settings.goal = clampGoal(S.settings.goal);
       // 2026-12-24 복구: 예전 코드는 마이크 오류(not-allowed 등)가 나면 settings.voice 를 몰래 false 로 저장했다.
       // 사용자가 직접 설정에서 끈 것(voiceUserOff)이 아니면 한 번 되돌려 버튼이 다시 살아나게 한다.
       if (S.settings.voice === false && !S.settings.voiceUserOff) { S.settings.voice = true; saveSettings(); }
@@ -4456,10 +4877,14 @@
     explainHtmlFor: function (it, ok) { return explainHTML({ ok: ok !== false, msg: '', requeued: {} }, it); },
     numHi: function (s) { return numHi(s); },
     numHiCount: function (s) { return numHiCount(s); },
-    paywall: function () { return { enabled: paywallEnabled(), limit: paywallLimit(), blocked: paywallBlocked(), plan: S.settings.plan }; },
+    paywall: function () { return { enabled: paywallEnabled(), limit: paywallLimit(), blocked: paywallBlocked(), plan: S.settings.plan, hasPlan: hasPlan(), expired: planExpired(), expiresAt: S.settings.planExpiresAt || '', canceled: !!S.settings.planCanceled }; },
     setPaywall: function (on) { if (S.meta && S.meta.paywall) { S.meta.paywall.enabled = !!on; render(); } return paywallBlocked(); },
-    unlock: function (planId) { S.settings.plan = planId || 'monthly'; saveSettings(); render(); return S.settings.plan; },
-    lock: function () { S.settings.plan = 'free'; saveSettings(); render(); return S.settings.plan; },
+    unlock: function (planId) { applyPlan(planId || 'monthly'); render(); return S.settings.plan; },
+    lock: function () { S.settings.plan = 'free'; S.settings.planExpiresAt = ''; S.settings.planCanceled = false; S.settings.planStartedYMD = ''; saveSettings(); render(); return S.settings.plan; },
+    planExpiryFor: function (planId, day) { return planExpiryFor(planId, day); },
+    freeRemain: function () { return freeRemainText(); },
+    goalPace: function (v) { return goalPaceText(v); },
+    checkAlarm: function () { return checkAlarm(); },
     jumpTo: function (id) {
       var s = S.session;
       if (!s) return false;

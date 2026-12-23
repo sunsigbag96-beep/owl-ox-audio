@@ -4,8 +4,9 @@
  "order": 1,
  "name": "주택관리사보",
  "nameLong": "주택관리사보(국가전문자격)",
- "shortName": "주택관리사보OX",
- "appTitle": "주택관리사보 — 부엉이 학습",
+ "shortName": "주택관리사 OX 문제집",
+ "appTitle": "부엉이 주택관리사 기출 OX 문제집",
+ "appName": "부엉이 주택관리사 기출 OX 문제집",
  "description": "출퇴근·자투리 시간에 듣고 누르고 말로 답하는 주택관리사보 핵심 기출문제 OX·계산·단답 5과목. 아나운서 음성·3단 해설·오답노트.",
  "brand": {
   "sub": "제30회 2027 · 1차·2차 동시 합격",
@@ -33,7 +34,6 @@
   "bodyGlow": "rgba(226,168,59,.16)",
   "bodyGlow2": "rgba(15,35,66,.08)",
   "series": {
-   "badge": "1호 · 아파트 관리 시리즈",
    "concept": "아파트 관리",
    "deco": "skyline",
    "decoLabel": "아파트 스카이라인"
@@ -156,10 +156,10 @@
   "enabled": false,
   "freeDailyLimit": 5,
   "headline": "주택관리사보 학습 플랜",
-  "pricingStatus": "초안 — 출시 전 확정",
+  "pricingStatus": "출시 전에 확정될 예정",
   "provider": null,
   "checkoutBaseUrl": null,
-  "note": "매일 무료 5문제 맛보기 체험이 열려 있어요. 출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·인앱) 후 플랜이 열려요.",
+  "note": "매일 무료 5문제 맛보기 체험이 열려 있어요. 자정(00:00)에 다시 5문제가 열려요. 출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·인앱) 후 플랜이 열려요.",
   "plans": [
    {
     "id": "monthly",
@@ -168,34 +168,34 @@
     "period": "/월",
     "badge": "추천",
     "note": "모든 과목·모든 문항 무제한 · 아나운서 음성 포함",
-    "listPrice": "₩6,900",
-    "discount": "정가 대비 29% 할인 (초안)",
+    "listPrice": "₩4,900",
+    "discount": "할인 없음 (확정가)",
     "duration": "결제일로부터 1개월",
     "autoRenew": true,
-    "renewalNote": "매월 같은 날짜에 자동 결제돼요. 해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [내 학습 → 플랜]에서 다음 결제일 전에 해지할 수 있어요."
+    "renewalNote": "매월 같은 날짜에 자동 결제돼요. 해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [설정 → 결제 · 이용권]에서 다음 결제일 전날까지 해지할 수 있어요. 해지하면 이미 결제한 기간이 끝날 때까지 이용할 수 있어요."
    },
    {
     "id": "yearly",
-    "name": "연 구독",
+    "name": "1년 이용권(1회 결제)",
     "price": "₩39,000",
-    "period": "/년",
-    "badge": "2개월 무료",
-    "note": "월 구독보다 34% 절약",
+    "period": "/1년",
+    "badge": "4개월 무료",
+    "note": "월 구독 12개월분(₩58,800)보다 ₩19,800 절약 · 1회 결제 · 자동갱신 아님",
     "listPrice": "₩58,800",
-    "discount": "월 구독 12개월 대비 34% 할인 (초안)",
+    "discount": "월 구독 12개월분 대비 34% 할인",
     "duration": "결제일로부터 1년",
     "autoRenew": false
    },
    {
     "id": "exam-pass",
     "name": "합격까지",
-    "price": "₩14,900",
+    "price": "₩49,000",
     "period": "/1회",
-    "badge": "",
-    "note": "응시일까지 무제한 (최대 6개월)",
-    "listPrice": "₩29,400",
-    "discount": "월 구독 6개월 대비 49% 할인 (초안)",
-    "duration": "응시일까지 무제한 (최대 6개월)",
+    "badge": "1·2차 시험일까지",
+    "note": "2027년 1·2차 시험일까지 무제한 · 최대 10개월치 기준 · 1회 결제 · 자동갱신 아님",
+    "listPrice": "₩49,000",
+    "discount": "월 구독 10개월분(₩49,000)과 같은 금액",
+    "duration": "2027년 1·2차 시험일(2027.09.25)까지 무제한 (최대 10개월치)",
     "autoRenew": false
    }
   ]
@@ -208,18 +208,21 @@
   "quickMinutes": 5,
   "goalDefault": 20,
   "goalOptions": [
-   10,
    20,
    30,
    50,
-   100
+   80,
+   100,
+   120
   ],
   "rates": [
    1.0,
    1.2,
    1.5
   ],
-  "defaultRate": 1.0
+  "defaultRate": 1.0,
+  "goalMin": 5,
+  "goalMax": 500
  },
  "legal": {
   "operatorName": "출시 전 입력 예정",
