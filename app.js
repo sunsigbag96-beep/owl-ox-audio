@@ -1926,8 +1926,8 @@
     return '<div class="screen home">' +
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
-          brandBlockHTML() +
-          '<div class="dday-row">' + chips + gearBtnHTML('hero') + '</div>' +
+          brandBlockHTML() + gearBtnHTML('hero') +
+          '<div class="dday-row">' + chips + '</div>' +
         '</div>' +
       '</section>' +
       '<section class="card data-empty" id="dataEmpty">' +
@@ -2016,8 +2016,8 @@
     return '<div class="screen home">' +
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
-          brandBlockHTML() +
-          '<div class="dday-row">' + chips + gearBtnHTML('hero') + '</div>' +
+          brandBlockHTML() + gearBtnHTML('hero') +
+          '<div class="dday-row">' + chips + '</div>' +
         '</div>' +
         '<div class="hero-main">' +
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
