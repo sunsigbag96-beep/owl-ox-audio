@@ -1819,7 +1819,8 @@
   function owlMascotHTML() {
     var mv = mascotVariant();
     var prop = PROP_ICONS[mv.prop] ? '<span class="owl-prop" data-prop="' + esc(mv.prop) + '" title="' + esc(mv.concept || '') + '">' + PROP_ICONS[mv.prop] + '</span>' : '';
-    return '<span class="owl-mark" data-mascot="' + esc(mv.id || 'base') + '" title="' + esc(mv.label || '부엉이') + '">' + OWL_SVG + prop + '</span>';
+    var art = '<img class="owl-svg owl-img" src="icons/icon-192.png" alt="부엉이" decoding="async">';
+    return '<span class="owl-mark" data-mascot="' + esc(mv.id || 'base') + '" title="' + esc(mv.label || '부엉이') + '">' + art + prop + '</span>';
   }
   function heroDecoHTML() {
     var s = seriesInfo(), mv = mascotVariant();

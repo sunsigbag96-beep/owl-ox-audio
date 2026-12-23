@@ -324,6 +324,7 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 .series-badge .sb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); flex: 0 0 auto; }
 .owl-mark { position: relative; display: inline-flex; flex: 0 0 auto; }
 .owl-mark .owl-svg { filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .26)); }
+.owl-img { border-radius: 50%; border: 2.5px solid #E2A83B; background: #F7F6F1; object-fit: cover; display: block; }
 .owl-prop { position: absolute; right: -10px; bottom: -9px; width: 21px; height: 21px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; box-shadow: 0 3px 8px rgba(0, 0, 0, .28); border: 2px solid #fff; z-index: 1; }
 .owl-prop svg { width: 13px; height: 13px; display: block; }
 .hero::after {
@@ -337,7 +338,7 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 }
 .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; }
-.owl-svg { width: 56px; height: 56px; flex: 0 0 auto; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .25)); }
+.owl-svg { width: 64px; height: 64px; flex: 0 0 auto; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .25)); }
 .brand-name { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: #fff; }
 .brand-sub { font-size: 12px; color: rgba(233, 240, 251, .68); margin-top: 2px; letter-spacing: .01em; }
 
@@ -1524,7 +1525,7 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .wc-hero > .hero-deco { right: -6px; bottom: -4px; width: min(230px, 62%); }
 .wc-hero-in { position: relative; z-index: 1; }
 .wc-brand { display: flex; align-items: center; gap: 13px; }
-.wc-brand .owl-svg { width: 70px; height: 70px; }
+.wc-brand .owl-svg { width: 82px; height: 82px; }
 .wc-brand { gap: 14px; }
 .wc-brandtxt { min-width: 0; }
 .wc-kicker { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #1B2233; background: var(--gold-2); border-radius: 999px; padding: 3px 9px; }
@@ -1610,7 +1611,7 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 
 @media (min-width: 760px) {
   .wc-name.long { font-size: 30px; }
-  .wc-brand .owl-svg { width: 78px; height: 78px; }
+  .wc-brand .owl-svg { width: 92px; height: 92px; }
 }
 @media (max-width: 380px) {
   .wc-name.long { font-size: 19px; }
