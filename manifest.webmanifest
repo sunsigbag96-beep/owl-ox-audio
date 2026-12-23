@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "주택관리사보 — 부엉이 학습",
+  "short_name": "주택관리사보OX",
+  "description": "출퇴근·자투리 시간에 듣고 누르고 말로 답하는 주택관리사보 핵심 기출문제 OX·계산·단답 5과목. 아나운서 음성·3단 해설·오답노트.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F8FA",
+  "theme_color": "#0f2342",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

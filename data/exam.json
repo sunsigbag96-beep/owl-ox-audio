@@ -1,0 +1,1452 @@
+{
+ "schemaVersion": 1,
+ "examId": "jutaek",
+ "order": 1,
+ "name": "주택관리사보",
+ "nameLong": "주택관리사보(국가전문자격)",
+ "shortName": "주택관리사보OX",
+ "appTitle": "주택관리사보 — 부엉이 학습",
+ "description": "출퇴근·자투리 시간에 듣고 누르고 말로 답하는 주택관리사보 핵심 기출문제 OX·계산·단답 5과목. 아나운서 음성·3단 해설·오답노트.",
+ "brand": {
+  "sub": "제30회 2027 · 1차·2차 동시 합격",
+  "mascotVariant": {
+   "id": "apartment",
+   "label": "아파트 관리 부엉이",
+   "concept": "아파트 · 관리",
+   "prop": "building",
+   "deco": "skyline"
+  }
+ },
+ "theme": {
+  "themeColor": "#0f2342",
+  "backgroundColor": "#F7F8FA",
+  "primary": "#0f2342",
+  "primary2": "#17305a",
+  "primary3": "#22427a",
+  "primarySoft": "#e8eef7",
+  "accent": "#e2a83b",
+  "accent2": "#f2c56a",
+  "accentSoft": "#fbf2df",
+  "accentInk": "#8a6314",
+  "heroGlow": "rgba(226,168,59,.40)",
+  "heroGlow2": "rgba(80,120,180,.30)",
+  "bodyGlow": "rgba(226,168,59,.16)",
+  "bodyGlow2": "rgba(15,35,66,.08)",
+  "series": {
+   "badge": "1호 · 아파트 관리 시리즈",
+   "concept": "아파트 관리",
+   "deco": "skyline",
+   "decoLabel": "아파트 스카이라인"
+  }
+ },
+ "exam": {
+  "round": 30,
+  "year": 2027,
+  "lawAsOf": "문항별 표시 — 합본 2026-12-21~23 / 번들 2026-12-15·21",
+  "builtAt": "2026-12-23"
+ },
+ "rounds": [
+  {
+   "name": "1차",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "2차",
+   "subjects": [
+    3,
+    4
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단 사전공고(2026.12.22, 공고 제2026-192호) 기준",
+  "caution": "시험일·접수기간은 사전공고 기준이며, 최종 시행계획 공고 때 다시 확인해 주세요.",
+  "sessions": {
+   "1차": {
+    "examDate": "2027-06-26",
+    "examDay": "토",
+    "regStart": "2027-05-10",
+    "regEnd": "2027-05-14",
+    "regLabel": "2027.05.10(월)~05.14(금)",
+    "extraLabel": "2027.06.17(목)~06.18(금)",
+    "announceDate": "2027-07-28",
+    "announceLabel": "2027.07.28(수)",
+    "announceTitle": "합격발표",
+    "status": "preannounce"
+   },
+   "2차": {
+    "examDate": "2027-09-25",
+    "examDay": "토",
+    "regStart": "2027-08-09",
+    "regEnd": "2027-08-13",
+    "regLabel": "2027.08.09(월)~08.13(금)",
+    "extraLabel": "2027.09.16(목)~09.17(금)",
+    "announceDate": "2027-12-08",
+    "announceLabel": "2027.12.08(수)",
+    "announceTitle": "최종발표",
+    "status": "preannounce"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "공동주택관리법 시행령 제75조",
+  "rounds": {
+   "1차": {
+    "type": "절대평가",
+    "lines": [
+     "과목당 100점 만점 기준 · 매 과목 40점 이상 (과락 없음)",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "기준을 넘은 사람은 모두 합격하는 절대평가예요."
+   },
+   "2차": {
+    "type": "상대평가",
+    "lines": [
+     "매 과목 40점 이상 + 전 과목 평균 60점 이상",
+     "선발예정인원 범위 내에서 전 과목 총득점 고득점자 순으로 결정"
+    ],
+    "note": "선발예정인원·응시료는 개별 시행계획 공고 때 확정돼요. (평균 60점 이상인 사람이 선발예정인원에 못 미치면 매 과목 40점 이상자 중 고득점자 순으로 충원)"
+   }
+  }
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "jutaek",
+   "jutaekdeep",
+   "jutaekfull",
+   "jutaekfix548"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "법령·오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 주택관리사보 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "주택관리사보 학습 플랜",
+  "pricingStatus": "초안 — 출시 전 확정",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "매일 무료 5문제 맛보기 체험이 열려 있어요. 출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·인앱) 후 플랜이 열려요.",
+  "plans": [
+   {
+    "id": "monthly",
+    "name": "월 구독",
+    "price": "₩4,900",
+    "period": "/월",
+    "badge": "추천",
+    "note": "모든 과목·모든 문항 무제한 · 아나운서 음성 포함",
+    "listPrice": "₩6,900",
+    "discount": "정가 대비 29% 할인 (초안)",
+    "duration": "결제일로부터 1개월",
+    "autoRenew": true,
+    "renewalNote": "매월 같은 날짜에 자동 결제돼요. 해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [내 학습 → 플랜]에서 다음 결제일 전에 해지할 수 있어요."
+   },
+   {
+    "id": "yearly",
+    "name": "연 구독",
+    "price": "₩39,000",
+    "period": "/년",
+    "badge": "2개월 무료",
+    "note": "월 구독보다 34% 절약",
+    "listPrice": "₩58,800",
+    "discount": "월 구독 12개월 대비 34% 할인 (초안)",
+    "duration": "결제일로부터 1년",
+    "autoRenew": false
+   },
+   {
+    "id": "exam-pass",
+    "name": "합격까지",
+    "price": "₩14,900",
+    "period": "/1회",
+    "badge": "",
+    "note": "응시일까지 무제한 (최대 6개월)",
+    "listPrice": "₩29,400",
+    "discount": "월 구독 6개월 대비 49% 할인 (초안)",
+    "duration": "응시일까지 무제한 (최대 6개월)",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(Q-Net)",
+  "sourceNotice": "기출문제는 한국산업인력공단(Q-Net)에 공개된 기출문제를 보기별로 대조해 OX·계산·단답 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 6923,
+ "counts": {
+  "ox": 5367,
+  "calc": 621,
+  "short": 935
+ },
+ "withAudio": 6923,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "회계원리",
+   "round": "1차",
+   "total": 866,
+   "counts": {
+    "ox": 499,
+    "calc": 267,
+    "short": 100
+   },
+   "withAudio": 866,
+   "oxWithAudio": 499,
+   "audioComplete": true,
+   "units": [
+    {
+     "ui": 0,
+     "name": "분개·회계순환",
+     "total": 42,
+     "counts": {
+      "ox": 26,
+      "calc": 10,
+      "short": 6
+     },
+     "withAudio": 42,
+     "ox": 26,
+     "oxWithAudio": 26
+    },
+    {
+     "ui": 1,
+     "name": "결산·수정분개",
+     "total": 46,
+     "counts": {
+      "ox": 27,
+      "calc": 13,
+      "short": 6
+     },
+     "withAudio": 46,
+     "ox": 27,
+     "oxWithAudio": 27
+    },
+    {
+     "ui": 2,
+     "name": "자산",
+     "total": 101,
+     "counts": {
+      "ox": 54,
+      "calc": 40,
+      "short": 7
+     },
+     "withAudio": 101,
+     "ox": 54,
+     "oxWithAudio": 54
+    },
+    {
+     "ui": 3,
+     "name": "부채",
+     "total": 52,
+     "counts": {
+      "ox": 28,
+      "calc": 18,
+      "short": 6
+     },
+     "withAudio": 52,
+     "ox": 28,
+     "oxWithAudio": 28
+    },
+    {
+     "ui": 4,
+     "name": "자본",
+     "total": 40,
+     "counts": {
+      "ox": 20,
+      "calc": 13,
+      "short": 7
+     },
+     "withAudio": 40,
+     "ox": 20,
+     "oxWithAudio": 20
+    },
+    {
+     "ui": 5,
+     "name": "수익·비용",
+     "total": 39,
+     "counts": {
+      "ox": 14,
+      "calc": 19,
+      "short": 6
+     },
+     "withAudio": 39,
+     "ox": 14,
+     "oxWithAudio": 14
+    },
+    {
+     "ui": 6,
+     "name": "현금흐름·재무비율",
+     "total": 55,
+     "counts": {
+      "ox": 26,
+      "calc": 23,
+      "short": 6
+     },
+     "withAudio": 55,
+     "ox": 26,
+     "oxWithAudio": 26
+    },
+    {
+     "ui": 7,
+     "name": "재무제표",
+     "total": 94,
+     "counts": {
+      "ox": 76,
+      "calc": 10,
+      "short": 8
+     },
+     "withAudio": 94,
+     "ox": 76,
+     "oxWithAudio": 76
+    },
+    {
+     "ui": 8,
+     "name": "특수거래·리스·충당",
+     "total": 45,
+     "counts": {
+      "ox": 31,
+      "calc": 6,
+      "short": 8
+     },
+     "withAudio": 45,
+     "ox": 31,
+     "oxWithAudio": 31
+    },
+    {
+     "ui": 9,
+     "name": "금융자산·손상",
+     "total": 57,
+     "counts": {
+      "ox": 30,
+      "calc": 19,
+      "short": 8
+     },
+     "withAudio": 57,
+     "ox": 30,
+     "oxWithAudio": 30
+    },
+    {
+     "ui": 10,
+     "name": "자산평가·처분",
+     "total": 63,
+     "counts": {
+      "ox": 40,
+      "calc": 15,
+      "short": 8
+     },
+     "withAudio": 63,
+     "ox": 40,
+     "oxWithAudio": 40
+    },
+    {
+     "ui": 11,
+     "name": "자본조달·주당이익",
+     "total": 40,
+     "counts": {
+      "ox": 25,
+      "calc": 6,
+      "short": 9
+     },
+     "withAudio": 40,
+     "ox": 25,
+     "oxWithAudio": 25
+    },
+    {
+     "ui": 12,
+     "name": "원가회계",
+     "total": 80,
+     "counts": {
+      "ox": 27,
+      "calc": 47,
+      "short": 6
+     },
+     "withAudio": 80,
+     "ox": 27,
+     "oxWithAudio": 27
+    },
+    {
+     "ui": 13,
+     "name": "수익계약·원가",
+     "total": 72,
+     "counts": {
+      "ox": 35,
+      "calc": 28,
+      "short": 9
+     },
+     "withAudio": 72,
+     "ox": 35,
+     "oxWithAudio": 35
+    },
+    {
+     "ui": 14,
+     "name": "핵심 정리",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "ox": 40,
+     "oxWithAudio": 40
+    }
+   ],
+   "parts": [
+    {
+     "name": "1파트",
+     "label": "분개·회계순환 ~ 부채",
+     "units": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "total": 241
+    },
+    {
+     "name": "2파트",
+     "label": "자본 ~ 재무제표",
+     "units": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "total": 228
+    },
+    {
+     "name": "3파트",
+     "label": "특수거래·리스·충당 ~ 자본조달·주당이익",
+     "units": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "total": 205
+    },
+    {
+     "name": "4파트",
+     "label": "원가회계 ~ 핵심 정리",
+     "units": [
+      12,
+      13,
+      14
+     ],
+     "total": 192
+    }
+   ]
+  },
+  {
+   "si": 1,
+   "name": "공동주택시설개론",
+   "round": "1차",
+   "total": 1281,
+   "counts": {
+    "ox": 960,
+    "calc": 112,
+    "short": 209
+   },
+   "withAudio": 1281,
+   "oxWithAudio": 960,
+   "audioComplete": true,
+   "units": [
+    {
+     "ui": 0,
+     "name": "건축계획·환경",
+     "total": 57,
+     "counts": {
+      "ox": 41,
+      "calc": 7,
+      "short": 9
+     },
+     "withAudio": 57,
+     "ox": 41,
+     "oxWithAudio": 41
+    },
+    {
+     "ui": 1,
+     "name": "건축재료",
+     "total": 49,
+     "counts": {
+      "ox": 39,
+      "calc": 4,
+      "short": 6
+     },
+     "withAudio": 49,
+     "ox": 39,
+     "oxWithAudio": 39
+    },
+    {
+     "ui": 2,
+     "name": "지반·기초",
+     "total": 57,
+     "counts": {
+      "ox": 39,
+      "calc": 4,
+      "short": 14
+     },
+     "withAudio": 57,
+     "ox": 39,
+     "oxWithAudio": 39
+    },
+    {
+     "ui": 3,
+     "name": "철근콘크리트",
+     "total": 89,
+     "counts": {
+      "ox": 74,
+      "calc": 5,
+      "short": 10
+     },
+     "withAudio": 89,
+     "ox": 74,
+     "oxWithAudio": 74
+    },
+    {
+     "ui": 4,
+     "name": "조적·철골·지붕·방수",
+     "total": 127,
+     "counts": {
+      "ox": 110,
+      "calc": 3,
+      "short": 14
+     },
+     "withAudio": 127,
+     "ox": 110,
+     "oxWithAudio": 110
+    },
+    {
+     "ui": 5,
+     "name": "구조역학·하중",
+     "total": 59,
+     "counts": {
+      "ox": 41,
+      "calc": 5,
+      "short": 13
+     },
+     "withAudio": 59,
+     "ox": 41,
+     "oxWithAudio": 41
+    },
+    {
+     "ui": 6,
+     "name": "내진·구조시스템",
+     "total": 51,
+     "counts": {
+      "ox": 33,
+      "calc": 5,
+      "short": 13
+     },
+     "withAudio": 51,
+     "ox": 33,
+     "oxWithAudio": 33
+    },
+    {
+     "ui": 7,
+     "name": "건축시공·품질",
+     "total": 157,
+     "counts": {
+      "ox": 121,
+      "calc": 8,
+      "short": 28
+     },
+     "withAudio": 157,
+     "ox": 121,
+     "oxWithAudio": 121
+    },
+    {
+     "ui": 8,
+     "name": "건축적산·재료 할증률",
+     "total": 42,
+     "counts": {
+      "ox": 22,
+      "calc": 13,
+      "short": 7
+     },
+     "withAudio": 42,
+     "ox": 22,
+     "oxWithAudio": 22
+    },
+    {
+     "ui": 9,
+     "name": "급수·급탕",
+     "total": 95,
+     "counts": {
+      "ox": 71,
+      "calc": 9,
+      "short": 15
+     },
+     "withAudio": 95,
+     "ox": 71,
+     "oxWithAudio": 71
+    },
+    {
+     "ui": 10,
+     "name": "배수·통기설비",
+     "total": 77,
+     "counts": {
+      "ox": 60,
+      "calc": 4,
+      "short": 13
+     },
+     "withAudio": 77,
+     "ox": 60,
+     "oxWithAudio": 60
+    },
+    {
+     "ui": 11,
+     "name": "난방·공기조화설비",
+     "total": 88,
+     "counts": {
+      "ox": 70,
+      "calc": 9,
+      "short": 9
+     },
+     "withAudio": 88,
+     "ox": 70,
+     "oxWithAudio": 70
+    },
+    {
+     "ui": 12,
+     "name": "소방설비",
+     "total": 53,
+     "counts": {
+      "ox": 37,
+      "calc": 6,
+      "short": 10
+     },
+     "withAudio": 53,
+     "ox": 37,
+     "oxWithAudio": 37
+    },
+    {
+     "ui": 13,
+     "name": "승강기·홈네트워크",
+     "total": 65,
+     "counts": {
+      "ox": 53,
+      "calc": 3,
+      "short": 9
+     },
+     "withAudio": 65,
+     "ox": 53,
+     "oxWithAudio": 53
+    },
+    {
+     "ui": 14,
+     "name": "전기설비",
+     "total": 52,
+     "counts": {
+      "ox": 38,
+      "calc": 5,
+      "short": 9
+     },
+     "withAudio": 52,
+     "ox": 38,
+     "oxWithAudio": 38
+    },
+    {
+     "ui": 15,
+     "name": "설비유지·에너지",
+     "total": 64,
+     "counts": {
+      "ox": 40,
+      "calc": 9,
+      "short": 15
+     },
+     "withAudio": 64,
+     "ox": 40,
+     "oxWithAudio": 40
+    },
+    {
+     "ui": 16,
+     "name": "설비수치·적산",
+     "total": 59,
+     "counts": {
+      "ox": 31,
+      "calc": 13,
+      "short": 15
+     },
+     "withAudio": 59,
+     "ox": 31,
+     "oxWithAudio": 31
+    },
+    {
+     "ui": 17,
+     "name": "핵심 정리",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "ox": 40,
+     "oxWithAudio": 40
+    }
+   ],
+   "parts": [
+    {
+     "name": "1파트",
+     "label": "건축계획·환경 ~ 조적·철골·지붕·방수",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 379
+    },
+    {
+     "name": "2파트",
+     "label": "구조역학·하중 ~ 급수·급탕",
+     "units": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "total": 404
+    },
+    {
+     "name": "3파트",
+     "label": "배수·통기설비 ~ 전기설비",
+     "units": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "total": 335
+    },
+    {
+     "name": "4파트",
+     "label": "설비유지·에너지 ~ 핵심 정리",
+     "units": [
+      15,
+      16,
+      17
+     ],
+     "total": 163
+    }
+   ]
+  },
+  {
+   "si": 2,
+   "name": "민법",
+   "round": "1차",
+   "total": 2603,
+   "counts": {
+    "ox": 2415,
+    "calc": 79,
+    "short": 109
+   },
+   "withAudio": 2603,
+   "oxWithAudio": 2415,
+   "audioComplete": true,
+   "units": [
+    {
+     "ui": 0,
+     "name": "총칙·권리주체와 법인",
+     "total": 593,
+     "counts": {
+      "ox": 567,
+      "calc": 9,
+      "short": 17
+     },
+     "withAudio": 593,
+     "ox": 567,
+     "oxWithAudio": 567
+    },
+    {
+     "ui": 1,
+     "name": "법률행위·의사표시",
+     "total": 322,
+     "counts": {
+      "ox": 313,
+      "calc": 2,
+      "short": 7
+     },
+     "withAudio": 322,
+     "ox": 313,
+     "oxWithAudio": 313
+    },
+    {
+     "ui": 2,
+     "name": "대리·무효와 취소",
+     "total": 249,
+     "counts": {
+      "ox": 240,
+      "calc": 2,
+      "short": 7
+     },
+     "withAudio": 249,
+     "ox": 240,
+     "oxWithAudio": 240
+    },
+    {
+     "ui": 3,
+     "name": "조건·기한·기간·소멸시효",
+     "total": 249,
+     "counts": {
+      "ox": 218,
+      "calc": 22,
+      "short": 9
+     },
+     "withAudio": 249,
+     "ox": 218,
+     "oxWithAudio": 218
+    },
+    {
+     "ui": 4,
+     "name": "물권",
+     "total": 488,
+     "counts": {
+      "ox": 463,
+      "calc": 7,
+      "short": 18
+     },
+     "withAudio": 488,
+     "ox": 463,
+     "oxWithAudio": 463
+    },
+    {
+     "ui": 5,
+     "name": "채권총칙",
+     "total": 175,
+     "counts": {
+      "ox": 150,
+      "calc": 8,
+      "short": 17
+     },
+     "withAudio": 175,
+     "ox": 150,
+     "oxWithAudio": 150
+    },
+    {
+     "ui": 6,
+     "name": "계약·불법행위",
+     "total": 472,
+     "counts": {
+      "ox": 426,
+      "calc": 21,
+      "short": 25
+     },
+     "withAudio": 472,
+     "ox": 426,
+     "oxWithAudio": 426
+    },
+    {
+     "ui": 7,
+     "name": "친족·상속",
+     "total": 38,
+     "counts": {
+      "ox": 27,
+      "calc": 5,
+      "short": 6
+     },
+     "withAudio": 38,
+     "ox": 27,
+     "oxWithAudio": 27
+    },
+    {
+     "ui": 8,
+     "name": "민사특별법·임대차",
+     "total": 17,
+     "counts": {
+      "ox": 11,
+      "calc": 3,
+      "short": 3
+     },
+     "withAudio": 17,
+     "ox": 11,
+     "oxWithAudio": 11
+    }
+   ],
+   "parts": [
+    {
+     "name": "1파트",
+     "label": "총칙·권리주체와 법인 ~ 대리·무효와 취소",
+     "units": [
+      0,
+      1,
+      2
+     ],
+     "total": 1164
+    },
+    {
+     "name": "2파트",
+     "label": "조건·기한·기간·소멸시효 ~ 채권총칙",
+     "units": [
+      3,
+      4,
+      5
+     ],
+     "total": 912
+    },
+    {
+     "name": "3파트",
+     "label": "계약·불법행위 ~ 민사특별법·임대차",
+     "units": [
+      6,
+      7,
+      8
+     ],
+     "total": 527
+    }
+   ]
+  },
+  {
+   "si": 3,
+   "name": "주택관리관계법규",
+   "round": "2차",
+   "total": 962,
+   "counts": {
+    "ox": 668,
+    "calc": 71,
+    "short": 223
+   },
+   "withAudio": 962,
+   "oxWithAudio": 668,
+   "audioComplete": true,
+   "units": [
+    {
+     "ui": 0,
+     "name": "공동주택관리법",
+     "total": 101,
+     "counts": {
+      "ox": 73,
+      "calc": 5,
+      "short": 23
+     },
+     "withAudio": 101,
+     "ox": 73,
+     "oxWithAudio": 73
+    },
+    {
+     "ui": 1,
+     "name": "관리주체·감독",
+     "total": 52,
+     "counts": {
+      "ox": 34,
+      "calc": 6,
+      "short": 12
+     },
+     "withAudio": 52,
+     "ox": 34,
+     "oxWithAudio": 34
+    },
+    {
+     "ui": 2,
+     "name": "공동주택관리법 보충",
+     "total": 49,
+     "counts": {
+      "ox": 28,
+      "calc": 6,
+      "short": 15
+     },
+     "withAudio": 49,
+     "ox": 28,
+     "oxWithAudio": 28
+    },
+    {
+     "ui": 3,
+     "name": "주택법",
+     "total": 93,
+     "counts": {
+      "ox": 65,
+      "calc": 7,
+      "short": 21
+     },
+     "withAudio": 93,
+     "ox": 65,
+     "oxWithAudio": 65
+    },
+    {
+     "ui": 4,
+     "name": "주택공급·분양",
+     "total": 59,
+     "counts": {
+      "ox": 39,
+      "calc": 5,
+      "short": 15
+     },
+     "withAudio": 59,
+     "ox": 39,
+     "oxWithAudio": 39
+    },
+    {
+     "ui": 5,
+     "name": "민간임대주택·공공주택",
+     "total": 85,
+     "counts": {
+      "ox": 55,
+      "calc": 7,
+      "short": 23
+     },
+     "withAudio": 85,
+     "ox": 55,
+     "oxWithAudio": 55
+    },
+    {
+     "ui": 6,
+     "name": "건축법",
+     "total": 101,
+     "counts": {
+      "ox": 72,
+      "calc": 8,
+      "short": 21
+     },
+     "withAudio": 101,
+     "ox": 72,
+     "oxWithAudio": 72
+    },
+    {
+     "ui": 7,
+     "name": "건축·도시계획",
+     "total": 67,
+     "counts": {
+      "ox": 37,
+      "calc": 5,
+      "short": 25
+     },
+     "withAudio": 67,
+     "ox": 37,
+     "oxWithAudio": 37
+    },
+    {
+     "ui": 8,
+     "name": "도시정비·집합건물법",
+     "total": 73,
+     "counts": {
+      "ox": 50,
+      "calc": 6,
+      "short": 17
+     },
+     "withAudio": 73,
+     "ox": 50,
+     "oxWithAudio": 50
+    },
+    {
+     "ui": 9,
+     "name": "정비사업·기타법령",
+     "total": 50,
+     "counts": {
+      "ox": 32,
+      "calc": 5,
+      "short": 13
+     },
+     "withAudio": 50,
+     "ox": 32,
+     "oxWithAudio": 32
+    },
+    {
+     "ui": 10,
+     "name": "소방·승강기·전기·시설물안전",
+     "total": 148,
+     "counts": {
+      "ox": 119,
+      "calc": 3,
+      "short": 26
+     },
+     "withAudio": 148,
+     "ox": 119,
+     "oxWithAudio": 119
+    },
+    {
+     "ui": 11,
+     "name": "관계법규 수치",
+     "total": 44,
+     "counts": {
+      "ox": 24,
+      "calc": 8,
+      "short": 12
+     },
+     "withAudio": 44,
+     "ox": 24,
+     "oxWithAudio": 24
+    },
+    {
+     "ui": 12,
+     "name": "핵심 정리",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "ox": 40,
+     "oxWithAudio": 40
+    }
+   ],
+   "parts": [
+    {
+     "name": "1파트",
+     "label": "공동주택관리법 ~ 주택법",
+     "units": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "total": 295
+    },
+    {
+     "name": "2파트",
+     "label": "주택공급·분양 ~ 건축·도시계획",
+     "units": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "total": 312
+    },
+    {
+     "name": "3파트",
+     "label": "도시정비·집합건물법 ~ 관계법규 수치",
+     "units": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "total": 315
+    },
+    {
+     "name": "4파트",
+     "label": "핵심 정리 ~ 핵심 정리",
+     "units": [
+      12
+     ],
+     "total": 40
+    }
+   ]
+  },
+  {
+   "si": 4,
+   "name": "공동주택관리실무",
+   "round": "2차",
+   "total": 1211,
+   "counts": {
+    "ox": 825,
+    "calc": 92,
+    "short": 294
+   },
+   "withAudio": 1211,
+   "oxWithAudio": 825,
+   "audioComplete": true,
+   "units": [
+    {
+     "ui": 0,
+     "name": "관리비·회계",
+     "total": 55,
+     "counts": {
+      "ox": 35,
+      "calc": 5,
+      "short": 15
+     },
+     "withAudio": 55,
+     "ox": 35,
+     "oxWithAudio": 35
+    },
+    {
+     "ui": 1,
+     "name": "장기수선",
+     "total": 49,
+     "counts": {
+      "ox": 34,
+      "calc": 5,
+      "short": 10
+     },
+     "withAudio": 49,
+     "ox": 34,
+     "oxWithAudio": 34
+    },
+    {
+     "ui": 2,
+     "name": "하자관리",
+     "total": 55,
+     "counts": {
+      "ox": 38,
+      "calc": 5,
+      "short": 12
+     },
+     "withAudio": 55,
+     "ox": 38,
+     "oxWithAudio": 38
+    },
+    {
+     "ui": 3,
+     "name": "인사·노무",
+     "total": 88,
+     "counts": {
+      "ox": 62,
+      "calc": 8,
+      "short": 18
+     },
+     "withAudio": 88,
+     "ox": 62,
+     "oxWithAudio": 62
+    },
+    {
+     "ui": 4,
+     "name": "입주자대표·선거",
+     "total": 72,
+     "counts": {
+      "ox": 54,
+      "calc": 5,
+      "short": 13
+     },
+     "withAudio": 72,
+     "ox": 54,
+     "oxWithAudio": 54
+    },
+    {
+     "ui": 5,
+     "name": "안전·방재",
+     "total": 73,
+     "counts": {
+      "ox": 44,
+      "calc": 4,
+      "short": 25
+     },
+     "withAudio": 73,
+     "ox": 44,
+     "oxWithAudio": 44
+    },
+    {
+     "ui": 6,
+     "name": "환경·시설관리",
+     "total": 146,
+     "counts": {
+      "ox": 94,
+      "calc": 12,
+      "short": 40
+     },
+     "withAudio": 146,
+     "ox": 94,
+     "oxWithAudio": 94
+    },
+    {
+     "ui": 7,
+     "name": "시설안전·민원",
+     "total": 151,
+     "counts": {
+      "ox": 95,
+      "calc": 7,
+      "short": 49
+     },
+     "withAudio": 151,
+     "ox": 95,
+     "oxWithAudio": 95
+    },
+    {
+     "ui": 8,
+     "name": "사무·대외업무",
+     "total": 86,
+     "counts": {
+      "ox": 59,
+      "calc": 10,
+      "short": 17
+     },
+     "withAudio": 86,
+     "ox": 59,
+     "oxWithAudio": 59
+    },
+    {
+     "ui": 9,
+     "name": "관리실무사례",
+     "total": 80,
+     "counts": {
+      "ox": 51,
+      "calc": 7,
+      "short": 22
+     },
+     "withAudio": 80,
+     "ox": 51,
+     "oxWithAudio": 51
+    },
+    {
+     "ui": 10,
+     "name": "회계감사·계약",
+     "total": 45,
+     "counts": {
+      "ox": 27,
+      "calc": 5,
+      "short": 13
+     },
+     "withAudio": 45,
+     "ox": 27,
+     "oxWithAudio": 27
+    },
+    {
+     "ui": 11,
+     "name": "관리비부과·징수",
+     "total": 66,
+     "counts": {
+      "ox": 39,
+      "calc": 11,
+      "short": 16
+     },
+     "withAudio": 66,
+     "ox": 39,
+     "oxWithAudio": 39
+    },
+    {
+     "ui": 12,
+     "name": "장기수선공사·감독",
+     "total": 49,
+     "counts": {
+      "ox": 29,
+      "calc": 5,
+      "short": 15
+     },
+     "withAudio": 49,
+     "ox": 29,
+     "oxWithAudio": 29
+    },
+    {
+     "ui": 13,
+     "name": "관리비·회계·장기수선",
+     "total": 62,
+     "counts": {
+      "ox": 55,
+      "calc": 0,
+      "short": 7
+     },
+     "withAudio": 62,
+     "ox": 55,
+     "oxWithAudio": 55
+    },
+    {
+     "ui": 14,
+     "name": "인사·노무·시설안전",
+     "total": 134,
+     "counts": {
+      "ox": 109,
+      "calc": 3,
+      "short": 22
+     },
+     "withAudio": 134,
+     "ox": 109,
+     "oxWithAudio": 109
+    }
+   ],
+   "parts": [
+    {
+     "name": "1파트",
+     "label": "관리비·회계 ~ 인사·노무",
+     "units": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "total": 247
+    },
+    {
+     "name": "2파트",
+     "label": "입주자대표·선거 ~ 시설안전·민원",
+     "units": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "total": 442
+    },
+    {
+     "name": "3파트",
+     "label": "사무·대외업무 ~ 관리비부과·징수",
+     "units": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "total": 277
+    },
+    {
+     "name": "4파트",
+     "label": "장기수선공사·감독 ~ 인사·노무·시설안전",
+     "units": [
+      12,
+      13,
+      14
+     ],
+     "total": 245
+    }
+   ]
+  }
+ ]
+}

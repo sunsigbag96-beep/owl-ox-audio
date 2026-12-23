@@ -1,0 +1,416 @@
+{
+ "schemaVersion": 1,
+ "examId": "jutaek",
+ "generatedAt": "2026-12-23T20:11:02+09:00",
+ "groups": [
+  {
+   "id": "audit-opinions",
+   "title": "감사의견 4종 한눈에",
+   "subtitle": "적정의견 + 변형의견(한정·부적정·의견거절)",
+   "basis": "회계감사기준 감사의견의 유형·변형된 감사의견 (2026-12-22 기준)",
+   "cells": [
+    {
+     "key": "적정",
+     "label": "적정의견",
+     "body": "재무제표가 중요성 관점에서 기준에 따라 작성됐다는 의견",
+     "src": "jutaek-hoegye-27choice-ox-004"
+    },
+    {
+     "key": "한정",
+     "label": "한정의견",
+     "body": "중요하지만 전반적이지 않은 왜곡표시에 대해서는 한정의견을 표명합니다.",
+     "src": "jutaek-acct-20th-ox-001"
+    },
+    {
+     "key": "부적정",
+     "label": "부적정의견",
+     "body": "중요하고 전반적인 왜곡표시는 부적정의견의 근거가 됩니다.",
+     "src": "jutaek-acct-29th-ox-004"
+    },
+    {
+     "key": "거절",
+     "label": "의견거절",
+     "body": "충분하고 적합한 감사증거를 입수할 수 없고 그 영향이 중요하고 전반적일 수 있으면 의견거절을 표명합니다.",
+     "src": "jutaek-acct-20th-ox-001"
+    }
+   ]
+  },
+  {
+   "id": "steel-grades",
+   "title": "철근·강재 기호 한눈에",
+   "subtitle": "SD·SR·SS·SM·SN",
+   "basis": "KS D 3504 철근 표시 · KS D 3515 용접구조용 압연강재 · KS D 3503 일반구조용 압연강재",
+   "cells": [
+    {
+     "key": "SD",
+     "label": "SD (이형철근)",
+     "body": "항복강도 300MPa인 이형철근은 SD300으로 표시하고, SR은 원형철근의 표시입니다.",
+     "src": "jutaek-facility-20th-ox-086"
+    },
+    {
+     "key": "SR",
+     "label": "SR (원형철근)",
+     "body": "SR은 원형철근의 표시입니다.",
+     "src": "jutaek-facility-20th-ox-086"
+    },
+    {
+     "key": "SS",
+     "label": "SS (일반구조용)",
+     "body": "일반구조용 압연강재의 기호는 SS이고 용접구조용은 SM, 건축구조용은 SN과 구분합니다.",
+     "src": "jutaek-facility-14th-short-003"
+    },
+    {
+     "key": "SM",
+     "label": "SM (용접구조용)",
+     "body": "SM은 용접구조용 압연강재(KS D 3515)이고 숫자는 판두께 16mm 이하 기준 항복강도를 뜻합니다.",
+     "src": "jutaek-facility-29th-short-048"
+    },
+    {
+     "key": "SN",
+     "label": "SN (건축구조용)",
+     "body": "용접구조용은 SM, 건축구조용은 SN과 구분합니다.",
+     "src": "jutaek-facility-14th-short-003"
+    }
+   ]
+  },
+  {
+   "id": "material-add-rate",
+   "title": "재료 할증률 한눈에",
+   "subtitle": "건설공사 표준품셈 1-3-1 재료의 할증",
+   "basis": "건설공사 표준품셈 1-3-1 재료의 할증 (기존 문항·해설 발췌)",
+   "cells": [
+    {
+     "key": "유리",
+     "label": "유리",
+     "body": "유리 할증률은 1%로 가장 작은 편입니다.",
+     "src": "jutaek-facility-estimate-short-001"
+    },
+    {
+     "key": "단열재",
+     "label": "단열재",
+     "body": "단열재 할증률은 10%입니다.",
+     "src": "jutaek-facility-estimate-short-002"
+    },
+    {
+     "key": "벽돌",
+     "label": "시멘트벽돌·붉은벽돌",
+     "body": "시멘트벽돌은 5%, 붉은벽돌은 3%입니다.",
+     "src": "jutaek-facility-estimate-short-006"
+    },
+    {
+     "key": "강재류",
+     "label": "이형철근·고장력볼트·봉강",
+     "body": "이형철근과 고장력볼트는 3%, 봉강은 5%로 할증률이 서로 다릅니다.",
+     "src": "jutaek-facility-estimate-ox-004"
+    },
+    {
+     "key": "기와블록",
+     "label": "기와·타일·콘크리트블록",
+     "body": "기와의 재료 할증률은 5%로, 도기질·자기질타일 3%, 콘크리트블록 4%",
+     "src": "jutaek-facility-29choice-ox-038"
+    },
+    {
+     "key": "합판",
+     "label": "일반합판",
+     "body": "일반합판의 재료 할증률은 3% 이내",
+     "src": "jutaek-facility-28choice-ox-029"
+    }
+   ]
+  }
+ ],
+ "items": {
+  "jutaek-acct-29th-ox-005": {
+   "g": 0,
+   "cur": 3,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-acct-20th-ox-001": {
+   "g": 0,
+   "cur": 1,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-acct-29th-ox-004": {
+   "g": 0,
+   "cur": -1,
+   "q": [
+    0,
+    2
+   ]
+  },
+  "jutaek-acct-29choice-ox-006": {
+   "g": 0,
+   "cur": 1,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-acct-29choice-ox-007": {
+   "g": 0,
+   "cur": -1,
+   "q": [
+    0
+   ]
+  },
+  "jutaek-hoegye-27choice-ox-004": {
+   "g": 0,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "jutaek-hoegye-26choice-ox-001": {
+   "g": 0,
+   "cur": -1,
+   "q": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "jutaek-acct-14choice-ox-001": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "jutaek-siseol-20choice-ox-001": {
+   "g": 1,
+   "cur": -1,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-facil-23th-ox-046": {
+   "g": 1,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "jutaek-facility-26th-ox-043": {
+   "g": 1,
+   "cur": -1,
+   "q": []
+  },
+  "jutaek-facility-28th-short-046": {
+   "g": 1,
+   "cur": -1,
+   "q": []
+  },
+  "jutaek-facility-28th-short-049": {
+   "g": 1,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-29th-short-048": {
+   "g": 1,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-29choice-ox-016": {
+   "g": 1,
+   "cur": -1,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-15th-ox-011": {
+   "g": 2,
+   "cur": -1,
+   "q": []
+  },
+  "jutaek-facility-18th-ox-013": {
+   "g": 2,
+   "cur": -1,
+   "q": []
+  },
+  "jutaek-facility-20th-ox-086": {
+   "g": 1,
+   "cur": 0,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-facility-27th-ox-053": {
+   "g": 1,
+   "cur": -1,
+   "q": []
+  },
+  "jutaek-facility-estimate-ox-001": {
+   "g": 2,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "jutaek-facility-estimate-ox-002": {
+   "g": 2,
+   "cur": 1,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-facility-estimate-ox-003": {
+   "g": 2,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "jutaek-facility-estimate-ox-004": {
+   "g": 2,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-estimate-calc-001": {
+   "g": 2,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "jutaek-facility-estimate-calc-002": {
+   "g": 2,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "jutaek-facility-estimate-calc-004": {
+   "g": 2,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "jutaek-facility-estimate-calc-005": {
+   "g": 2,
+   "cur": -1,
+   "q": [
+    1,
+    3
+   ]
+  },
+  "jutaek-facility-14th-short-003": {
+   "g": 1,
+   "cur": -1,
+   "q": [
+    2
+   ]
+  },
+  "jutaek-facility-estimate-short-001": {
+   "g": 2,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "jutaek-facility-estimate-short-002": {
+   "g": 2,
+   "cur": 1,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-facility-estimate-short-005": {
+   "g": 2,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-estimate-short-006": {
+   "g": 2,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "jutaek-facility-29choice-ox-038": {
+   "g": 2,
+   "cur": 4,
+   "q": [
+    0,
+    4
+   ]
+  },
+  "jutaek-facility-28choice-ox-029": {
+   "g": 2,
+   "cur": 5,
+   "q": [
+    5
+   ]
+  },
+  "jutaek-facility-equip-estimate-deep-ox-001": {
+   "g": 2,
+   "cur": -1,
+   "q": [
+    0,
+    1
+   ]
+  },
+  "jutaek-facility-equip-estimate-deep-ox-020": {
+   "g": 2,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-equip-estimate-deep-calc-001": {
+   "g": 2,
+   "cur": -1,
+   "q": [
+    0,
+    1
+   ]
+  },
+  "jutaek-facility-equip-estimate-deep-calc-005": {
+   "g": 2,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  }
+ },
+ "stats": {
+  "examId": "jutaek",
+  "totalItems": 6923,
+  "matchedItems": 38,
+  "matchedPct": 0.55,
+  "byGroup": [
+   {
+    "id": "audit-opinions",
+    "title": "감사의견 4종 한눈에",
+    "cells": 4,
+    "matched": 8,
+    "curAssigned": 4
+   },
+   {
+    "id": "steel-grades",
+    "title": "철근·강재 기호 한눈에",
+    "cells": 5,
+    "matched": 10,
+    "curAssigned": 4
+   },
+   {
+    "id": "material-add-rate",
+    "title": "재료 할증률 한눈에",
+    "cells": 6,
+    "matched": 20,
+    "curAssigned": 15
+   }
+  ],
+  "conflicts": [],
+  "generatedAt": "2026-12-23T20:11:02+09:00"
+ }
+}

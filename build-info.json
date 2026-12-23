@@ -1,0 +1,73 @@
+{
+ "examId": "jutaek",
+ "order": 1,
+ "name": "주택관리사보",
+ "builtAt": "2026-12-24T00:00:33+09:00",
+ "buildHash": "8254912b",
+ "cacheName": "owl-frame-jutaek-8254912b",
+ "total": 6923,
+ "counts": {
+  "ox": 5367,
+  "calc": 621,
+  "short": 935
+ },
+ "withAudio": 6923,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "회계원리",
+   "round": "1차",
+   "total": 866,
+   "withAudio": 866,
+   "units": 15
+  },
+  {
+   "si": 1,
+   "name": "공동주택시설개론",
+   "round": "1차",
+   "total": 1281,
+   "withAudio": 1281,
+   "units": 18
+  },
+  {
+   "si": 2,
+   "name": "민법",
+   "round": "1차",
+   "total": 2603,
+   "withAudio": 2603,
+   "units": 9
+  },
+  {
+   "si": 3,
+   "name": "주택관리관계법규",
+   "round": "2차",
+   "total": 962,
+   "withAudio": 962,
+   "units": 13
+  },
+  {
+   "si": 4,
+   "name": "공동주택관리실무",
+   "round": "2차",
+   "total": 1211,
+   "withAudio": 1211,
+   "units": 15
+  }
+ ],
+ "units": 70,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jutaek/merged/s0.json": "cd522467d925db5203f93770dfdad9dd8e70556da6b780a04b30f15974f01ff7",
+  "exams/jutaek/merged/s1.json": "5b654522c554b5604ed565def4224d95737a18278427ceaf85408f60c2f1b8ca",
+  "exams/jutaek/merged/s2.json": "b2b1070299d234e36a7760f10835e4f6bda91b36c1c6a83bc0a68d3fded3fb19",
+  "exams/jutaek/merged/s3.json": "c7af0b05f9a4d65e63494aa4c431535dad3996a188efa20b6758b821f29c646c",
+  "exams/jutaek/merged/s4.json": "3b0d2e70c3bf79e12dab50cf4f3d24152e08af9a2c1ac8093201fa43760fe3ad",
+  "audio_index": "20b462f63db01e04cc1288568f6ed966edcbda5e4b243fb6cf4710941d0550e4",
+  "catalog": "7c88fcf2a016ddef1ef57b9766491c0881b574fe18e0f6d1ac6a81ae48622791"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 12349543,
+ "distMB": 11.78
+}
