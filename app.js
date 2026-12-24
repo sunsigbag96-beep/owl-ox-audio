@@ -164,7 +164,7 @@
   function defaultSettings() {
     return {
       gender: 'female', rate: featInt('defaultRate', 1.0), goal: featInt('goalDefault', 20),
-      voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, listenSi: null, listenUi: null, plan: 'free',
+      voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free',
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
     };
   }
@@ -544,15 +544,39 @@
   // 자동 낭독(문제 화면 진입·다음 문제 이동 시 아나운서 음성을 자동 재생) 상태
   var autoReadState = { key: null, blocked: false, unlocked: false };
   // 자동 다음(해설 낭독 끝 → 다음 문제 자동 이동) 상태
-  var autoNextState = { timer: null, dueAt: 0, explainDone: false };
+  var autoNextState = { timer: null, dueAt: 0, explainDone: false, skipped: false };
   var AUTO_NEXT_DELAY = 1600;
+  var AUTO_NEXT_SKIP_DELAY = 1000;
+  // 해설 듣기 3단 옵션 — always: 항상 듣기(기본) · wrong: 틀릴 때만 · skip: 생략
+  var EXPLAIN_MODE_LABEL = { always: '항상 듣기', wrong: '틀릴 때만', skip: '생략' };
+  function explainReadMode() {
+    var m = S.settings && S.settings.explainReadMode;
+    return (m === 'wrong' || m === 'skip') ? m : 'always';
+  }
 
   function clearAutoNext() {
     if (autoNextState.timer) { clearTimeout(autoNextState.timer); autoNextState.timer = null; }
     autoNextState.dueAt = 0;
+    autoNextState.skipped = false;
   }
-  function resetExplainState() { clearAutoNext(); autoNextState.explainDone = false; }
+  function resetExplainState() { clearAutoNext(); autoNextState.explainDone = false; autoNextState.skipped = false; }
   function autoNextOn() { return !!S.settings.autoRead && !!S.settings.autoNext; }
+  // 자동 다음 예약 — 해설이 끝났을 때(1600ms) 또는 해설을 생략했을 때(1000ms) 다음 문제로 이동
+  function scheduleAutoNext(s, delay, skipped) {
+    if (!autoNextOn() || !s || S.session !== s || S.route.name !== 'study' || !s.answered) return false;
+    clearAutoNext();
+    autoNextState.skipped = !!skipped;
+    autoNextState.dueAt = Date.now() + delay;
+    autoNextState.timer = setTimeout(function () {
+      autoNextState.timer = null;
+      autoNextState.dueAt = 0;
+      autoNextState.skipped = false;
+      if (S.session !== s || S.route.name !== 'study') return;
+      if (!autoNextOn() || !s.answered) { render(); return; }
+      nextQuestion();
+    }, delay);
+    return true;
+  }
 
   function autoReadHintText(on) {
     if (!on) return '자동 낭독을 끄면 다음 문제부터 자동으로 읽지 않아요';
@@ -1650,10 +1674,24 @@
     afterAnswer(s);
   }
   // 정답 공개 직후 — autoRead ON 이면 해설(e)을 자동 재생하고, 해설이 끝나면(자동 다음 ON) 다음 문제로 자동 이동
+  // explainReadMode 가 'wrong'(틀릴 때만)이면 맞혔을 때, 'skip'(생략)이면 맞든 틀리든 해설 음성을 건너뛴다.
   function afterAnswer(s) {
     if (!s || !s.answered || S.session !== s || !s.queue.length) { render(); return; }
     var it = s.queue[0].it;
-    if (S.route.name === 'study' && S.settings.autoRead && audioInfo(it) && !S.playingKind) { autoPlayExplain(s, it); return; }
+    var mode = explainReadMode();
+    var skipExplain = (mode === 'skip') || (mode === 'wrong' && s.ok);
+    if (S.route.name === 'study' && S.settings.autoRead && audioInfo(it) && !S.playingKind) {
+      if (!skipExplain) { autoPlayExplain(s, it); return; }
+      S.voiceMsg = '';
+      S.playingKind = null;
+      if (!scheduleAutoNext(s, AUTO_NEXT_SKIP_DELAY, true)) {
+        autoNextState.explainDone = true;
+        autoNextState.skipped = true;
+      }
+      toast(s.ok ? '정답! 해설 생략' : '해설 생략');
+      render();
+      return;
+    }
     render();
   }
   function autoPlayExplain(s, it) {
@@ -1675,15 +1713,7 @@
     autoNextState.explainDone = true;
     if (S.voiceMsg && S.voiceMsg.indexOf('이미 답했어요') === 0) S.voiceMsg = '';
     if (autoNextOn() && S.session === s && S.route.name === 'study' && s.answered) {
-      clearAutoNext();
-      autoNextState.dueAt = Date.now() + AUTO_NEXT_DELAY;
-      autoNextState.timer = setTimeout(function () {
-        autoNextState.timer = null;
-        autoNextState.dueAt = 0;
-        if (S.session !== s || S.route.name !== 'study') return;
-        if (!autoNextOn() || !s.answered) { render(); return; }
-        nextQuestion();
-      }, AUTO_NEXT_DELAY);
+      scheduleAutoNext(s, AUTO_NEXT_DELAY, false);
       render();
       return;
     }
@@ -2395,6 +2425,19 @@
     return { on: true, text: '🎤 음성답하기 켜짐 — “오” 또는 “엑스”로 답해요' };
   }
 
+  function explainModeSegHTML(full) {
+    var cur = explainReadMode();
+    var opts = [
+      ['always', full ? '항상 듣기' : '항상', '맞든 틀리든 해설을 자동으로 들어요'],
+      ['wrong', '틀릴 때만', '맞힌 문제는 해설을 건너뛰고, 틀린 문제만 해설을 자동으로 들어요'],
+      ['skip', '생략', '해설 음성을 자동으로 듣지 않아요 — [📖 해설] 버튼으로 언제든 들을 수 있어요'],
+    ];
+    return opts.map(function (o) {
+      var on = cur === o[0];
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-explain-mode" data-v="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + o[2] + '">' + o[1] + '</button>';
+    }).join('');
+  }
+
   function audioBarHTML(s, it) {
     var has = !!audioInfo(it);
     var st = S.settings;
@@ -2406,8 +2449,8 @@
     else if (!has) { status = '🎧 이 문항은 아나운서 음성 준비 중 — 화면으로 읽고 답해 주세요'; }
     else if (playing === 'q') { status = '🔊 문제를 읽는 중…'; statusCls = ' live'; }
     else if (playing === 'e') { status = '📖 해설을 읽는 중…'; statusCls = ' live'; }
-    else if (autoNextState.dueAt) { status = '⏭ 해설이 끝났어요 — 곧 다음 문제로 넘어가요…'; statusCls = ' live'; }
-    else if (s.answered && autoNextState.explainDone) { status = '📖 해설을 다 읽었어요 — [다음 문제 →] 를 눌러 주세요'; statusCls = ' live'; }
+    else if (autoNextState.dueAt) { status = (autoNextState.skipped ? '⏭ 해설 생략 — 곧 다음 문제로 넘어가요…' : '⏭ 해설이 끝났어요 — 곧 다음 문제로 넘어가요…'); statusCls = ' live'; }
+    else if (s.answered && autoNextState.explainDone) { status = (autoNextState.skipped ? '📖 해설을 생략했어요 — [📖 해설] 버튼으로 듣거나 [다음 문제 →] 를 눌러 주세요' : '📖 해설을 다 읽었어요 — [다음 문제 →] 를 눌러 주세요'); statusCls = ' live'; }
     else { status = '🎧 아나운서 음성 · ' + voiceName; }
     var fem = audioDisplay('female'), mal = audioDisplay('male');
     var rateBtns = rateOptions().map(function (r) {
@@ -2429,6 +2472,10 @@
         '<button type="button" class="ab-btn autoread' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" aria-pressed="' + (st.autoRead ? 'true' : 'false') + '" title="문제 화면에 들어오거나 다음 문제로 넘어갈 때 아나운서 음성을 자동으로 읽어 드려요">' + (st.autoRead ? '🔊 자동 낭독 ON' : '🔇 자동 낭독 OFF') + '</button>' +
         '<button type="button" class="ab-btn autoread' + (st.autoNext ? ' on' : '') + '" id="autoNextChip" data-act="toggle-autonext" aria-pressed="' + (st.autoNext ? 'true' : 'false') + '" title="해설을 끝까지 들으면 다음 문제로 자동으로 넘어가요">' + (st.autoNext ? '⏭ 자동 다음 ON' : '⏭ 자동 다음 OFF') + '</button>' +
         '<span class="ar-note" id="autoReadHint">' + esc(autoReadHintText(!!st.autoRead)) + '</span>' +
+      '</div>' +
+      '<div class="ab-explain" id="abExplainMode">' +
+        '<span class="ab-explain-label">해설 듣기</span>' +
+        '<div class="seg small ab-explain-seg" role="group" aria-label="해설 듣기 모드">' + explainModeSegHTML() + '</div>' +
       '</div>' +
       '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
       '<div class="ab-tip' + (!st.voice || V.gestureNeeded ? ' need' : '') + '" id="voiceTip">' + esc(voiceTipText()) + '</div>' +
@@ -2852,7 +2899,10 @@
     var hasMore = s.queue.length > 1;
     var barHtml;
     if (s.answered) {
-      barHtml = '<button type="button" class="nextbtn" data-act="next">' + (hasMore ? '다음 문제 →' : '학습 결과 보기 →') + '</button>';
+      barHtml = '<div class="nextrow" id="nextrow">' +
+        '<button type="button" class="askbtn askchip" id="studyAskChip" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문</button>' +
+        '<button type="button" class="nextbtn" data-act="next">' + (hasMore ? '다음 문제 →' : '학습 결과 보기 →') + '</button>' +
+      '</div>';
     } else {
       barHtml = '<div class="study-hints" id="studyHints">' + studyHintsHTML(s, it) + '</div>' + studyControlsHTML(s, it);
     }
@@ -2865,7 +2915,7 @@
       '<div class="study-body">' +
         '<section class="qcard" id="qcard">' +
           '<div class="qmeta">' + questionMetaChips(it) +
-            '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>' +
+            (s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>') +
           '</div>' +
           given +
           '<p class="qtext">' + esc(cleanUI(it.q)) + '</p>' +
@@ -3877,6 +3927,8 @@
         '<div class="set-control"><button type="button" class="toggle ' + (st.autoRead ? 'on' : '') + '" data-act="toggle-autoread" role="switch" aria-checked="' + (st.autoRead ? 'true' : 'false') + '" aria-label="자동 낭독"></button></div></div>' +
       '<div class="set-row"><div class="set-label"><b>자동 다음</b><span>해설이 끝나면 다음 문제로 넘어가요</span></div>' +
         '<div class="set-control"><button type="button" class="toggle ' + (st.autoNext ? 'on' : '') + '" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="자동 다음"></button></div></div>' +
+      '<div class="set-row" id="setExplainModeRow"><div class="set-label"><b>해설 듣기</b><span>해설 음성을 언제 자동으로 들을지 골라요 · 화면 해설 카드는 그대로 보여요</span></div>' +
+        '<div class="set-control"><div class="seg explain-seg" id="setExplainSeg" role="group" aria-label="해설 듣기">' + explainModeSegHTML(true) + '</div></div></div>' +
       '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “오 / 엑스”로 답해요</span></div>' +
         '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
       '<div class="set-row goal-row"><div class="set-label"><b>하루 목표 문제 수</b><span>' + goalMin() + '~' + goalMax() + '문제 · 홈의 오늘 목표 링에 반영돼요</span></div>' +
@@ -4402,6 +4454,18 @@
           autoReadState.key = null;
           toast('자동 낭독을 켰어요 — 문제 화면에 들어오면 자동으로 읽어 드려요.');
         }
+        render();
+        break;
+      }
+      case 'set-explain-mode': {
+        var em = el.getAttribute('data-v');
+        if (!EXPLAIN_MODE_LABEL[em] || explainReadMode() === em) break;
+        S.settings.explainReadMode = em;
+        saveSettings();
+        if (S.route.name === 'study' && s && s.answered && S.playingKind === 'e' && (em === 'skip' || (em === 'wrong' && s.ok))) {
+          stopAudio(); S.playingKind = null; resetExplainState();
+        }
+        toast('해설 듣기 — ' + EXPLAIN_MODE_LABEL[em]);
         render();
         break;
       }
@@ -4941,6 +5005,7 @@
       if (!S.settings.plan) S.settings.plan = 'free';
       if (typeof S.settings.autoRead !== 'boolean') S.settings.autoRead = true;
       if (typeof S.settings.autoNext !== 'boolean') S.settings.autoNext = true;
+      if (!EXPLAIN_MODE_LABEL[S.settings.explainReadMode]) S.settings.explainReadMode = 'always';
       if (typeof S.settings.alarmOn !== 'boolean') S.settings.alarmOn = false;
       if (!/^\d{2}:\d{2}$/.test(String(S.settings.alarmTime || ''))) S.settings.alarmTime = '08:00';
       if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
@@ -4985,7 +5050,8 @@
     demo: function () { return { active: demoMode(), entry: _demoEntry, sessionKey: DEMO_SESSION_KEY, prefix: DEMO_LS_PREFIX, bar: !!document.getElementById('demoBar'), keys: { progress: LS.progress, settings: LS.settings, auth: LS.auth, trial: LS.trial, welcome: LS.welcome } }; },
     demoReset: function () { resetDemoState(); return true; },
     autoRead: function () { return { on: !!(S.settings && S.settings.autoRead), key: autoReadState.key, blocked: !!autoReadState.blocked, unlocked: !!autoReadState.unlocked }; },
-    autoNext: function () { return { on: !!(S.settings && S.settings.autoNext), pending: !!autoNextState.timer, dueAt: autoNextState.dueAt, explainDone: !!autoNextState.explainDone }; },
+    autoNext: function () { return { on: !!(S.settings && S.settings.autoNext), pending: !!autoNextState.timer, dueAt: autoNextState.dueAt, explainDone: !!autoNextState.explainDone, skipped: !!autoNextState.skipped }; },
+    explainMode: function () { return explainReadMode(); },
     auth: function () { return S.auth; },
     checkout: function () { return S.checkout; },
     trial: function () { return S.trial; },
