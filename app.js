@@ -3651,11 +3651,12 @@
       '<div class="social-title">간편 로그인</div>' +
       '<div class="social-row">' +
         '<button type="button" class="social-btn kakao" id="socialKakao" data-act="auth-social" data-v="kakao">카카오로 시작하기</button>' +
+        '<button type="button" class="social-btn naver" id="socialNaver" data-act="auth-social" data-v="naver">네이버로 시작하기</button>' +
         '<button type="button" class="social-btn google" id="socialGoogle" data-act="auth-social" data-v="google">구글로 시작하기</button>' +
         '<button type="button" class="social-btn apple" id="socialApple" data-act="auth-social" data-v="apple">애플로 시작하기</button>' +
       '</div>' +
       '<button type="button" class="btn soft wide" id="authDemoBtn" data-act="auth-demo">데모 체험 로그인</button>' +
-      '<p class="auth-note">카카오·구글·애플 간편 로그인은 출시 시 실제 계정 연동 예정이에요. 지금은 데모 체험 로그인으로 미리 볼 수 있어요.</p>' +
+      '<p class="auth-note">카카오·네이버·구글·애플 간편 로그인은 출시 시 실제 계정 연동 예정이에요. 지금은 데모 체험 로그인으로 미리 볼 수 있어요.</p>' +
     '</div>';
     return '<div class="screen narrow">' + top +
       tabs + form + social +
