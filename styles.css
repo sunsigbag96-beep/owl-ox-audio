@@ -1777,3 +1777,60 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .demo-bar-reset:hover { background: rgba(255, 255, 255, .22); }
 .demo-bar-reset:active { transform: scale(.95); }
 body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
+
+/* ─────────────────────────────── 🔥 엑기스 핵심 모드 (전체 ↔ 엑기스 2단 토글 · 사파이어 블루 + 앰버/골드) */
+.essence-box {
+  margin-top: 14px;
+  padding: 12px 12px 10px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid rgba(20, 36, 62, .06);
+  box-shadow: var(--shadow-sm);
+}
+.essence-box.compact { margin: 2px 0 12px; padding: 10px 10px 8px; }
+.essence-box.on { border-color: rgba(217, 164, 65, .48); background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 72%); }
+.essence-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ess-btn {
+  display: block; text-align: center; width: 100%;
+  border: 1px solid var(--line-2); background: #F4F6FA; color: var(--ink-2);
+  border-radius: 16px; padding: 11px 8px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em;
+  white-space: nowrap; min-width: 0; line-height: 1.2; overflow: hidden; text-overflow: ellipsis;
+  transition: transform .12s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+}
+.ess-btn:active { transform: scale(.98); }
+.ess-btn .ess-num { font-variant-numeric: tabular-nums; }
+.ess-btn.all.on {
+  background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%);
+  border-color: transparent; color: #fff; box-shadow: var(--sapphire-shadow);
+}
+.ess-btn.core.on {
+  background: linear-gradient(135deg, #F3C869 0%, #D99C2B 100%);
+  border-color: transparent; color: #1B2233; box-shadow: 0 10px 22px rgba(217, 164, 65, .36);
+}
+.ess-btn.core:not(.on) { color: var(--gold-ink); background: var(--gold-soft); border-color: rgba(217, 164, 65, .30); }
+.essence-note {
+  margin: 8px 2px 0; text-align: center;
+  font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.4;
+  word-break: keep-all;
+}
+.essence-box.on .essence-note { color: var(--gold-ink); }
+.ess-meta { color: var(--gold-ink); font-weight: 800; }
+.essence-chip {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 4px 9px; border-radius: 999px;
+  background: var(--gold-soft); color: var(--gold-ink);
+  border: 1px solid rgba(217, 164, 65, .40);
+  font-size: 11px; font-weight: 800; white-space: nowrap; line-height: 1.1;
+}
+.essence-strip {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin-top: 12px; padding: 9px 12px; border-radius: 14px;
+  background: var(--gold-soft); color: var(--gold-ink);
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.01em;
+  border: 1px solid rgba(217, 164, 65, .28);
+}
+.essence-strip b { font-size: 14px; font-weight: 900; }
+@media (max-width: 370px) {
+  .ess-btn { font-size: 12.5px; padding: 10px 5px; }
+  .essence-note { font-size: 10px; }
+}
