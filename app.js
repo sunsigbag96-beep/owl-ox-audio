@@ -233,6 +233,62 @@
     return true;
   }
 
+  // ───────────────────────────────────────────────────── 오답노트 · 망각곡선 복습 — 유형별 보기 필터 (전체 / O/X / 계산 / 단답)
+  // · 홈의 학습 범위 유형 토글(S.settings.types)과 별개다 — 여기는 '보여 줄 오답·복습 문항'을 고르는 단일 선택 필터.
+  //   S.settings.wrongType / S.settings.reviewType 에 저장(기본 'all') → 새로고침·탭 이동 후에도 유지.
+  // · 시험이 허용하는 유형만 노출한다: availTypesForCounts(examCounts()) — allowShort=false 인 시험은 '단답' 칩이 자동으로 빠진다.
+  var RV_TYPES = ['all', 'ox', 'calc', 'short'];
+  var RV_LABEL = { all: '전체', ox: 'O/X', calc: '계산', short: '단답' };
+  function rvNormType(k) { return RV_TYPES.indexOf(k) >= 0 ? k : 'all'; }
+  function rvAvailTypes() { return availTypesForCounts(examCounts()); }
+  function rvCountsTotal(c) { return (Number(c && c.ox) || 0) + (Number(c && c.calc) || 0) + (Number(c && c.short) || 0); }
+  function rvClampSel(k) {
+    var t = rvNormType(k);
+    return (t === 'all' || rvAvailTypes().indexOf(t) >= 0) ? t : 'all';
+  }
+  function wrongTypeSel() { return rvClampSel(S.settings && S.settings.wrongType); }
+  function reviewTypeSel() { return rvClampSel(S.settings && S.settings.reviewType); }
+  // 유형별 필터 칩 한 줄 — 단일 선택(전체·O/X·계산·단답) + 건수 배지. 4개면 4등분·3개면 3등분 그리드로 균등 비율.
+  function rvFilterBarHTML(kind, counts, selected) {
+    var av = rvAvailTypes();
+    if (!av.length) return '';
+    var keys = ['all'].concat(av);
+    var sel = (RV_TYPES.indexOf(selected) >= 0 && keys.indexOf(selected) >= 0) ? selected : 'all';
+    var c = { ox: Number(counts && counts.ox) || 0, calc: Number(counts && counts.calc) || 0, short: Number(counts && counts.short) || 0 };
+    var total = rvCountsTotal(c);
+    var isWrong = kind === 'wrong';
+    var title = isWrong ? '🎛️ 유형별로 보기' : '🎛️ 유형별로 복습';
+    var note = isWrong
+      ? (sel === 'all' ? '유형을 고르면 그 유형만 모아 보여요' : RV_LABEL[sel] + ' 오답만 모아 봐요')
+      : (sel === 'all' ? '유형을 고르면 그 유형만 복습해요' : RV_LABEL[sel] + ' 문제만 복습해요');
+    var act = isWrong ? 'wrong-type' : 'review-type';
+    var idp = isWrong ? 'wrongType' : 'reviewType';
+    var chips = keys.map(function (k) {
+      var on = k === sel;
+      var n = k === 'all' ? total : c[k];
+      return '<button type="button" class="rv-chip' + (on ? ' on' : '') + '" id="' + idp + '_' + k + '" data-act="' + act + '" data-v="' + k + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" aria-label="' + RV_LABEL[k] + ' ' + fmt(n) + '문제' + (on ? ' 선택됨' : '') + '">' +
+        '<span class="rv-label">' + RV_LABEL[k] + '</span><span class="rv-count">' + fmt(n) + '</span></button>';
+    }).join('');
+    return '<section class="type-filter rv-filter" id="' + (isWrong ? 'wrongTypeFilter' : 'reviewTypeFilter') + '" aria-label="' + (isWrong ? '오답 유형 필터' : '복습 유형 필터') + '">' +
+      '<div class="type-filter-head"><span class="tf-title">' + title + '</span><span class="tf-note">' + esc(note) + '</span></div>' +
+      '<div class="rv-chips n' + keys.length + '" role="tablist" aria-label="문제 유형 고르기">' + chips + '</div>' +
+    '</section>';
+  }
+  // 오늘 복습 대기(dueDate <= 오늘) 문항을 유형별로 센다 — 복습 화면 필터 칩 건수
+  function srsDueTypeCounts() {
+    var c = { ox: 0, calc: 0, short: 0 };
+    var av = rvAvailTypes();
+    srsDueList(todayKST()).forEach(function (x) {
+      var w = S.progress && S.progress.where ? S.progress.where[x.id] : null;
+      if (!w) return;
+      var qt = w[2] || 'ox';
+      if (qt === 'short' && !subjectAllowsShort(w[0])) return;
+      if (av.indexOf(qt) < 0) return;
+      if (c[qt] != null) c[qt] += 1;
+    });
+    return c;
+  }
+
   function defaultProgress() {
     return { v: 1, counts: {}, where: {}, wrong: {}, last: null, daily: {}, totalAnswered: 0, totalCorrect: 0, subj: {} };
   }
@@ -244,6 +300,7 @@
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
       essenceMode: false,
       types: { ox: true, calc: true, short: true },
+      wrongType: 'all', reviewType: 'all',
     };
   }
   function defaultAuth() {
@@ -2055,7 +2112,10 @@
       });
     } else if (mode === 'review') {
       // 망각곡선 자동 복습 — dueDate <= 오늘인 문항만 모아 복습 대기 큐를 만든다 (오래 묵은 것·오답 이력 우선)
+      // 선택한 유형(reviewType)이 있으면 그 유형만 큐에 담는다 · 유형이 0건이면 viewReviewTypeEmpty 로 안내.
       var due = srsDueList(todayKST());
+      var rvT = reviewTypeSel();
+      var dueCounts = srsDueTypeCounts();
       var sisR = [];
       due.forEach(function (x) {
         var w = S.progress.where[x.id];
@@ -2072,17 +2132,23 @@
           if (!u) return;
           var it = null;
           for (var i = 0; i < u.items.length; i++) if (u.items[i].id === x.id) { it = u.items[i]; break; }
-          if (it) entries.push({ it: it, si: w[0], ui: w[1] });
+          if (!it) return;
+          var qtv = it.qt || w[2] || 'ox';
+          if (qtv === 'short' && !subjectAllowsShort(w[0])) return;
+          if (rvT !== 'all' && qtv !== rvT) return;
+          entries.push({ it: it, si: w[0], ui: w[1] });
         });
         return newSession({
           key: key, mode: 'review', si: null, ui: null,
           title: '오늘의 망각곡선 복습',
-          sub: '복습 대기 ' + entries.length + '문제 · 맞히면 다음 복습일이 뒤로 밀려요',
+          sub: (rvT === 'all' ? '' : RV_LABEL[rvT] + '만 · ') + '복습 대기 ' + entries.length + '문제 · 맞히면 다음 복습일이 뒤로 밀려요',
           queue: entries, total: entries.length,
+          reviewTypeEmpty: !entries.length && rvT !== 'all' && rvCountsTotal(dueCounts) > 0,
         });
       });
     } else if (mode === 'wrong') {
       var wrongs = Object.keys(S.progress.wrong).map(function (id) { return S.progress.wrong[id]; });
+      var wt = wrongTypeSel();
       var filtered = wrongs.filter(function (w) {
         if (p.si == null) return true;
         return w.si === p.si && (p.ui == null || w.ui === p.ui);
@@ -2099,18 +2165,24 @@
           if (!u) return;
           var it = null;
           for (var i = 0; i < u.items.length; i++) if (u.items[i].id === w.id) { it = u.items[i]; break; }
-          if (it) entries.push({ it: it, si: w.si, ui: w.ui });
+          if (!it) return;
+          var qtw = it.qt || w.qt || 'ox';
+          if (qtw === 'short' && !subjectAllowsShort(w.si)) return;
+          if (wt !== 'all' && qtw !== wt) return; // 선택한 유형의 오답만 큐에 담는다
+          entries.push({ it: it, si: w.si, ui: w.ui });
         });
-        var title = '오답 전체 다시 풀기';
-        var sub = '틀린 문제만 모았어요 — 맞히면 오답노트에서 지워져요';
+        var wtTag = wt === 'all' ? '' : RV_LABEL[wt] + ' ';
+        var title = wt === 'all' ? '오답 전체 다시 풀기' : RV_LABEL[wt] + ' 오답만 다시 풀기';
+        var sub = (wt === 'all' ? '틀린 문제만 모았어요' : RV_LABEL[wt] + ' 오답만 모았어요') + ' — 맞히면 오답노트에서 지워져요';
         if (p.si != null && p.ui != null) {
           var su = S.meta.subjects[p.si];
           var un = su && su.units[p.ui];
-          if (su && un) { title = un.name + ' 오답 풀기'; sub = su.name + ' · ' + entries.length + '문제'; }
+          if (su && un) { title = un.name + ' 오답 풀기'; sub = su.name + ' · ' + wtTag + entries.length + '문제'; }
         }
         return newSession({
           key: key, mode: 'wrong', si: p.si != null ? p.si : null, ui: p.ui != null ? p.ui : null,
           title: title, sub: sub, queue: entries, total: entries.length, isWrongMode: true,
+          wrongEmpty: !entries.length,
         });
       });
     } else {
@@ -2959,9 +3031,10 @@
     return '기출 ' + x.n + '회' + (ytxt ? ' · ' + ytxt : '');
   }
   function questionMetaChips(it) {
-    var qtLabel = it.qt === 'ox' ? 'O / X' : it.qt === 'calc' ? '계산' : '단답';
-    var qtCls = it.qt === 'ox' ? 'navy' : it.qt === 'calc' ? 'gold' : 'emerald';
-    var h = '<span class="badge ' + qtCls + '">' + qtLabel + '</span>';
+    // 문제 유형 배지 — 계산·단답형은 '단답형'으로 통일하고 문제 카드 표시만 '계산형 단답 / 주관식 단답 / O/X' 로 또렷하게
+    var qt = it.qt || 'ox';
+    var qtTxt = qt === 'ox' ? 'O / X' : qt === 'calc' ? '🧮 계산형 단답' : '✏️ 주관식 단답';
+    var h = '<span class="qtype qt-' + qt + '" data-qt="' + qt + '">' + qtTxt + '</span>';
     if (it.stars) h += '<span class="badge stars" data-chip="stars" title="중요도 별표">' + esc(it.stars) + '</span>';
     var exTxt = examChipText(it);
     if (exTxt) h += '<span class="badge exam" data-chip="examfreq" title="출제 횟수 · 출제년도">📅 ' + esc(exTxt) + '</span>';
@@ -2985,11 +3058,14 @@
         '<button type="button" class="oxbtn ox-x' + xCls + '" data-act="answer" data-v="X"' + dis + '><span class="oxmark">✓</span><span class="oxletter">X</span><span class="oxcap">틀리다</span></button>' +
         '</div>';
     }
-    var ph = it.qt === 'calc' ? '숫자로 답 입력' : '답 입력';
-    var im = it.qt === 'calc' ? 'decimal' : 'text';
+    // 계산=골드 테두리·크림 틴트 · 단답=에메랄드 테두리·민트 틴트 — 아래 답변 입력칸이 한눈에 보이게
+    var isCalc = it.qt === 'calc';
+    var ph = isCalc ? '예: 숫자 입력' : '정답을 직접 입력해 주세요';
+    var im = isCalc ? 'decimal' : 'text';
+    var aria = isCalc ? '계산 답 입력' : '주관식 단답 답 입력';
     return '<div class="inputrow">' +
-      '<div class="inputwrap"><input id="ansInput" type="text" inputmode="' + im + '" autocomplete="off" placeholder="' + ph + '" aria-label="답 입력" value="' + esc(s.draft || '') + '"' + dis + '>' +
-      (it.qt === 'calc' && it.au ? '<span class="unit">' + esc(it.au) + '</span>' : '') + '</div>' +
+      '<div class="inputwrap ' + (isCalc ? 'ans-calc' : 'ans-short') + '"><input id="ansInput" type="text" inputmode="' + im + '" autocomplete="off" placeholder="' + ph + '" aria-label="' + aria + '" value="' + esc(s.draft || '') + '"' + dis + '>' +
+      (isCalc && it.au ? '<span class="unit">' + esc(it.au) + '</span>' : '') + '</div>' +
       '<button type="button" class="submitbtn" data-act="submit"' + dis + '>확인</button>' +
       '</div>';
   }
@@ -3035,12 +3111,17 @@
     var rateBtns = rateOptions().map(function (r) {
       return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
     }).join('');
+    // 음성답하기는 O/X 전용 — 계산·단답 문제에서는 버튼을 눈에 띄게 dim 처리 (누르면 O/X 전용 안내가 나와요)
+    var voiceOx = (it.qt || 'ox') === 'ox';
+    var voiceCls = voiceOx ? (st.voice ? ' on' : ' ready') + (V.gestureNeeded ? ' need' : '') : ' off-qt';
+    var voiceTitle = voiceOx ? '마이크로 말로 답하기 — 꺼져 있으면 누르면 바로 켜져요' : '음성 답하기는 O/X 문제 전용이에요 — 계산·단답은 입력칸에 직접 답해 주세요';
+    var tipTxt = voiceOx ? voiceTipText() : '🎤 음성답하기는 O/X 문제에서만 쓰는 기능이에요 — 계산·단답은 아래 입력칸에 답을 적어 주세요';
     return '<div class="audiobar' + (has ? '' : ' noaudio') + '" id="audiobar">' +
       '<div class="ab-row">' +
         '<div class="ab-actions">' +
           '<button type="button" class="ab-btn primary" data-act="play" data-v="q"' + (has ? '' : ' disabled') + '>' + (playing === 'q' ? '⏸ 일시정지' : '▶ 문제 듣기') + '</button>' +
           '<button type="button" class="ab-btn" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '📖 해설') + '</button>' +
-          '<button type="button" class="ab-btn voice' + (st.voice ? ' on' : ' ready') + (V.gestureNeeded ? ' need' : '') + '" id="voiceBtn" data-act="mic" title="마이크로 말로 답하기 — 꺼져 있으면 누르면 바로 켜져요" aria-pressed="' + (st.voice ? 'true' : 'false') + '">🎤 음성답하기</button>' +
+          '<button type="button" class="ab-btn voice' + voiceCls + '" id="voiceBtn" data-act="mic"' + (voiceOx ? '' : ' data-voice="off-qt"') + ' title="' + voiceTitle + '" aria-pressed="' + (voiceOx && st.voice ? 'true' : 'false') + '">🎤 음성답하기</button>' +
         '</div>' +
         '<div class="ab-opts">' +
           '<div class="seg small" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.short) + '</button></div>' +
@@ -3057,7 +3138,7 @@
         '<div class="ex-toggles ab-explain-toggles" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div>' +
       '</div>' +
       '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
-      '<div class="ab-tip' + (!st.voice || V.gestureNeeded ? ' need' : '') + '" id="voiceTip">' + esc(voiceTipText()) + '</div>' +
+      '<div class="ab-tip' + (voiceOx && (!st.voice || V.gestureNeeded) ? ' need' : '') + '" id="voiceTip">' + esc(tipTxt) + '</div>' +
       '<div class="ab-prog"><i id="audbar" style="width:0%"></i></div>' +
     '</div>';
   }
@@ -3412,6 +3493,8 @@
     var backHref = '#/', backLabel = '홈으로';
     if (s.mode === 'unit' || s.mode === 'resume' || s.mode === 'subject') { backHref = '#/subject/' + s.si; backLabel = '과목으로'; }
     else if (s.mode === 'wrong') { backHref = '#/wrong'; backLabel = '오답노트로'; }
+    // 망각곡선 복습 — 한 유형만 골라 끝냈는데 오늘 복습 대기가 남아 있으면 이어서 할 수 있게 안내
+    var revRemain = s.mode === 'review' ? rvCountsTotal(srsDueTypeCounts()) : 0;
     return '<div class="screen narrow study-screen">' +
       topbar({ title: s.title || '학습', sub: s.mode === 'review' ? '망각곡선 복습 완료' : '학습 완료' }) +
       '<section class="card finish">' +
@@ -3425,6 +3508,7 @@
         '</div>' +
         '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + rate + '%"></i></div><span class="pct">정답률 ' + rate + '%</span></div>' +
         '<div class="finish-actions">' +
+          (s.mode === 'review' && revRemain > 0 ? '<button type="button" class="btn gold wide" id="reviewContinueBtn" data-act="review-continue">남은 복습 ' + fmt(revRemain) + '문제 이어 하기 →</button>' : '') +
           (wc > 0 ? '<button type="button" class="btn coral wide" data-act="go" data-href="#/study/wrong">오답 ' + wc + '문제 다시 풀기</button>' : '') +
           '<button type="button" class="btn navy wide" data-act="go" data-href="' + backHref + '">' + backLabel + '</button>' +
           '<button type="button" class="btn line wide" data-act="go" data-href="#/">홈으로</button>' +
@@ -3451,12 +3535,34 @@
 
   function viewReviewEmpty() {
     var c = srsCounts();
+    var sel = reviewTypeSel();
     return '<div class="screen narrow study-screen">' +
       topbar({ title: '오늘의 망각곡선 복습', sub: '복습 대기 0문제' }) +
+      rvFilterBarHTML('review', srsDueTypeCounts(), sel) +
       '<section class="card empty" id="reviewEmpty"><div class="empty-ico">🔄</div><b>오늘 복습할 문제 없음</b>' +
       '<p>' + (c.tomorrow > 0 ? '내일 ' + c.tomorrow + '문제가 예정돼 있어요.' : '문제를 풀면 망각곡선 간격으로 다시 복습할 때를 알려 드려요.') + '</p>' +
       '<div class="cta-row" style="max-width:320px;margin:16px auto 0"><button type="button" class="btn navy wide" data-act="go" data-href="#/subjects">과목 보러 가기</button></div></section>' +
       '<p class="fineprint">정답 1회 → 내일 · 2회 연속 → 3일 뒤 · 3회 연속 → 7일 뒤 · 4회 이상 → 14·28·56·60일(최대 60일) 간격으로 다시 나와요. 틀리면 오늘 바로 복습 대상이 돼요.</p>' +
+    '</div>';
+  }
+
+  // 복습 화면에서 고른 유형의 오늘 복습 대기 문항이 0건일 때 — 친절 안내 + [전체로 보기]
+  function viewReviewTypeEmpty() {
+    var sel = reviewTypeSel();
+    var counts = srsDueTypeCounts();
+    var c = srsCounts();
+    var selLabel = RV_LABEL[sel] || '선택한';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: '오늘의 망각곡선 복습', sub: '복습 대기 0문제' }) +
+      rvFilterBarHTML('review', counts, sel) +
+      '<section class="card empty review-type-empty" id="reviewTypeEmpty"><div class="empty-ico">🎛️</div>' +
+      '<b>이 유형은 오늘 복습할 문제가 없어요</b>' +
+      '<p>오늘 복습할 ‘' + esc(selLabel) + '’ 문제는 없어요.<br>다른 유형을 고르거나 전체로 돌아가 보세요.</p>' +
+      '<div class="cta-row">' +
+        '<button type="button" class="btn navy wide" id="reviewTypeAllBtn" data-act="review-type" data-v="all">전체로 보기 (' + fmt(rvCountsTotal(counts)) + '문제)</button>' +
+        '<button type="button" class="btn line wide" data-act="go" data-href="#/subjects">과목 보러 가기</button>' +
+      '</div></section>' +
+      '<p class="fineprint">오늘 복습 대기 ' + fmt(rvCountsTotal(counts)) + '문제' + (c.tomorrow > 0 ? ' · 내일 ' + fmt(c.tomorrow) + '문제 예정' : '') + ' — 정답 1회 → 내일 · 2회 연속 → 3일 뒤 · 3회 연속 → 7일 뒤 간격으로 다시 나와요.</p>' +
     '</div>';
   }
 
@@ -3501,7 +3607,8 @@
   }
 
   function viewStudy(s) {
-    if (s && s.mode === 'review' && s.total === 0) return viewReviewEmpty();
+    if (s && s.mode === 'review' && s.total === 0) return s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
+    if (s && s.mode === 'wrong' && s.total === 0 && s.wrongEmpty) return viewWrongEmpty(s);
     if (s && s.typeEmpty) return viewTypeEmpty(s);
     if (s && s.essenceEmpty) return viewEssenceEmpty(s);
     if (!s || s.finished || !s.queue.length) {
@@ -3535,6 +3642,7 @@
       }) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="study-body">' +
+        (s.mode === 'review' ? rvFilterBarHTML('review', srsDueTypeCounts(), reviewTypeSel()) : '') +
         '<section class="qcard" id="qcard">' +
           '<div class="qmeta">' + questionMetaChips(it) +
             (s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>') +
@@ -3569,19 +3677,48 @@
         groups[w.si] = groups[w.si] || {};
         (groups[w.si][w.ui] = groups[w.si][w.ui] || []).push({ it: it, w: w });
       });
+      // 유형별 건수 (시험이 허용하는 유형만 — subjectAllowsShort=false 과목의 단답은 세지 않는다)
+      var counts = { ox: 0, calc: 0, short: 0 };
+      function wrongQt(si, x) {
+        var qt = x.it.qt || 'ox';
+        if (qt === 'short' && !subjectAllowsShort(si)) return '';
+        return counts[qt] != null ? qt : 'ox';
+      }
+      Object.keys(groups).forEach(function (si) {
+        Object.keys(groups[si]).forEach(function (ui) {
+          groups[si][ui].forEach(function (x) { var qt = wrongQt(Number(si), x); if (qt) counts[qt] += 1; });
+        });
+      });
+      var totalAll = rvCountsTotal(counts);
+      var sel = wrongTypeSel();
+      // 선택한 유형만 남긴 그룹(리스트 필터)
+      var fgroups = {};
       var total = 0;
       Object.keys(groups).forEach(function (si) {
-        Object.keys(groups[si]).forEach(function (ui) { total += groups[si][ui].length; });
+        Object.keys(groups[si]).forEach(function (ui) {
+          var arr = groups[si][ui].filter(function (x) {
+            var qt = wrongQt(Number(si), x);
+            return !!qt && (sel === 'all' || qt === sel);
+          });
+          if (!arr.length) return;
+          fgroups[si] = fgroups[si] || {};
+          fgroups[si][ui] = arr;
+          total += arr.length;
+        });
       });
       var body = '';
-      if (!total) {
+      if (!totalAll) {
         body = '<div class="card empty"><div class="empty-ico">📕</div><b>아직 오답이 없어요</b>' +
           '<p>문제를 풀다 틀리면 여기에 모여요.<br>오답노트에서 맞히면 바로 지워져요.</p>' +
           '<div class="cta-row" style="max-width:320px;margin:16px auto 0"><button type="button" class="btn navy wide" data-act="go" data-href="#/subjects">과목 보러 가기</button></div></div>';
+      } else if (!total) {
+        body = '<div class="card empty wrong-type-empty" id="wrongTypeEmpty"><div class="empty-ico">🎛️</div><b>이 유형의 오답은 없어요</b>' +
+          '<p>‘' + esc(RV_LABEL[sel]) + '’ 유형으로 틀린 문제는 아직 없어요.<br>다른 유형을 고르거나 전체로 돌아가 보세요.</p>' +
+          '<div class="cta-row" style="max-width:320px;margin:16px auto 0"><button type="button" class="btn navy wide" id="wrongTypeAllBtn" data-act="wrong-type" data-v="all">전체 오답 보기</button></div></div>';
       } else {
-        Object.keys(groups).map(Number).sort(function (a, b) { return a - b; }).forEach(function (si) {
+        Object.keys(fgroups).map(Number).sort(function (a, b) { return a - b; }).forEach(function (si) {
           var su = S.meta.subjects[si];
-          var units = groups[si];
+          var units = fgroups[si];
           var subjCount = 0;
           Object.keys(units).forEach(function (ui) { subjCount += units[ui].length; });
           body += '<div class="wsubj"><span class="badge ' + (roundTone(su.round) === 'navy' ? 'navy' : roundTone(su.round)) + '">' + esc(su.round) + '</span>' +
@@ -3607,15 +3744,34 @@
           });
         });
       }
+      var heroLabel = sel === 'all' ? '누적 오답 문제' : RV_LABEL[sel] + ' 오답 문제';
+      var ctaLabel = sel === 'all' ? '오답 전체 다시 풀기 →' : RV_LABEL[sel] + ' 오답만 다시 풀기 →';
       return '<div class="screen narrow">' +
-        topbar({ title: '오답노트', sub: '틀린 문제만 모아서 다시 풀어요', right: '<span class="stepcount">' + total + '문제</span>' }) +
+        topbar({ title: '오답노트', sub: '틀린 문제만 모아서 다시 풀어요', right: '<span class="stepcount">' + fmt(total) + '문제</span>' }) +
         '<div class="wrong-hero">' +
-          '<div><div class="wh-num">' + total + '</div><div class="wh-label">누적 오답 문제</div></div>' +
-          '<button type="button" class="btn coral wh-cta" id="wrongAllBtn" data-act="go" data-href="#/study/wrong"' + (total ? '' : ' disabled') + '>오답 전체 다시 풀기 →</button>' +
+          '<div><div class="wh-num">' + fmt(total) + '</div><div class="wh-label">' + esc(heroLabel) + '</div></div>' +
+          '<button type="button" class="btn coral wh-cta" id="wrongAllBtn" data-act="go" data-href="#/study/wrong"' + (total ? '' : ' disabled') + '>' + esc(ctaLabel) + '</button>' +
         '</div>' +
+        (totalAll ? rvFilterBarHTML('wrong', counts, sel) : '') +
         body +
       '</div>';
     });
+  }
+
+  // 오답 풀이 세션에서 선택한 유형의 오답이 0건일 때(직접 주소 진입 등) — 친절 안내 + 전체로 복귀
+  function viewWrongEmpty(s) {
+    var sel = wrongTypeSel();
+    var title = sel === 'all' ? '이 범위에는 오답이 없어요' : '이 유형의 오답은 없어요';
+    var msg = sel === 'all' ? '다시 풀 오답 문제가 없어요.' : '‘' + RV_LABEL[sel] + '’ 유형으로 틀린 문제는 아직 없어요.';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: (s && s.title) || '오답 풀기', sub: '오답 0문제' }) +
+      '<section class="card empty wrong-type-empty" id="wrongTypeEmpty"><div class="empty-ico">📕</div><b>' + esc(title) + '</b>' +
+      '<p>' + esc(msg) + '<br>다른 유형을 고르거나 전체 오답노트로 돌아가 보세요.</p>' +
+      '<div class="cta-row">' +
+        '<button type="button" class="btn navy wide" id="wrongTypeAllBtn" data-act="wrong-type" data-v="all" data-href="#/wrong">전체 오답 보기</button>' +
+        '<button type="button" class="btn line wide" data-act="go" data-href="#/wrong">오답노트로</button>' +
+      '</div></section>' +
+    '</div>';
   }
 
   // ───────────────────────────────────────────────────── 화면: 출퇴근 귀로만 모드
@@ -4070,9 +4226,13 @@
     if (s && s.mode === 'review') {
       if (s.finished) return Promise.resolve(viewFinish(s));
       if (s.queue.length) return Promise.resolve(viewStudy(s));
-      if (s.total === 0) return Promise.resolve(viewReviewEmpty());
+      if (s.total === 0) return Promise.resolve(s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty());
     }
-    return prepareStudy(S.route, token).then(function (x) { return x ? viewStudy(x) : null; });
+    return prepareStudy(S.route, token).then(function (x) {
+      if (!x) return null;
+      if (x.mode === 'review' && x.total === 0) return x.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
+      return viewStudy(x);
+    });
   }
 
   // ───────────────────────────────────────────────────── 화면: 로그인 / 회원가입 (#/auth)
@@ -5174,6 +5334,39 @@
         render();
         break;
       }
+      case 'wrong-type': {
+        // 📕 오답노트 유형 칩 (전체 · O/X · 계산 · 단답) — 단일 선택, S.settings.wrongType 에 저장(새로고침·탭 이동 후 유지)
+        var wv = rvClampSel(el.getAttribute('data-v'));
+        var whref = el.getAttribute('data-href');
+        if (wrongTypeSel() === wv && !whref) break;
+        S.settings.wrongType = wv;
+        saveSettings();
+        if (S.session && S.session.mode === 'wrong') S.session = null;
+        if (whref) navigate(whref); else render();
+        break;
+      }
+      case 'review-type': {
+        // 🔄 망각곡선 복습 유형 칩 (전체 · O/X · 계산 · 단답) — 복습 큐를 선택한 유형만으로 다시 만든다
+        var rvv = rvClampSel(el.getAttribute('data-v'));
+        var sameRev = reviewTypeSel() === rvv && S.session && S.session.mode === 'review' && !S.session.finished && S.session.queue.length > 0;
+        if (sameRev) break;
+        S.settings.reviewType = rvv;
+        saveSettings();
+        if (S.session && S.session.mode === 'review') S.session = null;
+        stopAudio(); stopVoice(); resetExplainState();
+        S.playingKind = null; S.voiceMsg = '';
+        render();
+        toast(rvv === 'all' ? '전체 유형으로 복습해요' : RV_LABEL[rvv] + ' 문제만 복습해요');
+        break;
+      }
+      case 'review-continue': {
+        // 복습 완료 화면 — 오늘 남은 복습 대기(다른 유형 포함)를 전체 유형으로 이어서
+        S.settings.reviewType = 'all';
+        saveSettings();
+        S.session = null;
+        if (S.route.hash === '#/review') render(); else navigate('#/review');
+        break;
+      }
       case 'resume': navigate('#/study/resume'); break;
       case 'open-goal': openSheet('goal'); break;
       case 'goal-pick': {
@@ -5705,6 +5898,9 @@
           saveSettings();
         }
       })();
+      // 오답노트 · 망각곡선 복습 유형 필터 상태 복원 (없거나 이 시험에서 허용하지 않는 유형이면 'all')
+      S.settings.wrongType = rvClampSel(S.settings.wrongType);
+      S.settings.reviewType = rvClampSel(S.settings.reviewType);
       S.settings.goal = clampGoal(S.settings.goal);
       loadEssenceCache();
       // 2026-12-24 복구: 예전 코드는 마이크 오류(not-allowed 등)가 나면 settings.voice 를 몰래 false 로 저장했다.
