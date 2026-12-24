@@ -1665,3 +1665,58 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 @media (min-width: 760px) {
   .wc-trust { font-size: 12.5px; }
 }
+
+
+/* ═══════════════ 2026-12-24 신규 고객 체험 모드 (?demo=customer) 상단 반투명 배지 바 ═══════════════ */
+/* 일반 주소(?demo=customer 없음)에서는 이 요소 자체가 만들어지지 않아 화면·동작이 그대로다. */
+.demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 4px 12px calc(4px + env(safe-area-inset-top, 0px));
+  padding-top: calc(4px + env(safe-area-inset-top, 0px));
+  background: rgba(15, 35, 66, .78);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  color: #F2F6FD;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.demo-bar-tag { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.demo-bar-ico { font-size: 12px; line-height: 1; }
+.demo-bar-state {
+  font-size: 10px;
+  font-weight: 800;
+  color: rgba(242, 246, 253, .86);
+  background: rgba(255, 255, 255, .13);
+  border-radius: 999px;
+  padding: 3px 7px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.demo-bar-reset {
+  margin-left: auto;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, .30);
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: background .15s ease, transform .12s ease;
+}
+.demo-bar-reset:hover { background: rgba(255, 255, 255, .22); }
+.demo-bar-reset:active { transform: scale(.95); }
+body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }

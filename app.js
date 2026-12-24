@@ -10,7 +10,26 @@
   'use strict';
 
   var LS_PREFIX = 'owl_frame_';
+  var DEMO_LS_PREFIX = 'owl_frame_demo_';
+  var DEMO_SESSION_KEY = 'owl_demo_customer';
+  var _demoActive = false;
+  var _demoEntry = '';
   var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '' };
+
+  // ───────────────────────────────────────────────────── 신규 고객 체험 모드 (?demo=customer)
+  // 실제 출시와 같은 완제품 동선(대문 → 무료 5문제 → 결제 → 전체 이용)을 그대로 체험하는 임시 모드.
+  // · 일반 주소(?demo=customer 없음)에서는 절대 켜지지 않고, 저장소도 owl_frame_demo_* 로 완전히 분리돼
+  //   기존 사용자의 진도·설정(owl_frame_*)을 한 바이트도 건드리지 않는다.
+  // · 켜지는 조건: URL 의 ?demo=customer · sessionStorage(owl_demo_customer=1) · window.__OWL_CUSTOMER_DEMO === true
+  function queryDemoCustomer() {
+    try { return /(?:^|[?&])demo=customer(?:&|$)/.test(String(location.search || '')); } catch (e) { return false; }
+  }
+  function demoMode() { return _demoActive || window.__OWL_CUSTOMER_DEMO === true; }
+  function demoStateText() {
+    if (!demoMode()) return '';
+    if (hasPlan()) { var pl = planOf(S.settings.plan); return (pl ? pl.name : S.settings.plan) + ' 이용 중'; }
+    return '무료 ' + todayCount() + '/' + paywallLimit();
+  }
 
   // ───────────────────────────────────────────────────── 기본 유틸
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -191,6 +210,76 @@
   }
   function markWelcomeSeen() {
     try { if (LS.welcome && localStorage.getItem(LS.welcome) !== '1') localStorage.setItem(LS.welcome, '1'); } catch (e) {}
+  }
+
+  // ───────────────────────────────────────────────────── 신규 고객 체험 모드 상단 배지 · [처음으로]
+  // 아주 작은 반투명 바 하나만 둔다: 🧪 신규 고객 체험 모드 · 현재 상태 · [처음으로]
+  function ensureDemoBar() {
+    if (!demoMode()) return;
+    var bar = document.getElementById('demoBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'demoBar';
+      bar.className = 'demo-bar';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', '신규 고객 체험 모드');
+      bar.innerHTML =
+        '<span class="demo-bar-tag"><span class="demo-bar-ico" aria-hidden="true">🧪</span>신규 고객 체험 모드</span>' +
+        '<span class="demo-bar-state" id="demoBarState"></span>' +
+        '<button type="button" class="demo-bar-reset" id="demoResetBtn" data-act="demo-reset" title="체험 상태를 처음 설치 상태로 되돌리고 대문으로 돌아가요">처음으로</button>';
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.body.classList.add('demo-customer');
+      syncDemoBarHeight();
+      window.addEventListener('resize', syncDemoBarHeight);
+    }
+    updateDemoBar();
+  }
+  function syncDemoBarHeight() {
+    var bar = document.getElementById('demoBar');
+    if (!bar) return;
+    try { document.documentElement.style.setProperty('--demo-bar-h', Math.round(bar.getBoundingClientRect().height) + 'px'); } catch (e) {}
+  }
+  function updateDemoBar() {
+    if (!demoMode()) return;
+    var st = document.getElementById('demoBarState');
+    if (st) st.textContent = demoStateText();
+    syncDemoBarHeight();
+  }
+  // [처음으로] — 체험 저장소(owl_frame_demo_*)만 지우고 첫 설치 상태(대문)로 되돌린다. 일반 진도(owl_frame_*)는 건드리지 않는다.
+  function resetDemoState() {
+    try {
+      var rm = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(DEMO_LS_PREFIX) === 0) rm.push(k);
+      }
+      rm.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    } catch (e) {}
+    try { sessionStorage.setItem(DEMO_SESSION_KEY, '1'); } catch (e) {}
+    stopAudio(); stopVoice();
+    resetExplainState();
+    S.progress = defaultProgress();
+    S.settings = defaultSettings();
+    S.questions = [];
+    S.auth = defaultAuth();
+    S.feedback = [];
+    S.trial = defaultTrial();
+    S.srs = {};
+    S.checkout = null;
+    S.session = null;
+    S.listen = null;
+    S.sheet = null;
+    var sr = document.getElementById('sheetRoot');
+    if (sr) sr.innerHTML = '';
+    S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null };
+    S.nav = { stack: [], internalHash: '#/welcome' };
+    S.subjectsRound = ((S.meta && S.meta.rounds && S.meta.rounds[0]) || { name: '1차' }).name;
+    autoReadState.key = null;
+    autoReadState.blocked = false;
+    ensureDemoBar();
+    toast('처음 설치 상태로 되돌렸어요 — 신규 고객 체험을 다시 시작합니다.');
+    if (location.hash === '#/welcome') onHashChange();
+    else { S.nav.internalHash = '#/welcome'; location.hash = '#/welcome'; }
   }
 
   function passStreakGoal() { return Math.max(1, featInt('passStreak', 3)); }
@@ -984,7 +1073,7 @@
 
   // ───────────────────────────────────────────────────── 유료화 플러그인 슬롯 (기본 enabled:false → 막힘 없음)
   function paywallCfg() { return (S.meta && S.meta.paywall) || {}; }
-  function paywallEnabled() { return !!paywallCfg().enabled; }
+  function paywallEnabled() { return demoMode() ? true : !!paywallCfg().enabled; }
   function paywallLimit() { var n = Number(paywallCfg().freeDailyLimit); return isFinite(n) ? n : 5; }
   function addMonthsYMD(dateStr, n) {
     var p = String(dateStr || todayKST()).split('-');
@@ -3212,11 +3301,14 @@
       var ex3 = planExpired() ? ' · 이전 이용 기간이 ' + dateLabel(S.settings.planExpiresAt) + '에 끝났어요' : '';
       statusLine = '<div class="plan-status free" id="plansStatus"><span class="ps-dot"></span><div><b>매일 무료 ' + paywallLimit() + '문제</b> <span>· 오늘 ' + todayCount() + ' / ' + paywallLimit() + ' · 자정(00:00)에 다시 열려요' + esc(ex3) + '</span></div></div>';
     }
+    var planNote = demoMode()
+      ? ('🧪 신규 고객 체험 모드 — 실제 출시와 같은 유료화가 켜져 있어요. 매일 무료 ' + paywallLimit() + '문제를 다 풀면 플랜을 골라 ' + fmt(S.meta.total) + '문항을 마음껏 풀 수 있어요. 모의 결제는 실제 결제·청구가 일어나지 않아요.')
+      : ((pw.note || '') + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : ''));
     return '<div class="screen narrow">' +
       topbar({ title: '플랜 안내', sub: esc(pw.headline || (S.meta.name + ' 학습 플랜')) }) +
       statusLine +
       '<div class="plan-list">' + rows + '</div>' +
-      '<p class="fineprint">' + esc(pw.note || '') + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : '') + '</p>' +
+      '<p class="fineprint">' + esc(planNote) + '</p>' +
     '</div>';
   }
 
@@ -3449,7 +3541,9 @@
       : '<div class="ck-acct guest" id="checkoutAcct"><span>비회원으로 결제합니다 — 로그인·회원가입하면 이용권을 계정에 보관할 수 있어요</span><button type="button" class="linkbtn" id="checkoutAuthLink" data-act="go" data-href="#/auth">로그인 · 회원가입</button></div>';
     return '<div class="screen narrow">' +
       topbar({ title: '결제 확인', sub: '결제 전 주문 내용을 확인해 주세요' }) +
-      '<div class="preview-banner" id="previewBanner"><b>🔒 안전 미리보기</b><span>지금은 실제 결제가 일어나지 않아요. 결제 버튼을 누르면 이 기기에서 테스트용으로 이용권만 해제돼요.</span></div>' +
+      '<div class="preview-banner" id="previewBanner"><b>' + (demoMode() ? '🧪 모의 결제 · 체험 모드' : '🔒 안전 미리보기') + '</b><span>' + (demoMode()
+        ? '실제 결제는 일어나지 않아요. 결제 버튼을 누르면 이 기기에서 바로 ' + fmt(S.meta.total) + '문항 잠금이 풀려요.'
+        : '지금은 실제 결제가 일어나지 않아요. 결제 버튼을 누르면 이 기기에서 테스트용으로 이용권만 해제돼요.') + '</span></div>' +
       acctLine + changeHtml +
       '<section class="card order-card" id="orderCard">' +
         '<div class="order-head"><span class="badge navy">' + esc(S.meta.name) + '</span><span class="order-plan">' + esc(pl.name) + '</span></div>' +
@@ -3473,9 +3567,11 @@
         '<div class="agree-links"><button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/refund">환불·청약철회 정책</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/business">사업자 정보</button></div>' +
       '</section>' +
       '<div class="cta-row">' +
-        '<button type="button" class="btn gold wide" id="payBtn" data-act="pay-confirm"' + (payDisabled ? ' disabled' : '') + '>결제하기(미리보기) · ' + esc(pl.price) + '</button>' +
+        '<button type="button" class="btn gold wide" id="payBtn" data-act="pay-confirm"' + (payDisabled ? ' disabled' : '') + '>' + (demoMode() ? '모의 결제' : '결제하기(미리보기)') + ' · ' + esc(pl.price) + '</button>' +
       '</div>' +
-      '<p class="fineprint">결제 버튼은 테스트용 해제(미리보기)로 동작해요 — 실제 결제·청구는 일어나지 않아요.' + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : '') + '</p>' +
+      '<p class="fineprint">' + (demoMode()
+        ? '모의 결제는 체험용이라 실제 결제·청구가 일어나지 않아요. 결제를 완료하면 모든 과목·문항의 잠금이 즉시 풀리고 #/my · #/settings에 이용권과 해지 버튼이 나타나요.'
+        : '결제 버튼은 테스트용 해제(미리보기)로 동작해요 — 실제 결제·청구는 일어나지 않아요.' + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : '')) + '</p>' +
     '</div>';
   }
 
@@ -4256,6 +4352,7 @@
       document.body.dataset.screen = S.route.name;
       app.innerHTML = html;
       renderTabbar();
+      updateDemoBar();
       syncAudioProgress();
       if (S.route.name === 'auth' && S.authUi && S.authUi.focusId) {
         var fe = document.getElementById(S.authUi.focusId);
@@ -4283,6 +4380,7 @@
     var s = S.session;
     switch (act) {
       case 'back': goBack(); break;
+      case 'demo-reset': resetDemoState(); break;
       case 'welcome-go': {
         markWelcomeSeen();
         var wdest = el.getAttribute('data-v');
@@ -4788,6 +4886,17 @@
 
   // ───────────────────────────────────────────────────── 부트
   function boot() {
+    // 신규 고객 체험 모드 판정 — ?demo=customer · sessionStorage(owl_demo_customer=1) · window.__OWL_CUSTOMER_DEMO === true
+    // 일반 주소(?demo=customer 없음)로 열면 세션 플래그를 지워 체험 모드가 절대 남지 않는다.
+    try {
+      var qd = queryDemoCustomer();
+      var wd = window.__OWL_CUSTOMER_DEMO === true;
+      var sd = sessionStorage.getItem(DEMO_SESSION_KEY) === '1';
+      if (qd) { try { sessionStorage.setItem(DEMO_SESSION_KEY, '1'); } catch (e) {} sd = true; }
+      else if (!wd) { try { sessionStorage.removeItem(DEMO_SESSION_KEY); } catch (e) {} sd = false; }
+      _demoEntry = qd ? 'query' : wd ? 'window' : sd ? 'session' : '';
+      _demoActive = !!(qd || wd || sd);
+    } catch (e) { _demoActive = false; _demoEntry = ''; }
     Promise.all([
       fetch('data/exam.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('시험 데이터를 불러오지 못했어요 (' + r.status + ')'); return r.json(); }),
       fetch('data/audio/index.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('음성 목록을 불러오지 못했어요 (' + r.status + ')'); return r.json(); }),
@@ -4798,14 +4907,15 @@
       var nb = res[2];
       S.neighbors = (nb && Array.isArray(nb.groups) && nb.items) ? nb : { groups: [], items: {} };
       var ex = S.meta.examId;
-      LS.progress = LS_PREFIX + ex + '_progress';
-      LS.settings = LS_PREFIX + ex + '_settings';
-      LS.questions = LS_PREFIX + ex + '_questions';
-      LS.auth = LS_PREFIX + ex + '_auth';
-      LS.feedback = LS_PREFIX + ex + '_feedback';
-      LS.trial = LS_PREFIX + ex + '_trial';
-      LS.srs = LS_PREFIX + ex + '_srs';
-      LS.welcome = LS_PREFIX + ex + '_welcome_seen';
+      var pfx = demoMode() ? DEMO_LS_PREFIX : LS_PREFIX;
+      LS.progress = pfx + ex + '_progress';
+      LS.settings = pfx + ex + '_settings';
+      LS.questions = pfx + ex + '_questions';
+      LS.auth = pfx + ex + '_auth';
+      LS.feedback = pfx + ex + '_feedback';
+      LS.trial = pfx + ex + '_trial';
+      LS.srs = pfx + ex + '_srs';
+      LS.welcome = pfx + ex + '_welcome_seen';
       document.title = S.meta.appTitle || document.title;
       document.body.dataset.exam = ex;
       document.body.classList.add('owl-protected');
@@ -4852,12 +4962,14 @@
       S.route = parseHash(location.hash || '#/');
       if (S.route.name === 'subject') S.subjectsRound = subjectRoundOf(S.route.params.si) || S.subjectsRound;
       // 첫 방문(로그인·맛보기·홈 진입 기록 없음)이면 #/ 대신 대문(#/welcome)을 먼저 연다
-      if (S.route.name === 'home' && !welcomeSeen()) {
+      // 신규 고객 체험 모드에서는 welcome_seen 과 무관하게 항상 대문부터 시작한다
+      if (S.route.name === 'home' && (demoMode() || !welcomeSeen())) {
         S.route = mkRoute('welcome', {}, '#/welcome');
         try { history.replaceState(null, '', '#/welcome'); } catch (e) {}
       } else if (S.route.name !== 'welcome') {
         markWelcomeSeen();
       }
+      if (demoMode()) ensureDemoBar();
       render();
     }).catch(function (err) {
       console.error(err);
@@ -4870,6 +4982,8 @@
     route: function () { return S.route; },
     state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome } }; },
     welcome: function () { return { seen: welcomeSeen(), key: LS.welcome, route: S.route.name }; },
+    demo: function () { return { active: demoMode(), entry: _demoEntry, sessionKey: DEMO_SESSION_KEY, prefix: DEMO_LS_PREFIX, bar: !!document.getElementById('demoBar'), keys: { progress: LS.progress, settings: LS.settings, auth: LS.auth, trial: LS.trial, welcome: LS.welcome } }; },
+    demoReset: function () { resetDemoState(); return true; },
     autoRead: function () { return { on: !!(S.settings && S.settings.autoRead), key: autoReadState.key, blocked: !!autoReadState.blocked, unlocked: !!autoReadState.unlocked }; },
     autoNext: function () { return { on: !!(S.settings && S.settings.autoNext), pending: !!autoNextState.timer, dueAt: autoNextState.dueAt, explainDone: !!autoNextState.explainDone }; },
     auth: function () { return S.auth; },
@@ -4895,7 +5009,7 @@
     explainHtmlFor: function (it, ok) { return explainHTML({ ok: ok !== false, msg: '', requeued: {} }, it); },
     numHi: function (s) { return numHi(s); },
     numHiCount: function (s) { return numHiCount(s); },
-    paywall: function () { return { enabled: paywallEnabled(), limit: paywallLimit(), blocked: paywallBlocked(), plan: S.settings.plan, hasPlan: hasPlan(), expired: planExpired(), expiresAt: S.settings.planExpiresAt || '', canceled: !!S.settings.planCanceled }; },
+    paywall: function () { return { enabled: paywallEnabled(), limit: paywallLimit(), blocked: paywallBlocked(), plan: S.settings.plan, hasPlan: hasPlan(), expired: planExpired(), expiresAt: S.settings.planExpiresAt || '', canceled: !!S.settings.planCanceled, demo: demoMode() }; },
     setPaywall: function (on) { if (S.meta && S.meta.paywall) { S.meta.paywall.enabled = !!on; render(); } return paywallBlocked(); },
     unlock: function (planId) { applyPlan(planId || 'monthly'); render(); return S.settings.plan; },
     lock: function () { S.settings.plan = 'free'; S.settings.planExpiresAt = ''; S.settings.planCanceled = false; S.settings.planStartedYMD = ''; saveSettings(); render(); return S.settings.plan; },
