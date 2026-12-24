@@ -1532,8 +1532,9 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .wc-name { font-size: 27px; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; color: #fff; margin-top: 6px; word-break: keep-all; }
 .wc-name.long { font-size: 21px; line-height: 1.28; letter-spacing: -.02em; }
 .wc-sub { font-size: 12.5px; color: rgba(233, 240, 251, .72); margin-top: 2px; }
-.wc-copy { margin-top: 18px; font-size: 17px; line-height: 1.5; font-weight: 600; color: rgba(238, 244, 253, .86); letter-spacing: -.015em; word-break: keep-all; }
+.wc-copy { margin-top: 18px; font-size: 17px; line-height: 1.55; font-weight: 600; color: rgba(238, 244, 253, .86); letter-spacing: -.015em; word-break: keep-all; }
 .wc-copy b { font-weight: 800; color: #fff; }
+.wc-copy-b { display: inline-block; white-space: nowrap; }
 .wc-copy-a { color: var(--gold-2); font-weight: 700; }
 
 .wc-cards { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 14px; }
@@ -1574,7 +1575,7 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 }
 @media (max-width: 380px) {
   .wc-name { font-size: 24px; }
-  .wc-copy { font-size: 15.5px; }
+  .wc-copy { font-size: 15px; }
   .wc-btn { font-size: 15px; padding: 15px 14px; }
 }
 

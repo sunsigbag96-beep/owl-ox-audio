@@ -1961,7 +1961,7 @@
               '<div class="wc-sub">' + esc((meta.appName ? meta.name + ' · ' : '') + ((meta.brand && meta.brand.sub) || '')) + '</div>' +
             '</div>' +
           '</div>' +
-          '<p class="wc-copy"><span class="wc-copy-a">듣기만 하면 졸립니다.</span> <b>듣고, 답해야 넘어가는 기출 학습.</b></p>' +
+          '<p class="wc-copy"><span class="wc-copy-a">듣기만 하면 졸립니다.</span><br><b class="wc-copy-b">듣고, 답해야 넘어가는 기출 학습.</b></p>' +
         '</div>' +
       '</section>' +
       '<section class="wc-cards" id="welcomeCards" aria-label="앱 핵심 특징">' +
