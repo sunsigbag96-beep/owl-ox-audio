@@ -2,9 +2,9 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-24T09:59:54+09:00",
- "buildHash": "c6b216b9",
- "cacheName": "owl-frame-jutaek-c6b216b9",
+ "builtAt": "2026-12-24T13:51:14+09:00",
+ "buildHash": "43fddb2a",
+ "cacheName": "owl-frame-jutaek-43fddb2a",
  "total": 6923,
  "counts": {
   "ox": 5367,
@@ -67,7 +67,7 @@
   "catalog": "7c88fcf2a016ddef1ef57b9766491c0881b574fe18e0f6d1ac6a81ae48622791"
  },
  "iconMode": "copied",
- "files": 18,
- "distBytes": 12406942,
- "distMB": 11.83
+ "files": 19,
+ "distBytes": 12456061,
+ "distMB": 11.88
 }

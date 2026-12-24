@@ -4,7 +4,7 @@
  * index.html 끝에 다음 한 줄을 넣거나 registerSw.js 를 추가한다:
  *   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
  */
-var CACHE = 'owl-frame-jutaek-c6b216b9';
+var CACHE = 'owl-frame-jutaek-43fddb2a';
 var CORE = [
   "./",
   "./index.html",
@@ -23,7 +23,8 @@ var CORE = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/icon-180.png",
-  "./icons/favicon-64.png"
+  "./icons/favicon-64.png",
+  "./icons/welcome-banner.webp"
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

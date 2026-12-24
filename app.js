@@ -1945,6 +1945,7 @@
   }
 
   // ───────────────────────────────────────────────────── 화면: 대문 (#/welcome · 앱 소개 + 로그인)
+  // 블로그(license-ox.tistory.com)의 매력 요소를 접목: ① 와이드 부엉이 배너(히어로 맨 위) ② 깔끔한 알약 특징 칩 줄
   function viewWelcome() {
     var meta = S.meta || {};
     var fem = audioDisplay('female'), mal = audioDisplay('male');
@@ -1954,6 +1955,7 @@
     return '<div class="screen narrow welcome" id="welcomeScreen">' +
       '<section class="wc-hero">' + heroDecoHTML() +
         '<div class="wc-hero-in">' +
+          '<div class="wc-banner-wrap"><img class="wc-banner" id="welcomeBanner" src="icons/welcome-banner.webp" alt="스탠드 조명과 노트북 앞에서 문제를 내는 부엉이 일러스트" width="1200" height="514" decoding="async" fetchpriority="high"></div>' +
           '<div class="wc-brand">' + owlMascotHTML() +
             '<div class="wc-brandtxt">' +
               '<div class="wc-kicker">졸음 예방 기출 학습</div>' +
@@ -1962,12 +1964,13 @@
             '</div>' +
           '</div>' +
           '<p class="wc-copy"><span class="wc-copy-a">듣기만 하면 졸립니다.</span><br><b class="wc-copy-b">듣고, 답해야 넘어가는 기출 학습.</b></p>' +
+          '<ul class="wc-chips" id="welcomeChips" aria-label="한눈에 보는 핵심 기능">' +
+            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">🎧</span>여성·남성 음성</li>' +
+            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">🎤</span>음성답하기</li>' +
+            '<li class="wc-chip"><span class="wc-chip-ico wc-dots" aria-hidden="true"><i>●</i>○○</span>3회 패스</li>' +
+            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">💾</span>진도 자동 저장</li>' +
+          '</ul>' +
         '</div>' +
-      '</section>' +
-      '<section class="wc-cards" id="welcomeCards" aria-label="앱 핵심 특징">' +
-        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>100% 아나운서 사람 목소리</b><span>' + esc(fem.name + ' · ' + mal.name) + ' — 기계음 대신 사람 아나운서 녹음</span></div></div>' +
-        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🧩</div><div class="wc-cardbody"><b>입체 해설 &amp; 이웃 개념 한눈에 비교</b><span>왜 맞는지 3단 해설 · 헷갈리는 이웃 개념을 나란히 비교</span></div></div>' +
-        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎧</div><div class="wc-cardbody"><b>출퇴근·잠들기 전 핸즈프리</b><span>음성 답하기 + O/X 버튼 — 손대지 않고 듣고 답해요</span></div></div>' +
       '</section>' +
       '<section class="wc-actions">' +
         '<div class="wc-btns">' +
@@ -1975,6 +1978,11 @@
           '<button type="button" class="btn navy wide wc-btn" id="welcomeTrial" data-act="welcome-go" data-v="trial">로그인 없이 매일 무료 ' + freeN + '문제 체험</button>' +
         '</div>' +
         '<button type="button" class="wc-skip" id="welcomeSkip" data-act="welcome-go" data-v="home">둘러보기 (홈으로)</button>' +
+      '</section>' +
+      '<section class="wc-cards" id="welcomeCards" aria-label="앱 핵심 특징">' +
+        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>100% 아나운서 사람 목소리</b><span>' + esc(fem.name + ' · ' + mal.name) + ' — 기계음 대신 사람 아나운서 녹음</span></div></div>' +
+        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🧩</div><div class="wc-cardbody"><b>입체 해설 &amp; 이웃 개념 한눈에 비교</b><span>왜 맞는지 3단 해설 · 헷갈리는 이웃 개념을 나란히 비교</span></div></div>' +
+        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎧</div><div class="wc-cardbody"><b>출퇴근·잠들기 전 핸즈프리</b><span>음성 답하기 + O/X 버튼 — 손대지 않고 듣고 답해요</span></div></div>' +
       '</section>' +
       '<div class="wc-trust" id="welcomeTrust"><span class="wc-trust-ico" aria-hidden="true">🛡️</span>' + esc(trust) + '</div>' +
     '</div>';

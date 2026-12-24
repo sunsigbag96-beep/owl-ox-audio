@@ -1540,9 +1540,9 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 }
 
 /* ═══════════════ 대문 (#/welcome · 앱 소개 + 로그인) ═══════════════ */
-.screen.welcome { max-width: 760px; padding-top: 20px; padding-bottom: 26px; }
+.screen.welcome { max-width: 760px; padding-top: 14px; padding-bottom: 26px; }
 .wc-hero {
-  position: relative; overflow: hidden; border-radius: var(--r-xl); padding: 26px 22px 24px; color: #F5F8FD;
+  position: relative; overflow: hidden; border-radius: var(--r-xl); padding: 14px 14px 16px; color: #F5F8FD;
   background:
     radial-gradient(360px 240px at 100% -20%, var(--hero-glow, rgba(217, 164, 65, .38)), rgba(217, 164, 65, 0) 70%),
     radial-gradient(320px 260px at -10% 120%, var(--hero-glow-2, rgba(31, 138, 112, .34)), rgba(31, 138, 112, 0) 70%),
@@ -1550,32 +1550,44 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
   box-shadow: 0 22px 50px rgba(20, 36, 62, .28);
 }
 .wc-hero::after { content: ""; position: absolute; right: -60px; top: -70px; width: 190px; height: 190px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .12); pointer-events: none; }
-.wc-hero > .hero-deco { right: -6px; bottom: -4px; width: min(230px, 62%); }
+.wc-hero > .hero-deco { right: -6px; bottom: -4px; width: min(230px, 62%); opacity: .85; }
 .wc-hero-in { position: relative; z-index: 1; }
-.wc-brand { display: flex; align-items: center; gap: 13px; }
-.wc-brand .owl-svg { width: 82px; height: 82px; }
-.wc-brand { gap: 14px; }
+
+/* 대문 히어로 맨 위 와이드 부엉이 배너 — 둥근 모서리 18px · 얇은 골드 반투명 테두리 · 은은한 그림자 (블로그 배너 접목) */
+.wc-banner-wrap { position: relative; border-radius: 18px; overflow: hidden; margin: 0 0 14px; background: #0d1b33; border: 1px solid rgba(234, 194, 108, .42); box-shadow: 0 14px 30px rgba(4, 12, 26, .38), 0 2px 5px rgba(4, 12, 26, .24); line-height: 0; }
+.wc-banner { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1200 / 514; border-radius: 17px; filter: hue-rotate(var(--wc-banner-hue, 0deg)); }
+.wc-banner-wrap::after { content: ""; position: absolute; inset: 0; border-radius: 17px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); background: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 20%), linear-gradient(180deg, rgba(0, 0, 0, 0) 66%, var(--navy, #14243E) 190%); }
+
+.wc-brand { display: flex; align-items: center; gap: 12px; }
+.wc-brand .owl-svg { width: 60px; height: 60px; }
 .wc-brandtxt { min-width: 0; }
 .wc-kicker { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #1B2233; background: var(--gold-2); border-radius: 999px; padding: 3px 9px; }
-.wc-name { font-size: 27px; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; color: #fff; margin-top: 6px; word-break: keep-all; }
-.wc-name.long { font-size: 21px; line-height: 1.28; letter-spacing: -.02em; }
-.wc-sub { font-size: 12.5px; color: rgba(233, 240, 251, .72); margin-top: 2px; }
-.wc-copy { margin-top: 18px; font-size: 17px; line-height: 1.55; font-weight: 600; color: rgba(238, 244, 253, .86); letter-spacing: -.015em; word-break: keep-all; }
+.wc-name { font-size: 24px; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; color: #fff; margin-top: 5px; word-break: keep-all; }
+.wc-name.long { font-size: 20px; line-height: 1.26; letter-spacing: -.02em; }
+.wc-sub { font-size: 12px; color: rgba(233, 240, 251, .72); margin-top: 2px; }
+.wc-copy { margin-top: 12px; font-size: 17px; line-height: 1.5; font-weight: 600; color: rgba(238, 244, 253, .86); letter-spacing: -.015em; word-break: keep-all; }
 .wc-copy b { font-weight: 800; color: #fff; }
 .wc-copy-b { display: inline-block; white-space: nowrap; }
 .wc-copy-a { color: var(--gold-2); font-weight: 700; }
 
-.wc-cards { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 14px; }
-.wc-card { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid rgba(20, 36, 62, .05); border-radius: 18px; padding: 13px 14px; box-shadow: var(--shadow-sm); min-width: 0; }
-.wc-ico { width: 42px; height: 42px; border-radius: 14px; background: var(--navy-soft); display: grid; place-items: center; font-size: 20px; flex: 0 0 auto; }
-.wc-cardbody { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.wc-cardbody b { font-size: 14.5px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); line-height: 1.32; word-break: keep-all; }
-.wc-cardbody span { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+/* 깔끔한 알약(pill) 특징 칩 줄 — 반투명 + 얇은 골드 테두리 (블로그 칩 접목) */
+.wc-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; }
+.wc-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; color: #F4F8FF; background: rgba(255, 255, 255, .075); border: 1px solid rgba(234, 194, 108, .42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); white-space: nowrap; }
+.wc-chip-ico { font-size: 12.5px; line-height: 1; flex: 0 0 auto; }
+.wc-chip-ico.wc-dots { font-size: 10.5px; letter-spacing: -.5px; color: rgba(255, 255, 255, .42); }
+.wc-chip-ico.wc-dots i { font-style: normal; color: var(--gold-2, #EAC26C); }
 
-.wc-actions { margin-top: 16px; display: grid; gap: 4px; }
-.wc-btns { display: grid; gap: 9px; }
-.wc-btn { padding: 16px 18px; font-size: 16px; border-radius: 18px; }
-.wc-skip { justify-self: center; border: 0; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 800; padding: 10px 14px; text-decoration: underline; text-underline-offset: 3px; }
+.wc-cards { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 12px; }
+.wc-card { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid rgba(20, 36, 62, .05); border-radius: 16px; padding: 9px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.wc-ico { width: 34px; height: 34px; border-radius: 12px; background: var(--navy-soft); display: grid; place-items: center; font-size: 17px; flex: 0 0 auto; }
+.wc-cardbody { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.wc-cardbody b { font-size: 13.5px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); line-height: 1.3; word-break: keep-all; }
+.wc-cardbody span { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.42; word-break: keep-all; }
+
+.wc-actions { margin-top: 12px; display: grid; gap: 2px; }
+.wc-btns { display: grid; gap: 8px; }
+.wc-btn { padding: 14px 16px; font-size: 15.5px; border-radius: 18px; }
+.wc-skip { justify-self: center; border: 0; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 800; padding: 8px 14px; text-decoration: underline; text-underline-offset: 3px; }
 .wc-trust { margin: 10px auto 0; display: flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; max-width: 100%; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 800; color: var(--navy); background: var(--navy-soft); border: 1px solid rgba(29, 52, 87, .12); text-align: center; line-height: 1.45; }
 .wc-trust-ico { font-size: 13px; flex: 0 0 auto; }
 
@@ -1592,19 +1604,31 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .ar-note { font-size: 10.8px; font-weight: 700; color: var(--muted); line-height: 1.4; }
 
 @media (min-width: 760px) {
-  .screen.welcome { max-width: 860px; padding-top: 28px; }
-  .wc-hero { padding: 34px 32px 32px; }
-  .wc-name { font-size: 34px; }
-  .wc-copy { font-size: 21px; margin-top: 22px; }
-  .wc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-  .wc-card { align-items: flex-start; flex-direction: column; padding: 16px 16px 15px; gap: 10px; }
-  .wc-actions { margin-top: 18px; }
+  .screen.welcome { max-width: 860px; padding-top: 22px; }
+  .wc-hero { padding: 20px 24px 24px; }
+  .wc-banner-wrap { max-width: 640px; margin: 0 auto 18px; }
+  .wc-brand { gap: 14px; }
+  .wc-brand .owl-svg { width: 78px; height: 78px; }
+  .wc-name { font-size: 32px; }
+  .wc-name.long { font-size: 28px; }
+  .wc-copy { font-size: 20px; margin-top: 16px; }
+  .wc-chips { gap: 8px; margin-top: 13px; }
+  .wc-chip { font-size: 13px; padding: 7px 13px; }
+  .wc-actions { margin-top: 16px; }
   .wc-btns { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .wc-card { align-items: flex-start; flex-direction: column; padding: 14px 15px 13px; gap: 9px; }
+  .wc-ico { width: 40px; height: 40px; border-radius: 13px; font-size: 19px; }
+  .wc-cardbody b { font-size: 14.5px; }
+  .wc-cardbody span { font-size: 12px; }
 }
 @media (max-width: 380px) {
-  .wc-name { font-size: 24px; }
+  .wc-name { font-size: 21px; }
+  .wc-name.long { font-size: 18.5px; }
+  .wc-brand .owl-svg { width: 54px; height: 54px; }
   .wc-copy { font-size: 15px; }
-  .wc-btn { font-size: 15px; padding: 15px 14px; }
+  .wc-chip { font-size: 11.5px; padding: 6px 9px; }
+  .wc-btn { font-size: 15px; padding: 14px 12px; }
 }
 
 
@@ -1639,10 +1663,5 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .plan-current-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 
 @media (min-width: 760px) {
-  .wc-name.long { font-size: 30px; }
-  .wc-brand .owl-svg { width: 92px; height: 92px; }
-}
-@media (max-width: 380px) {
-  .wc-name.long { font-size: 19px; }
-  .wc-brand .owl-svg { width: 62px; height: 62px; }
+  .wc-trust { font-size: 12.5px; }
 }
