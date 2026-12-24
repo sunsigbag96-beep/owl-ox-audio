@@ -1,0 +1,6173 @@
+/* 🏗️ 부엉이 학습 앱 공통 프레임 — app.js (시험 무관 · 설정은 data/exam.json)
+ * - 시험 이름·날짜·과목·문항 수·질문 태그는 전부 data/exam.json(config/exams/{examId}.json 에서 빌드)
+ * - 저장 키 네임스페이스: owl_frame_{examId}_progress / _settings / _questions  (시험끼리 절대 안 섞임)
+ * - 해시 라우터 + 앱 내부 히스토리 스택 + 논리적 상위 페이지 fallback (홈 제외 모든 화면 좌상단 ←)
+ * - 아나운서 녹음(.m4a)만 재생 — 웹 음성 합성(기계음 낭독) 미사용. 미보유 문항은 "음성 준비 중"
+ * - 2026-12-23 벤치마킹 업그레이드: 스트릭 · 자투리 퀵 스타트 3종 · 하단 고정 액션 바 · 유료화 플러그 슬롯
+ * - 2026-12-23 2차 업그레이드: 망각곡선 자동 복습(Anki식 SRS · owl_frame_{examId}_srs · #/review) · 합격 준비도 점수(Pocket Prep식 Readiness)
+ */
+(function () {
+  'use strict';
+
+  var LS_PREFIX = 'owl_frame_';
+  var DEMO_LS_PREFIX = 'owl_frame_demo_';
+  var DEMO_SESSION_KEY = 'owl_demo_customer';
+  var _demoActive = false;
+  var _demoEntry = '';
+  var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '', essence: '' };
+
+  // ───────────────────────────────────────────────────── 신규 고객 체험 모드 (?demo=customer)
+  // 실제 출시와 같은 완제품 동선(대문 → 무료 5문제 → 결제 → 전체 이용)을 그대로 체험하는 임시 모드.
+  // · 일반 주소(?demo=customer 없음)에서는 절대 켜지지 않고, 저장소도 owl_frame_demo_* 로 완전히 분리돼
+  //   기존 사용자의 진도·설정(owl_frame_*)을 한 바이트도 건드리지 않는다.
+  // · 켜지는 조건: URL 의 ?demo=customer · sessionStorage(owl_demo_customer=1) · window.__OWL_CUSTOMER_DEMO === true
+  function queryDemoCustomer() {
+    try { return /(?:^|[?&])demo=customer(?:&|$)/.test(String(location.search || '')); } catch (e) { return false; }
+  }
+  function demoMode() { return _demoActive || window.__OWL_CUSTOMER_DEMO === true; }
+  function demoStateText() {
+    if (!demoMode()) return '';
+    if (hasPlan()) { var pl = planOf(S.settings.plan); return (pl ? pl.name : S.settings.plan) + ' 이용 중'; }
+    return '무료 ' + todayCount() + '/' + paywallLimit();
+  }
+
+  // ───────────────────────────────────────────────────── 기본 유틸
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  // 화면에 보이면 안 되는 내부 메모(뮤즈·피클·검수·합본 등) 거르기 · 법령 기준일은 실제 날짜만
+  var HIDDEN_WORD = /뮤즈|Muse|피클|Pickle|2차\s*검수\s*완료|2차\s*검수|자체\s*검수\s*완료|자체\s*검수/i;
+  var HIDDEN_WORD_G = /뮤즈\s*AI|뮤즈|Muse|피클|Pickle|2차\s*검수\s*완료|2차\s*검수|자체\s*검수\s*완료|자체\s*검수/gi;
+  function cleanUI(s) {
+    var t = String(s == null ? '' : s);
+    if (!HIDDEN_WORD.test(t)) return t;
+    t = t.replace(/\([^()]*\)/g, function (m) { return HIDDEN_WORD.test(m) ? '' : m; });
+    t = t.replace(HIDDEN_WORD_G, '');
+    return t.replace(/\s{2,}/g, ' ').replace(/\s+([.,·)])/g, '$1').replace(/^[\s·,/:\\-]+|[\s·,/:\\-]+$/g, '').trim();
+  }
+  function lawLabel(law) {
+    var t = String(law == null ? '' : law).trim();
+    if (!t || /미확인|기준일\s*없음|^없음$/.test(t)) return '';
+    var m = t.match(/(20\d{2})[-.]\s?(\d{1,2})[-.]\s?(\d{1,2})/);
+    if (m) return '법령 ' + m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]) + ' 기준';
+    var c = cleanUI(t).replace(/^법령\s*기준일?\s*[:：]?\s*/, '');
+    return c ? '법령 ' + c : '';
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    return Math.floor(sec / 60) + ':' + pad2(sec % 60);
+  }
+  function todayKST() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+  }
+  function addDaysYMD(dateStr, delta) {
+    var t = Date.parse(dateStr + 'T00:00:00Z');
+    var d = new Date(t + delta * 86400000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function daysUntil(dateStr) {
+    if (!dateStr) return null;
+    var a = Date.parse(todayKST() + 'T00:00:00Z');
+    var b = Date.parse(dateStr + 'T00:00:00Z');
+    if (!isFinite(a) || !isFinite(b)) return null;
+    return Math.round((b - a) / 86400000);
+  }
+  function ddayText(dateStr) {
+    var n = daysUntil(dateStr);
+    if (n == null) return '';
+    if (n > 0) return 'D-' + n;
+    if (n === 0) return 'D-DAY';
+    return 'D+' + Math.abs(n);
+  }
+  function dateLabel(dateStr) { return String(dateStr || '').replace(/-/g, '.'); }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  // ───────────────────────────────────────────────────── 상태
+  var S = {
+    meta: null,
+    audio: null,
+    audioBase: '',
+    subjects: {},
+    subjectPromise: {},
+    progress: null,
+    settings: null,
+    questions: [],
+    route: { name: 'home', params: {}, hash: '#/' },
+    nav: { stack: [], internalHash: null },
+    subjectsRound: null,
+    session: null,
+    listen: null,
+    sheet: null,
+    playingKind: null,
+    voiceMsg: '',
+    renderToken: 0,
+    lastFeedback: null,
+    auth: null,
+    feedback: [],
+    trial: null,
+    srs: {},
+    neighbors: null,
+    authUi: { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null },
+    checkout: null,
+    fbUi: { stars: 0, cat: '', text: '', submitted: false },
+    essence: { ready: false, loading: null, failed: false, total: 0, unitsTotal: 0, unitsCovered: 0, minPerUnit: 0, bySubject: {}, byId: {} },
+  };
+
+  function feats() { return (S.meta && S.meta.features) || {}; }
+  function featInt(k, d) { var v = feats()[k]; return (typeof v === 'number' && isFinite(v)) ? v : d; }
+  function goalOptions() { var g = feats().goalOptions; return Array.isArray(g) && g.length ? g : [20, 50, 80, 100, 120]; }
+  function goalMin() { var n = Number(feats().goalMin); return isFinite(n) && n >= 1 ? n : 5; }
+  function goalMax() { var n = Number(feats().goalMax); return isFinite(n) && n >= 1 ? n : 500; }
+  function clampGoal(v) { var n = Math.round(Number(v) || 0); return clamp(n, goalMin(), goalMax()); }
+  function rateOptions() { var r = feats().rates; return Array.isArray(r) && r.length ? r : [1.0, 1.2, 1.5]; }
+  function roundNames() { return ((S.meta && S.meta.rounds) || []).map(function (r) { return r.name; }); }
+  function roundIndex(name) {
+    var rs = (S.meta && S.meta.rounds) || [];
+    for (var i = 0; i < rs.length; i++) if (rs[i].name === name) return i;
+    return 0;
+  }
+  function roundTone(name) { var i = roundIndex(name); return i === 0 ? 'navy' : i === 1 ? 'emerald' : 'gold'; }
+  function roundPillCls(name) { var i = roundIndex(name); return i === 0 ? '' : i === 1 ? ' r2' : ' r3'; }
+  function roundPassCls(name) { var i = roundIndex(name); return i === 0 ? '' : i === 1 ? ' r2' : ' r3'; }
+  function sessionOf(round) { return ((S.meta && S.meta.schedule && S.meta.schedule.sessions) || {})[round] || null; }
+  function sessHasDate(sess) { return !!(sess && sess.examDate); }
+  function audioDisplay(g) {
+    var d = ((S.meta && S.meta.audio && S.meta.audio.display) || {})[g] || {};
+    return {
+      name: d.name || (g === 'male' ? '남성' : '여성'),
+      label: d.label || d.name || g,
+      short: d.short || (g === 'male' ? '남' : '여'),
+    };
+  }
+
+  // ───────────────────────────────────────────────────── 문제 유형(OX·계산·단답) 필터 + 단답형 노출 정책
+  // · 실제 주관식(단답형)이 출제되는 과목(su.allowShort === true)에서만 단답형을 보여 준다.
+  //   시험별 정책은 config/exams/{examId}.json 의 exam.allowShort → 빌드 메타 subjects[].allowShort 로 들어오고,
+  //   값이 없으면 안전 기본값 false (주택관리사보 2차처럼 실제 주관식이 있는 회차만 true).
+  // · 유형 칩 상태는 S.settings.types = { ox, calc, short } 에 저장한다(기본 모두 ON).
+  var TYPE_KEYS = ['ox', 'calc', 'short'];
+  var TYPE_LABEL = { ox: 'O/X', calc: '계산', short: '단답' };
+  var TYPE_META_LABEL = { ox: 'OX', calc: '계산', short: '단답' };
+  function subjectAllowsShort(si) {
+    var su = S.meta && S.meta.subjects && S.meta.subjects[si];
+    if (su && typeof su.allowShort === 'boolean') return su.allowShort;
+    return false;
+  }
+  function typePrefs() {
+    var t = (S.settings && S.settings.types) || null;
+    return { ox: !t || t.ox !== false, calc: !t || t.calc !== false, short: !t || t.short !== false };
+  }
+  function typeOn(qt) { return typePrefs()[qt || 'ox'] !== false; }
+  // 홈 문제 유형 모드 3버튼 — 원터치 프리셋 [O/X·출퇴근] · [단답형] · [섞기]
+  //   ox   = O/X만 (적는 문제 0건 · 출퇴근 귀로 풀기)
+  //   short= 계산형 단답 + 주관식 단답 통합 (문제 화면 배지에서 🧮 계산형 / ✏️ 주관식으로 구분 표시)
+  //   all  = 전체 유형 섞기 (기본값)
+  var TYPE_MODE_PRESETS = {
+    ox: { ox: true, calc: false, short: false },
+    short: { ox: false, calc: true, short: true },
+    all: { ox: true, calc: true, short: true },
+  };
+  // 지금 types 상태가 3모드 중 어디에 해당하는지 (시험에 실제 있는 유형만 따진다 — 단답 없는 시험은 계산만 켜도 '단답형')
+  function examTypeMode() {
+    var t = typePrefs(), av = availTypesForCounts(examCounts());
+    var on = av.filter(function (k) { return t[k]; });
+    if (!on.length) return '';
+    if (on.length === av.length) return 'all';
+    if (on.length === 1 && on[0] === 'ox') return 'ox';
+    if (on.indexOf('ox') < 0) return 'short';
+    return '';
+  }
+  function normCounts(c) {
+    return { ox: Number(c && c.ox) || 0, calc: Number(c && c.calc) || 0, short: Number(c && c.short) || 0 };
+  }
+  function suCounts(su) {
+    var c = normCounts(su && su.counts);
+    if (!su || su.allowShort === false) c.short = 0; // 메타에 단답이 남아 있어도 정책상 숨김
+    return c;
+  }
+  function unitCounts(si, u) {
+    var c = normCounts(u && u.counts);
+    if (!subjectAllowsShort(si)) c.short = 0;
+    return c;
+  }
+  function availTypesForCounts(c) {
+    var out = [];
+    TYPE_KEYS.forEach(function (k) { if ((Number(c && c[k]) || 0) > 0) out.push(k); });
+    return out;
+  }
+  function sumVisibleTypes(c, skipShort) {
+    var t = typePrefs(), s = 0;
+    TYPE_KEYS.forEach(function (k) {
+      if (k === 'short' && skipShort) return;
+      if (t[k] && (Number(c && c[k]) || 0) > 0) s += Number(c[k]);
+    });
+    return s;
+  }
+  function visibleSubjectTotal(su) { return sumVisibleTypes(suCounts(su)); }
+  function visibleUnitTotal(si, u) { return sumVisibleTypes(unitCounts(si, u)); }
+  // 현재 유형 필터로 보이는 문항 중 음성이 연결된 문항 수 — 유형별 음성 카운트(audioCounts)가 있으면 정확히 합산,
+  // 없으면 표시 문항 수를 넘지 않게 보수적으로 맞춘다(문항 1,169 < 음성 1,281 같은 불일치 방지).
+  function visibleAudioSubject(su) {
+    if (su && su.audioCounts) {
+      var a = normCounts(su.audioCounts);
+      if (su.allowShort === false) a.short = 0;
+      return sumVisibleTypes(a);
+    }
+    return Math.min(Number(su && su.withAudio) || 0, visibleSubjectTotal(su));
+  }
+  function visibleAudioUnit(si, u) {
+    if (u && u.audioCounts) {
+      var a = normCounts(u.audioCounts);
+      if (!subjectAllowsShort(si)) a.short = 0;
+      return sumVisibleTypes(a);
+    }
+    return Math.min(Number(u && u.withAudio) || 0, visibleUnitTotal(si, u));
+  }
+  function examCounts() {
+    var c = { ox: 0, calc: 0, short: 0 };
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var sc = suCounts(su); c.ox += sc.ox; c.calc += sc.calc; c.short += sc.short; });
+    return c;
+  }
+  function visibleTotal() { return sumVisibleTypes(examCounts()); }
+  function typeCountText(c) {
+    var bits = [];
+    TYPE_KEYS.forEach(function (k) { if ((Number(c && c[k]) || 0) > 0) bits.push(TYPE_META_LABEL[k] + ' ' + fmt(c[k])); });
+    return bits.join(' · ');
+  }
+  function typeHiddenIn(c) {
+    var t = typePrefs();
+    return TYPE_KEYS.some(function (k) { return !t[k] && (Number(c && c[k]) || 0) > 0; });
+  }
+  function qtVisible(qt, si) {
+    return typeOn(qt) && !(qt === 'short' && !subjectAllowsShort(si));
+  }
+  function whereVisible(w) {
+    if (!w) return false;
+    if (w.length >= 3) return qtVisible(w[2], w[0]);
+    return true;
+  }
+  function wrongVisible(w) {
+    if (!w) return false;
+    if (w.qt) return qtVisible(w.qt, w.si);
+    return true;
+  }
+
+  // ───────────────────────────────────────────────────── 오답노트 · 망각곡선 복습 — 유형별 보기 필터 (전체 / O/X / 계산 / 단답)
+  // · 홈의 학습 범위 유형 토글(S.settings.types)과 별개다 — 여기는 '보여 줄 오답·복습 문항'을 고르는 단일 선택 필터.
+  //   S.settings.wrongType / S.settings.reviewType 에 저장(기본 'all') → 새로고침·탭 이동 후에도 유지.
+  // · 시험이 허용하는 유형만 노출한다: availTypesForCounts(examCounts()) — allowShort=false 인 시험은 '단답' 칩이 자동으로 빠진다.
+  var RV_TYPES = ['all', 'ox', 'calc', 'short'];
+  var RV_LABEL = { all: '전체', ox: 'O/X', calc: '계산', short: '단답' };
+  function rvNormType(k) { return RV_TYPES.indexOf(k) >= 0 ? k : 'all'; }
+  function rvAvailTypes() { return availTypesForCounts(examCounts()); }
+  function rvCountsTotal(c) { return (Number(c && c.ox) || 0) + (Number(c && c.calc) || 0) + (Number(c && c.short) || 0); }
+  function rvClampSel(k) {
+    var t = rvNormType(k);
+    return (t === 'all' || rvAvailTypes().indexOf(t) >= 0) ? t : 'all';
+  }
+  function wrongTypeSel() { return rvClampSel(S.settings && S.settings.wrongType); }
+  function reviewTypeSel() { return rvClampSel(S.settings && S.settings.reviewType); }
+  // 유형별 필터 칩 한 줄 — 단일 선택(전체·O/X·계산·단답) + 건수 배지. 4개면 4등분·3개면 3등분 그리드로 균등 비율.
+  function rvFilterBarHTML(kind, counts, selected) {
+    var av = rvAvailTypes();
+    if (!av.length) return '';
+    var keys = ['all'].concat(av);
+    var sel = (RV_TYPES.indexOf(selected) >= 0 && keys.indexOf(selected) >= 0) ? selected : 'all';
+    var c = { ox: Number(counts && counts.ox) || 0, calc: Number(counts && counts.calc) || 0, short: Number(counts && counts.short) || 0 };
+    var total = rvCountsTotal(c);
+    var isWrong = kind === 'wrong';
+    var title = isWrong ? '🎛️ 유형별로 보기' : '🎛️ 유형별로 복습';
+    var note = isWrong
+      ? (sel === 'all' ? '유형을 고르면 그 유형만 모아 보여요' : RV_LABEL[sel] + ' 오답만 모아 봐요')
+      : (sel === 'all' ? '유형을 고르면 그 유형만 복습해요' : RV_LABEL[sel] + ' 문제만 복습해요');
+    var act = isWrong ? 'wrong-type' : 'review-type';
+    var idp = isWrong ? 'wrongType' : 'reviewType';
+    var chips = keys.map(function (k) {
+      var on = k === sel;
+      var n = k === 'all' ? total : c[k];
+      return '<button type="button" class="rv-chip' + (on ? ' on' : '') + '" id="' + idp + '_' + k + '" data-act="' + act + '" data-v="' + k + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" aria-label="' + RV_LABEL[k] + ' ' + fmt(n) + '문제' + (on ? ' 선택됨' : '') + '">' +
+        '<span class="rv-label">' + RV_LABEL[k] + '</span><span class="rv-count">' + fmt(n) + '</span></button>';
+    }).join('');
+    return '<section class="type-filter rv-filter" id="' + (isWrong ? 'wrongTypeFilter' : 'reviewTypeFilter') + '" aria-label="' + (isWrong ? '오답 유형 필터' : '복습 유형 필터') + '">' +
+      '<div class="type-filter-head"><span class="tf-title">' + title + '</span><span class="tf-note">' + esc(note) + '</span></div>' +
+      '<div class="rv-chips n' + keys.length + '" role="tablist" aria-label="문제 유형 고르기">' + chips + '</div>' +
+    '</section>';
+  }
+  // 오늘 복습 대기(dueDate <= 오늘) 문항을 유형별로 센다 — 복습 화면 필터 칩 건수
+  function srsDueTypeCounts() {
+    var c = { ox: 0, calc: 0, short: 0 };
+    var av = rvAvailTypes();
+    srsDueList(todayKST()).forEach(function (x) {
+      var w = S.progress && S.progress.where ? S.progress.where[x.id] : null;
+      if (!w) return;
+      var qt = w[2] || 'ox';
+      if (qt === 'short' && !subjectAllowsShort(w[0])) return;
+      if (av.indexOf(qt) < 0) return;
+      if (c[qt] != null) c[qt] += 1;
+    });
+    return c;
+  }
+
+  function defaultProgress() {
+    return { v: 1, counts: {}, where: {}, wrong: {}, last: null, daily: {}, totalAnswered: 0, totalCorrect: 0, subj: {} };
+  }
+  function defaultSrs() { return {}; }
+  function defaultSettings() {
+    return {
+      gender: 'female', rate: featInt('defaultRate', 1.0), goal: featInt('goalDefault', 20),
+      voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free',
+      alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
+      essenceMode: false,
+      types: { ox: true, calc: true, short: true },
+      wrongType: 'all', reviewType: 'all',
+    };
+  }
+  function defaultAuth() {
+    return { v: 1, mode: 'guest', email: '', provider: '', marketing: false, agreedTerms: false, agreedPrivacy: false, joinedAt: null };
+  }
+  function defaultTrial() { return { date: '', ids: [], done: false, score: 0 }; }
+  function isMember() { return !!(S.auth && S.auth.mode === 'member'); }
+  function saveAuth() {
+    try { localStorage.setItem(LS.auth, JSON.stringify(S.auth)); } catch (e) {}
+  }
+  function saveFeedback() {
+    try { localStorage.setItem(LS.feedback, JSON.stringify(S.feedback)); } catch (e) {}
+  }
+  function legalCfg() { return (S.meta && S.meta.legal) || {}; }
+  function lv(v) { var t = String(v == null ? '' : v).trim(); return t || '출시 전 입력 예정'; }
+  function isPendingLegal(v) { return lv(v) === '출시 전 입력 예정'; }
+  function loadStore(key, def) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return def;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return def;
+      return o;
+    } catch (e) { return def; }
+  }
+  function saveProgress() {
+    try { localStorage.setItem(LS.progress, JSON.stringify(S.progress)); } catch (e) {}
+  }
+  function saveSettings() {
+    try { localStorage.setItem(LS.settings, JSON.stringify(S.settings)); } catch (e) {}
+  }
+  function saveQuestions() {
+    try { localStorage.setItem(LS.questions, JSON.stringify(S.questions)); } catch (e) {}
+  }
+  function saveSrs() {
+    try { localStorage.setItem(LS.srs, JSON.stringify(S.srs)); } catch (e) {}
+  }
+  // 대문(앱 소개 + 로그인) — 로그인·맛보기·홈 진입 기록이 없는 첫 방문 1회만 #/welcome 을 먼저 보여 준다
+  function welcomeSeen() {
+    try { if (localStorage.getItem(LS.welcome) === '1') return true; } catch (e) {}
+    return !!(S.auth && S.auth.mode === 'member');
+  }
+  function markWelcomeSeen() {
+    try { if (LS.welcome && localStorage.getItem(LS.welcome) !== '1') localStorage.setItem(LS.welcome, '1'); } catch (e) {}
+  }
+
+  // ───────────────────────────────────────────────────── 신규 고객 체험 모드 상단 배지 · [처음으로]
+  // 아주 작은 반투명 바 하나만 둔다: 🧪 신규 고객 체험 모드 · 현재 상태 · [처음으로]
+  function ensureDemoBar() {
+    if (!demoMode()) return;
+    var bar = document.getElementById('demoBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'demoBar';
+      bar.className = 'demo-bar';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', '신규 고객 체험 모드');
+      bar.innerHTML =
+        '<span class="demo-bar-tag"><span class="demo-bar-ico" aria-hidden="true">🧪</span>신규 고객 체험 모드</span>' +
+        '<span class="demo-bar-state" id="demoBarState"></span>' +
+        '<button type="button" class="demo-bar-reset" id="demoResetBtn" data-act="demo-reset" title="체험 상태를 처음 설치 상태로 되돌리고 대문으로 돌아가요">처음으로</button>';
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.body.classList.add('demo-customer');
+      syncDemoBarHeight();
+      window.addEventListener('resize', syncDemoBarHeight);
+    }
+    updateDemoBar();
+  }
+  function syncDemoBarHeight() {
+    var bar = document.getElementById('demoBar');
+    if (!bar) return;
+    try { document.documentElement.style.setProperty('--demo-bar-h', Math.round(bar.getBoundingClientRect().height) + 'px'); } catch (e) {}
+  }
+  function updateDemoBar() {
+    if (!demoMode()) return;
+    var st = document.getElementById('demoBarState');
+    if (st) st.textContent = demoStateText();
+    syncDemoBarHeight();
+  }
+  // [처음으로] — 체험 저장소(owl_frame_demo_*)만 지우고 첫 설치 상태(대문)로 되돌린다. 일반 진도(owl_frame_*)는 건드리지 않는다.
+  function resetDemoState() {
+    try {
+      var rm = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(DEMO_LS_PREFIX) === 0) rm.push(k);
+      }
+      rm.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    } catch (e) {}
+    try { sessionStorage.setItem(DEMO_SESSION_KEY, '1'); } catch (e) {}
+    stopAudio(); stopVoice();
+    resetExplainState();
+    S.progress = defaultProgress();
+    S.settings = defaultSettings();
+    S.questions = [];
+    S.auth = defaultAuth();
+    S.feedback = [];
+    S.trial = defaultTrial();
+    S.srs = {};
+    S.checkout = null;
+    S.session = null;
+    S.listen = null;
+    S.sheet = null;
+    var sr = document.getElementById('sheetRoot');
+    if (sr) sr.innerHTML = '';
+    S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null };
+    S.nav = { stack: [], internalHash: '#/welcome' };
+    S.subjectsRound = ((S.meta && S.meta.rounds && S.meta.rounds[0]) || { name: '1차' }).name;
+    autoReadState.key = null;
+    autoReadState.blocked = false;
+    ensureDemoBar();
+    toast('처음 설치 상태로 되돌렸어요 — 신규 고객 체험을 다시 시작합니다.');
+    if (location.hash === '#/welcome') onHashChange();
+    else { S.nav.internalHash = '#/welcome'; location.hash = '#/welcome'; }
+  }
+
+  function passStreakGoal() { return Math.max(1, featInt('passStreak', 3)); }
+  function passedCount() {
+    var goal = passStreakGoal(), n = 0;
+    for (var id in S.progress.counts) if ((S.progress.counts[id] || 0) >= goal) n++;
+    return n;
+  }
+  function learningCount() {
+    var goal = passStreakGoal(), n = 0;
+    for (var id in S.progress.counts) { var c = S.progress.counts[id] || 0; if (c > 0 && c < goal) n++; }
+    return n;
+  }
+  function wrongCount() { return Object.keys(S.progress.wrong || {}).length; }
+  function todayCount() { return S.progress.daily[todayKST()] || 0; }
+  function passedInUnit(si, ui) {
+    var goal = passStreakGoal(), n = 0;
+    for (var id in S.progress.counts) {
+      if ((S.progress.counts[id] || 0) >= goal) {
+        var w = S.progress.where[id];
+        if (w && w[0] === si && w[1] === ui && whereVisible(w)) n++;
+      }
+    }
+    return n;
+  }
+  function passedInSubject(si) {
+    var su = S.meta.subjects[si];
+    if (!su) return 0;
+    var n = 0;
+    for (var i = 0; i < su.units.length; i++) n += passedInUnit(si, i);
+    return n;
+  }
+  function wrongInUnit(si, ui) {
+    var n = 0;
+    for (var id in S.progress.wrong) {
+      var w = S.progress.wrong[id];
+      if (w && w.si === si && w.ui === ui) n++;
+    }
+    return n;
+  }
+  function subjectRoundOf(si) {
+    var su = S.meta && S.meta.subjects[si];
+    return su ? su.round : null;
+  }
+  // 연속 학습 스트릭 (🔥 N일) — 오늘 풀었으면 오늘부터, 아직이면 어제까지 이어진 날짜 수
+  function streakDays() {
+    var daily = S.progress.daily || {};
+    var today = todayKST();
+    var cur = daily[today] ? today : (daily[addDaysYMD(today, -1)] ? addDaysYMD(today, -1) : null);
+    if (!cur) return 0;
+    var n = 0, d = cur;
+    while (daily[d]) { n++; d = addDaysYMD(d, -1); }
+    return n;
+  }
+  // 취약 단원 (근거: 오답 수 + 아직 패스 못 한 학습 수) — 데이터가 없으면 null
+  function weakUnit() {
+    var buckets = {};
+    function get(si, ui) { var k = si + ':' + ui; return buckets[k] || (buckets[k] = { si: si, ui: ui, wrong: 0, seen: 0, passed: 0 }); }
+    for (var id in S.progress.counts) {
+      var w = S.progress.where[id];
+      if (!w || !whereVisible(w)) continue;
+      var g = get(w[0], w[1]);
+      g.seen += 1;
+      if ((S.progress.counts[id] || 0) >= passStreakGoal()) g.passed += 1;
+    }
+    for (var id2 in S.progress.wrong) {
+      var w2 = S.progress.wrong[id2];
+      if (!w2 || !wrongVisible(w2)) continue;
+      get(w2.si, w2.ui).wrong += 1;
+    }
+    var best = null;
+    for (var k in buckets) {
+      var u = buckets[k];
+      var su = S.meta.subjects[u.si];
+      if (!su || !su.units[u.ui]) continue;
+      if (u.seen === 0 && u.wrong === 0) continue;
+      u.score = u.wrong * 5 + Math.max(0, u.seen - u.passed);
+      if (u.score > 0 && (!best || u.score > best.score)) best = u;
+    }
+    return best;
+  }
+
+  // ───────────────────────────────────────────────────── 라우터
+  function mkRoute(name, params, hash) { return { name: name, params: params || {}, hash: hash }; }
+
+  function parseHash(raw) {
+    var h = String(raw || '').replace(/^#/, '');
+    var parts = h.split('/').filter(Boolean);
+    if (!parts.length) return mkRoute('home', {}, '#/');
+    var si, ui;
+    switch (parts[0]) {
+      case 'welcome': return mkRoute('welcome', {}, '#/welcome');
+      case 'subjects': return mkRoute('subjects', {}, '#/subjects');
+      case 'subject':
+        si = parseInt(parts[1], 10);
+        if (!isNaN(si)) return mkRoute('subject', { si: si }, '#/subject/' + si);
+        break;
+      case 'wrong': return mkRoute('wrong', {}, '#/wrong');
+      case 'review': return mkRoute('study', { mode: 'review' }, '#/review');
+      case 'listen': return mkRoute('listen', {}, '#/listen');
+      case 'my': return mkRoute('my', {}, '#/my');
+      case 'settings': return mkRoute('settings', {}, '#/settings');
+      case 'plans': return mkRoute('plans', {}, '#/plans');
+      case 'guide': return mkRoute('guide', {}, '#/guide');
+      case 'exam-info': return mkRoute('examInfo', {}, '#/exam-info');
+      case 'auth': return mkRoute('auth', {}, '#/auth');
+      case 'feedback': return mkRoute('feedback', {}, '#/feedback');
+      case 'legal': {
+        var ltab = parts[1] || 'terms';
+        if (['terms', 'privacy', 'refund', 'business'].indexOf(ltab) < 0) {
+          return mkRoute('home', {}, '#/');
+        }
+        return mkRoute('legal', { tab: ltab }, parts[1] ? '#/legal/' + ltab : '#/legal');
+      }
+      case 'checkout': {
+        var pid = parts[1] || null;
+        return mkRoute('checkout', { planId: pid }, pid ? '#/checkout/' + pid : '#/checkout');
+      }
+      case 'trial': return mkRoute('study', { mode: 'trial' }, '#/trial');
+      case 'study':
+        if (parts[1] === 'quick') return mkRoute('study', { mode: 'quick' }, '#/study/quick');
+        if (parts[1] === 'unit' && parts[2] != null && parts[3] != null) {
+          si = parseInt(parts[2], 10); ui = parseInt(parts[3], 10);
+          if (!isNaN(si) && !isNaN(ui)) return mkRoute('study', { mode: 'unit', si: si, ui: ui }, '#/study/unit/' + si + '/' + ui);
+        }
+        if (parts[1] === 'subject' && parts[2] != null) {
+          si = parseInt(parts[2], 10);
+          if (!isNaN(si)) return mkRoute('study', { mode: 'subject', si: si }, '#/study/subject/' + si);
+        }
+        if (parts[1] === 'wrong') {
+          if (parts[2] != null && parts[3] != null) {
+            si = parseInt(parts[2], 10); ui = parseInt(parts[3], 10);
+            if (!isNaN(si) && !isNaN(ui)) return mkRoute('study', { mode: 'wrong', si: si, ui: ui }, '#/study/wrong/' + si + '/' + ui);
+          }
+          return mkRoute('study', { mode: 'wrong' }, '#/study/wrong');
+        }
+        if (parts[1] === 'resume') return mkRoute('study', { mode: 'resume' }, '#/study/resume');
+        break;
+    }
+    return mkRoute('home', {}, '#/');
+  }
+
+  function parentOf(route) {
+    switch (route.name) {
+      case 'welcome': return '#/';
+      case 'subjects': return '#/';
+      case 'subject': return '#/subjects';
+      case 'wrong': return '#/';
+      case 'listen': return '#/';
+      case 'my': return '#/';
+      case 'settings': return '#/';
+      case 'plans': return '#/my';
+      case 'guide': return '#/my';
+      case 'examInfo': return '#/';
+      case 'auth': return '#/my';
+      case 'legal': return '#/my';
+      case 'checkout': return '#/plans';
+      case 'feedback': return '#/my';
+      case 'study':
+        if (route.params.mode === 'unit' || route.params.mode === 'subject') return '#/subject/' + route.params.si;
+        if (route.params.mode === 'wrong') return '#/wrong';
+        if (route.params.mode === 'trial') return '#/';
+        return '#/';
+      default: return '#/';
+    }
+  }
+
+  function navigate(hashStr, opts) {
+    opts = opts || {};
+    var target = parseHash(hashStr);
+    if (target.hash === S.route.hash) return;
+    if (opts.push !== false) S.nav.stack.push(S.route.hash);
+    S.nav.internalHash = target.hash;
+    if (location.hash === target.hash) onHashChange();
+    else location.hash = target.hash;
+  }
+
+  // 전단계(←): 앱 내부 히스토리 스택 → 없으면 논리적 상위 페이지 fallback
+  function goBack() {
+    var cur = S.route.hash;
+    var target = null;
+    while (S.nav.stack.length) {
+      var t = S.nav.stack.pop();
+      if (t && t !== cur) { target = t; break; }
+    }
+    if (!target) target = parentOf(S.route);
+    if (!target || target === cur) target = '#/';
+    var parsed = parseHash(target);
+    S.nav.internalHash = parsed.hash;
+    if (location.hash === parsed.hash) onHashChange();
+    else location.hash = parsed.hash;
+  }
+
+  function onHashChange() {
+    var parsed = parseHash(location.hash || '#/');
+    if (location.hash !== parsed.hash) {
+      try { history.replaceState(null, '', parsed.hash); } catch (e) {}
+    }
+    if (S.nav.internalHash && S.nav.internalHash === parsed.hash) {
+      S.nav.internalHash = null;
+    } else {
+      if (S.nav.stack.length && S.nav.stack[S.nav.stack.length - 1] === parsed.hash) S.nav.stack.pop();
+      S.nav.internalHash = null;
+    }
+    S.route = parsed;
+    autoReadState.key = null;
+    autoReadState.blocked = false;
+    if (parsed.name !== 'welcome') markWelcomeSeen();
+    if (parsed.name !== 'study') S.session = null;
+    if (parsed.name === 'subject') {
+      var r = subjectRoundOf(parsed.params.si);
+      if (r) S.subjectsRound = r;
+    }
+    if (S.listen) S.listen.token += 1;
+    resetExplainState();
+    stopAudio();
+    stopVoice();
+    S.playingKind = null;
+    S.voiceMsg = '';
+    if (S.sheet) { S.sheet = null; renderSheet(); }
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  // ───────────────────────────────────────────────────── 데이터 로딩
+  function ensureSubject(si) {
+    if (S.subjects[si]) return Promise.resolve(S.subjects[si]);
+    if (S.subjectPromise[si]) return S.subjectPromise[si];
+    S.subjectPromise[si] = fetch('data/questions/s' + si + '.json', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('과목 데이터를 불러오지 못했어요 (' + r.status + ')');
+        return r.json();
+      })
+      .then(function (j) {
+        // 단답형 노출 정책(allowShort=false) — 메모리에서만 단답형을 빼서 학습 큐·엑기스·자투리·맛보기에서 빠지게 한다. 원본 데이터 파일은 그대로.
+        if (!subjectAllowsShort(si) && j && Array.isArray(j.units)) {
+          j.units.forEach(function (u) {
+            if (u && Array.isArray(u.items)) u.items = u.items.filter(function (it) { return it && it.qt !== 'short'; });
+          });
+        }
+        S.subjects[si] = j; try { buildSubjectEssence(si, j); refreshEssenceDom(); } catch (e) {} return j;
+      })
+      .catch(function (err) { delete S.subjectPromise[si]; throw err; });
+    return S.subjectPromise[si];
+  }
+
+  function unitEntries(pay, si, ui) {
+    var out = [];
+    var u = pay.units[ui];
+    if (!u) return out;
+    u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
+    return out;
+  }
+  function subjectEntries(pay, si) {
+    var out = [];
+    pay.units.forEach(function (u, ui) {
+      u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
+    });
+    return out;
+  }
+  function itemIndexInUnit(pay, ui, id) {
+    var u = pay.units[ui];
+    if (!u) return 0;
+    for (var i = 0; i < u.items.length; i++) if (u.items[i].id === id) return i;
+    return 0;
+  }
+
+  // ───────────────────────────────────────────────────── 🔥 엑기스 핵심 (사장님 확정 기준 2026-12-25 · ESSENCE-RULES.md)
+  // ① 개정사항·최신 법령 문항 최우선 포함 ② 최근 빈출 기출 우선(최근 연도 가중 · 오래된 단발 기출 감점)
+  // ③ 전 단원 범위 커버 100% ④ 3단 해설 깊이·비교 해설·이웃 개념 판 가점 ⑤ 별점(기출 빈도) 기본
+  // · 문항 데이터 파일(내용·음성·ID)은 건드리지 않고 클라이언트에서만 고른다.
+  // · 단원마다 상위 30%(올림) 안에서 — 개정·신설 문항(최근 개정 문구/메타)은 전부 우선 포함하고,
+  //   나머지는 ★★★ 이상 후보를 점수(별점 → 최근성 → 해설 깊이) 순으로 뽑는다.
+  // · 후보가 최소 커버(3문항, 작은 단원은 단원 크기만큼)보다 적거나 0개면
+  //   그 단원에서 점수 순으로 보강해 모든 단원이 최소 1~3문항은 반드시 포함되게 한다(커버리지 100%).
+  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 3 };
+  var ESSENCE_CURRENT_YEAR = 2026; // 최근성 가중 기준 연도(최신 회차 2026)
+
+  function essenceOn() { return !!(S.settings && S.settings.essenceMode); }
+  function essenceRatio() { var v = Number(feats().essenceRatio); return (isFinite(v) && v > 0 && v <= 1) ? v : ESSENCE_DEFAULTS.ratio; }
+  function essenceMinStars() { var v = Number(feats().essenceMinStars); return (isFinite(v) && v >= 1) ? Math.floor(v) : ESSENCE_DEFAULTS.minStars; }
+  function essenceMinCover() { var v = Number(feats().essenceMinCover); return (isFinite(v) && v >= 1) ? Math.floor(v) : ESSENCE_DEFAULTS.minCover; }
+  function essenceStarCount(it) { var m = String((it && it.stars) || '').match(/★/g); return m ? m.length : 0; }
+  function essenceFreqN(it) { var x = examMetaOf(it); return (x && isFinite(Number(x.n))) ? Number(x.n) : 0; }
+  // 출제 연도 배열 — freq(확정: 괄호 안 연도) 우선, 없으면 yr("2015·2019·2021") 파싱
+  function essenceYears(it) {
+    var x = examMetaOf(it), out = [], i, n;
+    if (x && x.years && x.years.length) {
+      for (i = 0; i < x.years.length; i++) { n = parseInt(x.years[i], 10); if (isFinite(n)) out.push(n); }
+    }
+    if (!out.length && it && it.yr && it.yr !== '미확인') {
+      var m = String(it.yr).match(/(?:19|20)\d{2}/g) || [];
+      for (i = 0; i < m.length; i++) { n = parseInt(m[i], 10); if (isFinite(n)) out.push(n); }
+    }
+    return out;
+  }
+  function essenceLatestYear(it) {
+    if (it && typeof it._essY === 'number') return it._essY;
+    var ys = essenceYears(it), y = 0;
+    for (var i = 0; i < ys.length; i++) if (ys[i] > y) y = ys[i];
+    if (it) it._essY = y;
+    return y;
+  }
+  function essenceRecentYear(it) { return essenceLatestYear(it); }
+  // 개정·신설 문항 판별 — 최근(2023~2027) 법령·기준 개정 문구가 문항·해설·메타에 있거나,
+  //   q·concept·variant·trapType·e[0](근거)에 개정/신설이 직접 언급된 문항 (법률 용어 '점유개정'은 제외)
+  function essenceRevHit(txt, meta) {
+    var s = String(txt || '').replace(/점유개정/g, '');
+    if (!s) return false;
+    if (/(20(2[3-7])[^\n]{0,24}?(개정|신설))|((개정|신설)[^\n]{0,24}?20(2[3-7]))/.test(s)) return true;
+    return !!(meta && /(개정|신설)/.test(s));
+  }
+  function essenceRevised(it) {
+    if (!it) return false;
+    if (it._essR !== undefined) return it._essR;
+    var hit = essenceRevHit(it.q, true) || essenceRevHit(it.concept, true) || essenceRevHit(it.variant, true)
+      || essenceRevHit(it.trapType, true) || essenceRevHit(it.src, false);
+    if (!hit && Array.isArray(it.e)) {
+      for (var i = 0; i < it.e.length && !hit; i++) hit = essenceRevHit(it.e[i], i === 0);
+    }
+    it._essR = hit;
+    return hit;
+  }
+  // 최근성 가중 점수 — 최신 출제 연도가 가까울수록 가점, 오래전 단발 기출은 감점
+  function essenceRecency(it) {
+    if (it && typeof it._essRec === 'number') return it._essRec;
+    var latest = essenceLatestYear(it), n = essenceFreqN(it), score = 0;
+    if (latest > 0) {
+      var age = ESSENCE_CURRENT_YEAR - latest;
+      if (age <= 0) score += 160;
+      else if (age === 1) score += 145;
+      else if (age === 2) score += 125;
+      else if (age === 3) score += 105;
+      else if (age === 4) score += 85;
+      else if (age <= 7) score += 50;
+      else if (age <= 10) score += 20;
+      else score -= 30;
+    }
+    if (n >= 2) score += Math.min(4, n - 1) * 18;                     // 여러 회차 반복 출제 가중
+    if (n === 1 && latest > 0 && latest <= 2015) score -= 90;          // 오래전 단발 기출 감점
+    if (it) it._essRec = score;
+    return score;
+  }
+  // 해설 깊이 점수 — 3단 해설(e) 총 길이 + 3단 구조 + 비교 해설 카드 + 함정어 + 핵심 개념·변형 예시 행 + 주위(이웃) 개념 판 + 계산 단계
+  function essenceDepth(it) {
+    if (it && typeof it._essD === 'number') return it._essD;
+    var e = (it && Array.isArray(it.e)) ? it.e : [];
+    var len = 0;
+    for (var i = 0; i < e.length; i++) len += String(e[i] == null ? '' : e[i]).length;
+    var p = explainParts(it || {});
+    var d = Math.min(600, len);                                     // 3단 해설 총 길이
+    d += e.length * 30;                                             // 3단 구조 보너스
+    if (p.compare) d += 90;                                         // A vs B 비교 해설 카드
+    d += (p.trapWords ? p.trapWords.length : 0) * 25;               // 함정어 보충
+    if (p.e1rows && p.e1rows.length) d += 40 + p.e1rows.length * 15; // 핵심 개념 · 변형 예시 · 근거 행
+    if (it && it.concept) d += 30 + Math.min(40, String(it.concept).length);
+    if (it && it.variant) d += 20;                                  // 변형 예시
+    if (neighborFor(it)) d += 150;                                  // 주위(이웃) 개념 판
+    if (it && it.qt === 'calc' && it.steps && it.steps.length) d += 30 + Math.min(60, it.steps.join(' ').length);
+    if (it && it.qt === 'short' && it.acc && it.acc.length) d += Math.min(30, it.acc.join(' ').length);
+    if (it && it.src) d += 5;
+    if (it) it._essD = d;
+    return d;
+  }
+  // 엑기스 점수 — 별점(기본) + 개정 가점 + 최근성 가중 + 3단 해설 깊이(최대 180)
+  function essenceScore(it) {
+    if (it && typeof it._essScore === 'number') return it._essScore;
+    var s = essenceStarCount(it) * 1000;
+    if (essenceRevised(it)) s += 450;                                // 개정·신설 문항 가점
+    s += essenceRecency(it);                                         // 최근 빈출 가중 · 오래된 단발 감점
+    s += Math.min(180, essenceDepth(it) / 6);                        // 해설 깊이(비교 해설 · 이웃 개념 판 포함)
+    if (it && it.sl === '기출') s += 10;
+    if (it) it._essScore = s;
+    return s;
+  }
+  function essenceCmp(a, b) {
+    var sa = essenceScore(a.it), sb = essenceScore(b.it);
+    if (sa !== sb) return sb - sa;                                  // ① 종합 점수(별점 → 개정 → 최근성 → 해설 깊이)
+    var da = essenceDepth(a.it), db = essenceDepth(b.it);
+    if (da !== db) return db - da;                                  // ② 해설 깊은 순
+    var fa = essenceFreqN(a.it), fb = essenceFreqN(b.it);
+    if (fa !== fb) return fb - fa;                                  // ③ 기출 횟수 많은 순
+    var ya = essenceLatestYear(a.it), yb = essenceLatestYear(b.it);
+    if (ya !== yb) return yb - ya;                                  // ④ 최근 출제 우선
+    return a.i - b.i;                                               // ⑤ 원래 순서(결정적)
+  }
+  // 단원 하나의 엑기스 선정 — 반환: [items...] (원래 데이터 순서 유지)
+  function essencePickUnit(items) {
+    items = items || [];
+    var n = items.length;
+    if (!n) return [];
+    var ratio = essenceRatio(), minStars = essenceMinStars(), minCover = essenceMinCover();
+    var cap = Math.max(1, Math.ceil(n * ratio));
+    var minN = Math.min(Math.max(1, minCover), n);
+    var target = Math.max(cap, minN);
+    var rev = [], cands = [], rest = [];
+    for (var i = 0; i < n; i++) {
+      var it = items[i];
+      if (essenceRevised(it)) rev.push({ it: it, i: i });             // ① 개정·신설 문항 최우선
+      else if (essenceStarCount(it) >= minStars) cands.push({ it: it, i: i });
+      else rest.push({ it: it, i: i });
+    }
+    rev.sort(essenceCmp); cands.sort(essenceCmp); rest.sort(essenceCmp);
+    var picked;
+    if (rev.length >= target) {
+      picked = rev.slice(0, target);                                 // 개정 문항만으로 상위 30%를 채움
+    } else {
+      picked = rev.slice();                                          // 개정 문항은 전부 우선 포함
+      var remain = target - picked.length;
+      var hi = [], mid = [];
+      cands.forEach(function (x) { (essenceStarCount(x.it) >= 4 ? hi : mid).push(x); });
+      var fill = hi.concat(mid);                                     // ★★★★ 이상 먼저 → ★★★ (최근성·깊이 점수순)
+      picked = picked.concat(fill.slice(0, remain));
+      if (picked.length < minN) {
+        picked = picked.concat(rest.slice(0, minN - picked.length)); // 부족분 보강(점수순 → 최소 커버 확보)
+      }
+    }
+    picked.sort(function (a, b) { return a.i - b.i; });
+    return picked.map(function (x) { return x.it; });
+  }
+  function buildSubjectEssence(si, pay) {
+    if (!pay || !pay.units) return null;
+    var byId = {}, units = {}, total = 0, all = 0, ox = 0, calc = 0, short = 0;
+    pay.units.forEach(function (u, ui) {
+      var items = u.items || [];
+      var picked = essencePickUnit(items);
+      var um = { total: picked.length, all: items.length, ox: 0, calc: 0, short: 0 };
+      picked.forEach(function (it) {
+        if (it && it.id != null) byId[it.id] = 1;
+        if (it && it.qt === 'ox') um.ox += 1; else if (it && it.qt === 'calc') um.calc += 1; else if (it && it.qt === 'short') um.short += 1;
+      });
+      units[ui] = um;
+      total += um.total; all += um.all; ox += um.ox; calc += um.calc; short += um.short;
+    });
+    var info = { total: total, all: all, ox: ox, calc: calc, short: short, units: units };
+    S.essence.bySubject[si] = info;
+    S.essence.byId[si] = byId;
+    return info;
+  }
+  function essenceSignature() {
+    var meta = S.meta || {};
+    var sig = ['v' + ESSENCE_DEFAULTS.version, String(essenceRatio()), String(essenceMinStars()), String(essenceMinCover()), meta.examId || '', String(meta.total || 0)];
+    (meta.subjects || []).forEach(function (su) {
+      sig.push(su.si + ':' + (su.total || 0) + (su.allowShort ? 'S' : '-') + '[' + (su.units || []).map(function (u) { return u.total || 0; }).join(',') + ']');
+    });
+    return sig.join('|');
+  }
+  function loadEssenceCache() {
+    try {
+      if (!LS.essence) return false;
+      var raw = localStorage.getItem(LS.essence);
+      if (!raw) return false;
+      var c = JSON.parse(raw);
+      if (!c || c.sig !== essenceSignature() || !c.bySubject) return false;
+      S.essence.ready = true;
+      S.essence.total = Number(c.total) || 0;
+      S.essence.bySubject = c.bySubject;
+      var covered = 0, unitsN = 0, minPer = null;
+      (S.meta.subjects || []).forEach(function (su) {
+        var bs = S.essence.bySubject[su.si];
+        if (!bs) return;
+        (su.units || []).forEach(function (u) {
+          var um = bs.units && bs.units[u.ui];
+          var cnt = um ? (Number(um.total) || 0) : 0;
+          unitsN += 1;
+          if (cnt >= 1) covered += 1;
+          minPer = (minPer == null) ? cnt : Math.min(minPer, cnt);
+        });
+      });
+      S.essence.unitsTotal = unitsN;
+      S.essence.unitsCovered = covered;
+      S.essence.minPerUnit = (minPer == null) ? 0 : minPer;
+      return true;
+    } catch (e) { return false; }
+  }
+  function saveEssenceCache() {
+    try {
+      if (!LS.essence || !S.essence.ready) return;
+      localStorage.setItem(LS.essence, JSON.stringify({ sig: essenceSignature(), total: S.essence.total, bySubject: S.essence.bySubject }));
+    } catch (e) {}
+  }
+  function finalizeEssenceSummary() {
+    var total = 0, covered = 0, unitsN = 0, minPer = null;
+    (S.meta.subjects || []).forEach(function (su) {
+      var bs = S.essence.bySubject[su.si];
+      if (!bs) return;
+      total += bs.total;
+      (su.units || []).forEach(function (u) {
+        var um = bs.units && bs.units[u.ui];
+        var cnt = um ? (Number(um.total) || 0) : 0;
+        unitsN += 1;
+        if (cnt >= 1) covered += 1;
+        minPer = (minPer == null) ? cnt : Math.min(minPer, cnt);
+      });
+    });
+    S.essence.total = total;
+    S.essence.unitsTotal = unitsN;
+    S.essence.unitsCovered = covered;
+    S.essence.minPerUnit = (minPer == null) ? 0 : minPer;
+    S.essence.ready = true;
+  }
+  function ensureEssenceReady() {
+    if (S.essence.ready) return Promise.resolve(S.essence);
+    if (S.essence.loading) return S.essence.loading;
+    var sis = ((S.meta && S.meta.subjects) || []).filter(function (su) { return su.total > 0; }).map(function (su) { return su.si; });
+    if (!sis.length) {
+      S.essence.total = 0; S.essence.ready = true; S.essence.unitsTotal = 0; S.essence.unitsCovered = 0; S.essence.minPerUnit = 0;
+      return Promise.resolve(S.essence);
+    }
+    S.essence.loading = Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
+      sis.forEach(function (si) { if (S.subjects[si] && !S.essence.bySubject[si]) buildSubjectEssence(si, S.subjects[si]); });
+      finalizeEssenceSummary();
+      S.essence.loading = null;
+      saveEssenceCache();
+      refreshEssenceDom();
+      return S.essence;
+    }).catch(function () {
+      S.essence.loading = null;
+      S.essence.failed = true;
+      return S.essence;
+    });
+    return S.essence.loading;
+  }
+  // 유형 필터(OX·계산·단답) 반영 — 엑기스 선정은 그대로 두고, 화면에 세는 문항 수만 현재 켜 둔 유형으로 센다.
+  function essenceCountsVisible(b) {
+    if (!b) return 0;
+    var t = typePrefs();
+    return (t.ox ? (Number(b.ox) || 0) : 0) + (t.calc ? (Number(b.calc) || 0) : 0) + (t.short ? (Number(b.short) || 0) : 0);
+  }
+  function essenceSubjectCount(si) {
+    if (!S.essence || !S.essence.bySubject) return null;
+    var b = S.essence.bySubject[si];
+    return b ? essenceCountsVisible(b) : null;
+  }
+  function essenceVisibleTotal() {
+    if (!S.essence || !S.essence.ready) return null;
+    var n = 0;
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var v = essenceSubjectCount(su.si); if (v != null) n += v; });
+    return n;
+  }
+  function essenceUnitInfo(si, ui) {
+    var b = (S.essence && S.essence.bySubject) ? S.essence.bySubject[si] : null;
+    if (!b || !b.units) return null;
+    return b.units[ui] || null;
+  }
+  function essenceUnitCount(si, ui) { var um = essenceUnitInfo(si, ui); return um ? essenceCountsVisible(um) : null; }
+  function isEssenceItem(si, it) { return !!(it && S.essence.byId[si] && S.essence.byId[si][it.id]); }
+  function filterEssenceEntries(entries) {
+    return (entries || []).filter(function (e) { return isEssenceItem(e.si, e.it) && qtVisible(e.it.qt || 'ox', e.si); });
+  }
+  function essenceNumValue(kind, si, ui) {
+    if (kind === 'all') return visibleTotal();
+    if (kind === 'total') return S.essence.ready ? essenceVisibleTotal() : null;
+    if (kind === 'subj') return essenceSubjectCount(si);
+    if (kind === 'unit') return essenceUnitCount(si, ui);
+    return null;
+  }
+  function essenceNumHTML(kind, si, ui) {
+    var n = essenceNumValue(kind, si, ui);
+    return '<span class="ess-num" data-ess="' + kind + '"' + (si != null ? ' data-si="' + si + '"' : '') + (ui != null ? ' data-ui="' + ui + '"' : '') + '>' +
+      (n == null ? (S.essence.failed ? '–' : '…') : fmt(n)) + '</span>';
+  }
+  function refreshEssenceDom() {
+    $all('[data-ess]').forEach(function (el) {
+      var kind = el.getAttribute('data-ess');
+      var si = parseInt(el.getAttribute('data-si'), 10), ui = parseInt(el.getAttribute('data-ui'), 10);
+      var n = essenceNumValue(kind, si, ui);
+      if (n == null) return;
+      el.textContent = fmt(n);
+    });
+  }
+  function essenceToggleHTML(compact) {
+    var on = essenceOn();
+    return '<section class="essence-box' + (on ? ' on' : '') + (compact ? ' compact' : '') + '" id="essenceBox" aria-label="출제 범위 모드">' +
+      '<div class="essence-toggle" role="group" aria-label="전체 문항 또는 엑기스 핵심 모드 고르기">' +
+        '<button type="button" class="ess-btn all' + (on ? '' : ' on') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (on ? 'false' : 'true') + '">전체 ' + essenceNumHTML('all') + '문항</button>' +
+        '<button type="button" class="ess-btn core' + (on ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (on ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('total') + '문항</button>' +
+      '</div>' +
+      '<p class="essence-note" id="essenceNote">🔥 엑기스 핵심 = 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 · 단원별 상위 30%</p>' +
+    '</section>';
+  }
+
+  // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형] · [섞기] 균등 1줄 그리드 (전체 범위: 홈·과목 목록)
+  function homeModeHTML() {
+    var c = examCounts();
+    var nOx = Number(c.ox) || 0, nCalc = Number(c.calc) || 0, nShortOnly = Number(c.short) || 0;
+    var nShort = nCalc + nShortOnly, nAll = nOx + nShort;
+    if (!nAll) return '';
+    var cur = examTypeMode();
+    var defs = [
+      { k: 'ox', label: 'O/X·출퇴근', n: nOx, aria: 'O/X·출퇴근 모드 — O/X 문제만' },
+      { k: 'short', label: '단답형', n: nShort, aria: '단답형 모드 — 계산형·주관식 단답만' },
+      { k: 'all', label: '섞기', n: nAll, aria: '섞기 모드 — 모든 유형 섞어서' },
+    ].filter(function (b) { return b.k === 'all' || b.n > 0; });
+    var btns = defs.map(function (b) {
+      var on = cur === b.k;
+      return '<button type="button" class="mode-chip' + (on ? ' on' : '') + '" id="modeChip_' + b.k + '" data-act="types-preset" data-v="' + b.k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(b.aria) + ' ' + fmt(b.n) + '문제' + (on ? ' 선택됨' : '') + '">' +
+        '<span class="mc-label">' + b.label + '</span><span class="mc-count">' + fmt(b.n) + '</span></button>';
+    }).join('');
+    return '<section class="type-filter mode-filter" id="typeFilter" aria-label="문제 유형 모드 선택">' +
+      '<div class="type-filter-head"><span class="tf-title">🎛️ 문제 유형</span><span class="tf-note">한 번 누르면 그 모드로 바로 전환</span></div>' +
+      '<div class="mode-chips' + (defs.length < 3 ? ' n2' : '') + '" role="group" aria-label="문제 유형 모드 고르기">' + btns + '</div>' +
+    '</section>';
+  }
+  // 문제 유형 선택 칩 (O/X · 계산 · 단답) — 과목 상세(과목 범위)에 배치. 실제로 있는 유형만 보인다.
+  // 전체 범위(null)는 홈 3버튼 모드(homeModeHTML)를 쓴다.
+  function typeFilterHTML(si) {
+    if (si == null) return homeModeHTML();
+    var siN = (si == null) ? null : Number(si);
+    var c = siN == null ? examCounts() : suCounts(S.meta.subjects[siN]);
+    var av = availTypesForCounts(c);
+    if (!av.length) return '';
+    var t = typePrefs();
+    var chips = av.map(function (k) {
+      var on = !!t[k];
+      var scope = siN != null ? ' data-si="' + siN + '"' : '';
+      return '<button type="button" class="type-chip' + (on ? ' on' : '') + '" data-act="toggle-type" data-v="' + k + '"' + scope + ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + TYPE_LABEL[k] + ' 문항 ' + (on ? '켜짐' : '꺼짐') + '">' +
+        '<span class="tc-check" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="tc-label">' + TYPE_LABEL[k] + '</span><span class="tc-count">' + fmt(c[k]) + '</span></button>';
+    }).join('');
+    return '<section class="type-filter" id="typeFilter" aria-label="문제 유형 선택">' +
+      '<div class="type-filter-head"><span class="tf-title">🎛️ 문제 유형</span><span class="tf-note">끄면 문항 수·학습 범위에 바로 반영</span></div>' +
+      '<div class="type-chips" role="group" aria-label="문제 유형 고르기">' + chips + '</div>' +
+    '</section>';
+  }
+  function typeBadgesHTML(c) {
+    var t = typePrefs();
+    var out = [];
+    TYPE_KEYS.forEach(function (k) {
+      if (!t[k] || !(Number(c && c[k]) > 0)) return;
+      var cls = k === 'ox' ? 'navy' : k === 'calc' ? 'gold' : 'emerald';
+      out.push('<span class="badge ' + cls + '">' + TYPE_LABEL[k] + ' ' + fmt(c[k]) + '</span>');
+    });
+    return out.join('');
+  }
+
+  // ───────────────────────────────────────────────────── 오디오 엔진 (아나운서 .m4a 스프라이트만)
+  var A = { el: null, cur: null, resolve: null, token: 0, endTimer: null };
+  // 자동 낭독(문제 화면 진입·다음 문제 이동 시 아나운서 음성을 자동 재생) 상태
+  var autoReadState = { key: null, blocked: false, unlocked: false };
+  // ⏭ 문제 자동 넘김 ↔ 🔁 문제 반복 재생 상태 — S.settings.autoNext 하나로 2상태(기존 저장값 100% 호환)
+  //   autoNext=true  → ⏭ 문제 자동 넘김 : 해설이 끝나면 1.6초(생략 1.0초) 뒤 다음 문제로 이동 + 다음 문제 낭독
+  //   autoNext=false → 🔁 문제 반복 재생 : 해설이 끝나면 1.6초(생략 1.2초) 뒤 다음 문제로 가지 않고 현재 문제를 처음부터 다시 낭독(계속 반복)
+  var autoNextState = { timer: null, dueAt: 0, explainDone: false, skipped: false, repeat: false };
+  var AUTO_NEXT_DELAY = 1600;
+  var AUTO_NEXT_SKIP_DELAY = 1000;
+  var AUTO_REPEAT_SKIP_DELAY = 1200;
+  // 해설 듣기 — 데이터 모델(S.settings.explainReadMode)은 3단 그대로: always(모든 해설 듣기·기본) · wrong(틀린 문제만) · skip(모든 해설 끄기)
+  // 화면에는 직관적인 ON/OFF 토글 2개로 보여준다 — ① 모든 해설 듣기 ↔ 모든 해설 끄기 ② 틀린 문제만 해설 듣기 ON ↔ OFF
+  var EXPLAIN_MODE_LABEL = { always: '모든 해설 듣기', wrong: '틀린 문제만 해설 듣기 ON', skip: '모든 해설 끄기' };
+  function explainReadMode() {
+    var m = S.settings && S.settings.explainReadMode;
+    return (m === 'wrong' || m === 'skip') ? m : 'always';
+  }
+  // 토글 2개의 현재 상태·라벨·다음 전환값을 한 곳에서 계산 (오디오 바·설정 행 공용)
+  function explainToggleInfo(mode) {
+    var m = (mode === 'wrong' || mode === 'skip') ? mode : 'always';
+    var allOn = m === 'always', wrongOn = m === 'wrong';
+    return {
+      mode: m,
+      all: {
+        on: allOn,
+        label: m === 'skip' ? '모든 해설 끄기' : '모든 해설 듣기',
+        next: allOn ? 'skip' : 'always',
+        title: m === 'always' ? '모든 해설 듣기 ON — 누르면 모든 해설을 꺼요(해설 음성을 자동으로 재생하지 않아요)'
+          : m === 'skip' ? '모든 해설 꺼짐 — 누르면 모든 문제의 해설을 자동으로 들어요'
+          : '틀린 문제만 듣는 중 — 누르면 모든 문제의 해설을 자동으로 들어요'
+      },
+      wrong: {
+        on: wrongOn,
+        label: wrongOn ? '틀린 문제만 해설 듣기 ON' : '틀린 문제만 해설 듣기 OFF',
+        next: wrongOn ? 'always' : 'wrong',
+        title: wrongOn ? '틀린 문제만 해설 듣기 ON — 누르면 모든 문제의 해설을 들어요'
+          : '틀린 문제만 해설 듣기 OFF — 누르면 맞힌 문제는 건너뛰고 틀린 문제만 해설을 들어요'
+      }
+    };
+  }
+  // 토글 버튼 2개 HTML — prefix '' = 문제 화면 오디오 바(#btnAllExplain · #btnWrongExplain), 'set' = 설정 행(#setBtnAllExplain · #setBtnWrongExplain)
+  function explainToggleHTML(prefix) {
+    var t = explainToggleInfo(explainReadMode());
+    var idPre = prefix ? (prefix + 'Btn') : 'btn';
+    return '<button type="button" class="ex-toggle ex-all' + (t.all.on ? ' on' : '') + (t.mode === 'wrong' ? ' neutral' : '') + '" id="' + idPre + 'AllExplain" data-act="toggle-all-explain" aria-pressed="' + (t.all.on ? 'true' : 'false') + '" title="' + esc(t.all.title) + '">' + esc(t.all.label) + '</button>' +
+      '<button type="button" class="ex-toggle ex-wrong' + (t.wrong.on ? ' on' : '') + '" id="' + idPre + 'WrongExplain" data-act="toggle-wrong-explain" aria-pressed="' + (t.wrong.on ? 'true' : 'false') + '" title="' + esc(t.wrong.title) + '">' + esc(t.wrong.label) + '</button>';
+  }
+  // 해설 듣기 모드 전환 — 즉시 저장 + 짧은 토스트 + 해설 재생 중 '끄기'로 바꾸면 즉시 정지
+  function applyExplainMode(em) {
+    if (!EXPLAIN_MODE_LABEL[em]) return false;
+    if (explainReadMode() === em) return false;
+    S.settings.explainReadMode = em;
+    saveSettings();
+    var s = S.session;
+    var stopped = false;
+    if (S.route.name === 'study' && s && s.answered && S.playingKind === 'e' && (em === 'skip' || (em === 'wrong' && s.ok))) {
+      stopAudio(); S.playingKind = null; resetExplainState(); stopped = true;
+    }
+    toast('해설 듣기 — ' + EXPLAIN_MODE_LABEL[em] + (stopped ? ' · 재생 중이던 해설을 멈췄어요' : ''));
+    render();
+    return true;
+  }
+
+  function clearAutoNext() {
+    if (autoNextState.timer) { clearTimeout(autoNextState.timer); autoNextState.timer = null; }
+    autoNextState.dueAt = 0;
+    autoNextState.skipped = false;
+    autoNextState.repeat = false;
+  }
+  function resetExplainState() { clearAutoNext(); autoNextState.explainDone = false; autoNextState.skipped = false; }
+  // 자동 흐름은 '자동 낭독 ON'(autoRead)일 때만 돈다 — autoRead OFF(자동 낭독 정지)면 무한 반복이 돌지 않게 아무것도 예약하지 않는다(안전 가드)
+  function autoFlowOn() { return !!S.settings.autoRead; }
+  function autoNextOn() { return !!S.settings.autoRead && !!S.settings.autoNext; }      // ⏭ 문제 자동 넘김
+  function autoRepeatOn() { return !!S.settings.autoRead && !S.settings.autoNext; }   // 🔁 문제 반복 재생
+  // 자동 흐름 예약 — 해설이 끝났을 때(1600ms) 또는 해설을 생략했을 때(자동 넘김 1000ms · 반복 1200ms)
+  //   autoNext=true  → 다음 문제로 이동(nextQuestion) + 다음 문제 q 자동 재생
+  //   autoNext=false → 다음 문제로 가지 않고 현재 문제(q)를 처음부터 다시 낭독(studyPlay('q')) — 채점 상태·기록은 그대로
+  function scheduleAutoNext(s, delay, skipped) {
+    if (!autoFlowOn() || !s || S.session !== s || S.route.name !== 'study' || !s.answered) return false;
+    var repeat = !S.settings.autoNext;
+    clearAutoNext();
+    autoNextState.skipped = !!skipped;
+    autoNextState.repeat = repeat;
+    autoNextState.dueAt = Date.now() + delay;
+    autoNextState.timer = setTimeout(function () {
+      autoNextState.timer = null;
+      autoNextState.dueAt = 0;
+      autoNextState.skipped = false;
+      autoNextState.repeat = false;
+      if (S.session !== s || S.route.name !== 'study') return;
+      if (!autoFlowOn() || !s.answered) { render(); return; }
+      if (!S.settings.autoNext) { repeatCurrentQuestion(s); return; }
+      nextQuestion();
+    }, delay);
+    return true;
+  }
+  // 🔁 문제 반복 재생 — 현재 문제를 처음부터 다시 낭독한다. 채점 상태(s.answered·ok)와 정답/오답 기록은 건드리지 않는다(중복 집계 0).
+  function repeatCurrentQuestion(s) {
+    if (S.session !== s || S.route.name !== 'study' || !s || !s.queue || !s.queue.length) return false;
+    if (!autoRepeatOn() || !s.answered) return false;
+    var it = s.queue[0].it;
+    if (!audioInfo(it)) { render(); return false; }
+    stopVoice(); stopAudio();
+    S.voiceMsg = '';
+    S.playingKind = null;
+    studyPlay('q');
+    return true;
+  }
+  // 반복 재생 한 바퀴 — 다시 읽은 문제(q)가 끝나면 해설을 다시 읽고(생략 모드면 곧바로 다음 반복 예약), 그 끝에서 또 반복한다
+  function continueRepeatLoop(s) {
+    if (S.session !== s || S.route.name !== 'study' || !s || !s.answered || !s.queue || !s.queue.length) return false;
+    if (!autoRepeatOn()) return false;
+    var it = s.queue[0].it;
+    var mode = explainReadMode();
+    var skipExplain = (mode === 'skip') || (mode === 'wrong' && s.ok);
+    if (!skipExplain && audioInfo(it)) { autoPlayExplain(s, it); return true; }
+    S.playingKind = null;
+    if (!scheduleAutoNext(s, AUTO_REPEAT_SKIP_DELAY, true)) {
+      autoNextState.explainDone = true;
+      autoNextState.skipped = true;
+    }
+    render();
+    return true;
+  }
+
+  function autoReadHintText(on) {
+    if (!on) return '자동 낭독이 정지 상태예요 — 다시 누르면 문제 화면에서 자동으로 읽어 드려요';
+    if (autoReadState.blocked) return '브라우저가 자동 재생을 막았어요 — 화면을 한 번 탭하면 다음 문제부터 자동으로 읽어 드려요';
+    return '첫 1회 탭 후부터 연속 자동 재생돼요';
+  }
+  function autoReadQuestionKey(s) {
+    if (!s || !s.queue || !s.queue.length) return '';
+    return s.key + '|' + s.stats.done + '|' + s.queue[0].it.id;
+  }
+  // 렌더 뒤 문제 화면이면 자동 낭독 시도 — 같은 문제는 한 번만, 브라우저가 막으면(blocked) 안내만 남긴다
+  function maybeAutoRead() {
+    if (S.route.name !== 'study') return;
+    var s = S.session;
+    if (!s || s.finished || !s.queue.length || s.answered) return;
+    if (!S.settings.autoRead) return;
+    if (S.playingKind || A.cur) return;
+    var it = s.queue[0].it;
+    if (!audioInfo(it)) return;
+    var key = autoReadQuestionKey(s);
+    if (!key || autoReadState.key === key) return;
+    autoReadState.key = key;
+    autoPlayQuestion(s, it, key);
+  }
+  function autoPlayQuestion(s, it, key) {
+    S.voiceMsg = '';
+    stopVoice();
+    resetExplainState();
+    S.playingKind = 'q';
+    render();
+    playSegment(it, 'q').then(function (res) {
+      if (S.route.name !== 'study' || S.session !== s) return;
+      if (S.playingKind === 'q') S.playingKind = null;
+      if (res === 'blocked') {
+        autoReadState.blocked = true;
+        render();
+        return;
+      }
+      if (res === 'done' && S.settings.voice && !s.answered && autoReadState.key === key && srAvailable()) {
+        render();
+        startStudyVoice();
+        return;
+      }
+      render();
+    });
+  }
+
+  function initAudio() {
+    if (A.el) return;
+    A.el = new window.Audio();
+    A.el.preload = 'auto';
+    try { A.el.setAttribute('controlsList', 'nodownload'); A.el.controlsList = 'nodownload'; } catch (e) {}
+    try { A.el.disablePictureInPicture = true; } catch (e) {}
+    A.el.addEventListener('timeupdate', onAudioTime);
+    A.el.addEventListener('ended', function () { if (A.cur) finishAudio('done'); });
+    A.el.addEventListener('error', function () { if (A.cur) finishAudio('error'); });
+    A.el.addEventListener('ratechange', function () { armEndTimer(); });
+    A.el.addEventListener('seeked', function () { armEndTimer(); syncAudioProgress(); });
+    A.el.addEventListener('playing', function () { armEndTimer(); });
+  }
+  // 진행 바·시각을 '지금 듣는 구간(문제 또는 해설) 기준 상대 시각'으로 갱신 (0:00 / 0:05)
+  function syncAudioProgress() {
+    var c = A.cur;
+    if (!c || !A.el) return;
+    var len = Math.max(0.05, c.end - c.start);
+    var rel = clamp(A.el.currentTime - c.start, 0, len);
+    var prog = clamp(rel / len, 0, 1);
+    var bar = document.getElementById('audbar');
+    if (bar) bar.style.width = (prog * 100).toFixed(1) + '%';
+    var lbar = document.getElementById('lProgBar');
+    if (lbar) lbar.style.width = (prog * 100).toFixed(1) + '%';
+    var tm = document.getElementById('audtime');
+    if (tm) tm.textContent = fmtTime(rel) + ' / ' + fmtTime(len);
+  }
+  // 구간 끝 정밀 정지 — timeupdate(모바일·백그라운드에서 250ms~1s 간격)에만 기대지 않고
+  // 구간 끝 시각에 맞춘 setTimeout을 재장전한다. 일찍 깨면 남은 시간으로 다시 걸고, 늦게 깨면 그 자리에서 멈춘다.
+  function armEndTimer() {
+    if (A.endTimer) { clearTimeout(A.endTimer); A.endTimer = null; }
+    var c = A.cur;
+    if (!c || !A.el || A.el.paused) return;
+    var rate = Math.max(0.25, Number(A.el.playbackRate) || 1);
+    var remain = (c.end - A.el.currentTime) / rate;
+    var ms = Math.max(12, Math.round(remain * 1000) - 12);
+    A.endTimer = setTimeout(function () {
+      A.endTimer = null;
+      var cc = A.cur;
+      if (!cc || !A.el) return;
+      if (A.el.ended || A.el.currentTime >= cc.end - 0.025) {
+        try { A.el.pause(); } catch (e) {}
+        finishAudio('done');
+        return;
+      }
+      armEndTimer();
+    }, ms);
+  }
+  function onAudioTime() {
+    var c = A.cur;
+    if (!c) return;
+    if (A.el.currentTime >= c.end - 0.005) {
+      try { A.el.pause(); } catch (e) {}
+      finishAudio('done');
+      return;
+    }
+    syncAudioProgress();
+    armEndTimer();
+  }
+  function finishAudio(res) {
+    if (A.endTimer) { clearTimeout(A.endTimer); A.endTimer = null; }
+    if (!A.cur) return;
+    var r = A.resolve;
+    A.cur = null; A.resolve = null;
+    if (r) r(res);
+  }
+  function stopAudio() {
+    initAudio();
+    try { A.el.pause(); } catch (e) {}
+    if (A.cur) finishAudio('stopped');
+  }
+  function audioInfo(it) {
+    if (!it || !it.aud || !S.audio) return null;
+    var idx = S.audio[it.aud];
+    if (!idx || !idx.items) return null;
+    var ent = idx.items[it.audId || it.id];
+    if (!ent) return null;
+    var g = S.settings.gender === 'male' ? 'male' : 'female';
+    var files = idx.files && idx.files[g];
+    if (!files || !files[ent.s]) return null;
+    var seg = g === 'male' ? { q: ent.qm, e: ent.em } : { q: ent.q, e: ent.e };
+    if (!seg.q || !seg.e) return null;
+    return { code: it.aud, file: files[ent.s], q: seg.q, e: seg.e, gender: g };
+  }
+
+  function playSegment(it, kind) {
+    initAudio();
+    stopVoice(); // 아나운서 소리가 마이크 인식에 섞이지 않게 — 재생을 시작하면 듣기를 끊는다
+    var info = audioInfo(it);
+    if (!info) return Promise.resolve('noaudio');
+    var seg = kind === 'e' ? info.e : info.q;
+    var url = S.audioBase + info.code + '/' + encodeURIComponent(info.file);
+    var myToken = ++A.token;
+    try { A.el.pause(); } catch (e) {}
+    if (A.resolve) { var old = A.resolve; A.cur = null; A.resolve = null; old('stopped'); }
+    return new Promise(function (resolve) {
+      A.cur = { start: seg[0], end: seg[1], kind: kind, url: url };
+      A.resolve = resolve;
+      var ensure = Promise.resolve();
+      if (A.el.dataset.src !== url) {
+        ensure = new Promise(function (res) {
+          var done = false;
+          function fin() { if (done) return; done = true; res(); }
+          function onMeta() { A.el.removeEventListener('loadedmetadata', onMeta); fin(); }
+          A.el.addEventListener('loadedmetadata', onMeta);
+          A.el.dataset.src = url;
+          A.el.src = url;
+          try { A.el.load(); } catch (e) {}
+          setTimeout(fin, 8000);
+        });
+      }
+      ensure.then(function () {
+        if (myToken !== A.token) return;
+        try { A.el.playbackRate = Number(S.settings.rate) || 1; } catch (e) {}
+        try { A.el.currentTime = seg[0]; } catch (e) {}
+        syncAudioProgress();
+        var p = null;
+        try { p = A.el.play(); } catch (e) { finishAudio('error'); return; }
+        if (p && p.then) p.then(function () { if (myToken === A.token && A.cur) armEndTimer(); }).catch(function () {});
+        if (p && p.catch) {
+          p.catch(function (err) {
+            if (myToken !== A.token) return;
+            var name = err && err.name;
+            finishAudio(name === 'NotAllowedError' ? 'blocked' : 'error');
+          });
+        }
+        armEndTimer();
+      });
+    });
+  }
+
+  // ───────────────────────────────────────────────────── 음성 답하기 (ko-KR SpeechRecognition — 기계음 낭독 없음)
+  // Chrome 음성인식은 ① 첫 시작에 사용자 탭(제스처)이 필요할 수 있고 ② 무음·시간 초과로 스스로 끝나며
+  // ③ 오류 코드를 돌려준다. 그래서 한 번 탭하면 armed 가 되어 끝나면 스스로 다시 듣고, 어떤 오류로도
+  // 설정(settings.voice)을 끄지 않는다 — 끄면 버튼이 회색이 되고 다음부터는 아무 반응이 없어 보인다.
+  var V = { recog: null, active: false, armed: false, gestureNeeded: false, retryTimer: null, retryCount: 0, retryMax: 30 };
+  function srAvailable() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+  function clearVoiceRetry() { if (V.retryTimer) { clearTimeout(V.retryTimer); V.retryTimer = null; } }
+  function abortRecog() {
+    clearVoiceRetry();
+    if (V.recog) {
+      try { V.recog.onend = null; V.recog.onresult = null; V.recog.onerror = null; V.recog.onstart = null; if (V.recog.abort) V.recog.abort(); else V.recog.stop(); } catch (e) {}
+      V.recog = null;
+    }
+    V.active = false;
+    if (S.voiceMsg && S.voiceMsg.indexOf('🎤 듣는 중') === 0) S.voiceMsg = '';
+  }
+  function stopVoice() { abortRecog(); }
+  function voiceTipText() {
+    if (!srAvailable()) return '🎤 이 브라우저는 음성 인식을 지원하지 않아요 — O / X 버튼으로 답해 주세요';
+    if (!S.settings.voice) return '🎤 음성답하기가 꺼져 있어요 — 버튼을 한 번 누르면 바로 켜져요';
+    if (V.gestureNeeded) return '🎤 한 번 누르면 마이크 권한을 묻는 창이 떠요 — “허용”을 누르면 그다음부터는 자동으로 들어요';
+    return '🎤 다시 듣기: “다시”·“한번 더” / 답변: “오”·“맞다”·“참” · “엑스”·“거짓”·“틀리다”';
+  }
+  function voiceErrText(err) {
+    if (err === 'service-not-allowed') return '이 브라우저에서는 음성 인식 서비스를 쓸 수 없어요 — O / X 버튼으로 답해 주세요.';
+    if (err === 'not-allowed') return '마이크 권한이 막혀 있어요 — 크롬 주소창 왼쪽 🔒(또는 ⓘ) → 권한 → 마이크 → 허용으로 바꾼 뒤 [🎤 음성답하기]를 다시 눌러 주세요.';
+    if (err === 'audio-capture') return '마이크를 찾지 못했어요 — 다른 앱이 마이크를 쓰고 있는지 확인한 뒤 [🎤 음성답하기]를 다시 눌러 주세요.';
+    if (err === 'network') return '음성 인식 서버에 연결하지 못했어요 — 인터넷 연결을 확인한 뒤 [🎤 음성답하기]를 다시 눌러 주세요.';
+    if (err === 'language-not-supported') return '이 기기에서는 한국어 음성 인식을 지원하지 않아요 — O / X 버튼으로 답해 주세요.';
+    return '음성 인식을 하지 못했어요(' + (err || '알 수 없음') + ') — [🎤 음성답하기]를 다시 눌러 주세요.';
+  }
+  function scheduleVoiceRestart(s, delay, msg) {
+    clearVoiceRetry();
+    if (msg != null) S.voiceMsg = msg;
+    V.retryTimer = setTimeout(function () {
+      V.retryTimer = null;
+      if (S.route.name !== 'study' || S.session !== s || !s || s.answered) return;
+      if (!S.settings.voice || !V.armed || !srAvailable()) return;
+      if (S.playingKind || A.cur) return;
+      startStudyVoice({ auto: true });
+    }, delay);
+  }
+
+  var AGAIN_RE = /다시|한번만?더|또읽|문제다시|리플레이|못들었|뭐라고|잘안들렸/;
+  function parseVoice(raw) {
+    var said = String(raw == null ? '' : raw).trim();
+    var c = said.replace(/\s+/g, '');
+    if (!c) return { cmd: '?', action: 'unknown' };
+    if (AGAIN_RE.test(c)) return { cmd: 'again', action: 'repeat', heard: said };
+    var t = c, x = false, o = false;
+    var XW = ['아니요', '아니오', '아닙니다', '아니다', '아니', '엑스', '틀립니다', '틀리다', '틀려요', '틀려', '거짓', '오답', '크로스'];
+    for (var i = 0; i < XW.length; i++) if (t.indexOf(XW[i]) >= 0) { x = true; t = t.split(XW[i]).join(' '); }
+    if (/(^|[^a-z])x([^a-z]|$)/i.test(t)) x = true;
+    var OW = ['맞습니다', '맞아요', '맞다', '맞아', '그렇다', '그렇소', '그래요', '그래', '정답', '동그라미', '예', '네', '참', '오'];
+    for (var j = 0; j < OW.length; j++) if (t.indexOf(OW[j]) >= 0) { o = true; break; }
+    if (/(^|[^a-z])o([^a-z]|$)/i.test(t)) o = true;
+    if (x && !o) return { cmd: 'X', action: 'answer', heard: said };
+    if (o && !x) return { cmd: 'O', action: 'answer', heard: said };
+    return { cmd: '?', action: 'unknown', heard: said };
+  }
+
+  function startStudyVoice(opts) {
+    opts = opts || {};
+    var gesture = !!opts.gesture;
+    var s = S.session;
+    if (!s || !s.queue.length) return;
+    if (s.answered) {
+      // 해설을 읽는 중(이미 답한 뒤)에 눌렀을 때 — 예전에는 아무 말 없이 return 해서 '무반응'으로 보였다
+      if (gesture) {
+        clearVoiceRetry();
+        S.voiceMsg = '이미 답했어요 — ' + (autoNextOn() ? '해설이 끝나면 다음 문제에서 음성으로 답할 수 있어요.'
+          : (autoRepeatOn() ? '해설이 끝나면 이 문제를 처음부터 다시 읽어 드려요.' : '다음 문제에서 음성으로 답할 수 있어요.'));
+        render();
+      }
+      return;
+    }
+    var it = s.queue[0].it;
+    if (it.qt !== 'ox') { S.voiceMsg = '음성 답하기는 O/X 문제에서만 써요. 입력해서 답해 주세요.'; render(); return; }
+    if (!srAvailable()) { S.voiceMsg = '이 기기에서는 음성 답하기를 지원하지 않아요 — O/X 버튼으로 답해 주세요.'; render(); return; }
+    if (gesture) {
+      // 버튼 탭 = 사용자 제스처: 꺼져 있던 음성답하기도 이 자리에서 켜고 바로 마이크 권한을 묻는다
+      if (!S.settings.voice) { S.settings.voice = true; S.settings.voiceUserOff = false; saveSettings(); }
+      V.armed = true; V.gestureNeeded = false; V.retryCount = 0;
+      clearVoiceRetry();
+    }
+    if (!S.settings.voice) {
+      S.voiceMsg = '🎤 음성답하기가 꺼져 있어요 — [🎤 음성답하기]를 누르면 바로 켜져요.';
+      render(); return;
+    }
+    if (V.active) {
+      if (gesture) { S.voiceMsg = '🎤 듣고 있어요 — “오” 또는 “엑스”라고 말해 주세요.'; render(); }
+      return;
+    }
+    if (gesture && (A.cur || S.playingKind)) { // 마이크가 아나운서 소리를 듣지 않도록 재생을 먼저 멈춘다
+      stopAudio(); S.playingKind = null; resetExplainState();
+    }
+    clearVoiceRetry();
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null;
+    try { rec = new SR(); } catch (e) { rec = null; }
+    if (!rec) { S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); return; }
+    V.recog = rec; V.active = true;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    var failed = false, gotResult = false;
+    S.voiceMsg = '🎤 듣는 중… “오” 또는 “엑스”라고 말해 주세요.';
+    if (gesture) toast('🎤 음성으로 답하기를 시작했어요 — “오” 또는 “엑스”라고 말해 주세요.');
+    render();
+    rec.onstart = function () {
+      if (V.recog !== rec) return;
+      V.armed = true; V.gestureNeeded = false;
+    };
+    rec.onresult = function (ev) {
+      if (V.recog !== rec) return;
+      gotResult = true;
+      var said = '';
+      try { said = ev.results[0][0].transcript || ''; } catch (e) {}
+      var p = parseVoice(said);
+      abortRecog();
+      if (p.cmd === 'again') {
+        S.voiceMsg = '“' + said + '” — 문제를 다시 읽어 드려요.';
+        render();
+        if (S.session && !S.session.answered) {
+          resetExplainState();
+          S.playingKind = 'q';
+          render();
+          playSegment(it, 'q').then(function (res) {
+            if (S.playingKind === 'q') S.playingKind = null;
+            if (S.session === s && !S.session.answered && res === 'done' && S.settings.voice && srAvailable()) {
+              render();
+              startStudyVoice({ auto: true });
+              return;
+            }
+            render();
+          });
+        }
+        return;
+      }
+      if (p.cmd === 'O' || p.cmd === 'X') {
+        V.retryCount = 0;
+        S.voiceMsg = '“' + said + '” → ' + p.cmd;
+        answerOX(p.cmd);
+        return;
+      }
+      S.voiceMsg = '“' + said + '” — 애매해요. “오” 또는 “엑스” 중 하나만 말해 주세요.';
+      render();
+      if (S.settings.voice && S.session === s && !s.answered && V.armed) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) scheduleVoiceRestart(s, 1200, null);
+      }
+    };
+    rec.onerror = function (ev) {
+      if (V.recog !== rec) return;
+      failed = true;
+      V.active = false; V.recog = null;
+      var err = (ev && ev.error) || '';
+      var resumable = false;
+      if (err === 'no-speech') {
+        S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 말해 주세요.';
+        resumable = true;
+      } else if (err === 'aborted') {
+        S.voiceMsg = '🎤 듣기가 끊겼어요 — 다시 말해 주세요.';
+        resumable = true;
+      } else if (err === 'not-allowed' && !gesture) {
+        // 자동 시작(제스처 없음)이 Chrome 정책에 막힌 경우 — 설정을 끄지 않고, 버튼 한 번으로 깨우게 안내
+        V.gestureNeeded = true;
+        S.voiceMsg = '🎤 한 번만 눌러 주세요 — 그다음부터는 자동으로 들을게요.';
+      } else {
+        if (err === 'not-allowed') V.gestureNeeded = true;
+        S.voiceMsg = voiceErrText(err);
+      }
+      if (resumable && S.settings.voice && V.armed && !V.gestureNeeded && !s.answered) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) scheduleVoiceRestart(s, 500, null);
+      }
+      if (S.route.name === 'study') render();
+    };
+    rec.onend = function () {
+      if (V.recog === rec) { V.active = false; V.recog = null; }
+      if (S.route.name !== 'study' || S.session !== s) return;
+      if (failed || gotResult || s.answered) return;
+      if (S.settings.voice && V.armed && !V.gestureNeeded) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) {
+          scheduleVoiceRestart(s, 450, '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 말해 주세요.');
+          render();
+          return;
+        }
+      }
+      S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 [🎤 음성답하기]를 누르거나 O / X 버튼을 눌러 주세요.';
+      if (S.route.name === 'study') render();
+    };
+    try { rec.start(); } catch (e) { V.active = false; V.recog = null; S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); }
+  }
+
+  function startListenVoice(opts) {
+    opts = opts || {};
+    var gesture = !!opts.gesture;
+    var L = S.listen;
+    if (!L || !L.items.length || L.answered) return;
+    if (gesture) {
+      if (!S.settings.voice) { S.settings.voice = true; S.settings.voiceUserOff = false; saveSettings(); }
+      V.armed = true; V.gestureNeeded = false; V.retryCount = 0;
+      clearVoiceRetry();
+    }
+    if (!S.settings.voice || !srAvailable() || V.active) return;
+    if (gesture && (A.cur || L.playing)) { stopAudio(); L.playing = false; }
+    clearVoiceRetry();
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null;
+    try { rec = new SR(); } catch (e) { rec = null; }
+    if (!rec) return;
+    V.recog = rec; V.active = true;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    var failed = false, gotResult = false;
+    rec.onstart = function () { if (V.recog === rec) { V.armed = true; V.gestureNeeded = false; } };
+    rec.onresult = function (ev) {
+      if (V.recog !== rec) return;
+      gotResult = true;
+      var said = '';
+      try { said = ev.results[0][0].transcript || ''; } catch (e) {}
+      var p = parseVoice(said);
+      abortRecog();
+      if (!S.listen || S.listen !== L) return;
+      if (p.cmd === 'O' || p.cmd === 'X') { V.retryCount = 0; listenAnswer(p.cmd); }
+      else if (p.cmd === 'again') listenStart(L.idx);
+      else { toast('“' + said + '” — “오” 또는 “엑스”라고 말해 주세요.'); startListenVoice({ auto: true }); }
+    };
+    rec.onerror = function (ev) {
+      if (V.recog !== rec) return;
+      failed = true;
+      V.active = false; V.recog = null;
+      var err = (ev && ev.error) || '';
+      if (err === 'not-allowed') V.gestureNeeded = true;
+      if (err === 'no-speech' || err === 'aborted') {
+        if (S.settings.voice && V.armed && !V.gestureNeeded && L.phase === 'wait' && !L.answered) {
+          V.retryCount += 1;
+          if (V.retryCount <= V.retryMax) {
+            clearVoiceRetry();
+            V.retryTimer = setTimeout(function () {
+              V.retryTimer = null;
+              if (S.route.name === 'listen' && S.listen === L && L.phase === 'wait' && !L.answered) startListenVoice({ auto: true });
+            }, 500);
+          }
+        }
+      }
+      if (S.route.name === 'listen') render();
+    };
+    rec.onend = function () {
+      if (V.recog === rec) { V.active = false; V.recog = null; }
+      if (failed || gotResult) return;
+      if (S.route.name === 'listen' && S.listen === L && L.phase === 'wait' && !L.answered && S.settings.voice && V.armed && !V.gestureNeeded) {
+        V.retryCount += 1;
+        if (V.retryCount <= V.retryMax) {
+          clearVoiceRetry();
+          V.retryTimer = setTimeout(function () {
+            V.retryTimer = null;
+            if (S.route.name === 'listen' && S.listen === L && L.phase === 'wait' && !L.answered) startListenVoice({ auto: true });
+          }, 450);
+        }
+      }
+    };
+    try { rec.start(); } catch (e) { V.active = false; V.recog = null; }
+  }
+
+  // ───────────────────────────────────────────────────── 채점 파서 (한글 수사·단위)
+  var KO_D = { '영': 0, '공': 0, '일': 1, '이': 2, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9 };
+  var KO_U = { '십': 10, '백': 100, '천': 1000 };
+  var KO_RUN = /[영공일이삼사오육칠팔구십백천만억]+/g;
+  var COUNTER_AFTER = /[주년월시간분명개회층세대호원배점]/;
+  function koRun(run) {
+    var result = 0, cur = 0, digit = null, any = false;
+    for (var i = 0; i < run.length; i++) {
+      var ch = run[i];
+      if (ch in KO_D) { digit = KO_D[ch]; any = true; }
+      else if (ch in KO_U) { cur += (digit == null ? 1 : digit) * KO_U[ch]; digit = null; any = true; }
+      else if (ch === '만') { cur += (digit == null ? 0 : digit); if (cur === 0 && !any) cur = 1; result += cur * 10000; cur = 0; digit = null; any = true; }
+      else if (ch === '억') { cur += (digit == null ? 0 : digit); if (cur === 0 && !any) cur = 1; result += cur * 100000000; cur = 0; digit = null; any = true; }
+    }
+    cur += (digit == null ? 0 : digit);
+    result += cur;
+    return any ? result : null;
+  }
+  function replaceKoNums(s) {
+    return String(s).replace(KO_RUN, function (run, offset, whole) {
+      if (run.length === 1) {
+        var ch = run[0];
+        var next = whole[offset + 1] || '';
+        if (ch === '일') return (next && COUNTER_AFTER.test(next)) ? '1' : ch;
+        if (ch === '만' || ch === '억' || ch === '십' || ch === '백' || ch === '천') return ch;
+        if (ch === '이' || ch === '오') return (next && COUNTER_AFTER.test(next)) ? String(KO_D[ch]) : ch;
+        return (!next || COUNTER_AFTER.test(next)) ? String(KO_D[ch]) : ch;
+      }
+      if (run.charAt(run.length - 1) === '일' && !/[십백천만억]$/.test(run.slice(0, -1))) {
+        var pre = run.slice(0, -1);
+        var pv = koRun(pre);
+        if (pv != null) return pv + '일';
+      }
+      var v = koRun(run);
+      return v == null ? run : String(v);
+    });
+  }
+  function normShort(raw) {
+    var t = String(raw == null ? '' : raw).trim().toLowerCase();
+    t = t.replace(/퍼센트|프로/g, '%');
+    t = t.replace(/[\s,·"'“”‘’()\[\]]/g, '');
+    t = replaceKoNums(t);
+    return t;
+  }
+  function parseNumber(raw) {
+    var t = String(raw == null ? '' : raw).trim().toLowerCase();
+    if (!t) return null;
+    t = t.replace(/퍼센트|프로/g, '%').replace(/[,\u00a0\s]/g, '');
+    t = replaceKoNums(t);
+    t = t.replace(/(\d+(?:\.\d+)?)억/g, function (m, n) { return String(parseFloat(n) * 100000000); });
+    t = t.replace(/(\d+(?:\.\d+)?)만/g, function (m, n) { return String(Math.round(parseFloat(n) * 10000)); });
+    t = t.replace(/(개월|시간|원|명|년|월|일|분|초|개|회|층|세대|호|%|배|점)$/g, '');
+    var m = t.match(/-?\d+(?:\.\d+)?/);
+    if (!m) return null;
+    var v = parseFloat(m[0]);
+    return isFinite(v) ? v : null;
+  }
+  function answerDisplay(it) {
+    if (it.qt === 'ox') return it.a;
+    if (it.qt === 'calc') return fmt(it.ans) + (it.au ? ' ' + it.au : '');
+    return String(it.ans);
+  }
+  function evalInput(it, raw) {
+    var txt = String(raw == null ? '' : raw).trim();
+    if (it.qt === 'calc') {
+      var v = parseNumber(txt);
+      var tol = Math.abs(Number(it.tol) || 0) + 1e-9;
+      return { ok: v != null && it.ans != null && Math.abs(v - Number(it.ans)) <= tol, parsed: v };
+    }
+    if (it.qt === 'short') {
+      var norm = normShort(txt);
+      var pool = [it.ans].concat(it.acc || []).map(normShort);
+      return { ok: !!norm && pool.indexOf(norm) >= 0, parsed: norm };
+    }
+    return { ok: txt.toUpperCase() === it.a };
+  }
+
+  // ───────────────────────────────────────────────────── 유료화 플러그인 슬롯 (기본 enabled:false → 막힘 없음)
+  function paywallCfg() { return (S.meta && S.meta.paywall) || {}; }
+  function paywallEnabled() { return demoMode() ? true : !!paywallCfg().enabled; }
+  function paywallLimit() { var n = Number(paywallCfg().freeDailyLimit); return isFinite(n) ? n : 5; }
+  function addMonthsYMD(dateStr, n) {
+    var p = String(dateStr || todayKST()).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    m += n;
+    while (m > 12) { m -= 12; y += 1; }
+    var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    if (d > dim) d = dim;
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+  function addYearsYMD(dateStr, n) {
+    var p = String(dateStr || todayKST()).split('-');
+    var y = parseInt(p[0], 10) + n, m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    if (d > dim) d = dim;
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+  // 합격까지 이용권 만료일 = 마지막 회차(2차) 시험일
+  function passExamEndDate() {
+    var names = roundNames(), ss = (S.meta && S.meta.schedule && S.meta.schedule.sessions) || {};
+    for (var i = names.length - 1; i >= 0; i--) {
+      var s = ss[names[i]];
+      if (s && s.examDate) return s.examDate;
+    }
+    return '';
+  }
+  function planExpiryFor(planId, fromYMD) {
+    var day = fromYMD || todayKST();
+    if (planId === 'monthly') return addMonthsYMD(day, 1);
+    if (planId === 'yearly') return addYearsYMD(day, 1);
+    if (planId === 'exam-pass') return passExamEndDate() || addMonthsYMD(day, 10);
+    return '';
+  }
+  function planExpired() {
+    var exp = S.settings && S.settings.planExpiresAt;
+    if (!exp) return false;
+    return String(exp) < todayKST();
+  }
+  function hasPlan() { return !!(S.settings && S.settings.plan && S.settings.plan !== 'free') && !planExpired(); }
+  function planOf(id) {
+    var plans = paywallCfg().plans || [];
+    for (var i = 0; i < plans.length; i++) if (plans[i].id === id) return plans[i];
+    return null;
+  }
+  function planStartedYMD() {
+    if (S.settings && S.settings.planStartedYMD) return S.settings.planStartedYMD;
+    if (S.settings && S.settings.planStartedAt) {
+      try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(S.settings.planStartedAt)); } catch (e) {}
+    }
+    return '';
+  }
+  function applyPlan(planId) {
+    var pl = planOf(planId);
+    if (!pl) return false;
+    S.settings.plan = planId;
+    S.settings.planStartedAt = Date.now();
+    S.settings.planStartedYMD = todayKST();
+    S.settings.planExpiresAt = planExpiryFor(planId);
+    S.settings.planCanceled = false;
+    saveSettings();
+    return true;
+  }
+  function paywallBlocked() {
+    return paywallEnabled() && !hasPlan() && todayCount() >= paywallLimit();
+  }
+  // 하루 무료 5문제 — 매일 자정(00:00 KST) 리셋
+  function kstNow() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return { y: +o.year, m: +o.month, d: +o.day, hh: +o.hour, mm: +o.minute, ss: +o.second };
+    } catch (e) {
+      var d = new Date();
+      return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), hh: d.getHours(), mm: d.getMinutes(), ss: d.getSeconds() };
+    }
+  }
+  function freeRemainText() {
+    var k = kstNow();
+    var ms = Math.max(0, ((24 - k.hh) * 3600 - k.mm * 60 - k.ss) * 1000);
+    var hh = Math.floor(ms / 3600000), mm = Math.floor((ms % 3600000) / 60000);
+    return '오늘 ' + todayCount() + ' / ' + paywallLimit() + '문제 사용 · 자정(00:00)까지 ' + pad2(hh) + '시간 ' + pad2(mm) + '분 남음';
+  }
+  // 하루 목표 → 시험일까지 회독 계산 한 줄
+  function goalPaceText(raw) {
+    var goal = parseInt(raw, 10);
+    if (!isFinite(goal) || goal < goalMin() || goal > goalMax()) return '하루 목표를 ' + goalMin() + '~' + goalMax() + ' 문제 사이로 입력하면 회독을 계산해 드려요.';
+    var total = visibleTotal();
+    if (!total) return '';
+    var parts = [];
+    roundNames().forEach(function (rn) {
+      var sess = sessionOf(rn);
+      if (!sessHasDate(sess)) return;
+      var d = daysUntil(sess.examDate);
+      if (d == null || d < 0) return;
+      var rounds = Math.floor((goal * d / total) * 100) / 100;
+      parts.push(rn + ' 시험일(' + ddayText(sess.examDate) + ')까지 약 ' + rounds.toFixed(1) + '회독');
+    });
+    if (!parts.length) return '';
+    return '이 속도면 ' + parts.join(' · ') + '!';
+  }
+
+  // ───────────────────────────────────────────────────── 망각곡선 자동 복습 (Anki식 간격 반복 SRS)
+  // 저장: owl_frame_{examId}_srs = { [itemId]: { intervalDays, ease, reps, dueDate, lapses, updatedAt } }
+  // 규칙: 오답 → reps 0 · intervalDays 0 (오늘 바로) / 정답 1회 → 1일 / 2회 연속 → 3일 /
+  //       3회 연속 → 7일 / 4회+ → round(이전 간격 × 2), 최대 60일 (14 → 28 → 56 → 60)
+  // ease 는 SM-2식 난이도 계수(기본 2.5 · 정답 +0.05 · 오답 −0.2 · 1.3~3.0)로 기록만 하고 현재 간격 계산에는 쓰지 않는다.
+  var SRS_EASE_START = 2.5, SRS_INTERVAL_STEPS = [1, 3, 7], SRS_MAX_DAYS = 60;
+  function srsNext(prev, ok, today) {
+    var day = today || todayKST();
+    var cur = prev && typeof prev === 'object' ? prev : null;
+    var ease = cur && isFinite(Number(cur.ease)) ? Number(cur.ease) : SRS_EASE_START;
+    var reps = cur && isFinite(Number(cur.reps)) ? Math.max(0, Number(cur.reps)) : 0;
+    var lapses = cur && isFinite(Number(cur.lapses)) ? Math.max(0, Number(cur.lapses)) : 0;
+    var prevInterval = cur && isFinite(Number(cur.intervalDays)) ? Math.max(0, Number(cur.intervalDays)) : 0;
+    var intervalDays;
+    if (!ok) {
+      reps = 0; intervalDays = 0; lapses += 1;
+      ease = Math.max(1.3, ease - 0.2);
+    } else {
+      reps += 1;
+      if (reps <= 3) intervalDays = SRS_INTERVAL_STEPS[reps - 1];
+      else intervalDays = Math.min(SRS_MAX_DAYS, Math.max(1, Math.round(prevInterval * 2)));
+      ease = Math.min(3.0, ease + 0.05);
+    }
+    return {
+      intervalDays: intervalDays,
+      ease: Math.round(ease * 100) / 100,
+      reps: reps,
+      dueDate: addDaysYMD(day, intervalDays),
+      lapses: lapses,
+      updatedAt: Date.now(),
+    };
+  }
+  // 해설 카드의 복습 일정 칩 문구
+  function srsChipText(m) {
+    if (!m) return '';
+    var d = Math.max(0, Number(m.intervalDays) || 0);
+    if (d <= 0) return '🔄 오늘 바로 다시 복습';
+    if (d === 1) return '🔄 내일 다시 복습';
+    if (d < 7) return '🔄 ' + d + '일 뒤 자동 복습';
+    return '🔄 ' + d + '일 뒤 복습';
+  }
+  function srsAll() { return (S.srs && typeof S.srs === 'object') ? S.srs : {}; }
+  function srsDueList(today) {
+    var day = today || todayKST();
+    var out = [];
+    var all = srsAll();
+    for (var id in all) {
+      var m = all[id];
+      if (m && m.dueDate && m.dueDate <= day) out.push({ id: id, m: m });
+    }
+    out.sort(function (a, b) {
+      if (a.m.dueDate !== b.m.dueDate) return a.m.dueDate < b.m.dueDate ? -1 : 1;
+      return (Number(b.m.lapses) || 0) - (Number(a.m.lapses) || 0);
+    });
+    return out;
+  }
+  // 복습 요약: 오늘(= dueDate <= 오늘) / 내일(= dueDate = 내일) / 장기 기억(간격 14일 이상 = 정답 4회 연속 이상)
+  function srsCounts() {
+    var today = todayKST(), tomorrow = addDaysYMD(today, 1);
+    var o = { today: 0, tomorrow: 0, longTerm: 0, total: 0 };
+    var all = srsAll();
+    for (var id in all) {
+      var m = all[id];
+      if (!m || !m.dueDate) continue;
+      o.total += 1;
+      if (m.dueDate <= today) o.today += 1;
+      else if (m.dueDate === tomorrow) o.tomorrow += 1;
+      if ((Number(m.intervalDays) || 0) >= 14) o.longTerm += 1;
+    }
+    return o;
+  }
+
+  // ───────────────────────────────────────────────────── 합격 준비도 (Pocket Prep식 Readiness Score)
+  // 공식(투명): 과목별 정답률(최근 가중 지수평활 α=0.2) 70% + 커버율(푼 문항 / 전체 문항) 30% → 문항 수 가중 평균.
+  // 실제로 푼 문항이 0이면 점수를 만들지 않는다(null → 화면에 "풀기 시작하면 계산돼요").
+  // 과락 위험: 절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이고 푼 기록이 있을 때만 표시.
+  var READINESS_ACC_W = 0.7, READINESS_COV_W = 0.3, READINESS_RISK = 0.4, READINESS_EMA_ALPHA = 0.2;
+  function subjectStat(si) {
+    var st = (S.progress && S.progress.subj) ? S.progress.subj[String(si)] : null;
+    if (!st || !(Number(st.n) > 0)) return null;
+    return { n: Number(st.n) || 0, acc: clamp(Number(st.acc) || 0, 0, 1) };
+  }
+  function practicedInSubject(si) {
+    var n = 0, where = S.progress.where || {};
+    for (var id in where) { var w = where[id]; if (w && w[0] === si && whereVisible(w)) n++; }
+    return n;
+  }
+  function readinessInfo() {
+    var meta = S.meta || {};
+    var pcRounds = (meta.passCriteria && meta.passCriteria.rounds) || {};
+    var subs = [];
+    var totalQ = 0, practicedAll = 0, accNum = 0, accDen = 0, weighted = 0;
+    (meta.subjects || []).forEach(function (su) {
+      var vtot = visibleSubjectTotal(su);
+      if (!vtot) return;
+      totalQ += vtot;
+      var practiced = practicedInSubject(su.si);
+      var st = subjectStat(su.si);
+      var acc = st ? st.acc : null;
+      var cov = vtot ? Math.min(1, practiced / vtot) : 0;
+      var frac = READINESS_ACC_W * (acc == null ? 0 : acc) + READINESS_COV_W * cov;
+      var pr = pcRounds[su.round] || {};
+      var absolute = /절대/.test(String(pr.type || ''));
+      subs.push({
+        si: su.si, name: su.name, round: su.round, total: vtot, practiced: practiced,
+        coverage: cov, accuracy: acc, answers: st ? st.n : 0,
+        readiness: Math.round(100 * frac), risk: !!(acc != null && acc < READINESS_RISK && absolute),
+        absolute: absolute,
+      });
+      practicedAll += practiced;
+      weighted += vtot * frac;
+      if (st) { accNum += st.acc * st.n; accDen += st.n; }
+    });
+    var answered = Number(S.progress.totalAnswered) || 0;
+    var hasData = answered > 0 && accDen > 0;
+    return {
+      hasData: hasData,
+      score: hasData && totalQ ? Math.round(100 * weighted / totalQ) : null,
+      answered: answered,
+      totalCorrect: Number(S.progress.totalCorrect) || 0,
+      accuracy: accDen ? accNum / accDen : null,
+      coverage: totalQ ? practicedAll / totalQ : 0,
+      total: totalQ,
+      practiced: practicedAll,
+      riskCount: subs.filter(function (x) { return x.risk; }).length,
+      subs: subs,
+      formula: '과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 / 전체 문항',
+    };
+  }
+
+  // ───────────────────────────────────────────────────── 학습 기록(진행)
+  function recordAnswer(e, ok, isWrongMode) {
+    var id = e.it.id;
+    S.progress.totalAnswered = (S.progress.totalAnswered || 0) + 1;
+    if (ok) S.progress.totalCorrect = (S.progress.totalCorrect || 0) + 1;
+    S.progress.where[id] = [e.si, e.ui, e.it.qt || 'ox'];
+    var today = todayKST();
+    S.progress.daily[today] = (S.progress.daily[today] || 0) + 1;
+    // 과목별 최근 풀이 가중 정답률 (지수평활 α=0.2) — 합격 준비도 계산용
+    if (!S.progress.subj) S.progress.subj = {};
+    var sk = String(e.si);
+    var sst = S.progress.subj[sk] || (S.progress.subj[sk] = { n: 0, acc: 0 });
+    var hit = ok ? 1 : 0;
+    sst.acc = (Number(sst.n) > 0) ? (Number(sst.acc) * (1 - READINESS_EMA_ALPHA) + hit * READINESS_EMA_ALPHA) : hit;
+    sst.n = (Number(sst.n) || 0) + 1;
+    // 망각곡선 자동 복습 — 모든 풀이 결과(일반·오답노트·귀로만·맛보기)를 SRS에 반영
+    S.srs[id] = srsNext(S.srs[id], !!ok, today);
+    saveSrs();
+    var goal = passStreakGoal();
+    var msg = '';
+    if (ok) {
+      var c = Math.min(goal, (Number(S.progress.counts[id]) || 0) + 1);
+      S.progress.counts[id] = c;
+      if (isWrongMode) {
+        if (S.progress.wrong[id]) { delete S.progress.wrong[id]; msg = '오답노트에서 지웠어요'; }
+        else msg = '정답이에요';
+      } else if (c >= goal) {
+        if (S.progress.wrong[id]) delete S.progress.wrong[id];
+        msg = goal + '번 연속 정답 — 패스!';
+      } else {
+        msg = c + '번 연속 정답 (' + c + '/' + goal + ')';
+      }
+    } else {
+      S.progress.counts[id] = 0;
+      var w = S.progress.wrong[id] || { id: id, si: e.si, ui: e.ui, addedAt: Date.now(), wrongCount: 0 };
+      w.si = e.si; w.ui = e.ui; w.qt = e.it.qt || 'ox'; w.wrongCount = (w.wrongCount || 0) + 1; w.lastAt = Date.now();
+      S.progress.wrong[id] = w;
+      msg = isWrongMode ? '아직 오답노트에 남아 있어요' : '오답노트에 담았어요';
+    }
+    saveProgress();
+    return msg;
+  }
+
+  // ───────────────────────────────────────────────────── 세션(문제 풀이)
+  function saveLastFromSession(s) {
+    if (!s || !s.queue.length) return;
+    if (s.mode === 'wrong' || s.mode === 'quick' || s.mode === 'trial' || s.mode === 'review') return; // 오답 풀기·랜덤 퀵·맛보기·망각곡선 복습은 '이어 풀기' 위치를 덮지 않음
+    var e = s.queue[0];
+    var idx = 0;
+    if (s.mode === 'unit' || s.mode === 'resume') idx = s.stats.done;
+    else {
+      var pay = S.subjects[e.si];
+      idx = pay ? itemIndexInUnit(pay, e.ui, e.it.id) : 0;
+    }
+    S.progress.last = { si: e.si, ui: e.ui, id: e.it.id, idx: idx, at: Date.now() };
+    saveProgress();
+  }
+
+  function newSession(base) {
+    return Object.assign({
+      key: '', mode: 'unit', si: 0, ui: null, title: '', sub: '',
+      queue: [], total: 0, stats: { done: 0, correct: 0, wrong: 0 },
+      requeued: {}, answered: false, ok: null, msg: '', given: '', draft: '',
+      hints: {}, finished: false, isWrongMode: false, pendingRequeue: null,
+    }, base);
+  }
+
+  // 맛보기 체험 — 매일 무료 5문제 (날짜별 시드 · 하루 5문제 완료 후 자정까지 잠금)
+  function trialState() {
+    var t = S.trial || {};
+    if (!t.date || t.date !== todayKST()) return { date: todayKST(), ids: [], done: false, score: 0 };
+    return t;
+  }
+  function trialDoneToday() {
+    var t = trialState();
+    return !!(t.done && t.ids && t.ids.length);
+  }
+  function saveTrial() {
+    try { localStorage.setItem(LS.trial, JSON.stringify(S.trial)); } catch (e) {}
+  }
+  function finalizeTrialDone(s) {
+    S.trial = { date: todayKST(), ids: (s.trialIds || []).slice(), done: true, score: s.stats.correct };
+    saveTrial();
+  }
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function seededRnd(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seededShuffle(arr, rnd) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function pickTrialEntries() {
+    var sis = S.meta.subjects.filter(function (su) { return su.total > 0; }).map(function (su) { return su.si; });
+    if (!sis.length) return Promise.resolve([]);
+    return Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
+      var pools = { oxAudio: [], ox: [], calc: [], short: [] };
+      sis.forEach(function (si) {
+        var pay = S.subjects[si];
+        var su = S.meta.subjects[si];
+        pay.units.forEach(function (u, ui) {
+          u.items.forEach(function (it) {
+            if (!qtVisible(it.qt || 'ox', si)) return; // 현재 꺼 둔 유형은 맛보기에서도 빠진다
+            var e = { it: it, si: si, ui: ui, subject: su.name, unit: u.name };
+            if (it.qt === 'ox') { if (audioInfo(it)) pools.oxAudio.push(e); else pools.ox.push(e); }
+            else if (it.qt === 'calc') pools.calc.push(e);
+            else if (it.qt === 'short') pools.short.push(e);
+          });
+        });
+      });
+      var rnd = seededRnd(hashSeed(trialState().date + '|' + S.meta.examId));
+      var want = 5;
+      function takeSpread(pool, n) {
+        var out = [];
+        if (!pool.length || n <= 0) return out;
+        var copy = seededShuffle(pool.slice(), rnd);
+        var used = {};
+        for (var i = 0; i < copy.length && out.length < n; i++) {
+          if (!used[copy[i].si]) { used[copy[i].si] = true; out.push(copy[i]); }
+        }
+        for (var j = 0; j < copy.length && out.length < n; j++) {
+          if (out.indexOf(copy[j]) < 0) out.push(copy[j]);
+        }
+        return out;
+      }
+      var picked = [];
+      function addUnique(list) {
+        list.forEach(function (e) { if (picked.length < want && picked.indexOf(e) < 0) picked.push(e); });
+      }
+      addUnique(takeSpread(pools.oxAudio.length >= 3 ? pools.oxAudio : pools.oxAudio.concat(pools.ox), 3));
+      addUnique(takeSpread(pools.calc, 1));
+      addUnique(takeSpread(pools.short, 1));
+      if (picked.length < want) {
+        addUnique(takeSpread(pools.oxAudio.concat(pools.ox), want - picked.length));
+        addUnique(takeSpread(pools.calc.concat(pools.short), want - picked.length));
+      }
+      picked = picked.slice(0, want);
+      var order = { ox: 0, calc: 1, short: 2 };
+      picked.sort(function (a, b) { return (order[a.it.qt] - order[b.it.qt]) || (a.si - b.si); });
+      return picked;
+    });
+  }
+
+  function prepareStudy(route, token) {
+    var key = route.hash;
+    if (S.session && S.session.key === key && !S.session.finished && !S.session.typeEmpty) return Promise.resolve(S.session);
+    var p = route.params;
+    var mode = p.mode;
+    var chain;
+    if (mode === 'unit' || mode === 'resume') {
+      var si, ui, startId = null;
+      if (mode === 'resume') {
+        var last = S.progress.last;
+        if (last && S.meta.subjects[last.si]) { si = last.si; ui = last.ui; startId = last.id; }
+        else { si = 0; ui = 0; }
+      } else { si = p.si; ui = p.ui; }
+      chain = ensureSubject(si).then(function (pay) {
+        var su = S.meta.subjects[si];
+        var u = pay.units[ui];
+        if (!su || !u) throw new Error('단원을 찾을 수 없어요.');
+        var allEntries = unitEntries(pay, si, ui);
+        var ess = essenceOn();
+        var entries = ess ? filterEssenceEntries(allEntries) : allEntries;
+        if (!entries.length && !allEntries.length && typeHiddenIn(unitCounts(si, su.units[ui]))) {
+          // 현재 켜 둔 유형을 껴서 이 단원 문항이 0건 — 안내 + [모든 유형 켜기] 원클릭 복구
+          return newSession({
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round,
+            queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'unit',
+          });
+        }
+        if (ess && !entries.length) {
+          // 0문항 단원 폴백 — 이 단원에는 엑기스 핵심 문항이 없다
+          return newSession({
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round + ' · 🔥 엑기스 핵심',
+            queue: [], total: allEntries.length, essenceEmpty: true,
+          });
+        }
+        var startIdx = 0;
+        if (startId) {
+          for (var i = 0; i < entries.length; i++) if (entries[i].it.id === startId) { startIdx = i; break; }
+        }
+        var subTxt = su.name + ' · ' + su.round + (ess ? ' · 🔥 엑기스 ' + entries.length + '문제' : '');
+        var sess = newSession({
+          key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: subTxt,
+          queue: entries.slice(startIdx), total: entries.length,
+          stats: { done: startIdx, correct: 0, wrong: 0 },
+        });
+        return sess;
+      });
+    } else if (mode === 'subject') {
+      var si2 = p.si;
+      chain = ensureSubject(si2).then(function (pay) {
+        var su = S.meta.subjects[si2];
+        if (!su) throw new Error('과목을 찾을 수 없어요.');
+        var allEntries2 = subjectEntries(pay, si2);
+        var ess2 = essenceOn();
+        var entries2 = ess2 ? filterEssenceEntries(allEntries2) : allEntries2;
+        if (!entries2.length && !allEntries2.length && typeHiddenIn(suCounts(su))) {
+          return newSession({
+            key: key, mode: 'subject', si: si2, ui: null, title: su.name, sub: su.round,
+            queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'subject',
+          });
+        }
+        if (ess2 && !entries2.length) {
+          return newSession({
+            key: key, mode: 'subject', si: si2, ui: null, title: su.name + ' 엑기스 핵심', sub: su.round + ' · 🔥 엑기스 핵심',
+            queue: [], total: allEntries2.length, essenceEmpty: true, essenceEmptySubject: true,
+          });
+        }
+        entries2 = shuffle(entries2);
+        return newSession({
+          key: key, mode: 'subject', si: si2, ui: null,
+          title: su.name + (ess2 ? ' 엑기스 핵심' : ' 전체'),
+          sub: su.round + (ess2 ? ' · 🔥 엑기스 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
+          queue: entries2, total: entries2.length,
+        });
+      });
+    } else if (mode === 'quick') {
+      // 자투리 N분 — 전 과목에서 랜덤 quickCount문제 (클래스카드·산타토익식 1탭 시작)
+      var need = Math.max(1, featInt('quickCount', 10));
+      var sis = S.meta.subjects.filter(function (su) { return su.total > 0; }).map(function (su) { return su.si; });
+      chain = (function () {
+        var picked = [];
+        var order = shuffle(sis.slice());
+        var pr = Promise.resolve();
+        order.forEach(function (si3) {
+          pr = pr.then(function () {
+            if (picked.length >= need) return null;
+            return ensureSubject(si3).then(function (pay) {
+              var ents = subjectEntries(pay, si3);
+              if (essenceOn()) ents = filterEssenceEntries(ents);
+              ents = shuffle(ents).slice(0, need - picked.length);
+              picked = picked.concat(ents);
+            });
+          });
+        });
+        return pr.then(function () {
+          return newSession({
+            key: key, mode: 'quick', si: null, ui: null,
+            title: '자투리 ' + featInt('quickMinutes', 5) + '분',
+            sub: (essenceOn() ? '🔥 엑기스 · ' : '') + '전 과목 랜덤 ' + picked.length + '문제',
+            queue: picked, total: picked.length, typeEmpty: !picked.length && typeHiddenIn(examCounts()), typeEmptyKind: 'quick',
+          });
+        });
+      })();
+    } else if (mode === 'trial') {
+      chain = pickTrialEntries().then(function (picked) {
+        var st = trialState();
+        if (st.ids && st.ids.length) {
+          var byId = {};
+          picked.forEach(function (e) { byId[e.it.id] = e; });
+          var ordered = [];
+          st.ids.forEach(function (id) { if (byId[id]) ordered.push(byId[id]); });
+          if (ordered.length === st.ids.length) picked = ordered;
+        }
+        return newSession({
+          key: key, mode: 'trial', si: null, ui: null,
+          title: '맛보기 체험', sub: '매일 무료 ' + picked.length + '문제 · ' + (S.meta ? S.meta.name : ''),
+          queue: picked, total: picked.length, typeEmpty: !picked.length, typeEmptyKind: 'trial',
+          trialIds: picked.map(function (e) { return e.it.id; }),
+          trialItems: picked.map(function (e) { return { id: e.it.id, qt: e.it.qt, subject: e.subject, unit: e.unit }; }),
+        });
+      });
+    } else if (mode === 'review') {
+      // 망각곡선 자동 복습 — dueDate <= 오늘인 문항만 모아 복습 대기 큐를 만든다 (오래 묵은 것·오답 이력 우선)
+      // 선택한 유형(reviewType)이 있으면 그 유형만 큐에 담는다 · 유형이 0건이면 viewReviewTypeEmpty 로 안내.
+      var due = srsDueList(todayKST());
+      var rvT = reviewTypeSel();
+      var dueCounts = srsDueTypeCounts();
+      var sisR = [];
+      due.forEach(function (x) {
+        var w = S.progress.where[x.id];
+        if (w && sisR.indexOf(w[0]) < 0) sisR.push(w[0]);
+      });
+      chain = Promise.all(sisR.map(function (si6) { return ensureSubject(si6); })).then(function () {
+        var entries = [];
+        due.forEach(function (x) {
+          var w = S.progress.where[x.id];
+          if (!w) return;
+          var pay = S.subjects[w[0]];
+          if (!pay) return;
+          var u = pay.units[w[1]];
+          if (!u) return;
+          var it = null;
+          for (var i = 0; i < u.items.length; i++) if (u.items[i].id === x.id) { it = u.items[i]; break; }
+          if (!it) return;
+          var qtv = it.qt || w[2] || 'ox';
+          if (qtv === 'short' && !subjectAllowsShort(w[0])) return;
+          if (rvT !== 'all' && qtv !== rvT) return;
+          entries.push({ it: it, si: w[0], ui: w[1] });
+        });
+        return newSession({
+          key: key, mode: 'review', si: null, ui: null,
+          title: '오늘의 망각곡선 복습',
+          sub: (rvT === 'all' ? '' : RV_LABEL[rvT] + '만 · ') + '복습 대기 ' + entries.length + '문제 · 맞히면 다음 복습일이 뒤로 밀려요',
+          queue: entries, total: entries.length,
+          reviewTypeEmpty: !entries.length && rvT !== 'all' && rvCountsTotal(dueCounts) > 0,
+        });
+      });
+    } else if (mode === 'wrong') {
+      var wrongs = Object.keys(S.progress.wrong).map(function (id) { return S.progress.wrong[id]; });
+      var wt = wrongTypeSel();
+      var filtered = wrongs.filter(function (w) {
+        if (p.si == null) return true;
+        return w.si === p.si && (p.ui == null || w.ui === p.ui);
+      });
+      filtered.sort(function (a, b) { return (a.addedAt || 0) - (b.addedAt || 0); });
+      var sis2 = [];
+      filtered.forEach(function (w) { if (sis2.indexOf(w.si) < 0) sis2.push(w.si); });
+      chain = Promise.all(sis2.map(function (si4) { return ensureSubject(si4); })).then(function () {
+        var entries = [];
+        filtered.forEach(function (w) {
+          var pay = S.subjects[w.si];
+          if (!pay) return;
+          var u = pay.units[w.ui];
+          if (!u) return;
+          var it = null;
+          for (var i = 0; i < u.items.length; i++) if (u.items[i].id === w.id) { it = u.items[i]; break; }
+          if (!it) return;
+          var qtw = it.qt || w.qt || 'ox';
+          if (qtw === 'short' && !subjectAllowsShort(w.si)) return;
+          if (wt !== 'all' && qtw !== wt) return; // 선택한 유형의 오답만 큐에 담는다
+          entries.push({ it: it, si: w.si, ui: w.ui });
+        });
+        var wtTag = wt === 'all' ? '' : RV_LABEL[wt] + ' ';
+        var title = wt === 'all' ? '오답 전체 다시 풀기' : RV_LABEL[wt] + ' 오답만 다시 풀기';
+        var sub = (wt === 'all' ? '틀린 문제만 모았어요' : RV_LABEL[wt] + ' 오답만 모았어요') + ' — 맞히면 오답노트에서 지워져요';
+        if (p.si != null && p.ui != null) {
+          var su = S.meta.subjects[p.si];
+          var un = su && su.units[p.ui];
+          if (su && un) { title = un.name + ' 오답 풀기'; sub = su.name + ' · ' + wtTag + entries.length + '문제'; }
+        }
+        return newSession({
+          key: key, mode: 'wrong', si: p.si != null ? p.si : null, ui: p.ui != null ? p.ui : null,
+          title: title, sub: sub, queue: entries, total: entries.length, isWrongMode: true,
+          wrongEmpty: !entries.length,
+        });
+      });
+    } else {
+      return Promise.reject(new Error('학습 경로를 알 수 없어요.'));
+    }
+    return chain.then(function (sess) {
+      if (token != null && token !== S.renderToken) return null;
+      S.session = sess;
+      if (sess.queue.length) saveLastFromSession(sess);
+      return sess;
+    });
+  }
+
+  function gradeCurrent(ok) {
+    var s = S.session;
+    if (!s || s.answered || !s.queue.length) return;
+    if (paywallBlocked() && s.mode !== 'trial') { toast('매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 풀 수 있어요.'); render(); return; }
+    var e = s.queue[0];
+    if (A.cur) stopAudio();
+    S.playingKind = null;
+    resetExplainState();
+    stopVoice();
+    if (S.voiceMsg && S.voiceMsg.charAt(0) === '🎤') S.voiceMsg = '';
+    s.answered = true;
+    s.ok = !!ok;
+    s.stats.done += 1;
+    if (ok) s.stats.correct += 1; else s.stats.wrong += 1;
+    s.msg = recordAnswer(e, ok, s.isWrongMode);
+    if (!ok && !s.requeued[e.it.id] && s.mode !== 'trial') {
+      s.requeued[e.it.id] = true;
+      var rmin = featInt('requeueMin', 3), rmax = Math.max(rmin, featInt('requeueMax', 5));
+      s.pendingRequeue = { entry: e, off: rmin + Math.floor(Math.random() * (rmax - rmin + 1)) };
+    }
+    S.lastFeedback = { ok: !!ok, at: Date.now() };
+    saveProgress();
+    if (s.mode === 'trial' && s.stats.done >= s.total) finalizeTrialDone(s);
+  }
+
+  function answerOX(v) {
+    var s = S.session;
+    if (!s || s.answered || !s.queue.length) return;
+    if (s.queue[0].it.qt !== 'ox') return;
+    gradeCurrent(v === s.queue[0].it.a);
+    afterAnswer(s);
+  }
+  // 정답 공개 직후 — autoRead ON 이면 해설(e)을 자동 재생하고, 해설이 끝나면(자동 다음 ON) 다음 문제로 자동 이동
+  // explainReadMode 가 'wrong'(틀린 문제만 해설 듣기 ON)이면 맞혔을 때, 'skip'(모든 해설 끄기)이면 맞든 틀리든 해설 음성을 건너뛴다.
+  function afterAnswer(s) {
+    if (!s || !s.answered || S.session !== s || !s.queue.length) { render(); return; }
+    var it = s.queue[0].it;
+    var mode = explainReadMode();
+    var skipExplain = (mode === 'skip') || (mode === 'wrong' && s.ok);
+    if (S.route.name === 'study' && S.settings.autoRead && audioInfo(it) && !S.playingKind) {
+      if (!skipExplain) { autoPlayExplain(s, it); return; }
+      S.voiceMsg = '';
+      S.playingKind = null;
+      // 해설을 생략했을 때 — 자동 넘김이면 1.0초 뒤 다음 문제, 반복 재생이면 1.2초 뒤 이 문제를 다시 읽는다
+      if (!scheduleAutoNext(s, S.settings.autoNext ? AUTO_NEXT_SKIP_DELAY : AUTO_REPEAT_SKIP_DELAY, true)) {
+        autoNextState.explainDone = true;
+        autoNextState.skipped = true;
+      }
+      toast(s.ok ? '정답! 해설 생략' : '해설 생략');
+      render();
+      return;
+    }
+    render();
+  }
+  function autoPlayExplain(s, it) {
+    if (S.route.name !== 'study' || S.session !== s || !s.answered) return;
+    if (!S.settings.autoRead || !audioInfo(it)) return;
+    clearAutoNext();
+    autoNextState.explainDone = false;
+    S.voiceMsg = '';
+    S.playingKind = 'e';
+    render();
+    playSegment(it, 'e').then(function (res) {
+      if (S.route.name !== 'study' || S.session !== s) return;
+      if (S.playingKind === 'e') S.playingKind = null;
+      if (res === 'done' && s.answered) { onExplainEnd(s); return; }
+      render();
+    });
+  }
+  function onExplainEnd(s) {
+    autoNextState.explainDone = true;
+    if (S.voiceMsg && S.voiceMsg.indexOf('이미 답했어요') === 0) S.voiceMsg = '';
+    if (autoFlowOn() && S.session === s && S.route.name === 'study' && s.answered) {
+      // autoNext=true → 1.6초 뒤 다음 문제 / autoNext=false → 1.6초 뒤 이 문제를 처음부터 다시 낭독
+      scheduleAutoNext(s, AUTO_NEXT_DELAY, false);
+      render();
+      return;
+    }
+    render();
+  }
+
+  function submitInput() {
+    var s = S.session;
+    if (!s || s.answered || !s.queue.length) return;
+    var it = s.queue[0].it;
+    var input = document.getElementById('ansInput');
+    var raw = input ? input.value : (s.draft || '');
+    if (!String(raw).trim()) { toast('답을 입력해 주세요.'); if (input) input.focus(); return; }
+    s.draft = raw;
+    var r = evalInput(it, raw);
+    gradeCurrent(r.ok);
+    afterAnswer(s);
+  }
+
+  function nextQuestion() {
+    var s = S.session;
+    if (!s) return;
+    resetExplainState();
+    stopVoice(); stopAudio();
+    S.playingKind = null; S.voiceMsg = '';
+    if (s.queue.length) s.queue.shift();
+    if (s.pendingRequeue) {
+      var pr = s.pendingRequeue;
+      s.pendingRequeue = null;
+      var at = Math.min(pr.off, s.queue.length);
+      s.queue.splice(at, 0, pr.entry);
+      s.total += 1;
+    }
+    s.answered = false; s.ok = null; s.msg = ''; s.given = ''; s.draft = ''; s.hints = {};
+    if (!s.queue.length) s.finished = true;
+    else saveLastFromSession(s);
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  function studyPlay(kind) {
+    var s = S.session;
+    if (!s || !s.queue.length) return;
+    var it = s.queue[0].it;
+    if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
+    if (A.cur && A.cur.kind === kind) { stopAudio(); S.playingKind = null; render(); return; }
+    S.voiceMsg = '';
+    stopVoice();
+    resetExplainState();
+    S.playingKind = kind;
+    render();
+    playSegment(it, kind).then(function (res) {
+      if (S.route.name !== 'study' || S.session !== s) return;
+      if (S.playingKind === kind) S.playingKind = null;
+      if (res === 'blocked') toast('브라우저가 재생을 막았어요 — 버튼을 한 번 더 눌러 주세요.');
+      if (res === 'done' && kind === 'q' && S.settings.voice && !s.answered && srAvailable()) { render(); startStudyVoice(); return; }
+      if (res === 'done' && kind === 'e' && s.answered) { onExplainEnd(s); return; }
+      // 🔁 문제 반복 재생 — 다시 읽은 문제(q)가 끝나면 해설 → 다시 반복으로 이어진다(채점 상태 유지)
+      if (res === 'done' && kind === 'q' && s.answered && autoRepeatOn()) { continueRepeatLoop(s); return; }
+      render();
+    });
+  }
+
+  // ───────────────────────────────────────────────────── 귀로만 모드
+  function buildListen(pay, si, ui) {
+    var items = [];
+    var u = pay.units[ui];
+    if (u) {
+      u.items.forEach(function (it) { if (it.qt === 'ox' && audioInfo(it)) items.push({ it: it, si: si, ui: ui }); });
+    }
+    return { si: si, ui: ui, items: items, idx: 0, phase: 'idle', answered: false, ok: null, playing: false, token: 0, repeatTimer: null, repeatDueAt: 0, repeatDelay: 0 };
+  }
+
+  function defaultListenUnit() {
+    var subs = (S.meta && S.meta.subjects) || [];
+    for (var i = 0; i < subs.length; i++) {
+      var su = subs[i];
+      for (var j = 0; j < su.units.length; j++) {
+        if (su.units[j].oxWithAudio > 0) return { si: su.si, ui: su.units[j].ui };
+      }
+    }
+    return null;
+  }
+
+  function clearListenRepeat(L) {
+    if (!L) return;
+    if (L.repeatTimer) { clearTimeout(L.repeatTimer); L.repeatTimer = null; }
+    L.repeatDueAt = 0; L.repeatDelay = 0;
+  }
+
+  function listenStart(idx) {
+    var L = S.listen;
+    if (!L || !L.items.length) return;
+    var entry = L.items[idx];
+    if (!entry) return;
+    clearListenRepeat(L);
+    var my = ++L.token;
+    stopVoice(); stopAudio();
+    L.idx = idx; L.answered = false; L.ok = null; L.phase = 'q'; L.playing = true;
+    render();
+    playSegment(entry.it, 'q').then(function (res) {
+      if (S.listen !== L || my !== L.token) return;
+      L.playing = false;
+      if (res === 'done') {
+        L.phase = 'wait';
+        render();
+        if (S.settings.voice) startListenVoice();
+      } else if (res === 'blocked') {
+        L.phase = 'idle'; render();
+        toast('브라우저가 재생을 막았어요 — ▶ 를 한 번 더 눌러 주세요.');
+      } else if (res === 'error' || res === 'noaudio') {
+        L.phase = 'idle'; render();
+        toast('음성을 재생하지 못했어요. 다음 문제로 넘어가요.');
+        if (L.idx + 1 < L.items.length) listenStart(L.idx + 1);
+      } else {
+        render();
+      }
+    });
+  }
+
+  function listenPlayToggle() {
+    var L = S.listen;
+    if (!L || !L.items.length) return;
+    if (A.cur && L.playing) { stopAudio(); stopVoice(); L.playing = false; render(); return; }
+    if (L.repeatDueAt) { clearListenRepeat(L); render(); return; }   // 반복 대기 중 ▶ → 예약 취소(멈춤)
+    if (L.answered && L.phase === 'rq') { listenRepeatQuestion(L); return; }   // 반복 재생 중 일시정지 → 이어서 다시
+    if (L.phase === 'e' && L.answered) {
+      var it = L.items[L.idx].it;
+      var my = ++L.token;
+      L.playing = true; render();
+      playSegment(it, 'e').then(function (res) {
+        if (S.listen !== L || my !== L.token) return;
+        L.playing = false;
+        if (res === 'done') { listenAfterExplain(L, my); return; }
+        render();
+      });
+      return;
+    }
+    listenStart(L.idx);
+  }
+
+  function listenMove(delta) {
+    var L = S.listen;
+    if (!L || !L.items.length) return;
+    var n = clamp(L.idx + delta, 0, L.items.length - 1);
+    listenStart(n);
+  }
+
+  function listenAnswer(v) {
+    var L = S.listen;
+    if (!L || !L.items.length || L.answered) return;
+    if (L.phase === 'idle') return;
+    if (paywallBlocked()) { toast('매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 들을 수 있어요.'); render(); return; }
+    var e = L.items[L.idx];
+    var it = e.it;
+    var ok = v === it.a;
+    var my = ++L.token;
+    stopVoice(); stopAudio();
+    L.answered = true; L.ok = ok; L.phase = 'e'; L.playing = true;
+    recordAnswer(e, ok, false);
+    render();
+    playSegment(it, 'e').then(function (res) {
+      if (S.listen !== L || my !== L.token) return;
+      L.playing = false;
+      if (res === 'done') { listenAfterExplain(L, my); return; }
+      render();
+    });
+  }
+
+  // 해설이 끝난 뒤 — ⏭ 문제 자동 넘김이면 다음 문제로, 🔁 문제 반복 재생이면 1.6초 뒤 현재 문제를 처음부터 다시 읽는다
+  function listenAfterExplain(L, my) {
+    if (S.listen !== L || my !== L.token) return;
+    if (S.settings.autoNext) {
+      if (L.idx + 1 < L.items.length) listenStart(L.idx + 1);
+      else { L.phase = 'idle'; render(); toast('이 단원을 다 들었어요! 🎉'); }
+      return;
+    }
+    // 반복 재생 — 채점 상태(L.answered·ok)와 정답/오답 기록은 유지하고 음성만 다시 재생한다(중복 집계 0)
+    L.playing = false;
+    L.phase = 'e';
+    scheduleListenRepeat(L, AUTO_NEXT_DELAY);
+  }
+  function scheduleListenRepeat(L, delay) {
+    if (S.listen !== L || S.route.name !== 'listen' || !L.answered) return false;
+    clearListenRepeat(L);
+    L.repeatDueAt = Date.now() + delay;
+    L.repeatDelay = delay;
+    var tk = L.token;
+    L.repeatTimer = setTimeout(function () {
+      L.repeatTimer = null; L.repeatDueAt = 0;
+      if (S.listen !== L || tk !== L.token || S.route.name !== 'listen' || !L.answered) return;
+      listenRepeatQuestion(L);
+    }, delay);
+    render();
+    return true;
+  }
+  // 🔁 문제 반복 재생 — 현재 문제(q)를 처음부터 다시 읽고, 이어서 해설(e) → 다시 반복으로 이어진다
+  function listenRepeatQuestion(L) {
+    var entry = L.items[L.idx];
+    if (!entry) return;
+    clearListenRepeat(L);
+    var my = ++L.token;
+    stopVoice(); stopAudio();
+    L.phase = 'rq'; L.playing = true;
+    render();
+    playSegment(entry.it, 'q').then(function (res) {
+      if (S.listen !== L || my !== L.token) return;
+      L.playing = false;
+      if (res === 'done') { listenRepeatExplain(L, my); return; }
+      if (res === 'blocked') { L.phase = 'e'; toast('브라우저가 재생을 막았어요 — ▶ 를 한 번 더 눌러 주세요.'); }
+      render();
+    });
+  }
+  function listenRepeatExplain(L, my) {
+    var entry = L.items[L.idx];
+    if (!entry) return;
+    L.phase = 'e'; L.playing = true;
+    render();
+    playSegment(entry.it, 'e').then(function (res) {
+      if (S.listen !== L || my !== L.token) return;
+      L.playing = false;
+      if (res === 'done') { listenAfterExplain(L, my); return; }
+      render();
+    });
+  }
+
+  // ───────────────────────────────────────────────────── Wake Lock
+  var wakeSentinel = null;
+  function requestWake() {
+    if (!S.settings.wake) return;
+    if (!('wakeLock' in navigator)) return;
+    if (document.visibilityState !== 'visible') return;
+    if (wakeSentinel) return;
+    try {
+      navigator.wakeLock.request('screen').then(function (sentinel) {
+        wakeSentinel = sentinel;
+        sentinel.addEventListener('release', function () { if (wakeSentinel === sentinel) wakeSentinel = null; });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function releaseWake() {
+    if (wakeSentinel) { try { wakeSentinel.release(); } catch (e) {} wakeSentinel = null; }
+  }
+
+  // ───────────────────────────────────────────────────── 공통 조각
+  // 2026-12-24 부엉이 상표 업그레이드 — 딥 네이비·에메랄드·블루 어떤 배경 위에서도 묻히지 않도록
+  // 아이보리 원형 배지 + 골드 테두리 안에 귀(깃뿔)·둥근 머리·얼굴판·양 날개·배깃털·발까지 또렷한 부엉이 실루엣.
+  // 상표 인상(큰 눈·흰 눈동자 하이라이트·노란 부리·귀)은 그대로 유지한다.
+  var OWL_SVG = '<svg class="owl-svg" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<circle cx="32" cy="32" r="30" fill="#FBF5E6"/>' +
+    '<circle cx="32" cy="32" r="29.4" fill="none" stroke="#E2A83B" stroke-width="2.4"/>' +
+    '<path d="M14.2 22.2 L18.5 13.8 L23.6 19.6 Z" fill="#E2A83B" stroke="#14243E" stroke-width="1.1" stroke-linejoin="round"/>' +
+    '<path d="M49.8 22.2 L45.5 13.8 L40.4 19.6 Z" fill="#E2A83B" stroke="#14243E" stroke-width="1.1" stroke-linejoin="round"/>' +
+    '<ellipse cx="32" cy="43.2" rx="13.6" ry="12.4" fill="#1B2F55"/>' +
+    '<circle cx="32" cy="25.4" r="13.6" fill="#1B2F55"/>' +
+    '<path d="M18.8 35.6 C13.2 38.6 11.6 46.6 15.6 52.4 C19 50.8 20.6 45 21.2 36.8 Z" fill="#31558C" stroke="#14243E" stroke-width=".8"/>' +
+    '<path d="M45.2 35.6 C50.8 38.6 52.4 46.6 48.4 52.4 C45 50.8 43.4 45 42.8 36.8 Z" fill="#31558C" stroke="#14243E" stroke-width=".8"/>' +
+    '<ellipse cx="32" cy="46" rx="8.6" ry="8.3" fill="#F4DCA8"/>' +
+    '<path d="M27.4 43 l2.3 2 2.3-2 2.3 2 2.3-2 M26.6 47.2 l2.4 2 3-2 3 2 2.4-2 M29.2 51.4 l1.4 1.3 1.4-1.3 1.4 1.3 1.4-1.3" fill="none" stroke="#C4923A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="25.3" cy="25.6" r="8.2" fill="#294A78"/>' +
+    '<circle cx="38.7" cy="25.6" r="8.2" fill="#294A78"/>' +
+    '<circle cx="25.3" cy="25.6" r="6.1" fill="#FFFFFF" stroke="#E2A83B" stroke-width="1.1"/>' +
+    '<circle cx="38.7" cy="25.6" r="6.1" fill="#FFFFFF" stroke="#E2A83B" stroke-width="1.1"/>' +
+    '<circle cx="25.8" cy="26.1" r="3.3" fill="#14243E"/>' +
+    '<circle cx="38.2" cy="26.1" r="3.3" fill="#14243E"/>' +
+    '<circle cx="26.9" cy="24.9" r="1.3" fill="#FFFFFF"/>' +
+    '<circle cx="39.3" cy="24.9" r="1.3" fill="#FFFFFF"/>' +
+    '<path d="M32 28.4 L35.4 32.4 L32 36.4 L28.6 32.4 Z" fill="#E9B04A" stroke="#A9711A" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M25.4 54.4 V57.2 M25.4 57.2 l-2.3 2.4 M25.4 57.2 l2.3 2.4 M38.6 54.4 V57.2 M38.6 57.2 l-2.3 2.4 M38.6 57.2 l2.3 2.4" fill="none" stroke="#C8891F" stroke-width="1.8" stroke-linecap="round"/>' +
+    '</svg>';
+
+  // 부엉이 시리즈 정체성 — 부엉이 상표(얼굴·눈)는 모든 앱이 그대로 쓰고, config 의 brand.mascotVariant · theme.series 로
+  // 시험별 소품(prop) · 히어로 배경 데코(deco) · 시리즈 배지가 자동으로 바뀐다 (core 하드코딩 0).
+  var PROP_ICONS = {
+    building: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="7" height="12" rx="1" fill="currentColor"/><rect x="13" y="3" width="7" height="18" rx="1" fill="currentColor" opacity=".82"/><g fill="#fff" opacity=".9"><rect x="5.6" y="11" width="3.8" height="1.5" rx=".4"/><rect x="5.6" y="14" width="3.8" height="1.5" rx=".4"/><rect x="5.6" y="17" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="5.5" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="9" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="12.5" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="16" width="3.8" height="1.5" rx=".4"/></g></svg>',
+    key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11.6 20 20.6M15.6 16.2l2.3-2.3M18.2 18.8l2.3-2.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 5 13.6h5.4L9.4 22 19 10.2h-5.7z" fill="currentColor"/></svg>'
+  };
+  var HERO_DECOS = {
+    skyline: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><rect x="6" y="58" width="34" height="62" rx="3"/><rect x="44" y="32" width="40" height="88" rx="3"/><rect x="88" y="66" width="30" height="54" rx="3"/><rect x="122" y="20" width="46" height="100" rx="3"/><rect x="172" y="50" width="34" height="70" rx="3"/><rect x="210" y="76" width="26" height="44" rx="3"/><path d="M44 32l20-14 20 14zM122 20l23-14 23 14zM172 50l17-12 17 12z" fill="rgba(255,255,255,.07)"/></g><g style="stroke:var(--gold-2);stroke-opacity:.5" stroke-width="1.2"><path d="M50 44h28M50 54h28M50 64h28M50 74h28M50 84h28M50 94h28M128 32h34M128 42h34M128 52h34M128 62h34M128 72h34M128 82h34M128 92h34M12 68h22M12 78h22M12 88h22M94 76h18M94 86h18M94 96h18M178 62h22M178 72h22M178 82h22M178 92h22"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>',
+    roofkey: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><path d="M12 72 64 28l52 44v48H12z"/><path d="M126 84l32-26 32 26v36h-64z"/></g><g fill="none" style="stroke:var(--gold-2);stroke-opacity:.55" stroke-width="1.6"><path d="M12 72 64 28l52 44"/><path d="M126 84l32-26 32 26"/><circle cx="64" cy="84" r="11"/><path d="M64 95v18M64 104h6M64 109h5"/><rect x="148" y="92" width="22" height="28" rx="2"/><path d="M153 92V80h12v12"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>',
+    bolt: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4"><path d="M0 28h58l22 22h48l16-16h46l20 18h30"/><path d="M0 68h40l24-20h44l18 18h58l20-20h36"/><path d="M0 102h88l22-22h62l22 22h46"/><circle cx="58" cy="28" r="3.4"/><circle cx="188" cy="34" r="3.4"/><circle cx="112" cy="68" r="3.4"/><circle cx="198" cy="102" r="3.4"/></g><path d="M170 6 132 66h27l-10 48 45-66h-29z" style="fill:var(--gold-2);fill-opacity:.55"/></svg>'
+  };
+  function mascotVariant() { var b = (S.meta && S.meta.brand) || {}; return b.mascotVariant || {}; }
+  function seriesInfo() { var t = (S.meta && S.meta.theme) || {}; return t.series || {}; }
+  function owlMascotHTML() {
+    var mv = mascotVariant();
+    var prop = PROP_ICONS[mv.prop] ? '<span class="owl-prop" data-prop="' + esc(mv.prop) + '" title="' + esc(mv.concept || '') + '">' + PROP_ICONS[mv.prop] + '</span>' : '';
+    var art = '<img class="owl-svg owl-img" src="icons/icon-192.png" alt="부엉이" decoding="async">';
+    return '<span class="owl-mark" data-mascot="' + esc(mv.id || 'base') + '" title="' + esc(mv.label || '부엉이') + '">' + art + prop + '</span>';
+  }
+  function heroDecoHTML() {
+    var s = seriesInfo(), mv = mascotVariant();
+    var id = s.deco || mv.deco;
+    if (!id || id === 'none' || !HERO_DECOS[id]) return '';
+    return '<div class="hero-deco" data-deco="' + esc(id) + '" title="' + esc(s.decoLabel || s.concept || '') + '" aria-hidden="true">' + HERO_DECOS[id] + '</div>';
+  }
+  function seriesBadgeHTML() {
+    var s = seriesInfo();
+    if (!s.badge) return '';
+    return '<div class="series-badge" id="seriesBadge" data-concept="' + esc(s.concept || '') + '" title="' + esc(s.decoLabel || s.concept || '') + '"><i class="sb-dot" aria-hidden="true"></i>' + esc(s.badge) + '</div>';
+  }
+  function brandBlockHTML() {
+    var meta = S.meta || {};
+    return '<div class="brand">' + owlMascotHTML() + '<div><h1 class="brand-name">' + esc(meta.name) + '</h1>' +
+      '<div class="brand-sub">' + esc((meta.brand && meta.brand.sub) || '') + '</div>' + seriesBadgeHTML() + '</div></div>';
+  }
+
+  function gearBtnHTML(ctx) {
+    var hero = ctx === 'hero';
+    return '<button type="button" class="gear-btn' + (hero ? ' hero-gear' : '') + '"' + (hero ? ' id="homeSettingsBtn"' : '') +
+      ' data-act="go" data-href="#/settings" aria-label="설정" title="설정"><span aria-hidden="true">⚙️</span></button>';
+  }
+
+  function topbar(o) {
+    var rtName = S.route && S.route.name;
+    var showGear = o.gear !== false && rtName !== 'study' && rtName !== 'listen' && rtName !== 'welcome' && rtName !== 'settings';
+    var right = (o.right || '') + (showGear ? gearBtnHTML('top') : '');
+    return '<header class="topbar">' +
+      '<button type="button" class="backbtn" data-act="back" aria-label="전단계로 돌아가기" title="전단계로"><span aria-hidden="true">←</span></button>' +
+      '<div class="topbar-titles"><div class="topbar-title">' + esc(o.title || '') + '</div>' +
+      (o.sub ? '<div class="topbar-sub">' + esc(o.sub) + '</div>' : '') + '</div>' +
+      (right ? '<div class="topbar-right">' + right + '</div>' : '') +
+      '</header>';
+  }
+
+  var TAB_ICONS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    subjects: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3"/></svg>',
+    wrong: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg>',
+    my: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'
+  };
+
+  function renderTabbar() {
+    var bar = document.getElementById('tabbar');
+    if (!bar) return;
+    var rt = S.route;
+    var hidden = (rt.name === 'study' || rt.name === 'listen' || rt.name === 'welcome');
+    bar.classList.toggle('hidden', hidden);
+    if (hidden) { bar.innerHTML = ''; return; }
+    var active = rt.name === 'home' ? 'home'
+      : (rt.name === 'subjects' || rt.name === 'subject' || rt.name === 'examInfo') ? 'subjects'
+      : rt.name === 'wrong' ? 'wrong'
+      : (rt.name === 'my' || rt.name === 'settings' || rt.name === 'guide' || rt.name === 'plans' || rt.name === 'auth' || rt.name === 'legal' || rt.name === 'checkout' || rt.name === 'feedback') ? 'my' : '';
+    var wc = wrongCount();
+    function tab(id, href, label, icon, on, badge) {
+      return '<button type="button" class="tab ' + (on ? 'on' : '') + '" data-act="tab" data-href="' + href + '" aria-current="' + (on ? 'page' : 'false') + '">' +
+        icon + '<span>' + label + '</span>' + (badge ? '<span class="tabdot">' + badge + '</span>' : '') + '</button>';
+    }
+    bar.innerHTML =
+      tab('home', '#/', '홈', TAB_ICONS.home, active === 'home') +
+      tab('subjects', '#/subjects', '과목', TAB_ICONS.subjects, active === 'subjects') +
+      tab('wrong', '#/wrong', '오답노트', TAB_ICONS.wrong, active === 'wrong', wc > 0 ? (wc > 99 ? '99+' : String(wc)) : '') +
+      tab('my', '#/my', '내 학습', TAB_ICONS.my, active === 'my');
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 홈
+  function ddayChipHtml(roundName) {
+    var sess = sessionOf(roundName);
+    var has = sessHasDate(sess);
+    return '<button type="button" class="dday-chip' + (has ? '' : ' tbd') + '" data-act="go" data-href="#/exam-info" aria-label="' + esc(roundName) + ' 시험 정보 보기">' +
+      '<span class="dc-round">' + esc(roundName) + '</span>' +
+      '<span class="dc-body">' + (has
+        ? '<span class="dc-day">' + ddayText(sess.examDate) + '</span><span class="dc-date">' + dateLabel(sess.examDate) + ' (' + esc(sess.examDay || '') + ')</span>'
+        : '<span class="dc-day">일정 확인 중</span><span class="dc-date">공식 공고 대기</span>') +
+      '</span><span class="dc-info" aria-hidden="true">ⓘ</span></button>';
+  }
+
+  function homeRoundBlock(round, idx) {
+    var subs = S.meta.subjects.filter(function (s) { return s.round === round; });
+    var d = sessionOf(round) || {};
+    var rows = subs.map(function (su) {
+      var passed = passedInSubject(su.si);
+      var subjTot = visibleSubjectTotal(su);
+      var pct = subjTot ? Math.min(100, Math.round(passed / subjTot * 100)) : 0;
+      var va = visibleAudioSubject(su);
+      var ab = (su.audioComplete && va >= subjTot) ? '<span class="badge audio">🎧 음성 완비</span>'
+        : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '</span>'
+        : '<span class="badge plain">🎧 준비 중</span>';
+      return '<button type="button" class="subj-card" data-tone="' + roundTone(su.round) + '" data-act="go" data-href="#/subject/' + su.si + '">' +
+        '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
+        '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
+          (essenceOn()
+            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
+            : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
+          '<span>패스 ' + fmt(passed) + '</span></div>' +
+        '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
+        '</button>';
+    }).join('');
+    return '<div class="round-block">' +
+      '<div class="round-head"><span class="round-pill' + roundPillCls(round) + '">' + esc(round) + '</span><span class="round-name">' + esc(round) + ' 시험</span>' +
+      '<span class="round-date">' + (sessHasDate(d) ? dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate) : '일정 확인 중') + '</span></div>' +
+      '<div class="subj-list">' + rows + '</div></div>';
+  }
+
+  function viewHomeEmpty() {
+    var meta = S.meta;
+    var chips = roundNames().map(ddayChipHtml).join('');
+    return '<div class="screen home">' +
+      '<section class="hero">' + heroDecoHTML() +
+        '<div class="hero-top">' +
+          brandBlockHTML() + gearBtnHTML('hero') +
+          '<div class="dday-row">' + chips + '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="card data-empty" id="dataEmpty">' +
+        '<div class="de-ico">🦉</div>' +
+        '<h2>' + esc(meta.name) + ' 문항 준비 중</h2>' +
+        '<p>' + esc(meta.dataNote || '문항 데이터를 준비 중이에요.') + '</p>' +
+        '<div class="de-actions">' +
+          '<button type="button" class="btn line" data-act="go" data-href="#/exam-info">📅 시험 정보 · 합격 기준</button>' +
+          '<button type="button" class="btn soft" data-act="go" data-href="#/subjects">과목 구성 보기</button>' +
+        '</div>' +
+      '</section>' +
+      '<p class="fineprint">문항 0건 · 지어낸 문항 없음 — 데이터를 연결하면 이 앱이 그대로 채워져요.</p>' +
+      '<div class="gate-link-row"><button type="button" class="gate-link" id="homeWelcomeLink" data-act="go" data-href="#/welcome">🏠 대문·앱 소개 다시 보기</button></div>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 대문 (#/welcome · 앱 소개 + 로그인)
+  // 블로그(license-ox.tistory.com)의 매력 요소를 접목: ① 와이드 부엉이 배너(히어로 맨 위) ② 깔끔한 알약 특징 칩 줄
+  function viewWelcome() {
+    var meta = S.meta || {};
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    var yr = (meta.exam && meta.exam.year) || '';
+    var trust = '핵심 기출문제 기반' + (yr ? ' · ' + yr + '년 시험 대비' : '');
+    var freeN = paywallLimit();
+    return '<div class="screen narrow welcome" id="welcomeScreen">' +
+      '<section class="wc-hero">' + heroDecoHTML() +
+        '<div class="wc-hero-in">' +
+          '<div class="wc-banner-wrap"><img class="wc-banner" id="welcomeBanner" src="icons/welcome-banner.webp" alt="스탠드 조명과 노트북 앞에서 문제를 내는 부엉이 일러스트" width="1200" height="514" decoding="async" fetchpriority="high"></div>' +
+          '<div class="wc-brand">' + owlMascotHTML() +
+            '<div class="wc-brandtxt">' +
+              '<div class="wc-kicker">졸음 예방 기출 학습</div>' +
+              '<h1 class="wc-name' + (meta.appName ? ' long' : '') + '" id="welcomeAppName">' + esc(meta.appName || meta.name) + '</h1>' +
+              '<div class="wc-sub">' + esc((meta.appName ? meta.name + ' · ' : '') + ((meta.brand && meta.brand.sub) || '')) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<p class="wc-copy"><span class="wc-copy-a">듣기만 하면 졸립니다.</span><br><b class="wc-copy-b">듣고, 답해야 넘어가는 기출 학습.</b></p>' +
+          '<ul class="wc-chips" id="welcomeChips" aria-label="한눈에 보는 핵심 기능">' +
+            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">🎧</span>여성·남성 음성</li>' +
+            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">🎤</span>음성답하기</li>' +
+            '<li class="wc-chip"><span class="wc-chip-ico wc-dots" aria-hidden="true"><i>●</i>○○</span>3회 패스</li>' +
+            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">💾</span>진도 자동 저장</li>' +
+          '</ul>' +
+        '</div>' +
+      '</section>' +
+      '<section class="wc-actions">' +
+        '<div class="wc-btns">' +
+          '<button type="button" class="btn gold wide wc-btn" id="welcomeLogin" data-act="welcome-go" data-v="auth">로그인 · 회원가입</button>' +
+          '<button type="button" class="btn navy wide wc-btn" id="welcomeTrial" data-act="welcome-go" data-v="trial">로그인 없이 매일 무료 ' + freeN + '문제 체험</button>' +
+        '</div>' +
+        '<button type="button" class="wc-skip" id="welcomeSkip" data-act="welcome-go" data-v="home">둘러보기 (홈으로)</button>' +
+      '</section>' +
+      '<section class="wc-cards" id="welcomeCards" aria-label="앱 핵심 특징">' +
+        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>100% 아나운서 사람 목소리</b><span>' + esc(fem.name + ' · ' + mal.name) + ' — 기계음 대신 사람 아나운서 녹음</span></div></div>' +
+        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🧩</div><div class="wc-cardbody"><b>입체 해설 &amp; 이웃 개념 한눈에 비교</b><span>왜 맞는지 3단 해설 · 헷갈리는 이웃 개념을 나란히 비교</span></div></div>' +
+        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎧</div><div class="wc-cardbody"><b>출퇴근·잠들기 전 핸즈프리</b><span>음성 답하기 + O/X 버튼 — 손대지 않고 듣고 답해요</span></div></div>' +
+      '</section>' +
+      '<div class="wc-trust" id="welcomeTrust"><span class="wc-trust-ico" aria-hidden="true">🛡️</span>' + esc(trust) + '</div>' +
+    '</div>';
+  }
+
+  function viewHome() {
+    var meta = S.meta;
+    if (meta.dataEmpty || !meta.total) return viewHomeEmpty();
+    ensureEssenceReady();
+    var essOn = essenceOn();
+    var today = todayCount();
+    var goal = S.settings.goal;
+    var pct = goal > 0 ? clamp(today / goal, 0, 1) : 0;
+    var C = 2 * Math.PI * 37;
+    var ringOffset = C * (1 - pct);
+    var wc = wrongCount();
+    var streak = streakDays();
+    var last = S.progress.last;
+    var ctaSub = '';
+    if (last && meta.subjects[last.si]) {
+      var su = meta.subjects[last.si];
+      var un = su.units[last.ui];
+      if (un) {
+        var unitTot = visibleUnitTotal(last.si, un);
+        var unitNow = Math.min(unitTot, (last.idx != null ? last.idx : 0) + 1);
+        ctaSub = (essOn ? '🔥 ' : '') + su.name + ' · ' + un.name + ' · ' + unitNow + ' / ' + ((essOn && essenceUnitCount(last.si, last.ui) != null) ? essenceUnitCount(last.si, last.ui) : unitTot);
+      }
+    }
+    if (!ctaSub) ctaSub = (essOn ? '🔥 ' : '') + meta.subjects[0].name + ' · ' + meta.subjects[0].units[0].name + ' · 처음부터';
+    var chips = roundNames().map(ddayChipHtml).join('');
+    // 취약 단원 (뮤즈 숙달도 참고 — 근거 있는 표시만)
+    var weak = weakUnit();
+    var weakSub = '문제를 풀면 약한 단원을 짚어드려요', weakHref = '#/subjects';
+    if (weak) {
+      var wsu = meta.subjects[weak.si], wun = wsu.units[weak.ui];
+      weakSub = wsu.name + ' · ' + wun.name + (weak.wrong ? ' · 오답 ' + weak.wrong : '');
+      weakHref = '#/study/unit/' + weak.si + '/' + weak.ui;
+    }
+    var qCount = featInt('quickCount', 10), qMin = featInt('quickMinutes', 5);
+    var alarmOn = !!(S.settings && S.settings.alarmOn);
+    var alarmTime = (S.settings && S.settings.alarmTime) || '08:00';
+    var alarmCard = '<div class="home-alarm-box' + (alarmOn ? ' on' : '') + '">' +
+      '<button type="button" class="home-alarm-btn' + (alarmOn ? ' on' : '') + '" id="homeAlarmBtn" data-act="alarm-toggle" aria-pressed="' + (alarmOn ? 'true' : 'false') + '" aria-label="하루 1번 학습 알람 켜고 끄기">' +
+        '<span class="hab-ico">' + (alarmOn ? '🔔' : '🔕') + '</span>' +
+        '<span class="hab-body"><b>' + (alarmOn ? '알람 ON' : '알람 OFF') + '</b><span>' + (alarmOn ? '매일 ' + esc(alarmTime) : '탭해서 켜기') + '</span></span>' +
+      '</button>' +
+      '<button type="button" class="hab-time-link" data-go="#/settings" aria-label="알람 시간 설정">시간 설정 ›</button>' +
+    '</div>';
+    return '<div class="screen home">' +
+      '<section class="hero">' + heroDecoHTML() +
+        '<div class="hero-top">' +
+          brandBlockHTML() + gearBtnHTML('hero') +
+          '<div class="dday-alarm-grid"><div class="dday-row">' + chips + '</div>' + alarmCard + '</div>' +
+        '</div>' +
+        '<div class="hero-main">' +
+          '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
+            '<svg viewBox="0 0 92 92" aria-hidden="true"><circle class="ring-bg" cx="46" cy="46" r="37"/>' +
+            '<circle class="ring-fg" cx="46" cy="46" r="37" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + ringOffset.toFixed(1) + '"/></svg>' +
+            '<span class="ring-text"><b>' + today + '/' + goal + '</b><span>오늘의 목표</span></span>' +
+          '</button>' +
+          '<div class="goal-info">' +
+            '<div class="goal-kicker">TODAY\'S GOAL</div>' +
+            '<div class="goal-title">' + (today >= goal ? '오늘 목표 달성! 🎉' : '오늘 ' + (goal - today) + '문제 더 풀면 돼요') + '</div>' +
+            '<div class="goal-row">' +
+              '<span class="streak-chip" id="streakChip" title="연속 학습 일수">🔥 <b>' + streak + '</b>일 연속</span>' +
+              '<span class="goal-sub">오늘 ' + today + ' / ' + goal + '문제</span>' +
+            '</div>' +
+            '<button type="button" class="goal-edit" data-act="open-goal">목표 바꾸기</button>' +
+          '</div>' +
+          '<button type="button" class="cta" id="resumeBtn" data-act="resume">' +
+            '<span class="cta-play" aria-hidden="true">▶</span>' +
+            '<span class="cta-body"><span class="cta-title">바로 이어 풀기</span><span class="cta-sub">' + esc(ctaSub) + '</span></span>' +
+            '<span class="cta-arrow" aria-hidden="true">→</span>' +
+          '</button>' +
+        '</div>' +
+      '</section>' +
+      essenceToggleHTML(false) +
+      typeFilterHTML(null) +
+      '<div class="quick-start">' +
+        '<button type="button" class="qs-card" id="quick5" data-act="go" data-href="#/study/quick">' +
+          '<span class="qs-ico">⏱️</span><span class="qs-title">자투리 ' + qMin + '분</span><span class="qs-sub">' + (essOn ? '엑기스 ' + qCount + '문제 랜덤 · 1탭 시작' : qCount + '문제 랜덤 · 1탭 시작') + '</span></button>' +
+        '<button type="button" class="qs-card wrong" id="wrongCard" data-act="go" data-href="#/wrong">' +
+          '<span class="qs-ico">📕</span><span class="qs-title">오답 집중 복습</span><span class="qs-sub">' + (wc > 0 ? '오답 ' + wc + '문제 다시 풀기 →' : '아직 오답 없음') + '</span></button>' +
+        '<button type="button" class="qs-card weak" id="weakCard" data-act="go" data-href="' + weakHref + '">' +
+          '<span class="qs-ico">🎯</span><span class="qs-body"><span class="qs-title">취약 단원 집중</span><span class="qs-sub">' + esc(weakSub) + '</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>' +
+      '</div>' +
+      reviewCardHTML() +
+      trialCardHTML() +
+      '<section class="section">' +
+        '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? '🔥 엑기스 ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
+        '<button type="button" class="section-link" data-act="go" data-href="#/subjects">전체 보기 ›</button></div>' +
+        '<div class="rounds-grid">' + roundNames().map(homeRoundBlock).join('') + '</div>' +
+      '</section>' +
+      '<section class="section">' +
+        '<button type="button" class="subj-cta" data-act="go" data-href="#/exam-info"><b>📅 시험 정보 · 합격 기준</b><span>' + esc(roundNames().map(function (r) { var p = (meta.passCriteria.rounds || {})[r]; return r + (p ? ' ' + p.type : ''); }).join(' · ')) + '</span><span class="chev" aria-hidden="true">›</span></button>' +
+      '</section>' +
+      '<section class="section home-help">' +
+        '<div class="help-row">' +
+          '<button type="button" class="help-btn" id="homeAskBtn" data-act="open-ask-general"><span class="help-ico">🦉</span><span class="help-body"><b>부엉이에게 질문하기</b><span>질문·오류 제보</span></span></button>' +
+          '<button type="button" class="help-btn" id="homeFeedbackBtn" data-act="go" data-href="#/feedback"><span class="help-ico">⭐</span><span class="help-body"><b>앱 평가하기</b><span>별점·의견 남기기</span></span></button>' +
+        '</div>' +
+        '<div class="gate-link-row"><button type="button" class="gate-link" id="homeWelcomeLink" data-act="go" data-href="#/welcome">🏠 대문·앱 소개 다시 보기</button></div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  // 홈: 오늘의 망각곡선 복습 (Anki식 SRS) — dueDate <= 오늘 문항만 모아 1탭 진입
+  function reviewCardHTML() {
+    var c = srsCounts();
+    var due = c.today > 0;
+    var title = '오늘의 망각곡선 복습 (' + c.today + '문제)';
+    var sub = due ? '지금 바로 복습 · 1탭 시작 →' : '오늘 복습할 문제 없음 · 내일 ' + c.tomorrow + '문제 예정';
+    return '<button type="button" class="review-card' + (due ? ' due' : '') + '" id="reviewCard" data-act="go" data-href="#/review">' +
+      '<span class="qs-ico">🔄</span><span class="qs-body"><span class="qs-title" id="reviewCardTitle">' + esc(title) + '</span><span class="qs-sub" id="reviewCardSub">' + esc(sub) + '</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>';
+  }
+
+  function trialCardHTML() {
+    var done = trialDoneToday();
+    var title = done ? '오늘 맛보기 완료 (내일 다시!)' : '오늘의 맛보기 (5문제)';
+    var sub = done ? '내일 자정에 새 5문제가 열려요 →' : '매일 무료 5문제 · 가입 없이 1탭 체험 →';
+    return '<button type="button" class="trial-card' + (done ? ' done' : '') + '" id="trialCard" data-act="go" data-href="#/trial">' +
+      '<span class="qs-ico">' + (done ? '✅' : '🎁') + '</span><span class="qs-body"><span class="qs-title" id="trialCardTitle">' + title + '</span><span class="qs-sub">' + sub + '</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 과목 목록
+  function viewSubjects() {
+    ensureEssenceReady();
+    var essOn = essenceOn();
+    var rounds = S.meta.rounds;
+    var active = S.subjectsRound || rounds[0].name;
+    if (!rounds.some(function (r) { return r.name === active; })) active = rounds[0].name;
+    var seg = rounds.map(function (r) {
+      return '<button type="button" class="' + (r.name === active ? 'on' : '') + '" data-act="subj-round" data-v="' + esc(r.name) + '">' + esc(r.name) + ' · ' + r.subjects.length + '과목</button>';
+    }).join('');
+    var roundObj = rounds.filter(function (r) { return r.name === active; })[0] || rounds[0];
+    var d = sessionOf(roundObj.name) || {};
+    var list = roundObj.subjects.map(function (si) {
+      var su = S.meta.subjects[si];
+      if (!su) return '';
+      var passed = passedInSubject(si);
+      var subjTot = visibleSubjectTotal(su);
+      var pct = subjTot ? Math.min(100, Math.round(passed / subjTot * 100)) : 0;
+      var cntTxt = typeCountText(suCounts(su));
+      var va = visibleAudioSubject(su);
+      var ab = (su.audioComplete && va >= subjTot) ? '<span class="badge audio">🎧 음성 완비</span>'
+        : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '</span>'
+        : '<span class="badge plain">🎧 준비 중</span>';
+      var metaLine = su.total > 0
+        ? '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
+          (essOn
+            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
+            : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
+          (cntTxt ? '<span>' + cntTxt + '</span>' : '') + '</div>'
+        : '<div class="subj-meta"><span>문항 준비 중</span></div>';
+      return '<button type="button" class="subj-card" data-tone="' + roundTone(su.round) + '" data-act="go" data-href="#/subject/' + su.si + '">' +
+        '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
+        metaLine +
+        '<div class="subj-bar"><div class="bar ' + roundTone(su.round) + '"><i style="width:' + pct + '%"></i></div><span class="pct">패스 ' + fmt(passed) + ' · ' + pct + '%</span></div>' +
+        '</button>';
+    }).join('');
+    if (!list) {
+      list = '<div class="card empty"><div class="empty-ico">🦉</div><b>문항 준비 중이에요</b><p>' + esc(S.meta.dataNote || '데이터를 연결하면 여기에 과목이 나타나요.') + '</p></div>';
+    }
+    var schedTxt = sessHasDate(d)
+      ? roundObj.name + ' 시험일 ' + dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate)
+      : roundObj.name + ' 시험일 · 일정 확인 중';
+    return '<div class="screen narrow">' +
+      topbar({ title: '과목', sub: S.meta.subjects.length + '과목 · ' + fmt(visibleTotal()) + '문항 · 단원을 누르면 바로 문제 풀이' }) +
+      essenceToggleHTML(true) +
+      typeFilterHTML(null) +
+      '<div class="seg-wrap"><div class="seg" role="tablist">' + seg + '</div></div>' +
+      '<div class="subj-list">' + list + '</div>' +
+      '<p class="fineprint">' + schedTxt + ' — 시험 일정과 합격 기준은 시험 정보 화면에서 확인해요.</p>' +
+      '<div class="cta-row"><button type="button" class="btn line wide" data-act="go" data-href="#/exam-info">📅 시험 정보 · 합격 기준 보기</button></div>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 과목 상세(단원 목록)
+  function viewSubject(si) {
+    var su = S.meta.subjects[si];
+    if (!su) return '<div class="screen narrow">' + topbar({ title: '과목' }) + '<div class="empty"><b>과목을 찾을 수 없어요.</b></div></div>';
+    if (su.total > 0) ensureEssenceReady();
+    var essOn = essenceOn();
+    var passed = passedInSubject(si);
+    var visTotal = visibleSubjectTotal(su);
+    var pct = visTotal ? Math.min(100, Math.round(passed / visTotal * 100)) : 0;
+    var d = sessionOf(su.round) || {};
+    var tone = roundTone(su.round);
+    var parts = su.parts && su.parts.length ? su.parts : [{ name: '', label: '', units: su.units.map(function (u) { return u.ui; }), total: su.total }];
+    var unitsHtml = '';
+    parts.forEach(function (part) {
+      var partTot = 0;
+      (part.units || []).forEach(function (ui) { var uu = su.units[ui]; if (uu) partTot += visibleUnitTotal(si, uu); });
+      if (part.name) {
+        unitsHtml += '<div class="part-head" data-tone="' + tone + '"><span class="part-name">' + esc(part.name) + '</span><span class="part-label">' + esc(part.label) + '</span><span class="part-total">' + fmt(partTot) + '문항</span></div>';
+      }
+      unitsHtml += '<div class="unit-list">';
+      part.units.forEach(function (ui) {
+        var u = su.units[ui];
+        if (!u) return;
+        var ut = visibleUnitTotal(si, u);
+        var up = passedInUnit(si, ui);
+        var upct = ut ? Math.min(100, Math.round(up / ut * 100)) : 0;
+        var wc = wrongInUnit(si, ui);
+        var va = visibleAudioUnit(si, u);
+        var ab = (va > 0 && va === ut) ? '<span class="badge audio">🎧 음성 완비</span>'
+          : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '/' + fmt(ut) + '</span>'
+          : '<span class="badge audio pending">🎧 준비 중</span>';
+        var bits;
+        if (essOn) {
+          var um = essenceUnitInfo(si, ui);
+          bits = ['🔥 엑기스 ' + essenceNumHTML('unit', si, ui) + '문항'];
+          if (um && um.total === 0) bits.push('엑기스 없음');
+          bits.push('전체 ' + fmt(ut) + '문항');
+        } else {
+          bits = [fmt(ut) + '문항'];
+          var uc = unitCounts(si, u), tp = typePrefs();
+          TYPE_KEYS.forEach(function (k) { if (tp[k] && uc[k]) bits.push(TYPE_META_LABEL[k] + ' ' + fmt(uc[k])); });
+        }
+        var flags = '';
+        if (wc > 0) flags += '<span class="badge weak">오답 ' + wc + '</span>';
+        else if (upct >= 100) flags += '<span class="badge mastery">숙달</span>';
+        else if (upct > 0) flags += '<span class="badge plain">' + upct + '%</span>';
+        unitsHtml += '<button type="button" class="unit-row" data-tone="' + tone + '" data-act="go" data-href="#/study/unit/' + si + '/' + ui + '">' +
+          '<div class="unit-main">' +
+            '<div class="unit-top"><span class="unit-name">' + esc(u.name) + '</span>' + ab + '</div>' +
+            '<div class="unit-meta">' + bits.join(' · ') + '</div>' +
+            '<div class="unit-bar"><div class="bar ' + tone + '"><i style="width:' + upct + '%"></i></div></div>' +
+            (flags ? '<div class="uflag-row" style="margin-top:6px">' + flags + '</div>' : '') +
+          '</div>' +
+          '<span class="unit-chev" aria-hidden="true">›</span>' +
+        '</button>';
+      });
+      unitsHtml += '</div>';
+    });
+    var hasAudio = su.oxWithAudio > 0;
+    var sumSub = sessHasDate(d) ? su.round + ' 시험 · ' + dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') ' + ddayText(d.examDate) : su.round + ' 시험 · 일정 확인 중';
+    var summary = '';
+    if (su.total > 0) {
+      summary = '<section class="card summary-card">' +
+        '<div class="summary-top">' +
+          '<div><div class="summary-title">한눈에 보기</div><div class="summary-sub">' + esc(sumSub) + '</div></div>' +
+          '<span class="badge ' + (tone === 'navy' ? 'navy' : tone) + '">' + esc(su.round) + '</span>' +
+        '</div>' +
+        (essOn ? '<div class="essence-strip" id="essenceStrip"><span class="ess-strip-ico" aria-hidden="true">🔥</span>엑기스 핵심 <b>' + essenceNumHTML('subj', si) + '문항</b> / 전체 ' + fmt(visTotal) + '문항</div>' : '') +
+        '<div class="stat-grid">' +
+          '<div class="stat-tile"><b>' + fmt(visTotal) + '</b><span>문항</span></div>' +
+          '<div class="stat-tile gold"><b>' + su.units.length + '</b><span>단원</span></div>' +
+          '<div class="stat-tile emerald"><b>' + fmt(visibleAudioSubject(su)) + '</b><span>🎧 음성</span></div>' +
+          '<div class="stat-tile"><b>' + fmt(passed) + '</b><span>패스</span></div>' +
+        '</div>' +
+        '<div class="type-line">' + typeBadgesHTML(suCounts(su)) + '</div>' +
+        '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '% · ' + fmt(passed) + ' / ' + fmt(visTotal) + ' 패스</span></div>' +
+        '<div class="cta-row">' +
+          '<button type="button" class="btn ' + (essOn ? 'coral' : 'navy') + ' grow" id="subjectStudyBtn" data-act="go" data-href="#/study/subject/' + si + '">' + (essOn ? '🔥 ' + esc(su.name) + ' 엑기스 섞어 풀기' : esc(su.name) + ' 전체 섞어 풀기') + '</button>' +
+          (hasAudio ? '<button type="button" class="btn line" data-act="listen-subject" data-si="' + si + '">🎧 귀로 듣기</button>' : '') +
+        '</div>' +
+      '</section>' + unitsHtml;
+    } else {
+      summary = '<section class="card data-empty"><div class="de-ico">🦉</div><h2>' + esc(su.name) + ' 문항 준비 중</h2>' +
+        '<p>' + esc(S.meta.dataNote || '이 과목의 문항 데이터는 아직 연결되지 않았어요.') + '</p></section>';
+    }
+    return '<div class="screen narrow">' +
+      topbar({ title: su.name, sub: su.round + ' 시험 · ' + su.units.length + '단원 · ' + fmt(visTotal) + '문항' }) +
+      (su.total > 0 ? essenceToggleHTML(true) + typeFilterHTML(si) : '') +
+      summary +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 문제 풀이
+  // 중요도 별표 · 출제년도 · 출제 횟수 — 화면 칩 표시 전용 (아나운서 낭독 대본에는 넣지 않음)
+  function examMetaOf(it) {
+    if (it._xm !== undefined) return it._xm;
+    var fr = String(it.freq || ''), x = null, m;
+    if ((m = fr.match(/^기출\s*(\d+)\s*회\s*확정\((.*)\)\s*$/))) {
+      x = { n: Number(m[1]), years: (m[2].match(/(?:19|20)\d{2}/g) || []), kind: '확정' };
+    } else if ((m = fr.match(/^추정:\s*기출\s*(\d+)\s*회/))) {
+      x = { n: Number(m[1]), years: [], kind: '추정' };
+    } else if ((m = fr.match(/^((?:19|20)\d{2})\s*[~\-]\s*((?:19|20)\d{2})년.*?(\d+)\s*회/))) {
+      x = { n: Number(m[3]), years: [m[1], m[2]], kind: '분석' };
+    }
+    if (!x && it.yr && it.yr !== '미확인') x = { n: 1, years: [String(it.yr)], kind: '연도' };
+    it._xm = x;
+    return x;
+  }
+  function examChipText(it) {
+    var x = examMetaOf(it);
+    if (!x) return '';
+    if (x.kind === '추정') return '기출 ' + x.n + '회 추정';
+    var ys = x.years || [];
+    var ytxt = '';
+    if (ys.length === 1) ytxt = ys[0];
+    else if (ys.length === 2 && x.kind === '분석') ytxt = ys[0] + '~' + ys[1];
+    else if (ys.length) ytxt = ys.join(', ');
+    if (x.kind === '연도') return ytxt + ' 출제';
+    return '기출 ' + x.n + '회' + (ytxt ? ' · ' + ytxt : '');
+  }
+  function questionMetaChips(it) {
+    // 문제 유형 배지 — 계산·단답형은 '단답형'으로 통일하고 문제 카드 표시만 '계산형 단답 / 주관식 단답 / O/X' 로 또렷하게
+    var qt = it.qt || 'ox';
+    var qtTxt = qt === 'ox' ? 'O / X' : qt === 'calc' ? '🧮 계산형 단답' : '✏️ 주관식 단답';
+    var h = '<span class="qtype qt-' + qt + '" data-qt="' + qt + '">' + qtTxt + '</span>';
+    if (it.stars) h += '<span class="badge stars" data-chip="stars" title="중요도 별표">' + esc(it.stars) + '</span>';
+    var exTxt = examChipText(it);
+    if (exTxt) h += '<span class="badge exam" data-chip="examfreq" title="출제 횟수 · 출제년도">📅 ' + esc(exTxt) + '</span>';
+    if (it.sl) h += '<span class="badge ' + (it.sl === '기출' ? 'gold' : 'plain') + '">' + esc(it.sl === '기출' ? '핵심 기출' : it.sl) + '</span>';
+    var lawTxt = lawLabel(it.law);
+    if (lawTxt) h += '<span class="meta-plain">' + esc(lawTxt) + '</span>';
+    return h;
+  }
+
+  // 하단 고정 액션 바에 들어가는 답 컨트롤 (O/X 크게, 또는 입력 + 확인)
+  function studyControlsHTML(s, it) {
+    var dis = s.answered ? ' disabled' : '';
+    if (it.qt === 'ox') {
+      var oCls = '', xCls = '';
+      if (s.answered) {
+        if (it.a === 'O') oCls = ' is-correct'; else xCls = ' is-correct';
+        if (!s.ok) { if (it.a !== 'O') oCls = ' is-wrong'; if (it.a !== 'X') xCls = ' is-wrong'; }
+      }
+      return '<div class="ox-row">' +
+        '<button type="button" class="oxbtn ox-o' + oCls + '" data-act="answer" data-v="O"' + dis + '><span class="oxmark">✓</span><span class="oxletter">O</span><span class="oxcap">맞다</span></button>' +
+        '<button type="button" class="oxbtn ox-x' + xCls + '" data-act="answer" data-v="X"' + dis + '><span class="oxmark">✓</span><span class="oxletter">X</span><span class="oxcap">틀리다</span></button>' +
+        '</div>';
+    }
+    // 계산=골드 테두리·크림 틴트 · 단답=에메랄드 테두리·민트 틴트 — 아래 답변 입력칸이 한눈에 보이게
+    var isCalc = it.qt === 'calc';
+    var ph = isCalc ? '예: 숫자 입력' : '정답을 직접 입력해 주세요';
+    var im = isCalc ? 'decimal' : 'text';
+    var aria = isCalc ? '계산 답 입력' : '주관식 단답 답 입력';
+    return '<div class="inputrow">' +
+      '<div class="inputwrap ' + (isCalc ? 'ans-calc' : 'ans-short') + '"><input id="ansInput" type="text" inputmode="' + im + '" autocomplete="off" placeholder="' + ph + '" aria-label="' + aria + '" value="' + esc(s.draft || '') + '"' + dis + '>' +
+      (isCalc && it.au ? '<span class="unit">' + esc(it.au) + '</span>' : '') + '</div>' +
+      '<button type="button" class="submitbtn" data-act="submit"' + dis + '>확인</button>' +
+      '</div>';
+  }
+
+  function studyHintsHTML(s, it) {
+    if (s.answered || it.qt !== 'calc') return '';
+    var h = '<div class="hintrow">' +
+      '<button type="button" class="hintbtn" data-act="hint" data-v="formula">공식 보기</button>' +
+      '<button type="button" class="hintbtn" data-act="hint" data-v="step">첫 단계 보기</button>' +
+      '</div>';
+    if (s.hints.formula && it.formula) h += '<div class="hintbox">🧮 ' + esc(it.formula) + '</div>';
+    if (s.hints.step && it.steps && it.steps.length) h += '<div class="hintbox">① ' + esc(it.steps[0]) + '</div>';
+    return h;
+  }
+
+  function voiceStateInfo() {
+    if (!srAvailable()) return { on: false, text: '🎤 음성답하기 · 이 기기 미지원 — O/X 버튼으로 답해 주세요' };
+    if (!S.settings.voice) return { on: false, text: '🎤 음성답하기 꺼짐 — 여기를 누르면 켜져요' };
+    if (V.gestureNeeded) return { on: false, text: '🎤 음성답하기 꺼짐 — 여기를 한 번 누르면 자동으로 들어요' };
+    return { on: true, text: '🎤 음성답하기 켜짐 — “오” 또는 “엑스”로 답해요' };
+  }
+
+  function audioBarHTML(s, it) {
+    var has = !!audioInfo(it);
+    var st = S.settings;
+    var playing = S.playingKind;
+    var voiceName = audioDisplay(st.gender === 'male' ? 'male' : 'female').label;
+    var status;
+    var statusCls = '';
+    if (S.voiceMsg) { status = S.voiceMsg; statusCls = ' warn'; }
+    else if (!has) { status = '🎧 이 문항은 아나운서 음성 준비 중 — 화면으로 읽고 답해 주세요'; }
+    else if (playing === 'q') { status = '🔊 문제를 읽는 중…'; statusCls = ' live'; }
+    else if (playing === 'e') { status = '📖 해설을 읽는 중…'; statusCls = ' live'; }
+    else if (autoNextState.dueAt) {
+      // 예약된 자동 흐름 — 자동 넘김이면 다음 문제로, 반복 재생이면 이 문제를 처음부터 다시 읽는다
+      if (autoNextState.repeat) status = '🔁 ' + (autoNextState.skipped ? '1.2초' : '1.6초') + ' 뒤 이 문제를 다시 읽어 드려요…';
+      else status = (autoNextState.skipped ? '⏭ 해설 생략 — 곧 다음 문제로 넘어가요…' : '⏭ 해설이 끝났어요 — 곧 다음 문제로 넘어가요…');
+      statusCls = ' live';
+    }
+    else if (s.answered && autoNextState.explainDone) { status = (autoNextState.skipped ? '📖 해설을 생략했어요 — [📖 해설] 버튼으로 듣거나 [다음 문제 →] 를 눌러 주세요' : '📖 해설을 다 읽었어요 — [다음 문제 →] 를 눌러 주세요'); statusCls = ' live'; }
+    else { status = '🎧 아나운서 음성 · ' + voiceName; }
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    var rateBtns = rateOptions().map(function (r) {
+      return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
+    }).join('');
+    // 음성답하기는 O/X 전용 — 계산·단답 문제에서는 버튼을 눈에 띄게 dim 처리 (누르면 O/X 전용 안내가 나와요)
+    var voiceOx = (it.qt || 'ox') === 'ox';
+    var voiceCls = voiceOx ? (st.voice ? ' on' : ' ready') + (V.gestureNeeded ? ' need' : '') : ' off-qt';
+    var voiceTitle = voiceOx ? '마이크로 말로 답하기 — 꺼져 있으면 누르면 바로 켜져요' : '음성 답하기는 O/X 문제 전용이에요 — 계산·단답은 입력칸에 직접 답해 주세요';
+    var tipTxt = voiceOx ? voiceTipText() : '🎤 음성답하기는 O/X 문제에서만 쓰는 기능이에요 — 계산·단답은 아래 입력칸에 답을 적어 주세요';
+    return '<div class="audiobar' + (has ? '' : ' noaudio') + '" id="audiobar">' +
+      '<div class="ab-row">' +
+        '<div class="ab-actions">' +
+          '<button type="button" class="ab-btn primary" data-act="play" data-v="q"' + (has ? '' : ' disabled') + '>' + (playing === 'q' ? '⏸ 일시정지' : '▶ 문제 듣기') + '</button>' +
+          '<button type="button" class="ab-btn" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '📖 해설') + '</button>' +
+          '<button type="button" class="ab-btn voice' + voiceCls + '" id="voiceBtn" data-act="mic"' + (voiceOx ? '' : ' data-voice="off-qt"') + ' title="' + voiceTitle + '" aria-pressed="' + (voiceOx && st.voice ? 'true' : 'false') + '">🎤 음성답하기</button>' +
+        '</div>' +
+        '<div class="ab-opts">' +
+          '<div class="seg small" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.short) + '</button></div>' +
+          '<div class="seg small" aria-label="배속">' + rateBtns + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ab-autoread">' +
+        '<button type="button" class="ab-btn autoread' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" aria-pressed="' + (st.autoRead ? 'true' : 'false') + '" title="문제 화면에 들어오거나 다음 문제로 넘어갈 때 아나운서 음성을 자동으로 읽어 드려요">' + (st.autoRead ? '🔊 자동 낭독 ON' : '🔇 자동 낭독 정지') + '</button>' +
+        '<button type="button" class="ab-btn autoread' + (st.autoNext ? ' on' : ' repeat') + '" id="autoNextChip" data-act="toggle-autonext" aria-pressed="' + (st.autoNext ? 'true' : 'false') + '" title="' + (st.autoNext ? '⏭ 문제 자동 넘김 — 해설이 끝나면 다음 문제로 넘어가요 (누르면 🔁 문제 반복 재생)' : '🔁 문제 반복 재생 — 해설이 끝나면 이 문제를 처음부터 계속 다시 읽어 드려요 (누르면 ⏭ 문제 자동 넘김)') + '">' + (st.autoNext ? '⏭ 문제 자동 넘김' : '🔁 문제 반복 재생') + '</button>' +
+        '<span class="ar-note" id="autoReadHint">' + esc(autoReadHintText(!!st.autoRead)) + '</span>' +
+      '</div>' +
+      '<div class="ab-explain" id="abExplainMode">' +
+        '<span class="ab-explain-label">해설 듣기</span>' +
+        '<div class="ex-toggles ab-explain-toggles" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div>' +
+      '</div>' +
+      '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
+      '<div class="ab-tip' + (voiceOx && (!st.voice || V.gestureNeeded) ? ' need' : '') + '" id="voiceTip">' + esc(tipTxt) + '</div>' +
+      '<div class="ab-prog"><i id="audbar" style="width:0%"></i></div>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 3차 업그레이드: 입체적 해설 카드 (규칙 기반 · 지어낸 내용 0)
+  // ① 결론 리드 분리 · ② A vs B 비교 카드(정확할 때만) · ③ 함정어 칩 · ④ 핵심 숫자 인라인 강조 · ⑤ 이웃 개념 판
+  var EX_VERDICT_RE = /^(틀린 설명입니다|맞는 설명입니다|틀린 설명|맞는 설명|맞습니다|틀립니다|아닙니다)\.?\s*/;
+  var EX_VERB_RE = /(하고|하며|하되|하여|해서|이고|이며|이지만|입니다|이다|된다|한다|있다|없다|않다|않는|경우|때문|수\s*있|수\s*없|한다는|된다는|되는|하는|있는|없는|않는|같은|인\s*것|할\s*것|합니다|됩니다|습니다)/;
+  var EX_LABEL_BAD_RE = /(정답|출제 당시|문항|회차|제\s*\d+\s*회|구법|기출)/;
+  var EX_BADPREV = '하되는있없않같받보오주드또시것';
+
+  function exSentences(t) {
+    var out = [], buf = '', s = String(t == null ? '' : t);
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      buf += c;
+      if (c === '.' || c === '!' || c === '?') {
+        if (i + 1 >= s.length || /\s/.test(s.charAt(i + 1))) {
+          var q = buf.trim(); if (q) out.push(q); buf = '';
+        }
+      }
+    }
+    var last = buf.trim(); if (last) out.push(last);
+    return out;
+  }
+
+  function exVerdict(e0) {
+    var t = String(e0 == null ? '' : e0).replace(/^\s+/, '');
+    var m = EX_VERDICT_RE.exec(t);
+    if (!m) return { verdict: '', kind: '', rest: t };
+    var v = m[1];
+    return { verdict: v, kind: /^맞/.test(v) ? 'ok' : 'no', rest: t.slice(m[0].length).trim() };
+  }
+
+  function exSplitE1(e1) {
+    var s = String(e1 == null ? '' : e1).trim();
+    if (!s) return { rows: [], texts: [] };
+    var segs = s.split(' · ');
+    var rows = [], texts = [];
+    for (var i = 0; i < segs.length; i++) {
+      var m = /^(핵심 개념|변형 예시|근거|출처)\s*:\s*([\s\S]*)$/.exec(segs[i].trim());
+      if (!m) return { rows: [], texts: [s] };
+      rows.push({ k: m[1], v: m[2].trim() });
+      if (m[1] === '핵심 개념' || m[1] === '변형 예시') texts.push(m[2].trim());
+    }
+    if (rows.length < 2) return { rows: [], texts: [s] };
+    return { rows: rows, texts: texts };
+  }
+
+  function exLastCond(x) {
+    var re = /(이면|으면|경우에는|때에는|경우|때(?!문))/g, m, last = null;
+    while ((m = re.exec(x))) last = { w: m[1], end: m.index + m[0].length };
+    return last;
+  }
+  function exCleanTerm(t) {
+    t = String(t == null ? '' : t).trim().replace(/^[.,;:\s]+|[.,;:\s]+$/g, '');
+    var pats = [/(을|를)\s+/, /(은|는)\s+/, /(이|가)\s+/, /(이고|이며|이지만|이다|입니다|하고|하되|하며|하여|합니다|됩니다)/];
+    var cut = t.length;
+    for (var i = 0; i < pats.length; i++) {
+      var m = pats[i].exec(t);
+      if (m && m.index >= 2 && m.index < cut) cut = m.index;
+    }
+    t = t.slice(0, cut).trim();
+    t = t.replace(/(이|가|을|를|은|는|도|만|에|에서|으로|로|와|과|의)$/, '').trim();
+    return t;
+  }
+  function exTermOk(t) {
+    if (!t || t.length > 16) return false;
+    if (EX_VERB_RE.test(t)) return false;
+    if (/(하|되|있|없|않|같|고|며|서|면)$/.test(t)) return false;
+    if (t.split(' ').length - 1 > 2) return false;
+    return true;
+  }
+  function exTrimBody(t) {
+    t = String(t == null ? '' : t).trim();
+    t = t.replace(/(이고|이며|이지만|이다|입니다|합니다|됩니다|한다|이었습니다|아닙니다|아니다)$/, '').trim();
+    t = t.replace(/[.\s]+$/, '').trim();
+    return t;
+  }
+  function exTopicSplit(x) {
+    for (var i = 1; i < x.length; i++) {
+      var c = x.charAt(i);
+      if (c !== '은' && c !== '는') continue;
+      var prev = x.charAt(i - 1);
+      if (EX_BADPREV.indexOf(prev) >= 0) continue;
+      if (prev === '혹') continue;
+      if (x.charAt(i - 2) === '또') continue;
+      var pre = x.slice(0, i).trim(), post = x.slice(i + 1).trim();
+      var lab = pre.replace(/(에서|으로|로|에)$/, '').trim();
+      if (lab.length < 1 || lab.length > 22 || post.length < 1 || post.length > 30) continue;
+      if (EX_VERB_RE.test(lab) || EX_LABEL_BAD_RE.test(lab)) continue;
+      if (lab === post) continue;
+      if (lab.indexOf('또 ') === 0) continue;
+      if ((lab.match(/\(/g) || []).length !== (lab.match(/\)/g) || []).length) continue;
+      if (/(은|는)\s/.test(lab)) continue;
+      return { label: lab, body: post };
+    }
+    return null;
+  }
+  function exTryCond(s) {
+    var parts = s.split(', ');
+    if (parts.length !== 2) return null;
+    var a = parts[0].trim(), b = parts[1].trim();
+    if (a.length > 50 || b.length > 50) return null;
+    var ma = exLastCond(a), mb = exLastCond(b);
+    if (!ma || !mb) return null;
+    var aBody = a.slice(0, ma.end).trim(), bBody = b.slice(0, mb.end).trim();
+    var aRest = a.slice(ma.end).trim(), bRest = b.slice(mb.end).trim();
+    if (!aRest || !bRest) return null;
+    if (aBody.length < 5 || bBody.length < 5) return null;
+    if (/^(그|이|해당)\s*(경우|때)$/.test(aBody) || /^(그|이|해당)\s*(경우|때)$/.test(bBody)) return null;
+    if (!/(이면|으면)$/.test(ma.w) && !/(이면|으면)$/.test(mb.w)) return null;
+    var la = exCleanTerm(aRest), lb = exCleanTerm(bRest);
+    if (!exTermOk(la) || !exTermOk(lb) || la === lb) return null;
+    return { kind: 'cond', left: { label: la, body: aBody }, right: { label: lb, body: bBody } };
+  }
+  function exTryPair(s) {
+    var parts = s.split(', ');
+    if (parts.length !== 2) return null;
+    var ta = exTopicSplit(parts[0].trim()), tb = exTopicSplit(parts[1].trim());
+    if (!ta || !tb) return null;
+    var ba = exTrimBody(ta.body), bb = exTrimBody(tb.body);
+    if (ba.length < 1 || ba.length > 30 || bb.length < 1 || bb.length > 30) return null;
+    if (EX_LABEL_BAD_RE.test(tb.label) || EX_LABEL_BAD_RE.test(bb)) return null;
+    if (ta.label === tb.label) return null;
+    return { kind: 'pair', left: { label: ta.label, body: ba }, right: { label: tb.label, body: bb } };
+  }
+  function exTryNot(s) {
+    var m = /(?:이|가|은|는)?\s*아니라/.exec(s);
+    if (!m) return null;
+    var left = s.slice(0, m.index).trim().replace(/^,+\s*|\s*,+$/g, '').trim();
+    var right = s.slice(m.index + m[0].length).trim().replace(/^,+\s*|\s*,+$/g, '').trim();
+    if (left.length < 2 || left.length > 70) return null;
+    if (EX_LABEL_BAD_RE.test(s)) return null;
+    if (!/(입니다|이다)\.?$/.test(right)) return null;
+    var rr = right.replace(/(입니다|이다)\.?$/, '').trim();
+    if (rr.length < 2 || rr.length > 16 || EX_VERB_RE.test(rr)) return null;
+    var lab = null, re = /[은는이가]/g, mm;
+    while ((mm = re.exec(left))) {
+      var cand = left.slice(mm.index + 1).trim();
+      if (cand.length >= 2 && cand.length <= 16 && !EX_VERB_RE.test(cand) && !/(하|되|있|없|않|같)$/.test(cand)) lab = cand;
+    }
+    if (!lab) return null;
+    lab = lab.replace(/(이|가|은|는)$/, '').trim();
+    if (lab.length < 2 || lab.length > 16 || lab === rr) return null;
+    return { kind: 'not', left: { label: lab, body: left }, right: { label: rr, body: right } };
+  }
+  function exTryMarker(s) {
+    var marks = ['이와 달리', '반대로', '반면', '한편', '에 반해'];
+    for (var k = 0; k < marks.length; k++) {
+      var i = s.indexOf(marks[k]);
+      if (i <= 0) continue;
+      var left = s.slice(0, i).trim().replace(/[.,\s]+$/, '');
+      var right = s.slice(i + marks[k].length).trim();
+      var tl = exTopicSplit(left), tr = exTopicSplit(right);
+      if (!tl || !tr) continue;
+      var ba = exTrimBody(tl.body), bb = exTrimBody(tr.body);
+      if (ba.length < 1 || ba.length > 30 || bb.length < 1 || bb.length > 30) continue;
+      if (tl.label === tr.label) continue;
+      return { kind: 'marker', left: { label: tl.label, body: ba }, right: { label: tr.label, body: bb } };
+    }
+    return null;
+  }
+  function exTryAll(s) {
+    return exTryCond(s) || exTryPair(s) || exTryMarker(s) || exTryNot(s);
+  }
+  function exFindCompare(e0Sents, e1Texts) {
+    var i, j, r, ss;
+    for (i = 0; i < e0Sents.length; i++) {
+      r = exTryAll(e0Sents[i]);
+      if (r) { r.src = 'e0'; return r; }
+    }
+    for (j = 0; j < e1Texts.length; j++) {
+      ss = exSentences(e1Texts[j]);
+      for (i = 0; i < ss.length; i++) {
+        r = exTryAll(ss[i]);
+        if (r) { r.src = 'e1'; return r; }
+      }
+    }
+    return null;
+  }
+
+  var EX_TRAP_DEFS = [
+    ['관계없이', /관계\s*없이/], ['관계없는', /관계\s*없는/],
+    ['에 한하여', /에\s*한하여|에\s*한해|에\s*한정/],
+    ['할 수 있다', /할\s*수\s*있(?:다|습니다|음|는)/], ['할 수 없다', /할\s*수\s*없(?:다|습니다|음|는)/],
+    ['불구하고', /불구하고/], ['예외 없이', /예외\s*없이/],
+    ['항상', /항상/], ['반드시', /반드시/], ['언제나', /언제나/],
+    ['절대', /절대/], ['즉시', /즉시/], ['소급', /소급/], ['추정', /추정/], ['간주', /간주/],
+    ['제외', /제외/], ['포함', /포함/], ['모두', /모두/], ['전부', /전부/], ['모든', /모든/],
+    ['오직', /오직/], ['유일', /유일/],
+    ['없다', /없(?:다|습니다|음)/], ['아니다', /아(?:니다|닙니다|닌)/]
+  ];
+  function exTrapWords(it, e2) {
+    var q = cleanUI(String((it && it.q) || ''));
+    var src = [q, String((it && it.trapType) || ''), String(e2 || '')].join(' ');
+    var cands = [];
+    for (var i = 0; i < EX_TRAP_DEFS.length; i++) {
+      var re = new RegExp(EX_TRAP_DEFS[i][1].source, 'g'), m;
+      while ((m = re.exec(src))) {
+        if (!m[0]) { re.lastIndex += 1; continue; }
+        cands.push({ s: m.index, e: m.index + m[0].length, k: EX_TRAP_DEFS[i][0] });
+      }
+    }
+    cands.sort(function (a, b) { return (b.e - b.s) - (a.e - a.s) || a.s - b.s; });
+    var chosen = [];
+    for (var c = 0; c < cands.length; c++) {
+      var x = cands[c], ok = true;
+      for (var y = 0; y < chosen.length; y++) if (!(x.e <= chosen[y].s || x.s >= chosen[y].e)) { ok = false; break; }
+      if (ok) chosen.push(x);
+    }
+    chosen.sort(function (a, b) { return a.s - b.s; });
+    var out = [];
+    for (var z = 0; z < chosen.length && out.length < 3; z++) if (out.indexOf(chosen[z].k) < 0) out.push(chosen[z].k);
+    return out;
+  }
+
+  var EX_NUM_RE = /(?:20\d{2}년\s?\d{1,2}월\s?\d{1,2}일|20\d{2}[-.]\s?\d{1,2}[-.]\s?\d{1,2}|\d{1,2}월\s?\d{1,2}일|\d[\d,]*(?:\.\d+)?\s*(?:천)?분의\s?\d[\d,]*|\d[\d,]*(?:\.\d+)?\s*(?:년도|년|개월|일|시간|분|초|세|명|인|회|차|개|천만원|만원|억원|원|점|%|퍼센트|㎡|제곱미터|m²|m2|mm|cm|km|m|평|리터|ℓ|kg|톤|층|호|실|동|가구|세대|배|등|번|월|주|조|항|시|℃|lx|kW|W|MPa|Pa))/g;
+  function numHi(t) {
+    return String(t == null ? '' : t).replace(EX_NUM_RE, function (m) { return '<mark class="num-hi">' + m + '</mark>'; });
+  }
+  function numHiCount(t) { var m = String(t == null ? '' : t).match(EX_NUM_RE); return m ? m.length : 0; }
+
+  function explainParts(it) {
+    var e = (it && it.e) || [];
+    var e0 = cleanUI(String(e[0] || '')).trim();
+    var e1 = cleanUI(String(e[1] || '')).trim();
+    var e2 = cleanUI(String(e[2] || '')).trim();
+    var v = exVerdict(e0);
+    var sents = exSentences(v.rest);
+    var lead = sents.length ? sents[0] : '';
+    var body = sents.slice(1).join(' ').trim();
+    var split = exSplitE1(e1);
+    var cmp = exFindCompare(sents, split.texts);
+    var traps = exTrapWords(it, e2);
+    return {
+      verdict: v.verdict, verdictKind: v.kind, lead: lead, body: body,
+      e1: e1, e1rows: split.rows, e2: e2, compare: cmp, trapWords: traps
+    };
+  }
+
+  function cmpCardHTML(c) {
+    if (!c || !c.left || !c.right) return '';
+    if (!c.left.label || !c.right.label || !c.left.body || !c.right.body) return '';
+    return '<div class="cmp-card" data-cmp="' + esc(c.kind || '') + '">' +
+      '<div class="cmp-col cmp-left"><div class="cmp-label">' + numHi(esc(c.left.label)) + '</div><div class="cmp-body">' + numHi(esc(c.left.body)) + '</div></div>' +
+      '<div class="cmp-vs" aria-hidden="true">VS</div>' +
+      '<div class="cmp-col cmp-right"><div class="cmp-label">' + numHi(esc(c.right.label)) + '</div><div class="cmp-body">' + numHi(esc(c.right.body)) + '</div></div>' +
+    '</div>';
+  }
+  function e2RowsHTML(rows) {
+    var clsMap = { '핵심 개념': 'concept', '변형 예시': 'variant', '근거': 'basis', '출처': 'basis' };
+    var rank = { '핵심 개념': 0, '변형 예시': 1, '근거': 2, '출처': 3 };
+    var list = (rows || []).filter(function (r) { return r && r.v; });
+    if (!list.length) return '';
+    list = list.slice().sort(function (a, b) { return (rank[a.k] == null ? 9 : rank[a.k]) - (rank[b.k] == null ? 9 : rank[b.k]); });
+    return '<div class="e2-rows">' + list.map(function (r) {
+      return '<div class="e2-row ' + (clsMap[r.k] || 'etc') + '"><span class="e2-k">' + esc(r.k) + '</span><span class="e2-v">' + numHi(esc(r.v)) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function trapChipsHTML(words) {
+    if (!words || !words.length) return '';
+    return '<div class="trap-chips" data-trap-count="' + words.length + '"><span class="trap-head">⚠ 이 단어 주의</span>' +
+      words.map(function (w) { return '<span class="trap-chip">' + esc(w) + '</span>'; }).join('') + '</div>';
+  }
+
+  function neighborFor(it) {
+    var nb = S.neighbors;
+    if (!nb || !nb.items || !nb.groups) return null;
+    var m = nb.items[it && it.id];
+    if (!m) return null;
+    var g = nb.groups[m.g];
+    if (!g || !g.cells || !g.cells.length) return null;
+    return { g: g, cur: (typeof m.cur === 'number' ? m.cur : -1), q: m.q || [] };
+  }
+  function neighborHTML(it) {
+    var n = neighborFor(it);
+    if (!n) return '';
+    var g = n.g;
+    var cells = g.cells.map(function (c, i) {
+      var cur = i === n.cur, qhit = n.q.indexOf(i) >= 0;
+      var cls = 'nb-cell' + (cur ? ' cur' : '') + (qhit && !cur ? ' qhit' : '');
+      return '<div class="' + cls + '"' + (cur ? ' aria-current="true"' : '') + '>' +
+        '<div class="nb-top"><b class="nb-label">' + esc(c.label) + '</b>' +
+        (cur ? '<span class="nb-tag cur-tag">이 문항</span>' : '') +
+        (qhit && !cur ? '<span class="nb-tag q-tag">지문 등장</span>' : '') +
+        '</div>' +
+        '<div class="nb-body">' + numHi(esc(c.body || '')) + '</div>' +
+      '</div>';
+    }).join('');
+    return '<section class="neighbor-card" id="neighborCard" aria-label="이웃 개념 판">' +
+      '<div class="nb-head"><span class="nb-ico">🧭</span>' +
+        '<div class="nb-headtxt"><b class="nb-title">' + esc(g.title || '이웃 개념') + '</b>' +
+        (g.subtitle ? '<span class="nb-sub">' + esc(g.subtitle) + '</span>' : '') + '</div>' +
+        '<span class="nb-count">' + g.cells.length + '종 비교</span></div>' +
+      '<div class="nb-scroll" tabindex="0" role="group" aria-label="' + esc(g.title || '이웃 개념') + ' 가로로 넘겨 보기">' +
+        '<div class="nb-grid" style="--nb-cols:' + g.cells.length + '">' + cells + '</div>' +
+      '</div>' +
+      '<div class="nb-foot">' + (g.basis ? '기준: ' + esc(g.basis) + ' · ' : '') + '각 칸은 기존 문항 해설에서 그대로 발췌' +
+        '<span class="nb-swipe"> · 옆으로 넘겨 보세요 →</span></div>' +
+    '</section>';
+  }
+
+  function explainHTML(s, it) {
+    var ok = s.ok;
+    var ansTxt = answerDisplay(it);
+    var banner;
+    if (ok) {
+      banner = '<div class="resultbanner correct"><div class="rmark">✓</div><div class="rbody"><b>정답입니다!</b><div class="rsub">' + esc(s.msg || '') + '</div></div>' +
+        '<div class="rans">정답<b>' + esc(it.qt === 'ox' ? it.a : ansTxt) + '</b></div></div>';
+    } else {
+      banner = '<div class="resultbanner wrong"><div class="rmark">✗</div><div class="rbody"><b>아쉬워요' + (it.qt === 'ox' ? ' — 정답은 ' + it.a : '') + '</b>' +
+        '<div class="rsub">' + esc(s.msg || '') + (s.requeued[it.id] ? ' · ' + featInt('requeueMin', 3) + '~' + featInt('requeueMax', 5) + '문제 뒤 다시 나와요' : '') + '</div></div>' +
+        '<div class="rans">정답<b>' + esc(ansTxt) + '</b></div></div>';
+    }
+    var word = it.qt === 'ox' ? (it.a === 'O' ? 'O' : 'X') : '이 답';
+    var extra = '';
+    if (it.qt === 'calc') {
+      extra = '<div class="stepsbox"><div class="formula">🧮 ' + esc(it.formula || '') + '</div><ol>' +
+        (it.steps || []).map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ol>' +
+        (it.rd ? '<div class="rd">반올림·단위 기준: ' + esc(it.rd) + '</div>' : '') + '</div>';
+    } else if (it.qt === 'short') {
+      var acc = [it.ans].concat(it.acc || []).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      extra = '<div class="accepted">인정 답안: ' + acc.map(function (a) { return '<code>' + esc(a) + '</code>'; }).join('') + '</div>';
+    }
+    var p = explainParts(it);
+    var verdict = p.verdict ? '<span class="ex-verdict ' + p.verdictKind + '">' + (p.verdictKind === 'ok' ? '✓' : '✗') + ' ' + esc(p.verdict) + '</span>' : '';
+    var cmp = cmpCardHTML(p.compare);
+    var traps = trapChipsHTML(p.trapWords);
+    var e1body = (p.lead ? '<p class="ex-lead">' + numHi(esc(p.lead)) + '</p>' : '') +
+                 (p.body ? '<p class="ex-body">' + numHi(esc(p.body)) + '</p>' : '') + cmp;
+    if (!e1body) e1body = '<p class="ex-body">' + numHi(esc(cleanUI((it.e && it.e[0]) || ''))) + '</p>';
+    var e2body = p.e1rows.length ? e2RowsHTML(p.e1rows) : (p.e1 ? '<p>' + numHi(esc(p.e1)) + '</p>' : '');
+    var e3body = traps + (p.e2 ? '<p>' + numHi(esc(p.e2)) + '</p>' : '');
+    var nb = neighborHTML(it);
+    return banner +
+      '<div class="srs-row"><span class="srs-chip" id="srsChip" title="망각곡선 간격 반복(SRS) — 다음 자동 복습 일정">' + esc(srsChipText(S.srs[it.id])) + '</span></div>' +
+      '<div class="explain">' +
+        '<div class="ecard e1"><div class="ehead"><span class="enum">1</span><span class="etitle">왜 ' + esc(word) + '인가</span>' + verdict + '</div>' + e1body + extra + '</div>' +
+        '<div class="ecard e2"><div class="ehead"><span class="enum">2</span><span class="etitle">핵심 개념</span></div>' + e2body + '</div>' +
+        '<div class="ecard e3"><div class="ehead"><span class="enum">3</span><span class="etitle">함정 · 바꿔치기</span></div>' + e3body + '</div>' +
+        nb +
+      '</div>' +
+      (it.src ? '<div class="srcline">출처: ' + esc(cleanUI(it.src)) + '</div>' : '');
+  }
+
+  function viewFinish(s) {
+    if (s && s.mode === 'trial') return viewTrialFinish(s);
+    var attempted = s.stats.correct + s.stats.wrong;
+    var rate = attempted ? Math.round(s.stats.correct / attempted * 100) : 0;
+    var wc = wrongCount();
+    var backHref = '#/', backLabel = '홈으로';
+    if (s.mode === 'unit' || s.mode === 'resume' || s.mode === 'subject') { backHref = '#/subject/' + s.si; backLabel = '과목으로'; }
+    else if (s.mode === 'wrong') { backHref = '#/wrong'; backLabel = '오답노트로'; }
+    // 망각곡선 복습 — 한 유형만 골라 끝냈는데 오늘 복습 대기가 남아 있으면 이어서 할 수 있게 안내
+    var revRemain = s.mode === 'review' ? rvCountsTotal(srsDueTypeCounts()) : 0;
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: s.title || '학습', sub: s.mode === 'review' ? '망각곡선 복습 완료' : '학습 완료' }) +
+      '<section class="card finish">' +
+        '<div class="finish-badge">🎉</div>' +
+        '<h2>' + (s.mode === 'review' ? '오늘의 복습 완료!' : '학습 완료!') + '</h2>' +
+        '<p>' + esc(s.sub || '') + '</p>' +
+        '<div class="finish-stats">' +
+          '<div class="stat-tile"><b>' + fmt(attempted) + '</b><span>푼 문제</span></div>' +
+          '<div class="stat-tile emerald"><b>' + fmt(s.stats.correct) + '</b><span>정답</span></div>' +
+          '<div class="stat-tile coral"><b>' + fmt(s.stats.wrong) + '</b><span>오답</span></div>' +
+        '</div>' +
+        '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + rate + '%"></i></div><span class="pct">정답률 ' + rate + '%</span></div>' +
+        '<div class="finish-actions">' +
+          (s.mode === 'review' && revRemain > 0 ? '<button type="button" class="btn gold wide" id="reviewContinueBtn" data-act="review-continue">남은 복습 ' + fmt(revRemain) + '문제 이어 하기 →</button>' : '') +
+          (wc > 0 ? '<button type="button" class="btn coral wide" data-act="go" data-href="#/study/wrong">오답 ' + wc + '문제 다시 풀기</button>' : '') +
+          '<button type="button" class="btn navy wide" data-act="go" data-href="' + backHref + '">' + backLabel + '</button>' +
+          '<button type="button" class="btn line wide" data-act="go" data-href="#/">홈으로</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  function viewPaywallBlock(s) {
+    var pw = paywallCfg();
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: s ? s.title : '문제 풀이', sub: '오늘의 무료 학습 완료' }) +
+      '<section class="card paywall-card" id="paywallCard">' +
+        '<div class="pw-ico">🔒</div>' +
+        '<h2>매일 무료 ' + paywallLimit() + '문제를 다 풀었어요</h2>' +
+        '<p>플랜을 보면 더 풀 수 있어요. 내일 자정에 무료 ' + paywallLimit() + '문제가 다시 열려요.</p>' +
+        '<div class="cta-row">' +
+          '<button type="button" class="btn gold grow" data-act="go" data-href="#/plans">플랜 보기 →</button>' +
+          '<button type="button" class="btn line grow" data-act="go" data-href="#/">홈으로</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  function viewReviewEmpty() {
+    var c = srsCounts();
+    var sel = reviewTypeSel();
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: '오늘의 망각곡선 복습', sub: '복습 대기 0문제' }) +
+      rvFilterBarHTML('review', srsDueTypeCounts(), sel) +
+      '<section class="card empty" id="reviewEmpty"><div class="empty-ico">🔄</div><b>오늘 복습할 문제 없음</b>' +
+      '<p>' + (c.tomorrow > 0 ? '내일 ' + c.tomorrow + '문제가 예정돼 있어요.' : '문제를 풀면 망각곡선 간격으로 다시 복습할 때를 알려 드려요.') + '</p>' +
+      '<div class="cta-row" style="max-width:320px;margin:16px auto 0"><button type="button" class="btn navy wide" data-act="go" data-href="#/subjects">과목 보러 가기</button></div></section>' +
+      '<p class="fineprint">정답 1회 → 내일 · 2회 연속 → 3일 뒤 · 3회 연속 → 7일 뒤 · 4회 이상 → 14·28·56·60일(최대 60일) 간격으로 다시 나와요. 틀리면 오늘 바로 복습 대상이 돼요.</p>' +
+    '</div>';
+  }
+
+  // 복습 화면에서 고른 유형의 오늘 복습 대기 문항이 0건일 때 — 친절 안내 + [전체로 보기]
+  function viewReviewTypeEmpty() {
+    var sel = reviewTypeSel();
+    var counts = srsDueTypeCounts();
+    var c = srsCounts();
+    var selLabel = RV_LABEL[sel] || '선택한';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: '오늘의 망각곡선 복습', sub: '복습 대기 0문제' }) +
+      rvFilterBarHTML('review', counts, sel) +
+      '<section class="card empty review-type-empty" id="reviewTypeEmpty"><div class="empty-ico">🎛️</div>' +
+      '<b>이 유형은 오늘 복습할 문제가 없어요</b>' +
+      '<p>오늘 복습할 ‘' + esc(selLabel) + '’ 문제는 없어요.<br>다른 유형을 고르거나 전체로 돌아가 보세요.</p>' +
+      '<div class="cta-row">' +
+        '<button type="button" class="btn navy wide" id="reviewTypeAllBtn" data-act="review-type" data-v="all">전체로 보기 (' + fmt(rvCountsTotal(counts)) + '문제)</button>' +
+        '<button type="button" class="btn line wide" data-act="go" data-href="#/subjects">과목 보러 가기</button>' +
+      '</div></section>' +
+      '<p class="fineprint">오늘 복습 대기 ' + fmt(rvCountsTotal(counts)) + '문제' + (c.tomorrow > 0 ? ' · 내일 ' + fmt(c.tomorrow) + '문제 예정' : '') + ' — 정답 1회 → 내일 · 2회 연속 → 3일 뒤 · 3회 연속 → 7일 뒤 간격으로 다시 나와요.</p>' +
+    '</div>';
+  }
+
+  // 🔥 엑기스 모드에서 그 단원(과목)에 엑기스 문항이 0개일 때 친절 안내 + 원클릭 [전체 보기로 전환]
+  function viewEssenceEmpty(s) {
+    var isSubj = !!(s && s.essenceEmptySubject);
+    var backHref = isSubj ? '#/subjects' : '#/subject/' + (s && s.si != null ? s.si : 0);
+    var title = isSubj ? '이 과목은 엑기스 문항이 없습니다' : '이 단원은 엑기스 문항이 없습니다';
+    var totalTxt = (s && s.total) ? '전체 문제로 보면 ' + fmt(s.total) + '문항을 풀 수 있어요.' : '전체 문제로 보면 모든 문항을 풀 수 있어요.';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: (s && s.title) || '문제 풀이', sub: '🔥 엑기스 핵심 모드', right: '<span class="essence-chip" id="studyEssenceChip">🔥 엑기스</span>' }) +
+      '<section class="card empty essence-empty" id="essenceEmpty">' +
+        '<div class="empty-ico">🔥</div>' +
+        '<b>' + title + '</b>' +
+        '<p>이 ' + (isSubj ? '과목' : '단원') + '에는 엑기스 핵심 기준(개정 최우선 · 최근 빈출 · 깊은 해설)에 맞는 문항이 없어요.<br>' + totalTxt + '</p>' +
+        '<div class="cta-row">' +
+          '<button type="button" class="btn gold wide" id="essenceFallbackAll" data-act="essence-mode" data-v="all">전체 보기로 전환</button>' +
+          '<button type="button" class="btn line wide" data-act="go" data-href="' + backHref + '">' + (isSubj ? '과목 보러 가기' : '단원 목록으로') + '</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  // 현재 켜 둔 유형(OX·계산·단답)으로 이 범위의 문항이 0건일 때 — 안내 + 원클릭 [모든 유형 켜기]
+  function viewTypeEmpty(s) {
+    var t = typePrefs();
+    var onLabels = TYPE_KEYS.filter(function (k) { return t[k]; }).map(function (k) { return TYPE_LABEL[k]; }).join(' · ') || '없음';
+    var kind = (s && s.typeEmptyKind) || 'unit';
+    var what = kind === 'subject' ? '과목' : kind === 'quick' ? '전 과목' : kind === 'trial' ? '맛보기 범위' : '단원';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: (s && s.title) || '문제 풀이', sub: '문제 유형 선택' }) +
+      '<section class="card empty type-empty" id="typeEmpty">' +
+        '<div class="empty-ico">🎛️</div>' +
+        '<b>지금 켜 둔 유형에는 문항이 없어요</b>' +
+        '<p>현재 켜 둔 유형은 <b>' + esc(onLabels) + '</b>예요.<br>이 ' + what + '의 문항을 풀려면 다른 유형을 함께 켜 주세요.</p>' +
+        '<div class="cta-row">' +
+          '<button type="button" class="btn gold wide" id="typeAllOn" data-act="types-all">모든 유형 켜기</button>' +
+          '<button type="button" class="btn line wide" data-act="go" data-href="#/">홈으로</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  function viewStudy(s) {
+    if (s && s.mode === 'review' && s.total === 0) return s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
+    if (s && s.mode === 'wrong' && s.total === 0 && s.wrongEmpty) return viewWrongEmpty(s);
+    if (s && s.typeEmpty) return viewTypeEmpty(s);
+    if (s && s.essenceEmpty) return viewEssenceEmpty(s);
+    if (!s || s.finished || !s.queue.length) {
+      if (s && s.mode === 'trial') return s.trialItems && s.trialItems.length ? viewTrialFinish(s) : viewTrialEmpty();
+      return viewFinish(s || { title: '학습', sub: '', mode: 'unit', si: 0, stats: { correct: 0, wrong: 0 } });
+    }
+    if (paywallBlocked() && s.mode !== 'trial') return viewPaywallBlock(s);
+    var e = s.queue[0], it = e.it;
+    var total = s.total;
+    var curNo = Math.min(s.stats.done + (s.answered ? 0 : 1), total);
+    var pct = total ? Math.round(s.stats.done / total * 100) : 0;
+    var given = '';
+    if (it.qt === 'calc' && it.given && it.given.length) {
+      given = '<div class="given-chips">' + it.given.map(function (g) { return '<span class="given-chip">' + esc(g) + '</span>'; }).join('') + '</div>';
+    }
+    var hasMore = s.queue.length > 1;
+    var barHtml;
+    if (s.answered) {
+      barHtml = '<div class="nextrow" id="nextrow">' +
+        '<button type="button" class="askbtn askchip" id="studyAskChip" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문</button>' +
+        '<button type="button" class="nextbtn" data-act="next">' + (hasMore ? '다음 문제 →' : '학습 결과 보기 →') + '</button>' +
+      '</div>';
+    } else {
+      barHtml = '<div class="study-hints" id="studyHints">' + studyHintsHTML(s, it) + '</div>' + studyControlsHTML(s, it);
+    }
+    var essShow = essenceOn() && (s.mode === 'unit' || s.mode === 'subject' || s.mode === 'quick' || s.mode === 'resume');
+    return '<div class="screen narrow study-screen">' +
+      topbar({
+        title: s.title, sub: s.sub,
+        right: (essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '') + '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>'
+      }) +
+      '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="study-body">' +
+        (s.mode === 'review' ? rvFilterBarHTML('review', srsDueTypeCounts(), reviewTypeSel()) : '') +
+        '<section class="qcard" id="qcard">' +
+          '<div class="qmeta">' + questionMetaChips(it) +
+            (s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>') +
+          '</div>' +
+          given +
+          '<p class="qtext">' + esc(cleanUI(it.q)) + '</p>' +
+        '</section>' +
+        audioBarHTML(s, it) +
+        '<section id="explainArea">' + (s.answered ? explainHTML(s, it) : '') + '</section>' +
+      '</div>' +
+      '<div class="actbar" id="actbar"><div class="actbar-inner">' + barHtml + '</div></div>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 오답노트
+  function viewWrong(token) {
+    var ids = Object.keys(S.progress.wrong || {});
+    var sis = [];
+    ids.forEach(function (id) { var w = S.progress.wrong[id]; if (w && sis.indexOf(w.si) < 0) sis.push(w.si); });
+    return Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
+      if (token !== S.renderToken) return null;
+      var groups = {};
+      ids.forEach(function (id) {
+        var w = S.progress.wrong[id];
+        var pay = S.subjects[w.si];
+        if (!pay) return;
+        var u = pay.units[w.ui];
+        if (!u) return;
+        var it = null;
+        for (var i = 0; i < u.items.length; i++) if (u.items[i].id === id) { it = u.items[i]; break; }
+        if (!it) return;
+        groups[w.si] = groups[w.si] || {};
+        (groups[w.si][w.ui] = groups[w.si][w.ui] || []).push({ it: it, w: w });
+      });
+      // 유형별 건수 (시험이 허용하는 유형만 — subjectAllowsShort=false 과목의 단답은 세지 않는다)
+      var counts = { ox: 0, calc: 0, short: 0 };
+      function wrongQt(si, x) {
+        var qt = x.it.qt || 'ox';
+        if (qt === 'short' && !subjectAllowsShort(si)) return '';
+        return counts[qt] != null ? qt : 'ox';
+      }
+      Object.keys(groups).forEach(function (si) {
+        Object.keys(groups[si]).forEach(function (ui) {
+          groups[si][ui].forEach(function (x) { var qt = wrongQt(Number(si), x); if (qt) counts[qt] += 1; });
+        });
+      });
+      var totalAll = rvCountsTotal(counts);
+      var sel = wrongTypeSel();
+      // 선택한 유형만 남긴 그룹(리스트 필터)
+      var fgroups = {};
+      var total = 0;
+      Object.keys(groups).forEach(function (si) {
+        Object.keys(groups[si]).forEach(function (ui) {
+          var arr = groups[si][ui].filter(function (x) {
+            var qt = wrongQt(Number(si), x);
+            return !!qt && (sel === 'all' || qt === sel);
+          });
+          if (!arr.length) return;
+          fgroups[si] = fgroups[si] || {};
+          fgroups[si][ui] = arr;
+          total += arr.length;
+        });
+      });
+      var body = '';
+      if (!totalAll) {
+        body = '<div class="card empty"><div class="empty-ico">📕</div><b>아직 오답이 없어요</b>' +
+          '<p>문제를 풀다 틀리면 여기에 모여요.<br>오답노트에서 맞히면 바로 지워져요.</p>' +
+          '<div class="cta-row" style="max-width:320px;margin:16px auto 0"><button type="button" class="btn navy wide" data-act="go" data-href="#/subjects">과목 보러 가기</button></div></div>';
+      } else if (!total) {
+        body = '<div class="card empty wrong-type-empty" id="wrongTypeEmpty"><div class="empty-ico">🎛️</div><b>이 유형의 오답은 없어요</b>' +
+          '<p>‘' + esc(RV_LABEL[sel]) + '’ 유형으로 틀린 문제는 아직 없어요.<br>다른 유형을 고르거나 전체로 돌아가 보세요.</p>' +
+          '<div class="cta-row" style="max-width:320px;margin:16px auto 0"><button type="button" class="btn navy wide" id="wrongTypeAllBtn" data-act="wrong-type" data-v="all">전체 오답 보기</button></div></div>';
+      } else {
+        Object.keys(fgroups).map(Number).sort(function (a, b) { return a - b; }).forEach(function (si) {
+          var su = S.meta.subjects[si];
+          var units = fgroups[si];
+          var subjCount = 0;
+          Object.keys(units).forEach(function (ui) { subjCount += units[ui].length; });
+          body += '<div class="wsubj"><span class="badge ' + (roundTone(su.round) === 'navy' ? 'navy' : roundTone(su.round)) + '">' + esc(su.round) + '</span>' +
+            '<span class="wsubj-name">' + esc(su.name) + '</span><span class="wsubj-count">' + subjCount + '문제</span></div>';
+          Object.keys(units).map(Number).sort(function (a, b) { return a - b; }).forEach(function (ui) {
+            var un = su.units[ui];
+            var arr = units[ui];
+            body += '<div class="card wunit">' +
+              '<div class="wunit-head"><span class="wunit-name">' + esc(un.name) + '</span>' +
+              '<span class="badge coral">' + arr.length + '</span>' +
+              '<button type="button" class="btn sm coral" data-act="go" data-href="#/study/wrong/' + si + '/' + ui + '">다시 풀기</button></div>' +
+              '<div class="witems">' +
+              arr.map(function (x) {
+                var qtl = x.it.qt === 'ox' ? 'O/X' : x.it.qt === 'calc' ? '계산' : '단답';
+                var qtc = x.it.qt === 'ox' ? 'navy' : x.it.qt === 'calc' ? 'gold' : 'emerald';
+                return '<div class="witem" data-id="' + esc(x.it.id) + '">' +
+                  '<div style="min-width:0;flex:1 1 auto"><div class="witem-q">' + esc(x.it.q) + '</div>' +
+                  '<div class="witem-meta"><span class="badge ' + qtc + '">' + qtl + '</span><span class="meta-plain" style="font-size:11px;color:var(--muted);font-weight:700">정답 ' + esc(answerDisplay(x.it)) + '</span></div></div>' +
+                  '<button type="button" class="delbtn" data-act="wrong-del" data-id="' + esc(x.it.id) + '" aria-label="오답 삭제" title="오답 삭제">🗑</button>' +
+                  '</div>';
+              }).join('') +
+              '</div></div>';
+          });
+        });
+      }
+      var heroLabel = sel === 'all' ? '누적 오답 문제' : RV_LABEL[sel] + ' 오답 문제';
+      var ctaLabel = sel === 'all' ? '오답 전체 다시 풀기 →' : RV_LABEL[sel] + ' 오답만 다시 풀기 →';
+      return '<div class="screen narrow">' +
+        topbar({ title: '오답노트', sub: '틀린 문제만 모아서 다시 풀어요', right: '<span class="stepcount">' + fmt(total) + '문제</span>' }) +
+        '<div class="wrong-hero">' +
+          '<div><div class="wh-num">' + fmt(total) + '</div><div class="wh-label">' + esc(heroLabel) + '</div></div>' +
+          '<button type="button" class="btn coral wh-cta" id="wrongAllBtn" data-act="go" data-href="#/study/wrong"' + (total ? '' : ' disabled') + '>' + esc(ctaLabel) + '</button>' +
+        '</div>' +
+        (totalAll ? rvFilterBarHTML('wrong', counts, sel) : '') +
+        body +
+      '</div>';
+    });
+  }
+
+  // 오답 풀이 세션에서 선택한 유형의 오답이 0건일 때(직접 주소 진입 등) — 친절 안내 + 전체로 복귀
+  function viewWrongEmpty(s) {
+    var sel = wrongTypeSel();
+    var title = sel === 'all' ? '이 범위에는 오답이 없어요' : '이 유형의 오답은 없어요';
+    var msg = sel === 'all' ? '다시 풀 오답 문제가 없어요.' : '‘' + RV_LABEL[sel] + '’ 유형으로 틀린 문제는 아직 없어요.';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: (s && s.title) || '오답 풀기', sub: '오답 0문제' }) +
+      '<section class="card empty wrong-type-empty" id="wrongTypeEmpty"><div class="empty-ico">📕</div><b>' + esc(title) + '</b>' +
+      '<p>' + esc(msg) + '<br>다른 유형을 고르거나 전체 오답노트로 돌아가 보세요.</p>' +
+      '<div class="cta-row">' +
+        '<button type="button" class="btn navy wide" id="wrongTypeAllBtn" data-act="wrong-type" data-v="all" data-href="#/wrong">전체 오답 보기</button>' +
+        '<button type="button" class="btn line wide" data-act="go" data-href="#/wrong">오답노트로</button>' +
+      '</div></section>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 출퇴근 귀로만 모드
+  function listenStatusInfo(L) {
+    if (!L.items.length) return { cls: '', text: '' };
+    var it = L.items[L.idx].it;
+    // 🔁 문제 반복 재생 — 다음 문제로 넘어가지 않고 같은 문제를 다시 읽을 예약이 걸린 상태
+    if (L.repeatDueAt) return { cls: 'live', text: '🔁 ' + ((L.repeatDelay || AUTO_NEXT_DELAY) / 1000).toFixed(1) + '초 뒤 이 문제를 다시 읽어 드려요…' };
+    if (L.answered) {
+      if (L.phase === 'rq') return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요' : '✗ 아쉬워요 — 정답은 ' + it.a) + ' · 🔁 문제를 다시 읽는 중…' };
+      return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요 · ' : '✗ 아쉬워요 — 정답은 ' + it.a + ' · ') + '해설을 읽는 중…' };
+    }
+    if (L.phase === 'wait') {
+      return {
+        cls: 'live',
+        text: (srAvailable() && S.settings.voice && !V.gestureNeeded) ? '🎤 듣는 중… “오” 또는 “엑스”라고 말해 주세요'
+          : (srAvailable() && S.settings.voice && V.gestureNeeded ? '🎤 [음성답하기]를 한 번 누르면 바로 들어요'
+          : '문제를 다 들었어요 — 아래 O / X 버튼을 눌러 주세요')
+      };
+    }
+    if (L.phase === 'q') return L.playing ? { cls: 'live', text: '🔊 문제를 읽는 중…' } : { cls: '', text: '⏸ 일시정지 — ▶ 를 누르면 이어 들어요' };
+    if (L.phase === 'e') return { cls: 'live', text: '📖 해설을 읽는 중…' };
+    return { cls: '', text: '▶ 를 누르면 문제를 읽어 드려요' };
+  }
+
+  function renderListenHTML() {
+    var L = S.listen;
+    if (!L) return '';
+    var su = S.meta.subjects[L.si];
+    var un = su && su.units[L.ui];
+    var pickLabel = (su ? su.name + ' · ' : '') + (un ? un.name : '단원 선택');
+    var pickRight = '<button type="button" class="pickbtn" data-act="open-listener" aria-label="단원 선택">' + esc(pickLabel) + ' ▾</button>';
+    if (!L.items.length) {
+      return '<div class="listen-screen">' +
+        topbar({ title: '귀로만 모드', sub: '아나운서 음성 O/X', right: pickRight }) +
+        '<div class="listen-main"><div class="empty" style="color:#EAF1FB"><div class="empty-ico">🎧</div><b>귀를 풀 O/X 음성이 아직 없어요</b>' +
+        '<p style="color:rgba(234,241,251,.6)">아나운서 음성이 준비된 단원이 생기면 여기에서 들을 수 있어요.</p></div>' +
+        (su && su.oxWithAudio > 0 ? '<button type="button" class="btn gold" data-act="open-listener">단원 선택하기</button>' : '') +
+        '</div></div>';
+    }
+    var e = L.items[L.idx], it = e.it;
+    var st = listenStatusInfo(L);
+    var bars = '';
+    for (var i = 0; i < 26; i++) {
+      var h = 12 + ((i * 7 + (i % 3) * 5) % 26);
+      bars += '<i style="height:' + h + 'px;animation-delay:-' + ((i % 7) * 0.12).toFixed(2) + 's"></i>';
+    }
+    var isPlaying = L.playing && (L.phase === 'q' || L.phase === 'e' || L.phase === 'rq');
+    var oCls = '', xCls = '';
+    if (L.answered) {
+      if (it.a === 'O') oCls = ' is-correct'; else xCls = ' is-correct';
+      if (!L.ok) { if (it.a !== 'O') oCls = ' is-wrong'; if (it.a !== 'X') xCls = ' is-wrong'; }
+    }
+    var blocked = paywallBlocked();
+    var dis = (L.answered || L.phase === 'idle' || blocked) ? ' disabled' : '';
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    var rateBtns = rateOptions().map(function (r) {
+      return '<button type="button" class="' + (Math.abs(S.settings.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
+    }).join('');
+    var pwBanner = blocked ? '<div class="listen-status no" id="listenPaywall" style="margin-top:10px">🔒 매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 들을 수 있어요</div>' : '';
+    var vs = voiceStateInfo();
+    var voiceLabel = '<button type="button" class="voice-state ' + (vs.on ? 'on' : 'off') + '" id="listenVoiceLabel" data-act="listen-mic" title="누르면 음성답하기를 켜고 바로 듣기 시작해요"><span class="vs-dot"></span>' + esc(vs.text) + '</button>';
+    return '<div class="listen-screen">' +
+      topbar({ title: '귀로만 모드', sub: '아나운서 음성 O/X · 손대지 않고 이어 듣기', right: pickRight }) +
+      '<main class="listen-main">' +
+        '<div class="listen-count">문제 ' + (L.idx + 1) + ' / ' + L.items.length + '</div>' +
+        '<div class="wave' + (isPlaying ? ' on' : '') + '" id="wave" aria-hidden="true">' + bars + '</div>' +
+        '<div class="listen-q"><span class="qdim">' + (it.qt === 'ox' ? 'O / X' : it.qt === 'calc' ? '계산' : '단답') + (it.yr && it.yr !== '미확인' ? ' · ' + esc(it.yr) + ' 출제' : '') + '</span>' + esc(cleanUI(it.q)) + '</div>' +
+        '<div class="listen-status ' + st.cls + '" id="listenStatus"><span class="ls-dot"></span>' + esc(st.text) + '</div>' +
+        voiceLabel +
+        pwBanner +
+        '<div class="listen-ox">' +
+          '<button type="button" class="lox ox-o' + oCls + '" data-act="l-answer" data-v="O"' + dis + '>O <small>맞다</small></button>' +
+          '<button type="button" class="lox ox-x' + xCls + '" data-act="l-answer" data-v="X"' + dis + '>X <small>틀리다</small></button>' +
+        '</div>' +
+        '<div class="lc-prog" style="width:100%;max-width:340px"><i id="lProgBar" style="width:0%"></i></div>' +
+      '</main>' +
+      '<footer class="listen-controls">' +
+        '<div class="lc-main">' +
+          '<button type="button" class="lc-side" data-act="l-prev" aria-label="이전 문제">⏮</button>' +
+          '<button type="button" class="lc-play" id="lPlay" data-act="l-play" aria-label="재생 또는 일시정지">' + (isPlaying ? '⏸' : '▶') + '</button>' +
+          '<button type="button" class="lc-side" data-act="l-next" aria-label="다음 문제">⏭</button>' +
+        '</div>' +
+        '<div class="lc-opts">' +
+          '<div class="seg dark small" aria-label="목소리"><button type="button" class="' + (S.settings.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (S.settings.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div>' +
+          '<div class="seg dark small" aria-label="배속">' + rateBtns + '</div>' +
+        '</div>' +
+        '<div class="lc-note">아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? '맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.' : '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.') + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “오”·“맞다”·“참” · “엑스”·“거짓”·“틀리다”</div>' +
+      '</footer>' +
+    '</div>';
+  }
+
+  function viewListen(token) {
+    var si = S.settings.listenSi, ui = S.settings.listenUi;
+    var su = si != null ? S.meta.subjects[si] : null;
+    var unitOk = su && su.units && su.units[ui] && su.units[ui].oxWithAudio > 0;
+    if (!unitOk) {
+      var pick = defaultListenUnit();
+      if (!pick) {
+        S.listen = { si: -1, ui: -1, items: [], idx: 0, phase: 'idle', answered: false, ok: null, playing: false, token: 0 };
+        return Promise.resolve(renderListenHTML());
+      }
+      si = pick.si; ui = pick.ui;
+      S.settings.listenSi = si; S.settings.listenUi = ui; saveSettings();
+    }
+    if (S.listen && S.listen.si === si && S.listen.ui === ui) return Promise.resolve(renderListenHTML());
+    return ensureSubject(si).then(function (pay) {
+      if (token !== S.renderToken) return null;
+      if (S.listen && S.listen.si === si && S.listen.ui === ui) return renderListenHTML();
+      S.listen = buildListen(pay, si, ui);
+      return renderListenHTML();
+    });
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 내 학습 · 설정
+  function myQuestionsHTML() {
+    var qs = S.questions || [];
+    if (!qs.length) {
+      return '<div class="card q-empty"><b>아직 남긴 질문이 없어요</b><span>문제 풀이 화면에서 <b>🦉 부엉이에게 질문·오류제보</b>를 누르면 문항 정보와 함께 질문을 남길 수 있어요.</span></div>';
+    }
+    var examName = (S.meta && S.meta.name) || '';
+    return '<div class="qlist">' + qs.map(function (q) {
+      var d = new Date(q.createdAt || Date.now());
+      var when = (d.getMonth() + 1) + '.' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      var tc = q.type === '법령·오류 제보' ? 'coral' : q.type === '기타' ? 'plain' : 'navy';
+      return '<div class="card qcard2" data-qid="' + esc(q.qid) + '">' +
+        '<div class="q2-top"><span class="badge ' + tc + '">' + esc(q.type || '질문') + '</span>' +
+          '<span class="badge gold">⏳ 답변 대기</span><span class="q2-when">' + when + (q.channel === 'blog' ? ' · 블로그' : '') + '</span>' +
+          '<button type="button" class="delbtn" data-act="question-del" data-qid="' + esc(q.qid) + '" aria-label="질문 삭제" title="질문 삭제">🗑</button></div>' +
+        '<div class="q2-ref">' + esc([q.exam || examName, q.subject, q.unit].filter(Boolean).join(' · ')) + ' · <span class="q2-id">' + esc(q.itemId || '') + '</span></div>' +
+        '<div class="q2-text">' + esc(q.text || '') + '</div>' +
+        (q.q ? '<div class="q2-item">Q. ' + esc(q.q) + '</div>' : '') +
+        '<div class="q2-status">⏳ 부엉이 선생님 답변을 기다리는 중 — 질문은 이 기기에 저장됐어요. 나중에 서버·알림을 연결하면 답변을 받아볼 수 있어요.</div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function planStatusHTML() {
+    var expiredTxt = planExpired() ? ' · 이용 기간이 끝났어요(' + dateLabel(S.settings.planExpiresAt) + ')' : '';
+    // C1: 이용 중(만료 전) 상태를 무료 분기보다 먼저 — 결제 직후에도 '무료 이용 기간'이 남던 모순 제거
+    if (hasPlan()) {
+      var pl = planOf(S.settings.plan);
+      var extra = (S.settings.planExpiresAt ? ' · ' + dateLabel(S.settings.planExpiresAt) + '까지' : '') + (S.settings.planCanceled ? ' · 해지 예약' : '');
+      return '<div class="plan-status" id="planStatus"><span class="ps-dot"></span><div><b>' + esc(pl ? pl.name : S.settings.plan) + ' 이용 중</b> <span>· 무제한 학습' + esc(extra) + '</span></div></div>';
+    }
+    if (!paywallEnabled()) {
+      return '<div class="plan-status free" id="planStatus"><span class="ps-dot"></span><div><b>무료 이용 기간</b> <span>· 모든 문항 자유롭게 풀 수 있어요' + esc(expiredTxt) + '</span></div></div>';
+    }
+    return '<div class="plan-status free" id="planStatus"><span class="ps-dot"></span><div><b>매일 무료 ' + paywallLimit() + '문제</b> <span>· 오늘 ' + todayCount() + ' / ' + paywallLimit() + '문제 · 자정(00:00)에 다시 열려요' + esc(expiredTxt) + '</span></div></div>';
+  }
+
+  // 내 학습: 합격 준비도 게이지 (Pocket Prep식 Readiness) — 투명한 공식·과목별 막대·과락 위험 배지
+  function readinessCardHTML() {
+    var r = readinessInfo();
+    var has = r.hasData;
+    var formula = r.formula;
+    var subsHtml = '';
+    if (has) {
+      subsHtml = '<div class="rd-subs" id="readinessSubs">' + r.subs.map(function (x) {
+        var accTxt = x.accuracy == null ? '—' : Math.round(x.accuracy * 100) + '%';
+        var covTxt = (x.coverage * 100).toFixed(x.practiced && x.coverage < 0.01 ? 2 : 1) + '%';
+        var valTxt = x.answers === 0 ? '아직 안 푼 과목' : ('정답률 ' + accTxt + ' · 커버율 ' + covTxt);
+        var tone = x.risk ? 'coral' : (x.readiness >= 60 ? 'emerald' : 'navy');
+        return '<div class="rd-row' + (x.risk ? ' risk' : '') + '" data-si="' + x.si + '" data-risk="' + (x.risk ? '1' : '0') + '">' +
+          '<div class="rd-row-top"><span class="rd-sub-name">' + esc(x.name) + ' <small>' + esc(x.round) + '</small></span>' +
+            (x.risk ? '<span class="risk-badge" id="rdRisk' + x.si + '" title="' + esc(x.round + ' 절대평가 · 매 과목 40점 이상 — 최근 정답률 ' + accTxt + ' (40% 미만)') + '">⚠ 과락 위험</span>' : '') +
+            '<span class="rd-sub-val">' + esc(valTxt) + '</span></div>' +
+          '<div class="rd-bar"><div class="bar ' + tone + '"><i style="width:' + clamp(x.readiness, 0, 100) + '%"></i></div><span class="rd-sub-pct">' + x.readiness + '%</span></div>' +
+        '</div>';
+      }).join('') + '</div>';
+    } else {
+      subsHtml = '<p class="rd-hint" id="readinessHint">문제를 풀고 답하면 과목별 정답률과 커버율로 점수를 계산해요. 실제 기록으로만 계산하고, 지어낸 점수는 넣지 않아요.</p>';
+    }
+    var head;
+    if (has) {
+      var accP = r.accuracy == null ? '—' : Math.round(r.accuracy * 100) + '%';
+      var covP = (r.coverage * 100).toFixed(r.coverage < 0.01 ? 2 : 1) + '%';
+      head = '<div class="rd-score-row">' +
+          '<div class="rd-num" id="readinessPct" aria-label="합격 준비도 ' + r.score + '퍼센트">' + r.score + '%</div>' +
+          '<div class="rd-meta"><div class="rd-title">합격 준비도 <span class="rd-info" id="readinessInfo" title="' + esc(formula) + '">ⓘ</span></div>' +
+          '<div class="rd-meta2">최근 정답률 ' + accP + ' · 커버율 ' + covP + ' · 푼 문항 ' + fmt(r.practiced) + ' / ' + fmt(r.total) + (r.riskCount ? ' · <b class="rd-risk-num">과락 위험 ' + r.riskCount + '과목</b>' : '') + '</div></div>' +
+        '</div>' +
+        '<div class="rd-gauge" role="img" aria-label="합격 준비도 ' + r.score + '%"><i style="width:' + clamp(r.score, 0, 100) + '%"></i></div>';
+    } else {
+      head = '<div class="rd-score-row"><div class="rd-num empty" id="readinessPct">풀기 시작하면 계산돼요</div>' +
+        '<span class="rd-info" id="readinessInfo" title="' + esc(formula) + '">ⓘ</span></div>' +
+        '<div class="rd-gauge"><i style="width:0%"></i></div>';
+    }
+    return '<section class="card readiness-card" id="readinessCard">' +
+      head + subsHtml +
+      '<p class="rd-formula" id="readinessFormula" title="' + esc(formula) + '">공식: 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 ÷ 전체 문항 · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험</p>' +
+    '</section>';
+  }
+
+  // 내 학습: 복습 예정 요약 (오늘 N / 내일 N / 장기 기억 N)
+  function reviewSummaryHTML() {
+    var c = srsCounts();
+    return '<section class="card rev-summary" id="myReviewSummary">' +
+      '<div class="rev-head"><b>🔄 망각곡선 복습 예정</b>' +
+        '<button type="button" class="section-link" id="myReviewLink" data-act="go" data-href="#/review">복습 하러 가기 ›</button></div>' +
+      '<div class="rev-grid">' +
+        '<div class="rev-tile today"><b id="revToday">' + c.today + '</b><span>오늘</span></div>' +
+        '<div class="rev-tile"><b id="revTomorrow">' + c.tomorrow + '</b><span>내일</span></div>' +
+        '<div class="rev-tile long"><b id="revLong">' + c.longTerm + '</b><span>장기 기억</span></div>' +
+      '</div>' +
+      '<p class="rev-note">오늘 = 복습 기한이 오늘까지인 문항 · 내일 = 내일 복습 예정 · 장기 기억 = 14일 이상 간격(정답 4회 연속 이상)</p>' +
+    '</section>';
+  }
+
+  // U7: 결제 후 내 이용권 요약 카드 (플랜명·시작일·만료일/다음 결제일·해지 버튼)
+  function passCardHTML() {
+    if (!hasPlan()) return '';
+    var pl = planOf(S.settings.plan);
+    var exp = S.settings.planExpiresAt || '';
+    var started = planStartedYMD();
+    var isAuto = !!(pl && pl.autoRenew);
+    var canceled = !!S.settings.planCanceled;
+    var name = pl ? pl.name : S.settings.plan;
+    return '<section class="card voucher-card" id="myPassCard">' +
+      '<div class="v-head"><b>🎫 내 이용권</b><span class="badge ' + (canceled ? 'plain' : 'gold') + '" id="passStateBadge">' + (canceled ? '해지 예약' : '이용 중') + '</span></div>' +
+      '<div class="v-row"><span>플랜</span><b id="passPlanName">' + esc(name) + '</b></div>' +
+      (started ? '<div class="v-row"><span>시작일</span><b id="passStart">' + esc(dateLabel(started)) + '</b></div>' : '') +
+      (exp ? '<div class="v-row"><span>' + (isAuto ? '다음 결제일' : '만료일') + '</span><b id="passExpires">' + esc(dateLabel(exp)) + '</b></div>' : '') +
+      '<p class="v-note" id="passNote">' + (canceled ? '해지 예약됨 — ' + esc(dateLabel(exp)) + '까지 이용할 수 있고 다음 결제는 없어요.' : (isAuto ? '매월 같은 날짜에 자동 결제돼요. 다음 결제일 전날까지 해지할 수 있어요.' : '1회 결제 · 이용 기간 동안 추가 결제 없이 이용할 수 있어요.')) + '</p>' +
+      '<div class="v-actions">' +
+        '<button type="button" class="btn line grow" id="myPassPlansBtn" data-act="go" data-href="#/plans">플랜 보기</button>' +
+        (canceled
+          ? '<button type="button" class="btn soft grow" id="myPassResumeBtn" data-act="plan-resume">해지 예약 취소</button>'
+          : '<button type="button" class="btn soft grow" id="myPassCancelBtn" data-act="plan-cancel-open">' + (isAuto ? '구독 해지(미리보기)' : '이용권 해지(미리보기)') + '</button>') +
+      '</div>' +
+    '</section>';
+  }
+
+  function viewMy() {
+    var st = S.settings;
+    var passed = passedCount(), learning = learningCount(), wc = wrongCount();
+    var today = todayCount();
+    var streak = streakDays();
+    var tpct = st.goal ? Math.min(100, Math.round(today / st.goal * 100)) : 0;
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    function segRate() {
+      return rateOptions().map(function (r) {
+        return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
+      }).join('');
+    }
+    function segGoal() {
+      return goalOptions().map(function (n) {
+        return '<button type="button" class="' + (st.goal === n ? 'on' : '') + '" data-act="set-goal" data-v="' + n + '">' + n + '</button>';
+      }).join('');
+    }
+    return '<div class="screen narrow">' +
+      topbar({ title: '내 학습', sub: '통계와 학습 설정' }) +
+      readinessCardHTML() +
+      reviewSummaryHTML() +
+      accountCardHTML() +
+      passCardHTML() +
+      '<div class="my-stats">' +
+        '<div class="mystat pass"><b>' + fmt(passed) + '</b><span>' + passStreakGoal() + '번 맞혀 패스</span></div>' +
+        '<div class="mystat study"><b>' + fmt(learning) + '</b><span>학습 중</span></div>' +
+        '<div class="mystat wrong"><b>' + fmt(wc) + '</b><span>오답노트</span></div>' +
+        '<div class="mystat total"><b>' + fmt(visibleTotal()) + '</b><span>전체 문항</span></div>' +
+      '</div>' +
+      '<div class="today-line"><span class="tl-text">오늘 ' + today + ' / ' + st.goal + '문제 · 🔥 ' + streak + '일 연속</span><div class="bar"><i style="width:' + tpct + '%"></i></div></div>' +
+      '<section class="section" id="myQuestions">' +
+        '<div class="section-head"><h2 class="section-title">내가 남긴 질문 <small>' + (S.questions.length ? S.questions.length + '개 · 답변 대기 ' + S.questions.filter(function (q) { return q.status === 'waiting'; }).length + '개' : '0개') + '</small></h2>' +
+          '<button type="button" class="section-link" data-act="go" data-href="#/guide">질문 방법 ›</button></div>' +
+        myQuestionsHTML() +
+      '</section>' +
+      '<section class="card set-card">' +
+        '<div class="set-row"><div class="set-label"><b>기본 아나운서 목소리</b><span>' + esc(fem.label) + ' · ' + esc(mal.label) + '</span></div>' +
+          '<div class="set-control"><div class="seg"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div></div></div>' +
+        '<div class="set-row"><div class="set-label"><b>기본 배속</b><span>문제·해설 음성에 바로 적용돼요</span></div>' +
+          '<div class="set-control"><div class="seg">' + segRate() + '</div></div></div>' +
+        '<div class="set-row"><div class="set-label"><b>하루 목표 문항 수</b><span>홈의 오늘 목표 링에 반영돼요</span></div>' +
+          '<div class="set-control"><div class="seg">' + segGoal() + '</div></div></div>' +
+        '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “오 / 엑스”로 답해요</span></div>' +
+          '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
+        '<div class="set-row" style="padding:0"><button type="button" class="set-link" data-act="go" data-href="#/guide">학습 안내 · 법령 기준 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
+      '</section>' +
+      '<section class="section" id="myPlan">' +
+        '<div class="section-head"><h2 class="section-title">플랜</h2>' +
+          '<button type="button" class="section-link" data-act="go" data-href="#/plans">플랜 보기 ›</button></div>' +
+        planStatusHTML() +
+      '</section>' +
+      '<button type="button" class="danger-btn" id="resetBtn" data-act="open-reset">학습 기록 초기화</button>' +
+      '<section class="section" id="myHelp">' +
+        '<div class="section-head"><h2 class="section-title">도움 & 의견</h2></div>' +
+        '<div class="help-row">' +
+          '<button type="button" class="help-btn" id="myAskBtn" data-act="open-ask-general"><span class="help-ico">🦉</span><span class="help-body"><b>부엉이에게 질문하기</b><span>질문·오류 제보</span></span></button>' +
+          '<button type="button" class="help-btn" id="myFeedbackBtn" data-act="go" data-href="#/feedback"><span class="help-ico">⭐</span><span class="help-body"><b>앱 평가하기</b><span>별점·의견 남기기</span></span></button>' +
+        '</div>' +
+        '<div class="legal-links" id="myLegalLinks">' +
+          '<button type="button" class="legal-link" data-act="go" data-href="#/legal/terms">이용약관</button>' +
+          '<button type="button" class="legal-link" data-act="go" data-href="#/legal/privacy">개인정보처리방침</button>' +
+          '<button type="button" class="legal-link" data-act="go" data-href="#/legal/refund">환불·청약철회</button>' +
+          '<button type="button" class="legal-link" data-act="go" data-href="#/legal/business">사업자 정보 · 출처</button>' +
+          (isMember() ? '<button type="button" class="legal-link danger" data-act="open-withdraw">회원 탈퇴</button>' : '') +
+        '</div>' +
+        '<div class="gate-link-row"><button type="button" class="gate-link" id="myWelcomeLink" data-act="go" data-href="#/welcome">🏠 대문·앱 소개 다시 보기</button></div>' +
+      '</section>' +
+      '<p class="fineprint">' + esc(S.meta.name) + ' · ' + S.meta.subjects.length + '과목 ' + fmt(visibleTotal()) + '문항 중 아나운서 음성 ' + fmt(S.meta.withAudio) + '문항 · 법령 기준일은 확인된 문항만 표시돼요.</p>' +
+    '</div>';
+  }
+
+  function accountCardHTML() {
+    if (isMember()) {
+      var a = S.auth;
+      var pv = a.provider === 'demo' ? '데모 체험 계정' : a.provider === 'email' ? '이메일 계정' : '간편 로그인';
+      return '<div class="acct-card member" id="myAccount">' +
+        '<div class="acct-avatar">🦉</div>' +
+        '<div class="acct-info"><b>' + esc(a.email || '회원') + '</b><span>로그인됨 · ' + pv + '</span></div>' +
+        '<div class="acct-actions">' +
+          '<button type="button" class="btn sm line" id="logoutBtn" data-act="auth-logout">로그아웃</button>' +
+          '<button type="button" class="btn sm coral" id="withdrawBtn" data-act="open-withdraw">회원 탈퇴</button>' +
+        '</div>' +
+      '</div>';
+    }
+    return '<div class="acct-card guest" id="myAccount">' +
+      '<div class="acct-avatar">🙂</div>' +
+      '<div class="acct-info"><b>비회원으로 학습 중이에요</b><span>로그인하면 계정에 이용권을 보관할 수 있어요</span></div>' +
+      '<button type="button" class="btn sm navy acct-login" id="myLoginBtn" data-act="go" data-href="#/auth">로그인 · 회원가입</button>' +
+    '</div>';
+  }
+
+  function viewPlans() {
+    var pw = paywallCfg();
+    var plans = pw.plans || [];
+    var curId = hasPlan() ? S.settings.plan : '';
+    var curPl = curId ? planOf(curId) : null;
+    var canceled = !!S.settings.planCanceled;
+    var exp = S.settings.planExpiresAt ? dateLabel(S.settings.planExpiresAt) : '';
+    var rows = plans.map(function (p, i) {
+      var current = curId === p.id;
+      var rec = p.badge === '추천' && !current;
+      return '<div class="card plan-card' + (current ? ' current' : rec ? ' recommended' : '') + '" data-plan="' + esc(p.id) + '">' +
+        '<div class="plan-top"><span class="plan-name">' + esc(p.name) + '</span>' +
+        (p.badge ? '<span class="plan-badge">' + esc(p.badge) + '</span>' : '') +
+        '<span class="plan-price">' + esc(p.price) + '<small>' + esc(p.period) + '</small></span></div>' +
+        '<div class="plan-note">' + esc(p.note) + '</div>' +
+        '<button type="button" class="btn ' + (current ? 'soft' : rec ? 'gold' : 'navy') + ' plan-btn" data-act="plan-pick" data-v="' + esc(p.id) + '"' + (current ? ' disabled' : '') + '>' + (current ? '이용 중' : (curId ? '이 플랜으로 변경' : '이 플랜 선택')) + '</button>' +
+      '</div>';
+    }).join('');
+    var statusLine;
+    if (curId) {
+      var isAuto = !!(curPl && curPl.autoRenew);
+      statusLine = '<div class="plan-status" id="plansStatus"><span class="ps-dot"></span><div><b>' + esc(curPl ? curPl.name : curId) + ' 이용 중</b> <span>· 무제한 학습' +
+        (exp ? ' · ' + (isAuto ? '다음 결제일 ' : '만료일 ') + esc(exp) : '') + (canceled ? ' · 해지 예약' : '') + '</span></div></div>' +
+        '<div class="plan-current-actions">' +
+          (canceled
+            ? '<span class="badge plain">해지 예약됨 · ' + esc(exp) + '까지 이용</span>' + '<button type="button" class="btn line sm" id="plansResumeBtn" data-act="plan-resume">해지 예약 취소</button>'
+            : '<button type="button" class="btn line sm" id="plansCancelBtn" data-act="plan-cancel-open">' + (isAuto ? '구독 해지(미리보기)' : '이용권 해지(미리보기)') + '</button>') +
+        '</div>' +
+        '<p class="fineprint" id="plansStoreNote">실제 출시 후에는 Google Play/App Store 구독 관리에서도 해지할 수 있어요. 지금은 미리보기라 결제·환불이 일어나지 않아요.</p>';
+    } else if (!paywallEnabled()) {
+      var ex2 = planExpired() ? ' · 이전 이용 기간이 ' + dateLabel(S.settings.planExpiresAt) + '에 끝났어요' : '';
+      statusLine = '<div class="plan-status free" id="plansStatus"><span class="ps-dot"></span><div><b>출시 전 무료 이용 기간</b> <span>· 모든 문항을 자유롭게 풀 수 있어요' + esc(ex2) + '</span></div></div>';
+    } else {
+      var ex3 = planExpired() ? ' · 이전 이용 기간이 ' + dateLabel(S.settings.planExpiresAt) + '에 끝났어요' : '';
+      statusLine = '<div class="plan-status free" id="plansStatus"><span class="ps-dot"></span><div><b>매일 무료 ' + paywallLimit() + '문제</b> <span>· 오늘 ' + todayCount() + ' / ' + paywallLimit() + ' · 자정(00:00)에 다시 열려요' + esc(ex3) + '</span></div></div>';
+    }
+    var planNote = demoMode()
+      ? ('🧪 신규 고객 체험 모드 — 실제 출시와 같은 유료화가 켜져 있어요. 매일 무료 ' + paywallLimit() + '문제를 다 풀면 플랜을 골라 ' + fmt(S.meta.total) + '문항을 마음껏 풀 수 있어요. 모의 결제는 실제 결제·청구가 일어나지 않아요.')
+      : ((pw.note || '') + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : ''));
+    return '<div class="screen narrow">' +
+      topbar({ title: '플랜 안내', sub: esc(pw.headline || (S.meta.name + ' 학습 플랜')) }) +
+      statusLine +
+      '<div class="plan-list">' + rows + '</div>' +
+      '<p class="fineprint">' + esc(planNote) + '</p>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 맛보기 체험 (매일 무료 5문제 · 날짜별 시드)
+  function viewTrialEmpty() {
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: '맛보기 체험', sub: '체험 문항 준비 중' }) +
+      '<section class="card data-empty" id="trialEmpty">' +
+        '<div class="de-ico">🦉</div>' +
+        '<h2>맛보기 체험 문항을 준비 중이에요</h2>' +
+        '<p>' + esc((S.meta && S.meta.dataNote) || '문항 데이터를 연결하면 맛보기 체험이 열려요.') + '</p>' +
+        '<div class="de-actions"><button type="button" class="btn navy" data-act="go" data-href="#/">홈으로</button></div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  function viewTrialFinish(s) {
+    var attempted = s.stats.correct + s.stats.wrong;
+    var rate = attempted ? Math.round(s.stats.correct / attempted * 100) : 0;
+    var items = s.trialItems || [];
+    var qtLabel = function (qt) { return qt === 'ox' ? 'O/X' : qt === 'calc' ? '계산' : '단답'; };
+    var rows = items.map(function (it, i) {
+      return '<li class="tf-item"><span class="tf-no">' + (i + 1) + '</span><span class="tf-body"><b>' + esc(it.subject) + ' · ' + esc(it.unit) + '</b><span>' + esc(qtLabel(it.qt)) + '</span></span></li>';
+    }).join('');
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: '맛보기 체험', sub: '오늘의 무료 5문제 완료' }) +
+      '<section class="card finish trial-finish" id="trialFinish">' +
+        '<div class="finish-badge">🎉</div>' +
+        '<h2>맛보기 체험 완료!</h2>' +
+        '<p>' + esc(S.meta.name) + ' 핵심 ' + fmt(attempted) + '문제를 풀었어요</p>' +
+        '<div class="finish-stats">' +
+          '<div class="stat-tile emerald"><b>' + fmt(s.stats.correct) + '</b><span>정답</span></div>' +
+          '<div class="stat-tile coral"><b>' + fmt(s.stats.wrong) + '</b><span>오답</span></div>' +
+          '<div class="stat-tile"><b>' + rate + '%</b><span>정답률</span></div>' +
+        '</div>' +
+        (rows ? '<ul class="tf-list">' + rows + '</ul>' : '') +
+        '<div class="trial-lock-note" id="trialLockNote">오늘의 무료 5문제를 완료했어요! 내일 자정에 새 5문제가 열립니다.</div>' +
+        '<div class="finish-actions">' +
+          '<button type="button" class="btn gold wide" id="trialPlansBtn" data-act="go" data-href="#/plans">전체 문항 시작하기 · 플랜 보기 →</button>' +
+          '<button type="button" class="btn line wide" id="trialMoreBtn" data-act="go" data-href="#/">계속 둘러보기</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  function viewTrialLocked() {
+    var t = trialState();
+    var n = (t.ids || []).length || 5;
+    var sc = Math.max(0, Math.min(n, Number(t.score) || 0));
+    var rate = n ? Math.round(sc / n * 100) : 0;
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: '맛보기 체험', sub: '오늘 맛보기 완료' }) +
+      '<section class="card finish trial-finish" id="trialLocked">' +
+        '<div class="finish-badge">✅</div>' +
+        '<h2>오늘 맛보기 완료!</h2>' +
+        '<p>' + esc(S.meta.name) + ' · 오늘의 무료 맛보기 ' + n + '문제</p>' +
+        '<div class="finish-stats">' +
+          '<div class="stat-tile emerald"><b>' + fmt(sc) + '</b><span>정답</span></div>' +
+          '<div class="stat-tile coral"><b>' + fmt(n - sc) + '</b><span>오답</span></div>' +
+          '<div class="stat-tile"><b>' + rate + '%</b><span>정답률</span></div>' +
+        '</div>' +
+        '<div class="trial-lock-note" id="trialLockNote">오늘의 무료 5문제를 완료했어요! 내일 자정에 새 5문제가 열립니다.</div>' +
+        '<div class="finish-actions">' +
+          '<button type="button" class="btn gold wide" id="trialPlansBtn" data-act="go" data-href="#/plans">전체 문항 시작하기 · 플랜 보기 →</button>' +
+          '<button type="button" class="btn line wide" id="trialMoreBtn" data-act="go" data-href="#/">계속 둘러보기</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  function viewTrialRoute(token) {
+    var s = S.session;
+    if (s && s.mode === 'trial') {
+      if (s.finished) return Promise.resolve(s.trialItems && s.trialItems.length ? viewTrialFinish(s) : viewTrialEmpty());
+      if (s.queue.length) return Promise.resolve(viewStudy(s));
+    }
+    if (trialDoneToday()) return Promise.resolve(viewTrialLocked());
+    return prepareStudy(S.route, token).then(function (x) { return x ? viewStudy(x) : null; });
+  }
+
+  // 망각곡선 복습 라우트(#/review) — 복습 큐 세션을 유지하고, 다 풀면 복습 완료 화면을 보여 준다
+  function viewReviewRoute(token) {
+    var s = S.session;
+    if (s && s.mode === 'review') {
+      if (s.finished) return Promise.resolve(viewFinish(s));
+      if (s.queue.length) return Promise.resolve(viewStudy(s));
+      if (s.total === 0) return Promise.resolve(s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty());
+    }
+    return prepareStudy(S.route, token).then(function (x) {
+      if (!x) return null;
+      if (x.mode === 'review' && x.total === 0) return x.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
+      return viewStudy(x);
+    });
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 로그인 / 회원가입 (#/auth)
+  function resetAuthUi() {
+    S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null };
+  }
+  function viewAuth() {
+    var u = S.authUi;
+    var mem = isMember();
+    var top = topbar({ title: '로그인 · 회원가입', sub: '계정에 학습과 이용권을 보관해요' });
+    // U5: 로그인 중이면 가입/로그인 폼을 숨기고 계정 카드만 보여 준다
+    if (mem) {
+      return '<div class="screen narrow">' + top +
+        '<div class="card acct-card member" id="authSigned">' +
+          '<div class="acct-avatar">🦉</div><div class="acct-info"><b>' + esc(S.auth.email || '회원') + '</b><span>이미 로그인돼 있어요 · 아래 버튼으로 로그아웃할 수 있어요</span></div>' +
+          '<button type="button" class="btn sm line" id="authLogoutBtn" data-act="auth-logout">로그아웃</button></div>' +
+        '<div class="cta-row"><button type="button" class="btn navy wide" data-act="go" data-href="#/my">내 학습으로 가기</button></div>' +
+        '<p class="fineprint">다른 계정으로 로그인하려면 먼저 로그아웃해 주세요. 로그인 상태는 이 기기에만 저장돼요.</p>' +
+      '</div>';
+    }
+    var tab = u.tab === 'signup' ? 'signup' : 'login';
+    var tabs = '<div class="seg auth-tabs" role="tablist">' +
+      '<button type="button" class="' + (tab === 'login' ? 'on' : '') + '" data-act="auth-tab" data-v="login" role="tab" aria-selected="' + (tab === 'login' ? 'true' : 'false') + '">로그인</button>' +
+      '<button type="button" class="' + (tab === 'signup' ? 'on' : '') + '" data-act="auth-tab" data-v="signup" role="tab" aria-selected="' + (tab === 'signup' ? 'true' : 'false') + '">회원가입</button>' +
+      '</div>';
+    var errField = u.errField || '';
+    var errHtml = u.err ? '<div class="af-err" id="authErr" role="alert" aria-live="assertive">' + esc(u.err) + '</div>' : '';
+    var desc = errHtml ? ' aria-describedby="authErr"' : '';
+    var emailInput = '<label class="af-label" for="authEmail">이메일</label>' +
+      '<input id="authEmail" class="af-input" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" data-allow-select value="' + esc(u.email || '') + '"' + (errField === 'email' ? ' aria-invalid="true"' : '') + desc + ' required>';
+    var pwInput = '<label class="af-label" for="authPw">비밀번호</label>' +
+      '<input id="authPw" class="af-input" type="password" autocomplete="' + (tab === 'login' ? 'current-password' : 'new-password') + '" placeholder="비밀번호(4자 이상)" data-allow-select value="' + esc(u.pw || '') + '"' + (errField === 'pw' ? ' aria-invalid="true"' : '') + desc + ' required>';
+    var demoNote = '<p class="auth-note">지금은 체험용 데모예요 — 실제 서버 인증은 출시 때 연결돼요. 입력한 이메일·비밀번호는 서버로 보내지 않고 이 기기에 로그인 상태만 저장해요.</p>';
+    var form;
+    if (tab === 'login') {
+      form = '<div class="auth-card card">' + emailInput + pwInput + errHtml +
+        '<button type="button" class="btn navy wide" id="authLoginBtn" data-act="auth-login">로그인</button>' + demoNote +
+      '</div>';
+    } else {
+      var agree = !!u.agreeTerms;
+      form = '<div class="auth-card card">' + emailInput + pwInput +
+        '<div class="agree-box">' +
+          '<label class="agree-row" for="authAgreeTerms"><input type="checkbox" id="authAgreeTerms" data-chk="agreeTerms"' + (agree ? ' checked' : '') + (errField === 'terms' ? ' aria-invalid="true"' : '') + '><span><b>[필수]</b> 이용약관 및 개인정보처리방침에 동의합니다</span></label>' +
+          '<div class="agree-links"><button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관 보기</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/privacy">개인정보처리방침 보기</button></div>' +
+          '<label class="agree-row" for="authAgreeMarketing"><input type="checkbox" id="authAgreeMarketing" data-chk="marketing"' + (u.marketing ? ' checked' : '') + '><span><b>[선택]</b> 이벤트·혜택 등 마케팅 정보 수신에 동의합니다</span></label>' +
+        '</div>' +
+        errHtml +
+        '<button type="button" class="btn navy wide" id="authSignupBtn" data-act="auth-signup">회원가입</button>' + demoNote +
+      '</div>';
+    }
+    var social = '<div class="card social-box">' +
+      '<div class="social-title">간편 로그인</div>' +
+      '<div class="social-row">' +
+        '<button type="button" class="social-btn kakao" id="socialKakao" data-act="auth-social" data-v="kakao">카카오로 시작하기</button>' +
+        '<button type="button" class="social-btn naver" id="socialNaver" data-act="auth-social" data-v="naver">네이버로 시작하기</button>' +
+        '<button type="button" class="social-btn google" id="socialGoogle" data-act="auth-social" data-v="google">구글로 시작하기</button>' +
+        '<button type="button" class="social-btn apple" id="socialApple" data-act="auth-social" data-v="apple">애플로 시작하기</button>' +
+      '</div>' +
+      '<button type="button" class="btn soft wide" id="authDemoBtn" data-act="auth-demo">데모 체험 로그인</button>' +
+      '<p class="auth-note">카카오·네이버·구글·애플 간편 로그인은 출시 시 실제 계정 연동 예정이에요. 지금은 데모 체험 로그인으로 미리 볼 수 있어요.</p>' +
+    '</div>';
+    return '<div class="screen narrow">' + top +
+      tabs + form + social +
+      '<div class="cta-row"><button type="button" class="btn line wide" id="authGuestBtn" data-act="auth-guest">비회원으로 계속 학습하기</button></div>' +
+      '<p class="fineprint">회원가입은 선택이에요. 비회원으로도 매일 무료 5문제를 똑같이 풀 수 있어요. <button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관</button> · <button type="button" class="linkbtn" data-act="go" data-href="#/legal/privacy">개인정보처리방침</button></p>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 결제 확인 (#/checkout)
+  function checkoutState(planId) {
+    var pl = planOf(planId);
+    if (!pl) return null;
+    if (!S.checkout || S.checkout.planId !== planId) {
+      S.checkout = { planId: planId, method: 'store', agreeWithdraw: false, agreeOrder: false, agreeChange: false };
+    }
+    return S.checkout;
+  }
+
+  function nextMonthLabel() {
+    try {
+      return dateLabel(planExpiryFor('monthly'));
+    } catch (e) { return '결제일로부터 1개월 뒤'; }
+  }
+
+  function viewCheckout(planId) {
+    var plans = paywallCfg().plans || [];
+    if (!planId && plans.length) planId = plans[0].id;
+    var pl = planOf(planId);
+    if (!pl) {
+      return '<div class="screen narrow">' + topbar({ title: '결제 확인', sub: '플랜을 찾을 수 없어요' }) +
+        '<section class="card data-empty"><div class="de-ico">🦉</div><h2>선택한 플랜을 찾을 수 없어요</h2><p>플랜 화면에서 다시 골라 주세요.</p>' +
+        '<div class="de-actions"><button type="button" class="btn navy" data-act="go" data-href="#/plans">플랜 보기</button></div></section></div>';
+    }
+    var ck = checkoutState(pl.id);
+    var pw = paywallCfg();
+    var isAuto = !!pl.autoRenew;
+    var curId = hasPlan() ? S.settings.plan : '';
+    var curPl = curId ? planOf(curId) : null;
+    var curName = curPl ? curPl.name : curId;
+    var curExp = S.settings.planExpiresAt ? dateLabel(S.settings.planExpiresAt) : '';
+    var samePlan = !!curId && curId === pl.id;
+    var changing = !!curId && curId !== pl.id;
+    var methods = [
+      { id: 'store', title: '스토어 인앱결제', sub: 'Google Play · App Store · 출시 예정' },
+      { id: 'card', title: '카드 · 간편결제(PG)', sub: 'PG 연동 예정' },
+    ];
+    var methodHtml = methods.map(function (m) {
+      var on = ck.method === m.id;
+      return '<button type="button" class="pm-opt' + (on ? ' on' : '') + '" id="pm_' + m.id + '" data-act="pay-method" data-v="' + m.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="pm-radio" aria-hidden="true"></span><span class="pm-body"><b>' + esc(m.title) + '</b><small>' + esc(m.sub) + '</small></span>' +
+        (on ? '<span class="pm-on">선택</span>' : '') + '</button>';
+    }).join('');
+    var renewalHtml;
+    if (isAuto) {
+      renewalHtml = '<div class="renew-box" id="renewBox">' +
+        '<b>🔁 자동갱신 상품이에요</b>' +
+        '<p>다음 결제일: <b>' + esc(nextMonthLabel()) + '</b> (' + esc(pl.price) + ', 부가세 포함)에 같은 금액이 자동 결제돼요.</p>' +
+        '<p>' + esc(pl.renewalNote || '해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [설정 → 결제 · 이용권]에서 다음 결제일 전날까지 해지할 수 있어요. 해지하면 이미 결제한 기간이 끝날 때까지 이용할 수 있어요.') + '</p>' +
+      '</div>';
+    } else {
+      renewalHtml = '<div class="renew-box off" id="renewBox"><b>1회 결제 · 자동갱신 아님</b><p>한 번 결제하면 이용 기간 동안 추가 결제 없이 이용할 수 있어요.</p></div>';
+    }
+    var discRows = '';
+    if (pl.listPrice && pl.listPrice !== pl.price) {
+      discRows += '<div class="order-row"><span>정가</span><b class="strike">' + esc(pl.listPrice) + '</b></div>';
+      if (pl.discount) discRows += '<div class="order-row"><span>할인</span><b class="disc">' + esc(pl.discount) + '</b></div>';
+    } else if (pl.discount && String(pl.discount).indexOf('할인 없음') !== 0) {
+      discRows += '<div class="order-row"><span>가격 안내</span><b class="disc">' + esc(pl.discount) + '</b></div>';
+    }
+    var changeHtml = '';
+    if (samePlan) {
+      changeHtml += '<div class="warn-box" id="planChangeWarn"><b>이미 이 플랜을 이용 중이에요</b><span>' + esc(curName) + (curExp ? ' · ' + esc(curExp) + '까지' : '') + '. 다른 플랜은 [플랜 보기]에서 골라 주세요.</span></div>';
+    } else if (changing) {
+      changeHtml += '<div class="warn-box" id="planChangeWarn"><b>플랜 변경 확인이 필요해요</b><span>지금 <b>' + esc(curName) + '</b>' + (curExp ? '(' + esc(curExp) + '까지)' : '') + ' 이용 중이에요. 이 플랜으로 바꾸면 남은 기간은 새 플랜의 이용 기간으로 대체돼요.</span></div>';
+    }
+    var agreeChangeHtml = changing
+      ? '<label class="agree-row" for="chkChange"><input type="checkbox" id="chkChange" data-chk="agreeChange"' + (ck.agreeChange ? ' checked' : '') + '><span><b>[필수]</b> 이용 중인 플랜이 새 플랜으로 변경되는 점을 확인했어요</span></label>'
+      : '';
+    var payDisabled = !(ck.agreeWithdraw && ck.agreeOrder) || samePlan || (changing && !ck.agreeChange);
+    var acctLine = isMember()
+      ? '<div class="ck-acct member" id="checkoutAcct"><span>🦉 <b>' + esc(S.auth.email || '회원') + '</b> 계정으로 결제합니다</span></div>'
+      : '<div class="ck-acct guest" id="checkoutAcct"><span>비회원으로 결제합니다 — 로그인·회원가입하면 이용권을 계정에 보관할 수 있어요</span><button type="button" class="linkbtn" id="checkoutAuthLink" data-act="go" data-href="#/auth">로그인 · 회원가입</button></div>';
+    return '<div class="screen narrow">' +
+      topbar({ title: '결제 확인', sub: '결제 전 주문 내용을 확인해 주세요' }) +
+      '<div class="preview-banner" id="previewBanner"><b>' + (demoMode() ? '🧪 모의 결제 · 체험 모드' : '🔒 안전 미리보기') + '</b><span>' + (demoMode()
+        ? '실제 결제는 일어나지 않아요. 결제 버튼을 누르면 이 기기에서 바로 ' + fmt(S.meta.total) + '문항 잠금이 풀려요.'
+        : '지금은 실제 결제가 일어나지 않아요. 결제 버튼을 누르면 이 기기에서 테스트용으로 이용권만 해제돼요.') + '</span></div>' +
+      acctLine + changeHtml +
+      '<section class="card order-card" id="orderCard">' +
+        '<div class="order-head"><span class="badge navy">' + esc(S.meta.name) + '</span><span class="order-plan">' + esc(pl.name) + '</span></div>' +
+        '<div class="order-row"><span>상품명</span><b>' + esc(S.meta.name) + ' ' + esc(pl.name) + '</b></div>' +
+        '<div class="order-row"><span>이용 기간</span><b>' + esc(pl.duration || pl.period || '') + '</b></div>' +
+        discRows +
+        '<div class="order-row total"><span>총 결제 금액 <small>(부가세 포함)</small></span><b id="orderTotal">' + esc(pl.price) + '</b></div>' +
+        '<p class="order-sub">' + esc(pl.note || '') + '</p>' +
+      '</section>' +
+      renewalHtml +
+      '<section class="card pay-card">' +
+        '<div class="pay-title">결제 수단</div>' +
+        '<div class="pm-list" role="group" aria-label="결제 수단">' + methodHtml + '</div>' +
+        '<p class="auth-note">실제 결제는 출시 후 스토어 인앱결제 또는 PG 연동으로 활성화돼요 — 지금은 결제 수단 선택만 미리 볼 수 있어요.</p>' +
+      '</section>' +
+      '<section class="card agree-card" id="agreeCard">' +
+        '<div class="pay-title">결제 전 확인 · 동의</div>' +
+        agreeChangeHtml +
+        '<label class="agree-row" for="chkWithdraw"><input type="checkbox" id="chkWithdraw" data-chk="agreeWithdraw"' + (ck.agreeWithdraw ? ' checked' : '') + '><span><b>[필수]</b> 디지털 콘텐츠 제공 개시(열람·음성 재생) 시 청약철회(환불)가 제한될 수 있음을 확인함 <small>「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호</small></span></label>' +
+        '<label class="agree-row" for="chkOrder"><input type="checkbox" id="chkOrder" data-chk="agreeOrder"' + (ck.agreeOrder ? ' checked' : '') + '><span><b>[필수]</b> 주문 내용·결제 조건·이용약관·환불 정책을 확인하고 결제에 동의함</span></label>' +
+        '<div class="agree-links"><button type="button" class="linkbtn" data-act="go" data-href="#/legal/terms">이용약관</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/refund">환불·청약철회 정책</button><button type="button" class="linkbtn" data-act="go" data-href="#/legal/business">사업자 정보</button></div>' +
+      '</section>' +
+      '<div class="cta-row">' +
+        '<button type="button" class="btn gold wide" id="payBtn" data-act="pay-confirm"' + (payDisabled ? ' disabled' : '') + '>' + (demoMode() ? '모의 결제' : '결제하기(미리보기)') + ' · ' + esc(pl.price) + '</button>' +
+      '</div>' +
+      '<p class="fineprint">' + (demoMode()
+        ? '모의 결제는 체험용이라 실제 결제·청구가 일어나지 않아요. 결제를 완료하면 모든 과목·문항의 잠금이 즉시 풀리고 #/my · #/settings에 이용권과 해지 버튼이 나타나요.'
+        : '결제 버튼은 테스트용 해제(미리보기)로 동작해요 — 실제 결제·청구는 일어나지 않아요.' + (pw.pricingStatus ? ' 가격·할인은 ' + esc(pw.pricingStatus) + '이에요.' : '')) + '</p>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 법적 고지 (#/legal)
+  var LEGAL_TABS = [
+    { id: 'terms', label: '이용약관' },
+    { id: 'privacy', label: '개인정보처리방침' },
+    { id: 'refund', label: '환불·청약철회' },
+    { id: 'business', label: '사업자 정보 · 출처' }
+  ];
+
+  function legalFacts() {
+    var L = legalCfg();
+    return {
+      operator: lv(L.operatorName), ceo: lv(L.ceoName), biz: lv(L.businessRegNo), mail: lv(L.mailOrderRegNo),
+      addr: lv(L.address), email: lv(L.supportEmail), phone: lv(L.supportPhone), officer: lv(L.privacyOfficer),
+      eff: lv(L.effectiveDate), org: lv(L.sourceOrg), notice: lv(L.sourceNotice)
+    };
+  }
+
+  function legalContactHtml(L) {
+    return '<div class="legal-contact">' +
+      '<div><span>상호</span><b>' + esc(L.operator) + '</b></div>' +
+      '<div><span>대표자</span><b>' + esc(L.ceo) + '</b></div>' +
+      '<div><span>사업자등록번호</span><b>' + esc(L.biz) + '</b></div>' +
+      '<div><span>통신판매업 신고번호</span><b>' + esc(L.mail) + '</b></div>' +
+      '<div><span>사업장 주소</span><b>' + esc(L.addr) + '</b></div>' +
+      '<div><span>고객센터 이메일</span><b>' + esc(L.email) + '</b></div>' +
+      '<div><span>고객센터 전화</span><b>' + esc(L.phone) + '</b></div>' +
+      '<div><span>개인정보보호책임자</span><b>' + esc(L.officer) + '</b></div>' +
+    '</div>';
+  }
+
+  function legalTermsHtml(L, name) {
+    return '<section class="card legal-card" id="legalTerms">' +
+      '<h2>이용약관</h2><p class="legal-lead">시행일: ' + esc(L.eff) + ' · 버전 1.0</p>' +
+      '<h3>제1조 (목적)</h3><p>이 약관은 ' + esc(L.operator) + '(이하 "운영자")이 제공하는 모바일 애플리케이션 ' + name + '(이하 "서비스")의 이용과 관련하여 운영자와 이용자 간의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>' +
+      '<h3>제2조 (정의)</h3><ul>' +
+        '<li>"서비스"란 운영자가 제공하는 ' + name + ' 문제, 3단 해설, 아나운서 음성 해설, 계산·단답 문제 풀이, 오답노트, 학습 진도 관리 등의 기능을 제공하는 앱 및 관련 웹 서비스를 말합니다.</li>' +
+        '<li>"이용자"란 이 약관에 따라 서비스를 이용하는 사람을 말합니다. 회원가입 없이 비회원으로도 학습할 수 있습니다.</li>' +
+        '<li>"이용권"이란 운영자가 유료로 제공하는 학습 상품을 말하며, 유효기간 동안 해당 범위의 문항과 기능을 이용할 수 있는 권리입니다.</li></ul>' +
+      '<h3>제3조 (약관의 게시와 개정)</h3><ul>' +
+        '<li>운영자는 이 약관을 앱 내 [법적 고지] 화면에 게시합니다.</li>' +
+        '<li>운영자는 관련 법령을 위반하지 않는 범위에서 이 약관을 개정할 수 있습니다.</li>' +
+        '<li>약관을 개정할 경우 적용일자 및 개정 사유를 명시하여 적용일자 7일 전부터 게시합니다. 다만 이용자에게 불리한 변경은 30일 전에 알립니다.</li>' +
+        '<li>이용자가 개정 약관의 적용일 이후에도 서비스를 계속 이용하는 경우 개정 약관에 동의한 것으로 봅니다.</li></ul>' +
+      '<h3>제4조 (이용계약의 성립)</h3><ul>' +
+        '<li>서비스는 별도의 회원가입 절차 없이 설치 즉시 비회원으로 이용할 수 있습니다. 회원가입은 선택 사항입니다.</li>' +
+        '<li>유료 이용권의 이용계약은 이용자가 결제 확인 화면에서 상품·가격·이용 기간·청약철회 제한을 확인하고 대금을 지급하면 성립합니다.</li>' +
+        '<li>만 14세 미만 아동은 유료 이용권을 구매할 수 없으며, 미성년자가 결제하는 경우 법정대리인의 동의가 필요합니다.</li></ul>' +
+      '<h3>제5조 (서비스의 내용)</h3><ul>' +
+        '<li>문제은행: 핵심 기출문제를 OX·계산·단답 형식으로 재구성한 문항</li>' +
+        '<li>아나운서 음성 해설: 여성·남성 아나운서 목소리로 문제와 해설을 읽어 주는 기능</li>' +
+        '<li>3단 해설, 계산·단답 문제 풀이, 오답노트와 오답 집중 다시 풀기</li>' +
+        '<li>학습 진도 관리, 매일 무료 맛보기 5문제, 음성 답하기(선택·지원 기기), 화면 켜짐 유지(지원 기기)</li></ul>' +
+      '<h3>제6조 (결제)</h3><ul>' +
+        '<li>유료 이용권의 결제는 Google Play(Android) 또는 Apple App Store(iOS)의 인앱결제 또는 운영자가 지정한 결제 수단으로 이루어집니다. 결제 수단 정보(카드번호 등)는 결제 사업자가 처리하며 운영자는 이를 수집·보관하지 않습니다.</li>' +
+        '<li>가격은 부가가치세를 포함한 금액으로 표시합니다.</li>' +
+        '<li>월 구독 등 자동갱신 상품은 결제 확인 화면에 다음 결제일과 해지 방법(스토어 구독 관리 또는 앱 내 [설정 → 결제 · 이용권] 해지)을 안내합니다.</li>' +
+        '<li>결제 오류·중복 결제의 경우 스토어 고객센터 또는 운영자 문의처로 연락해 주시면 확인 후 환불 등 필요한 조치를 합니다.</li></ul>' +
+      '<h3>제7조 (청약철회 및 환불)</h3><ul>' +
+        '<li>이용자는 관련 법령과 각 스토어의 환불 정책에 따라 청약철회 또는 환불을 요청할 수 있습니다. 자세한 기준은 [환불·청약철회] 탭에서 확인할 수 있습니다.</li>' +
+        '<li>디지털 콘텐츠의 특성상 이용권을 구매한 뒤 콘텐츠의 이용을 개시한 경우에는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항에 따라 청약철회가 제한될 수 있습니다. 운영자는 결제 전에 이 사실을 고지하고 이용자의 동의를 받습니다.</li>' +
+        '<li>운영자의 귀책 사유로 서비스가 제공되지 않거나 이용권을 전혀 사용하지 못한 경우 전액 환불을 요청할 수 있습니다.</li></ul>' +
+      '<h3>제8조 (이용자의 의무)</h3><ul>' +
+        '<li>이용자는 서비스 또는 콘텐츠를 무단으로 복제·녹음·저장·배포·판매·대여하거나 2차적 저작물로 이용하는 행위, 자동화 수단(크롤러·스크립트 등)으로 문항·해설·음성을 대량 수집하거나 과도한 부하를 주는 행위, 결제 없이 유료 기능을 우회하거나 타인의 결제 정보를 도용하는 행위, 법령 또는 공서양속에 반하는 행위를 하여서는 안 됩니다.</li>' +
+        '<li>이용자는 자신의 기기와 결제 계정을 안전하게 관리할 책임이 있습니다.</li></ul>' +
+      '<h3>제9조 (서비스의 변경·중단)</h3><ul>' +
+        '<li>운영자는 서비스의 내용·기능을 개선하기 위해 변경할 수 있으며, 중요한 변경은 사전에 안내합니다.</li>' +
+        '<li>시스템 점검, 호스팅·통신 장애, 천재지변, 법령·정책 변경 등 불가항력의 경우 서비스의 전부 또는 일부를 일시 중단할 수 있습니다.</li>' +
+        '<li>서비스의 영구 종료 시에는 최소 30일 전에 안내하고, 이용 중인 유료 이용권에 대해서는 잔여 기간에 비례하여 환불합니다.</li></ul>' +
+      '<h3>제10조 (지적재산권 및 콘텐츠 출처)</h3><ul>' +
+        '<li>서비스와 콘텐츠에 관한 저작권·상표권 등 일체의 지식재산권은 운영자 또는 정당한 권리자에게 귀속됩니다. 개인적인 학습 목적의 이용은 허용됩니다.</li>' +
+        '<li>기출문제는 공개 기출을 참고해 OX·계산·단답 형식으로 재구성했으며, 문항별로 출처와 기준을 표시합니다. 공공저작물(공공누리 제1유형 등)을 사용한 부분은 그 출처와 이용 조건을 표시합니다.</li>' +
+        '<li>권리 침해가 있다고 판단되는 경우 고객센터 이메일로 연락해 주시면 확인 후 지체 없이 조치합니다.</li></ul>' +
+      '<h3>제11조 (정확성·면책)</h3><ul>' +
+        '<li>서비스는 시험 학습을 돕기 위한 보조 자료이며, 합격을 보장하지 않습니다.</li>' +
+        '<li>운영자는 문제·정답·해설이 관계 법령과 공개 기출에 맞도록 최신 법령을 반영하고 점검하지만, 법령 개정·판례 변경·원문 표기 차이 등으로 오류가 있을 수 있습니다. 이용자는 학습 시 최신 법령과 공식 교재를 함께 확인해야 합니다.</li>' +
+        '<li>오류를 발견한 경우 고객센터 이메일로 알려 주시면 확인 후 정정하며, 정정 내용은 앱 업데이트 또는 공지로 안내합니다.</li>' +
+        '<li>운영자는 천재지변, 이용자의 기기·통신 환경, 제3자 호스팅·스토어 장애 등 운영자의 귀책 사유가 없는 사유로 발생한 손해에 대해 책임을 지지 않습니다. 다만 관련 법령에 따른 책임은 제한하지 않습니다.</li></ul>' +
+      '<h3>제12조 (회원 탈퇴·학습 데이터 삭제)</h3><ul>' +
+        '<li>회원은 앱의 [내 학습 → 회원 탈퇴] 또는 [법적 고지 → 회원 탈퇴]에서 언제든지 탈퇴할 수 있습니다. 탈퇴 시 로컬 계정 정보와 선택 동의·질문 기록 등 이 기기에 저장된 데이터가 삭제됩니다.</li>' +
+        '<li>비회원 이용자는 [내 학습 → 학습 기록 초기화]로 학습 기록을 삭제할 수 있으며, 앱을 삭제하면 기기 내 모든 데이터가 삭제됩니다.</li></ul>' +
+      '<h3>제13조 (분쟁 해결 및 준거법)</h3><ul>' +
+        '<li>이 약관은 대한민국 법률에 따라 해석·적용됩니다.</li>' +
+        '<li>서비스 이용과 관련한 분쟁은 상호 협의로 해결하며, 협의가 이루어지지 않으면 민사소송법이 정하는 관할 법원에 제소합니다.</li>' +
+        '<li>운영자는 이용자의 의견·불만을 접수하여 처리하며, 소비자분쟁해결기준 등 관련 기준을 따릅니다.</li></ul>' +
+      '<h3>제14조 (문의처)</h3>' + legalContactHtml(L) +
+      '<p class="legal-lead">부칙 — 이 약관은 ' + esc(L.eff) + '부터 시행합니다.</p>' +
+    '</section>';
+  }
+
+  function legalPrivacyHtml(L, name) {
+    return '<section class="card legal-card" id="legalPrivacy">' +
+      '<h2>개인정보처리방침</h2><p class="legal-lead">시행일: ' + esc(L.eff) + ' · 버전 1.0</p>' +
+      '<p>' + esc(L.operator) + '(이하 "운영자")은 「개인정보 보호법」 등 대한민국 관계 법령을 준수하며, 이용자의 개인정보를 안전하게 처리하기 위해 다음과 같이 개인정보처리방침을 정하고 게시합니다. 이 방침은 모바일 앱 ' + name + '에 적용됩니다.</p>' +
+      '<h3>1. 수집하는 개인정보의 항목 및 수집 방법</h3><ul>' +
+        '<li>앱은 회원가입 없이 비회원으로 이용할 수 있으며, 이름·전화번호·주소·위치·연락처·광고 식별자 등 이용자를 직접 식별하는 정보를 수집하지 않습니다.</li>' +
+        '<li><b>학습 기록·설정(기기 내 저장)</b> — 문항별 맞힌 횟수·패스 여부, 오답노트, 과목·단원별 진행 상태, 목소리·배속·자동 듣기·음성 답하기 등 설정. 이용자 기기 내부 저장소(localStorage)에만 저장합니다.</li>' +
+        '<li><b>회원가입 정보(선택)</b> — 이메일 주소, 비밀번호. 현재는 서버 인증을 연결하기 전 데모 상태이며, 입력값을 서버로 전송하지 않고 로그인 상태만 이 기기에 저장합니다. 서버 인증을 연결할 때는 비밀번호를 암호화해 보관하고 수집 항목·보관 기간을 이 방침에 반영합니다.</li>' +
+        '<li><b>마이크 음성(선택)</b> — 음성 답하기 기능을 켜고 말한 "오/엑스" 등 답변 음성. 운영자는 저장하지 않으며, 기기 운영체제·브라우저의 음성 인식 기능에서 일시 처리합니다.</li>' +
+        '<li><b>구매·이용권 정보(유료 이용 시)</b> — 스토어 구매 영수증(구매 토큰·주문 번호), 이용권 종류·구매·만료일. 이용권 확인 목적으로만 사용합니다.</li>' +
+        '<li><b>접속 기록(자동 생성)</b> — IP 주소, 기기·브라우저 정보, 접속 시각. 앱 파일·음성 파일을 내려받을 때 정적 파일 호스팅 사업자의 서버 로그에 기록될 수 있습니다.</li>' +
+        '<li><b>앱 평가·질문 기록</b> — 이용자가 남긴 별점·카테고리·한 줄 의견과 질문은 이 기기에만 저장됩니다.</li></ul>' +
+      '<h3>2. 개인정보의 처리 목적</h3><ul>' +
+        '<li>학습 진도·오답노트 저장 및 학습 이어하기</li>' +
+        '<li>아나운서 음성 해설·음성 답하기·맛보기 체험 등 앱 기능 제공</li>' +
+        '<li>유료 이용권의 구매 확인 및 이용 기간 관리</li>' +
+        '<li>서비스 오류·의견 접수 대응 및 품질 개선</li>' +
+        '<li>법령상 의무 이행</li></ul>' +
+      '<h3>3. 개인정보의 보유 및 이용 기간, 파기</h3><ul>' +
+        '<li>기기 내 학습 기록·설정·질문·평가 기록은 이용자가 앱의 [내 학습 → 학습 기록 초기화] 또는 [회원 탈퇴]를 하거나 앱을 삭제할 때까지 기기에 보관되며, 그때 즉시 파기됩니다.</li>' +
+        '<li>운영 서버: 현재 운영자는 학습 기록을 서버에 보관하지 않습니다. 서버를 도입하는 경우 보관 기간·파기 절차를 이 방침에 반영합니다.</li>' +
+        '<li>구매·이용권 정보: 이용권 확인에 필요한 기간 동안 보관 후 파기하며, 전자상거래법 등 관련 법령에 보존 의무가 있는 거래 기록은 해당 기간 동안 보관합니다.</li>' +
+        '<li>문의 내용: 처리 완료 후 필요한 기간 이내 보관·파기합니다.</li></ul>' +
+      '<h3>4. 개인정보의 제3자 제공</h3><p>운영자는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 이용자가 사전에 동의한 경우 또는 법령의 규정에 따라 수사기관 등이 적법한 절차로 요구한 경우에는 예외로 합니다.</p>' +
+      '<h3>5. 개인정보 처리의 위탁 및 해외 이전</h3><ul>' +
+        '<li><b>GitHub, Inc.</b> — 앱 파일·아나운서 음성 파일의 정적 호스팅(미국 등 GitHub 서버 소재국, 접속 시). 정적 파일 요청에 포함된 접속 IP·기기 정보가 호스팅 사업자 로그에 기록될 수 있으며, 운영자가 보유한 개인정보를 전송하지 않습니다.</li>' +
+        '<li><b>Google LLC(Google Play) / Apple Inc.(App Store)</b> — 앱 배포, 인앱결제, 환불 처리. 결제·설치 정보는 각 스토어 사업자가 자체 정책에 따라 처리합니다.</li>' +
+        '<li><b>기기 운영체제·브라우저의 음성 인식 서비스</b> — 음성 답하기를 켠 경우에만 음성의 문자 변환을 일시 처리합니다(운영자는 저장하지 않음).</li></ul>' +
+      '<h3>6. 이용자와 법정대리인의 권리·행위 방법</h3><ul>' +
+        '<li>열람·정정·삭제: 앱의 [내 학습]에서 학습 진도·오답노트를 확인하고 [학습 기록 초기화]로 직접 삭제할 수 있습니다. 그 밖의 요청은 아래 문의처로 하시면 지체 없이 처리합니다.</li>' +
+        '<li>회원 탈퇴: [내 학습 → 회원 탈퇴] 또는 [법적 고지 → 회원 탈퇴]에서 언제든지 탈퇴할 수 있으며, 탈퇴 시 로컬 계정 정보와 선택 데이터가 삭제됩니다.</li>' +
+        '<li>마이크 권한 철회: 기기 설정에서 언제든지 끌 수 있으며, 앱의 [음성 답하기] 토글을 끄면 마이크를 사용하지 않습니다.</li>' +
+        '<li>동의 철회: 마이크 음성 처리와 마케팅 정보 수신은 선택 사항이므로 동의하지 않아도 모든 학습 기능을 이용할 수 있습니다.</li></ul>' +
+      '<h3>7. 개인정보의 안전성 확보 조치</h3><ul>' +
+        '<li>기기 내 저장 최소화: 학습 기록은 기기 내부 저장소에만 보관하며 운영 서버로 전송하지 않습니다.</li>' +
+        '<li>전송 구간 암호화: 앱과 콘텐츠 호스팅 간 통신은 HTTPS를 사용합니다.</li>' +
+        '<li>최소 권한: 마이크 권한은 음성 답하기를 켤 때에만 요청합니다. 연락처·위치·저장공간·사진 권한은 요청하지 않습니다.</li>' +
+        '<li>접근 제한: 운영자는 이용자의 학습 기록에 접근할 수 없습니다.</li></ul>' +
+      '<h3>8. 아동·청소년의 개인정보</h3><p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 만 14세 미만 아동의 개인정보를 수집하지 않습니다. 만 14세 미만 이용자가 결제·문의를 하는 경우에는 법정대리인의 동의가 필요합니다.</p>' +
+      '<h3>9. 쿠키·자동 수집 장치</h3><p>앱은 광고·분석 목적의 쿠키나 추적 SDK를 사용하지 않습니다. 앱 동작을 위해 기기 저장소(localStorage)에 학습 기록·설정만 저장합니다.</p>' +
+      '<h3>10. 콘텐츠 출처 및 지식재산권 안내</h3><ul>' +
+        '<li>앱의 문제·해설·음성·화면 디자인은 운영자 또는 정당한 권리자의 저작물이며, 무단 복제·배포·판매를 금합니다.</li>' +
+        '<li>기출문제는 ' + esc(L.org) + '에 공개된 기출문제를 보기별로 대조해 OX·계산·단답으로 재구성하고, 문항마다 출처와 기준을 표시했습니다. 공공저작물(공공누리 제1유형 등)을 사용한 부분은 그 출처와 이용 조건을 표시합니다.</li>' +
+        '<li>해설은 자체 문장으로 새로 작성했습니다. 기출문제의 정답·해설에 오류가 있다고 판단되면 고객센터 이메일로 알려 주시기 바랍니다.</li></ul>' +
+      '<h3>11. 개인정보처리방침의 변경</h3><p>이 방침을 변경하는 경우 시행일 7일 전부터 앱 내 공지 및 이 페이지에 게시합니다. 이용자 권리에 중대한 변경(수집 항목·제3자 제공·보관 기간 등)이 있는 경우 30일 전에 알립니다.</p>' +
+      '<h3>12. 문의처 및 권리 구제</h3>' + legalContactHtml(L) +
+      '<ul class="legal-orgs">' +
+        '<li>개인정보분쟁조정위원회: 1833-6972 (www.kopico.go.kr)</li>' +
+        '<li>개인정보침해신고센터: 118 (privacy.kisa.or.kr)</li>' +
+        '<li>대검찰청 사이버수사과: 1301 · 경찰청 사이버수사국: 182</li></ul>' +
+      '<p class="legal-lead">부칙 — 이 방침은 ' + esc(L.eff) + '부터 시행합니다.</p>' +
+    '</section>';
+  }
+
+  function legalRefundHtml(L, name) {
+    return '<section class="card legal-card" id="legalRefund">' +
+      '<h2>환불·청약철회 정책</h2><p class="legal-lead">' + name + ' · 유료 이용권 기준</p>' +
+      '<h3>1. 7일 이내 미사용 시 전액 환불</h3><p>결제일로부터 7일 이내이고 디지털 콘텐츠를 전혀 이용하지 않은 경우 전액 환불을 요청할 수 있습니다. Google Play·Apple App Store를 통한 결제는 해당 스토어의 환불 정책과 절차에 따라 신청할 수 있습니다.</p>' +
+      '<h3>2. 디지털 콘텐츠 개시 후 청약철회 제한</h3><p>이용권을 구매한 뒤 콘텐츠의 열람·음성 재생 등 제공을 개시한 경우에는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호에 따라 청약철회가 제한될 수 있습니다. 운영자는 결제 전에 이 사실을 고지하고 이용자의 동의를 받습니다.</p>' +
+      '<h3>3. 운영자 귀책 사유</h3><p>운영자의 귀책 사유로 서비스가 제공되지 않거나 이용권을 전혀 사용하지 못한 경우 전액 환불을 요청할 수 있습니다.</p>' +
+      '<h3>4. 중도 해지 기준</h3><ul>' +
+        '<li>월 구독 등 자동갱신 상품은 다음 결제일 전날까지 해지하면 추가 결제가 중단되며, 이미 결제한 이용 기간의 만료일까지 이용할 수 있습니다.</li>' +
+        '<li>해지 방법: 앱 내 [설정 → 결제 · 이용권] 또는 [내 학습 → 플랜]의 구독 해지 버튼, 또는 Google Play/App Store 구독 관리에서 해지할 수 있습니다.</li>' +
+        '<li>중도 해지 시 잔여 기간에 대한 환불은 관계 법령과 스토어 정책에 따릅니다. 1회 결제 상품은 구매 후 콘텐츠를 이용한 경우 잔여 기간 환불이 제한될 수 있습니다.</li></ul>' +
+      '<h3>5. 과오납 환급</h3><p>중복 결제·결제 오류로 과오납이 발생한 경우 확인 후 결제 수단으로 환급합니다. 결제 오류·중복 결제는 스토어 고객센터 또는 운영자 문의처로 연락해 주세요.</p>' +
+      '<h3>6. 환불 처리 기간·방법</h3><p>환불은 원칙적으로 결제 수단으로 이루어지며 스토어 정책에 따른 기간이 걸릴 수 있습니다. 서비스가 영구 종료되는 경우 최소 30일 전에 안내하고 잔여 기간에 비례하여 환불합니다.</p>' +
+      '<h3>7. 문의처</h3>' + legalContactHtml(L) +
+    '</section>';
+  }
+
+  function legalBusinessHtml(L, name) {
+    var rows = [
+      ['상호', L.operator], ['대표자', L.ceo], ['사업자등록번호', L.biz], ['통신판매업 신고번호', L.mail],
+      ['사업장 주소', L.addr], ['고객센터 이메일', L.email], ['고객센터 전화', L.phone],
+      ['개인정보보호책임자', L.officer], ['약관·방침 시행일', L.eff]
+    ];
+    var biz = rows.map(function (r) {
+      var pending = isPendingLegal(r[1]);
+      return '<div class="biz-row"><span>' + esc(r[0]) + '</span><b' + (pending ? ' class="pending"' : '') + '>' + esc(r[1]) + '</b>' + (pending ? '<span class="pending-badge">출시 전</span>' : '') + '</div>';
+    }).join('');
+    return '<section class="card legal-card" id="legalBusiness">' +
+      '<h2>사업자 정보 · 출처</h2>' +
+      '<p class="legal-lead">전자상거래법에 따른 사업자 정보예요. "출시 전 입력 예정" 항목은 출시 전에 실제 정보로 채워집니다 — 지어낸 번호·주소는 넣지 않았어요.</p>' +
+      '<div class="biz-grid" id="bizGrid">' + biz + '</div>' +
+      '<h3>콘텐츠 출처 · 이용 조건</h3>' +
+      '<div class="source-box" id="sourceNotice">' + esc(L.notice) + '</div>' +
+      '<ul>' +
+        '<li><b>공공누리 제1유형 (출처표시)</b> — 공공저작물을 사용한 부분은 출처와 이용 조건을 표시합니다.</li>' +
+        '<li><b>기출 출처</b> — ' + esc(L.org) + ' 공개 기출을 참고해 재구성하고, 문항별 출처(회차·조문·교재)를 표시합니다.</li>' +
+        '<li><b>해설·음성</b> — 해설은 자체 문장으로 새로 작성했고, 아나운서 음성은 운영자가 제작했습니다.</li>' +
+        '<li><b>면책</b> — 이 앱은 ' + esc(L.org) + ' 등 공식 기관과 제휴하거나 보증을 받은 앱이 아닌 독자 학습 서비스입니다.</li></ul>' +
+      '<h3>콘텐츠 보호 안내</h3>' +
+      '<p>앱의 문제·해설·음성은 저작권법의 보호를 받습니다. 화면의 복사·우클릭·드래그를 기본 차단하고 있으며, 무단 복제·배포·판매는 금지됩니다. 브라우저 차단은 일반 사용자 보호 수준이며, 화면 캡처·개발자 도구까지 완전히 막는 기술적 조치는 출시 시 네이티브 보안으로 보완합니다.</p>' +
+    '</section>';
+  }
+
+  function viewLegal(tab) {
+    var L = legalFacts();
+    var name = esc(S.meta.name);
+    var tabs = '<div class="legal-tabs" role="tablist">' + LEGAL_TABS.map(function (t) {
+      var on = t.id === tab;
+      return '<button type="button" class="ltab' + (on ? ' on' : '') + '" data-act="legal-tab" data-v="' + t.id + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(t.label) + '</button>';
+    }).join('') + '</div>';
+    var body;
+    if (tab === 'privacy') body = legalPrivacyHtml(L, name);
+    else if (tab === 'refund') body = legalRefundHtml(L, name);
+    else if (tab === 'business') body = legalBusinessHtml(L, name);
+    else body = legalTermsHtml(L, name);
+    return '<div class="screen narrow">' +
+      topbar({ title: '법적 고지', sub: '이용약관 · 개인정보 · 환불 · 사업자 정보' }) +
+      tabs + body +
+      '<div class="legal-foot">' +
+        '<button type="button" class="btn line wide" id="legalWithdrawBtn" data-act="open-withdraw">회원 탈퇴</button>' +
+        '<p class="fineprint">' + name + ' · ' + esc(L.operator) + ' · 문의 ' + esc(L.email) + '</p>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 설정 (#/settings · ⚙️)
+  function alarmPermState() {
+    if (typeof Notification === 'undefined') return { key: 'none', label: '이 브라우저는 웹 알림을 지원하지 않아요' };
+    var p = Notification.permission;
+    if (p === 'granted') return { key: 'granted', label: '허용됨 — 브라우저/앱이 열려 있을 때 알람을 보내 드려요' };
+    if (p === 'denied') return { key: 'denied', label: '차단됨 — 주소창 왼쪽 사이트 설정에서 알림을 허용으로 바꿔 주세요' };
+    return { key: 'default', label: '아직 허용 전 — [알림 권한 허용]을 눌러 주세요' };
+  }
+  function alarmPermToast(res) {
+    if (res === 'granted') toast('알림 권한을 허용했어요 — 브라우저/앱이 열려 있을 때 알람을 보내 드려요.');
+    else if (res === 'denied') toast('알림이 차단됐어요 — 주소창 왼쪽 사이트 설정에서 알림을 허용으로 바꿔 주세요.');
+    else toast('알림 권한을 허용하지 않았어요 — 필요할 때 다시 눌러 주세요.');
+  }
+  // 학습 알람(하루 1번) — 웹에서는 앱/브라우저가 열려 있고 알림 권한이 있을 때만 실제로 뜬다
+  function checkAlarm() {
+    var st = S.settings;
+    if (!st || !st.alarmOn || !st.alarmTime) return false;
+    var parts = String(st.alarmTime).split(':');
+    var am = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    if (!isFinite(am)) return false;
+    var k = kstNow();
+    var today = todayKST();
+    if (k.hh * 60 + k.mm < am || st.alarmLastDate === today) return false;
+    st.alarmLastDate = today; saveSettings();
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        var title = (S.meta && S.meta.appName) || '부엉이 학습';
+        var body = '오늘의 무료 ' + paywallLimit() + '문제를 풀어 볼까요?';
+        try { new Notification(title, { body: body, tag: 'owl-alarm-' + today }); } catch (e) {}
+      }
+    } catch (e) {}
+    return true;
+  }
+  function viewSettings() {
+    var st = S.settings;
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    var pl = hasPlan() ? planOf(st.plan) : null;
+    var canceled = !!st.planCanceled;
+    var exp = st.planExpiresAt ? dateLabel(st.planExpiresAt) : '';
+    var isAuto = !!(pl && pl.autoRenew);
+    // ① 결제 · 이용권
+    var planHtml;
+    if (hasPlan()) {
+      planHtml = '<div class="v-row"><span>이용 중인 플랜</span><b id="setPlanName">' + esc(pl ? pl.name : st.plan) + '</b></div>' +
+        (planStartedYMD() ? '<div class="v-row"><span>시작일</span><b>' + esc(dateLabel(planStartedYMD())) + '</b></div>' : '') +
+        (exp ? '<div class="v-row"><span>' + (isAuto ? '다음 결제일' : '만료일') + '</span><b id="setPlanExpires">' + esc(exp) + '</b></div>' : '') +
+        '<div class="v-row"><span>상태</span><b id="setPlanState">' + (canceled ? '해지 예약 — ' + esc(exp) + '까지 이용' : '이용 중 · 무제한 학습') + '</b></div>' +
+        '<div class="v-actions">' +
+          '<button type="button" class="btn line grow" id="setPlansBtn" data-act="go" data-href="#/plans">플랜 보기</button>' +
+          (canceled
+            ? '<button type="button" class="btn soft grow" id="setResumeBtn" data-act="plan-resume">해지 예약 취소</button>'
+            : '<button type="button" class="btn soft grow" id="setCancelBtn" data-act="plan-cancel-open">' + (isAuto ? '구독 해지(미리보기)' : '이용권 해지(미리보기)') + '</button>') +
+        '</div>' +
+        '<p class="fineprint" id="setStoreNote">실제 출시 후에는 Google Play / App Store 구독 관리에서도 해지할 수 있어요. 지금은 미리보기라 결제·환불이 일어나지 않아요.</p>';
+    } else {
+      planHtml = '<div class="v-row"><span>이용 상태</span><b id="setPlanName">' + (planExpired() ? '이용 기간 만료(' + esc(exp) + ')' : '무료 이용 중') + '</b></div>' +
+        '<p class="v-note" id="setFreePlanNote">' + (paywallEnabled() ? '매일 무료 ' + paywallLimit() + '문제를 풀 수 있어요. 더 풀고 싶으면 플랜을 골라 주세요.' : '지금은 출시 전 무료 이용 기간이에요. 모든 문항을 자유롭게 풀 수 있어요.') + '</p>' +
+        '<div class="v-actions"><button type="button" class="btn gold grow" id="setPlansBtn" data-act="go" data-href="#/plans">플랜 보기 · 가격 확인</button></div>';
+    }
+    // ② 학습 알람
+    var ap = alarmPermState();
+    var alarmHtml = '<div class="set-row"><div class="set-label"><b>학습 알람(하루 1번)</b><span>매일 정한 시각에 오늘의 무료 문제를 알려 드려요</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.alarmOn ? 'on' : '') + '" id="alarmToggle" data-act="alarm-toggle" role="switch" aria-checked="' + (st.alarmOn ? 'true' : 'false') + '" aria-label="학습 알람"></button></div></div>' +
+      '<div class="set-row"><div class="set-label"><label for="alarmTime"><b>알람 시각</b></label><span>기본 08:00 · ' + (st.alarmOn ? '알람 켜짐' : '알람 꺼짐') + '</span></div>' +
+        '<div class="set-control alarm-time"><input type="time" id="alarmTime" class="af-input" data-allow-select value="' + esc(st.alarmTime || '08:00') + '" aria-label="알람 시각">' +
+        '<button type="button" class="btn navy sm" id="alarmSaveBtn" data-act="alarm-save">저장</button></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>알림 권한</b><span id="notifState" data-perm="' + esc(ap.key) + '">' + esc(ap.label) + '</span></div>' +
+        '<div class="set-control"><button type="button" class="btn line sm" id="notifPermBtn" data-act="notif-request">알림 권한 허용</button></div></div>' +
+      '<p class="fineprint" id="alarmHonest">웹에서는 브라우저/앱이 열려 있거나 알림 권한 허용 시 알려 드려요. 정식 앱에서는 푸시 알람으로 매일 정각에 울려요!</p>';
+    // ③ 무료 문제
+    var freeHtml = '<div class="set-row"><div class="set-label"><b>매일 무료 ' + paywallLimit() + '문제</b><span id="freeRemain">' + esc(freeRemainText()) + '</span></div>' +
+        '<div class="set-control"><span class="badge gold">매일 자정 리셋</span></div></div>' +
+      '<p class="fineprint" id="freeNote">매일 자정(00:00)에 무료 ' + paywallLimit() + '문제가 다시 열려요. 오늘 푼 문제는 오늘 ' + todayCount() + ' / ' + paywallLimit() + '문제예요.</p>';
+    // ④ 학습 환경
+    function segRate() {
+      return rateOptions().map(function (r) {
+        return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
+      }).join('');
+    }
+    function segGoal() {
+      var opts = goalOptions().slice();
+      if (opts.indexOf(st.goal) < 0) opts.push(st.goal);
+      opts.sort(function (a, b) { return a - b; });
+      return opts.map(function (n) {
+        return '<button type="button" class="' + (st.goal === n ? 'on' : '') + '" data-act="set-goal" data-v="' + n + '">' + n + '</button>';
+      }).join('');
+    }
+    var studyHtml = '<div class="set-row"><div class="set-label"><b>기본 아나운서 목소리</b><span>' + esc(fem.label) + ' · ' + esc(mal.label) + '</span></div>' +
+        '<div class="set-control"><div class="seg"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>기본 배속</b><span>문제·해설 음성에 바로 적용돼요</span></div>' +
+        '<div class="set-control"><div class="seg">' + segRate() + '</div></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>자동 낭독</b><span>문제 화면에 들어오면 아나운서 음성을 자동으로 재생해요</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.autoRead ? 'on' : '') + '" data-act="toggle-autoread" role="switch" aria-checked="' + (st.autoRead ? 'true' : 'false') + '" aria-label="자동 낭독"></button></div></div>' +
+      '<div class="set-row" id="setAutoNextRow"><div class="set-label"><b>자동 넘김 / 반복 재생</b><span>' + (st.autoNext ? '⏭ 문제 자동 넘김 — 해설이 끝나면 1.6초 뒤 다음 문제로 넘어가요' : '🔁 문제 반복 재생 — 해설이 끝나면 다음 문제로 넘어가지 않고 이 문제를 계속 반복해서 읽어 드려요') + '</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.autoNext ? 'on' : '') + '" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="문제 자동 넘김 / 문제 반복 재생"></button></div></div>' +
+      '<div class="set-row" id="setExplainModeRow"><div class="set-label"><b>해설 듣기</b><span>버튼을 눌러 모든 해설을 듣거나 끄고, 틀린 문제만 해설 듣기를 켜고 꺼요 · 화면 해설 카드는 그대로 보여요</span></div>' +
+        '<div class="set-control"><div class="ex-toggles set-explain-toggles" id="setExplainSeg" role="group" aria-label="해설 듣기">' + explainToggleHTML('set') + '</div></div></div>' +
+      '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “오 / 엑스”로 답해요</span></div>' +
+        '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
+      '<div class="set-row goal-row"><div class="set-label"><b>하루 목표 문제 수</b><span>' + goalMin() + '~' + goalMax() + '문제 · 홈의 오늘 목표 링에 반영돼요</span></div>' +
+        '<div class="set-control"><div class="seg goal-seg">' + segGoal() + '</div></div>' +
+        '<div class="goal-custom"><label class="af-label" for="goalCustomInput">직접 입력(' + goalMin() + '~' + goalMax() + '문제)</label>' +
+          '<div class="goal-custom-row"><input id="goalCustomInput" class="af-input" type="number" inputmode="numeric" min="' + goalMin() + '" max="' + goalMax() + '" step="1" data-allow-select value="' + st.goal + '">' +
+          '<button type="button" class="btn navy" id="goalCustomSave" data-act="goal-custom-save">저장</button></div>' +
+          '<div class="goal-preview" id="goalPreview">' + esc(goalPaceText(st.goal)) + '</div></div></div>';
+    return '<div class="screen narrow settings-screen" id="settingsScreen">' +
+      topbar({ title: '설정', sub: '결제 · 알람 · 학습 환경', gear: false }) +
+      '<section class="section" id="setPlan"><div class="section-head"><h2 class="section-title">결제 · 이용권</h2></div>' +
+        '<div class="card voucher-card" id="setPlanCard">' + planHtml + '</div></section>' +
+      '<section class="section" id="setAlarm"><div class="section-head"><h2 class="section-title">학습 알람 <small>하루 1번</small></h2></div>' +
+        '<div class="card set-card" id="alarmCard">' + alarmHtml + '</div></section>' +
+      '<section class="section" id="setFree"><div class="section-head"><h2 class="section-title">무료 문제 안내</h2></div>' +
+        '<div class="card set-card" id="freeCard">' + freeHtml + '</div></section>' +
+      '<section class="section" id="setStudy"><div class="section-head"><h2 class="section-title">학습 환경</h2></div>' +
+        '<div class="card set-card" id="studyCard">' + studyHtml + '</div></section>' +
+      '<section class="section" id="setAccount"><div class="section-head"><h2 class="section-title">계정 · 법적 고지</h2></div>' +
+        '<div class="card set-card">' +
+          '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setAccountBtn" data-act="go" data-href="#/auth">계정 · 로그인/회원가입 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
+          '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setLegalBtn" data-act="go" data-href="#/legal">법적 고지 (약관·개인정보·환불) <span class="set-chev" aria-hidden="true">›</span></button></div>' +
+          '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setWelcomeBtn" data-act="go" data-href="#/welcome">🏠 대문 다시 보기 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
+        '</div></section>' +
+      '<p class="fineprint">' + esc((S.meta && S.meta.appName) || S.meta.name) + ' · 설정은 이 기기에만 저장돼요.</p>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 앱 평가하기 (#/feedback)
+  var FB_CATS = ['문제/해설', '음성', '디자인', '기능 제안', '기타'];
+
+  function viewFeedback() {
+    var u = S.fbUi;
+    if (!u.cat) u.cat = FB_CATS[0];
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      var on = i <= u.stars;
+      stars += '<button type="button" class="star-btn' + (on ? ' on' : '') + '" data-act="fb-star" data-v="' + i + '" aria-label="' + i + '점" aria-pressed="' + (u.stars === i ? 'true' : 'false') + '">★</button>';
+    }
+    var cats = FB_CATS.map(function (c) {
+      return '<button type="button" class="ask-type' + (u.cat === c ? ' on' : '') + '" data-act="fb-cat" data-v="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    var url = String((S.meta && S.meta.storeReviewUrl) || '').trim();
+    var reviewHtml;
+    if (u.submitted) {
+      reviewHtml = '<div class="fb-thanks" id="fbThanks"><div class="fb-thanks-ico">🙏</div><b>평가해 주셔서 감사합니다!</b><span>소중한 의견은 이 기기에 저장했어요.</span>' +
+        (url ? (u.stars >= 4 ? '<button type="button" class="btn gold wide" id="storeReviewBtn" data-act="store-review">스토어에도 리뷰 남기기</button>' : '') : '<p class="fineprint" id="storeReviewNote">출시 후 스토어 리뷰로 연결됩니다.</p>') +
+      '</div>';
+    } else {
+      reviewHtml = '<p class="fineprint" id="storeReviewNote">' + (url ? '별점 4~5점을 남기면 스토어 리뷰로도 이어드려요.' : '출시 후 스토어 리뷰로 연결됩니다.') + '</p>';
+    }
+    var list = (S.feedback || []).slice(0, 3).map(function (f) {
+      return '<div class="fb-item"><b>★ ' + esc(f.stars) + '</b><span class="fb-cat">' + esc(f.category || '') + '</span><span>' + esc(f.text || '의견 없음') + '</span></div>';
+    }).join('');
+    return '<div class="screen narrow">' +
+      topbar({ title: '앱 평가하기', sub: esc(S.meta.name) + '을(를) 평가해 주세요' }) +
+      '<section class="card fb-card" id="fbCard">' +
+        '<div class="fb-title">별점 <small>' + (u.stars ? u.stars + ' / 5' : '별을 눌러 주세요') + '</small></div>' +
+        '<div class="fb-stars" role="group" aria-label="별점">' + stars + '</div>' +
+        '<div class="fb-title">어떤 점을 알려 주시나요?</div>' +
+        '<div class="ask-types">' + cats + '</div>' +
+        '<div class="fb-title">한 줄 의견 <small>(선택)</small></div>' +
+        '<textarea id="fbText" class="ask-textarea" rows="3" data-allow-select placeholder="좋았던 점·아쉬웠던 점을 한 줄로 남겨 주세요" aria-label="한 줄 의견">' + esc(u.text || '') + '</textarea>' +
+        '<button type="button" class="btn navy wide" id="fbSubmit" data-act="fb-submit"' + (u.stars > 0 ? '' : ' disabled') + '>평가 제출</button>' +
+      '</section>' +
+      reviewHtml +
+      (list ? '<section class="section"><div class="section-head"><h2 class="section-title">내가 남긴 평가 <small>' + (S.feedback || []).length + '개</small></h2></div>' + list + '</section>' : '') +
+    '</div>';
+  }
+
+  function viewGuide() {
+    var meta = S.meta;
+    var feats2 = meta.features || {};
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    var complete = meta.subjects.filter(function (s) { return s.audioComplete && s.total > 0; });
+    var completeTxt = complete.length
+      ? ', ' + complete.map(function (s) { return s.name + '는 ' + fmt(s.withAudio) + '/' + fmt(s.total); }).join(' · ') + ' 전부 음성 완비예요'
+      : '';
+    var audioLines;
+    if (meta.withAudio > 0) {
+      audioLines = '<li>' + esc(fem.label) + ' · ' + esc(mal.label) + '의 아나운서 녹음(.m4a)만 재생해요. 기계음 낭독은 쓰지 않아요.</li>' +
+        '<li>음성이 준비된 문항은 ' + fmt(meta.withAudio) + '문항이고' + esc(completeTxt) + '.</li>' +
+        '<li>음성이 없는 문항은 “🎧 아나운서 음성 준비 중”으로 표시되고 재생 버튼이 꺼져요.</li>';
+    } else {
+      audioLines = '<li>아직 아나운서 녹음이 준비되지 않았어요. 준비되면 자동으로 재생 버튼이 켜져요.</li>' +
+        '<li>기계음 낭독(브라우저 음성 합성)은 쓰지 않아요 — 아나운서 녹음(.m4a)만 재생해요.</li>';
+    }
+    var blogHost = String((meta.ask && meta.ask.blogUrl) || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+    var roundSummary = meta.rounds.map(function (r) { return r.name + ' ' + r.subjects.length + '과목'; }).join(' · ');
+    var unitTotal = meta.subjects.reduce(function (n, s) { return n + s.units.length; }, 0);
+    return '<div class="screen narrow">' +
+      topbar({ title: '학습 안내', sub: '채점 · 오답 · 음성 · 법령 기준' }) +
+      '<section class="card pass-card">' +
+        '<div class="pass-head"><span class="pass-round" style="background:var(--gold)">1</span><b style="font-size:15px;font-weight:800">' + passStreakGoal() + '번 맞혀 패스</b></div>' +
+        '<ul class="pass-list"><li>같은 문제를 ' + passStreakGoal() + '번 연속 맞히면 “패스”가 돼요. 틀리면 연속 기록은 0으로 돌아가요.</li><li>패스한 문제는 과목 진행률에 반영돼요.</li></ul>' +
+      '</section>' +
+      '<section class="card pass-card">' +
+        '<div class="pass-head"><span class="pass-round" style="background:var(--coral)">2</span><b style="font-size:15px;font-weight:800">오답노트</b></div>' +
+        '<ul class="pass-list"><li>틀린 문제는 오답노트에 담기고, 같은 학습 안에서 <b>' + featInt('requeueMin', 3) + '~' + featInt('requeueMax', 5) + '문제 뒤에 자동으로 다시</b> 나와요.</li><li>오답노트에서 맞히면 오답노트에서 지워져요. 일반 학습에서 ' + passStreakGoal() + '번 연속 맞혀도 패스와 함께 지워져요.</li></ul>' +
+      '</section>' +
+      '<section class="card pass-card">' +
+        '<div class="pass-head"><span class="pass-round" style="background:var(--emerald)">3</span><b style="font-size:15px;font-weight:800">아나운서 음성</b></div>' +
+        '<ul class="pass-list">' + audioLines + '</ul>' +
+      '</section>' +
+      '<section class="card pass-card">' +
+        '<div class="pass-head"><span class="pass-round" style="background:var(--navy)">4</span><b style="font-size:15px;font-weight:800">법령 기준 · 출처</b></div>' +
+        '<ul class="pass-list"><li>문항마다 핵심 기출문제·자체제작, 출제연도와 출제 횟수, 법령 기준일을 확인된 문항만 표시해요. 지어내지 않아요.</li><li>법령이 바뀐 문항은 현행 기준으로 고쳐 두었어요.</li></ul>' +
+      '</section>' +
+      '<section class="card pass-card">' +
+        '<div class="pass-head"><span class="pass-round" style="background:var(--gold)">5</span><b style="font-size:15px;font-weight:800">🦉 부엉이에게 질문·오류제보</b></div>' +
+        '<ul class="pass-list"><li>문제 풀이 화면의 <b>🦉 부엉이에게 질문·오류제보</b> 버튼을 누르면 문항 ID·과목/단원·지문이 자동으로 붙어요.</li><li>시험 종류 칩은 지금 <b>' + esc(meta.name) + '</b>로 고정돼 있고, 유형은 <b>' + esc((meta.ask.types || []).join(' / ')) + '</b> 중에 고르면 위 양식 그대로 <code>[시험: ' + esc(meta.name) + '] / [과목: …] / [단원: …] / [문항ID: …] / [유형: …]</code> 태그가 맨 위에 붙어요.</li><li><b>질문 기록 저장</b>을 누르면 이 기기에 저장돼 <b>내 학습 › 내가 남긴 질문</b>에서 “답변 대기”로 확인할 수 있어요.</li><li><b>블로그 질문 게시판으로 보내기</b>를 누르면 위 태그·질문·지문이 클립보드에 복사되고 ' + esc(blogHost) + ' 질문 게시판이 새 창으로 열려요.</li></ul>' +
+      '</section>' +
+      '<section class="card pass-card" id="guideSrs">' +
+        '<div class="pass-head"><span class="pass-round" style="background:var(--navy-3)">6</span><b style="font-size:15px;font-weight:800">🔄 망각곡선 자동 복습 · 🎯 합격 준비도</b></div>' +
+        '<ul class="pass-list">' +
+          '<li><b>망각곡선 자동 복습(간격 반복)</b> — 풀고 나면 해설 아래 칩으로 다음 복습일을 알려줘요. 정답 1회 → 내일 · 2회 연속 → 3일 뒤 · 3회 연속 → 7일 뒤 · 4회 이상 → 14·28·56·60일(최대 60일). 틀리면 오늘 바로 복습 대상이 돼요.</li>' +
+          '<li>홈의 <b>오늘의 망각곡선 복습</b> 카드나 내 학습의 <b>오늘 / 내일 / 장기 기억</b> 요약에서 복습 대기 문항을 확인하고, 1탭으로 복습을 시작해요. 복습 일정은 시험마다 따로 저장돼요.</li>' +
+          '<li><b>합격 준비도</b> = 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균. 정답률은 최근 풀이 가중(지수평활 α=0.2), 커버율 = 푼 문항 ÷ 전체 문항.</li>' +
+          '<li>절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이면 그 과목 막대 옆에 <b>⚠ 과락 위험</b> 배지가 붙어요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>' +
+        '</ul>' +
+      '</section>' +
+      '<p class="fineprint">' + esc(meta.name) + ' ' + roundSummary + ' · ' + unitTotal + '단원 ' + fmt(meta.total) + '문항 (OX ' + fmt(meta.counts.ox) + ' · 계산 ' + fmt(meta.counts.calc) + ' · 단답 ' + fmt(meta.counts.short) + ')</p>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 화면: 시험 정보 (#/exam-info)
+  function viewExamInfo() {
+    function rangeHtml(s) { return esc(s).replace(/~/, '~<wbr>'); }
+    var sch = S.meta.schedule || { sessions: {} };
+    var pc = S.meta.passCriteria || { rounds: {} };
+    var rnames = roundNames();
+    function roundTitle() { return S.meta.exam.round ? '제' + S.meta.exam.round + '회(' + S.meta.exam.year + '년)' : (S.meta.exam.year + '년'); }
+    function roundTag() { return S.meta.exam.round ? '제' + S.meta.exam.round + '회' : (S.meta.exam.year + '년'); }
+    function dayCard(round, idx) {
+      var sess = sessionOf(round) || {};
+      var cls = 'iday ' + (idx === 0 ? 'r1' : idx === 1 ? 'r2' : 'r3');
+      if (sessHasDate(sess)) {
+        return '<div class="' + cls + '">' +
+          '<div class="iday-round">' + esc(round) + ' 시험 · ' + esc(roundTag()) + '</div>' +
+          '<div class="iday-dday">' + ddayText(sess.examDate) + '</div>' +
+          '<div class="iday-date">' + dateLabel(sess.examDate) + ' (' + esc(sess.examDay || '') + ')</div>' +
+          '<div class="iday-reg">정기접수 ' + esc(sess.regLabel || '확인 중') + '</div>' +
+          '</div>';
+      }
+      return '<div class="' + cls + '">' +
+        '<div class="iday-round">' + esc(round) + ' 시험 · ' + esc(roundTag()) + '</div>' +
+        '<div class="iday-dday tbd">일정 확인 중</div>' +
+        '<div class="iday-date">공식 시행계획 공고 대기</div>' +
+        '<div class="iday-reg">정기접수 확인 중</div>' +
+        '</div>';
+    }
+    function passCard(round, idx) {
+      var p = (pc.rounds || {})[round];
+      if (!p) return '';
+      return '<section class="card pass-card' + roundPassCls(round) + '">' +
+        '<div class="pass-head"><span class="pass-round">' + esc(round) + '</span><span class="pass-type">' + esc(p.type) + '</span></div>' +
+        '<ul class="pass-list">' + (p.lines || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+        '<div class="pass-note">' + esc(p.note) + '</div>' +
+        '</section>';
+    }
+    function schedCell(sess, key, labelKey) {
+      var s = sess || {};
+      if (key === 'examDate') {
+        if (!sessHasDate(s)) return '<td>확인 중</td>';
+        return '<td class="now"><b>' + dateLabel(s.examDate) + ' (' + esc(s.examDay || '') + ')</b><span>' + ddayText(s.examDate) + '</span></td>';
+      }
+      if (key === 'announce') {
+        if (s.announceDate) return '<td><b>' + esc(s.announceLabel || '') + '</b><span>' + esc(s.announceTitle || '') + '</span></td>';
+        if (s.announceLabel && !/확인/.test(s.announceLabel)) return '<td><b>' + esc(s.announceLabel) + '</b><span>' + esc(s.announceTitle || '') + '</span></td>';
+        return '<td>확인 중</td>';
+      }
+      var v = s[labelKey];
+      return '<td>' + (v ? rangeHtml(v) : '확인 중') + '</td>';
+    }
+    var tableHead = '<tr><th>구분</th>' + rnames.map(function (r) { return '<th>' + esc(r) + '</th>'; }).join('') + '</tr>';
+    var tableRows =
+      '<tr><th>시험일</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'examDate'); }).join('') + '</tr>' +
+      '<tr><th>정기 접수</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'reg', 'regLabel'); }).join('') + '</tr>' +
+      '<tr><th>빈자리 접수</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'extra', 'extraLabel'); }).join('') + '</tr>' +
+      '<tr><th>합격 발표</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'announce'); }).join('') + '</tr>';
+    var subjLinks = S.meta.rounds.map(function (r) {
+      var subs = r.subjects.map(function (si) { return S.meta.subjects[si]; }).filter(Boolean);
+      if (!subs.length) return '';
+      return '<div class="round-block" style="margin-top:10px"><div class="round-head"><span class="round-pill' + roundPillCls(r.name) + '">' + esc(r.name) + '</span>' +
+        '<span class="round-name">' + esc(subs.map(function (s) { return s.name; }).join(' · ')) + '</span></div>' +
+        '<div class="subj-cta-list">' + subs.map(function (su) {
+          return '<button type="button" class="subj-cta" data-act="go" data-href="#/subject/' + su.si + '"><b>' + esc(su.name) + '</b><span>' + fmt(visibleSubjectTotal(su)) + '문항 ›</span><span class="chev" aria-hidden="true">›</span></button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    var passCards = S.meta.rounds.map(function (r, i) { return passCard(r.name, i); }).join('');
+    var subTitle = (S.meta.exam.round ? '제' + S.meta.exam.round + '회 · ' : '') + S.meta.exam.year + '년 ' + S.meta.name;
+    return '<div class="screen narrow">' +
+      topbar({ title: '시험 정보', sub: subTitle }) +
+      '<div class="info-hero' + (rnames.length === 1 ? ' single' : '') + '">' + rnames.map(function (r, i) { return dayCard(r, i); }).join('') + '</div>' +
+      '<section class="card set-card" style="padding:6px 16px 8px;margin-top:12px">' +
+        '<div class="set-row" style="border-bottom:1px solid var(--line);padding:12px 0 10px"><div class="set-label"><b>📅 ' + esc(roundTitle()) + ' 공식 일정</b><span>' + esc(sch.basis || '') + '</span></div></div>' +
+        '<table class="sched-table"><thead>' + tableHead + '</thead><tbody>' + tableRows + '</tbody></table>' +
+        '<p class="fineprint" style="margin:8px 0 8px">' + esc(sch.caution || '') + '</p>' +
+      '</section>' +
+      (passCards ? '<div class="section-head" style="margin-top:20px"><h2 class="section-title">합격 기준</h2></div>' +
+      '<div class="pass-grid' + (rnames.length === 1 ? ' single' : '') + '">' + passCards + '</div>' : '') +
+      '<div class="section-head" style="margin-top:20px"><h2 class="section-title">과목 구성 <small>누르면 해당 과목으로 이동</small></h2></div>' +
+      '<div class="card" style="padding:4px 16px 14px">' + (subjLinks || '<p class="fineprint" style="margin:12px 4px">과목 구성 준비 중</p>') + '</div>' +
+      '<p class="fineprint">근거: 합격 기준 — ' + esc(pc.basis || '시행계획 공고') + ' / 일정 — ' + esc(sch.basis || '공고 확인 중') + '. 접수·시험 일정과 선발예정인원·응시료는 최종 시행계획 공고에서 다시 확인해 주세요.</p>' +
+    '</div>';
+  }
+
+  // ───────────────────────────────────────────────────── 바텀시트
+  function openSheet(kind) { S.sheet = { kind: kind }; renderSheet(); }
+  function closeSheet() { S.sheet = null; renderSheet(); }
+
+  function openAsk() {
+    var s = S.session;
+    if (!s || !s.queue.length) return;
+    var e = s.queue[0], it = e.it;
+    var su = S.meta.subjects[e.si];
+    var un = su && su.units[e.ui];
+    S.sheet = {
+      kind: 'ask',
+      data: { type: (S.meta.ask.types || ['질문'])[0], text: '' },
+      ref: {
+        exam: S.meta.name,
+        itemId: it.id, si: e.si, ui: e.ui,
+        subject: su ? su.name : '', unit: un ? un.name : '', round: su ? su.round : '',
+        q: it.q, qt: it.qt,
+      },
+    };
+    renderSheet();
+    setTimeout(function () { var ta = document.getElementById('askInput'); if (ta) ta.focus(); }, 60);
+  }
+
+  function openAskGeneral() {
+    S.sheet = {
+      kind: 'ask',
+      data: { type: (S.meta.ask.types || ['질문'])[0], text: '' },
+      ref: {
+        exam: S.meta.name, general: true,
+        itemId: '일반', si: null, ui: null,
+        subject: '전체', unit: '공통', round: '', q: '', qt: '',
+      },
+    };
+    renderSheet();
+    setTimeout(function () { var ta = document.getElementById('askInput'); if (ta) ta.focus(); }, 60);
+  }
+
+  function copyText(t) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(t).then(function () { return true; }).catch(function () { return fallbackCopy(t); });
+      }
+    } catch (e) {}
+    return Promise.resolve(fallbackCopy(t));
+  }
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function askTextNow() {
+    var el = document.getElementById('askInput');
+    if (el && S.sheet && S.sheet.data) S.sheet.data.text = el.value;
+    return String((S.sheet && S.sheet.data && S.sheet.data.text) || '').trim();
+  }
+
+  function pushQuestion(text, channel) {
+    var ref = S.sheet.ref;
+    var rec = {
+      qid: 'q' + Date.now() + Math.floor(Math.random() * 1000),
+      exam: ref.exam || S.meta.name,
+      itemId: ref.itemId, si: ref.si, ui: ref.ui, subject: ref.subject, unit: ref.unit,
+      q: String(ref.q || '').slice(0, 220), type: S.sheet.data.type, text: text,
+      createdAt: Date.now(), status: 'waiting', channel: channel,
+    };
+    S.questions.unshift(rec);
+    saveQuestions();
+    return rec;
+  }
+
+  function askTags(ref, type) {
+    var fmtStr = (S.meta.ask && S.meta.ask.tagFormat) || '[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]';
+    return fmtStr
+      .replace('{exam}', ref.exam || S.meta.name)
+      .replace('{subject}', ref.subject || '')
+      .replace('{unit}', ref.unit || '')
+      .replace('{itemId}', ref.itemId || '')
+      .replace('{type}', type || '');
+  }
+
+  function askSave() {
+    if (!S.sheet || S.sheet.kind !== 'ask') return;
+    var text = askTextNow();
+    if (!text) { toast('질문 내용을 먼저 적어 주세요.'); var ta = document.getElementById('askInput'); if (ta) ta.focus(); return; }
+    pushQuestion(text, 'local');
+    closeSheet();
+    toast('질문 기록을 저장했어요 — 내 학습 › 내가 남긴 질문에서 확인해요.');
+    render();
+  }
+
+  function askToBlog() {
+    if (!S.sheet || S.sheet.kind !== 'ask') return;
+    var text = askTextNow();
+    if (!text) { toast('질문 내용을 먼저 적어 주세요.'); var ta = document.getElementById('askInput'); if (ta) ta.focus(); return; }
+    var ref = S.sheet.ref;
+    var blogUrl = (S.meta.ask && S.meta.ask.blogUrl) || '';
+    var blogHost = blogUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    var block = askTags(ref, S.sheet.data.type) + '\n' +
+      '[질문] ' + text + '\n' +
+      '[지문] ' + ref.q + '\n' +
+      '(' + blogHost + ' 질문 게시판에 남겨 주세요)';
+    pushQuestion(text, 'blog');
+    closeSheet();
+    try { window.open(blogUrl, '_blank', 'noopener'); } catch (e) {}
+    copyText(block).then(function (ok) {
+      toast(ok ? '질문을 복사했어요 — 블로그 질문 게시판에 붙여넣어 주세요.' : '블로그를 열었어요 — 질문 내용을 직접 복사해 붙여넣어 주세요.');
+      render();
+    });
+  }
+
+  function renderSheet() {
+    var root = document.getElementById('sheetRoot');
+    if (!root) return;
+    if (!S.sheet) { root.innerHTML = ''; return; }
+    var k = S.sheet.kind;
+    var inner = '';
+    if (k === 'goal') {
+      var goal = S.settings.goal;
+      inner = '<div class="sheet-grip"></div><h3>오늘의 목표</h3>' +
+        '<p class="sheet-sub">하루에 풀 문제 수를 골라 주세요. 홈의 오늘 목표 링에 바로 반영돼요.</p>' +
+        '<div class="sheet-opts">' + goalOptions().concat([100]).filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (n) {
+          return '<button type="button" class="sheet-opt ' + (goal === n ? 'on' : '') + '" data-act="goal-pick" data-v="' + n + '">' + n + '문제<small>' + (goal === n ? '선택 중' : '') + '</small></button>';
+        }).join('') + '</div>' +
+        '<div class="goal-custom"><label class="af-label" for="goalSheetInput">직접 입력(' + goalMin() + '~' + goalMax() + '문제)</label>' +
+          '<div class="goal-custom-row"><input id="goalSheetInput" class="af-input" type="number" inputmode="numeric" min="' + goalMin() + '" max="' + goalMax() + '" step="1" data-allow-select value="' + goal + '">' +
+          '<button type="button" class="btn navy" id="goalSheetSave" data-act="goal-custom-save">저장</button></div>' +
+          '<div class="goal-preview" id="goalPreview">' + esc(goalPaceText(goal)) + '</div></div>';
+    } else if (k === 'listener') {
+      var groups = '';
+      S.meta.subjects.forEach(function (su) {
+        if (!su.oxWithAudio) return;
+        var units = su.units.filter(function (u) { return u.oxWithAudio > 0; });
+        groups += '<div class="sheet-group-title">' + esc(su.round + ' · ' + su.name) + ' <span style="font-weight:700;color:var(--faint)">(' + units.length + '단원)</span></div>';
+        groups += units.map(function (u) {
+          var on = S.settings.listenSi === su.si && S.settings.listenUi === u.ui;
+          return '<button type="button" class="sheet-opt ' + (on ? 'on' : '') + '" data-act="listen-pick" data-si="' + su.si + '" data-ui="' + u.ui + '">' + esc(u.name) +
+            '<small>OX ' + fmt(u.oxWithAudio) + ' · 🎧 ' + fmt(u.oxWithAudio) + '/' + fmt(u.ox) + '</small></button>';
+        }).join('');
+      });
+      var complete = S.meta.subjects.filter(function (s) { return s.audioComplete && s.total > 0; });
+      var subTxt = '아나운서 음성(OX)이 있는 단원만 골라 풀 수 있어요.' + (complete.length ? ' ' + complete.map(function (s) { return s.name; }).join(' · ') + '는 전부 음성 완비!' : '');
+      inner = '<div class="sheet-grip"></div><h3>귀로 들을 단원</h3>' +
+        '<p class="sheet-sub">' + esc(subTxt) + '</p>' +
+        '<div class="sheet-opts">' + (groups || '<p class="fineprint">아직 음성 O/X 단원이 없어요.</p>') + '</div>';
+    } else if (k === 'reset') {
+      inner = '<div class="sheet-grip"></div><h3>학습 기록 초기화</h3>' +
+        '<p class="sheet-sub">' + passStreakGoal() + '번 맞혀 패스 · 학습 중 · 오답노트 · 오늘 푼 문제가 모두 지워져요. 되돌릴 수 없어요.</p>' +
+        '<div class="sheet-actions"><button type="button" class="btn soft grow" data-act="close-sheet">취소</button>' +
+        '<button type="button" class="btn coral grow" data-act="reset-confirm">초기화</button></div>';
+    } else if (k === 'withdraw') {
+      var wdOk = !!(S.sheet && S.sheet.wdOk);
+      inner = '<div class="sheet-grip"></div><h3>회원 탈퇴</h3>' +
+        '<p class="sheet-sub">탈퇴하면 이 기기의 아래 데이터가 지워져요. 되돌릴 수 없어요.</p>' +
+        '<ul class="wd-list">' +
+          '<li>로컬 계정 정보 (이메일·로그인 상태)</li>' +
+          '<li>이벤트·마케팅 수신 동의 등 선택 동의</li>' +
+          '<li>내가 남긴 질문 · 앱 평가 기록</li>' +
+          '<li>이용권 테스트 상태 · 학습 설정</li>' +
+          '<li>학습 진도 · 오답노트 (이 기기)</li>' +
+        '</ul>' +
+        '<label class="af-label" for="withdrawConfirm">확인을 위해 "탈퇴"라고 입력해 주세요</label>' +
+        '<input id="withdrawConfirm" class="af-input" type="text" data-allow-select autocomplete="off" placeholder="탈퇴" value="' + esc((S.sheet && S.sheet.wdText) || '') + '">' +
+        '<div class="sheet-actions">' +
+          '<button type="button" class="btn soft grow" data-act="close-sheet">취소</button>' +
+          '<button type="button" class="btn coral grow" id="withdrawConfirmBtn" data-act="withdraw-confirm"' + (wdOk ? '' : ' disabled') + '>회원 탈퇴</button>' +
+        '</div>';
+    } else if (k === 'plancancel') {
+      var cpl = planOf(S.settings.plan) || {};
+      var cexp = S.settings.planExpiresAt ? dateLabel(S.settings.planExpiresAt) : '';
+      inner = '<div class="sheet-grip"></div><h3>구독 해지(미리보기)</h3>' +
+        '<p class="sheet-sub">' + (cpl.autoRenew
+          ? '해지하면 다음 결제가 중단되고, 이미 결제한 기간의 만료일(' + esc(cexp) + ')까지 이용할 수 있어요.'
+          : '이용권을 해지하면 ' + esc(cexp) + '까지 이용할 수 있어요. 남은 기간 환불은 환불·청약철회 정책에 따라요.') +
+        ' 지금은 미리보기라 실제 결제·환불은 일어나지 않아요.</p>' +
+        '<div class="sheet-actions">' +
+          '<button type="button" class="btn soft grow" data-act="close-sheet">유지하기</button>' +
+          '<button type="button" class="btn coral grow" id="planCancelConfirmBtn" data-act="plan-cancel-confirm">해지하기(미리보기)</button>' +
+        '</div>';
+    } else if (k === 'ask') {
+      var ref = S.sheet.ref;
+      var types = (S.meta.ask && S.meta.ask.types) || ['질문'];
+      var refBlock;
+      if (ref.general) {
+        refBlock = '<div class="ask-ref">' +
+          '<div class="ask-ref-top"><span class="badge gold">일반 질문</span><b>' + esc(ref.exam || S.meta.name) + ' · 앱·학습 전체</b></div>' +
+          '<div class="ask-ref-id">문항 ID 없음 — 문제·음성·기능 등 자유롭게 질문해 주세요</div>' +
+        '</div>';
+      } else {
+        refBlock = '<div class="ask-ref">' +
+          '<div class="ask-ref-top"><span class="badge navy">' + (ref.qt === 'ox' ? 'O/X' : ref.qt === 'calc' ? '계산' : '단답') + '</span><b>' + esc((ref.round ? ref.round + ' · ' : '') + ref.subject + ' · ' + ref.unit) + '</b></div>' +
+          '<div class="ask-ref-id">문항 ID · ' + esc(ref.itemId) + '</div>' +
+          '<div class="ask-ref-q">' + esc(ref.q) + '</div>' +
+        '</div>';
+      }
+      inner = '<div class="sheet-grip"></div>' +
+        '<h3>🦉 부엉이에게 질문하기</h3>' +
+        '<p class="sheet-sub">' + (ref.general ? '시험 이름과 질문 유형이 자동으로 붙어요. 저장해 두고 내 학습에서 답변 대기를 확인할 수 있어요.' : '이 문제의 문항 ID·과목/단원·지문이 자동으로 붙어요. 저장해 두고 내 학습에서 답변 대기를 확인할 수 있어요.') + '</p>' +
+        refBlock +
+        '<div class="ask-field-label">시험 종류</div>' +
+        '<div class="ask-exams">' +
+          '<button type="button" class="ask-exam on" data-act="ask-exam" aria-pressed="true">🦉 ' + esc(ref.exam || S.meta.name) + ' <span class="chk">✓</span></button>' +
+        '</div>' +
+        '<p class="ask-exam-note">' + esc((S.meta.ask && S.meta.ask.examChipNote) || '') + '</p>' +
+        '<div class="ask-field-label">질문 유형</div>' +
+        '<div class="ask-types" role="group" aria-label="질문 유형">' + types.map(function (t) {
+          return '<button type="button" class="ask-type ' + (S.sheet.data.type === t ? 'on' : '') + '" data-act="ask-type" data-v="' + esc(t) + '">' + esc(t) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="ask-tagpreview" data-allow-select>복사될 양식 맨 위: <code>' + esc(askTags(ref, S.sheet.data.type)) + '</code></div>' +
+        '<textarea id="askInput" data-allow-select class="ask-textarea" rows="4" placeholder="궁금한 점을 적어 주세요. (예: 해설이 잘 이해되지 않아요)" aria-label="질문 내용">' + esc(S.sheet.data.text || '') + '</textarea>' +
+        '<div class="sheet-actions">' +
+          '<button type="button" class="btn soft grow" data-act="ask-save">질문 기록 저장</button>' +
+          '<button type="button" class="btn navy grow" data-act="ask-blog">블로그 질문 게시판으로 보내기</button>' +
+        '</div>' +
+        '<p class="ask-note">서버 없이 0원으로 바로 동작해요 — 질문은 이 기기에 저장되고, 블로그 질문 게시판으로 보내면 질문 내용이 클립보드에 복사되며 새 창이 열려요. 나중에 서버·알림을 연결하면 답변을 받아볼 수 있어요.</p>';
+    }
+    root.innerHTML = '<div class="overlay" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true">' + inner + '</div></div>';
+  }
+
+  // ───────────────────────────────────────────────────── 토스트
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  // ───────────────────────────────────────────────────── 렌더
+  function render() {
+    var token = ++S.renderToken;
+    var rt = S.route;
+    if (rt.name === 'study' || rt.name === 'listen') document.body.dataset.screen = rt.name;
+    var app = document.getElementById('app');
+    var chain;
+    if (rt.name === 'welcome') chain = Promise.resolve(viewWelcome());
+    else if (rt.name === 'home') chain = Promise.resolve(viewHome());
+    else if (rt.name === 'subjects') chain = Promise.resolve(viewSubjects());
+    else if (rt.name === 'subject') chain = Promise.resolve(viewSubject(rt.params.si));
+    else if (rt.name === 'study' && rt.params.mode === 'trial') chain = viewTrialRoute(token);
+    else if (rt.name === 'study' && rt.params.mode === 'review') chain = viewReviewRoute(token);
+    else if (rt.name === 'study') chain = prepareStudy(rt, token).then(function (s) { return s ? viewStudy(s) : null; });
+    else if (rt.name === 'wrong') chain = viewWrong(token);
+    else if (rt.name === 'listen') chain = viewListen(token);
+    else if (rt.name === 'my') chain = Promise.resolve(viewMy());
+    else if (rt.name === 'settings') chain = Promise.resolve(viewSettings());
+    else if (rt.name === 'plans') chain = Promise.resolve(viewPlans());
+    else if (rt.name === 'guide') chain = Promise.resolve(viewGuide());
+    else if (rt.name === 'examInfo') chain = Promise.resolve(viewExamInfo());
+    else if (rt.name === 'auth') chain = Promise.resolve(viewAuth());
+    else if (rt.name === 'checkout') chain = Promise.resolve(viewCheckout(rt.params.planId));
+    else if (rt.name === 'legal') chain = Promise.resolve(viewLegal(rt.params.tab));
+    else if (rt.name === 'feedback') chain = Promise.resolve(viewFeedback());
+    else chain = Promise.resolve(viewHome());
+
+    chain.then(function (html) {
+      if (token !== S.renderToken || html == null) return;
+      document.body.dataset.screen = S.route.name;
+      document.body.dataset.essence = essenceOn() ? 'on' : 'off';
+      app.innerHTML = html;
+      renderTabbar();
+      updateDemoBar();
+      syncAudioProgress();
+      if (S.route.name === 'auth' && S.authUi && S.authUi.focusId) {
+        var fe = document.getElementById(S.authUi.focusId);
+        S.authUi.focusId = null;
+        if (fe) { try { fe.focus(); } catch (e) {} }
+      }
+      var screen = app.querySelector('.screen');
+      if (screen && window.scrollY > 6) screen.classList.add('scrolled');
+      if (S.route.name === 'study' || S.route.name === 'listen') requestWake(); else releaseWake();
+      maybeAutoRead();
+    }).catch(function (err) {
+      if (token !== S.renderToken) return;
+      console.error(err);
+      document.body.dataset.screen = S.route.name;
+      app.innerHTML = '<div class="screen narrow"><div style="padding:40px 0 14px">' + topbar({ title: '문제가 생겼어요' }) + '</div>' +
+        '<div class="card empty"><div class="empty-ico">🦉</div><b>' + esc((err && err.message) || '화면을 불러오지 못했어요.') + '</b>' +
+        '<p>잠시 뒤 다시 시도해 주세요.</p>' +
+        '<div class="cta-row" style="max-width:300px;margin:16px auto 0"><button type="button" class="btn navy wide" data-act="go" data-href="#/">홈으로</button></div></div></div>';
+      renderTabbar();
+    });
+  }
+
+  // ───────────────────────────────────────────────────── 동작(이벤트 위임)
+  function handleAct(act, el, ev) {
+    var s = S.session;
+    switch (act) {
+      case 'back': goBack(); break;
+      case 'demo-reset': resetDemoState(); break;
+      case 'welcome-go': {
+        markWelcomeSeen();
+        var wdest = el.getAttribute('data-v');
+        if (wdest === 'auth') navigate('#/auth');
+        else if (wdest === 'trial') navigate('#/trial');
+        else navigate('#/');
+        break;
+      }
+      case 'toggle-autoread': {
+        S.settings.autoRead = !S.settings.autoRead;
+        saveSettings();
+        autoReadState.blocked = false;
+        if (!S.settings.autoRead) {
+          if (S.playingKind === 'q' || S.playingKind === 'e') { stopAudio(); S.playingKind = null; }
+          resetExplainState();
+          autoReadState.key = autoReadQuestionKey(S.session);
+          toast('자동 낭독 정지 — 다음 문제부터 자동으로 읽지 않아요.');
+        } else {
+          autoReadState.key = null;
+          // 🔁 문제 반복 재생 모드에서 해설이 끝난 문제라면 반복을 다시 이어 간다(자동 낭독 ON이 된 순간)
+          if (S.route.name === 'study' && s && s.answered && !s.finished && s.queue.length && !S.settings.autoNext
+              && autoNextState.explainDone && !S.playingKind && !A.cur) {
+            scheduleAutoNext(s, autoNextState.skipped ? AUTO_REPEAT_SKIP_DELAY : AUTO_NEXT_DELAY, autoNextState.skipped);
+          }
+          toast('자동 낭독을 켰어요 — 문제 화면에 들어오면 자동으로 읽어 드려요.');
+        }
+        render();
+        break;
+      }
+      case 'toggle-all-explain': {
+        applyExplainMode(explainToggleInfo(explainReadMode()).all.next);
+        break;
+      }
+      case 'toggle-wrong-explain': {
+        applyExplainMode(explainToggleInfo(explainReadMode()).wrong.next);
+        break;
+      }
+      case 'set-explain-mode': {   // 하위 호환(외부 호출이 남아 있어도 그대로 동작)
+        applyExplainMode(el.getAttribute('data-v'));
+        break;
+      }
+      case 'toggle-autonext': {
+        // ⏭ 문제 자동 넘김 ↔ 🔁 문제 반복 재생 — settings.autoNext 하나로 2상태(기존 저장값 100% 호환)
+        var prevExplainDone = autoNextState.explainDone, prevSkipped = autoNextState.skipped;
+        S.settings.autoNext = !S.settings.autoNext;
+        saveSettings();
+        clearAutoNext();   // 모드가 바뀌면 이전에 예약된 자동 넘김·반복 타이머는 즉시 취소
+        if (!S.settings.autoNext) {
+          toast('문제 반복 재생 — 이 문제를 계속 반복해서 읽어 드려요.');
+          // 해설이 이미 끝난 문제라면 곧바로 반복 예약 — 자동 낭독 ON 일 때만(무한 루프 안전 가드)
+          if (S.route.name === 'study' && s && s.answered && !s.finished && s.queue.length && S.settings.autoRead
+              && prevExplainDone && !S.playingKind && !A.cur) {
+            scheduleAutoNext(s, prevSkipped ? AUTO_REPEAT_SKIP_DELAY : AUTO_NEXT_DELAY, prevSkipped);
+          }
+        } else {
+          toast('문제 자동 넘김 — 해설이 끝나면 다음 문제로 넘어가요.');
+        }
+        render();
+        break;
+      }
+      case 'tab':
+      case 'go': {
+        var href = el.getAttribute('data-href') || '#/';
+        if (S.route.name === 'study' && S.session && S.session.finished) {
+          S.session = null;
+          navigate(href, { push: false });
+        } else navigate(href);
+        break;
+      }
+      case 'essence-mode': {
+        // 📚 전체 ↔ 🔥 엑기스 핵심 (개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선) — settings.essenceMode 에 저장
+        var wantCore = el.getAttribute('data-v') === 'core';
+        if (!!S.settings.essenceMode === wantCore) break;
+        S.settings.essenceMode = wantCore;
+        saveSettings();
+        if (S.route.name === 'study') {
+          stopAudio(); stopVoice(); resetExplainState();
+          S.playingKind = null; S.voiceMsg = '';
+          S.session = null;
+        }
+        if (wantCore) ensureEssenceReady();
+        toast(wantCore ? '🔥 엑기스 핵심 모드 — 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 문항만 풀어요.' : '전체 문항 모드 — 모든 문항을 풀어요.');
+        render();
+        break;
+      }
+      case 'toggle-type': {
+        // 🎛️ 문제 유형 칩 (O/X · 계산 · 단답) — 홈·과목 상세에서 켜고 끄면 카운트·학습 큐에 바로 반영. 최소 1개 유형은 보호.
+        var tq = el.getAttribute('data-v');
+        if (TYPE_KEYS.indexOf(tq) < 0) break;
+        var scSi = el.getAttribute('data-si');
+        var scSiN = (scSi == null || scSi === '') ? null : parseInt(scSi, 10);
+        var curT = typePrefs();
+        var scCounts = scSiN == null ? examCounts() : suCounts(S.meta.subjects[scSiN]);
+        var curAvail = availTypesForCounts(scCounts);
+        if (curT[tq]) {
+          var remain = curAvail.filter(function (k) { return k !== tq && curT[k]; });
+          if (!remain.length) { toast('최소 1개 유형은 켜 두셔야 해요'); break; }
+        }
+        var nextT = { ox: !!curT.ox, calc: !!curT.calc, short: !!curT.short };
+        nextT[tq] = !curT[tq];
+        S.settings.types = nextT;
+        saveSettings();
+        if (S.route.name === 'study') S.session = null;
+        render();
+        break;
+      }
+      case 'types-preset': {
+        // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형] · [섞기] 원터치 프리셋 (radio 동작: 켜진 버튼을 다시 눌러도 유지)
+        var pm = el.getAttribute('data-v');
+        var preset = TYPE_MODE_PRESETS[pm];
+        if (!preset) break;
+        var pcur = typePrefs();
+        if (pcur.ox === preset.ox && pcur.calc === preset.calc && pcur.short === preset.short) break;
+        S.settings.types = { ox: preset.ox, calc: preset.calc, short: preset.short };
+        saveSettings();
+        if (S.route.name === 'study') S.session = null;
+        toast(pm === 'ox' ? 'O/X·출퇴근 모드 — O/X 문제만 골라요. 귀로 듣고 O/X로 답해요.'
+          : pm === 'short' ? '단답형 모드 — 계산형·주관식 단답만 골라요.'
+          : '섞기 모드 — 모든 유형을 섞어 풀어요.');
+        render();
+        break;
+      }
+      case 'types-all': {
+        S.settings.types = { ox: true, calc: true, short: true };
+        saveSettings();
+        stopAudio(); stopVoice(); resetExplainState();
+        S.playingKind = null; S.voiceMsg = '';
+        S.session = null;
+        render();
+        break;
+      }
+      case 'wrong-type': {
+        // 📕 오답노트 유형 칩 (전체 · O/X · 계산 · 단답) — 단일 선택, S.settings.wrongType 에 저장(새로고침·탭 이동 후 유지)
+        var wv = rvClampSel(el.getAttribute('data-v'));
+        var whref = el.getAttribute('data-href');
+        if (wrongTypeSel() === wv && !whref) break;
+        S.settings.wrongType = wv;
+        saveSettings();
+        if (S.session && S.session.mode === 'wrong') S.session = null;
+        if (whref) navigate(whref); else render();
+        break;
+      }
+      case 'review-type': {
+        // 🔄 망각곡선 복습 유형 칩 (전체 · O/X · 계산 · 단답) — 복습 큐를 선택한 유형만으로 다시 만든다
+        var rvv = rvClampSel(el.getAttribute('data-v'));
+        var sameRev = reviewTypeSel() === rvv && S.session && S.session.mode === 'review' && !S.session.finished && S.session.queue.length > 0;
+        if (sameRev) break;
+        S.settings.reviewType = rvv;
+        saveSettings();
+        if (S.session && S.session.mode === 'review') S.session = null;
+        stopAudio(); stopVoice(); resetExplainState();
+        S.playingKind = null; S.voiceMsg = '';
+        render();
+        toast(rvv === 'all' ? '전체 유형으로 복습해요' : RV_LABEL[rvv] + ' 문제만 복습해요');
+        break;
+      }
+      case 'review-continue': {
+        // 복습 완료 화면 — 오늘 남은 복습 대기(다른 유형 포함)를 전체 유형으로 이어서
+        S.settings.reviewType = 'all';
+        saveSettings();
+        S.session = null;
+        if (S.route.hash === '#/review') render(); else navigate('#/review');
+        break;
+      }
+      case 'resume': navigate('#/study/resume'); break;
+      case 'open-goal': openSheet('goal'); break;
+      case 'goal-pick': {
+        S.settings.goal = clampGoal(parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20));
+        saveSettings(); closeSheet(); toast('하루 목표를 ' + S.settings.goal + '문제로 바꿨어요.');
+        render();
+        break;
+      }
+      case 'goal-custom-save': {
+        var inp = (S.sheet && S.sheet.kind === 'goal') ? document.getElementById('goalSheetInput') : document.getElementById('goalCustomInput');
+        var rawGoal = inp ? String(inp.value || '').trim() : '';
+        var nGoal = parseInt(rawGoal, 10);
+        if (!/^\d+$/.test(rawGoal) || !isFinite(nGoal) || nGoal < goalMin() || nGoal > goalMax()) {
+          toast('하루 목표는 ' + goalMin() + '~' + goalMax() + ' 사이 숫자로 입력해 주세요.');
+          break;
+        }
+        S.settings.goal = nGoal; saveSettings();
+        if (S.sheet && S.sheet.kind === 'goal') closeSheet();
+        toast('하루 목표를 ' + nGoal + '문제로 바꿨어요.');
+        render();
+        break;
+      }
+      case 'close-sheet':
+        if (ev && ev.target === el) closeSheet();
+        break;
+      case 'subj-round':
+        S.subjectsRound = el.getAttribute('data-v');
+        render();
+        break;
+      case 'listen-subject': {
+        var si0 = parseInt(el.getAttribute('data-si'), 10);
+        var su0 = S.meta.subjects[si0];
+        if (!su0) break;
+        var first = null;
+        for (var i = 0; i < su0.units.length; i++) if (su0.units[i].oxWithAudio > 0) { first = su0.units[i]; break; }
+        if (!first) { toast('이 과목에는 아직 귀를 풀 음성이 없어요.'); break; }
+        stopAudio(); stopVoice(); S.listen = null;
+        S.settings.listenSi = si0; S.settings.listenUi = first.ui; saveSettings();
+        navigate('#/listen');
+        break;
+      }
+      case 'answer': answerOX(el.getAttribute('data-v')); break;
+      case 'submit': submitInput(); break;
+      case 'hint':
+        if (s && !s.answered) { s.hints[el.getAttribute('data-v')] = !s.hints[el.getAttribute('data-v')]; render(); }
+        break;
+      case 'next': nextQuestion(); break;
+      case 'play': studyPlay(el.getAttribute('data-v') || 'q'); break;
+      case 'mic': startStudyVoice({ gesture: true }); break;
+      case 'listen-mic': startListenVoice({ gesture: true }); break;
+      case 'set-gender': {
+        var g = el.getAttribute('data-v') === 'male' ? 'male' : 'female';
+        if (S.settings.gender === g) break;
+        S.settings.gender = g; saveSettings();
+        if (A.cur) { stopAudio(); S.playingKind = null; }
+        toast('기본 목소리를 ' + audioDisplay(g).name + '(으)로 바꿨어요.');
+        render();
+        break;
+      }
+      case 'set-rate': {
+        var r = parseFloat(el.getAttribute('data-v')) || 1;
+        S.settings.rate = r; saveSettings();
+        if (A.el) { try { A.el.playbackRate = r; } catch (e) {} }
+        toast('배속 ' + Number(r).toFixed(1) + 'x');
+        render();
+        break;
+      }
+      case 'set-goal': {
+        S.settings.goal = clampGoal(parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20)); saveSettings();
+        toast('하루 목표를 ' + S.settings.goal + '문제로 바꿨어요.');
+        render();
+        break;
+      }
+      case 'toggle-voice': {
+        if (!S.settings.voice && !srAvailable()) { toast('이 기기에서는 음성 답하기를 지원하지 않아요.'); break; }
+        S.settings.voice = !S.settings.voice; saveSettings();
+        if (S.settings.voice) { S.settings.voiceUserOff = false; V.armed = true; V.gestureNeeded = false; V.retryCount = 0; }
+        else { S.settings.voiceUserOff = true; V.armed = false; V.gestureNeeded = false; stopVoice(); }
+        saveSettings();
+        toast('음성 답하기를 ' + (S.settings.voice ? '켰어요' : '껐어요'));
+        render();
+        break;
+      }
+      case 'wrong-del': {
+        var id = el.getAttribute('data-id');
+        if (id && S.progress.wrong[id]) { delete S.progress.wrong[id]; saveProgress(); toast('오답노트에서 지웠어요.'); render(); }
+        break;
+      }
+      case 'open-listener': openSheet('listener'); break;
+      case 'open-ask': openAsk(); break;
+      case 'ask-type':
+        if (S.sheet && S.sheet.kind === 'ask') { askTextNow(); S.sheet.data.type = el.getAttribute('data-v'); renderSheet(); }
+        break;
+      case 'ask-save': askSave(); break;
+      case 'ask-blog': askToBlog(); break;
+      case 'ask-exam': toast('지금은 ' + S.meta.name + ' 전용 질문함이에요. 다른 시험은 다음 확장에서 열려요.'); break;
+      case 'question-del': {
+        var qid = el.getAttribute('data-qid');
+        S.questions = (S.questions || []).filter(function (q) { return q.qid !== qid; });
+        saveQuestions(); toast('질문을 삭제했어요.'); render();
+        break;
+      }
+      case 'listen-pick': {
+        var si = parseInt(el.getAttribute('data-si'), 10);
+        var ui = parseInt(el.getAttribute('data-ui'), 10);
+        stopAudio(); stopVoice(); S.listen = null;
+        S.settings.listenSi = si; S.settings.listenUi = ui; saveSettings();
+        closeSheet();
+        render();
+        break;
+      }
+      case 'l-play': listenPlayToggle(); break;
+      case 'l-prev': listenMove(-1); break;
+      case 'l-next': listenMove(1); break;
+      case 'l-answer': listenAnswer(el.getAttribute('data-v')); break;
+      case 'open-reset': openSheet('reset'); break;
+      case 'reset-confirm': {
+        stopAudio(); stopVoice();
+        S.progress = defaultProgress(); saveProgress();
+        S.srs = defaultSrs(); saveSrs();
+        closeSheet(); S.session = null; S.listen = null;
+        toast('학습 기록을 초기화했어요.');
+        render();
+        break;
+      }
+      case 'plan-pick': {
+        var planId = el.getAttribute('data-v');
+        if (!planOf(planId)) { toast('플랜을 찾을 수 없어요.'); break; }
+        S.checkout = { planId: planId, method: 'store', agreeWithdraw: false, agreeOrder: false, agreeChange: false };
+        navigate('#/checkout/' + planId);
+        break;
+      }
+      case 'auth-tab': {
+        var emEl = document.getElementById('authEmail');
+        var pwElT = document.getElementById('authPw');
+        if (emEl) S.authUi.email = emEl.value;
+        if (pwElT) S.authUi.pw = pwElT.value;
+        S.authUi.tab = el.getAttribute('data-v') === 'signup' ? 'signup' : 'login';
+        S.authUi.err = ''; S.authUi.errField = ''; S.authUi.focusId = null;
+        render();
+        break;
+      }
+      case 'auth-login': {
+        var em = String((document.getElementById('authEmail') || {}).value || '').trim();
+        var pw = String((document.getElementById('authPw') || {}).value || '');
+        var emOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+        var pwOk = pw.trim().length >= 4;
+        if (!emOk || !pwOk) {
+          S.authUi.err = !emOk ? '이메일 형식을 확인해 주세요. (예: example@email.com)' : '비밀번호는 공백을 뺀 4자 이상으로 입력해 주세요.';
+          S.authUi.email = em; S.authUi.pw = pw;
+          S.authUi.errField = !emOk ? 'email' : 'pw';
+          S.authUi.focusId = !emOk ? 'authEmail' : 'authPw';
+          render();
+          break;
+        }
+        S.auth = { v: 1, mode: 'member', email: em, provider: 'email', marketing: false, agreedTerms: true, agreedPrivacy: true, joinedAt: Date.now() };
+        saveAuth();
+        resetAuthUi();
+        toast('로그인했어요(데모 — 이 기기에만 저장돼요).');
+        afterAuthLand();
+        break;
+      }
+      case 'auth-signup': {
+        var em2 = String((document.getElementById('authEmail') || {}).value || '').trim();
+        var pw2 = String((document.getElementById('authPw') || {}).value || '');
+        var agT = document.getElementById('authAgreeTerms');
+        var agM = document.getElementById('authAgreeMarketing');
+        var em2Ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em2);
+        var pw2Ok = pw2.trim().length >= 4;
+        if (!agT || !agT.checked || !em2Ok || !pw2Ok) {
+          S.authUi.errField = !agT || !agT.checked ? 'terms' : (!em2Ok ? 'email' : 'pw');
+          S.authUi.err = S.authUi.errField === 'terms' ? '필수 약관에 동의해 주세요.' : (S.authUi.errField === 'email' ? '이메일 형식을 확인해 주세요. (예: example@email.com)' : '비밀번호는 공백을 뺀 4자 이상으로 입력해 주세요.');
+          S.authUi.email = em2; S.authUi.pw = pw2;
+          S.authUi.agreeTerms = !!(agT && agT.checked);
+          S.authUi.focusId = S.authUi.errField === 'terms' ? 'authAgreeTerms' : (S.authUi.errField === 'email' ? 'authEmail' : 'authPw');
+          render();
+          break;
+        }
+        S.auth = { v: 1, mode: 'member', email: em2, provider: 'email', marketing: !!(agM && agM.checked), agreedTerms: true, agreedPrivacy: true, joinedAt: Date.now() };
+        saveAuth();
+        resetAuthUi();
+        toast('회원가입 완료(데모) — 실제 서버 인증은 출시 때 연결돼요.');
+        afterAuthLand();
+        break;
+      }
+      case 'auth-social': {
+        toast('출시 시 실제 계정 연동 예정이에요 — 지금은 데모 체험 로그인을 이용해 주세요.');
+        break;
+      }
+      case 'auth-demo': {
+        S.auth = { v: 1, mode: 'member', email: 'demo@example.com', provider: 'demo', marketing: false, agreedTerms: true, agreedPrivacy: true, joinedAt: Date.now() };
+        saveAuth();
+        resetAuthUi();
+        toast('데모 체험 로그인 — 이 기기에만 저장돼요.');
+        afterAuthLand();
+        break;
+      }
+      case 'auth-guest': {
+        S.auth = defaultAuth(); saveAuth();
+        resetAuthUi();
+        toast('비회원으로 계속 학습할게요.');
+        navigate('#/');
+        break;
+      }
+      case 'auth-logout': {
+        S.auth = defaultAuth(); saveAuth();
+        resetAuthUi();
+        toast('로그아웃했어요 — 학습 기록은 이 기기에 그대로 남아 있어요.');
+        render();
+        break;
+      }
+      case 'alarm-toggle': {
+        S.settings.alarmOn = !S.settings.alarmOn; saveSettings();
+        if (S.settings.alarmOn) toast('학습 알람을 켰어요 — 매일 ' + (S.settings.alarmTime || '08:00') + '에 알려 드려요.');
+        else toast('학습 알람을 껐어요.');
+        render();
+        break;
+      }
+      case 'alarm-save': {
+        var atEl = document.getElementById('alarmToggle');
+        var atVal = document.getElementById('alarmTime');
+        var vAt = atVal ? String(atVal.value || '').trim() : '';
+        if (!/^\d{2}:\d{2}$/.test(vAt)) { toast('알람 시각을 골라 주세요.'); break; }
+        S.settings.alarmTime = vAt; saveSettings();
+        toast('학습 알람 시각을 ' + vAt + '로 저장했어요.');
+        render();
+        break;
+      }
+      case 'notif-request': {
+        if (typeof Notification === 'undefined') { toast('이 브라우저는 웹 알림을 지원하지 않아요.'); break; }
+        try {
+          var pr = Notification.requestPermission();
+          if (pr && pr.then) pr.then(function (res) { alarmPermToast(res); render(); }).catch(function () {});
+          else { alarmPermToast(Notification.permission); render(); }
+        } catch (e) { toast('알림 권한을 요청하지 못했어요.'); }
+        break;
+      }
+      case 'plan-cancel-open': {
+        if (!hasPlan()) { toast('이용 중인 플랜이 없어요.'); break; }
+        S.sheet = { kind: 'plancancel' }; renderSheet();
+        break;
+      }
+      case 'plan-cancel-confirm': {
+        if (!hasPlan()) { S.sheet = null; renderSheet(); toast('이용 중인 플랜이 없어요.'); break; }
+        S.settings.planCanceled = true; saveSettings();
+        S.sheet = null; renderSheet();
+        toast('구독을 해지했어요(미리보기) — ' + dateLabel(S.settings.planExpiresAt || '') + '까지 이용할 수 있어요.');
+        render();
+        break;
+      }
+      case 'plan-resume': {
+        if (!hasPlan()) break;
+        S.settings.planCanceled = false; saveSettings();
+        toast('해지 예약을 취소했어요 — 플랜이 그대로 이어져요.');
+        render();
+        break;
+      }
+      case 'legal-tab': {
+        var ltab = el.getAttribute('data-v') || 'terms';
+        if (['terms', 'privacy', 'refund', 'business'].indexOf(ltab) < 0) break;
+        var lh = '#/legal/' + ltab;
+        if (location.hash === lh) break;
+        S.nav.internalHash = lh;
+        location.hash = lh;
+        break;
+      }
+      case 'pay-method': {
+        if (!S.checkout) break;
+        S.checkout.method = el.getAttribute('data-v') === 'card' ? 'card' : 'store';
+        render();
+        break;
+      }
+      case 'pay-confirm': {
+        if (!S.checkout) break;
+        var ck = S.checkout;
+        var pl = planOf(ck.planId);
+        if (!pl) break;
+        if (!(ck.agreeWithdraw && ck.agreeOrder)) { toast('필수 동의에 모두 체크해 주세요.'); break; }
+        var curPlanId = hasPlan() ? S.settings.plan : '';
+        if (curPlanId && curPlanId === pl.id) { toast('이미 이 플랜을 이용 중이에요. 다른 플랜은 플랜 화면에서 골라 주세요.'); break; }
+        if (curPlanId && curPlanId !== pl.id && !ck.agreeChange) { toast('플랜 변경 확인에 체크해 주세요.'); break; }
+        applyPlan(ck.planId);
+        S.checkout = null;
+        toast('미리보기 완료 — 실제 결제는 일어나지 않았어요. 이 기기에서 ' + pl.name + ' 이용권을 테스트로 열었어요.');
+        navigate('#/my');
+        break;
+      }
+      case 'fb-star': {
+        S.fbUi.stars = parseInt(el.getAttribute('data-v'), 10) || 0;
+        S.fbUi.submitted = false;
+        render();
+        break;
+      }
+      case 'fb-cat': {
+        S.fbUi.cat = el.getAttribute('data-v') || FB_CATS[0];
+        render();
+        break;
+      }
+      case 'fb-submit': {
+        var fbInp = document.getElementById('fbText');
+        if (fbInp) S.fbUi.text = fbInp.value;
+        if (!(S.fbUi.stars > 0)) { toast('별점을 먼저 선택해 주세요.'); break; }
+        S.feedback.unshift({ id: 'f' + Date.now(), stars: S.fbUi.stars, category: S.fbUi.cat || FB_CATS[0], text: String(S.fbUi.text || '').trim(), createdAt: Date.now() });
+        saveFeedback();
+        S.fbUi.submitted = true;
+        toast('평가해 주셔서 감사합니다! 소중한 의견을 기기에 저장했어요.');
+        render();
+        break;
+      }
+      case 'store-review': {
+        var revUrl = String((S.meta && S.meta.storeReviewUrl) || '').trim();
+        if (revUrl) { try { window.open(revUrl, '_blank', 'noopener'); } catch (e) {} }
+        else toast('출시 후 스토어 리뷰로 연결됩니다.');
+        break;
+      }
+      case 'open-ask-general': openAskGeneral(); break;
+      case 'open-withdraw': {
+        S.sheet = { kind: 'withdraw', wdText: '', wdOk: false };
+        renderSheet();
+        break;
+      }
+      case 'withdraw-confirm': {
+        if (!S.sheet || S.sheet.kind !== 'withdraw' || !S.sheet.wdOk) break;
+        stopAudio(); stopVoice();
+        S.auth = defaultAuth(); saveAuth();
+        S.settings = defaultSettings(); saveSettings();
+        S.progress = defaultProgress(); saveProgress();
+        S.questions = []; saveQuestions();
+        S.feedback = []; saveFeedback();
+        S.trial = defaultTrial(); saveTrial();
+        S.srs = defaultSrs(); saveSrs();
+        S.session = null; S.listen = null; S.checkout = null;
+        S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '' };
+        S.fbUi = { stars: 0, cat: '', text: '', submitted: false };
+        S.sheet = null;
+        renderSheet();
+        toast('회원 탈퇴가 완료됐어요 — 이 기기의 계정 정보와 데이터를 지웠어요.');
+        render();
+        break;
+      }
+    }
+  }
+
+  // 콘텐츠 보호 — 입력란·[data-allow-select]만 선택·복사 허용
+  function isEditableTarget(t) {
+    var ae = document.activeElement;
+    if (t && t.closest && t.closest('input, textarea, [contenteditable="true"], [data-allow-select]')) return true;
+    if (ae && ae.closest && ae.closest('input, textarea, [contenteditable="true"], [data-allow-select]')) return true;
+    return false;
+  }
+
+  // 첫 사용자 조작(탭·키)을 기억해 두면 브라우저 자동재생 정책상 그다음부터 자동 낭독이 허용된다
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (evt) {
+    document.addEventListener(evt, function () {
+      autoReadState.unlocked = true;
+      if (autoReadState.blocked) autoReadState.blocked = false;
+    }, { passive: true, capture: true });
+  });
+
+  // 로그인·회원가입 뒤 이동 — 대문에서 들어온 경우엔 대문으로 되돌아가지 않고 홈으로 보낸다
+  function afterAuthLand() {
+    var top = S.nav.stack.length ? S.nav.stack[S.nav.stack.length - 1] : null;
+    if (top === '#/welcome') { S.nav.stack = []; navigate('#/', { push: false }); return; }
+    if (S.nav.stack.length) goBack(); else navigate('#/my');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!el) return;
+    if (el.disabled) return;
+    handleAct(el.getAttribute('data-act'), el, ev);
+  });
+
+  document.addEventListener('contextmenu', function (ev) {
+    if (!isEditableTarget(ev.target)) ev.preventDefault();
+  });
+  document.addEventListener('copy', function (ev) {
+    if (!isEditableTarget(ev.target)) ev.preventDefault();
+  });
+  document.addEventListener('cut', function (ev) {
+    if (!isEditableTarget(ev.target)) ev.preventDefault();
+  });
+  document.addEventListener('dragstart', function (ev) {
+    if (!isEditableTarget(ev.target)) ev.preventDefault();
+  });
+
+  document.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var k = t.getAttribute('data-chk');
+    if (!k) return;
+    if (S.route.name === 'auth') {
+      if (k === 'agreeTerms') {
+        S.authUi.agreeTerms = !!t.checked;
+      } else if (k === 'marketing') {
+        S.authUi.marketing = !!t.checked;
+      }
+    } else if (S.route.name === 'checkout' && S.checkout) {
+      if (k === 'agreeWithdraw') S.checkout.agreeWithdraw = !!t.checked;
+      if (k === 'agreeOrder') S.checkout.agreeOrder = !!t.checked;
+      if (k === 'agreeChange') S.checkout.agreeChange = !!t.checked;
+      var pb = document.getElementById('payBtn');
+      var curCkId = hasPlan() ? S.settings.plan : '';
+      var sameCk = !!curCkId && S.checkout.planId === curCkId;
+      if (pb) pb.disabled = !(S.checkout.agreeWithdraw && S.checkout.agreeOrder) || sameCk || (!!curCkId && !sameCk && !S.checkout.agreeChange);
+    }
+  });
+
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t) return;
+    if (t.id === 'ansInput' && S.session) S.session.draft = t.value;
+    if (t.id === 'askInput' && S.sheet && S.sheet.data) S.sheet.data.text = t.value;
+    if (t.id === 'fbText') S.fbUi.text = t.value;
+    if (t.id === 'authEmail' && S.route.name === 'auth') S.authUi.email = t.value;
+    if (t.id === 'authPw' && S.route.name === 'auth') S.authUi.pw = t.value;
+    if (t.id === 'goalCustomInput' || t.id === 'goalSheetInput') {
+      var gpv = document.getElementById('goalPreview');
+      if (gpv) gpv.textContent = goalPaceText(t.value);
+    }
+    if (t.id === 'withdrawConfirm' && S.sheet && S.sheet.kind === 'withdraw') {
+      S.sheet.wdText = t.value;
+      S.sheet.wdOk = t.value.trim() === '탈퇴';
+      var wb = document.getElementById('withdrawConfirmBtn');
+      if (wb) wb.disabled = !S.sheet.wdOk;
+    }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target && ev.target.id === 'ansInput') {
+      ev.preventDefault();
+      submitInput();
+    }
+    if (ev.key === 'Escape' && S.sheet) closeSheet();
+    var mod = ev.ctrlKey || ev.metaKey;
+    if (mod && ev.key) {
+      var k = String(ev.key).toLowerCase();
+      if (k === 's' || k === 'p' || k === 'u') { ev.preventDefault(); return; }
+      if (k === 'c' && !isEditableTarget(ev.target)) { ev.preventDefault(); return; }
+    }
+  });
+
+  window.addEventListener('hashchange', onHashChange);
+  window.addEventListener('scroll', function () {
+    var screen = document.querySelector('#app .screen');
+    if (screen) screen.classList.toggle('scrolled', window.scrollY > 6);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && (S.route.name === 'study' || S.route.name === 'listen')) requestWake();
+  });
+
+  // 무료 문제 자정 리셋 카운트다운 · 학습 알람 시각 확인 (30초마다)
+  setInterval(function () {
+    var fr = document.getElementById('freeRemain');
+    if (fr && S.settings && S.route && S.route.name === 'settings') fr.textContent = freeRemainText();
+    checkAlarm();
+  }, 30000);
+
+  // ───────────────────────────────────────────────────── 부트
+  function boot() {
+    // 신규 고객 체험 모드 판정 — ?demo=customer · sessionStorage(owl_demo_customer=1) · window.__OWL_CUSTOMER_DEMO === true
+    // 일반 주소(?demo=customer 없음)로 열면 세션 플래그를 지워 체험 모드가 절대 남지 않는다.
+    try {
+      var qd = queryDemoCustomer();
+      var wd = window.__OWL_CUSTOMER_DEMO === true;
+      var sd = sessionStorage.getItem(DEMO_SESSION_KEY) === '1';
+      if (qd) { try { sessionStorage.setItem(DEMO_SESSION_KEY, '1'); } catch (e) {} sd = true; }
+      else if (!wd) { try { sessionStorage.removeItem(DEMO_SESSION_KEY); } catch (e) {} sd = false; }
+      _demoEntry = qd ? 'query' : wd ? 'window' : sd ? 'session' : '';
+      _demoActive = !!(qd || wd || sd);
+    } catch (e) { _demoActive = false; _demoEntry = ''; }
+    Promise.all([
+      fetch('data/exam.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('시험 데이터를 불러오지 못했어요 (' + r.status + ')'); return r.json(); }),
+      fetch('data/audio/index.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('음성 목록을 불러오지 못했어요 (' + r.status + ')'); return r.json(); }),
+      fetch('data/neighbors.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (res) {
+      S.meta = res[0];
+      var aj = res[1];
+      var nb = res[2];
+      S.neighbors = (nb && Array.isArray(nb.groups) && nb.items) ? nb : { groups: [], items: {} };
+      var ex = S.meta.examId;
+      var pfx = demoMode() ? DEMO_LS_PREFIX : LS_PREFIX;
+      LS.progress = pfx + ex + '_progress';
+      LS.settings = pfx + ex + '_settings';
+      LS.questions = pfx + ex + '_questions';
+      LS.auth = pfx + ex + '_auth';
+      LS.feedback = pfx + ex + '_feedback';
+      LS.trial = pfx + ex + '_trial';
+      LS.srs = pfx + ex + '_srs';
+      LS.welcome = pfx + ex + '_welcome_seen';
+      LS.essence = pfx + ex + '_essence';
+      document.title = S.meta.appTitle || document.title;
+      document.body.dataset.exam = ex;
+      document.body.classList.add('owl-protected');
+
+      S.progress = Object.assign(defaultProgress(), loadStore(LS.progress, {}));
+      S.settings = Object.assign(defaultSettings(), loadStore(LS.settings, {}));
+      S.questions = loadStore(LS.questions, []);
+      S.auth = Object.assign(defaultAuth(), loadStore(LS.auth, {}));
+      S.feedback = loadStore(LS.feedback, []);
+      if (!Array.isArray(S.feedback)) S.feedback = [];
+      S.trial = Object.assign(defaultTrial(), loadStore(LS.trial, {}));
+      S.srs = loadStore(LS.srs, {});
+      if (!S.srs || typeof S.srs !== 'object' || Array.isArray(S.srs)) S.srs = {};
+      if (!Array.isArray(S.questions)) S.questions = [];
+      if (!S.progress.counts) S.progress.counts = {};
+      if (!S.progress.where) S.progress.where = {};
+      if (!S.progress.wrong) S.progress.wrong = {};
+      if (!S.progress.daily) S.progress.daily = {};
+      if (!S.progress.subj || typeof S.progress.subj !== 'object') S.progress.subj = {};
+      if (!S.settings.gender) S.settings.gender = 'female';
+      if (!S.settings.rate) S.settings.rate = featInt('defaultRate', 1.0);
+      if (!S.settings.goal) S.settings.goal = featInt('goalDefault', 20);
+      if (!S.settings.plan) S.settings.plan = 'free';
+      if (typeof S.settings.autoRead !== 'boolean') S.settings.autoRead = true;
+      if (typeof S.settings.autoNext !== 'boolean') S.settings.autoNext = true;
+      if (!EXPLAIN_MODE_LABEL[S.settings.explainReadMode]) S.settings.explainReadMode = 'always';
+      if (typeof S.settings.alarmOn !== 'boolean') S.settings.alarmOn = false;
+      if (!/^\d{2}:\d{2}$/.test(String(S.settings.alarmTime || ''))) S.settings.alarmTime = '08:00';
+      if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
+      if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
+      if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
+      if (!S.settings.types || typeof S.settings.types !== 'object' || Array.isArray(S.settings.types)) S.settings.types = { ox: true, calc: true, short: true };
+      TYPE_KEYS.forEach(function (k) { if (typeof S.settings.types[k] !== 'boolean') S.settings.types[k] = true; });
+      (function () {
+        var av = availTypesForCounts(examCounts());
+        if (av.length && !av.some(function (k) { return S.settings.types[k]; })) {
+          TYPE_KEYS.forEach(function (k) { S.settings.types[k] = true; });
+          saveSettings();
+        }
+      })();
+      // 오답노트 · 망각곡선 복습 유형 필터 상태 복원 (없거나 이 시험에서 허용하지 않는 유형이면 'all')
+      S.settings.wrongType = rvClampSel(S.settings.wrongType);
+      S.settings.reviewType = rvClampSel(S.settings.reviewType);
+      S.settings.goal = clampGoal(S.settings.goal);
+      loadEssenceCache();
+      // 2026-12-24 복구: 예전 코드는 마이크 오류(not-allowed 등)가 나면 settings.voice 를 몰래 false 로 저장했다.
+      // 사용자가 직접 설정에서 끈 것(voiceUserOff)이 아니면 한 번 되돌려 버튼이 다시 살아나게 한다.
+      if (S.settings.voice === false && !S.settings.voiceUserOff) { S.settings.voice = true; saveSettings(); }
+      if (typeof S.settings.listenSi !== 'number' || typeof S.settings.listenUi !== 'number') {
+        var pick = defaultListenUnit();
+        S.settings.listenSi = pick ? pick.si : 0;
+        S.settings.listenUi = pick ? pick.ui : 0;
+      }
+
+      S.audioBase = aj.base || (S.meta.audio && S.meta.audio.base) || '';
+      S.audio = aj.codes || {};
+      initAudio();
+      S.subjectsRound = (S.meta.rounds[0] || { name: '1차' }).name;
+      S.route = parseHash(location.hash || '#/');
+      if (S.route.name === 'subject') S.subjectsRound = subjectRoundOf(S.route.params.si) || S.subjectsRound;
+      // 첫 방문(로그인·맛보기·홈 진입 기록 없음)이면 #/ 대신 대문(#/welcome)을 먼저 연다
+      // 신규 고객 체험 모드에서는 welcome_seen 과 무관하게 항상 대문부터 시작한다
+      if (S.route.name === 'home' && (demoMode() || !welcomeSeen())) {
+        S.route = mkRoute('welcome', {}, '#/welcome');
+        try { history.replaceState(null, '', '#/welcome'); } catch (e) {}
+      } else if (S.route.name !== 'welcome') {
+        markWelcomeSeen();
+      }
+      if (demoMode()) ensureDemoBar();
+      render();
+    }).catch(function (err) {
+      console.error(err);
+      document.getElementById('app').innerHTML = '<div class="screen narrow"><div class="loading">앱을 불러오지 못했어요.<br>' + esc((err && err.message) || '') + '</div></div>';
+    });
+  }
+
+  // 검증·결제 연동용 훅 (읽기 전용 상태 노출 + 유료화 플러그인 제어)
+  window.__OWL = {
+    route: function () { return S.route; },
+    state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome } }; },
+    welcome: function () { return { seen: welcomeSeen(), key: LS.welcome, route: S.route.name }; },
+    demo: function () { return { active: demoMode(), entry: _demoEntry, sessionKey: DEMO_SESSION_KEY, prefix: DEMO_LS_PREFIX, bar: !!document.getElementById('demoBar'), keys: { progress: LS.progress, settings: LS.settings, auth: LS.auth, trial: LS.trial, welcome: LS.welcome } }; },
+    demoReset: function () { resetDemoState(); return true; },
+    autoRead: function () { return { on: !!(S.settings && S.settings.autoRead), key: autoReadState.key, blocked: !!autoReadState.blocked, unlocked: !!autoReadState.unlocked }; },
+    autoNext: function () { return { on: !!(S.settings && S.settings.autoNext), mode: (S.settings && S.settings.autoNext) ? 'next' : 'repeat', pending: !!autoNextState.timer, repeatPending: !!(autoNextState.timer && autoNextState.repeat), repeat: !!autoNextState.repeat, dueAt: autoNextState.dueAt, explainDone: !!autoNextState.explainDone, skipped: !!autoNextState.skipped }; },
+    explainMode: function () { return explainReadMode(); },
+    explainToggle: function () { return explainToggleInfo(explainReadMode()); },
+    auth: function () { return S.auth; },
+    checkout: function () { return S.checkout; },
+    trial: function () { return S.trial; },
+    srs: function () { return S.srs; },
+    srsCounts: function () { return srsCounts(); },
+    srsDue: function () { return srsDueList().map(function (x) { return { id: x.id, m: x.m }; }); },
+    srsStep: function (prev, ok, day) { return srsNext(prev, ok, day); },
+    srsChipText: function (m) { return srsChipText(m); },
+    readiness: function () { return readinessInfo(); },
+    audioEl: function () { return A.el; },
+    audioCur: function () { return A.cur; },
+    session: function () { return S.session; },
+    listen: function () { return S.listen; },
+    stack: function () { return S.nav.stack.slice(); },
+    audioInfo: function (it) { return audioInfo(it); },
+    parseVoice: function (s) { return parseVoice(s); },
+    neighbors: function () { return S.neighbors; },
+    neighborFor: function (it) { return neighborFor(it); },
+    neighborHtmlFor: function (it) { return neighborHTML(it); },
+    explainParts: function (it) { return explainParts(it); },
+    explainHtmlFor: function (it, ok) { return explainHTML({ ok: ok !== false, msg: '', requeued: {} }, it); },
+    numHi: function (s) { return numHi(s); },
+    numHiCount: function (s) { return numHiCount(s); },
+    paywall: function () { return { enabled: paywallEnabled(), limit: paywallLimit(), blocked: paywallBlocked(), plan: S.settings.plan, hasPlan: hasPlan(), expired: planExpired(), expiresAt: S.settings.planExpiresAt || '', canceled: !!S.settings.planCanceled, demo: demoMode() }; },
+    setPaywall: function (on) { if (S.meta && S.meta.paywall) { S.meta.paywall.enabled = !!on; render(); } return paywallBlocked(); },
+    unlock: function (planId) { applyPlan(planId || 'monthly'); render(); return S.settings.plan; },
+    lock: function () { S.settings.plan = 'free'; S.settings.planExpiresAt = ''; S.settings.planCanceled = false; S.settings.planStartedYMD = ''; saveSettings(); render(); return S.settings.plan; },
+    planExpiryFor: function (planId, day) { return planExpiryFor(planId, day); },
+    freeRemain: function () { return freeRemainText(); },
+    goalPace: function (v) { return goalPaceText(v); },
+    essence: function () {
+      var e = S.essence;
+      return {
+        on: essenceOn(), ready: !!e.ready, failed: !!e.failed,
+        ratio: essenceRatio(), minStars: essenceMinStars(), minCover: essenceMinCover(),
+        total: e.ready ? e.total : null, all: (S.meta && S.meta.total) || 0,
+        unitsTotal: e.unitsTotal || 0, unitsCovered: e.unitsCovered || 0, minPerUnit: e.minPerUnit != null ? e.minPerUnit : null,
+        bySubject: e.bySubject || {},
+      };
+    },
+    essenceIds: function (si) { return S.essence.byId[si] ? Object.keys(S.essence.byId[si]) : []; },
+    subjectPay: function (si) { return S.subjects[si] || null; },
+    shortAllowed: function (si) { return subjectAllowsShort(si); },
+    types: function () {
+      var t = typePrefs();
+      return { prefs: t, ox: t.ox, calc: t.calc, short: t.short, avail: availTypesForCounts(examCounts()), examCounts: examCounts(),
+        visibleTotal: visibleTotal(), visibleEssenceTotal: S.essence.ready ? essenceVisibleTotal() : null };
+    },
+    visibleTotals: function (si) {
+      var su = S.meta.subjects[si];
+      return { subject: visibleSubjectTotal(su), units: su.units.map(function (u) { return visibleUnitTotal(si, u); }) };
+    },
+    essenceDepth: function (it) { return essenceDepth(it); },
+    essenceScore: function (it) { return essenceScore(it); },
+    essenceRevised: function (it) { return essenceRevised(it); },
+    essenceRecency: function (it) { return essenceRecency(it); },
+    setEssence: function (on) { S.settings.essenceMode = !!on; saveSettings(); if (on) ensureEssenceReady(); render(); return S.settings.essenceMode; },
+    checkAlarm: function () { return checkAlarm(); },
+    jumpTo: function (id) {
+      var s = S.session;
+      if (!s) return false;
+      for (var i = 0; i < s.queue.length; i++) {
+        if (s.queue[i].it.id === id) {
+          var rest = s.queue.splice(0, i);
+          s.queue = s.queue.concat(rest);
+          resetExplainState();
+          stopAudio(); stopVoice();
+          S.playingKind = null; S.voiceMsg = '';
+          autoReadState.key = null;
+          s.answered = false; s.ok = null; s.msg = ''; s.given = ''; s.draft = ''; s.hints = {};
+          render();
+          return true;
+        }
+      }
+      return false;
+    },
+  };
+
+  boot();
+})();

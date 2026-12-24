@@ -1,0 +1,286 @@
+{
+ "schemaVersion": 1,
+ "examId": "junggae",
+ "generatedAt": "2026-12-25T02:21:37+09:00",
+ "groups": [
+  {
+   "id": "acquisition-tax",
+   "title": "취득세·등록면허세 세율 한눈에",
+   "subtitle": "지방세법 제11조·제28조",
+   "basis": "지방세법 제11조·제28조 (기존 문항·해설 발췌, 2026-12-20 현행 기준)",
+   "cells": [
+    {
+     "key": "6억이하",
+     "label": "주택 유상 6억 이하",
+     "body": "6억원 이하 주택 유상거래는 1% 세율이 적용됩니다.",
+     "src": "gongin-tax-acquisition-ox-009"
+    },
+    {
+     "key": "9억초과",
+     "label": "주택 유상 9억 초과",
+     "body": "9억원을 초과하는 주택의 유상거래 세율은 1천분의 30, 즉 3%입니다.",
+     "src": "gongin-tax-acquisition-ox-010"
+    },
+    {
+     "key": "농지",
+     "label": "농지 / 농지 외",
+     "body": "농지 유상취득은 3%, 농지 외 부동산 유상취득은 4%입니다.",
+     "src": "gongin-tax-acquisition-ox-011"
+    },
+    {
+     "key": "상속증여",
+     "label": "상속 / 증여 등 무상",
+     "body": "상속은 원칙적으로 2.8%, 그 밖의 무상취득은 원칙적으로 3.5%입니다.",
+     "src": "gongin-tax-acquisition-short-007"
+    },
+    {
+     "key": "원시취득",
+     "label": "원시취득 / 공유물 분할",
+     "body": "원시취득은 2.8%, 공유물 분할로 인한 취득은 2.3%입니다.",
+     "src": "gongin-tax-acquisition-ox-013"
+    },
+    {
+     "key": "저당권",
+     "label": "저당권·전세권·지상권 등기",
+     "body": "저당권 설정은 채권금액의 0.2%가 등록면허세이고, 지방교육세는 등록면허세액의 20%이다.",
+     "src": "gongin-tax-acquisition-calc-005"
+    },
+    {
+     "key": "보존등기",
+     "label": "소유권 보존 등기",
+     "body": "소유권 보존 등기는 부동산가액의 0.8%(1천분의 8)",
+     "src": "gongin-tax-acquisition-ox-020"
+    }
+   ]
+  }
+ ],
+ "items": {
+  "gongin-tax-acquisition-ox-009": {
+   "g": 0,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "gongin-tax-acquisition-ox-010": {
+   "g": 0,
+   "cur": 1,
+   "q": [
+    1
+   ]
+  },
+  "gongin-tax-acquisition-ox-011": {
+   "g": 0,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "gongin-tax-acquisition-ox-012": {
+   "g": 0,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "gongin-tax-acquisition-ox-013": {
+   "g": 0,
+   "cur": 4,
+   "q": [
+    4
+   ]
+  },
+  "gongin-tax-acquisition-ox-019": {
+   "g": 0,
+   "cur": 5,
+   "q": [
+    5
+   ]
+  },
+  "gongin-tax-acquisition-ox-020": {
+   "g": 0,
+   "cur": 6,
+   "q": [
+    6
+   ]
+  },
+  "gongin-tax-acquisition-short-004": {
+   "g": 0,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "gongin-tax-acquisition-short-005": {
+   "g": 0,
+   "cur": 1,
+   "q": [
+    1
+   ]
+  },
+  "gongin-tax-acquisition-short-006": {
+   "g": 0,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "gongin-tax-acquisition-short-007": {
+   "g": 0,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "gongin-tax-37choice-ox-034": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-36choice-ox-025": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-34choice-ox-023": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-31choice-ox-026": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-30choice-ox-042": {
+   "g": 0,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "gongin-tax-30choice-ox-047": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-15hoechuga-bogang-ox-068": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-16hoe-bogang-ox-076": {
+   "g": 0,
+   "cur": 3,
+   "q": []
+  },
+  "gongin-tax-17hoe-bogang-ox-067": {
+   "g": 0,
+   "cur": 3,
+   "q": []
+  },
+  "gongin-tax-17hoe-bogang-calc-071": {
+   "g": 0,
+   "cur": 4,
+   "q": [
+    4
+   ]
+  },
+  "gongin-tax-18hoe-bogang-calc-075": {
+   "g": 0,
+   "cur": 5,
+   "q": [
+    5
+   ]
+  },
+  "gongin-tax-18hoe-bogang-ox-076": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-19hoe-bogang-calc-070": {
+   "g": 0,
+   "cur": 5,
+   "q": [
+    5
+   ]
+  },
+  "gongin-tax-21hoe-bogang-ox-070": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-21hoe-bogang-short-071": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-26hoe-bogang-ox-066": {
+   "g": 0,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "gongin-tax-26hoe-bogang-calc-067": {
+   "g": 0,
+   "cur": 4,
+   "q": []
+  },
+  "gongin-tax-27hoe-bogang-calc-077": {
+   "g": 0,
+   "cur": 4,
+   "q": [
+    2
+   ]
+  },
+  "gongin-tax-28hoe-bogang-ox-038": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-30hoe-bogang-calc-030": {
+   "g": 0,
+   "cur": 2,
+   "q": [
+    2
+   ]
+  },
+  "gongin-tax-31hoe-bogang-calc-035": {
+   "g": 0,
+   "cur": -1,
+   "q": []
+  },
+  "gongin-tax-32hoe-bogang-calc-031": {
+   "g": 0,
+   "cur": 5,
+   "q": [
+    5
+   ]
+  },
+  "gongin-tax-35hoe-bogang-calc-031": {
+   "g": 0,
+   "cur": 4,
+   "q": [
+    4
+   ]
+  }
+ },
+ "stats": {
+  "examId": "junggae",
+  "totalItems": 6973,
+  "matchedItems": 34,
+  "matchedPct": 0.49,
+  "byGroup": [
+   {
+    "id": "acquisition-tax",
+    "title": "취득세·등록면허세 세율 한눈에",
+    "cells": 7,
+    "matched": 34,
+    "curAssigned": 23
+   }
+  ],
+  "conflicts": [],
+  "generatedAt": "2026-12-25T02:21:37+09:00"
+ }
+}

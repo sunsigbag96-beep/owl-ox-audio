@@ -1,0 +1,95 @@
+{
+ "examId": "junggae",
+ "order": 2,
+ "name": "공인중개사",
+ "builtAt": "2026-12-25T05:48:34+09:00",
+ "buildHash": "3b22bae1",
+ "cacheName": "owl-frame-junggae-3b22bae1",
+ "total": 6973,
+ "counts": {
+  "ox": 6376,
+  "calc": 597,
+  "short": 0
+ },
+ "withAudio": 6973,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "부동산학개론",
+   "round": "1차",
+   "total": 981,
+   "withAudio": 981,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 12
+  },
+  {
+   "si": 1,
+   "name": "민법 및 민사특별법",
+   "round": "1차",
+   "total": 1142,
+   "withAudio": 1142,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 2,
+   "name": "공인중개사법령 및 중개실무",
+   "round": "2차",
+   "total": 1756,
+   "withAudio": 1756,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 3,
+   "name": "부동산공법",
+   "round": "2차",
+   "total": 1508,
+   "withAudio": 1508,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 4,
+   "name": "부동산공시법령",
+   "round": "2차",
+   "total": 914,
+   "withAudio": 914,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 5,
+   "name": "부동산세법",
+   "round": "2차",
+   "total": 672,
+   "withAudio": 672,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 38,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/junggae/merged/s0.json": "ecb1f2708d330ad77b4ba6b9088ea0b92d367b2679abc5bfca4c131df2e9a4e8",
+  "exams/junggae/merged/s1.json": "1e73bcf19e23d818901ba3a03b08857396d67ade32491db4ee1e6732e16e922d",
+  "exams/junggae/merged/s2.json": "475620a3499e6ce399521f5940aaf51c5713f6fa43265a17e96a36e2a0cb46c9",
+  "exams/junggae/merged/s3.json": "4e61f8ca58786cc6ec346683310daf3aaab324d557209c815a2bcb198a16b252",
+  "exams/junggae/merged/s4.json": "e7401b909c0a97af4dedaae347c3b664e62c483bb4238d628bad1ba9cea243eb",
+  "exams/junggae/merged/s5.json": "3ff9c961c49c0ef1e7ed7f40f894eb394cadc999cc89aa4a50abc0bc01f3a045",
+  "audio_index": "123a6a787a09ac4b6c30f1ec8ab233bedbbc21af9c798b160d1d915a0c2c08e0",
+  "catalog": "d047cdda5e0cf6843c51b3b6a4a288e1cda4d5436f2d877dae38277477ecccba"
+ },
+ "iconMode": "generated",
+ "files": 20,
+ "distBytes": 13004794,
+ "distMB": 12.4
+}
