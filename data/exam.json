@@ -43,7 +43,11 @@
   "round": 30,
   "year": 2027,
   "lawAsOf": "문항별 표시 — 합본 2026-12-21~23 / 번들 2026-12-15·21",
-  "builtAt": "2026-12-23"
+  "builtAt": "2026-12-23",
+  "allowShort": {
+   "1차": false,
+   "2차": true
+  }
  },
  "rounds": [
   {
@@ -240,209 +244,226 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 6923,
+ "total": 6505,
  "counts": {
   "ox": 5367,
   "calc": 621,
-  "short": 935
+  "short": 517
  },
- "withAudio": 6923,
+ "withAudio": 6505,
+ "hiddenShort": 418,
  "subjects": [
   {
    "si": 0,
    "name": "회계원리",
    "round": "1차",
-   "total": 866,
+   "total": 766,
    "counts": {
     "ox": 499,
     "calc": 267,
-    "short": 100
+    "short": 0
    },
-   "withAudio": 866,
+   "withAudio": 766,
    "oxWithAudio": 499,
    "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 100,
    "units": [
     {
      "ui": 0,
      "name": "분개·회계순환",
-     "total": 42,
+     "total": 36,
      "counts": {
       "ox": 26,
       "calc": 10,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 42,
+     "withAudio": 36,
      "ox": 26,
-     "oxWithAudio": 26
+     "oxWithAudio": 26,
+     "hiddenShort": 6
     },
     {
      "ui": 1,
      "name": "결산·수정분개",
-     "total": 46,
+     "total": 40,
      "counts": {
       "ox": 27,
       "calc": 13,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 46,
+     "withAudio": 40,
      "ox": 27,
-     "oxWithAudio": 27
+     "oxWithAudio": 27,
+     "hiddenShort": 6
     },
     {
      "ui": 2,
      "name": "자산",
-     "total": 101,
+     "total": 94,
      "counts": {
       "ox": 54,
       "calc": 40,
-      "short": 7
+      "short": 0
      },
-     "withAudio": 101,
+     "withAudio": 94,
      "ox": 54,
-     "oxWithAudio": 54
+     "oxWithAudio": 54,
+     "hiddenShort": 7
     },
     {
      "ui": 3,
      "name": "부채",
-     "total": 52,
+     "total": 46,
      "counts": {
       "ox": 28,
       "calc": 18,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 52,
+     "withAudio": 46,
      "ox": 28,
-     "oxWithAudio": 28
+     "oxWithAudio": 28,
+     "hiddenShort": 6
     },
     {
      "ui": 4,
      "name": "자본",
-     "total": 40,
+     "total": 33,
      "counts": {
       "ox": 20,
       "calc": 13,
-      "short": 7
+      "short": 0
      },
-     "withAudio": 40,
+     "withAudio": 33,
      "ox": 20,
-     "oxWithAudio": 20
+     "oxWithAudio": 20,
+     "hiddenShort": 7
     },
     {
      "ui": 5,
      "name": "수익·비용",
-     "total": 39,
+     "total": 33,
      "counts": {
       "ox": 14,
       "calc": 19,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 39,
+     "withAudio": 33,
      "ox": 14,
-     "oxWithAudio": 14
+     "oxWithAudio": 14,
+     "hiddenShort": 6
     },
     {
      "ui": 6,
      "name": "현금흐름·재무비율",
-     "total": 55,
+     "total": 49,
      "counts": {
       "ox": 26,
       "calc": 23,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 55,
+     "withAudio": 49,
      "ox": 26,
-     "oxWithAudio": 26
+     "oxWithAudio": 26,
+     "hiddenShort": 6
     },
     {
      "ui": 7,
      "name": "재무제표",
-     "total": 94,
+     "total": 86,
      "counts": {
       "ox": 76,
       "calc": 10,
-      "short": 8
+      "short": 0
      },
-     "withAudio": 94,
+     "withAudio": 86,
      "ox": 76,
-     "oxWithAudio": 76
+     "oxWithAudio": 76,
+     "hiddenShort": 8
     },
     {
      "ui": 8,
      "name": "특수거래·리스·충당",
-     "total": 45,
+     "total": 37,
      "counts": {
       "ox": 31,
       "calc": 6,
-      "short": 8
+      "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 37,
      "ox": 31,
-     "oxWithAudio": 31
+     "oxWithAudio": 31,
+     "hiddenShort": 8
     },
     {
      "ui": 9,
      "name": "금융자산·손상",
-     "total": 57,
+     "total": 49,
      "counts": {
       "ox": 30,
       "calc": 19,
-      "short": 8
+      "short": 0
      },
-     "withAudio": 57,
+     "withAudio": 49,
      "ox": 30,
-     "oxWithAudio": 30
+     "oxWithAudio": 30,
+     "hiddenShort": 8
     },
     {
      "ui": 10,
      "name": "자산평가·처분",
-     "total": 63,
+     "total": 55,
      "counts": {
       "ox": 40,
       "calc": 15,
-      "short": 8
+      "short": 0
      },
-     "withAudio": 63,
+     "withAudio": 55,
      "ox": 40,
-     "oxWithAudio": 40
+     "oxWithAudio": 40,
+     "hiddenShort": 8
     },
     {
      "ui": 11,
      "name": "자본조달·주당이익",
-     "total": 40,
+     "total": 31,
      "counts": {
       "ox": 25,
       "calc": 6,
-      "short": 9
+      "short": 0
      },
-     "withAudio": 40,
+     "withAudio": 31,
      "ox": 25,
-     "oxWithAudio": 25
+     "oxWithAudio": 25,
+     "hiddenShort": 9
     },
     {
      "ui": 12,
      "name": "원가회계",
-     "total": 80,
+     "total": 74,
      "counts": {
       "ox": 27,
       "calc": 47,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 80,
+     "withAudio": 74,
      "ox": 27,
-     "oxWithAudio": 27
+     "oxWithAudio": 27,
+     "hiddenShort": 6
     },
     {
      "ui": 13,
      "name": "수익계약·원가",
-     "total": 72,
+     "total": 63,
      "counts": {
       "ox": 35,
       "calc": 28,
-      "short": 9
+      "short": 0
      },
-     "withAudio": 72,
+     "withAudio": 63,
      "ox": 35,
-     "oxWithAudio": 35
+     "oxWithAudio": 35,
+     "hiddenShort": 9
     },
     {
      "ui": 14,
@@ -455,7 +476,8 @@
      },
      "withAudio": 40,
      "ox": 40,
-     "oxWithAudio": 40
+     "oxWithAudio": 40,
+     "hiddenShort": 0
     }
    ],
    "parts": [
@@ -468,7 +490,7 @@
       2,
       3
      ],
-     "total": 241
+     "total": 216
     },
     {
      "name": "2파트",
@@ -479,7 +501,7 @@
       6,
       7
      ],
-     "total": 228
+     "total": 201
     },
     {
      "name": "3파트",
@@ -490,7 +512,7 @@
       10,
       11
      ],
-     "total": 205
+     "total": 172
     },
     {
      "name": "4파트",
@@ -500,7 +522,7 @@
       13,
       14
      ],
-     "total": 192
+     "total": 177
     }
    ]
   },
@@ -508,236 +530,255 @@
    "si": 1,
    "name": "공동주택시설개론",
    "round": "1차",
-   "total": 1281,
+   "total": 1072,
    "counts": {
     "ox": 960,
     "calc": 112,
-    "short": 209
+    "short": 0
    },
-   "withAudio": 1281,
+   "withAudio": 1072,
    "oxWithAudio": 960,
    "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 209,
    "units": [
     {
      "ui": 0,
      "name": "건축계획·환경",
-     "total": 57,
+     "total": 48,
      "counts": {
       "ox": 41,
       "calc": 7,
-      "short": 9
+      "short": 0
      },
-     "withAudio": 57,
+     "withAudio": 48,
      "ox": 41,
-     "oxWithAudio": 41
+     "oxWithAudio": 41,
+     "hiddenShort": 9
     },
     {
      "ui": 1,
      "name": "건축재료",
-     "total": 49,
+     "total": 43,
      "counts": {
       "ox": 39,
       "calc": 4,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 49,
+     "withAudio": 43,
      "ox": 39,
-     "oxWithAudio": 39
+     "oxWithAudio": 39,
+     "hiddenShort": 6
     },
     {
      "ui": 2,
      "name": "지반·기초",
-     "total": 57,
+     "total": 43,
      "counts": {
       "ox": 39,
       "calc": 4,
-      "short": 14
+      "short": 0
      },
-     "withAudio": 57,
+     "withAudio": 43,
      "ox": 39,
-     "oxWithAudio": 39
+     "oxWithAudio": 39,
+     "hiddenShort": 14
     },
     {
      "ui": 3,
      "name": "철근콘크리트",
-     "total": 89,
+     "total": 79,
      "counts": {
       "ox": 74,
       "calc": 5,
-      "short": 10
+      "short": 0
      },
-     "withAudio": 89,
+     "withAudio": 79,
      "ox": 74,
-     "oxWithAudio": 74
+     "oxWithAudio": 74,
+     "hiddenShort": 10
     },
     {
      "ui": 4,
      "name": "조적·철골·지붕·방수",
-     "total": 127,
+     "total": 113,
      "counts": {
       "ox": 110,
       "calc": 3,
-      "short": 14
+      "short": 0
      },
-     "withAudio": 127,
+     "withAudio": 113,
      "ox": 110,
-     "oxWithAudio": 110
+     "oxWithAudio": 110,
+     "hiddenShort": 14
     },
     {
      "ui": 5,
      "name": "구조역학·하중",
-     "total": 59,
+     "total": 46,
      "counts": {
       "ox": 41,
       "calc": 5,
-      "short": 13
+      "short": 0
      },
-     "withAudio": 59,
+     "withAudio": 46,
      "ox": 41,
-     "oxWithAudio": 41
+     "oxWithAudio": 41,
+     "hiddenShort": 13
     },
     {
      "ui": 6,
      "name": "내진·구조시스템",
-     "total": 51,
+     "total": 38,
      "counts": {
       "ox": 33,
       "calc": 5,
-      "short": 13
+      "short": 0
      },
-     "withAudio": 51,
+     "withAudio": 38,
      "ox": 33,
-     "oxWithAudio": 33
+     "oxWithAudio": 33,
+     "hiddenShort": 13
     },
     {
      "ui": 7,
      "name": "건축시공·품질",
-     "total": 157,
+     "total": 129,
      "counts": {
       "ox": 121,
       "calc": 8,
-      "short": 28
+      "short": 0
      },
-     "withAudio": 157,
+     "withAudio": 129,
      "ox": 121,
-     "oxWithAudio": 121
+     "oxWithAudio": 121,
+     "hiddenShort": 28
     },
     {
      "ui": 8,
      "name": "건축적산·재료 할증률",
-     "total": 42,
+     "total": 35,
      "counts": {
       "ox": 22,
       "calc": 13,
-      "short": 7
+      "short": 0
      },
-     "withAudio": 42,
+     "withAudio": 35,
      "ox": 22,
-     "oxWithAudio": 22
+     "oxWithAudio": 22,
+     "hiddenShort": 7
     },
     {
      "ui": 9,
      "name": "급수·급탕",
-     "total": 95,
+     "total": 80,
      "counts": {
       "ox": 71,
       "calc": 9,
-      "short": 15
+      "short": 0
      },
-     "withAudio": 95,
+     "withAudio": 80,
      "ox": 71,
-     "oxWithAudio": 71
+     "oxWithAudio": 71,
+     "hiddenShort": 15
     },
     {
      "ui": 10,
      "name": "배수·통기설비",
-     "total": 77,
+     "total": 64,
      "counts": {
       "ox": 60,
       "calc": 4,
-      "short": 13
+      "short": 0
      },
-     "withAudio": 77,
+     "withAudio": 64,
      "ox": 60,
-     "oxWithAudio": 60
+     "oxWithAudio": 60,
+     "hiddenShort": 13
     },
     {
      "ui": 11,
      "name": "난방·공기조화설비",
-     "total": 88,
+     "total": 79,
      "counts": {
       "ox": 70,
       "calc": 9,
-      "short": 9
+      "short": 0
      },
-     "withAudio": 88,
+     "withAudio": 79,
      "ox": 70,
-     "oxWithAudio": 70
+     "oxWithAudio": 70,
+     "hiddenShort": 9
     },
     {
      "ui": 12,
      "name": "소방설비",
-     "total": 53,
+     "total": 43,
      "counts": {
       "ox": 37,
       "calc": 6,
-      "short": 10
+      "short": 0
      },
-     "withAudio": 53,
+     "withAudio": 43,
      "ox": 37,
-     "oxWithAudio": 37
+     "oxWithAudio": 37,
+     "hiddenShort": 10
     },
     {
      "ui": 13,
      "name": "승강기·홈네트워크",
-     "total": 65,
+     "total": 56,
      "counts": {
       "ox": 53,
       "calc": 3,
-      "short": 9
+      "short": 0
      },
-     "withAudio": 65,
+     "withAudio": 56,
      "ox": 53,
-     "oxWithAudio": 53
+     "oxWithAudio": 53,
+     "hiddenShort": 9
     },
     {
      "ui": 14,
      "name": "전기설비",
-     "total": 52,
+     "total": 43,
      "counts": {
       "ox": 38,
       "calc": 5,
-      "short": 9
+      "short": 0
      },
-     "withAudio": 52,
+     "withAudio": 43,
      "ox": 38,
-     "oxWithAudio": 38
+     "oxWithAudio": 38,
+     "hiddenShort": 9
     },
     {
      "ui": 15,
      "name": "설비유지·에너지",
-     "total": 64,
+     "total": 49,
      "counts": {
       "ox": 40,
       "calc": 9,
-      "short": 15
+      "short": 0
      },
-     "withAudio": 64,
+     "withAudio": 49,
      "ox": 40,
-     "oxWithAudio": 40
+     "oxWithAudio": 40,
+     "hiddenShort": 15
     },
     {
      "ui": 16,
      "name": "설비수치·적산",
-     "total": 59,
+     "total": 44,
      "counts": {
       "ox": 31,
       "calc": 13,
-      "short": 15
+      "short": 0
      },
-     "withAudio": 59,
+     "withAudio": 44,
      "ox": 31,
-     "oxWithAudio": 31
+     "oxWithAudio": 31,
+     "hiddenShort": 15
     },
     {
      "ui": 17,
@@ -750,7 +791,8 @@
      },
      "withAudio": 40,
      "ox": 40,
-     "oxWithAudio": 40
+     "oxWithAudio": 40,
+     "hiddenShort": 0
     }
    ],
    "parts": [
@@ -764,7 +806,7 @@
       3,
       4
      ],
-     "total": 379
+     "total": 326
     },
     {
      "name": "2파트",
@@ -776,7 +818,7 @@
       8,
       9
      ],
-     "total": 404
+     "total": 328
     },
     {
      "name": "3파트",
@@ -788,7 +830,7 @@
       13,
       14
      ],
-     "total": 335
+     "total": 285
     },
     {
      "name": "4파트",
@@ -798,7 +840,7 @@
       16,
       17
      ],
-     "total": 163
+     "total": 133
     }
    ]
   },
@@ -806,132 +848,143 @@
    "si": 2,
    "name": "민법",
    "round": "1차",
-   "total": 2603,
+   "total": 2494,
    "counts": {
     "ox": 2415,
     "calc": 79,
-    "short": 109
+    "short": 0
    },
-   "withAudio": 2603,
+   "withAudio": 2494,
    "oxWithAudio": 2415,
    "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 109,
    "units": [
     {
      "ui": 0,
      "name": "총칙·권리주체와 법인",
-     "total": 593,
+     "total": 576,
      "counts": {
       "ox": 567,
       "calc": 9,
-      "short": 17
+      "short": 0
      },
-     "withAudio": 593,
+     "withAudio": 576,
      "ox": 567,
-     "oxWithAudio": 567
+     "oxWithAudio": 567,
+     "hiddenShort": 17
     },
     {
      "ui": 1,
      "name": "법률행위·의사표시",
-     "total": 322,
+     "total": 315,
      "counts": {
       "ox": 313,
       "calc": 2,
-      "short": 7
+      "short": 0
      },
-     "withAudio": 322,
+     "withAudio": 315,
      "ox": 313,
-     "oxWithAudio": 313
+     "oxWithAudio": 313,
+     "hiddenShort": 7
     },
     {
      "ui": 2,
      "name": "대리·무효와 취소",
-     "total": 249,
+     "total": 242,
      "counts": {
       "ox": 240,
       "calc": 2,
-      "short": 7
+      "short": 0
      },
-     "withAudio": 249,
+     "withAudio": 242,
      "ox": 240,
-     "oxWithAudio": 240
+     "oxWithAudio": 240,
+     "hiddenShort": 7
     },
     {
      "ui": 3,
      "name": "조건·기한·기간·소멸시효",
-     "total": 249,
+     "total": 240,
      "counts": {
       "ox": 218,
       "calc": 22,
-      "short": 9
+      "short": 0
      },
-     "withAudio": 249,
+     "withAudio": 240,
      "ox": 218,
-     "oxWithAudio": 218
+     "oxWithAudio": 218,
+     "hiddenShort": 9
     },
     {
      "ui": 4,
      "name": "물권",
-     "total": 488,
+     "total": 470,
      "counts": {
       "ox": 463,
       "calc": 7,
-      "short": 18
+      "short": 0
      },
-     "withAudio": 488,
+     "withAudio": 470,
      "ox": 463,
-     "oxWithAudio": 463
+     "oxWithAudio": 463,
+     "hiddenShort": 18
     },
     {
      "ui": 5,
      "name": "채권총칙",
-     "total": 175,
+     "total": 158,
      "counts": {
       "ox": 150,
       "calc": 8,
-      "short": 17
+      "short": 0
      },
-     "withAudio": 175,
+     "withAudio": 158,
      "ox": 150,
-     "oxWithAudio": 150
+     "oxWithAudio": 150,
+     "hiddenShort": 17
     },
     {
      "ui": 6,
      "name": "계약·불법행위",
-     "total": 472,
+     "total": 447,
      "counts": {
       "ox": 426,
       "calc": 21,
-      "short": 25
+      "short": 0
      },
-     "withAudio": 472,
+     "withAudio": 447,
      "ox": 426,
-     "oxWithAudio": 426
+     "oxWithAudio": 426,
+     "hiddenShort": 25
     },
     {
      "ui": 7,
      "name": "친족·상속",
-     "total": 38,
+     "total": 32,
      "counts": {
       "ox": 27,
       "calc": 5,
-      "short": 6
+      "short": 0
      },
-     "withAudio": 38,
+     "withAudio": 32,
      "ox": 27,
-     "oxWithAudio": 27
+     "oxWithAudio": 27,
+     "hiddenShort": 6
     },
     {
      "ui": 8,
      "name": "민사특별법·임대차",
-     "total": 17,
+     "total": 14,
      "counts": {
       "ox": 11,
       "calc": 3,
-      "short": 3
+      "short": 0
      },
-     "withAudio": 17,
+     "withAudio": 14,
      "ox": 11,
-     "oxWithAudio": 11
+     "oxWithAudio": 11,
+     "hiddenShort": 3
     }
    ],
    "parts": [
@@ -943,7 +996,7 @@
       1,
       2
      ],
-     "total": 1164
+     "total": 1133
     },
     {
      "name": "2파트",
@@ -953,7 +1006,7 @@
       4,
       5
      ],
-     "total": 912
+     "total": 868
     },
     {
      "name": "3파트",
@@ -963,7 +1016,7 @@
       7,
       8
      ],
-     "total": 527
+     "total": 493
     }
    ]
   },
@@ -980,6 +1033,8 @@
    "withAudio": 962,
    "oxWithAudio": 668,
    "audioComplete": true,
+   "allowShort": true,
+   "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
@@ -992,7 +1047,8 @@
      },
      "withAudio": 101,
      "ox": 73,
-     "oxWithAudio": 73
+     "oxWithAudio": 73,
+     "hiddenShort": 0
     },
     {
      "ui": 1,
@@ -1005,7 +1061,8 @@
      },
      "withAudio": 52,
      "ox": 34,
-     "oxWithAudio": 34
+     "oxWithAudio": 34,
+     "hiddenShort": 0
     },
     {
      "ui": 2,
@@ -1018,7 +1075,8 @@
      },
      "withAudio": 49,
      "ox": 28,
-     "oxWithAudio": 28
+     "oxWithAudio": 28,
+     "hiddenShort": 0
     },
     {
      "ui": 3,
@@ -1031,7 +1089,8 @@
      },
      "withAudio": 93,
      "ox": 65,
-     "oxWithAudio": 65
+     "oxWithAudio": 65,
+     "hiddenShort": 0
     },
     {
      "ui": 4,
@@ -1044,7 +1103,8 @@
      },
      "withAudio": 59,
      "ox": 39,
-     "oxWithAudio": 39
+     "oxWithAudio": 39,
+     "hiddenShort": 0
     },
     {
      "ui": 5,
@@ -1057,7 +1117,8 @@
      },
      "withAudio": 85,
      "ox": 55,
-     "oxWithAudio": 55
+     "oxWithAudio": 55,
+     "hiddenShort": 0
     },
     {
      "ui": 6,
@@ -1070,7 +1131,8 @@
      },
      "withAudio": 101,
      "ox": 72,
-     "oxWithAudio": 72
+     "oxWithAudio": 72,
+     "hiddenShort": 0
     },
     {
      "ui": 7,
@@ -1083,7 +1145,8 @@
      },
      "withAudio": 67,
      "ox": 37,
-     "oxWithAudio": 37
+     "oxWithAudio": 37,
+     "hiddenShort": 0
     },
     {
      "ui": 8,
@@ -1096,7 +1159,8 @@
      },
      "withAudio": 73,
      "ox": 50,
-     "oxWithAudio": 50
+     "oxWithAudio": 50,
+     "hiddenShort": 0
     },
     {
      "ui": 9,
@@ -1109,7 +1173,8 @@
      },
      "withAudio": 50,
      "ox": 32,
-     "oxWithAudio": 32
+     "oxWithAudio": 32,
+     "hiddenShort": 0
     },
     {
      "ui": 10,
@@ -1122,7 +1187,8 @@
      },
      "withAudio": 148,
      "ox": 119,
-     "oxWithAudio": 119
+     "oxWithAudio": 119,
+     "hiddenShort": 0
     },
     {
      "ui": 11,
@@ -1135,7 +1201,8 @@
      },
      "withAudio": 44,
      "ox": 24,
-     "oxWithAudio": 24
+     "oxWithAudio": 24,
+     "hiddenShort": 0
     },
     {
      "ui": 12,
@@ -1148,7 +1215,8 @@
      },
      "withAudio": 40,
      "ox": 40,
-     "oxWithAudio": 40
+     "oxWithAudio": 40,
+     "hiddenShort": 0
     }
    ],
    "parts": [
@@ -1208,6 +1276,8 @@
    "withAudio": 1211,
    "oxWithAudio": 825,
    "audioComplete": true,
+   "allowShort": true,
+   "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
@@ -1220,7 +1290,8 @@
      },
      "withAudio": 55,
      "ox": 35,
-     "oxWithAudio": 35
+     "oxWithAudio": 35,
+     "hiddenShort": 0
     },
     {
      "ui": 1,
@@ -1233,7 +1304,8 @@
      },
      "withAudio": 49,
      "ox": 34,
-     "oxWithAudio": 34
+     "oxWithAudio": 34,
+     "hiddenShort": 0
     },
     {
      "ui": 2,
@@ -1246,7 +1318,8 @@
      },
      "withAudio": 55,
      "ox": 38,
-     "oxWithAudio": 38
+     "oxWithAudio": 38,
+     "hiddenShort": 0
     },
     {
      "ui": 3,
@@ -1259,7 +1332,8 @@
      },
      "withAudio": 88,
      "ox": 62,
-     "oxWithAudio": 62
+     "oxWithAudio": 62,
+     "hiddenShort": 0
     },
     {
      "ui": 4,
@@ -1272,7 +1346,8 @@
      },
      "withAudio": 72,
      "ox": 54,
-     "oxWithAudio": 54
+     "oxWithAudio": 54,
+     "hiddenShort": 0
     },
     {
      "ui": 5,
@@ -1285,7 +1360,8 @@
      },
      "withAudio": 73,
      "ox": 44,
-     "oxWithAudio": 44
+     "oxWithAudio": 44,
+     "hiddenShort": 0
     },
     {
      "ui": 6,
@@ -1298,7 +1374,8 @@
      },
      "withAudio": 146,
      "ox": 94,
-     "oxWithAudio": 94
+     "oxWithAudio": 94,
+     "hiddenShort": 0
     },
     {
      "ui": 7,
@@ -1311,7 +1388,8 @@
      },
      "withAudio": 151,
      "ox": 95,
-     "oxWithAudio": 95
+     "oxWithAudio": 95,
+     "hiddenShort": 0
     },
     {
      "ui": 8,
@@ -1324,7 +1402,8 @@
      },
      "withAudio": 86,
      "ox": 59,
-     "oxWithAudio": 59
+     "oxWithAudio": 59,
+     "hiddenShort": 0
     },
     {
      "ui": 9,
@@ -1337,7 +1416,8 @@
      },
      "withAudio": 80,
      "ox": 51,
-     "oxWithAudio": 51
+     "oxWithAudio": 51,
+     "hiddenShort": 0
     },
     {
      "ui": 10,
@@ -1350,7 +1430,8 @@
      },
      "withAudio": 45,
      "ox": 27,
-     "oxWithAudio": 27
+     "oxWithAudio": 27,
+     "hiddenShort": 0
     },
     {
      "ui": 11,
@@ -1363,7 +1444,8 @@
      },
      "withAudio": 66,
      "ox": 39,
-     "oxWithAudio": 39
+     "oxWithAudio": 39,
+     "hiddenShort": 0
     },
     {
      "ui": 12,
@@ -1376,7 +1458,8 @@
      },
      "withAudio": 49,
      "ox": 29,
-     "oxWithAudio": 29
+     "oxWithAudio": 29,
+     "hiddenShort": 0
     },
     {
      "ui": 13,
@@ -1389,7 +1472,8 @@
      },
      "withAudio": 62,
      "ox": 55,
-     "oxWithAudio": 55
+     "oxWithAudio": 55,
+     "hiddenShort": 0
     },
     {
      "ui": 14,
@@ -1402,7 +1486,8 @@
      },
      "withAudio": 134,
      "ox": 109,
-     "oxWithAudio": 109
+     "oxWithAudio": 109,
+     "hiddenShort": 0
     }
    ],
    "parts": [

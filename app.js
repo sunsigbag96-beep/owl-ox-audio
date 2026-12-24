@@ -158,6 +158,81 @@
     };
   }
 
+  // ───────────────────────────────────────────────────── 문제 유형(OX·계산·단답) 필터 + 단답형 노출 정책
+  // · 실제 주관식(단답형)이 출제되는 과목(su.allowShort === true)에서만 단답형을 보여 준다.
+  //   시험별 정책은 config/exams/{examId}.json 의 exam.allowShort → 빌드 메타 subjects[].allowShort 로 들어오고,
+  //   값이 없으면 안전 기본값 false (주택관리사보 2차처럼 실제 주관식이 있는 회차만 true).
+  // · 유형 칩 상태는 S.settings.types = { ox, calc, short } 에 저장한다(기본 모두 ON).
+  var TYPE_KEYS = ['ox', 'calc', 'short'];
+  var TYPE_LABEL = { ox: 'O/X', calc: '계산', short: '단답' };
+  var TYPE_META_LABEL = { ox: 'OX', calc: '계산', short: '단답' };
+  function subjectAllowsShort(si) {
+    var su = S.meta && S.meta.subjects && S.meta.subjects[si];
+    if (su && typeof su.allowShort === 'boolean') return su.allowShort;
+    return false;
+  }
+  function typePrefs() {
+    var t = (S.settings && S.settings.types) || null;
+    return { ox: !t || t.ox !== false, calc: !t || t.calc !== false, short: !t || t.short !== false };
+  }
+  function typeOn(qt) { return typePrefs()[qt || 'ox'] !== false; }
+  function normCounts(c) {
+    return { ox: Number(c && c.ox) || 0, calc: Number(c && c.calc) || 0, short: Number(c && c.short) || 0 };
+  }
+  function suCounts(su) {
+    var c = normCounts(su && su.counts);
+    if (!su || su.allowShort === false) c.short = 0; // 메타에 단답이 남아 있어도 정책상 숨김
+    return c;
+  }
+  function unitCounts(si, u) {
+    var c = normCounts(u && u.counts);
+    if (!subjectAllowsShort(si)) c.short = 0;
+    return c;
+  }
+  function availTypesForCounts(c) {
+    var out = [];
+    TYPE_KEYS.forEach(function (k) { if ((Number(c && c[k]) || 0) > 0) out.push(k); });
+    return out;
+  }
+  function sumVisibleTypes(c, skipShort) {
+    var t = typePrefs(), s = 0;
+    TYPE_KEYS.forEach(function (k) {
+      if (k === 'short' && skipShort) return;
+      if (t[k] && (Number(c && c[k]) || 0) > 0) s += Number(c[k]);
+    });
+    return s;
+  }
+  function visibleSubjectTotal(su) { return sumVisibleTypes(suCounts(su)); }
+  function visibleUnitTotal(si, u) { return sumVisibleTypes(unitCounts(si, u)); }
+  function examCounts() {
+    var c = { ox: 0, calc: 0, short: 0 };
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var sc = suCounts(su); c.ox += sc.ox; c.calc += sc.calc; c.short += sc.short; });
+    return c;
+  }
+  function visibleTotal() { return sumVisibleTypes(examCounts()); }
+  function typeCountText(c) {
+    var bits = [];
+    TYPE_KEYS.forEach(function (k) { if ((Number(c && c[k]) || 0) > 0) bits.push(TYPE_META_LABEL[k] + ' ' + fmt(c[k])); });
+    return bits.join(' · ');
+  }
+  function typeHiddenIn(c) {
+    var t = typePrefs();
+    return TYPE_KEYS.some(function (k) { return !t[k] && (Number(c && c[k]) || 0) > 0; });
+  }
+  function qtVisible(qt, si) {
+    return typeOn(qt) && !(qt === 'short' && !subjectAllowsShort(si));
+  }
+  function whereVisible(w) {
+    if (!w) return false;
+    if (w.length >= 3) return qtVisible(w[2], w[0]);
+    return true;
+  }
+  function wrongVisible(w) {
+    if (!w) return false;
+    if (w.qt) return qtVisible(w.qt, w.si);
+    return true;
+  }
+
   function defaultProgress() {
     return { v: 1, counts: {}, where: {}, wrong: {}, last: null, daily: {}, totalAnswered: 0, totalCorrect: 0, subj: {} };
   }
@@ -168,6 +243,7 @@
       voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free',
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
       essenceMode: false,
+      types: { ox: true, calc: true, short: true },
     };
   }
   function defaultAuth() {
@@ -302,7 +378,7 @@
     for (var id in S.progress.counts) {
       if ((S.progress.counts[id] || 0) >= goal) {
         var w = S.progress.where[id];
-        if (w && w[0] === si && w[1] === ui) n++;
+        if (w && w[0] === si && w[1] === ui && whereVisible(w)) n++;
       }
     }
     return n;
@@ -342,14 +418,14 @@
     function get(si, ui) { var k = si + ':' + ui; return buckets[k] || (buckets[k] = { si: si, ui: ui, wrong: 0, seen: 0, passed: 0 }); }
     for (var id in S.progress.counts) {
       var w = S.progress.where[id];
-      if (!w) continue;
+      if (!w || !whereVisible(w)) continue;
       var g = get(w[0], w[1]);
       g.seen += 1;
       if ((S.progress.counts[id] || 0) >= passStreakGoal()) g.passed += 1;
     }
     for (var id2 in S.progress.wrong) {
       var w2 = S.progress.wrong[id2];
-      if (!w2) continue;
+      if (!w2 || !wrongVisible(w2)) continue;
       get(w2.si, w2.ui).wrong += 1;
     }
     var best = null;
@@ -515,7 +591,15 @@
         if (!r.ok) throw new Error('과목 데이터를 불러오지 못했어요 (' + r.status + ')');
         return r.json();
       })
-      .then(function (j) { S.subjects[si] = j; try { buildSubjectEssence(si, j); refreshEssenceDom(); } catch (e) {} return j; })
+      .then(function (j) {
+        // 단답형 노출 정책(allowShort=false) — 메모리에서만 단답형을 빼서 학습 큐·엑기스·자투리·맛보기에서 빠지게 한다. 원본 데이터 파일은 그대로.
+        if (!subjectAllowsShort(si) && j && Array.isArray(j.units)) {
+          j.units.forEach(function (u) {
+            if (u && Array.isArray(u.items)) u.items = u.items.filter(function (it) { return it && it.qt !== 'short'; });
+          });
+        }
+        S.subjects[si] = j; try { buildSubjectEssence(si, j); refreshEssenceDom(); } catch (e) {} return j;
+      })
       .catch(function (err) { delete S.subjectPromise[si]; throw err; });
     return S.subjectPromise[si];
   }
@@ -524,13 +608,13 @@
     var out = [];
     var u = pay.units[ui];
     if (!u) return out;
-    u.items.forEach(function (it) { out.push({ it: it, si: si, ui: ui }); });
+    u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
     return out;
   }
   function subjectEntries(pay, si) {
     var out = [];
     pay.units.forEach(function (u, ui) {
-      u.items.forEach(function (it) { out.push({ it: it, si: si, ui: ui }); });
+      u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
     });
     return out;
   }
@@ -547,7 +631,7 @@
   //   문항(3단 해설 총 길이 · 비교 해설 · 함정어 · 주위 개념 판 · 핵심 개념·변형 예시)을 먼저 뽑는다.
   // · ★★★ 이상이 최소 커버(3문항, 작은 단원은 단원 크기만큼)보다 적거나 0개면
   //   그 단원에서 별점 높은 순 → 해설 깊은 순으로 보강해 모든 단원이 최소 1~3문항은 반드시 포함되게 한다(커버리지 100%).
-  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 1 };
+  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 2 };
 
   function essenceOn() { return !!(S.settings && S.settings.essenceMode); }
   function essenceRatio() { var v = Number(feats().essenceRatio); return (isFinite(v) && v > 0 && v <= 1) ? v : ESSENCE_DEFAULTS.ratio; }
@@ -645,7 +729,7 @@
     var meta = S.meta || {};
     var sig = ['v' + ESSENCE_DEFAULTS.version, String(essenceRatio()), String(essenceMinStars()), String(essenceMinCover()), meta.examId || '', String(meta.total || 0)];
     (meta.subjects || []).forEach(function (su) {
-      sig.push(su.si + ':' + (su.total || 0) + '[' + (su.units || []).map(function (u) { return u.total || 0; }).join(',') + ']');
+      sig.push(su.si + ':' + (su.total || 0) + (su.allowShort ? 'S' : '-') + '[' + (su.units || []).map(function (u) { return u.total || 0; }).join(',') + ']');
     });
     return sig.join('|');
   }
@@ -725,27 +809,42 @@
     });
     return S.essence.loading;
   }
+  // 유형 필터(OX·계산·단답) 반영 — 엑기스 선정은 그대로 두고, 화면에 세는 문항 수만 현재 켜 둔 유형으로 센다.
+  function essenceCountsVisible(b) {
+    if (!b) return 0;
+    var t = typePrefs();
+    return (t.ox ? (Number(b.ox) || 0) : 0) + (t.calc ? (Number(b.calc) || 0) : 0) + (t.short ? (Number(b.short) || 0) : 0);
+  }
   function essenceSubjectCount(si) {
     if (!S.essence || !S.essence.bySubject) return null;
     var b = S.essence.bySubject[si];
-    return b ? (Number(b.total) || 0) : null;
+    return b ? essenceCountsVisible(b) : null;
+  }
+  function essenceVisibleTotal() {
+    if (!S.essence || !S.essence.ready) return null;
+    var n = 0;
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var v = essenceSubjectCount(su.si); if (v != null) n += v; });
+    return n;
   }
   function essenceUnitInfo(si, ui) {
     var b = (S.essence && S.essence.bySubject) ? S.essence.bySubject[si] : null;
     if (!b || !b.units) return null;
     return b.units[ui] || null;
   }
-  function essenceUnitCount(si, ui) { var um = essenceUnitInfo(si, ui); return um ? (Number(um.total) || 0) : null; }
+  function essenceUnitCount(si, ui) { var um = essenceUnitInfo(si, ui); return um ? essenceCountsVisible(um) : null; }
   function isEssenceItem(si, it) { return !!(it && S.essence.byId[si] && S.essence.byId[si][it.id]); }
   function filterEssenceEntries(entries) {
-    return (entries || []).filter(function (e) { return isEssenceItem(e.si, e.it); });
+    return (entries || []).filter(function (e) { return isEssenceItem(e.si, e.it) && qtVisible(e.it.qt || 'ox', e.si); });
+  }
+  function essenceNumValue(kind, si, ui) {
+    if (kind === 'all') return visibleTotal();
+    if (kind === 'total') return S.essence.ready ? essenceVisibleTotal() : null;
+    if (kind === 'subj') return essenceSubjectCount(si);
+    if (kind === 'unit') return essenceUnitCount(si, ui);
+    return null;
   }
   function essenceNumHTML(kind, si, ui) {
-    var n = null;
-    if (kind === 'all') n = (S.meta && S.meta.total) || 0;
-    else if (kind === 'total') n = S.essence.ready ? S.essence.total : null;
-    else if (kind === 'subj') n = essenceSubjectCount(si);
-    else if (kind === 'unit') n = essenceUnitCount(si, ui);
+    var n = essenceNumValue(kind, si, ui);
     return '<span class="ess-num" data-ess="' + kind + '"' + (si != null ? ' data-si="' + si + '"' : '') + (ui != null ? ' data-ui="' + ui + '"' : '') + '>' +
       (n == null ? (S.essence.failed ? '–' : '…') : fmt(n)) + '</span>';
   }
@@ -753,11 +852,7 @@
     $all('[data-ess]').forEach(function (el) {
       var kind = el.getAttribute('data-ess');
       var si = parseInt(el.getAttribute('data-si'), 10), ui = parseInt(el.getAttribute('data-ui'), 10);
-      var n = null;
-      if (kind === 'all') n = (S.meta && S.meta.total) || 0;
-      else if (kind === 'total') n = S.essence.ready ? S.essence.total : null;
-      else if (kind === 'subj') n = essenceSubjectCount(si);
-      else if (kind === 'unit') n = essenceUnitCount(si, ui);
+      var n = essenceNumValue(kind, si, ui);
       if (n == null) return;
       el.textContent = fmt(n);
     });
@@ -771,6 +866,35 @@
       '</div>' +
       '<p class="essence-note" id="essenceNote">🔥 엑기스 핵심 = 기출빈도 ★ + 전 단원 범위 커버 + 깊은 해설 우선 · 단원별 상위 30%</p>' +
     '</section>';
+  }
+
+  // 문제 유형 선택 칩 (O/X · 계산 · 단답) — 홈(전체 범위) · 과목 상세(과목 범위)에 배치. 실제로 있는 유형만 보인다.
+  function typeFilterHTML(si) {
+    var siN = (si == null) ? null : Number(si);
+    var c = siN == null ? examCounts() : suCounts(S.meta.subjects[siN]);
+    var av = availTypesForCounts(c);
+    if (!av.length) return '';
+    var t = typePrefs();
+    var chips = av.map(function (k) {
+      var on = !!t[k];
+      var scope = siN != null ? ' data-si="' + siN + '"' : '';
+      return '<button type="button" class="type-chip' + (on ? ' on' : '') + '" data-act="toggle-type" data-v="' + k + '"' + scope + ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + TYPE_LABEL[k] + ' 문항 ' + (on ? '켜짐' : '꺼짐') + '">' +
+        '<span class="tc-check" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="tc-label">' + TYPE_LABEL[k] + '</span><span class="tc-count">' + fmt(c[k]) + '</span></button>';
+    }).join('');
+    return '<section class="type-filter" id="typeFilter" aria-label="문제 유형 선택">' +
+      '<div class="type-filter-head"><span class="tf-title">🎛️ 문제 유형</span><span class="tf-note">끄면 문항 수·학습 범위에 바로 반영</span></div>' +
+      '<div class="type-chips" role="group" aria-label="문제 유형 고르기">' + chips + '</div>' +
+    '</section>';
+  }
+  function typeBadgesHTML(c) {
+    var t = typePrefs();
+    var out = [];
+    TYPE_KEYS.forEach(function (k) {
+      if (!t[k] || !(Number(c && c[k]) > 0)) return;
+      var cls = k === 'ox' ? 'navy' : k === 'calc' ? 'gold' : 'emerald';
+      out.push('<span class="badge ' + cls + '">' + TYPE_LABEL[k] + ' ' + fmt(c[k]) + '</span>');
+    });
+    return out.join('');
   }
 
   // ───────────────────────────────────────────────────── 오디오 엔진 (아나운서 .m4a 스프라이트만)
@@ -1507,7 +1631,7 @@
   function goalPaceText(raw) {
     var goal = parseInt(raw, 10);
     if (!isFinite(goal) || goal < goalMin() || goal > goalMax()) return '하루 목표를 ' + goalMin() + '~' + goalMax() + ' 문제 사이로 입력하면 회독을 계산해 드려요.';
-    var total = (S.meta && S.meta.total) || 0;
+    var total = visibleTotal();
     if (!total) return '';
     var parts = [];
     roundNames().forEach(function (rn) {
@@ -1606,7 +1730,7 @@
   }
   function practicedInSubject(si) {
     var n = 0, where = S.progress.where || {};
-    for (var id in where) { var w = where[id]; if (w && w[0] === si) n++; }
+    for (var id in where) { var w = where[id]; if (w && w[0] === si && whereVisible(w)) n++; }
     return n;
   }
   function readinessInfo() {
@@ -1615,23 +1739,24 @@
     var subs = [];
     var totalQ = 0, practicedAll = 0, accNum = 0, accDen = 0, weighted = 0;
     (meta.subjects || []).forEach(function (su) {
-      if (!su.total) return;
-      totalQ += su.total;
+      var vtot = visibleSubjectTotal(su);
+      if (!vtot) return;
+      totalQ += vtot;
       var practiced = practicedInSubject(su.si);
       var st = subjectStat(su.si);
       var acc = st ? st.acc : null;
-      var cov = su.total ? practiced / su.total : 0;
+      var cov = vtot ? Math.min(1, practiced / vtot) : 0;
       var frac = READINESS_ACC_W * (acc == null ? 0 : acc) + READINESS_COV_W * cov;
       var pr = pcRounds[su.round] || {};
       var absolute = /절대/.test(String(pr.type || ''));
       subs.push({
-        si: su.si, name: su.name, round: su.round, total: su.total, practiced: practiced,
+        si: su.si, name: su.name, round: su.round, total: vtot, practiced: practiced,
         coverage: cov, accuracy: acc, answers: st ? st.n : 0,
         readiness: Math.round(100 * frac), risk: !!(acc != null && acc < READINESS_RISK && absolute),
         absolute: absolute,
       });
       practicedAll += practiced;
-      weighted += su.total * frac;
+      weighted += vtot * frac;
       if (st) { accNum += st.acc * st.n; accDen += st.n; }
     });
     var answered = Number(S.progress.totalAnswered) || 0;
@@ -1656,7 +1781,7 @@
     var id = e.it.id;
     S.progress.totalAnswered = (S.progress.totalAnswered || 0) + 1;
     if (ok) S.progress.totalCorrect = (S.progress.totalCorrect || 0) + 1;
-    S.progress.where[id] = [e.si, e.ui];
+    S.progress.where[id] = [e.si, e.ui, e.it.qt || 'ox'];
     var today = todayKST();
     S.progress.daily[today] = (S.progress.daily[today] || 0) + 1;
     // 과목별 최근 풀이 가중 정답률 (지수평활 α=0.2) — 합격 준비도 계산용
@@ -1686,7 +1811,7 @@
     } else {
       S.progress.counts[id] = 0;
       var w = S.progress.wrong[id] || { id: id, si: e.si, ui: e.ui, addedAt: Date.now(), wrongCount: 0 };
-      w.si = e.si; w.ui = e.ui; w.wrongCount = (w.wrongCount || 0) + 1; w.lastAt = Date.now();
+      w.si = e.si; w.ui = e.ui; w.qt = e.it.qt || 'ox'; w.wrongCount = (w.wrongCount || 0) + 1; w.lastAt = Date.now();
       S.progress.wrong[id] = w;
       msg = isWrongMode ? '아직 오답노트에 남아 있어요' : '오답노트에 담았어요';
     }
@@ -1767,6 +1892,7 @@
         var su = S.meta.subjects[si];
         pay.units.forEach(function (u, ui) {
           u.items.forEach(function (it) {
+            if (!qtVisible(it.qt || 'ox', si)) return; // 현재 꺼 둔 유형은 맛보기에서도 빠진다
             var e = { it: it, si: si, ui: ui, subject: su.name, unit: u.name };
             if (it.qt === 'ox') { if (audioInfo(it)) pools.oxAudio.push(e); else pools.ox.push(e); }
             else if (it.qt === 'calc') pools.calc.push(e);
@@ -1809,7 +1935,7 @@
 
   function prepareStudy(route, token) {
     var key = route.hash;
-    if (S.session && S.session.key === key && !S.session.finished) return Promise.resolve(S.session);
+    if (S.session && S.session.key === key && !S.session.finished && !S.session.typeEmpty) return Promise.resolve(S.session);
     var p = route.params;
     var mode = p.mode;
     var chain;
@@ -1827,6 +1953,13 @@
         var allEntries = unitEntries(pay, si, ui);
         var ess = essenceOn();
         var entries = ess ? filterEssenceEntries(allEntries) : allEntries;
+        if (!entries.length && !allEntries.length && typeHiddenIn(unitCounts(si, su.units[ui]))) {
+          // 현재 켜 둔 유형을 껴서 이 단원 문항이 0건 — 안내 + [모든 유형 켜기] 원클릭 복구
+          return newSession({
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round,
+            queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'unit',
+          });
+        }
         if (ess && !entries.length) {
           // 0문항 단원 폴백 — 이 단원에는 엑기스 핵심 문항이 없다
           return newSession({
@@ -1854,6 +1987,12 @@
         var allEntries2 = subjectEntries(pay, si2);
         var ess2 = essenceOn();
         var entries2 = ess2 ? filterEssenceEntries(allEntries2) : allEntries2;
+        if (!entries2.length && !allEntries2.length && typeHiddenIn(suCounts(su))) {
+          return newSession({
+            key: key, mode: 'subject', si: si2, ui: null, title: su.name, sub: su.round,
+            queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'subject',
+          });
+        }
         if (ess2 && !entries2.length) {
           return newSession({
             key: key, mode: 'subject', si: si2, ui: null, title: su.name + ' 엑기스 핵심', sub: su.round + ' · 🔥 엑기스 핵심',
@@ -1892,7 +2031,7 @@
             key: key, mode: 'quick', si: null, ui: null,
             title: '자투리 ' + featInt('quickMinutes', 5) + '분',
             sub: (essenceOn() ? '🔥 엑기스 · ' : '') + '전 과목 랜덤 ' + picked.length + '문제',
-            queue: picked, total: picked.length,
+            queue: picked, total: picked.length, typeEmpty: !picked.length && typeHiddenIn(examCounts()), typeEmptyKind: 'quick',
           });
         });
       })();
@@ -1909,7 +2048,7 @@
         return newSession({
           key: key, mode: 'trial', si: null, ui: null,
           title: '맛보기 체험', sub: '매일 무료 ' + picked.length + '문제 · ' + (S.meta ? S.meta.name : ''),
-          queue: picked, total: picked.length,
+          queue: picked, total: picked.length, typeEmpty: !picked.length, typeEmptyKind: 'trial',
           trialIds: picked.map(function (e) { return e.it.id; }),
           trialItems: picked.map(function (e) { return { id: e.it.id, qt: e.it.qt, subject: e.subject, unit: e.unit }; }),
         });
@@ -2433,7 +2572,8 @@
     var d = sessionOf(round) || {};
     var rows = subs.map(function (su) {
       var passed = passedInSubject(su.si);
-      var pct = su.total ? Math.round(passed / su.total * 100) : 0;
+      var subjTot = visibleSubjectTotal(su);
+      var pct = subjTot ? Math.min(100, Math.round(passed / subjTot * 100)) : 0;
       var ab = su.audioComplete ? '<span class="badge audio">🎧 음성 완비</span>'
         : su.withAudio > 0 ? '<span class="badge audio">🎧 ' + fmt(su.withAudio) + '</span>'
         : '<span class="badge plain">🎧 준비 중</span>';
@@ -2441,8 +2581,8 @@
         '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
         '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
           (essenceOn()
-            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(su.total) + '문항</span><span>·</span>'
-            : '<span>' + fmt(su.total) + '문항</span><span>·</span>') +
+            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
+            : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
           '<span>패스 ' + fmt(passed) + '</span></div>' +
         '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
         '</button>';
@@ -2538,7 +2678,11 @@
     if (last && meta.subjects[last.si]) {
       var su = meta.subjects[last.si];
       var un = su.units[last.ui];
-      if (un) ctaSub = (essOn ? '🔥 ' : '') + su.name + ' · ' + un.name + ' · ' + ((last.idx != null ? last.idx : 0) + 1) + ' / ' + ((essOn && essenceUnitCount(last.si, last.ui) != null) ? essenceUnitCount(last.si, last.ui) : un.total);
+      if (un) {
+        var unitTot = visibleUnitTotal(last.si, un);
+        var unitNow = Math.min(unitTot, (last.idx != null ? last.idx : 0) + 1);
+        ctaSub = (essOn ? '🔥 ' : '') + su.name + ' · ' + un.name + ' · ' + unitNow + ' / ' + ((essOn && essenceUnitCount(last.si, last.ui) != null) ? essenceUnitCount(last.si, last.ui) : unitTot);
+      }
     }
     if (!ctaSub) ctaSub = (essOn ? '🔥 ' : '') + meta.subjects[0].name + ' · ' + meta.subjects[0].units[0].name + ' · 처음부터';
     var chips = roundNames().map(ddayChipHtml).join('');
@@ -2594,6 +2738,7 @@
         '</div>' +
       '</section>' +
       essenceToggleHTML(false) +
+      typeFilterHTML(null) +
       '<div class="quick-start">' +
         '<button type="button" class="qs-card" id="quick5" data-act="go" data-href="#/study/quick">' +
           '<span class="qs-ico">⏱️</span><span class="qs-title">자투리 ' + qMin + '분</span><span class="qs-sub">' + (essOn ? '엑기스 ' + qCount + '문제 랜덤 · 1탭 시작' : qCount + '문제 랜덤 · 1탭 시작') + '</span></button>' +
@@ -2607,7 +2752,7 @@
         '<span class="qs-ico">🎧</span><span class="qs-body"><span class="qs-title">출퇴근 귀로만 모드</span><span class="qs-sub">' + esc(listenSub) + '</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>' +
       trialCardHTML() +
       '<section class="section">' +
-        '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? '🔥 엑기스 ' + essenceNumHTML('total') + '문항' : fmt(meta.total) + '문항') + '</small></h2>' +
+        '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? '🔥 엑기스 ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
         '<button type="button" class="section-link" data-act="go" data-href="#/subjects">전체 보기 ›</button></div>' +
         '<div class="rounds-grid">' + roundNames().map(homeRoundBlock).join('') + '</div>' +
       '</section>' +
@@ -2658,16 +2803,18 @@
       var su = S.meta.subjects[si];
       if (!su) return '';
       var passed = passedInSubject(si);
-      var pct = su.total ? Math.round(passed / su.total * 100) : 0;
+      var subjTot = visibleSubjectTotal(su);
+      var pct = subjTot ? Math.min(100, Math.round(passed / subjTot * 100)) : 0;
+      var cntTxt = typeCountText(suCounts(su));
       var ab = su.audioComplete ? '<span class="badge audio">🎧 음성 완비</span>'
         : su.withAudio > 0 ? '<span class="badge audio">🎧 ' + fmt(su.withAudio) + '</span>'
         : '<span class="badge plain">🎧 준비 중</span>';
       var metaLine = su.total > 0
         ? '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
           (essOn
-            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(su.total) + '문항</span><span>·</span>'
-            : '<span>' + fmt(su.total) + '문항</span><span>·</span>') +
-          '<span>OX ' + fmt(su.counts.ox) + ' · 계산 ' + fmt(su.counts.calc) + ' · 단답 ' + fmt(su.counts.short) + '</span></div>'
+            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
+            : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
+          (cntTxt ? '<span>' + cntTxt + '</span>' : '') + '</div>'
         : '<div class="subj-meta"><span>문항 준비 중</span></div>';
       return '<button type="button" class="subj-card" data-act="go" data-href="#/subject/' + su.si + '">' +
         '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
@@ -2682,8 +2829,9 @@
       ? roundObj.name + ' 시험일 ' + dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate)
       : roundObj.name + ' 시험일 · 일정 확인 중';
     return '<div class="screen narrow">' +
-      topbar({ title: '과목', sub: S.meta.subjects.length + '과목 · ' + fmt(S.meta.total) + '문항 · 단원을 누르면 바로 문제 풀이' }) +
+      topbar({ title: '과목', sub: S.meta.subjects.length + '과목 · ' + fmt(visibleTotal()) + '문항 · 단원을 누르면 바로 문제 풀이' }) +
       essenceToggleHTML(true) +
+      typeFilterHTML(null) +
       '<div class="seg-wrap"><div class="seg" role="tablist">' + seg + '</div></div>' +
       '<div class="subj-list">' + list + '</div>' +
       '<p class="fineprint">' + schedTxt + ' — 시험 일정과 합격 기준은 시험 정보 화면에서 확인해요.</p>' +
@@ -2698,21 +2846,25 @@
     if (su.total > 0) ensureEssenceReady();
     var essOn = essenceOn();
     var passed = passedInSubject(si);
-    var pct = su.total ? Math.round(passed / su.total * 100) : 0;
+    var visTotal = visibleSubjectTotal(su);
+    var pct = visTotal ? Math.min(100, Math.round(passed / visTotal * 100)) : 0;
     var d = sessionOf(su.round) || {};
     var tone = roundTone(su.round);
     var parts = su.parts && su.parts.length ? su.parts : [{ name: '', label: '', units: su.units.map(function (u) { return u.ui; }), total: su.total }];
     var unitsHtml = '';
     parts.forEach(function (part) {
+      var partTot = 0;
+      (part.units || []).forEach(function (ui) { var uu = su.units[ui]; if (uu) partTot += visibleUnitTotal(si, uu); });
       if (part.name) {
-        unitsHtml += '<div class="part-head"><span class="part-name">' + esc(part.name) + '</span><span class="part-label">' + esc(part.label) + '</span><span class="part-total">' + fmt(part.total) + '문항</span></div>';
+        unitsHtml += '<div class="part-head"><span class="part-name">' + esc(part.name) + '</span><span class="part-label">' + esc(part.label) + '</span><span class="part-total">' + fmt(partTot) + '문항</span></div>';
       }
       unitsHtml += '<div class="unit-list">';
       part.units.forEach(function (ui) {
         var u = su.units[ui];
         if (!u) return;
+        var ut = visibleUnitTotal(si, u);
         var up = passedInUnit(si, ui);
-        var upct = u.total ? Math.round(up / u.total * 100) : 0;
+        var upct = ut ? Math.min(100, Math.round(up / ut * 100)) : 0;
         var wc = wrongInUnit(si, ui);
         var ab = (u.withAudio > 0 && u.withAudio === u.total) ? '<span class="badge audio">🎧 음성 완비</span>'
           : u.withAudio > 0 ? '<span class="badge audio">🎧 ' + fmt(u.withAudio) + '/' + fmt(u.total) + '</span>'
@@ -2722,12 +2874,11 @@
           var um = essenceUnitInfo(si, ui);
           bits = ['🔥 엑기스 ' + essenceNumHTML('unit', si, ui) + '문항'];
           if (um && um.total === 0) bits.push('엑기스 없음');
-          bits.push('전체 ' + fmt(u.total) + '문항');
+          bits.push('전체 ' + fmt(ut) + '문항');
         } else {
-          bits = [fmt(u.total) + '문항'];
-          if (u.counts.ox) bits.push('OX ' + fmt(u.counts.ox));
-          if (u.counts.calc) bits.push('계산 ' + fmt(u.counts.calc));
-          if (u.counts.short) bits.push('단답 ' + fmt(u.counts.short));
+          bits = [fmt(ut) + '문항'];
+          var uc = unitCounts(si, u), tp = typePrefs();
+          TYPE_KEYS.forEach(function (k) { if (tp[k] && uc[k]) bits.push(TYPE_META_LABEL[k] + ' ' + fmt(uc[k])); });
         }
         var flags = '';
         if (wc > 0) flags += '<span class="badge weak">오답 ' + wc + '</span>';
@@ -2754,15 +2905,15 @@
           '<div><div class="summary-title">한눈에 보기</div><div class="summary-sub">' + esc(sumSub) + '</div></div>' +
           '<span class="badge ' + (tone === 'navy' ? 'navy' : tone) + '">' + esc(su.round) + '</span>' +
         '</div>' +
-        (essOn ? '<div class="essence-strip" id="essenceStrip"><span class="ess-strip-ico" aria-hidden="true">🔥</span>엑기스 핵심 <b>' + essenceNumHTML('subj', si) + '문항</b> / 전체 ' + fmt(su.total) + '문항</div>' : '') +
+        (essOn ? '<div class="essence-strip" id="essenceStrip"><span class="ess-strip-ico" aria-hidden="true">🔥</span>엑기스 핵심 <b>' + essenceNumHTML('subj', si) + '문항</b> / 전체 ' + fmt(visTotal) + '문항</div>' : '') +
         '<div class="stat-grid">' +
-          '<div class="stat-tile"><b>' + fmt(su.total) + '</b><span>문항</span></div>' +
+          '<div class="stat-tile"><b>' + fmt(visTotal) + '</b><span>문항</span></div>' +
           '<div class="stat-tile gold"><b>' + su.units.length + '</b><span>단원</span></div>' +
           '<div class="stat-tile emerald"><b>' + fmt(su.withAudio) + '</b><span>🎧 음성</span></div>' +
           '<div class="stat-tile"><b>' + fmt(passed) + '</b><span>패스</span></div>' +
         '</div>' +
-        '<div class="type-line"><span class="badge navy">OX ' + fmt(su.counts.ox) + '</span><span class="badge gold">계산 ' + fmt(su.counts.calc) + '</span><span class="badge emerald">단답 ' + fmt(su.counts.short) + '</span></div>' +
-        '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '% · ' + fmt(passed) + ' / ' + fmt(su.total) + ' 패스</span></div>' +
+        '<div class="type-line">' + typeBadgesHTML(suCounts(su)) + '</div>' +
+        '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '% · ' + fmt(passed) + ' / ' + fmt(visTotal) + ' 패스</span></div>' +
         '<div class="cta-row">' +
           '<button type="button" class="btn navy grow" id="subjectStudyBtn" data-act="go" data-href="#/study/subject/' + si + '">' + (essOn ? '🔥 ' + esc(su.name) + ' 엑기스 섞어 풀기' : esc(su.name) + ' 전체 섞어 풀기') + '</button>' +
           (hasAudio ? '<button type="button" class="btn line" data-act="listen-subject" data-si="' + si + '">🎧 귀로 듣기</button>' : '') +
@@ -2773,8 +2924,8 @@
         '<p>' + esc(S.meta.dataNote || '이 과목의 문항 데이터는 아직 연결되지 않았어요.') + '</p></section>';
     }
     return '<div class="screen narrow">' +
-      topbar({ title: su.name, sub: su.round + ' 시험 · ' + su.units.length + '단원 · ' + fmt(su.total) + '문항' }) +
-      (su.total > 0 ? essenceToggleHTML(true) : '') +
+      topbar({ title: su.name, sub: su.round + ' 시험 · ' + su.units.length + '단원 · ' + fmt(visTotal) + '문항' }) +
+      (su.total > 0 ? essenceToggleHTML(true) + typeFilterHTML(si) : '') +
       summary +
     '</div>';
   }
@@ -3329,8 +3480,29 @@
     '</div>';
   }
 
+  // 현재 켜 둔 유형(OX·계산·단답)으로 이 범위의 문항이 0건일 때 — 안내 + 원클릭 [모든 유형 켜기]
+  function viewTypeEmpty(s) {
+    var t = typePrefs();
+    var onLabels = TYPE_KEYS.filter(function (k) { return t[k]; }).map(function (k) { return TYPE_LABEL[k]; }).join(' · ') || '없음';
+    var kind = (s && s.typeEmptyKind) || 'unit';
+    var what = kind === 'subject' ? '과목' : kind === 'quick' ? '전 과목' : kind === 'trial' ? '맛보기 범위' : '단원';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: (s && s.title) || '문제 풀이', sub: '문제 유형 선택' }) +
+      '<section class="card empty type-empty" id="typeEmpty">' +
+        '<div class="empty-ico">🎛️</div>' +
+        '<b>지금 켜 둔 유형에는 문항이 없어요</b>' +
+        '<p>현재 켜 둔 유형은 <b>' + esc(onLabels) + '</b>예요.<br>이 ' + what + '의 문항을 풀려면 다른 유형을 함께 켜 주세요.</p>' +
+        '<div class="cta-row">' +
+          '<button type="button" class="btn gold wide" id="typeAllOn" data-act="types-all">모든 유형 켜기</button>' +
+          '<button type="button" class="btn line wide" data-act="go" data-href="#/">홈으로</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
   function viewStudy(s) {
     if (s && s.mode === 'review' && s.total === 0) return viewReviewEmpty();
+    if (s && s.typeEmpty) return viewTypeEmpty(s);
     if (s && s.essenceEmpty) return viewEssenceEmpty(s);
     if (!s || s.finished || !s.queue.length) {
       if (s && s.mode === 'trial') return s.trialItems && s.trialItems.length ? viewTrialFinish(s) : viewTrialEmpty();
@@ -3704,7 +3876,7 @@
         '<div class="mystat pass"><b>' + fmt(passed) + '</b><span>' + passStreakGoal() + '번 맞혀 패스</span></div>' +
         '<div class="mystat study"><b>' + fmt(learning) + '</b><span>학습 중</span></div>' +
         '<div class="mystat wrong"><b>' + fmt(wc) + '</b><span>오답노트</span></div>' +
-        '<div class="mystat total"><b>' + fmt(S.meta.total) + '</b><span>전체 문항</span></div>' +
+        '<div class="mystat total"><b>' + fmt(visibleTotal()) + '</b><span>전체 문항</span></div>' +
       '</div>' +
       '<div class="today-line"><span class="tl-text">오늘 ' + today + ' / ' + st.goal + '문제 · 🔥 ' + streak + '일 연속</span><div class="bar"><i style="width:' + tpct + '%"></i></div></div>' +
       '<section class="section" id="myQuestions">' +
@@ -3744,7 +3916,7 @@
         '</div>' +
         '<div class="gate-link-row"><button type="button" class="gate-link" id="myWelcomeLink" data-act="go" data-href="#/welcome">🏠 대문·앱 소개 다시 보기</button></div>' +
       '</section>' +
-      '<p class="fineprint">' + esc(S.meta.name) + ' · ' + S.meta.subjects.length + '과목 ' + fmt(S.meta.total) + '문항 중 아나운서 음성 ' + fmt(S.meta.withAudio) + '문항 · 법령 기준일은 확인된 문항만 표시돼요.</p>' +
+      '<p class="fineprint">' + esc(S.meta.name) + ' · ' + S.meta.subjects.length + '과목 ' + fmt(visibleTotal()) + '문항 중 아나운서 음성 ' + fmt(S.meta.withAudio) + '문항 · 법령 기준일은 확인된 문항만 표시돼요.</p>' +
     '</div>';
   }
 
@@ -4569,7 +4741,7 @@
       return '<div class="round-block" style="margin-top:10px"><div class="round-head"><span class="round-pill' + roundPillCls(r.name) + '">' + esc(r.name) + '</span>' +
         '<span class="round-name">' + esc(subs.map(function (s) { return s.name; }).join(' · ')) + '</span></div>' +
         '<div class="subj-cta-list">' + subs.map(function (su) {
-          return '<button type="button" class="subj-cta" data-act="go" data-href="#/subject/' + su.si + '"><b>' + esc(su.name) + '</b><span>' + fmt(su.total) + '문항 ›</span><span class="chev" aria-hidden="true">›</span></button>';
+          return '<button type="button" class="subj-cta" data-act="go" data-href="#/subject/' + su.si + '"><b>' + esc(su.name) + '</b><span>' + fmt(visibleSubjectTotal(su)) + '문항 ›</span><span class="chev" aria-hidden="true">›</span></button>';
         }).join('') + '</div></div>';
     }).join('');
     var passCards = S.meta.rounds.map(function (r, i) { return passCard(r.name, i); }).join('');
@@ -4969,6 +5141,36 @@
         }
         if (wantCore) ensureEssenceReady();
         toast(wantCore ? '🔥 엑기스 핵심 모드 — 기출빈도 ★ + 전 단원 범위 커버 + 깊은 해설 우선 문항만 풀어요.' : '전체 문항 모드 — 모든 문항을 풀어요.');
+        render();
+        break;
+      }
+      case 'toggle-type': {
+        // 🎛️ 문제 유형 칩 (O/X · 계산 · 단답) — 홈·과목 상세에서 켜고 끄면 카운트·학습 큐에 바로 반영. 최소 1개 유형은 보호.
+        var tq = el.getAttribute('data-v');
+        if (TYPE_KEYS.indexOf(tq) < 0) break;
+        var scSi = el.getAttribute('data-si');
+        var scSiN = (scSi == null || scSi === '') ? null : parseInt(scSi, 10);
+        var curT = typePrefs();
+        var scCounts = scSiN == null ? examCounts() : suCounts(S.meta.subjects[scSiN]);
+        var curAvail = availTypesForCounts(scCounts);
+        if (curT[tq]) {
+          var remain = curAvail.filter(function (k) { return k !== tq && curT[k]; });
+          if (!remain.length) { toast('최소 1개 유형은 켜 두셔야 해요'); break; }
+        }
+        var nextT = { ox: !!curT.ox, calc: !!curT.calc, short: !!curT.short };
+        nextT[tq] = !curT[tq];
+        S.settings.types = nextT;
+        saveSettings();
+        if (S.route.name === 'study') S.session = null;
+        render();
+        break;
+      }
+      case 'types-all': {
+        S.settings.types = { ox: true, calc: true, short: true };
+        saveSettings();
+        stopAudio(); stopVoice(); resetExplainState();
+        S.playingKind = null; S.voiceMsg = '';
+        S.session = null;
         render();
         break;
       }
@@ -5494,6 +5696,15 @@
       if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
       if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
       if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
+      if (!S.settings.types || typeof S.settings.types !== 'object' || Array.isArray(S.settings.types)) S.settings.types = { ox: true, calc: true, short: true };
+      TYPE_KEYS.forEach(function (k) { if (typeof S.settings.types[k] !== 'boolean') S.settings.types[k] = true; });
+      (function () {
+        var av = availTypesForCounts(examCounts());
+        if (av.length && !av.some(function (k) { return S.settings.types[k]; })) {
+          TYPE_KEYS.forEach(function (k) { S.settings.types[k] = true; });
+          saveSettings();
+        }
+      })();
       S.settings.goal = clampGoal(S.settings.goal);
       loadEssenceCache();
       // 2026-12-24 복구: 예전 코드는 마이크 오류(not-allowed 등)가 나면 settings.voice 를 몰래 false 로 저장했다.
@@ -5579,6 +5790,17 @@
       };
     },
     essenceIds: function (si) { return S.essence.byId[si] ? Object.keys(S.essence.byId[si]) : []; },
+    subjectPay: function (si) { return S.subjects[si] || null; },
+    shortAllowed: function (si) { return subjectAllowsShort(si); },
+    types: function () {
+      var t = typePrefs();
+      return { prefs: t, ox: t.ox, calc: t.calc, short: t.short, avail: availTypesForCounts(examCounts()), examCounts: examCounts(),
+        visibleTotal: visibleTotal(), visibleEssenceTotal: S.essence.ready ? essenceVisibleTotal() : null };
+    },
+    visibleTotals: function (si) {
+      var su = S.meta.subjects[si];
+      return { subject: visibleSubjectTotal(su), units: su.units.map(function (u) { return visibleUnitTotal(si, u); }) };
+    },
     essenceDepth: function (it) { return essenceDepth(it); },
     setEssence: function (on) { S.settings.essenceMode = !!on; saveSettings(); if (on) ensureEssenceReady(); render(); return S.settings.essenceMode; },
     checkAlarm: function () { return checkAlarm(); },

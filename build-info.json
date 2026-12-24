@@ -2,39 +2,46 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-24T23:47:05+09:00",
- "buildHash": "07241829",
- "cacheName": "owl-frame-jutaek-07241829",
- "total": 6923,
+ "builtAt": "2026-12-25T01:09:37+09:00",
+ "buildHash": "0f60581d",
+ "cacheName": "owl-frame-jutaek-0f60581d",
+ "total": 6505,
  "counts": {
   "ox": 5367,
   "calc": 621,
-  "short": 935
+  "short": 517
  },
- "withAudio": 6923,
+ "withAudio": 6505,
+ "hiddenShort": 418,
  "subjects": [
   {
    "si": 0,
    "name": "회계원리",
    "round": "1차",
-   "total": 866,
-   "withAudio": 866,
+   "total": 766,
+   "withAudio": 766,
+   "allowShort": false,
+   "hiddenShort": 100,
    "units": 15
   },
   {
    "si": 1,
    "name": "공동주택시설개론",
    "round": "1차",
-   "total": 1281,
-   "withAudio": 1281,
+   "total": 1072,
+   "withAudio": 1072,
+   "allowShort": false,
+   "hiddenShort": 209,
    "units": 18
   },
   {
    "si": 2,
    "name": "민법",
    "round": "1차",
-   "total": 2603,
-   "withAudio": 2603,
+   "total": 2494,
+   "withAudio": 2494,
+   "allowShort": false,
+   "hiddenShort": 109,
    "units": 9
   },
   {
@@ -43,6 +50,8 @@
    "round": "2차",
    "total": 962,
    "withAudio": 962,
+   "allowShort": true,
+   "hiddenShort": 0,
    "units": 13
   },
   {
@@ -51,6 +60,8 @@
    "round": "2차",
    "total": 1211,
    "withAudio": 1211,
+   "allowShort": true,
+   "hiddenShort": 0,
    "units": 15
   }
  ],
@@ -68,6 +79,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 12506447,
- "distMB": 11.93
+ "distBytes": 12522467,
+ "distMB": 11.94
 }
