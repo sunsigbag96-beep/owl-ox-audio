@@ -29,6 +29,17 @@
   --coral: #D64545;
   --coral-soft: #FCECEC;
 
+  /* 2026-12-25 색 위계 — 🔥 엑기스 = 코랄 오렌지·레드 · 단답형 = 에메랄드 틸 · 섞기 = 슬레이트 네이비 */
+  --ess-1: #E95D3E;
+  --ess-2: #C93D2A;
+  --ess-ink: #A83A26;
+  --teal-1: #12A081;
+  --teal-2: #0B745D;
+  --slate-1: #334866;
+  --slate-2: #203149;
+  --sap-deep-1: #2458A3;
+  --sap-deep-2: #163A6B;
+
   /* 누르는 버튼 표면 — 검정처럼 무거운 딥 네이비 대신 밝고 선명한 사파이어 블루 (흰 글자 대비 AA 4.8:1 이상) */
   --sapphire: #2563EB;
   --sapphire-2: #1E4E8C;
@@ -609,8 +620,14 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 
 /* ─────────────────────────────── 문제 풀이 */
 .study-screen { padding-bottom: 132px; animation: none; } /* 애니메이션(fill both)이 fixed 하위 요소의 기준 상자를 만들지 않게 */
-.study-progress { height: 5px; border-radius: 999px; background: #E7ECF3; overflow: hidden; margin: 2px 0 16px; }
-.study-progress > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width .3s ease; }
+/* 진행 바 — 전체 모드 = 사파이어 블루 · 🔥 엑기스 모드 = 코랄 오렌지·레드 (body[data-essence]) */
+.study-progress { height: 6px; border-radius: 999px; background: #E7ECF3; overflow: hidden; margin: 2px 0 16px; box-shadow: inset 0 1px 2px rgba(15, 28, 50, .08); }
+.study-progress > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3B7BE8 0%, #2458A3 55%, #163A6B 100%); transition: width .3s ease; }
+body[data-essence="on"] .study-progress { background: #F6E2DC; box-shadow: inset 0 1px 2px rgba(160, 55, 35, .14); }
+body[data-essence="on"] .study-progress > i {
+  background: linear-gradient(90deg, #F39272 0%, #E95D3E 46%, #C93D2A 100%);
+  box-shadow: 0 0 10px rgba(233, 93, 62, .40);
+}
 .study-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; margin: 0 auto; }
 .study-body > * { min-width: 0; }
 
@@ -1799,67 +1816,86 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .demo-bar-reset:active { transform: scale(.95); }
 body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 
-/* ─────────────────────────────── 🔥 엑기스 핵심 모드 (전체 ↔ 엑기스 2단 토글 · 사파이어 블루 + 앰버/골드) */
+/* ─────────────────────────────── 🔥 엑기스 핵심 모드 (전체 ↔ 엑기스 2단 스위치 패널)
+   색 위계(2026-12-25): 전체 = 차분한 사파이어 블루 · 🔥 엑기스 = 코랄 오렌지·레드.
+   골드(노랑)는 [바로 이어 풀기]와 ★★★ 별점에만 아낀다. */
 .essence-box {
   margin-top: 14px;
   padding: 12px 12px 10px;
   border-radius: 20px;
-  background: var(--card);
-  border: 1px solid rgba(20, 36, 62, .06);
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(180deg, #F7FAFF 0%, #FFFFFF 72%);
+  border: 1px solid rgba(36, 88, 163, .16);
+  box-shadow: 0 6px 18px rgba(20, 36, 62, .07), inset 0 1px 0 #FFFFFF, inset 0 -2px 4px rgba(15, 28, 50, .04);
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
 .essence-box.compact { margin: 2px 0 12px; padding: 10px 10px 8px; }
-.essence-box.on { border-color: rgba(217, 164, 65, .48); background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 72%); }
-.essence-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ess-btn {
-  display: block; text-align: center; width: 100%;
-  border: 1px solid var(--line-2); background: #F4F6FA; color: var(--ink-2);
-  border-radius: 16px; padding: 11px 8px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em;
-  white-space: nowrap; min-width: 0; line-height: 1.2; overflow: hidden; text-overflow: ellipsis;
-  transition: transform .12s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+.essence-box.on {
+  border-color: rgba(201, 61, 42, .40);
+  background: linear-gradient(180deg, #FFF5F1 0%, #FFFFFF 72%);
+  box-shadow: 0 8px 22px rgba(201, 61, 42, .10), inset 0 1px 0 #FFFFFF, inset 0 -2px 4px rgba(150, 50, 30, .04);
 }
-.ess-btn:active { transform: scale(.98); }
+.essence-toggle {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 4px; border-radius: 19px;
+  background: #EDF1F7;
+  box-shadow: inset 0 2px 5px rgba(15, 28, 50, .10), inset 0 -1px 0 rgba(255, 255, 255, .78);
+}
+.ess-btn {
+  display: block; min-height: 44px; text-align: center; width: 100%;
+  border: 1px solid rgba(25, 45, 75, .10); background: linear-gradient(180deg, #FCFDFF 0%, #EEF2F8 100%); color: #52637C;
+  border-radius: 15px; padding: 13px 6px; font-size: 13px; font-weight: 800; letter-spacing: -.02em;
+  white-space: nowrap; min-width: 0; line-height: 1.3; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 2px 5px rgba(15, 28, 50, .06);
+  transition: transform .12s ease, box-shadow .15s ease, filter .15s ease;
+}
+.ess-btn:active { transform: translateY(1px); }
 .ess-btn .ess-num { font-variant-numeric: tabular-nums; }
 .ess-btn.all.on {
-  background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%);
-  border-color: transparent; color: #fff; box-shadow: var(--sapphire-shadow);
+  background: linear-gradient(180deg, #2F6CC6 0%, #2458A3 52%, #163A6B 100%);
+  border-color: rgba(255, 255, 255, .20); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 6px 14px rgba(36, 88, 163, .26), 0 2px 4px rgba(36, 88, 163, .16);
 }
+.ess-btn.all.on:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(36, 88, 163, .22), 0 1px 2px rgba(36, 88, 163, .14); }
 .ess-btn.core.on {
-  background: linear-gradient(135deg, #F3C869 0%, #D99C2B 100%);
-  border-color: transparent; color: #1B2233; box-shadow: 0 10px 22px rgba(217, 164, 65, .36);
+  background: linear-gradient(180deg, #F0724F 0%, #E95D3E 46%, #C93D2A 100%);
+  border-color: rgba(255, 255, 255, .22); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 6px 14px rgba(201, 61, 42, .28), 0 2px 4px rgba(201, 61, 42, .16);
 }
-.ess-btn.core:not(.on) { color: var(--gold-ink); background: var(--gold-soft); border-color: rgba(217, 164, 65, .30); }
+.ess-btn.core.on:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(201, 61, 42, .24), 0 1px 2px rgba(201, 61, 42, .14); }
 .essence-note {
   margin: 8px 2px 0; text-align: center;
   font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.4;
   word-break: keep-all;
 }
-.essence-box.on .essence-note { color: var(--gold-ink); }
-.ess-meta { color: var(--gold-ink); font-weight: 800; }
+.essence-box.on .essence-note { color: var(--ess-ink); }
+.ess-meta { color: var(--ess-ink); font-weight: 800; }
 .essence-chip {
   display: inline-flex; align-items: center; gap: 3px;
-  padding: 4px 9px; border-radius: 999px;
-  background: var(--gold-soft); color: var(--gold-ink);
-  border: 1px solid rgba(217, 164, 65, .40);
+  padding: 4px 10px; border-radius: 999px;
+  background: linear-gradient(180deg, #EF6C4B 0%, #C93D2A 100%); color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 4px 10px rgba(201, 61, 42, .28);
   font-size: 11px; font-weight: 800; white-space: nowrap; line-height: 1.1;
 }
 .essence-strip {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   margin-top: 12px; padding: 9px 12px; border-radius: 14px;
-  background: var(--gold-soft); color: var(--gold-ink);
+  background: linear-gradient(180deg, #FFF5F1 0%, #FFEAE3 100%); color: var(--ess-ink);
   font-size: 12.5px; font-weight: 800; letter-spacing: -.01em;
-  border: 1px solid rgba(217, 164, 65, .28);
+  border: 1px solid rgba(201, 61, 42, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
 }
 .essence-strip b { font-size: 14px; font-weight: 900; }
 @media (max-width: 370px) {
-  .ess-btn { font-size: 12.5px; padding: 10px 5px; }
+  .ess-btn { font-size: 12px; padding: 10px 4px; }
   .essence-note { font-size: 10px; }
 }
-/* ─────────────────────────────── 🎛️ 문제 유형 선택 칩 (O/X · 계산 · 단답) — 홈·과목 상세 */
+/* ─────────────────────────────── 🎛️ 문제 유형 선택 칩 (O/X · 계산 · 단답) — 과목 상세(과목 범위) */
 .type-filter {
   margin-top: 10px; padding: 10px 12px 11px;
-  border-radius: 20px; background: var(--card);
-  border: 1px solid rgba(20, 36, 62, .06); box-shadow: var(--shadow-sm);
+  border-radius: 20px; background: linear-gradient(180deg, #FFFFFF 0%, #F6F8FC 100%);
+  border: 1px solid rgba(25, 45, 75, .08);
+  box-shadow: 0 6px 18px rgba(20, 36, 62, .06), inset 0 1px 0 #FFFFFF, inset 0 -2px 4px rgba(15, 28, 50, .035);
 }
 .type-filter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
 .tf-title { font-size: 12.5px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; white-space: nowrap; }
@@ -1888,6 +1924,48 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 @media (max-width: 370px) {
   .type-chip { font-size: 12px; padding: 9px 5px; gap: 3px; }
   .type-chip .tc-count { font-size: 10px; }
+}
+/* ─────────────────────────────── 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형] · [섞기]
+   균등 1줄 그리드(3칸, 높이 48px) · 원터치 모드 프리셋 · 작은 프레임 입체감(상단 하이라이트 + 색 번짐 그림자 + 누름 손맛) */
+.mode-chips {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px;
+  padding: 4px; border-radius: 19px;
+  background: #EDF1F7;
+  box-shadow: inset 0 2px 5px rgba(15, 28, 50, .10), inset 0 -1px 0 rgba(255, 255, 255, .78);
+}
+.mode-chips.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mode-chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 100%; min-width: 0; height: 48px; padding: 0 4px;
+  border-radius: 15px; border: 1px solid rgba(25, 45, 75, .10);
+  background: linear-gradient(180deg, #FCFDFF 0%, #EDF1F7 100%); color: #52637C;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 1px 2px rgba(15, 28, 50, .04), 0 2px 5px rgba(15, 28, 50, .05);
+  white-space: nowrap; line-height: 1.1;
+  transition: transform .12s ease, box-shadow .15s ease, filter .15s ease, background .15s ease, color .15s ease;
+}
+.mode-chip .mc-label { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.mode-chip .mc-count { font-size: 10.5px; font-weight: 800; opacity: .80; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mode-chip:active { transform: translateY(1px); }
+.mode-chip.on { color: #FFFFFF; border-color: rgba(255, 255, 255, .22); }
+.mode-chip.on .mc-count { opacity: .92; }
+.mode-chip.on[data-v="ox"] {
+  background: linear-gradient(180deg, #2F70DE 0%, #2458A3 55%, #1B447E 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 6px 14px rgba(30, 78, 140, .22), 0 2px 4px rgba(30, 78, 140, .14);
+}
+.mode-chip.on[data-v="short"] {
+  background: linear-gradient(180deg, #16AA8B 0%, #12A081 45%, #0B745D 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 6px 14px rgba(11, 116, 93, .22), 0 2px 4px rgba(11, 116, 93, .14);
+}
+.mode-chip.on[data-v="all"] {
+  background: linear-gradient(180deg, #3A5273 0%, #334866 48%, #203149 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 6px 14px rgba(32, 49, 73, .22), 0 2px 4px rgba(32, 49, 73, .14);
+}
+.mode-chip.on[data-v="ox"]:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(30, 78, 140, .20), 0 1px 2px rgba(30, 78, 140, .12); }
+.mode-chip.on[data-v="short"]:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(11, 116, 93, .20), 0 1px 2px rgba(11, 116, 93, .12); }
+.mode-chip.on[data-v="all"]:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(32, 49, 73, .20), 0 1px 2px rgba(32, 49, 73, .12); }
+@media (max-width: 370px) {
+  .mode-chip .mc-label { font-size: 11.5px; }
+  .mode-chip .mc-count { font-size: 10px; }
 }
 .type-empty .empty-ico { font-size: 34px; }
 

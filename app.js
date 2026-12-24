@@ -176,6 +176,25 @@
     return { ox: !t || t.ox !== false, calc: !t || t.calc !== false, short: !t || t.short !== false };
   }
   function typeOn(qt) { return typePrefs()[qt || 'ox'] !== false; }
+  // 홈 문제 유형 모드 3버튼 — 원터치 프리셋 [O/X·출퇴근] · [단답형] · [섞기]
+  //   ox   = O/X만 (적는 문제 0건 · 출퇴근 귀로 풀기)
+  //   short= 계산형 단답 + 주관식 단답 통합 (문제 화면 배지에서 🧮 계산형 / ✏️ 주관식으로 구분 표시)
+  //   all  = 전체 유형 섞기 (기본값)
+  var TYPE_MODE_PRESETS = {
+    ox: { ox: true, calc: false, short: false },
+    short: { ox: false, calc: true, short: true },
+    all: { ox: true, calc: true, short: true },
+  };
+  // 지금 types 상태가 3모드 중 어디에 해당하는지 (시험에 실제 있는 유형만 따진다 — 단답 없는 시험은 계산만 켜도 '단답형')
+  function examTypeMode() {
+    var t = typePrefs(), av = availTypesForCounts(examCounts());
+    var on = av.filter(function (k) { return t[k]; });
+    if (!on.length) return '';
+    if (on.length === av.length) return 'all';
+    if (on.length === 1 && on[0] === 'ox') return 'ox';
+    if (on.indexOf('ox') < 0) return 'short';
+    return '';
+  }
   function normCounts(c) {
     return { ox: Number(c && c.ox) || 0, calc: Number(c && c.calc) || 0, short: Number(c && c.short) || 0 };
   }
@@ -925,8 +944,32 @@
     '</section>';
   }
 
-  // 문제 유형 선택 칩 (O/X · 계산 · 단답) — 홈(전체 범위) · 과목 상세(과목 범위)에 배치. 실제로 있는 유형만 보인다.
+  // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형] · [섞기] 균등 1줄 그리드 (전체 범위: 홈·과목 목록)
+  function homeModeHTML() {
+    var c = examCounts();
+    var nOx = Number(c.ox) || 0, nCalc = Number(c.calc) || 0, nShortOnly = Number(c.short) || 0;
+    var nShort = nCalc + nShortOnly, nAll = nOx + nShort;
+    if (!nAll) return '';
+    var cur = examTypeMode();
+    var defs = [
+      { k: 'ox', label: 'O/X·출퇴근', n: nOx, aria: 'O/X·출퇴근 모드 — O/X 문제만' },
+      { k: 'short', label: '단답형', n: nShort, aria: '단답형 모드 — 계산형·주관식 단답만' },
+      { k: 'all', label: '섞기', n: nAll, aria: '섞기 모드 — 모든 유형 섞어서' },
+    ].filter(function (b) { return b.k === 'all' || b.n > 0; });
+    var btns = defs.map(function (b) {
+      var on = cur === b.k;
+      return '<button type="button" class="mode-chip' + (on ? ' on' : '') + '" id="modeChip_' + b.k + '" data-act="types-preset" data-v="' + b.k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(b.aria) + ' ' + fmt(b.n) + '문제' + (on ? ' 선택됨' : '') + '">' +
+        '<span class="mc-label">' + b.label + '</span><span class="mc-count">' + fmt(b.n) + '</span></button>';
+    }).join('');
+    return '<section class="type-filter mode-filter" id="typeFilter" aria-label="문제 유형 모드 선택">' +
+      '<div class="type-filter-head"><span class="tf-title">🎛️ 문제 유형</span><span class="tf-note">한 번 누르면 그 모드로 바로 전환</span></div>' +
+      '<div class="mode-chips' + (defs.length < 3 ? ' n2' : '') + '" role="group" aria-label="문제 유형 모드 고르기">' + btns + '</div>' +
+    '</section>';
+  }
+  // 문제 유형 선택 칩 (O/X · 계산 · 단답) — 과목 상세(과목 범위)에 배치. 실제로 있는 유형만 보인다.
+  // 전체 범위(null)는 홈 3버튼 모드(homeModeHTML)를 쓴다.
   function typeFilterHTML(si) {
+    if (si == null) return homeModeHTML();
     var siN = (si == null) ? null : Number(si);
     var c = siN == null ? examCounts() : suCounts(S.meta.subjects[siN]);
     var av = availTypesForCounts(c);
@@ -2758,11 +2801,6 @@
     }
     if (!ctaSub) ctaSub = (essOn ? '🔥 ' : '') + meta.subjects[0].name + ' · ' + meta.subjects[0].units[0].name + ' · 처음부터';
     var chips = roundNames().map(ddayChipHtml).join('');
-    // 귀로만 모드 부제: 음성 완비 과목이 있으면 그 이름, 아니면 음성 문항 수
-    var listenSub = '아나운서 음성 준비 중 →';
-    var complete = meta.subjects.filter(function (s) { return s.audioComplete && s.total > 0; });
-    if (complete.length) listenSub = complete[0].name + ' ' + fmt(complete[0].withAudio) + '/' + fmt(complete[0].total) + ' 음성 →';
-    else if (meta.withAudio > 0) listenSub = '아나운서 음성 ' + fmt(meta.withAudio) + '문항 →';
     // 취약 단원 (뮤즈 숙달도 참고 — 근거 있는 표시만)
     var weak = weakUnit();
     var weakSub = '문제를 풀면 약한 단원을 짚어드려요', weakHref = '#/subjects';
@@ -2820,8 +2858,6 @@
           '<span class="qs-ico">🎯</span><span class="qs-body"><span class="qs-title">취약 단원 집중</span><span class="qs-sub">' + esc(weakSub) + '</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>' +
       '</div>' +
       reviewCardHTML() +
-      '<button type="button" class="listen-card" data-act="go" data-href="#/listen">' +
-        '<span class="qs-ico">🎧</span><span class="qs-body"><span class="qs-title">출퇴근 귀로만 모드</span><span class="qs-sub">' + esc(listenSub) + '</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>' +
       trialCardHTML() +
       '<section class="section">' +
         '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? '🔥 엑기스 ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
@@ -5188,6 +5224,7 @@
     chain.then(function (html) {
       if (token !== S.renderToken || html == null) return;
       document.body.dataset.screen = S.route.name;
+      document.body.dataset.essence = essenceOn() ? 'on' : 'off';
       app.innerHTML = html;
       renderTabbar();
       updateDemoBar();
@@ -5322,6 +5359,22 @@
         S.settings.types = nextT;
         saveSettings();
         if (S.route.name === 'study') S.session = null;
+        render();
+        break;
+      }
+      case 'types-preset': {
+        // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형] · [섞기] 원터치 프리셋 (radio 동작: 켜진 버튼을 다시 눌러도 유지)
+        var pm = el.getAttribute('data-v');
+        var preset = TYPE_MODE_PRESETS[pm];
+        if (!preset) break;
+        var pcur = typePrefs();
+        if (pcur.ox === preset.ox && pcur.calc === preset.calc && pcur.short === preset.short) break;
+        S.settings.types = { ox: preset.ox, calc: preset.calc, short: preset.short };
+        saveSettings();
+        if (S.route.name === 'study') S.session = null;
+        toast(pm === 'ox' ? 'O/X·출퇴근 모드 — O/X 문제만 골라요. 귀로 듣고 O/X로 답해요.'
+          : pm === 'short' ? '단답형 모드 — 계산형·주관식 단답만 골라요.'
+          : '섞기 모드 — 모든 유형을 섞어 풀어요.');
         render();
         break;
       }
