@@ -343,6 +343,14 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 .brand-sub { font-size: 12px; color: rgba(233, 240, 251, .68); margin-top: 2px; letter-spacing: .01em; }
 
 .dday-alarm-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: stretch; }
+.home-alarm-box { display: flex; flex-direction: column; gap: 5px; min-width: 112px; }
+.home-alarm-box .home-alarm-btn { flex: 1 1 auto; }
+.hab-time-link {
+  border: 0; background: rgba(255, 255, 255, .10); color: rgba(233, 240, 251, .88);
+  font-size: 11px; font-weight: 700; border-radius: 9px; padding: 4px 8px;
+  cursor: pointer; text-align: center; white-space: nowrap;
+}
+.hab-time-link:active { transform: scale(.97); }
 .home-alarm-btn {
   display: flex; align-items: center; gap: 9px; min-width: 112px;
   padding: 10px 13px; border-radius: 16px;
