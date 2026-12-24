@@ -625,7 +625,7 @@
   }
 
   function autoReadHintText(on) {
-    if (!on) return '자동 낭독을 끄면 다음 문제부터 자동으로 읽지 않아요';
+    if (!on) return '자동 낭독이 정지 상태예요 — 다시 누르면 문제 화면에서 자동으로 읽어 드려요';
     if (autoReadState.blocked) return '브라우저가 자동 재생을 막았어요 — 화면을 한 번 탭하면 다음 문제부터 자동으로 읽어 드려요';
     return '첫 1회 탭 후부터 연속 자동 재생돼요';
   }
@@ -2502,7 +2502,7 @@
         '</div>' +
       '</div>' +
       '<div class="ab-autoread">' +
-        '<button type="button" class="ab-btn autoread' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" aria-pressed="' + (st.autoRead ? 'true' : 'false') + '" title="문제 화면에 들어오거나 다음 문제로 넘어갈 때 아나운서 음성을 자동으로 읽어 드려요">' + (st.autoRead ? '🔊 자동 낭독 ON' : '🔇 자동 낭독 OFF') + '</button>' +
+        '<button type="button" class="ab-btn autoread' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" aria-pressed="' + (st.autoRead ? 'true' : 'false') + '" title="문제 화면에 들어오거나 다음 문제로 넘어갈 때 아나운서 음성을 자동으로 읽어 드려요">' + (st.autoRead ? '🔊 자동 낭독 ON' : '🔇 자동 낭독 정지') + '</button>' +
         '<button type="button" class="ab-btn autoread' + (st.autoNext ? ' on' : '') + '" id="autoNextChip" data-act="toggle-autonext" aria-pressed="' + (st.autoNext ? 'true' : 'false') + '" title="해설을 끝까지 들으면 다음 문제로 자동으로 넘어가요">' + (st.autoNext ? '⏭ 자동 다음 ON' : '⏭ 자동 다음 OFF') + '</button>' +
         '<span class="ar-note" id="autoReadHint">' + esc(autoReadHintText(!!st.autoRead)) + '</span>' +
       '</div>' +
@@ -4482,7 +4482,7 @@
           if (S.playingKind === 'q' || S.playingKind === 'e') { stopAudio(); S.playingKind = null; }
           resetExplainState();
           autoReadState.key = autoReadQuestionKey(S.session);
-          toast('자동 낭독을 껐어요 — 다음 문제부터 자동으로 읽지 않아요.');
+          toast('자동 낭독 정지 — 다음 문제부터 자동으로 읽지 않아요.');
         } else {
           autoReadState.key = null;
           toast('자동 낭독을 켰어요 — 문제 화면에 들어오면 자동으로 읽어 드려요.');
