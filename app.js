@@ -811,7 +811,7 @@
     if (it && it.variant) d += 20;                                  // 변형 예시
     if (neighborFor(it)) d += 150;                                  // 주위(이웃) 개념 판
     if (it && it.qt === 'calc' && it.steps && it.steps.length) d += 30 + Math.min(60, it.steps.join(' ').length);
-    if (it && it.qt === 'short' && it.acc && it.acc.length) d += 30 + Math.min(60, it.acc.join(' ').length);
+    if (it && it.qt === 'short' && it.acc && it.acc.length) d += Math.min(30, it.acc.join(' ').length);
     if (it && it.src) d += 5;
     if (it) it._essD = d;
     return d;
