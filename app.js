@@ -223,6 +223,24 @@
   }
   function visibleSubjectTotal(su) { return sumVisibleTypes(suCounts(su)); }
   function visibleUnitTotal(si, u) { return sumVisibleTypes(unitCounts(si, u)); }
+  // 현재 유형 필터로 보이는 문항 중 음성이 연결된 문항 수 — 유형별 음성 카운트(audioCounts)가 있으면 정확히 합산,
+  // 없으면 표시 문항 수를 넘지 않게 보수적으로 맞춘다(문항 1,169 < 음성 1,281 같은 불일치 방지).
+  function visibleAudioSubject(su) {
+    if (su && su.audioCounts) {
+      var a = normCounts(su.audioCounts);
+      if (su.allowShort === false) a.short = 0;
+      return sumVisibleTypes(a);
+    }
+    return Math.min(Number(su && su.withAudio) || 0, visibleSubjectTotal(su));
+  }
+  function visibleAudioUnit(si, u) {
+    if (u && u.audioCounts) {
+      var a = normCounts(u.audioCounts);
+      if (!subjectAllowsShort(si)) a.short = 0;
+      return sumVisibleTypes(a);
+    }
+    return Math.min(Number(u && u.withAudio) || 0, visibleUnitTotal(si, u));
+  }
   function examCounts() {
     var c = { ox: 0, calc: 0, short: 0 };
     ((S.meta && S.meta.subjects) || []).forEach(function (su) { var sc = suCounts(su); c.ox += sc.ox; c.calc += sc.calc; c.short += sc.short; });
@@ -701,13 +719,16 @@
     return 0;
   }
 
-  // ───────────────────────────────────────────────────── 🔥 엑기스 핵심 (기출빈도 ★ + 전 단원 범위 커버 + 깊은 해설 우선)
+  // ───────────────────────────────────────────────────── 🔥 엑기스 핵심 (사장님 확정 기준 2026-12-25 · ESSENCE-RULES.md)
+  // ① 개정사항·최신 법령 문항 최우선 포함 ② 최근 빈출 기출 우선(최근 연도 가중 · 오래된 단발 기출 감점)
+  // ③ 전 단원 범위 커버 100% ④ 3단 해설 깊이·비교 해설·이웃 개념 판 가점 ⑤ 별점(기출 빈도) 기본
   // · 문항 데이터 파일(내용·음성·ID)은 건드리지 않고 클라이언트에서만 고른다.
-  // · 단원마다 상위 30%(올림) 안에서 별점 ★★★ 이상을 뽑고, 같은 별점이면 해설이 더 깊은
-  //   문항(3단 해설 총 길이 · 비교 해설 · 함정어 · 주위 개념 판 · 핵심 개념·변형 예시)을 먼저 뽑는다.
-  // · ★★★ 이상이 최소 커버(3문항, 작은 단원은 단원 크기만큼)보다 적거나 0개면
-  //   그 단원에서 별점 높은 순 → 해설 깊은 순으로 보강해 모든 단원이 최소 1~3문항은 반드시 포함되게 한다(커버리지 100%).
-  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 2 };
+  // · 단원마다 상위 30%(올림) 안에서 — 개정·신설 문항(최근 개정 문구/메타)은 전부 우선 포함하고,
+  //   나머지는 ★★★ 이상 후보를 점수(별점 → 최근성 → 해설 깊이) 순으로 뽑는다.
+  // · 후보가 최소 커버(3문항, 작은 단원은 단원 크기만큼)보다 적거나 0개면
+  //   그 단원에서 점수 순으로 보강해 모든 단원이 최소 1~3문항은 반드시 포함되게 한다(커버리지 100%).
+  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 3 };
+  var ESSENCE_CURRENT_YEAR = 2026; // 최근성 가중 기준 연도(최신 회차 2026)
 
   function essenceOn() { return !!(S.settings && S.settings.essenceMode); }
   function essenceRatio() { var v = Number(feats().essenceRatio); return (isFinite(v) && v > 0 && v <= 1) ? v : ESSENCE_DEFAULTS.ratio; }
@@ -715,12 +736,64 @@
   function essenceMinCover() { var v = Number(feats().essenceMinCover); return (isFinite(v) && v >= 1) ? Math.floor(v) : ESSENCE_DEFAULTS.minCover; }
   function essenceStarCount(it) { var m = String((it && it.stars) || '').match(/★/g); return m ? m.length : 0; }
   function essenceFreqN(it) { var x = examMetaOf(it); return (x && isFinite(Number(x.n))) ? Number(x.n) : 0; }
-  function essenceRecentYear(it) {
-    var x = examMetaOf(it);
-    if (!x || !x.years || !x.years.length) return 0;
-    var y = 0;
-    for (var i = 0; i < x.years.length; i++) { var n = parseInt(x.years[i], 10); if (isFinite(n) && n > y) y = n; }
+  // 출제 연도 배열 — freq(확정: 괄호 안 연도) 우선, 없으면 yr("2015·2019·2021") 파싱
+  function essenceYears(it) {
+    var x = examMetaOf(it), out = [], i, n;
+    if (x && x.years && x.years.length) {
+      for (i = 0; i < x.years.length; i++) { n = parseInt(x.years[i], 10); if (isFinite(n)) out.push(n); }
+    }
+    if (!out.length && it && it.yr && it.yr !== '미확인') {
+      var m = String(it.yr).match(/(?:19|20)\d{2}/g) || [];
+      for (i = 0; i < m.length; i++) { n = parseInt(m[i], 10); if (isFinite(n)) out.push(n); }
+    }
+    return out;
+  }
+  function essenceLatestYear(it) {
+    if (it && typeof it._essY === 'number') return it._essY;
+    var ys = essenceYears(it), y = 0;
+    for (var i = 0; i < ys.length; i++) if (ys[i] > y) y = ys[i];
+    if (it) it._essY = y;
     return y;
+  }
+  function essenceRecentYear(it) { return essenceLatestYear(it); }
+  // 개정·신설 문항 판별 — 최근(2023~2027) 법령·기준 개정 문구가 문항·해설·메타에 있거나,
+  //   q·concept·variant·trapType·e[0](근거)에 개정/신설이 직접 언급된 문항 (법률 용어 '점유개정'은 제외)
+  function essenceRevHit(txt, meta) {
+    var s = String(txt || '').replace(/점유개정/g, '');
+    if (!s) return false;
+    if (/(20(2[3-7])[^\n]{0,24}?(개정|신설))|((개정|신설)[^\n]{0,24}?20(2[3-7]))/.test(s)) return true;
+    return !!(meta && /(개정|신설)/.test(s));
+  }
+  function essenceRevised(it) {
+    if (!it) return false;
+    if (it._essR !== undefined) return it._essR;
+    var hit = essenceRevHit(it.q, true) || essenceRevHit(it.concept, true) || essenceRevHit(it.variant, true)
+      || essenceRevHit(it.trapType, true) || essenceRevHit(it.src, false);
+    if (!hit && Array.isArray(it.e)) {
+      for (var i = 0; i < it.e.length && !hit; i++) hit = essenceRevHit(it.e[i], i === 0);
+    }
+    it._essR = hit;
+    return hit;
+  }
+  // 최근성 가중 점수 — 최신 출제 연도가 가까울수록 가점, 오래전 단발 기출은 감점
+  function essenceRecency(it) {
+    if (it && typeof it._essRec === 'number') return it._essRec;
+    var latest = essenceLatestYear(it), n = essenceFreqN(it), score = 0;
+    if (latest > 0) {
+      var age = ESSENCE_CURRENT_YEAR - latest;
+      if (age <= 0) score += 160;
+      else if (age === 1) score += 145;
+      else if (age === 2) score += 125;
+      else if (age === 3) score += 105;
+      else if (age === 4) score += 85;
+      else if (age <= 7) score += 50;
+      else if (age <= 10) score += 20;
+      else score -= 30;
+    }
+    if (n >= 2) score += Math.min(4, n - 1) * 18;                     // 여러 회차 반복 출제 가중
+    if (n === 1 && latest > 0 && latest <= 2015) score -= 90;          // 오래전 단발 기출 감점
+    if (it) it._essRec = score;
+    return score;
   }
   // 해설 깊이 점수 — 3단 해설(e) 총 길이 + 3단 구조 + 비교 해설 카드 + 함정어 + 핵심 개념·변형 예시 행 + 주위(이웃) 개념 판 + 계산 단계
   function essenceDepth(it) {
@@ -738,23 +811,32 @@
     if (it && it.variant) d += 20;                                  // 변형 예시
     if (neighborFor(it)) d += 150;                                  // 주위(이웃) 개념 판
     if (it && it.qt === 'calc' && it.steps && it.steps.length) d += 30 + Math.min(60, it.steps.join(' ').length);
-    if (it && it.qt === 'short' && it.acc && it.acc.length) d += Math.min(30, it.acc.join(' ').length);
+    if (it && it.qt === 'short' && it.acc && it.acc.length) d += 30 + Math.min(60, it.acc.join(' ').length);
     if (it && it.src) d += 5;
     if (it) it._essD = d;
     return d;
   }
+  // 엑기스 점수 — 별점(기본) + 개정 가점 + 최근성 가중 + 3단 해설 깊이(최대 180)
+  function essenceScore(it) {
+    if (it && typeof it._essScore === 'number') return it._essScore;
+    var s = essenceStarCount(it) * 1000;
+    if (essenceRevised(it)) s += 450;                                // 개정·신설 문항 가점
+    s += essenceRecency(it);                                         // 최근 빈출 가중 · 오래된 단발 감점
+    s += Math.min(180, essenceDepth(it) / 6);                        // 해설 깊이(비교 해설 · 이웃 개념 판 포함)
+    if (it && it.sl === '기출') s += 10;
+    if (it) it._essScore = s;
+    return s;
+  }
   function essenceCmp(a, b) {
-    var sa = essenceStarCount(a.it), sb = essenceStarCount(b.it);
-    if (sa !== sb) return sb - sa;                                  // ① 별점(기출빈도·중요도) 높은 순
+    var sa = essenceScore(a.it), sb = essenceScore(b.it);
+    if (sa !== sb) return sb - sa;                                  // ① 종합 점수(별점 → 개정 → 최근성 → 해설 깊이)
     var da = essenceDepth(a.it), db = essenceDepth(b.it);
     if (da !== db) return db - da;                                  // ② 해설 깊은 순
     var fa = essenceFreqN(a.it), fb = essenceFreqN(b.it);
     if (fa !== fb) return fb - fa;                                  // ③ 기출 횟수 많은 순
-    var ga = (a.it && a.it.sl === '기출') ? 1 : 0, gb = (b.it && b.it.sl === '기출') ? 1 : 0;
-    if (ga !== gb) return gb - ga;                                  // ④ 기출 우선
-    var ya = essenceRecentYear(a.it), yb = essenceRecentYear(b.it);
-    if (ya !== yb) return yb - ya;                                  // ⑤ 최근 출제 우선
-    return a.i - b.i;                                               // ⑥ 원래 순서(결정적)
+    var ya = essenceLatestYear(a.it), yb = essenceLatestYear(b.it);
+    if (ya !== yb) return yb - ya;                                  // ④ 최근 출제 우선
+    return a.i - b.i;                                               // ⑤ 원래 순서(결정적)
   }
   // 단원 하나의 엑기스 선정 — 반환: [items...] (원래 데이터 순서 유지)
   function essencePickUnit(items) {
@@ -765,19 +847,27 @@
     var cap = Math.max(1, Math.ceil(n * ratio));
     var minN = Math.min(Math.max(1, minCover), n);
     var target = Math.max(cap, minN);
-    var cands = [], rest = [];
+    var rev = [], cands = [], rest = [];
     for (var i = 0; i < n; i++) {
-      if (essenceStarCount(items[i]) >= minStars) cands.push({ it: items[i], i: i });
-      else rest.push({ it: items[i], i: i });
+      var it = items[i];
+      if (essenceRevised(it)) rev.push({ it: it, i: i });             // ① 개정·신설 문항 최우선
+      else if (essenceStarCount(it) >= minStars) cands.push({ it: it, i: i });
+      else rest.push({ it: it, i: i });
     }
+    rev.sort(essenceCmp); cands.sort(essenceCmp); rest.sort(essenceCmp);
     var picked;
-    if (cands.length >= target) {
-      picked = cands.slice().sort(essenceCmp).slice(0, target);       // ★★★ 이상 중 상위 30% (별점 → 해설 깊이 순)
-    } else if (cands.length >= minN) {
-      picked = cands.slice();                                        // ★★★ 이상이 최소 커버 이상이면 ★★로 채우지 않음
+    if (rev.length >= target) {
+      picked = rev.slice(0, target);                                 // 개정 문항만으로 상위 30%를 채움
     } else {
-      rest.sort(essenceCmp);                                         // 부족·0개 → 별점 높은 순 → 해설 깊은 순으로 최소 커버까지 보강
-      picked = cands.slice().concat(rest.slice(0, minN - cands.length));
+      picked = rev.slice();                                          // 개정 문항은 전부 우선 포함
+      var remain = target - picked.length;
+      var hi = [], mid = [];
+      cands.forEach(function (x) { (essenceStarCount(x.it) >= 4 ? hi : mid).push(x); });
+      var fill = hi.concat(mid);                                     // ★★★★ 이상 먼저 → ★★★ (최근성·깊이 점수순)
+      picked = picked.concat(fill.slice(0, remain));
+      if (picked.length < minN) {
+        picked = picked.concat(rest.slice(0, minN - picked.length)); // 부족분 보강(점수순 → 최소 커버 확보)
+      }
     }
     picked.sort(function (a, b) { return a.i - b.i; });
     return picked.map(function (x) { return x.it; });
@@ -940,7 +1030,7 @@
         '<button type="button" class="ess-btn all' + (on ? '' : ' on') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (on ? 'false' : 'true') + '">전체 ' + essenceNumHTML('all') + '문항</button>' +
         '<button type="button" class="ess-btn core' + (on ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (on ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('total') + '문항</button>' +
       '</div>' +
-      '<p class="essence-note" id="essenceNote">🔥 엑기스 핵심 = 기출빈도 ★ + 전 단원 범위 커버 + 깊은 해설 우선 · 단원별 상위 30%</p>' +
+      '<p class="essence-note" id="essenceNote">🔥 엑기스 핵심 = 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 · 단원별 상위 30%</p>' +
     '</section>';
   }
 
@@ -2689,10 +2779,11 @@
       var passed = passedInSubject(su.si);
       var subjTot = visibleSubjectTotal(su);
       var pct = subjTot ? Math.min(100, Math.round(passed / subjTot * 100)) : 0;
-      var ab = su.audioComplete ? '<span class="badge audio">🎧 음성 완비</span>'
-        : su.withAudio > 0 ? '<span class="badge audio">🎧 ' + fmt(su.withAudio) + '</span>'
+      var va = visibleAudioSubject(su);
+      var ab = (su.audioComplete && va >= subjTot) ? '<span class="badge audio">🎧 음성 완비</span>'
+        : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '</span>'
         : '<span class="badge plain">🎧 준비 중</span>';
-      return '<button type="button" class="subj-card" data-act="go" data-href="#/subject/' + su.si + '">' +
+      return '<button type="button" class="subj-card" data-tone="' + roundTone(su.round) + '" data-act="go" data-href="#/subject/' + su.si + '">' +
         '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
         '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
           (essenceOn()
@@ -2914,8 +3005,9 @@
       var subjTot = visibleSubjectTotal(su);
       var pct = subjTot ? Math.min(100, Math.round(passed / subjTot * 100)) : 0;
       var cntTxt = typeCountText(suCounts(su));
-      var ab = su.audioComplete ? '<span class="badge audio">🎧 음성 완비</span>'
-        : su.withAudio > 0 ? '<span class="badge audio">🎧 ' + fmt(su.withAudio) + '</span>'
+      var va = visibleAudioSubject(su);
+      var ab = (su.audioComplete && va >= subjTot) ? '<span class="badge audio">🎧 음성 완비</span>'
+        : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '</span>'
         : '<span class="badge plain">🎧 준비 중</span>';
       var metaLine = su.total > 0
         ? '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
@@ -2924,7 +3016,7 @@
             : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
           (cntTxt ? '<span>' + cntTxt + '</span>' : '') + '</div>'
         : '<div class="subj-meta"><span>문항 준비 중</span></div>';
-      return '<button type="button" class="subj-card" data-act="go" data-href="#/subject/' + su.si + '">' +
+      return '<button type="button" class="subj-card" data-tone="' + roundTone(su.round) + '" data-act="go" data-href="#/subject/' + su.si + '">' +
         '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
         metaLine +
         '<div class="subj-bar"><div class="bar ' + roundTone(su.round) + '"><i style="width:' + pct + '%"></i></div><span class="pct">패스 ' + fmt(passed) + ' · ' + pct + '%</span></div>' +
@@ -2964,7 +3056,7 @@
       var partTot = 0;
       (part.units || []).forEach(function (ui) { var uu = su.units[ui]; if (uu) partTot += visibleUnitTotal(si, uu); });
       if (part.name) {
-        unitsHtml += '<div class="part-head"><span class="part-name">' + esc(part.name) + '</span><span class="part-label">' + esc(part.label) + '</span><span class="part-total">' + fmt(partTot) + '문항</span></div>';
+        unitsHtml += '<div class="part-head" data-tone="' + tone + '"><span class="part-name">' + esc(part.name) + '</span><span class="part-label">' + esc(part.label) + '</span><span class="part-total">' + fmt(partTot) + '문항</span></div>';
       }
       unitsHtml += '<div class="unit-list">';
       part.units.forEach(function (ui) {
@@ -2974,8 +3066,9 @@
         var up = passedInUnit(si, ui);
         var upct = ut ? Math.min(100, Math.round(up / ut * 100)) : 0;
         var wc = wrongInUnit(si, ui);
-        var ab = (u.withAudio > 0 && u.withAudio === u.total) ? '<span class="badge audio">🎧 음성 완비</span>'
-          : u.withAudio > 0 ? '<span class="badge audio">🎧 ' + fmt(u.withAudio) + '/' + fmt(u.total) + '</span>'
+        var va = visibleAudioUnit(si, u);
+        var ab = (va > 0 && va === ut) ? '<span class="badge audio">🎧 음성 완비</span>'
+          : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '/' + fmt(ut) + '</span>'
           : '<span class="badge audio pending">🎧 준비 중</span>';
         var bits;
         if (essOn) {
@@ -2992,7 +3085,7 @@
         if (wc > 0) flags += '<span class="badge weak">오답 ' + wc + '</span>';
         else if (upct >= 100) flags += '<span class="badge mastery">숙달</span>';
         else if (upct > 0) flags += '<span class="badge plain">' + upct + '%</span>';
-        unitsHtml += '<button type="button" class="unit-row" data-act="go" data-href="#/study/unit/' + si + '/' + ui + '">' +
+        unitsHtml += '<button type="button" class="unit-row" data-tone="' + tone + '" data-act="go" data-href="#/study/unit/' + si + '/' + ui + '">' +
           '<div class="unit-main">' +
             '<div class="unit-top"><span class="unit-name">' + esc(u.name) + '</span>' + ab + '</div>' +
             '<div class="unit-meta">' + bits.join(' · ') + '</div>' +
@@ -3017,13 +3110,13 @@
         '<div class="stat-grid">' +
           '<div class="stat-tile"><b>' + fmt(visTotal) + '</b><span>문항</span></div>' +
           '<div class="stat-tile gold"><b>' + su.units.length + '</b><span>단원</span></div>' +
-          '<div class="stat-tile emerald"><b>' + fmt(su.withAudio) + '</b><span>🎧 음성</span></div>' +
+          '<div class="stat-tile emerald"><b>' + fmt(visibleAudioSubject(su)) + '</b><span>🎧 음성</span></div>' +
           '<div class="stat-tile"><b>' + fmt(passed) + '</b><span>패스</span></div>' +
         '</div>' +
         '<div class="type-line">' + typeBadgesHTML(suCounts(su)) + '</div>' +
         '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '% · ' + fmt(passed) + ' / ' + fmt(visTotal) + ' 패스</span></div>' +
         '<div class="cta-row">' +
-          '<button type="button" class="btn navy grow" id="subjectStudyBtn" data-act="go" data-href="#/study/subject/' + si + '">' + (essOn ? '🔥 ' + esc(su.name) + ' 엑기스 섞어 풀기' : esc(su.name) + ' 전체 섞어 풀기') + '</button>' +
+          '<button type="button" class="btn ' + (essOn ? 'coral' : 'navy') + ' grow" id="subjectStudyBtn" data-act="go" data-href="#/study/subject/' + si + '">' + (essOn ? '🔥 ' + esc(su.name) + ' 엑기스 섞어 풀기' : esc(su.name) + ' 전체 섞어 풀기') + '</button>' +
           (hasAudio ? '<button type="button" class="btn line" data-act="listen-subject" data-si="' + si + '">🎧 귀로 듣기</button>' : '') +
         '</div>' +
       '</section>' + unitsHtml;
@@ -6051,6 +6144,9 @@
       return { subject: visibleSubjectTotal(su), units: su.units.map(function (u) { return visibleUnitTotal(si, u); }) };
     },
     essenceDepth: function (it) { return essenceDepth(it); },
+    essenceScore: function (it) { return essenceScore(it); },
+    essenceRevised: function (it) { return essenceRevised(it); },
+    essenceRecency: function (it) { return essenceRecency(it); },
     setEssence: function (on) { S.settings.essenceMode = !!on; saveSettings(); if (on) ensureEssenceReady(); render(); return S.settings.essenceMode; },
     checkAlarm: function () { return checkAlarm(); },
     jumpTo: function (id) {

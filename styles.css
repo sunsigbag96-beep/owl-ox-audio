@@ -510,19 +510,31 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 .section-link { border: 0; background: transparent; color: var(--navy); font-size: 12.5px; font-weight: 700; padding: 4px 2px; }
 .section-link:hover { text-decoration: underline; }
 
+/* 2026-12-25 입체 카드 — 과목 카드: 2단 드롭섀도우 + 1px 테두리 + 상단 하이라이트 + 왼쪽 4px 차수 포인트 바(1차 사파이어 · 2차 에메랄드 틸) */
 .subj-list { display: grid; gap: 10px; }
 .subj-card {
-  border: 1px solid rgba(20, 36, 62, .05);
-  background: var(--card);
+  position: relative;
+  border: 1px solid rgba(25, 45, 75, .10);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFCFE 100%);
   border-radius: var(--r-lg);
-  padding: 15px 16px 14px;
+  padding: 15px 16px 14px 20px;
   text-align: left;
   width: 100%;
-  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(20, 36, 62, .09), 0 2px 4px rgba(20, 36, 62, .06);
   transition: transform .12s ease, box-shadow .15s ease;
 }
-.subj-card:hover { box-shadow: var(--shadow); }
-.subj-card:active { transform: scale(.992); }
+.subj-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, #3B7BE8 0%, #2458A3 55%, #163A6B 100%);
+}
+.subj-card[data-tone="emerald"]::before { background: linear-gradient(180deg, #2EC3A2 0%, #0F9B7E 55%, #0B745D 100%); }
+.subj-card[data-tone="gold"]::before { background: linear-gradient(180deg, #F0C56E 0%, #D9A441 100%); }
+.subj-card:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 12px 26px rgba(20, 36, 62, .13), 0 3px 6px rgba(20, 36, 62, .07); }
+.subj-card:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 3px 8px rgba(20, 36, 62, .10), 0 1px 2px rgba(20, 36, 62, .06);
+}
 .subj-top { display: flex; align-items: center; gap: 8px; }
 .subj-name { font-size: 16.5px; font-weight: 800; letter-spacing: -.015em; flex: 1 1 auto; min-width: 0; }
 .subj-chev { color: var(--faint); font-size: 20px; line-height: 1; flex: 0 0 auto; }
@@ -547,7 +559,12 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 .summary-title { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
 .summary-sub { font-size: 13px; color: var(--muted); margin-top: 2px; font-weight: 600; }
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-.stat-tile { background: #F6F8FB; border-radius: 14px; padding: 10px 8px 9px; text-align: center; }
+.stat-tile {
+  background: linear-gradient(180deg, #F8FAFD 0%, #EFF3F8 100%);
+  border: 1px solid rgba(25, 45, 75, .07);
+  border-radius: 14px; padding: 10px 8px 9px; text-align: center;
+  box-shadow: inset 0 1px 2px rgba(20, 36, 62, .07), 0 1px 0 rgba(255, 255, 255, .9);
+}
 .stat-tile b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--navy); }
 .stat-tile span { font-size: 10.5px; color: var(--muted); font-weight: 700; }
 .stat-tile.gold b { color: var(--gold-ink); }
@@ -583,33 +600,62 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 .btn.gold { background: linear-gradient(135deg, #F0C56E, #D9A441); color: var(--navy); box-shadow: var(--shadow-cta); }
 .btn.emerald { background: var(--emerald); color: #fff; }
 .btn.coral { background: var(--coral); color: #fff; box-shadow: 0 10px 22px rgba(214, 69, 69, .26); }
+/* 🔥 엑기스 모드에서는 과목 섞어 풀기 버튼도 코랄 계열로 통일 */
+body[data-essence="on"] .btn.coral { background: linear-gradient(135deg, var(--ess-1) 0%, var(--ess-2) 100%); box-shadow: 0 10px 22px rgba(201, 61, 42, .30); }
 .btn.soft { background: #EEF2F7; color: var(--navy); }
 .btn.line { background: #fff; border-color: var(--line-2); color: var(--navy); }
 .btn.wide { flex: 1 1 100%; }
 .btn.grow { flex: 1 1 auto; }
 .btn.sm { padding: 9px 12px; border-radius: 12px; font-size: 12.5px; }
 
-.part-head { display: flex; align-items: center; gap: 8px; margin: 20px 4px 8px; }
-.part-head .part-name { font-size: 12px; font-weight: 800; color: var(--gold-ink); background: var(--gold-soft); border-radius: 8px; padding: 3px 8px; }
+/* 2026-12-25 입체 계층 — 파트 헤더 얇은 라운드 배너(왼쪽 컬러 배지) + 단원 카드는 과목 카드보다 한 단계 가벼운 미세 입체 */
+.part-head {
+  display: flex; align-items: center; gap: 8px;
+  margin: 20px 0 10px; padding: 8px 12px 8px 9px;
+  border-radius: 14px;
+  border: 1px solid rgba(25, 45, 75, .10);
+  background: linear-gradient(180deg, #F4F8FD 0%, #EAF1FA 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 10px rgba(20, 36, 62, .08), 0 1px 2px rgba(20, 36, 62, .05);
+}
+.part-head .part-name {
+  font-size: 12px; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #3B7BE8 0%, #2458A3 100%);
+  border-radius: 8px; padding: 4px 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 2px 5px rgba(36, 88, 163, .28);
+  white-space: nowrap;
+}
+.part-head[data-tone="emerald"] .part-name { background: linear-gradient(135deg, #2EC3A2 0%, #0F9B7E 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 2px 5px rgba(15, 155, 126, .28); }
+.part-head[data-tone="gold"] .part-name { background: linear-gradient(135deg, #F0C56E 0%, #D9A441 100%); color: var(--navy); }
 .part-head .part-label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.part-head .part-total { margin-left: auto; font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.part-head .part-total { margin-left: auto; font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
 
 .unit-list { display: grid; gap: 9px; }
 .unit-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
   text-align: left;
-  border: 1px solid rgba(20, 36, 62, .05);
-  background: var(--card);
-  border-radius: 18px;
-  padding: 13px 14px 12px 16px;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(25, 45, 75, .08);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  border-radius: 16px;
+  padding: 12px 14px 11px 18px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 3px 9px rgba(20, 36, 62, .07), 0 1px 2px rgba(20, 36, 62, .05);
   transition: transform .12s ease, box-shadow .15s ease;
 }
-.unit-row:hover { box-shadow: var(--shadow); }
-.unit-row:active { transform: scale(.992); }
+.unit-row::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, #6E9BE0 0%, #3168B0 100%);
+}
+.unit-row[data-tone="emerald"]::before { background: linear-gradient(180deg, #45C7AA 0%, #0F9B7E 100%); }
+.unit-row[data-tone="gold"]::before { background: linear-gradient(180deg, #F0C56E 0%, #D9A441 100%); }
+.unit-row:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 8px 18px rgba(20, 36, 62, .11), 0 2px 4px rgba(20, 36, 62, .06); }
+.unit-row:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 5px rgba(20, 36, 62, .08);
+}
 .unit-main { flex: 1 1 auto; min-width: 0; }
 .unit-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .unit-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.015em; }
