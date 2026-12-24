@@ -3706,7 +3706,7 @@
       '<section class="card empty essence-empty" id="essenceEmpty">' +
         '<div class="empty-ico">🔥</div>' +
         '<b>' + title + '</b>' +
-        '<p>이 ' + (isSubj ? '과목' : '단원') + '에는 엑기스 핵심 기준(기출빈도 ★ + 깊은 해설)에 맞는 문항이 없어요.<br>' + totalTxt + '</p>' +
+        '<p>이 ' + (isSubj ? '과목' : '단원') + '에는 엑기스 핵심 기준(개정 최우선 · 최근 빈출 · 깊은 해설)에 맞는 문항이 없어요.<br>' + totalTxt + '</p>' +
         '<div class="cta-row">' +
           '<button type="button" class="btn gold wide" id="essenceFallbackAll" data-act="essence-mode" data-v="all">전체 보기로 전환</button>' +
           '<button type="button" class="btn line wide" data-act="go" data-href="' + backHref + '">' + (isSubj ? '과목 보러 가기' : '단원 목록으로') + '</button>' +
@@ -3767,7 +3767,7 @@
     return '<div class="screen narrow study-screen">' +
       topbar({
         title: s.title, sub: s.sub,
-        right: (essShow ? '<span class="essence-chip" id="studyEssenceChip" title="기출빈도 ★ + 전 단원 범위 커버 + 깊은 해설 우선">🔥 엑기스</span>' : '') + '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>'
+        right: (essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '') + '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>'
       }) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="study-body">' +
@@ -5419,7 +5419,7 @@
         break;
       }
       case 'essence-mode': {
-        // 📚 전체 ↔ 🔥 엑기스 핵심 (기출빈도 ★ + 전 단원 범위 커버 + 깊은 해설 우선) — settings.essenceMode 에 저장
+        // 📚 전체 ↔ 🔥 엑기스 핵심 (개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선) — settings.essenceMode 에 저장
         var wantCore = el.getAttribute('data-v') === 'core';
         if (!!S.settings.essenceMode === wantCore) break;
         S.settings.essenceMode = wantCore;
@@ -5430,7 +5430,7 @@
           S.session = null;
         }
         if (wantCore) ensureEssenceReady();
-        toast(wantCore ? '🔥 엑기스 핵심 모드 — 기출빈도 ★ + 전 단원 범위 커버 + 깊은 해설 우선 문항만 풀어요.' : '전체 문항 모드 — 모든 문항을 풀어요.');
+        toast(wantCore ? '🔥 엑기스 핵심 모드 — 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 문항만 풀어요.' : '전체 문항 모드 — 모든 문항을 풀어요.');
         render();
         break;
       }
