@@ -547,11 +547,57 @@
   var autoNextState = { timer: null, dueAt: 0, explainDone: false, skipped: false };
   var AUTO_NEXT_DELAY = 1600;
   var AUTO_NEXT_SKIP_DELAY = 1000;
-  // 해설 듣기 3단 옵션 — always: 항상 듣기(기본) · wrong: 틀릴 때만 · skip: 생략
-  var EXPLAIN_MODE_LABEL = { always: '항상 듣기', wrong: '틀릴 때만', skip: '생략' };
+  // 해설 듣기 — 데이터 모델(S.settings.explainReadMode)은 3단 그대로: always(모든 해설 듣기·기본) · wrong(틀린 문제만) · skip(모든 해설 끄기)
+  // 화면에는 직관적인 ON/OFF 토글 2개로 보여준다 — ① 모든 해설 듣기 ↔ 모든 해설 끄기 ② 틀린 문제만 해설 듣기 ON ↔ OFF
+  var EXPLAIN_MODE_LABEL = { always: '모든 해설 듣기', wrong: '틀린 문제만 해설 듣기 ON', skip: '모든 해설 끄기' };
   function explainReadMode() {
     var m = S.settings && S.settings.explainReadMode;
     return (m === 'wrong' || m === 'skip') ? m : 'always';
+  }
+  // 토글 2개의 현재 상태·라벨·다음 전환값을 한 곳에서 계산 (오디오 바·설정 행 공용)
+  function explainToggleInfo(mode) {
+    var m = (mode === 'wrong' || mode === 'skip') ? mode : 'always';
+    var allOn = m === 'always', wrongOn = m === 'wrong';
+    return {
+      mode: m,
+      all: {
+        on: allOn,
+        label: m === 'skip' ? '모든 해설 끄기' : '모든 해설 듣기',
+        next: allOn ? 'skip' : 'always',
+        title: m === 'always' ? '모든 해설 듣기 ON — 누르면 모든 해설을 꺼요(해설 음성을 자동으로 재생하지 않아요)'
+          : m === 'skip' ? '모든 해설 꺼짐 — 누르면 모든 문제의 해설을 자동으로 들어요'
+          : '틀린 문제만 듣는 중 — 누르면 모든 문제의 해설을 자동으로 들어요'
+      },
+      wrong: {
+        on: wrongOn,
+        label: wrongOn ? '틀린 문제만 해설 듣기 ON' : '틀린 문제만 해설 듣기 OFF',
+        next: wrongOn ? 'always' : 'wrong',
+        title: wrongOn ? '틀린 문제만 해설 듣기 ON — 누르면 모든 문제의 해설을 들어요'
+          : '틀린 문제만 해설 듣기 OFF — 누르면 맞힌 문제는 건너뛰고 틀린 문제만 해설을 들어요'
+      }
+    };
+  }
+  // 토글 버튼 2개 HTML — prefix '' = 문제 화면 오디오 바(#btnAllExplain · #btnWrongExplain), 'set' = 설정 행(#setBtnAllExplain · #setBtnWrongExplain)
+  function explainToggleHTML(prefix) {
+    var t = explainToggleInfo(explainReadMode());
+    var idPre = prefix ? (prefix + 'Btn') : 'btn';
+    return '<button type="button" class="ex-toggle ex-all' + (t.all.on ? ' on' : '') + (t.mode === 'wrong' ? ' neutral' : '') + '" id="' + idPre + 'AllExplain" data-act="toggle-all-explain" aria-pressed="' + (t.all.on ? 'true' : 'false') + '" title="' + esc(t.all.title) + '">' + esc(t.all.label) + '</button>' +
+      '<button type="button" class="ex-toggle ex-wrong' + (t.wrong.on ? ' on' : '') + '" id="' + idPre + 'WrongExplain" data-act="toggle-wrong-explain" aria-pressed="' + (t.wrong.on ? 'true' : 'false') + '" title="' + esc(t.wrong.title) + '">' + esc(t.wrong.label) + '</button>';
+  }
+  // 해설 듣기 모드 전환 — 즉시 저장 + 짧은 토스트 + 해설 재생 중 '끄기'로 바꾸면 즉시 정지
+  function applyExplainMode(em) {
+    if (!EXPLAIN_MODE_LABEL[em]) return false;
+    if (explainReadMode() === em) return false;
+    S.settings.explainReadMode = em;
+    saveSettings();
+    var s = S.session;
+    var stopped = false;
+    if (S.route.name === 'study' && s && s.answered && S.playingKind === 'e' && (em === 'skip' || (em === 'wrong' && s.ok))) {
+      stopAudio(); S.playingKind = null; resetExplainState(); stopped = true;
+    }
+    toast('해설 듣기 — ' + EXPLAIN_MODE_LABEL[em] + (stopped ? ' · 재생 중이던 해설을 멈췄어요' : ''));
+    render();
+    return true;
   }
 
   function clearAutoNext() {
@@ -1674,7 +1720,7 @@
     afterAnswer(s);
   }
   // 정답 공개 직후 — autoRead ON 이면 해설(e)을 자동 재생하고, 해설이 끝나면(자동 다음 ON) 다음 문제로 자동 이동
-  // explainReadMode 가 'wrong'(틀릴 때만)이면 맞혔을 때, 'skip'(생략)이면 맞든 틀리든 해설 음성을 건너뛴다.
+  // explainReadMode 가 'wrong'(틀린 문제만 해설 듣기 ON)이면 맞혔을 때, 'skip'(모든 해설 끄기)이면 맞든 틀리든 해설 음성을 건너뛴다.
   function afterAnswer(s) {
     if (!s || !s.answered || S.session !== s || !s.queue.length) { render(); return; }
     var it = s.queue[0].it;
@@ -2425,19 +2471,6 @@
     return { on: true, text: '🎤 음성답하기 켜짐 — “오” 또는 “엑스”로 답해요' };
   }
 
-  function explainModeSegHTML(full) {
-    var cur = explainReadMode();
-    var opts = [
-      ['always', full ? '항상 듣기' : '항상', '맞든 틀리든 해설을 자동으로 들어요'],
-      ['wrong', '틀릴 때만', '맞힌 문제는 해설을 건너뛰고, 틀린 문제만 해설을 자동으로 들어요'],
-      ['skip', '생략', '해설 음성을 자동으로 듣지 않아요 — [📖 해설] 버튼으로 언제든 들을 수 있어요'],
-    ];
-    return opts.map(function (o) {
-      var on = cur === o[0];
-      return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-explain-mode" data-v="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + o[2] + '">' + o[1] + '</button>';
-    }).join('');
-  }
-
   function audioBarHTML(s, it) {
     var has = !!audioInfo(it);
     var st = S.settings;
@@ -2475,7 +2508,7 @@
       '</div>' +
       '<div class="ab-explain" id="abExplainMode">' +
         '<span class="ab-explain-label">해설 듣기</span>' +
-        '<div class="seg small ab-explain-seg" role="group" aria-label="해설 듣기 모드">' + explainModeSegHTML() + '</div>' +
+        '<div class="ex-toggles ab-explain-toggles" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div>' +
       '</div>' +
       '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
       '<div class="ab-tip' + (!st.voice || V.gestureNeeded ? ' need' : '') + '" id="voiceTip">' + esc(voiceTipText()) + '</div>' +
@@ -3927,8 +3960,8 @@
         '<div class="set-control"><button type="button" class="toggle ' + (st.autoRead ? 'on' : '') + '" data-act="toggle-autoread" role="switch" aria-checked="' + (st.autoRead ? 'true' : 'false') + '" aria-label="자동 낭독"></button></div></div>' +
       '<div class="set-row"><div class="set-label"><b>자동 다음</b><span>해설이 끝나면 다음 문제로 넘어가요</span></div>' +
         '<div class="set-control"><button type="button" class="toggle ' + (st.autoNext ? 'on' : '') + '" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="자동 다음"></button></div></div>' +
-      '<div class="set-row" id="setExplainModeRow"><div class="set-label"><b>해설 듣기</b><span>해설 음성을 언제 자동으로 들을지 골라요 · 화면 해설 카드는 그대로 보여요</span></div>' +
-        '<div class="set-control"><div class="seg explain-seg" id="setExplainSeg" role="group" aria-label="해설 듣기">' + explainModeSegHTML(true) + '</div></div></div>' +
+      '<div class="set-row" id="setExplainModeRow"><div class="set-label"><b>해설 듣기</b><span>버튼을 눌러 모든 해설을 듣거나 끄고, 틀린 문제만 해설 듣기를 켜고 꺼요 · 화면 해설 카드는 그대로 보여요</span></div>' +
+        '<div class="set-control"><div class="ex-toggles set-explain-toggles" id="setExplainSeg" role="group" aria-label="해설 듣기">' + explainToggleHTML('set') + '</div></div></div>' +
       '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “오 / 엑스”로 답해요</span></div>' +
         '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
       '<div class="set-row goal-row"><div class="set-label"><b>하루 목표 문제 수</b><span>' + goalMin() + '~' + goalMax() + '문제 · 홈의 오늘 목표 링에 반영돼요</span></div>' +
@@ -4457,16 +4490,16 @@
         render();
         break;
       }
-      case 'set-explain-mode': {
-        var em = el.getAttribute('data-v');
-        if (!EXPLAIN_MODE_LABEL[em] || explainReadMode() === em) break;
-        S.settings.explainReadMode = em;
-        saveSettings();
-        if (S.route.name === 'study' && s && s.answered && S.playingKind === 'e' && (em === 'skip' || (em === 'wrong' && s.ok))) {
-          stopAudio(); S.playingKind = null; resetExplainState();
-        }
-        toast('해설 듣기 — ' + EXPLAIN_MODE_LABEL[em]);
-        render();
+      case 'toggle-all-explain': {
+        applyExplainMode(explainToggleInfo(explainReadMode()).all.next);
+        break;
+      }
+      case 'toggle-wrong-explain': {
+        applyExplainMode(explainToggleInfo(explainReadMode()).wrong.next);
+        break;
+      }
+      case 'set-explain-mode': {   // 하위 호환(외부 호출이 남아 있어도 그대로 동작)
+        applyExplainMode(el.getAttribute('data-v'));
         break;
       }
       case 'toggle-autonext': {
@@ -5052,6 +5085,7 @@
     autoRead: function () { return { on: !!(S.settings && S.settings.autoRead), key: autoReadState.key, blocked: !!autoReadState.blocked, unlocked: !!autoReadState.unlocked }; },
     autoNext: function () { return { on: !!(S.settings && S.settings.autoNext), pending: !!autoNextState.timer, dueAt: autoNextState.dueAt, explainDone: !!autoNextState.explainDone, skipped: !!autoNextState.skipped }; },
     explainMode: function () { return explainReadMode(); },
+    explainToggle: function () { return explainToggleInfo(explainReadMode()); },
     auth: function () { return S.auth; },
     checkout: function () { return S.checkout; },
     trial: function () { return S.trial; },

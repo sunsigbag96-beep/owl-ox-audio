@@ -1605,14 +1605,42 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .ab-btn.autoread.on:hover { filter: brightness(1.08); }
 .ar-note { font-size: 10.8px; font-weight: 700; color: var(--muted); line-height: 1.4; }
 
-/* 해설 듣기 3단 옵션 — 항상 / 틀릴 때만 / 생략 */
-.ab-explain { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.ab-explain-label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
-.seg.ab-explain-seg { padding: 2px; }
-.seg.ab-explain-seg > button { padding: 4px 9px; font-size: 11.5px; }
-.seg.ab-explain-seg > button.on { color: var(--sapphire-2); box-shadow: 0 1px 6px rgba(30, 78, 140, .16); }
-.seg.explain-seg > button { padding: 7px 10px; font-size: 12px; }
-.seg.explain-seg > button.on { color: var(--sapphire-2); }
+/* 해설 듣기 토글 2개 — [모든 해설 듣기 ↔ 모든 해설 끄기] · [틀린 문제만 해설 듣기 ON ↔ OFF] */
+.ab-explain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ab-explain-label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; flex: 0 0 auto; }
+.ex-toggles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 6px; min-width: 0; }
+.ab-explain-toggles { flex: 1 1 230px; }
+.ex-toggle {
+  border: 1px solid rgba(29, 52, 87, .16);
+  background: #F4F6FA;
+  color: var(--muted);
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  word-break: keep-all;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+.ex-toggle:active { transform: scale(.985); }
+.ex-toggle.on {
+  background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%);
+  border-color: var(--sapphire-2);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(30, 78, 140, .24);
+}
+.ex-toggle.on:hover { filter: brightness(1.08); }
+.ex-toggle.neutral { background: #fff; color: var(--ink-2); border-color: rgba(29, 52, 87, .2); }
+/* 설정 행: 라벨 아래 한 줄을 다 쓰는 2칸 토글 */
+#setExplainModeRow .set-control { flex: 1 1 100%; }
+#setExplainModeRow .ex-toggles { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px; }
+#setExplainModeRow .ex-toggle { min-height: 46px; padding: 9px 10px; font-size: 13px; border-radius: 16px; }
 
 /* 🦉 부엉이에게 질문 칩 — [다음 문제] 옆 엄지 영역 */
 .actbar .nextrow { align-items: stretch; gap: 8px; }
