@@ -2015,9 +2015,9 @@
     var qCount = featInt('quickCount', 10), qMin = featInt('quickMinutes', 5);
     var alarmOn = !!(S.settings && S.settings.alarmOn);
     var alarmTime = (S.settings && S.settings.alarmTime) || '08:00';
-    var alarmCard = '<button type="button" class="home-alarm-btn' + (alarmOn ? ' on' : '') + '" id="homeAlarmBtn" data-go="#/settings" aria-label="하루 1번 학습 알람 설정">' +
+    var alarmCard = '<button type="button" class="home-alarm-btn' + (alarmOn ? ' on' : '') + '" id="homeAlarmBtn" data-act="alarm-toggle" aria-pressed="' + (alarmOn ? 'true' : 'false') + '" aria-label="하루 1번 학습 알람 켜고 끄기">' +
       '<span class="hab-ico">' + (alarmOn ? '🔔' : '🔕') + '</span>' +
-      '<span class="hab-body"><b>' + (alarmOn ? '매일 알람 ON' : '매일 알람') + '</b><span>' + (alarmOn ? esc(alarmTime) : '켜기 · ' + esc(alarmTime)) + '</span></span>' +
+      '<span class="hab-body"><b>' + (alarmOn ? '알람 ON' : '알람 OFF') + '</b><span>' + (alarmOn ? '매일 ' + esc(alarmTime) : '탭해서 켜기') + '</span></span>' +
     '</button>';
     return '<div class="screen home">' +
       '<section class="hero">' + heroDecoHTML() +
