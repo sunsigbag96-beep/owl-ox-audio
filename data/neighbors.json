@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "examId": "jutaek",
- "generatedAt": "2026-12-23T20:11:02+09:00",
+ "generatedAt": "2026-12-25T02:21:37+09:00",
  "groups": [
   {
    "id": "audit-opinions",
@@ -56,20 +56,20 @@
     {
      "key": "SS",
      "label": "SS (일반구조용)",
-     "body": "일반구조용 압연강재의 기호는 SS이고 용접구조용은 SM, 건축구조용은 SN과 구분합니다.",
-     "src": "jutaek-facility-14th-short-003"
+     "body": "KS D 3503 개정으로 강종 숫자가 인장강도 기준에서 항복강도 기준으로 바뀌어 옛 SS400은 현행 SS275로 표기합니다.",
+     "src": "jutaek-facility-14th-short-003-ox"
     },
     {
      "key": "SM",
      "label": "SM (용접구조용)",
-     "body": "SM은 용접구조용 압연강재(KS D 3515)이고 숫자는 판두께 16mm 이하 기준 항복강도를 뜻합니다.",
-     "src": "jutaek-facility-29th-short-048"
+     "body": "SM은 용접구조용 압연강재(KS D 3515)이고, 숫자는 판두께 16mm 이하 기준 항복강도를 뜻하므로 SM355의 16mm 이하 항복강도는 355MPa입니다.",
+     "src": "jutaek-facility-29th-short-048-ox"
     },
     {
      "key": "SN",
      "label": "SN (건축구조용)",
-     "body": "용접구조용은 SM, 건축구조용은 SN과 구분합니다.",
-     "src": "jutaek-facility-14th-short-003"
+     "body": "용접구조용은 SM, 건축구조용은 SN입니다.",
+     "src": "jutaek-facility-14th-short-003-ox"
     }
    ]
   },
@@ -82,20 +82,20 @@
     {
      "key": "유리",
      "label": "유리",
-     "body": "유리 할증률은 1%로 가장 작은 편입니다.",
-     "src": "jutaek-facility-estimate-short-001"
+     "body": "건설공사 표준품셈에서 유리 재료의 할증률은 1%로 가장 작은 편입니다.",
+     "src": "jutaek-facility-estimate-short-001-ox"
     },
     {
      "key": "단열재",
      "label": "단열재",
-     "body": "단열재 할증률은 10%입니다.",
-     "src": "jutaek-facility-estimate-short-002"
+     "body": "건설공사 표준품셈에서 단열재의 재료 할증률은 10%입니다.",
+     "src": "jutaek-facility-estimate-short-002-ox"
     },
     {
      "key": "벽돌",
      "label": "시멘트벽돌·붉은벽돌",
-     "body": "시멘트벽돌은 5%, 붉은벽돌은 3%입니다.",
-     "src": "jutaek-facility-estimate-short-006"
+     "body": "시멘트벽돌의 재료 할증률은 5%입니다. 3%는 붉은벽돌의 할증률입니다.",
+     "src": "jutaek-facility-estimate-short-006-ox"
     },
     {
      "key": "강재류",
@@ -184,6 +184,27 @@
     1
    ]
   },
+  "jutaek-facility-28th-short-049-ox": {
+   "g": 1,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-29th-short-048-ox": {
+   "g": 1,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-14th-short-003-ox": {
+   "g": 1,
+   "cur": -1,
+   "q": [
+    2
+   ]
+  },
   "jutaek-facil-23th-ox-046": {
    "g": 1,
    "cur": 0,
@@ -196,23 +217,11 @@
    "cur": -1,
    "q": []
   },
-  "jutaek-facility-28th-short-046": {
+  "jutaek-facility-28th-short-046-ox": {
    "g": 1,
    "cur": -1,
-   "q": []
-  },
-  "jutaek-facility-28th-short-049": {
-   "g": 1,
-   "cur": 3,
    "q": [
-    3
-   ]
-  },
-  "jutaek-facility-29th-short-048": {
-   "g": 1,
-   "cur": 3,
-   "q": [
-    3
+    0
    ]
   },
   "jutaek-facility-29choice-ox-016": {
@@ -301,41 +310,6 @@
     3
    ]
   },
-  "jutaek-facility-14th-short-003": {
-   "g": 1,
-   "cur": -1,
-   "q": [
-    2
-   ]
-  },
-  "jutaek-facility-estimate-short-001": {
-   "g": 2,
-   "cur": 0,
-   "q": [
-    0
-   ]
-  },
-  "jutaek-facility-estimate-short-002": {
-   "g": 2,
-   "cur": 1,
-   "q": [
-    1
-   ]
-  },
-  "jutaek-facility-estimate-short-005": {
-   "g": 2,
-   "cur": 3,
-   "q": [
-    3
-   ]
-  },
-  "jutaek-facility-estimate-short-006": {
-   "g": 2,
-   "cur": 2,
-   "q": [
-    2
-   ]
-  },
   "jutaek-facility-29choice-ox-038": {
    "g": 2,
    "cur": 4,
@@ -349,6 +323,34 @@
    "cur": 5,
    "q": [
     5
+   ]
+  },
+  "jutaek-facility-estimate-short-001-ox": {
+   "g": 2,
+   "cur": 0,
+   "q": [
+    0
+   ]
+  },
+  "jutaek-facility-estimate-short-002-ox": {
+   "g": 2,
+   "cur": 1,
+   "q": [
+    1
+   ]
+  },
+  "jutaek-facility-estimate-short-005-ox": {
+   "g": 2,
+   "cur": 3,
+   "q": [
+    3
+   ]
+  },
+  "jutaek-facility-estimate-short-006-ox": {
+   "g": 2,
+   "cur": 2,
+   "q": [
+    2
    ]
   },
   "jutaek-facility-equip-estimate-deep-ox-001": {
@@ -411,6 +413,6 @@
    }
   ],
   "conflicts": [],
-  "generatedAt": "2026-12-23T20:11:02+09:00"
+  "generatedAt": "2026-12-25T02:21:37+09:00"
  }
 }

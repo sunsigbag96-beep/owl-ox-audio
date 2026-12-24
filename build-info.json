@@ -2,46 +2,46 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-25T01:09:37+09:00",
- "buildHash": "0f60581d",
- "cacheName": "owl-frame-jutaek-0f60581d",
- "total": 6505,
+ "builtAt": "2026-12-25T02:21:44+09:00",
+ "buildHash": "2fffbfaa",
+ "cacheName": "owl-frame-jutaek-2fffbfaa",
+ "total": 6923,
  "counts": {
-  "ox": 5367,
+  "ox": 5785,
   "calc": 621,
   "short": 517
  },
- "withAudio": 6505,
- "hiddenShort": 418,
+ "withAudio": 6923,
+ "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "회계원리",
    "round": "1차",
-   "total": 766,
-   "withAudio": 766,
+   "total": 866,
+   "withAudio": 866,
    "allowShort": false,
-   "hiddenShort": 100,
+   "hiddenShort": 0,
    "units": 15
   },
   {
    "si": 1,
    "name": "공동주택시설개론",
    "round": "1차",
-   "total": 1072,
-   "withAudio": 1072,
+   "total": 1281,
+   "withAudio": 1281,
    "allowShort": false,
-   "hiddenShort": 209,
+   "hiddenShort": 0,
    "units": 18
   },
   {
    "si": 2,
    "name": "민법",
    "round": "1차",
-   "total": 2494,
-   "withAudio": 2494,
+   "total": 2603,
+   "withAudio": 2603,
    "allowShort": false,
-   "hiddenShort": 109,
+   "hiddenShort": 0,
    "units": 9
   },
   {
@@ -69,16 +69,16 @@
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/jutaek/merged/s0.json": "cd522467d925db5203f93770dfdad9dd8e70556da6b780a04b30f15974f01ff7",
-  "exams/jutaek/merged/s1.json": "5b654522c554b5604ed565def4224d95737a18278427ceaf85408f60c2f1b8ca",
-  "exams/jutaek/merged/s2.json": "b2b1070299d234e36a7760f10835e4f6bda91b36c1c6a83bc0a68d3fded3fb19",
+  "exams/jutaek/merged/s0.json": "b1c13299c2ea5c3f81c946df552a75c8479c97a876b512862bf844755642491e",
+  "exams/jutaek/merged/s1.json": "a6896fe0a0e7c6042510ec154ee04c76862598bb560a1872229c014c71ee43dd",
+  "exams/jutaek/merged/s2.json": "1037512c4cc44d38d92d85b31342dd0378c4d676a739d92b37027b942d1b786c",
   "exams/jutaek/merged/s3.json": "c7af0b05f9a4d65e63494aa4c431535dad3996a188efa20b6758b821f29c646c",
   "exams/jutaek/merged/s4.json": "3b0d2e70c3bf79e12dab50cf4f3d24152e08af9a2c1ac8093201fa43760fe3ad",
-  "audio_index": "d55a2c368fb85bc18483082aeca06ed8b432a3fe41229430cff78030fafa726a",
+  "audio_index": "c537817ea7f53ecc11969ec0193f7452ceb99861855e73417aa5820c648e6e6b",
   "catalog": "1ac305eda202b3fcafe44f03322107405aad2a234eddcf75fb3ab8648cdf0fc5"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 12522467,
- "distMB": 11.94
+ "distBytes": 12700857,
+ "distMB": 12.11
 }
