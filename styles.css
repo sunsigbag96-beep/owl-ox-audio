@@ -342,6 +342,26 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 .brand-name { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: #fff; }
 .brand-sub { font-size: 12px; color: rgba(233, 240, 251, .68); margin-top: 2px; letter-spacing: .01em; }
 
+.dday-alarm-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: stretch; }
+.home-alarm-btn {
+  display: flex; align-items: center; gap: 9px; min-width: 112px;
+  padding: 10px 13px; border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .09);
+  color: #fff; text-align: left; cursor: pointer;
+  transition: transform .12s ease, background .15s ease, border-color .15s ease;
+}
+.home-alarm-btn:hover { background: rgba(255, 255, 255, .16); }
+.home-alarm-btn:active { transform: scale(.97); }
+.home-alarm-btn.on {
+  background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%);
+  border-color: rgba(230, 194, 122, .65);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, .28);
+}
+.home-alarm-btn .hab-ico { font-size: 20px; line-height: 1; }
+.home-alarm-btn .hab-body { display: flex; flex-direction: column; line-height: 1.2; }
+.home-alarm-btn .hab-body b { font-size: 12.5px; font-weight: 800; color: #fff; white-space: nowrap; }
+.home-alarm-btn .hab-body span { font-size: 11px; color: rgba(233, 240, 251, .78); font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; }
 .dday-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .dday-chip {
   border: 1px solid rgba(255, 255, 255, .16);

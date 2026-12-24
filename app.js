@@ -2013,11 +2013,17 @@
       weakHref = '#/study/unit/' + weak.si + '/' + weak.ui;
     }
     var qCount = featInt('quickCount', 10), qMin = featInt('quickMinutes', 5);
+    var alarmOn = !!(S.settings && S.settings.alarmOn);
+    var alarmTime = (S.settings && S.settings.alarmTime) || '08:00';
+    var alarmCard = '<button type="button" class="home-alarm-btn' + (alarmOn ? ' on' : '') + '" id="homeAlarmBtn" data-go="#/settings" aria-label="하루 1번 학습 알람 설정">' +
+      '<span class="hab-ico">' + (alarmOn ? '🔔' : '🔕') + '</span>' +
+      '<span class="hab-body"><b>' + (alarmOn ? '매일 알람 ON' : '매일 알람') + '</b><span>' + (alarmOn ? esc(alarmTime) : '켜기 · ' + esc(alarmTime)) + '</span></span>' +
+    '</button>';
     return '<div class="screen home">' +
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
           brandBlockHTML() + gearBtnHTML('hero') +
-          '<div class="dday-row">' + chips + '</div>' +
+          '<div class="dday-alarm-grid"><div class="dday-row">' + chips + '</div>' + alarmCard + '</div>' +
         '</div>' +
         '<div class="hero-main">' +
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
