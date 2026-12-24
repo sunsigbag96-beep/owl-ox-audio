@@ -1603,6 +1603,9 @@ mark.num-hi { background: linear-gradient(180deg, rgba(226, 168, 59, 0) 52%, rgb
 .ab-btn.autoread { background: #F4F6FA; border-color: rgba(29, 52, 87, .16); color: var(--ink-2); }
 .ab-btn.autoread.on { background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%); border-color: var(--sapphire-2); color: #fff; box-shadow: 0 4px 12px rgba(30, 78, 140, .24); }
 .ab-btn.autoread.on:hover { filter: brightness(1.08); }
+/* 🔁 문제 반복 재생 — ⏭ 문제 자동 넘김(사파이어)과 한눈에 구분되는 따뜻한 앰버 (흰 글자 대비 AA 통과 · 검정 지양) */
+.ab-btn.autoread.repeat { background: linear-gradient(135deg, #B0620A 0%, #7F4405 100%); border-color: #7F4405; color: #fff; box-shadow: 0 4px 12px rgba(127, 68, 5, .26); }
+.ab-btn.autoread.repeat:hover { filter: brightness(1.08); }
 .ar-note { font-size: 10.8px; font-weight: 700; color: var(--muted); line-height: 1.4; }
 
 /* 해설 듣기 토글 2개 — [모든 해설 듣기 ↔ 모든 해설 끄기] · [틀린 문제만 해설 듣기 ON ↔ OFF] */
