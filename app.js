@@ -645,6 +645,60 @@
       saveMastery();
     }
   }
+  // ───────────────────────────────────────────────────── 🧠 마스터 기억 유지 복습 — 망각곡선 7일→30일 연동 (#/review)
+  //   · status === 'mastered' 이고 nextDueAt(첫 마스터 +7일 · 기억 유지 정답 +30일) <= now 인 개념을 복습 큐에 자동 출제
+  //   · 복습 정답 → nextDueAt = now + 30일(applyMasteryAnswer) · 오답 → status='learning' · streak=0 리셋 → 다시 집중 마스터
+  function masteryDueList(nowMs) {
+    var now = (nowMs == null) ? Date.now() : Number(nowMs);
+    var out = [];
+    var all = S.mastery || {};
+    for (var cid in all) {
+      var m = all[cid];
+      if (!m || m.status !== 'mastered') continue;
+      var due = Number(m.nextDueAt) || 0;
+      if (!(due > 0) || due > now) continue;
+      out.push({ cid: cid, m: m, conceptName: m.conceptName || '' });
+    }
+    out.sort(function (a, b) { return (Number(a.m.nextDueAt) || 0) - (Number(b.m.nextDueAt) || 0); });
+    return out;
+  }
+  function masteryMasteredCount() {
+    var n = 0, all = S.mastery || {};
+    for (var cid in all) { var m = all[cid]; if (m && m.status === 'mastered') n += 1; }
+    return n;
+  }
+  function masteryDueTypeCounts() {
+    var c = { ox: 0, calc: 0, short: 0 };
+    var av = rvAvailTypes();
+    var srsIds = {};
+    srsDueList(todayKST()).forEach(function (x) { srsIds[x.id] = true; });
+    masteryDueList().forEach(function (x) {
+      var lid = x.m.lastQid;
+      if (lid && srsIds[lid]) return;               // 같은 문항이 SRS 복습 대기 중이면 중복 집계 안 함
+      var w = (lid && S.progress && S.progress.where) ? S.progress.where[lid] : null;
+      if (!w) return;
+      var qt = w[2] || 'ox';
+      if (qt === 'short' && !subjectAllowsShort(w[0])) return;
+      if (av.indexOf(qt) < 0) return;
+      if (c[qt] != null) c[qt] += 1;
+    });
+    return c;
+  }
+  // #/review 유형 필터 건수 = SRS 복습 대기 + 🧠 마스터 기억 유지 복습
+  function reviewDueTypeCounts() {
+    var a = srsDueTypeCounts();
+    var b = masteryDueTypeCounts();
+    return { ox: (a.ox || 0) + (b.ox || 0), calc: (a.calc || 0) + (b.calc || 0), short: (a.short || 0) + (b.short || 0) };
+  }
+  // #/review 상단(유형 필터 아래) 컴팩트 1줄 — '마스터 완료 N개 · 오늘 기억 유지 M개' (0개여도 깔끔하게 유지)
+  function reviewMasterSummaryHTML() {
+    var total = masteryMasteredCount();
+    var due = masteryDueList().length;
+    return '<div class="review-master-summary' + (total || due ? '' : ' zero') + '" id="reviewMasterSummary" role="status" aria-live="polite">' +
+      '<span class="rms-ico" aria-hidden="true">🧠</span>' +
+      '<span class="rms-txt" id="reviewMasterSummaryText">마스터 완료 ' + total + '개 · 오늘 기억 유지 ' + due + '개</span>' +
+    '</div>';
+  }
   // 대문(앱 소개 + 로그인) — 로그인·맛보기·홈 진입 기록이 없는 첫 방문 1회만 #/welcome 을 먼저 보여 준다
   function welcomeSeen() {
     try { if (localStorage.getItem(LS.welcome) === '1') return true; } catch (e) {}
@@ -2561,16 +2615,22 @@
     } else if (mode === 'review') {
       // 망각곡선 자동 복습 — dueDate <= 오늘인 문항만 모아 복습 대기 큐를 만든다 (오래 묵은 것·오답 이력 우선)
       // 선택한 유형(reviewType)이 있으면 그 유형만 큐에 담는다 · 유형이 0건이면 viewReviewTypeEmpty 로 안내.
+      // 🧠 마스터 기억 유지 복습 — mastered 개념 중 nextDueAt(7일→30일) 도래분은 같은 개념 문항 1개를 자동 출제한다.
       var due = srsDueList(todayKST());
       var rvT = reviewTypeSel();
-      var dueCounts = srsDueTypeCounts();
+      var dueCounts = reviewDueTypeCounts();
+      var mdue = masteryDueList(Date.now());
       var sisR = [];
       due.forEach(function (x) {
         var w = S.progress.where[x.id];
         if (w && sisR.indexOf(w[0]) < 0) sisR.push(w[0]);
       });
+      if (mdue.length) {
+        (S.meta.subjects || []).forEach(function (su) { if (sisR.indexOf(su.si) < 0) sisR.push(su.si); });
+      }
       chain = Promise.all(sisR.map(function (si6) { return ensureSubject(si6); })).then(function () {
         var entries = [];
+        var usedIds = {};
         due.forEach(function (x) {
           var w = S.progress.where[x.id];
           if (!w) return;
@@ -2585,11 +2645,34 @@
           if (qtv === 'short' && !subjectAllowsShort(w[0])) return;
           if (rvT !== 'all' && qtv !== rvT) return;
           entries.push({ it: it, si: w[0], ui: w[1] });
+          usedIds[it.id] = true;
         });
+        // 🧠 마스터 기억 유지 복습 — 개념마다 1문항(마지막으로 본 문항 우선, 없으면 같은 개념의 보이는 문항)
+        mdue.forEach(function (x) {
+          var cands = masterConceptEntries(x.cid);
+          function pickable(c) {
+            if (!c || !c.it || usedIds[c.it.id]) return false;
+            if (!qtVisible(c.it.qt || 'ox', c.si)) return false;
+            if (rvT !== 'all' && (c.it.qt || 'ox') !== rvT) return false;
+            return true;
+          }
+          var pick = null;
+          for (var a = 0; a < cands.length; a++) {
+            if (cands[a].it.id === x.m.lastQid) { if (pickable(cands[a])) pick = cands[a]; break; }
+          }
+          if (!pick) {
+            for (var b = 0; b < cands.length; b++) { if (pickable(cands[b])) { pick = cands[b]; break; } }
+          }
+          if (!pick) return;
+          usedIds[pick.it.id] = true;
+          entries.push({ it: pick.it, si: pick.si, ui: pick.ui, _isMasteryReview: true, _masteryReviewName: x.conceptName || pick.it.conceptName || '' });
+        });
+        var mCnt = 0;
+        entries.forEach(function (en) { if (en && en._isMasteryReview) mCnt += 1; });
         return newSession({
           key: key, mode: 'review', si: null, ui: null,
           title: '오늘의 망각곡선 복습',
-          sub: (rvT === 'all' ? '' : RV_LABEL[rvT] + '만 · ') + '복습 대기 ' + entries.length + '문제 · 맞히면 다음 복습일이 뒤로 밀려요',
+          sub: (rvT === 'all' ? '' : RV_LABEL[rvT] + '만 · ') + '복습 대기 ' + entries.length + '문제' + (mCnt ? ' (🧠 기억 유지 ' + mCnt + ')' : '') + ' · 맞히면 다음 복습일이 뒤로 밀려요',
           queue: entries, total: entries.length,
           reviewTypeEmpty: !entries.length && rvT !== 'all' && rvCountsTotal(dueCounts) > 0,
         });
@@ -4154,7 +4237,7 @@
     if (s.mode === 'unit' || s.mode === 'resume' || s.mode === 'subject') { backHref = '#/subject/' + s.si; backLabel = '과목으로'; }
     else if (s.mode === 'wrong') { backHref = '#/wrong'; backLabel = '오답노트로'; }
     // 망각곡선 복습 — 한 유형만 골라 끝냈는데 오늘 복습 대기가 남아 있으면 이어서 할 수 있게 안내
-    var revRemain = s.mode === 'review' ? rvCountsTotal(srsDueTypeCounts()) : 0;
+    var revRemain = s.mode === 'review' ? rvCountsTotal(reviewDueTypeCounts()) : 0;
     // 🔀 소분류(단원) 완주 — 원래 단원 순서(1→2→3…)의 바로 아래 [다음 단원: ○○○ →] 를 크게 · 마지막 단원이면 과목 완료 안내
     var unitNavHTML = '';
     if (s && (s.mode === 'unit' || s.mode === 'resume') && s.si != null && s.ui != null && S.meta && S.meta.subjects && S.meta.subjects[s.si]) {
@@ -4215,7 +4298,8 @@
     var sel = reviewTypeSel();
     return '<div class="screen narrow study-screen">' +
       topbar({ title: '오늘의 망각곡선 복습', sub: '복습 대기 0문제' }) +
-      rvFilterBarHTML('review', srsDueTypeCounts(), sel) +
+      rvFilterBarHTML('review', reviewDueTypeCounts(), sel) +
+      reviewMasterSummaryHTML() +
       '<section class="card empty" id="reviewEmpty"><div class="empty-ico">🔄</div><b>오늘 복습할 문제 없음</b>' +
       '<p>' + (c.tomorrow > 0 ? '내일 ' + c.tomorrow + '문제가 예정돼 있어요.' : '문제를 풀면 망각곡선 간격으로 다시 복습할 때를 알려 드려요.') + '</p>' +
       '<div class="cta-row" style="max-width:320px;margin:16px auto 0"><button type="button" class="btn navy wide" data-act="go" data-href="#/subjects">과목 보러 가기</button></div></section>' +
@@ -4226,12 +4310,13 @@
   // 복습 화면에서 고른 유형의 오늘 복습 대기 문항이 0건일 때 — 친절 안내 + [전체로 보기]
   function viewReviewTypeEmpty() {
     var sel = reviewTypeSel();
-    var counts = srsDueTypeCounts();
+    var counts = reviewDueTypeCounts();
     var c = srsCounts();
     var selLabel = RV_LABEL[sel] || '선택한';
     return '<div class="screen narrow study-screen">' +
       topbar({ title: '오늘의 망각곡선 복습', sub: '복습 대기 0문제' }) +
       rvFilterBarHTML('review', counts, sel) +
+      reviewMasterSummaryHTML() +
       '<section class="card empty review-type-empty" id="reviewTypeEmpty"><div class="empty-ico">🎛️</div>' +
       '<b>이 유형은 오늘 복습할 문제가 없어요</b>' +
       '<p>오늘 복습할 ‘' + esc(selLabel) + '’ 문제는 없어요.<br>다른 유형을 고르거나 전체로 돌아가 보세요.</p>' +
@@ -4407,6 +4492,12 @@
     var askBtn = s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>';
     var qTxtClean = cleanUI(it.q);
     var qCls = qTxtClean.length > 100 ? ' q-xl' : qTxtClean.length > 58 ? ' q-lg' : '';
+    // 🧠 마스터 기억 유지 복습 — nextDueAt 도래 개념 자동 출제 문항 상단 칩
+    var masteryReviewBar = (e && e._isMasteryReview)
+      ? '<div class="master-followup-bar mastery-review-bar" id="masteryReviewBar">' +
+          '<span class="master-followup-chip mastery-review-chip" id="masteryReviewChip">🧠 기억 유지 복습 · ' + esc(e._masteryReviewName || it.conceptName || '') + '</span>' +
+        '</div>'
+      : '';
     // 🎯 마스터 모드 — 보강 문항 상단의 작은 칩 + '이 개념 나중에' 버튼
     var masterBar = (masteryOnItem(it) && e && e._isMasterFollowup)
       ? '<div class="master-followup-bar" id="masterFollowupBar">' +
@@ -4418,9 +4509,10 @@
       studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="study-body">' +
-        (s.mode === 'review' ? rvFilterBarHTML('review', srsDueTypeCounts(), reviewTypeSel()) : '') +
+        (s.mode === 'review' ? rvFilterBarHTML('review', reviewDueTypeCounts(), reviewTypeSel()) + reviewMasterSummaryHTML() : '') +
         '<div class="study-hero">' +
           '<section class="qcard" id="qcard">' +
+            masteryReviewBar +
             masterBar +
             '<div class="qmeta">' + questionMetaChips(it) + askBtn + '</div>' +
             given +
@@ -6920,6 +7012,7 @@
     setMasterMode: function (on) { S.settings.masterMode = !!on; saveSettings(); render(); return masterOn(); },
     masterOf: function (cid) { return (S.mastery && S.mastery[cid]) || null; },
     masterOnItem: function (it) { return masteryOnItem(it); },
+    masteryDue: function () { return masteryDueList().map(function (x) { return { cid: x.cid, conceptName: x.conceptName, nextDueAt: x.m.nextDueAt, lastQid: x.m.lastQid }; }); },
     readiness: function () { return readinessInfo(); },
     audioEl: function () { return A.el; },
     audioCur: function () { return A.cur; },
