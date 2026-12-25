@@ -14,7 +14,7 @@
   var DEMO_SESSION_KEY = 'owl_demo_customer';
   var _demoActive = false;
   var _demoEntry = '';
-  var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '', essence: '', order: '' };
+  var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '', essence: '', order: '', mastery: '' };
 
   // ───────────────────────────────────────────────────── 신규 고객 체험 모드 (?demo=customer)
   // 실제 출시와 같은 완제품 동선(대문 → 무료 5문제 → 결제 → 전체 이용)을 그대로 체험하는 임시 모드.
@@ -127,6 +127,7 @@
     feedback: [],
     trial: null,
     srs: {},
+    mastery: {},     // 🎯 마스터 모드 — conceptId 단위 { streak: 0|1|2, status: 'learning'|'mastered', nextDueAt, wrongCount, lastQid }
     neighbors: null,
     authUi: { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null },
     checkout: null,
@@ -459,6 +460,7 @@
       voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free',
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
       essenceMode: false,
+      masterMode: true,
       studyTheme: 'shorts',
       orderMode: 'random',
       types: { ox: true, calc: true, short: true },
@@ -499,6 +501,149 @@
   }
   function saveSrs() {
     try { localStorage.setItem(LS.srs, JSON.stringify(S.srs)); } catch (e) {}
+  }
+  function saveMastery() {
+    try { localStorage.setItem(LS.mastery, JSON.stringify(S.mastery)); } catch (e) {}
+  }
+
+  // ───────────────────────────────────────────────────── 🎯 마스터 모드 (개념 단위 정복 · conceptId)
+  //   · 문항에 conceptId·conceptName 이 있을 때만 동작한다(없는 과목·시험은 기존 동작 100% 그대로 — 하위 호환).
+  //   · S.mastery[conceptId] = { streak: 0|1|2, status: 'learning'|'mastered', nextDueAt, wrongCount, lastQid }
+  //   · 틀리거나 '모르겠어요' → streak 0 · learning · 같은 개념의 아직 안 나온 다른 기출을 2~3문항 뒤로 삽입(없으면 variant 간이 변형)
+  //   · 연속 2회 정답 → mastered · nextDueAt = +7일 + "🎉 {conceptName} 마스터 완료!" (마스터 후 복습 정답이면 +30일)
+  var MASTER_WIN_MS = 7 * 86400000, MASTER_REVIEW_MS = 30 * 86400000;
+  function masterOn() { return !(S.settings && S.settings.masterMode === false); }
+  function defaultMastery() { return {}; }
+  function masteryOnItem(it) { return !!(masterOn() && it && it.conceptId); }
+  function masteryRecord(cid) {
+    return (S.mastery && S.mastery[cid] && typeof S.mastery[cid] === 'object') ? S.mastery[cid] : null;
+  }
+  function parseVariantOX(v) {
+    var m = /^([\s\S]*?)\s*(?:→|->)\s*([OX])\s*$/.exec(String(v == null ? '' : v).trim());
+    if (!m) return null;
+    var q = m[1].trim();
+    return q ? { q: q, a: m[2] } : null;
+  }
+  function masterConceptEntries(cid) {
+    var out = [];
+    var sis = Object.keys(S.subjects || {});
+    for (var a = 0; a < sis.length; a++) {
+      var si = Number(sis[a]);
+      var pay = S.subjects[sis[a]];
+      if (!pay || !pay.units) continue;
+      for (var ui = 0; ui < pay.units.length; ui++) {
+        var items = (pay.units[ui] && pay.units[ui].items) || [];
+        for (var k = 0; k < items.length; k++) {
+          if (items[k] && items[k].conceptId === cid) out.push({ it: items[k], si: si, ui: ui });
+        }
+      }
+    }
+    return out;
+  }
+  function masterFollowupQueued(s, cid) {
+    if (!s) return false;
+    var pm = s.pendingMaster || [];
+    for (var i = 0; i < pm.length; i++) if (pm[i].entry && pm[i].entry.it && pm[i].entry.it.conceptId === cid) return true;
+    for (var j = 0; j < s.queue.length; j++) if (s.queue[j]._isMasterFollowup && s.queue[j].it && s.queue[j].it.conceptId === cid) return true;
+    return false;
+  }
+  // 같은 conceptId 의 '아직 이 세션에 나오지 않은' 다른 기출을 고른다 — 큐 뒤쪽에 있으면 그 자리로 당기고,
+  // 큐에 없으면 다른 단원·과목에서 찾아 새로 넣는다. 없으면 현재 문항의 variant("… → O/X")로 간이 변형 표시.
+  function scheduleMasterFollowup(s, e, cid, cname) {
+    if (!s || !s.queue.length || s.mode === 'trial') return;
+    if (!s.masterSkip) s.masterSkip = {};
+    if (s.masterSkip[cid]) return;
+    if (masterFollowupQueued(s, cid)) return;
+    var off = 2 + Math.floor(Math.random() * 2);   // 2~3문항 뒤
+    var i, qe;
+    // 1) 이번 세션 큐의 뒤쪽(아직 안 나온) 같은 conceptId 문항 — 2~3문항 뒤로 당긴다(중복 0 · 원래 순서에서 제거)
+    for (i = 1; i < s.queue.length; i++) {
+      qe = s.queue[i];
+      if (!qe || !qe.it || qe._isMasterFollowup) continue;
+      if (qe.it.conceptId !== cid || qe.it.id === e.it.id) continue;
+      if (s.seen && s.seen[qe.it.id]) continue;
+      if (!qtVisible(qe.it.qt || 'ox', qe.si)) continue;
+      s.queue.splice(i, 1);
+      qe._isMasterFollowup = true;
+      qe._followupReason = cname || cid;
+      var target = Math.min(1 + off, s.queue.length);   // 현재(queue[0]) 기준 off문항 뒤 → 다음 문제 후 index=off
+      s.queue.splice(target, 0, qe);
+      if (!s.masterQueued) s.masterQueued = {};
+      s.masterQueued[cid] = { qid: qe.it.id, off: off, moved: true, at: Date.now() };
+      return;
+    }
+    // 2) 큐 밖(다른 단원·과목)에 있는 아직 안 본 같은 conceptId 기출
+    var cands = masterConceptEntries(cid);
+    var qset = {};
+    for (i = 0; i < s.queue.length; i++) qset[s.queue[i].it.id] = true;
+    for (var j = 0; j < cands.length; j++) {
+      var c = cands[j];
+      if (c.it.id === e.it.id) continue;
+      if ((s.seen && s.seen[c.it.id]) || qset[c.it.id]) continue;
+      if (!qtVisible(c.it.qt || 'ox', c.si)) continue;
+      if (!s.pendingMaster) s.pendingMaster = [];
+      s.pendingMaster.push({ entry: { it: c.it, si: c.si, ui: c.ui, _isMasterFollowup: true, _followupReason: cname || cid, _masterAdded: true }, off: off });
+      if (!s.masterQueued) s.masterQueued = {};
+      s.masterQueued[cid] = { qid: c.it.id, off: off, moved: false, at: Date.now() };
+      return;
+    }
+    // 3) 간이 변형 — 현재 문항의 variant("… → O/X")를 O/X 문항으로 표시(음성은 붙이지 않음)
+    var vp = parseVariantOX(e.it.variant);
+    if (vp) {
+      var vit = {};
+      for (var k in e.it) if (Object.prototype.hasOwnProperty.call(e.it, k)) vit[k] = e.it[k];
+      vit.q = vp.q; vit.a = vp.a; vit._isVariant = true; vit._variantOf = e.it.id;
+      delete vit.aud; delete vit.audId;
+      if (!s.pendingMaster) s.pendingMaster = [];
+      s.pendingMaster.push({ entry: { it: vit, si: e.si, ui: e.ui, _isMasterFollowup: true, _followupReason: cname || cid, _masterAdded: true }, off: off });
+      if (!s.masterQueued) s.masterQueued = {};
+      s.masterQueued[cid] = { qid: vit.id, off: off, moved: false, variant: true, at: Date.now() };
+    }
+  }
+  function applyMasteryAnswer(s, e, ok, unsure) {
+    var it = e.it;
+    if (!masteryOnItem(it)) return;
+    var cid = it.conceptId, cname = it.conceptName || '';
+    var cur = masteryRecord(cid);
+    var m = cur ? Object.assign({}, cur) : { streak: 0, status: 'learning', nextDueAt: 0, wrongCount: 0, lastQid: '' };
+    if (!m.conceptName) m.conceptName = cname;
+    var now = Date.now();
+    if (!ok) {
+      m.streak = 0;
+      m.status = 'learning';
+      m.wrongCount = (Number(m.wrongCount) || 0) + 1;
+      m.lastQid = it.id;
+      m.lastWrongAt = now;
+      m.nextDueAt = 0;
+      if (unsure) m.lastUnsureAt = now;
+      S.mastery[cid] = m;
+      saveMastery();
+      scheduleMasterFollowup(s, e, cid, cname);
+      return;
+    }
+    if (m.status === 'mastered') {
+      m.streak = 2;
+      m.nextDueAt = now + MASTER_REVIEW_MS;   // 마스터 후 복습 정답 → +30일
+      m.lastQid = it.id;
+      S.mastery[cid] = m;
+      saveMastery();
+      toast('🎉 ' + cname + ' 마스터 유지! 30일 뒤 다시 볼게요.');
+      return;
+    }
+    m.streak = Math.min(2, (Number(m.streak) || 0) + 1);
+    m.lastQid = it.id;
+    if (m.streak >= 2) {
+      m.status = 'mastered';
+      m.nextDueAt = now + MASTER_WIN_MS;      // 첫 마스터 → +7일
+      m.masteredAt = now;
+      S.mastery[cid] = m;
+      saveMastery();
+      toast('🎉 ' + cname + ' 마스터 완료!');
+    } else {
+      m.status = 'learning';
+      S.mastery[cid] = m;
+      saveMastery();
+    }
   }
   // 대문(앱 소개 + 로그인) — 로그인·맛보기·홈 진입 기록이 없는 첫 방문 1회만 #/welcome 을 먼저 보여 준다
   function welcomeSeen() {
@@ -562,6 +707,8 @@
     S.feedback = [];
     S.trial = defaultTrial();
     S.srs = {};
+    S.mastery = defaultMastery();
+    try { if (LS.mastery) localStorage.removeItem(LS.mastery); } catch (e) {}
     S.checkout = null;
     S.session = null;
     S.listen = null;
@@ -2165,6 +2312,7 @@
       queue: [], total: 0, stats: { done: 0, correct: 0, wrong: 0 },
       requeued: {}, answered: false, ok: null, msg: '', given: '', draft: '',
       hints: {}, finished: false, isWrongMode: false, pendingRequeue: null,
+      seen: {}, pendingMaster: [], masterSkip: {},   // 🎯 마스터 모드 — 이 세션에 나온 문항 · 삽입 대기 보강 · 건너뛴 개념
     }, base);
   }
 
@@ -2488,7 +2636,7 @@
     });
   }
 
-  function gradeCurrent(ok) {
+  function gradeCurrent(ok, opts) {
     var s = S.session;
     if (!s || s.answered || !s.queue.length) return;
     if (paywallBlocked() && s.mode !== 'trial') { toast('매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 풀 수 있어요.'); render(); return; }
@@ -2508,6 +2656,12 @@
       s.requeued[e.it.id] = true;
       var rmin = featInt('requeueMin', 3), rmax = Math.max(rmin, featInt('requeueMax', 5));
       s.pendingRequeue = { entry: e, off: rmin + Math.floor(Math.random() * (rmax - rmin + 1)) };
+    }
+    // 🎯 마스터 모드 — 이 세션에 나온 문항 표시 + 개념 상태 갱신(오답·모르겠어요 → 보강 예약 / 정답 → streak·마스터)
+    if (s.mode !== 'trial') {
+      if (!s.seen) s.seen = {};
+      s.seen[e.it.id] = true;
+      applyMasteryAnswer(s, e, !!ok, !!(opts && opts.unsure));
     }
     S.lastFeedback = { ok: !!ok, at: Date.now() };
     saveProgress();
@@ -2592,10 +2746,23 @@
     stopVoice(); stopAudio();
     S.playingKind = null; S.voiceMsg = '';
     if (s.queue.length) s.queue.shift();
+    // 🎯 마스터 모드 — 오답 뒤 같은 개념 보강 문항을 2~3문항 뒤에 삽입 (큐 밖에서 새로 넣은 경우만 total +1)
+    //   재출제(pendingRequeue)보다 먼저 넣어 보강 문항이 정확히 index 2 또는 3 자리를 지키게 한다.
+    if (s.pendingMaster && s.pendingMaster.length) {
+      var pm = s.pendingMaster.shift();
+      var at2 = Math.min(Math.max(1, pm.off), s.queue.length);
+      s.queue.splice(at2, 0, pm.entry);
+      s.total += 1;
+    }
     if (s.pendingRequeue) {
       var pr = s.pendingRequeue;
       s.pendingRequeue = null;
       var at = Math.min(pr.off, s.queue.length);
+      // 보강 문항(앞 3칸 안의 _isMasterFollowup)의 자리를 밀지 않게 — 필요하면 한 칸 뒤로(그래도 3~5 범위)
+      for (var fi = 1; fi <= 3 && fi < s.queue.length; fi++) {
+        if (s.queue[fi] && s.queue[fi]._isMasterFollowup && at <= fi) at = fi + 1;
+      }
+      at = Math.min(at, s.queue.length);
       s.queue.splice(at, 0, pr.entry);
       s.total += 1;
     }
@@ -3378,14 +3545,34 @@
   }
 
   function studyHintsHTML(s, it) {
-    if (s.answered || it.qt !== 'calc') return '';
+    if (s.answered) return '';
+    // 🎯 마스터 모드 — conceptId 가 있는 문항에만 '모르겠어요'(오답과 같은 트리거: 같은 개념 보강 예약) 버튼을 붙인다
+    var unsure = masteryOnItem(it)
+      ? '<button type="button" class="hintbtn unsurebtn" id="unsureBtn" data-act="unsure" aria-label="모르겠어요 — 오답 처리하고 같은 개념 문제를 2~3문제 뒤에 다시 보여 드려요">🤔 모르겠어요</button>'
+      : '';
+    if (it.qt !== 'calc') return unsure ? ('<div class="hintrow hintrow-unsure">' + unsure + '</div>') : '';
     var h = '<div class="hintrow">' +
       '<button type="button" class="hintbtn" data-act="hint" data-v="formula">공식 보기</button>' +
-      '<button type="button" class="hintbtn" data-act="hint" data-v="step">첫 단계 보기</button>' +
+      '<button type="button" class="hintbtn" data-act="hint" data-v="step">첫 단계 보기</button>' + unsure +
       '</div>';
     if (s.hints.formula && it.formula) h += '<div class="hintbox">🧮 ' + esc(it.formula) + '</div>';
     if (s.hints.step && it.steps && it.steps.length) h += '<div class="hintbox">① ' + esc(it.steps[0]) + '</div>';
     return h;
+  }
+
+  // 🎯 마스터 모드 — 정답/해설 화면 하단의 아주 컴팩트한 상태 한 줄: 미마스터 (1/2) / 마스터 완료 ✅
+  function masterStatusHTML(it) {
+    if (!masteryOnItem(it)) return '';
+    var m = masteryRecord(it.conceptId);
+    var done = !!(m && m.status === 'mastered');
+    var streak = m ? Math.min(2, Number(m.streak) || 0) : 0;
+    if (done) streak = 2;
+    var cname = it.conceptName || (m && m.conceptName) || '';
+    return '<div class="master-status-line' + (done ? ' done' : '') + '" id="masterStatusLine" data-status="' + (done ? 'mastered' : 'learning') + '" data-streak="' + streak + '" data-concept-id="' + esc(it.conceptId) + '">' +
+      '<span class="ms-ico" aria-hidden="true">🎯</span>' +
+      '<span class="ms-name">' + esc(cname) + '</span>' +
+      '<span class="ms-state">' + (done ? '마스터 완료 ✅' : '미마스터 (' + streak + '/2)') + '</span>' +
+    '</div>';
   }
 
   function voiceStateInfo() {
@@ -4147,6 +4334,11 @@
     var rateBtns = rateOptions().map(function (r) {
       return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
     }).join('');
+    // 🎯 마스터 모드 ON/OFF 토글 (기본 ON) — 틀리거나 모르겠어요 → 같은 개념을 2~3문항 뒤에 다시 · 2연속 정답이면 마스터
+    var masterRow = '<div class="sh-row sh-master-row"><div class="sh-label"><b>마스터 모드</b><span>' +
+      (masterOn() ? '틀리면 같은 개념을 2~3문제 뒤에 다시 · 2연속 정답이면 마스터' : '껐어요 — 일반 출제로만 풀어요') +
+      '</span></div>' +
+      '<button type="button" class="toggle sh-toggle' + (masterOn() ? ' on' : '') + '" id="masterModeChip" data-act="toggle-master-mode" role="switch" aria-checked="' + (masterOn() ? 'true' : 'false') + '" aria-label="마스터 모드"></button></div>';
     inner =
       '<div class="sh-row"><div class="sh-label"><b>목소리</b><span>편안한 아나운서 톤</span></div>' +
         '<div class="seg sh-seg" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + ' (' + esc(fem.name.replace(/^[여남]성\s*/, '')) + ')</button>' +
@@ -4162,6 +4354,7 @@
       '<div class="sh-row"><div class="sh-label"><b>음성 답하기</b><span>“참” / “거짓”으로 말로 답해요</span></div>' +
         '<button type="button" class="toggle sh-toggle' + (st.voice ? ' on' : '') + '" id="studyVoiceToggle" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div>' +
       orderRow +
+      masterRow +
       themeRow;
     return '<div class="study-sheet-wrap' + (open ? ' open' : '') + '" id="studySheetWrap">' +
       '<div class="study-sheet-backdrop" data-act="close-study-settings"></div>' +
@@ -4206,6 +4399,13 @@
     var askBtn = s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>';
     var qTxtClean = cleanUI(it.q);
     var qCls = qTxtClean.length > 100 ? ' q-xl' : qTxtClean.length > 58 ? ' q-lg' : '';
+    // 🎯 마스터 모드 — 보강 문항 상단의 작은 칩 + '이 개념 나중에' 버튼
+    var masterBar = (masteryOnItem(it) && e && e._isMasterFollowup)
+      ? '<div class="master-followup-bar" id="masterFollowupBar">' +
+          '<span class="master-followup-chip" id="masterFollowupChip">🎯 마스터 보강 · ' + esc(e._followupReason || it.conceptName || '') + '</span>' +
+          '<button type="button" class="master-later-btn" id="masterLaterBtn" data-act="master-later" data-cid="' + esc(it.conceptId) + '" aria-label="이 개념 보강 나중에 하기">이 개념 나중에</button>' +
+        '</div>'
+      : '';
     return '<div class="screen narrow study-screen theme-' + theme + (isStudyDarkTheme(theme) ? ' theme-dark' : '') + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '">' +
       studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
@@ -4213,6 +4413,7 @@
         (s.mode === 'review' ? rvFilterBarHTML('review', srsDueTypeCounts(), reviewTypeSel()) : '') +
         '<div class="study-hero">' +
           '<section class="qcard" id="qcard">' +
+            masterBar +
             '<div class="qmeta">' + questionMetaChips(it) + askBtn + '</div>' +
             given +
             '<p class="qtext' + qCls + '">' + esc(qTxtClean) + '</p>' +
@@ -4220,6 +4421,7 @@
           audioBarHTML(s, it) +
         '</div>' +
         '<section id="explainArea">' + (s.answered ? explainHTML(s, it) : '') + '</section>' +
+        (s.answered ? masterStatusHTML(it) : '') +
       '</div>' +
       '<div class="actbar" id="actbar"><div class="actbar-inner">' + barHtml + '</div></div>' +
       studySheetHTML(theme) +
@@ -5984,6 +6186,27 @@
       case 'close-study-settings':
         if (S.studySheetOpen) { S.studySheetOpen = false; render(); }
         break;
+      case 'toggle-master-mode': {
+        // 🎯 마스터 모드 ON/OFF (기본 ON) — settings.masterMode 저장(localStorage 유지)
+        S.settings.masterMode = !masterOn();
+        saveSettings();
+        if (!S.settings.masterMode && S.session) {
+          S.session.pendingMaster = [];
+          var qM = [], addM = 0;
+          (S.session.queue || []).forEach(function (e2) {
+            if (e2 && e2._isMasterFollowup) {
+              if (e2._masterAdded) { addM += 1; return; }
+              e2._isMasterFollowup = false; delete e2._followupReason; delete e2._masterAdded;
+            }
+            qM.push(e2);
+          });
+          S.session.queue = qM;
+          if (addM) S.session.total = Math.max(1, S.session.total - addM);
+        }
+        toast(S.settings.masterMode ? '마스터 모드 ON — 틀린 개념을 2~3문제 뒤에 다시 보여 드려요.' : '마스터 모드 OFF — 일반 출제로만 풀어요.');
+        render();
+        break;
+      }
       case 'set-study-theme': {
         var thOpt = studyThemeOption(el.getAttribute('data-v'));
         if (!thOpt || studyTheme() === thOpt.id) break;
@@ -6069,6 +6292,48 @@
         break;
       }
       case 'answer': answerOX(el.getAttribute('data-v')); break;
+      case 'unsure': {
+        // 🎯 모르겠어요 — 오답과 같은 트리거(같은 개념 보강 예약 · streak 0)
+        var sU = S.session;
+        if (!sU || sU.answered || !sU.queue.length) break;
+        gradeCurrent(false, { unsure: true });
+        afterAnswer(sU);
+        break;
+      }
+      case 'master-later': {
+        // 🎯 이 개념 나중에 — 이번 세션에서 이 conceptId 보강 삽입을 건너뛴다(현재 보강 문항이면 다음 문제로)
+        var sL = S.session;
+        if (!sL || !sL.queue.length) break;
+        var curE = sL.queue[0];
+        var mLaterCid = (curE && curE.it && curE.it.conceptId) || el.getAttribute('data-cid');
+        if (!mLaterCid) break;
+        if (!sL.masterSkip) sL.masterSkip = {};
+        sL.masterSkip[mLaterCid] = true;
+        sL.pendingMaster = (sL.pendingMaster || []).filter(function (x) { return !(x.entry && x.entry.it && x.entry.it.conceptId === mLaterCid); });
+        var skipCur = !!(curE && curE._isMasterFollowup && curE.it && curE.it.conceptId === mLaterCid);
+        var movedLater = [], removedAdded = 0;
+        sL.queue = sL.queue.filter(function (e2) {
+          if (e2 && e2._isMasterFollowup && e2.it && e2.it.conceptId === mLaterCid) {
+            if (e2._masterAdded) { removedAdded += 1; return false; }
+            e2._isMasterFollowup = false; delete e2._followupReason; delete e2._masterAdded;
+            movedLater.push(e2);
+            return false;
+          }
+          return true;
+        });
+        if (movedLater.length) sL.queue = sL.queue.concat(movedLater);
+        if (removedAdded) sL.total = Math.max(1, sL.total - removedAdded);
+        if (skipCur) {
+          stopAudio(); stopVoice(); resetExplainState();
+          S.playingKind = null; S.voiceMsg = '';
+          sL.answered = false; sL.ok = null; sL.msg = ''; sL.given = ''; sL.draft = ''; sL.hints = {};
+          if (!sL.queue.length) sL.finished = true; else saveLastFromSession(sL);
+          window.scrollTo(0, 0);
+        }
+        toast('이 개념 보강은 이번 세션에서 건너뛸게요.');
+        render();
+        break;
+      }
       case 'submit': submitInput(); break;
       case 'hint':
         if (s && !s.answered) { s.hints[el.getAttribute('data-v')] = !s.hints[el.getAttribute('data-v')]; render(); }
@@ -6166,6 +6431,7 @@
         stopAudio(); stopVoice();
         S.progress = defaultProgress(); saveProgress();
         S.srs = defaultSrs(); saveSrs();
+        S.mastery = defaultMastery(); saveMastery();
         closeSheet(); S.session = null; S.listen = null;
         toast('학습 기록을 초기화했어요.');
         render();
@@ -6377,6 +6643,7 @@
         S.feedback = []; saveFeedback();
         S.trial = defaultTrial(); saveTrial();
         S.srs = defaultSrs(); saveSrs();
+        S.mastery = defaultMastery(); saveMastery();
         try { localStorage.removeItem(LS.order); } catch (e) {}
         S.session = null; S.listen = null; S.checkout = null;
         S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '' };
@@ -6539,6 +6806,7 @@
       LS.welcome = pfx + ex + '_welcome_seen';
       LS.essence = pfx + ex + '_essence';
       LS.order = pfx + ex + '_order';
+      LS.mastery = pfx + ex + '_mastery';
       document.title = S.meta.appTitle || document.title;
       document.body.dataset.exam = ex;
       document.body.classList.add('owl-protected');
@@ -6552,6 +6820,8 @@
       S.trial = Object.assign(defaultTrial(), loadStore(LS.trial, {}));
       S.srs = loadStore(LS.srs, {});
       if (!S.srs || typeof S.srs !== 'object' || Array.isArray(S.srs)) S.srs = {};
+      S.mastery = loadStore(LS.mastery, {});
+      if (!S.mastery || typeof S.mastery !== 'object' || Array.isArray(S.mastery)) S.mastery = {};
       if (!Array.isArray(S.questions)) S.questions = [];
       if (!S.progress.counts) S.progress.counts = {};
       if (!S.progress.where) S.progress.where = {};
@@ -6572,6 +6842,7 @@
       if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
       if (!studyThemeOption(S.settings.studyTheme)) S.settings.studyTheme = 'shorts';
       if (S.settings.orderMode !== 'seq' && S.settings.orderMode !== 'random') S.settings.orderMode = 'random';
+      if (typeof S.settings.masterMode !== 'boolean') S.settings.masterMode = true;
       if (!S.settings.types || typeof S.settings.types !== 'object' || Array.isArray(S.settings.types)) S.settings.types = { ox: true, calc: true, short: true };
       TYPE_KEYS.forEach(function (k) { if (typeof S.settings.types[k] !== 'boolean') S.settings.types[k] = true; });
       (function () {
@@ -6620,7 +6891,7 @@
   // 검증·결제 연동용 훅 (읽기 전용 상태 노출 + 유료화 플러그인 제어)
   window.__OWL = {
     route: function () { return S.route; },
-    state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome, order: LS.order } }; },
+    state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, mastery: S.mastery, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome, order: LS.order, mastery: LS.mastery } }; },
     welcome: function () { return { seen: welcomeSeen(), key: LS.welcome, route: S.route.name }; },
     demo: function () { return { active: demoMode(), entry: _demoEntry, sessionKey: DEMO_SESSION_KEY, prefix: DEMO_LS_PREFIX, bar: !!document.getElementById('demoBar'), keys: { progress: LS.progress, settings: LS.settings, auth: LS.auth, trial: LS.trial, welcome: LS.welcome } }; },
     demoReset: function () { resetDemoState(); return true; },
@@ -6636,6 +6907,11 @@
     srsDue: function () { return srsDueList().map(function (x) { return { id: x.id, m: x.m }; }); },
     srsStep: function (prev, ok, day) { return srsNext(prev, ok, day); },
     srsChipText: function (m) { return srsChipText(m); },
+    mastery: function () { return S.mastery; },
+    masterMode: function () { return masterOn(); },
+    setMasterMode: function (on) { S.settings.masterMode = !!on; saveSettings(); render(); return masterOn(); },
+    masterOf: function (cid) { return (S.mastery && S.mastery[cid]) || null; },
+    masterOnItem: function (it) { return masteryOnItem(it); },
     readiness: function () { return readinessInfo(); },
     audioEl: function () { return A.el; },
     audioCur: function () { return A.cur; },

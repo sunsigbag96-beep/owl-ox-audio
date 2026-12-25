@@ -2996,3 +2996,29 @@ body[data-exam="junggae"] .study-screen.theme-emerald .ex-kw.kw-num,
 body[data-exam="junggae"] .study-screen.theme-emerald mark.num-hi { color: #ffe066; background: rgba(32, 22, 0, .52); }
 body[data-exam="junggae"] .study-screen.theme-emerald .ex-kw.kw-pos { color: #e0f2fe; background: rgba(1, 56, 88, .70); }
 body[data-exam="junggae"] .study-screen.theme-emerald .ex-kw.kw-neg { color: #ffb4bf; background: rgba(70, 8, 27, .64); }
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-25 🎯 마스터 모드 — 개념(conceptId) 단위 정복 UI
+   · 보강 문항 상단 골드 칩 + '이 개념 나중에' 작은 버튼
+   · 정답/해설 하단 컴팩트 상태 한 줄: 미마스터 (1/2) / 마스터 완료 ✅
+   · 6개 테마(1호 딥 네이비·로열 블루·밝은 블루 · 2호 딥 포레스트·에메랄드·밝은 그린) 모두 WCAG 명도 대비 ≥ 4.5
+   ════════════════════════════════════════════════════════════ */
+.master-followup-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0 0 8px; min-width: 0; }
+.master-followup-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.25; background: #FFF3CC; color: #6A4A00; border: 1px solid rgba(138, 99, 20, .38); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.master-later-btn { flex: 0 0 auto; border: 1px solid rgba(20, 36, 62, .20); background: #FFFFFF; color: #17325E; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; line-height: 1.25; white-space: nowrap; cursor: pointer; }
+.master-status-line { display: flex; align-items: center; gap: 6px; margin: 2px 2px 0; padding: 5px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 800; line-height: 1.3; background: #EAF3FF; color: #17325E; border: 1px solid rgba(23, 50, 94, .16); min-width: 0; }
+.master-status-line .ms-ico { flex: 0 0 auto; }
+.master-status-line .ms-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.master-status-line .ms-state { flex: 0 0 auto; white-space: nowrap; }
+.master-status-line.done { background: #E6F9EF; color: #0A5637; border-color: rgba(10, 86, 55, .24); }
+.actbar .unsurebtn { border-style: dashed; }
+.hintrow-unsure { justify-content: center; }
+
+/* 다크 테마(딥 네이비·로열 블루·딥 포레스트·에메랄드) — 어두운 단색 배경으로 어떤 그라데이션 위에서도 대비 확보 */
+.study-screen.theme-dark .master-followup-bar { padding-right: 96px; }   /* 우상단 [▶ 문제 듣기] 자리 비움 */
+.study-screen.theme-dark .master-followup-chip { background: #3A2E08; color: #FFE7A0; border-color: rgba(246, 196, 83, .62); }
+.study-screen.theme-dark .master-later-btn { background: #1B2A44; color: #FFFFFF; border-color: rgba(255, 255, 255, .40); }
+.study-screen.theme-dark .master-status-line { background: #0B1628; color: #F1F6FF; border-color: rgba(255, 255, 255, .30); }
+.study-screen.theme-dark .master-status-line.done { background: #073B28; color: #B9F7D9; border-color: rgba(52, 211, 153, .60); }
+.study-screen.theme-dark .actbar .hintbtn.unsurebtn { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .34); color: #F1F5F9; }
+.study-screen.theme-dark.answered .master-status-line { order: 7; }
