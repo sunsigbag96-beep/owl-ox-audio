@@ -2,7 +2,7 @@
  "examId": "junggae",
  "order": 2,
  "name": "공인중개사",
- "builtAt": "2026-12-25T10:39:18+09:00",
+ "builtAt": "2026-12-25T10:59:32+09:00",
  "buildHash": "71b65ac8",
  "cacheName": "owl-frame-junggae-71b65ac8",
  "total": 6973,
@@ -79,17 +79,17 @@
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/junggae/merged/s0.json": "ecb1f2708d330ad77b4ba6b9088ea0b92d367b2679abc5bfca4c131df2e9a4e8",
-  "exams/junggae/merged/s1.json": "1e73bcf19e23d818901ba3a03b08857396d67ade32491db4ee1e6732e16e922d",
-  "exams/junggae/merged/s2.json": "475620a3499e6ce399521f5940aaf51c5713f6fa43265a17e96a36e2a0cb46c9",
-  "exams/junggae/merged/s3.json": "4e61f8ca58786cc6ec346683310daf3aaab324d557209c815a2bcb198a16b252",
-  "exams/junggae/merged/s4.json": "e7401b909c0a97af4dedaae347c3b664e62c483bb4238d628bad1ba9cea243eb",
-  "exams/junggae/merged/s5.json": "3ff9c961c49c0ef1e7ed7f40f894eb394cadc999cc89aa4a50abc0bc01f3a045",
+  "exams/junggae/merged/s0.json": "5b1bf4b6b3f2bf4bf247617b97fc2e9d4bbfd9c531b8d2fb16b335c445abb8ab",
+  "exams/junggae/merged/s1.json": "17c27c770392be37df45ab69368cdd91182d61977b49efbd52fe2e0a4a07cdbc",
+  "exams/junggae/merged/s2.json": "44ec12c6f8635cb7d968cc430db92a565382e38e19fd94d461ae497498f7ce52",
+  "exams/junggae/merged/s3.json": "b99e7427464a98d34e3e111aad1bdd708a455ce699976357f32217a0a83f6bd5",
+  "exams/junggae/merged/s4.json": "8f7f37e953d01e1028ebe7a4997be4a280afc36f560febc896beffff792cf706",
+  "exams/junggae/merged/s5.json": "bdf7f2a5edc9c6d98c3826523f0172a422c84315b9496ca5eda2e599188ff294",
   "audio_index": "123a6a787a09ac4b6c30f1ec8ab233bedbbc21af9c798b160d1d915a0c2c08e0",
   "catalog": "d047cdda5e0cf6843c51b3b6a4a288e1cda4d5436f2d877dae38277477ecccba"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 13816084,
+ "distBytes": 13815417,
  "distMB": 13.18
 }
