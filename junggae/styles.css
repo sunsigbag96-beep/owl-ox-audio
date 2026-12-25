@@ -196,7 +196,9 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
   text-overflow: ellipsis;
 }
 
-/* ─────────────────────────────── 하단 탭바 */
+/* ─────────────────────────────── 하단 탭바 — 시험별 다크 시그니처 바
+   2026-12-25 사용자 "홈 과목 오답노트 내학습 여기에 좀더 눈에 띄었으면 좋겠어" —
+   흰 바탕·옅은 크림 pill → 1호 딥 네이비 · 2호 딥 포레스트(--navy 계열) 바 + 활성 탭 골드 pill + 선명한 화이트 비활성 */
 .tabbar {
   position: fixed;
   left: 50%;
@@ -206,50 +208,51 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
   width: min(520px, calc(100% - 24px));
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 8px 8px;
+  gap: 4px;
+  padding: 7px 7px;
   border-radius: 26px;
-  background: rgba(255, 255, 255, .92);
-  -webkit-backdrop-filter: saturate(1.4) blur(18px);
-  backdrop-filter: saturate(1.4) blur(18px);
-  border: 1px solid rgba(20, 36, 62, .07);
-  box-shadow: 0 14px 36px rgba(20, 36, 62, .16);
+  background: linear-gradient(180deg, var(--navy-2) 0%, var(--navy) 100%);
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 30px rgba(15, 23, 42, .28), 0 2px 6px rgba(15, 23, 42, .18);
 }
 .tabbar.hidden { display: none; }
 .tab {
   border: 0;
   background: transparent;
-  border-radius: 18px;
+  border-radius: 19px;
   padding: 7px 4px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  color: var(--muted);
+  color: #DCE4F1;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -.01em;
   position: relative;
-  transition: color .15s ease, background .15s ease;
+  transition: color .15s ease, background .15s ease, transform .12s ease;
 }
-.tab svg { width: 22px; height: 22px; display: block; }
-.tab.on { color: var(--navy); background: linear-gradient(180deg, rgba(251, 242, 223, .9), rgba(251, 242, 223, .45)); }
+.tab svg { width: 22px; height: 22px; display: block; stroke-width: 2.05; }
+.tab:active { transform: scale(.96); }
+.tab.on { color: var(--navy); background: linear-gradient(180deg, var(--gold-2) 0%, var(--gold) 100%); box-shadow: 0 4px 12px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .45); }
 .tab.on::after {
   content: ""; position: absolute; top: 4px; width: 18px; height: 4px; border-radius: 999px; background: var(--gold);
   opacity: .0;
 }
 .tab .tabdot {
   position: absolute;
-  top: 6px;
-  right: calc(50% - 22px);
-  min-width: 16px;
-  height: 16px;
+  top: 3px;
+  right: calc(50% - 24px);
+  min-width: 17px;
+  height: 17px;
   border-radius: 999px;
-  background: var(--coral);
+  background: #E5484D;
   color: #fff;
   font-size: 10px;
   font-weight: 800;
-  line-height: 16px;
+  line-height: 17px;
   padding: 0 4px;
+  box-shadow: 0 0 0 2px var(--navy);
 }
 
 /* ─────────────────────────────── 공통 카드·뱃지 */
@@ -2513,3 +2516,60 @@ body[data-screen="study"][data-study-theme="emerald"] {
 @media (max-width: 360px) {
   .settings-screen .set-display-seg > button { font-size: 11.5px; padding: 8px 2px; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-25 🧹 밝은 테마(밝은 블루 · 밝은 그린) — 다크 쇼츠형과 '같은 깔끔한 학습 화면' 구조를 라이트 색감 그대로
+   · 헤더: [←] [시험 필] [과목 필] … [⚙️] + 아래 줄 '단원 · 차수 · 🔥 엑기스 / n / total' (긴 제목 잘림 없음)
+   · 본문: 흰 문제 카드 + 슬림 액션 바([▶ 문제 듣기] [📖 해설] [🎤 음성답하기]) + 상태 한 줄 + 진행 바
+   · 채점 후: 슬림 '해설 듣기' 1줄 바([핵심 해설] [▶ 여성 선희 · 1.0x 해설 듣기] [시간] [진행바])
+   · 여/남·배속·자동 낭독·문제 자동 넘김·해설 듣기 2토글·음성 답하기·출제 순서·학습 화면 테마는 ⚙️ 바텀시트 안에만
+   · 색감: 흰 카드 · #F7F8FA 파스텔 배경 · 사파이어 포인트 · 에메랄드 포인트 그대로 (기존 라이트 톤 유지)
+   ════════════════════════════════════════════════════════════ */
+
+/* ── 헤더(쇼츠형 필·서브라인) 라이트 톤 ── */
+.study-screen.theme-light .topbar.shorts-top { gap: 10px; padding-top: 10px; padding-bottom: 8px; margin-bottom: 4px; }
+.study-screen.theme-light .backbtn { width: 42px; height: 42px; border-radius: 50%; font-size: 19px; }
+.study-screen.theme-light .shorts-pills { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.study-screen.theme-light .sp-pill { font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 999px; white-space: nowrap; line-height: 1.1; }
+.study-screen.theme-light .sp-exam { background: var(--navy-soft); color: var(--navy-2); border: 1px solid rgba(20, 36, 62, .08); }
+.study-screen.theme-light .sp-subj { background: linear-gradient(135deg, var(--navy-3) 0%, var(--navy) 100%); color: #fff; box-shadow: 0 4px 10px rgba(20, 36, 62, .22); overflow: hidden; text-overflow: ellipsis; }
+.study-screen.theme-light .topbar-right { gap: 6px; }
+.study-screen.theme-light .gear-btn.study-gear { width: 40px; height: 40px; font-size: 18px; }
+.study-screen.theme-light .shorts-subline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 6px; min-height: 20px; }
+.study-screen.theme-light .shorts-subtxt { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.study-screen.theme-light .stepcount { font-size: 12.5px; font-weight: 800; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; background: transparent; border: 0; padding: 0; }
+.study-screen.theme-light .study-progress { margin: 2px 0 10px; }
+
+/* ── 채점 전 — 슬림 액션 바 (흰 카드 밖 · 투명 배경) ── */
+.study-screen.theme-light .audiobar.shorts-bar { background: transparent; border: 0; box-shadow: none; padding: 0 2px; }
+.study-screen.theme-light .shorts-bar .sb-main { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.study-screen.theme-light .shorts-bar .sb-spacer { display: none; }
+.study-screen.theme-light .shorts-bar .sb-play { height: 38px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; box-shadow: 0 6px 14px rgba(30, 78, 140, .24); }
+.study-screen.theme-light .shorts-bar .sb-explain { height: 38px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; background: #fff; box-shadow: var(--shadow-sm); }
+.study-screen.theme-light .shorts-bar .ab-btn.voice { height: 38px; padding: 0 10px; font-size: 11.5px; }
+.study-screen.theme-light .shorts-bar .ab-status { margin-top: 7px; font-size: 10.5px; color: var(--muted); min-height: 14px; gap: 6px; }
+.study-screen.theme-light .shorts-bar .ab-status .dot { width: 7px; height: 7px; }
+.study-screen.theme-light .shorts-bar #audstatus { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.study-screen.theme-light .shorts-bar #audtime { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.study-screen.theme-light .shorts-bar .sb-summary { flex: 0 0 auto; margin-left: auto; border: 0; background: var(--navy-soft); color: var(--navy-2); font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; line-height: 1.5; cursor: pointer; }
+.study-screen.theme-light .shorts-bar .ab-prog { height: 3px; margin-top: 6px; background: #E7ECF3; }
+
+/* ── 채점 후 — 슬림 '해설 듣기' 1줄 바 ── */
+.study-screen.theme-light .audiobar.compact.shorts-answered { padding: 4px 8px 3px; border-radius: 16px; }
+.study-screen.theme-light .shorts-answered .ab-mini { height: 27px; gap: 6px; }
+.study-screen.theme-light .shorts-answered .exp-pill { flex: 0 0 auto; display: inline-flex; align-items: center; font-size: 11px; font-weight: 900; color: var(--gold-ink); background: var(--gold-soft); border: 1px solid rgba(217, 164, 65, .38); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.study-screen.theme-light .shorts-answered .sh-explain-play { flex: 0 0 auto; min-height: 27px; padding: 0 11px; font-size: 11.5px; font-weight: 800; border-radius: 999px; }
+.study-screen.theme-light .shorts-answered .ab-mini-time { color: var(--muted); }
+.study-screen.theme-light .shorts-answered .ab-mini-status { justify-content: flex-end; color: var(--muted); }
+
+/* ── ⚙️ 바텀시트 — 라이트(흰 바탕)에서도 다크와 같은 전체 설정 줄 ── */
+.study-screen.theme-light .study-sheet .sh-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.study-screen.theme-light .study-sheet .sh-row:last-of-type { border-bottom: none; }
+.study-screen.theme-light .study-sheet .sh-row-col { flex-direction: column; align-items: stretch; gap: 8px; }
+.study-screen.theme-light .study-sheet .sh-label { min-width: 0; }
+.study-screen.theme-light .study-sheet .sh-label b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
+.study-screen.theme-light .study-sheet .sh-label span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.study-screen.theme-light .study-sheet .seg { flex: 0 0 auto; }
+.study-screen.theme-light .study-sheet .toggle { flex: 0 0 auto; }
+.study-screen.theme-light .study-sheet .sh-explain { width: 100%; flex: 0 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 6px; }
+.study-screen.theme-light .study-sheet .sh-explain .ex-toggle { min-height: 44px; padding: 6px 8px; font-size: 12px; border-radius: 12px; }
