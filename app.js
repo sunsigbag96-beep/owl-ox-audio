@@ -14,7 +14,7 @@
   var DEMO_SESSION_KEY = 'owl_demo_customer';
   var _demoActive = false;
   var _demoEntry = '';
-  var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '', essence: '' };
+  var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '', essence: '', order: '' };
 
   // ───────────────────────────────────────────────────── 신규 고객 체험 모드 (?demo=customer)
   // 실제 출시와 같은 완제품 동선(대문 → 무료 5문제 → 결제 → 전체 이용)을 그대로 체험하는 임시 모드.
@@ -196,6 +196,74 @@
     return flags.join(' · ');
   }
 
+  // ───────────────────────────────────────────────────── 출제 순서 (S.settings.orderMode · localStorage 저장)
+  //  · 'random'(기본): 소분류(단원)에 들어갈 때마다 그 단원 안 문항만 Fisher-Yates 로 새로 섞어 출제.
+  //                   과목 상세의 [바로 풀기 →](#/study/subject/{si})는 과목 전체 문항(단원 경계 포함)을 섞어 출제.
+  //  · 'seq': 단원 안 문항을 원래 순서(1번→끝)대로 · 과목은 단원 1→2→3… 순서 그대로 출제.
+  //  · 단원 순서 자체(1→2→3…)는 절대 섞지 않는다 — 단원을 완주하면 완료 화면의 [다음 단원: ○○○ →] 로 다음 소분류로.
+  //  · 세션을 이어 풀기(resume)할 때는 섞지 않고 저장해 둔 순서/위치를 그대로 유지한다(진도 안 꼬임).
+  function orderMode() { return (S.settings && S.settings.orderMode === 'seq') ? 'seq' : 'random'; }
+  function orderModeOptions() {
+    return [{ id: 'random', label: '랜덤' }, { id: 'seq', label: '순서대로' }];
+  }
+  function orderModeLabel(id) { return (id || orderMode()) === 'seq' ? '순서대로' : '랜덤'; }
+  // orderMode 'random' 일 때만 Fisher-Yates 셔플. 이미 패스(연속 정답 목표)한 문항은 뒤 그룹으로 —
+  //   미패스 문항을 앞에 섞고 패스 문항은 뒤에 섞어, 새로 들어갈 때마다 아직 안 외운 문제부터 만나게 한다.
+  function orderShuffle(entries) {
+    var list = (entries || []).slice();
+    if (orderMode() !== 'random') return list;
+    var goal = passStreakGoal();
+    var front = [], back = [];
+    list.forEach(function (e) {
+      var c = (S.progress && S.progress.counts && S.progress.counts[e.it.id]) || 0;
+      if (c >= goal) back.push(e); else front.push(e);
+    });
+    return shuffle(front).concat(shuffle(back));
+  }
+  // 이어 풀기(resume)용 — 랜덤 출제 세션의 문항 순서를 저장해 두어, 이어 풀 때 같은 순서·위치를 유지한다
+  function saveOrderState(s) {
+    if (!s || !s.queue || !s.queue.length) return;
+    if (s.mode !== 'unit' && s.mode !== 'subject' && s.mode !== 'resume') return;
+    try {
+      localStorage.setItem(LS.order, JSON.stringify({
+        si: s.si, ui: s.ui, mode: s.mode, order: orderMode(),
+        ids: s.queue.map(function (e) { return e.it.id; }), at: Date.now(),
+      }));
+    } catch (e) {}
+  }
+  function loadOrderState() {
+    var o = loadStore(LS.order, null);
+    return (o && Array.isArray(o.ids) && o.ids.length) ? o : null;
+  }
+  // 저장해 둔 세션 순서(ids)대로 entries 를 정렬한다 — 없는 문항은 뒤에 원래 순서대로 붙인다(유형·엑기스 필터 변경 대비)
+  function applyStoredOrder(entries, si, ui) {
+    var st = loadOrderState();
+    if (!st || Number(st.si) !== Number(si)) return entries;
+    if (st.ui != null && Number(st.ui) !== Number(ui)) return entries;
+    var byId = {}, out = [], seen = {};
+    entries.forEach(function (e) { byId[e.it.id] = e; });
+    st.ids.forEach(function (id) {
+      if (byId[id] && !seen[id]) { out.push(byId[id]); seen[id] = true; }
+    });
+    entries.forEach(function (e) { if (!seen[e.it.id]) out.push(e); });
+    return out;
+  }
+  // 단원 완주 뒤 — 원래 단원 순서(1→2→3…)에서 바로 아래(다음) 단원. 현재 유형·엑기스 설정으로 풀 문항이 없는 단원은 건너뛴다.
+  function nextUnitAfter(si, ui) {
+    var su = S.meta && S.meta.subjects && S.meta.subjects[si];
+    if (!su || !su.units) return null;
+    for (var i = ui + 1; i < su.units.length; i++) {
+      var u = su.units[i];
+      if (!u || visibleUnitTotal(si, u) <= 0) continue;
+      if (essenceOn() && S.essence && S.essence.ready) {
+        var en = essenceUnitCount(si, i);
+        if (en != null && en <= 0) continue;
+      }
+      return { si: si, ui: i, index: i, name: u.name, total: su.units.length };
+    }
+    return null;
+  }
+
   // ───────────────────────────────────────────────────── 문제 유형(OX·계산·단답) 필터 + 단답형 노출 정책
   // · 실제 주관식(단답형)이 출제되는 과목(su.allowShort === true)에서만 단답형을 보여 준다.
   //   시험별 정책은 config/exams/{examId}.json 의 exam.allowShort → 빌드 메타 subjects[].allowShort 로 들어오고,
@@ -375,6 +443,7 @@
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
       essenceMode: false,
       studyTheme: 'shorts',
+      orderMode: 'random',
       types: { ox: true, calc: true, short: true },
       wrongType: 'all', reviewType: 'all',
     };
@@ -2174,7 +2243,11 @@
 
   function prepareStudy(route, token) {
     var key = route.hash;
-    if (S.session && S.session.key === key && !S.session.finished && !S.session.typeEmpty) return Promise.resolve(S.session);
+    // 같은 화면의 세션이 살아 있으면 그대로 이어 간다 — 단원·과목·이어 풀기 세션은 완주(finished)한 뒤에도 유지해 완료 화면(viewFinish)을 보여 준다.
+    //   (완료 화면의 [다음 단원: ○○○ →]·[과목으로]·[홈으로] 버튼은 data-act="go" 가 S.session=null 후 이동 · 다시 들어오면 onHashChange 가 S.session 을 비워 새 세션)
+    //   · 오답·자투리 등 나머지 모드는 예전처럼 완주 뒤 다시 만들어진다(오답노트 유형 0건 안내 등).
+    if (S.session && S.session.key === key && !S.session.typeEmpty
+        && (!S.session.finished || S.session.mode === 'unit' || S.session.mode === 'subject' || S.session.mode === 'resume')) return Promise.resolve(S.session);
     var p = route.params;
     var mode = p.mode;
     var chain;
@@ -2191,7 +2264,16 @@
         if (!su || !u) throw new Error('단원을 찾을 수 없어요.');
         var allEntries = unitEntries(pay, si, ui);
         var ess = essenceOn();
-        var entries = ess ? filterEssenceEntries(allEntries) : allEntries;
+        var entries = ess ? filterEssenceEntries(allEntries) : allEntries.slice();
+        // 🔀 출제 순서 — 소분류(단원) 안 문항만 다룬다(단원 순서 1→2→3… 는 그대로).
+        //   · 단원 새로 들어가기(mode 'unit'): orderMode 'random' 이면 단원 안 문항만 Fisher-Yates 로 새로 섞는다(들어갈 때마다 새 순서).
+        //   · 이어 풀기(mode 'resume'): 섞지 않고 저장해 둔 세션 순서/위치 그대로 → 진도가 꼬이지 않는다.
+        //     (orderMode 'seq' 로 바꾸면 원래 순서로 돌아가고, 그 위치의 문항부터 이어 간다)
+        if (mode === 'resume') {
+          if (orderMode() === 'random' && startId) entries = applyStoredOrder(entries, si, ui);
+        } else {
+          entries = orderShuffle(entries);
+        }
         if (!entries.length && !allEntries.length && typeHiddenIn(unitCounts(si, su.units[ui]))) {
           // 현재 켜 둔 유형을 껴서 이 단원 문항이 0건 — 안내 + [모든 유형 켜기] 원클릭 복구
           return newSession({
@@ -2238,7 +2320,10 @@
             queue: [], total: allEntries2.length, essenceEmpty: true, essenceEmptySubject: true,
           });
         }
-        entries2 = shuffle(entries2);
+        // 🔀 출제 순서 — 과목 상세 [바로 풀기 →](#/study/subject/{si})
+        //   · orderMode 'random'(기본): 과목 전체 문항(단원 경계 포함)을 Fisher-Yates 로 섞어 출제
+        //   · orderMode 'seq': 단원 1→2→3… 원래 순서 그대로(과목 단원 목록 순서 · 단원 안 문항도 원래 순서)
+        entries2 = orderShuffle(entries2);
         // 이어 풀기 지점(같은 과목에서 마지막으로 풀던 문항)이 있으면 그 문항부터 이어서 — 없으면 1번부터
         var rotIdx = 0;
         var lastP = S.progress.last;
@@ -2381,7 +2466,7 @@
     return chain.then(function (sess) {
       if (token != null && token !== S.renderToken) return null;
       S.session = sess;
-      if (sess.queue.length) saveLastFromSession(sess);
+      if (sess.queue.length) { saveLastFromSession(sess); saveOrderState(sess); }
       return sess;
     });
   }
@@ -3815,6 +3900,22 @@
     else if (s.mode === 'wrong') { backHref = '#/wrong'; backLabel = '오답노트로'; }
     // 망각곡선 복습 — 한 유형만 골라 끝냈는데 오늘 복습 대기가 남아 있으면 이어서 할 수 있게 안내
     var revRemain = s.mode === 'review' ? rvCountsTotal(srsDueTypeCounts()) : 0;
+    // 🔀 소분류(단원) 완주 — 원래 단원 순서(1→2→3…)의 바로 아래 [다음 단원: ○○○ →] 를 크게 · 마지막 단원이면 과목 완료 안내
+    var unitNavHTML = '';
+    if (s && (s.mode === 'unit' || s.mode === 'resume') && s.si != null && s.ui != null && S.meta && S.meta.subjects && S.meta.subjects[s.si]) {
+      var fSu = S.meta.subjects[s.si];
+      var fNxt = nextUnitAfter(s.si, s.ui);
+      var fStep = '<div class="fnu-step">단원 ' + (s.ui + 1) + ' / ' + fSu.units.length + (s.title ? ' · ' + esc(s.title) : '') + '</div>';
+      if (fNxt) {
+        unitNavHTML = '<div class="finish-next-unit" id="finishNextUnit">' + fStep +
+          '<button type="button" class="btn navy wide fnu-btn" id="nextUnitBtn" data-act="go" data-href="#/study/unit/' + s.si + '/' + fNxt.ui + '">' +
+            '다음 단원: ' + esc(fNxt.name) + ' →</button>' +
+        '</div>';
+      } else {
+        unitNavHTML = '<div class="finish-subject-done" id="finishSubjectDone">' + fStep +
+          '<b>🎓 ' + esc(fSu.name) + ' 과목 완료!</b><span>마지막 단원까지 모두 마쳤어요.</span></div>';
+      }
+    }
     return '<div class="screen narrow study-screen">' +
       topbar({ title: s.title || '학습', sub: s.mode === 'review' ? '망각곡선 복습 완료' : '학습 완료' }) +
       '<section class="card finish">' +
@@ -3828,6 +3929,7 @@
         '</div>' +
         '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + rate + '%"></i></div><span class="pct">정답률 ' + rate + '%</span></div>' +
         '<div class="finish-actions">' +
+          unitNavHTML +
           (s.mode === 'review' && revRemain > 0 ? '<button type="button" class="btn gold wide" id="reviewContinueBtn" data-act="review-continue">남은 복습 ' + fmt(revRemain) + '문제 이어 하기 →</button>' : '') +
           (wc > 0 ? '<button type="button" class="btn coral wide" data-act="go" data-href="#/study/wrong">오답 ' + wc + '문제 다시 풀기</button>' : '') +
           '<button type="button" class="btn navy wide" data-act="go" data-href="' + backHref + '">' + backLabel + '</button>' +
@@ -3972,6 +4074,18 @@
     var themeSub = isStudyDarkTheme(theme) ? '탭 한 번으로 바꾸고 자동 저장해요' : ('지금은 ' + studyThemeLabel(curTheme) + ' 화면이에요');
     var themeRow = '<div class="sh-row sh-row-col sh-theme-row"><div class="sh-label"><b>학습 화면 테마</b><span>' + esc(themeSub) + '</span></div>' +
       '<div class="seg sh-seg sh-theme-seg" id="studyThemeSeg" role="group" aria-label="학습 화면 테마">' + themeBtns + '</div></div>';
+    // 🔀 출제 순서 — 랜덤(기본 · 새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제) ↔ 순서대로(원래 순서 1번→끝)
+    //   · 단원(소분류) 진입: 그 단원 안 문항만 섞는다 · 과목 상세 [바로 풀기 →]: 과목 전체 문항을 섞는다
+    //   · 단원 순서 자체(1→2→3…)는 절대 안 섞는다 — 단원 완주 후 [다음 단원: ○○○ →] 로 다음 소분류로
+    var curOrder = orderMode();
+    var orderBtns = orderModeOptions().map(function (o) {
+      var on = curOrder === o.id;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-order-mode" data-v="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
+    }).join('');
+    var orderRow = '<div class="sh-row sh-row-col sh-order-row"><div class="sh-label"><b>출제 순서</b><span>' +
+      (curOrder === 'seq' ? '단원 안 문항을 1번부터 차례대로 출제해요' : '새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제해요') +
+      '</span></div>' +
+      '<div class="seg sh-seg sh-order-seg" id="studyOrderSeg" role="group" aria-label="출제 순서">' + orderBtns + '</div></div>';
     if (isStudyDarkTheme(theme)) {
       var rateBtns = rateOptions().map(function (r) {
         return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
@@ -3990,9 +4104,10 @@
           '<div class="ex-toggles ab-explain-toggles sh-explain" id="abExplainMode" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div></div>' +
         '<div class="sh-row"><div class="sh-label"><b>음성 답하기</b><span>“참” / “거짓”으로 말로 답해요</span></div>' +
           '<button type="button" class="toggle sh-toggle' + (st.voice ? ' on' : '') + '" id="studyVoiceToggle" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div>' +
+        orderRow +
         themeRow;
     } else {
-      inner = themeRow +
+      inner = orderRow + themeRow +
           '<p class="sh-note">음성·학습 설정은 문제 화면 아래 오디오 바에서 바로 바꿀 수 있어요.</p>';
     }
     return '<div class="study-sheet-wrap' + (open ? ' open' : '') + '" id="studySheetWrap">' +
@@ -5799,6 +5914,23 @@
         render();
         break;
       }
+      case 'set-order-mode': {
+        // 🔀 출제 순서 — 랜덤(기본 · 새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제) ↔ 순서대로(원래 순서 1번→끝)
+        //   바꾸는 즉시 S.settings.orderMode 에 저장(localStorage 유지)하고, 진행 중인 단원·과목 세션은 새 순서로 다시 시작한다.
+        //   (단원 순서 자체 1→2→3… 는 바뀌지 않는다 — 단원 안 출제 순서만 바뀜)
+        var omNext = el.getAttribute('data-v') === 'seq' ? 'seq' : 'random';
+        if (orderMode() === omNext) break;
+        S.settings.orderMode = omNext;
+        saveSettings();
+        if (S.route.name === 'study' && S.session && (S.session.mode === 'unit' || S.session.mode === 'resume' || S.session.mode === 'subject')) {
+          stopAudio(); stopVoice(); resetExplainState();
+          S.playingKind = null; S.voiceMsg = '';
+          S.session = null;   // 다음 render → prepareStudy 가 새 orderMode 로 세션을 다시 만든다
+        }
+        toast(omNext === 'seq' ? '출제 순서: 순서대로 — 1번 문항부터 차례대로 출제해요.' : '출제 순서: 랜덤 — 새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제해요.');
+        render();
+        break;
+      }
       case 'open-subject-settings': S.subjectSheetOpen = true; render(); break;
       case 'close-subject-settings':
         if (S.subjectSheetOpen) { S.subjectSheetOpen = false; render(); }
@@ -6166,6 +6298,7 @@
         S.feedback = []; saveFeedback();
         S.trial = defaultTrial(); saveTrial();
         S.srs = defaultSrs(); saveSrs();
+        try { localStorage.removeItem(LS.order); } catch (e) {}
         S.session = null; S.listen = null; S.checkout = null;
         S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '' };
         S.fbUi = { stars: 0, cat: '', text: '', submitted: false };
@@ -6326,6 +6459,7 @@
       LS.srs = pfx + ex + '_srs';
       LS.welcome = pfx + ex + '_welcome_seen';
       LS.essence = pfx + ex + '_essence';
+      LS.order = pfx + ex + '_order';
       document.title = S.meta.appTitle || document.title;
       document.body.dataset.exam = ex;
       document.body.classList.add('owl-protected');
@@ -6358,6 +6492,7 @@
       if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
       if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
       if (!studyThemeOption(S.settings.studyTheme)) S.settings.studyTheme = 'shorts';
+      if (S.settings.orderMode !== 'seq' && S.settings.orderMode !== 'random') S.settings.orderMode = 'random';
       if (!S.settings.types || typeof S.settings.types !== 'object' || Array.isArray(S.settings.types)) S.settings.types = { ox: true, calc: true, short: true };
       TYPE_KEYS.forEach(function (k) { if (typeof S.settings.types[k] !== 'boolean') S.settings.types[k] = true; });
       (function () {
@@ -6406,7 +6541,7 @@
   // 검증·결제 연동용 훅 (읽기 전용 상태 노출 + 유료화 플러그인 제어)
   window.__OWL = {
     route: function () { return S.route; },
-    state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome } }; },
+    state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome, order: LS.order } }; },
     welcome: function () { return { seen: welcomeSeen(), key: LS.welcome, route: S.route.name }; },
     demo: function () { return { active: demoMode(), entry: _demoEntry, sessionKey: DEMO_SESSION_KEY, prefix: DEMO_LS_PREFIX, bar: !!document.getElementById('demoBar'), keys: { progress: LS.progress, settings: LS.settings, auth: LS.auth, trial: LS.trial, welcome: LS.welcome } }; },
     demoReset: function () { resetDemoState(); return true; },
@@ -6432,6 +6567,9 @@
     parseVoice: function (s) { return parseVoice(s); },
     studyTheme: function () { return studyTheme(); },
     studyThemes: function () { return studyThemeOptions(); },
+    orderMode: function () { return orderMode(); },
+    orderState: function () { return loadOrderState(); },
+    nextUnitAfter: function (si, ui) { return nextUnitAfter(si, ui); },
     setStudyTheme: function (v) { if (studyThemeOption(v)) S.settings.studyTheme = v; saveSettings(); render(); return studyTheme(); },
     studySheetOpen: function () { return !!S.studySheetOpen; },
     neighbors: function () { return S.neighbors; },

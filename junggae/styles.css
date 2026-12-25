@@ -2473,3 +2473,24 @@ body[data-screen="study"][data-study-theme="emerald"] {
 .study-screen.theme-emerald .study-sheet .toggle { background: rgba(255, 255, 255, .30); }
 .study-screen.theme-emerald .study-sheet .sh-label span { color: #c4e6d8; }
 .study-screen.theme-emerald .qcard, .study-screen.theme-emerald .study-hero { color: #fff; }
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-25 🔀 출제 순서 — ⚙️ 시트 '출제 순서' 2단 칩(랜덤 기본 / 순서대로) 1줄 수납
+   + 단원 완주 완료 화면 [다음 단원: ○○○ →] 큰 버튼 · 마지막 단원 과목 완료 안내
+   ════════════════════════════════════════════════════════════ */
+.study-sheet .sh-order-row { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.study-sheet .sh-order-row .sh-label b { display: block; font-size: 14px; font-weight: 800; }
+.study-sheet .sh-order-row .sh-label span { display: block; font-size: 11.5px; margin-top: 2px; color: var(--muted); }
+.study-sheet .sh-order-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 12px; }
+.study-sheet .sh-order-seg > button { padding: 8px 4px; font-size: 12.5px; font-weight: 800; white-space: nowrap; min-width: 0; border-radius: 10px; }
+.study-screen.theme-dark .study-sheet .sh-order-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.study-screen.theme-dark .study-sheet .sh-order-seg > button { padding: 8px 4px; min-height: 34px; border-radius: 8px; }
+.study-screen.theme-dark .study-sheet .sh-order-row .sh-label span { color: var(--sk-muted, #94a3b8); }
+
+.finish-next-unit { display: grid; gap: 6px; margin-bottom: 4px; }
+.finish-next-unit .fnu-step { font-size: 12px; font-weight: 800; color: var(--muted); }
+.finish-actions .fnu-btn { min-height: 58px; font-size: 16.5px; font-weight: 900; letter-spacing: -.01em; padding: 12px 14px; border-radius: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 20px rgba(20, 36, 62, .24); }
+.finish-subject-done { display: grid; gap: 4px; justify-items: center; padding: 13px 12px 11px; border-radius: 16px; background: linear-gradient(135deg, #eefbf4 0%, #e3f6ec 100%); border: 1px solid rgba(15, 155, 126, .26); }
+.finish-subject-done .fnu-step { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.finish-subject-done b { font-size: 16.5px; font-weight: 900; color: var(--navy); }
+.finish-subject-done span { font-size: 12.5px; font-weight: 700; color: var(--muted); }

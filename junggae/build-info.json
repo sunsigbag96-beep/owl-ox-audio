@@ -2,9 +2,9 @@
  "examId": "junggae",
  "order": 2,
  "name": "공인중개사",
- "builtAt": "2026-12-25T12:02:50+09:00",
- "buildHash": "06055230",
- "cacheName": "owl-frame-junggae-06055230",
+ "builtAt": "2026-12-25T12:35:07+09:00",
+ "buildHash": "bc8e2f1c",
+ "cacheName": "owl-frame-junggae-bc8e2f1c",
  "total": 6973,
  "counts": {
   "ox": 6376,
@@ -90,6 +90,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 13833605,
- "distMB": 13.19
+ "distBytes": 13846105,
+ "distMB": 13.2
 }
