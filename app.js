@@ -1372,9 +1372,9 @@
   var AUTO_NEXT_DELAY = 1600;
   var AUTO_NEXT_SKIP_DELAY = 1000;
   var AUTO_REPEAT_SKIP_DELAY = 1200;
-  // 해설 듣기 — 데이터 모델(S.settings.explainReadMode)은 3단 그대로: always(모든 해설 듣기·기본) · wrong(틀린 문제만) · skip(모든 해설 끄기)
-  // 화면에는 직관적인 ON/OFF 토글 2개로 보여준다 — ① 모든 해설 듣기 ↔ 모든 해설 끄기 ② 틀린 문제만 해설 듣기 ON ↔ OFF
-  var EXPLAIN_MODE_LABEL = { always: '모든 해설 듣기', wrong: '틀린 문제만 해설 듣기 ON', skip: '모든 해설 끄기' };
+  // 해설 듣기 — 데이터 모델(S.settings.explainReadMode)은 3단 그대로: always(전체 해설·기본) · wrong(틀린 것만) · skip(해설 끄기)
+  // 화면에는 3단 라디오 칩 하나로 보여준다 — [전체 해설] [틀린 것만] [끄기] · 켜짐(선택)=골드, 꺼짐=차분한 회청색(색으로만 구분 · ON/OFF 글자 없음)
+  var EXPLAIN_MODE_LABEL = { always: '전체 해설', wrong: '틀린 것만', skip: '해설 끄기' };
   function explainReadMode() {
     var m = S.settings && S.settings.explainReadMode;
     return (m === 'wrong' || m === 'skip') ? m : 'always';
@@ -1387,27 +1387,35 @@
       mode: m,
       all: {
         on: allOn,
-        label: m === 'skip' ? '모든 해설 끄기' : '모든 해설 듣기',
+        label: '전체 해설',
         next: allOn ? 'skip' : 'always',
-        title: m === 'always' ? '모든 해설 듣기 ON — 누르면 모든 해설을 꺼요(해설 음성을 자동으로 재생하지 않아요)'
-          : m === 'skip' ? '모든 해설 꺼짐 — 누르면 모든 문제의 해설을 자동으로 들어요'
-          : '틀린 문제만 듣는 중 — 누르면 모든 문제의 해설을 자동으로 들어요'
+        title: '전체 해설 — 모든 문제의 해설 음성을 자동으로 들려줘요'
       },
       wrong: {
         on: wrongOn,
-        label: wrongOn ? '틀린 문제만 해설 듣기 ON' : '틀린 문제만 해설 듣기 OFF',
+        label: '틀린 것만',
         next: wrongOn ? 'always' : 'wrong',
-        title: wrongOn ? '틀린 문제만 해설 듣기 ON — 누르면 모든 문제의 해설을 들어요'
-          : '틀린 문제만 해설 듣기 OFF — 누르면 맞힌 문제는 건너뛰고 틀린 문제만 해설을 들어요'
+        title: '틀린 것만 — 맞힌 문제는 건너뛰고 틀린 문제의 해설만 들려줘요'
+      },
+      skip: {
+        on: m === 'skip',
+        label: '끄기',
+        title: '해설 끄기 — 해설 음성을 자동으로 재생하지 않아요(화면 해설 카드는 그대로 보여요)'
       }
     };
   }
-  // 토글 버튼 2개 HTML — prefix '' = 문제 화면 오디오 바(#btnAllExplain · #btnWrongExplain), 'set' = 설정 행(#setBtnAllExplain · #setBtnWrongExplain)
+  // 3단 라디오 칩 HTML — prefix '' = 학습 ⚙️ 시트(#btnAllExplain · #btnWrongExplain · #btnSkipExplain), 'set' = 설정 행(#setBtn…) · data-act="set-explain-mode" data-v="always|wrong|skip"
   function explainToggleHTML(prefix) {
     var t = explainToggleInfo(explainReadMode());
     var idPre = prefix ? (prefix + 'Btn') : 'btn';
-    return '<button type="button" class="ex-toggle ex-all' + (t.all.on ? ' on' : '') + (t.mode === 'wrong' ? ' neutral' : '') + '" id="' + idPre + 'AllExplain" data-act="toggle-all-explain" aria-pressed="' + (t.all.on ? 'true' : 'false') + '" title="' + esc(t.all.title) + '">' + esc(t.all.label) + '</button>' +
-      '<button type="button" class="ex-toggle ex-wrong' + (t.wrong.on ? ' on' : '') + '" id="' + idPre + 'WrongExplain" data-act="toggle-wrong-explain" aria-pressed="' + (t.wrong.on ? 'true' : 'false') + '" title="' + esc(t.wrong.title) + '">' + esc(t.wrong.label) + '</button>';
+    var opts = [
+      { m: 'always', cls: 'ex-all', id: 'All', o: t.all },
+      { m: 'wrong', cls: 'ex-wrong', id: 'Wrong', o: t.wrong },
+      { m: 'skip', cls: 'ex-skip', id: 'Skip', o: t.skip }
+    ];
+    return opts.map(function (x) {
+      return '<button type="button" class="ex-toggle ' + x.cls + (x.o.on ? ' on' : '') + '" id="' + idPre + x.id + 'Explain" data-act="set-explain-mode" data-v="' + x.m + '" aria-pressed="' + (x.o.on ? 'true' : 'false') + '" title="' + esc(x.o.title) + '">' + esc(x.o.label) + '</button>';
+    }).join('');
   }
   // 해설 듣기 모드 전환 — 즉시 저장 + 짧은 토스트 + 해설 재생 중 '끄기'로 바꾸면 즉시 정지
   function applyExplainMode(em) {
@@ -1685,7 +1693,7 @@
     if (!srAvailable()) return '🎤 이 브라우저는 음성 인식을 지원하지 않아요 — O / X 버튼으로 답해 주세요';
     if (!S.settings.voice) return '🎤 음성답하기가 꺼져 있어요 — 버튼을 한 번 누르면 바로 켜져요';
     if (V.gestureNeeded) return '🎤 한 번 누르면 마이크 권한을 묻는 창이 떠요 — “허용”을 누르면 그다음부터는 자동으로 들어요';
-    return '🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”·“오”·“엑스”)';
+    return '🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)';
   }
   function voiceErrText(err) {
     if (err === 'service-not-allowed') return '이 브라우저에서는 음성 인식 서비스를 쓸 수 없어요 — O / X 버튼으로 답해 주세요.';
@@ -2676,7 +2684,7 @@
     afterAnswer(s);
   }
   // 정답 공개 직후 — autoRead ON 이면 해설(e)을 자동 재생하고, 해설이 끝나면(자동 다음 ON) 다음 문제로 자동 이동
-  // explainReadMode 가 'wrong'(틀린 문제만 해설 듣기 ON)이면 맞혔을 때, 'skip'(모든 해설 끄기)이면 맞든 틀리든 해설 음성을 건너뛴다.
+  // explainReadMode 가 'wrong'(틀린 것만)이면 맞혔을 때, 'skip'(해설 끄기)이면 맞든 틀리든 해설 음성을 건너뛴다.
   function afterAnswer(s) {
     if (!s || !s.answered || S.session !== s || !s.queue.length) { render(); return; }
     var it = s.queue[0].it;
@@ -3461,7 +3469,7 @@
           '<div class="study-sheet-head"><h3>⚙️ 학습 범위 · 유형 설정</h3><button type="button" class="study-sheet-close" id="subjectSheetClose" data-act="close-subject-settings" aria-label="설정 닫기">✕</button></div>' +
           essenceToggleHTML(true) +
           typeFilterHTML(si) +
-          (hasAudio ? '<div class="subj-sheet-extra"><button type="button" class="btn line wide" data-act="listen-subject" data-si="' + si + '">🎧 귀로 듣기</button></div>' : '') +
+          (hasAudio ? '<div class="subj-sheet-extra"><button type="button" class="btn wide listen-ear" data-act="listen-subject" data-si="' + si + '" title="이 과목의 O/X 문제를 음성으로 들으며 답해요">🎧 귀로 듣기</button></div>' : '') +
           '<p class="sh-note">바꾸는 즉시 이 과목의 문항 수와 [바로 풀기] 범위에 반영돼요.</p>' +
         '</div>' +
       '</div>';
@@ -4349,7 +4357,7 @@
         '<button type="button" class="toggle sh-toggle' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" role="switch" aria-checked="' + (st.autoRead ? 'true' : 'false') + '" aria-label="자동 낭독"></button></div>' +
       '<div class="sh-row"><div class="sh-label"><b>문제 자동 넘김</b><span>해설 끝나면 다음 문제 (끄면 반복 재생)</span></div>' +
         '<button type="button" class="toggle sh-toggle' + (st.autoNext ? ' on' : '') + '" id="autoNextChip" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="문제 자동 넘김"></button></div>' +
-      '<div class="sh-row sh-row-col"><div class="sh-label"><b>해설 듣기</b><span>모든 해설 vs 틀린 문제만</span></div>' +
+      '<div class="sh-row sh-row-col"><div class="sh-label"><b>해설 듣기</b><span>전체 해설 · 틀린 것만 · 끄기 중 하나</span></div>' +
         '<div class="ex-toggles ab-explain-toggles sh-explain" id="abExplainMode" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div></div>' +
       '<div class="sh-row"><div class="sh-label"><b>음성 답하기</b><span>“참” / “거짓”으로 말로 답해요</span></div>' +
         '<button type="button" class="toggle sh-toggle' + (st.voice ? ' on' : '') + '" id="studyVoiceToggle" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div>' +
@@ -4558,7 +4566,7 @@
     if (L.phase === 'wait') {
       return {
         cls: 'live',
-        text: (srAvailable() && S.settings.voice && !V.gestureNeeded) ? '🎤 듣는 중… “오” 또는 “엑스”라고 말해 주세요'
+        text: (srAvailable() && S.settings.voice && !V.gestureNeeded) ? '🎤 듣는 중… “참” 또는 “거짓”이라고 말해 주세요'
           : (srAvailable() && S.settings.voice && V.gestureNeeded ? '🎤 [음성답하기]를 한 번 누르면 바로 들어요'
           : '문제를 다 들었어요 — 아래 O / X 버튼을 눌러 주세요')
       };
@@ -4630,7 +4638,7 @@
           '<div class="seg dark small" aria-label="목소리"><button type="button" class="' + (S.settings.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (S.settings.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div>' +
           '<div class="seg dark small" aria-label="배속">' + rateBtns + '</div>' +
         '</div>' +
-        '<div class="lc-note">아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? '맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.' : '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.') + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “오”·“맞다”·“참” · “엑스”·“거짓”·“틀리다”</div>' +
+        '<div class="lc-note">아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? '맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.' : '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.') + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)</div>' +
       '</footer>' +
     '</div>';
   }
@@ -4818,7 +4826,7 @@
           '<div class="set-control"><div class="seg">' + segRate() + '</div></div></div>' +
         '<div class="set-row"><div class="set-label"><b>하루 목표 문항 수</b><span>홈의 오늘 목표 링에 반영돼요</span></div>' +
           '<div class="set-control"><div class="seg">' + segGoal() + '</div></div></div>' +
-        '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “오 / 엑스”로 답해요</span></div>' +
+        '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “참 / 거짓”으로 답해요</span></div>' +
           '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
         '<div class="set-row" style="padding:0"><button type="button" class="set-link" data-act="go" data-href="#/guide">학습 안내 · 법령 기준 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
       '</section>' +
@@ -5279,7 +5287,7 @@
         '<li>앱은 회원가입 없이 비회원으로 이용할 수 있으며, 이름·전화번호·주소·위치·연락처·광고 식별자 등 이용자를 직접 식별하는 정보를 수집하지 않습니다.</li>' +
         '<li><b>학습 기록·설정(기기 내 저장)</b> — 문항별 맞힌 횟수·패스 여부, 오답노트, 과목·단원별 진행 상태, 목소리·배속·자동 듣기·음성 답하기 등 설정. 이용자 기기 내부 저장소(localStorage)에만 저장합니다.</li>' +
         '<li><b>회원가입 정보(선택)</b> — 이메일 주소, 비밀번호. 현재는 서버 인증을 연결하기 전 데모 상태이며, 입력값을 서버로 전송하지 않고 로그인 상태만 이 기기에 저장합니다. 서버 인증을 연결할 때는 비밀번호를 암호화해 보관하고 수집 항목·보관 기간을 이 방침에 반영합니다.</li>' +
-        '<li><b>마이크 음성(선택)</b> — 음성 답하기 기능을 켜고 말한 "오/엑스" 등 답변 음성. 운영자는 저장하지 않으며, 기기 운영체제·브라우저의 음성 인식 기능에서 일시 처리합니다.</li>' +
+        '<li><b>마이크 음성(선택)</b> — 음성 답하기 기능을 켜고 말한 "참/거짓" 등 답변 음성. 운영자는 저장하지 않으며, 기기 운영체제·브라우저의 음성 인식 기능에서 일시 처리합니다.</li>' +
         '<li><b>구매·이용권 정보(유료 이용 시)</b> — 스토어 구매 영수증(구매 토큰·주문 번호), 이용권 종류·구매·만료일. 이용권 확인 목적으로만 사용합니다.</li>' +
         '<li><b>접속 기록(자동 생성)</b> — IP 주소, 기기·브라우저 정보, 접속 시각. 앱 파일·음성 파일을 내려받을 때 정적 파일 호스팅 사업자의 서버 로그에 기록될 수 있습니다.</li>' +
         '<li><b>앱 평가·질문 기록</b> — 이용자가 남긴 별점·카테고리·한 줄 의견과 질문은 이 기기에만 저장됩니다.</li></ul>' +
@@ -5484,9 +5492,9 @@
         '<div class="set-control"><button type="button" class="toggle ' + (st.autoRead ? 'on' : '') + '" data-act="toggle-autoread" role="switch" aria-checked="' + (st.autoRead ? 'true' : 'false') + '" aria-label="자동 낭독"></button></div></div>' +
       '<div class="set-row" id="setAutoNextRow"><div class="set-label"><b>자동 넘김 / 반복 재생</b><span>' + (st.autoNext ? '⏭ 문제 자동 넘김 — 해설이 끝나면 1.6초 뒤 다음 문제로 넘어가요' : '🔁 문제 반복 재생 — 해설이 끝나면 다음 문제로 넘어가지 않고 이 문제를 계속 반복해서 읽어 드려요') + '</span></div>' +
         '<div class="set-control"><button type="button" class="toggle ' + (st.autoNext ? 'on' : '') + '" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="문제 자동 넘김 / 문제 반복 재생"></button></div></div>' +
-      '<div class="set-row" id="setExplainModeRow"><div class="set-label"><b>해설 듣기</b><span>버튼을 눌러 모든 해설을 듣거나 끄고, 틀린 문제만 해설 듣기를 켜고 꺼요 · 화면 해설 카드는 그대로 보여요</span></div>' +
+      '<div class="set-row" id="setExplainModeRow"><div class="set-label"><b>해설 듣기</b><span>전체 해설 · 틀린 것만 · 끄기 중 하나를 골라요 · 화면 해설 카드는 그대로 보여요</span></div>' +
         '<div class="set-control"><div class="ex-toggles set-explain-toggles" id="setExplainSeg" role="group" aria-label="해설 듣기">' + explainToggleHTML('set') + '</div></div></div>' +
-      '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “오 / 엑스”로 답해요</span></div>' +
+      '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “참 / 거짓”으로 답해요</span></div>' +
         '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
       '<div class="set-row goal-row"><div class="set-label"><b>하루 목표 문제 수</b><span>' + goalMin() + '~' + goalMax() + '문제 · 홈의 오늘 목표 링에 반영돼요</span></div>' +
         '<div class="set-control"><div class="seg goal-seg">' + segGoal() + '</div></div>' +

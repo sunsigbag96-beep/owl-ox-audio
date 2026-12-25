@@ -3022,3 +3022,60 @@ body[data-exam="junggae"] .study-screen.theme-emerald .ex-kw.kw-neg { color: #ff
 .study-screen.theme-dark .master-status-line.done { background: #073B28; color: #B9F7D9; border-color: rgba(52, 211, 153, .60); }
 .study-screen.theme-dark .actbar .hintbtn.unsurebtn { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .34); color: #F1F5F9; }
 .study-screen.theme-dark.answered .master-status-line { order: 7; }
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-25 🎨 ON/OFF 색 구분 강화(사용자 Chrome 캡처 2장 지적) — 켜짐(선택)=선명한 골드 #f5b841 + 진한 남색 글자 #13203b / 꺼짐=차분한 회청색(점선 테두리 · 낮은 채도)
+   · 설정 탭·학습 ⚙️ 시트 '해설 듣기' = 3단 라디오 칩 [전체 해설] [틀린 것만] [끄기] (1줄 균등 3열 · ON/OFF 글자 없음)
+   · 과목 상세 ⚙️ 시트 '문제 유형' 칩(O/X · 계산 · 단답) · '🎧 귀로 듣기' 버튼
+   · 6테마(1호 딥 네이비·로열 블루·밝은 블루 · 2호 딥 포레스트·에메랄드·밝은 그린) WCAG 명도 대비 ≥ 4.5 실측
+   ════════════════════════════════════════════════════════════ */
+
+/* 1) 해설 듣기 3단 라디오 칩 — 균등 3열 1줄 수납 */
+.ex-toggles,
+#setExplainModeRow .ex-toggles,
+.ex-toggles.ab-explain-toggles,
+.study-screen.theme-dark .study-sheet .sh-explain,
+.study-screen.theme-light .study-sheet .sh-explain { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ex-toggle { background: #E9EEF6; border: 1.5px dashed rgba(23, 42, 74, .36); color: #3F5374; box-shadow: none; font-weight: 800; }
+.ex-toggle.on { background: linear-gradient(135deg, #F9C95B 0%, #F5B841 55%, #EEAB2E 100%); border: 1.5px solid #A56F0A; color: #13203B; font-weight: 900; box-shadow: 0 3px 10px rgba(120, 82, 8, .28), inset 0 1px 0 rgba(255, 255, 255, .50); }
+.ex-toggle.on:hover { filter: brightness(1.04); }
+.ex-toggle.neutral { background: #E9EEF6; color: #3F5374; border-color: rgba(23, 42, 74, .36); }
+/* 다크(앱 테마 · 학습 ⚙️ 시트) — 꺼짐은 깊은 반투명 회청색 + 점선 테두리 · 켜짐은 같은 골드 */
+body.app-theme-dark .ex-toggle,
+body.app-theme-dark .ex-toggle.neutral,
+.study-screen.theme-dark .study-sheet .ex-toggle,
+.study-screen.theme-dark .study-sheet .ex-toggle.neutral,
+.study-screen.theme-royal .study-sheet .ex-toggle,
+.study-screen.theme-emerald .study-sheet .ex-toggle { background: rgba(6, 14, 30, .44); border: 1.5px dashed rgba(255, 255, 255, .38); color: #DDE8FA; box-shadow: none; }
+body.app-theme-dark .ex-toggle.on,
+body.app-theme-dark .ex-toggle.neutral.on,
+.study-screen.theme-dark .study-sheet .ex-toggle.on { background: linear-gradient(135deg, #F9C95B 0%, #F5B841 55%, #EEAB2E 100%); border: 1.5px solid #A56F0A; color: #13203B; font-weight: 900; box-shadow: 0 3px 10px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .50); }
+
+/* 2) 문제 유형 선택 칩 — 켜짐(선택)=골드 채움 + 진한 남색 체크 · 꺼짐=배경에 가까운 어두운 반투명 + 점선 테두리 */
+.type-chip { background: #E9EEF6; border: 1.5px dashed rgba(23, 42, 74, .36); color: #3F5374; }
+.type-chip.on,
+.type-chip.on[data-v="ox"],
+.type-chip.on[data-v="calc"],
+.type-chip.on[data-v="short"] { background: linear-gradient(135deg, #F9C95B 0%, #F5B841 55%, #EEAB2E 100%); border: 1.5px solid #A56F0A; color: #13203B; font-weight: 900; box-shadow: 0 4px 12px rgba(120, 82, 8, .28), inset 0 1px 0 rgba(255, 255, 255, .50); }
+.type-chip.on .tc-check { background: #13203B; border-color: #13203B; color: #F9C95B; }
+.type-chip.on .tc-count { opacity: 1; }
+.type-chip:not(.on) .tc-check { border-style: dashed; }
+body.app-theme-dark .type-chip,
+body.app-theme-dark .type-chip:not(.on) { background: rgba(6, 14, 30, .44); border: 1.5px dashed rgba(255, 255, 255, .38); color: #DDE8FA; }
+body.app-theme-dark .type-chip.on,
+body.app-theme-dark .type-chip.on[data-v="ox"],
+body.app-theme-dark .type-chip.on[data-v="calc"],
+body.app-theme-dark .type-chip.on[data-v="short"] { background: linear-gradient(135deg, #F9C95B 0%, #F5B841 55%, #EEAB2E 100%); border: 1.5px solid #A56F0A; color: #13203B; box-shadow: 0 4px 12px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .50); }
+body.app-theme-dark .type-chip.on .tc-check { background: #13203B; border-color: #13203B; color: #F9C95B; }
+
+/* 3) 🎧 귀로 듣기 — 시트 배경과 확실히 구분되는 골드 버튼(켜짐) · 쓸 수 없을 때는 차분한 점선 아웃라인 */
+.subj-sheet-extra .btn.listen-ear { width: 100%; background: linear-gradient(135deg, #F9C95B 0%, #F5B841 55%, #EEAB2E 100%); border: 1.5px solid #A56F0A; color: #13203B; font-weight: 900; box-shadow: 0 6px 16px rgba(120, 82, 8, .30), inset 0 1px 0 rgba(255, 255, 255, .50); }
+.subj-sheet-extra .btn.listen-ear:hover { filter: brightness(1.04); }
+.subj-sheet-extra .btn.listen-ear.off,
+.subj-sheet-extra .btn.listen-ear[disabled],
+.subj-sheet-extra .btn.listen-ear[aria-disabled="true"] { background: transparent; border: 1.5px dashed var(--line-2); color: var(--muted); box-shadow: none; }
+
+/* 4) 🎯 마스터 보강 칩 잘림 수정 — 긴 개념명도 100% 보이게 줄바꿈 허용(칩 너비는 [이 개념 나중에] 버튼 자리를 뺀 만큼 · 말줄임 없음) */
+.master-followup-bar { flex-wrap: wrap; row-gap: 5px; }
+.master-followup-chip { flex: 1 1 0; max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; border-radius: 14px; }
+.master-later-btn { margin-left: auto; }
