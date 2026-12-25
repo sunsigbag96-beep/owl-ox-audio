@@ -2961,3 +2961,38 @@ body.app-theme-dark .goal-preview { background: rgba(246, 196, 83, .16); color: 
 .study-screen.theme-dark .q-tag { color: #fecaca; background: rgba(239, 68, 68, .22); border-color: rgba(248, 113, 113, .4); }
 .study-screen.theme-dark .nb-count { background: rgba(255, 255, 255, .14); color: var(--sk-text); }
 .study-screen.theme-dark .nb-swipe { color: var(--sk-gold); }
+
+/* ════════════════ ✨ 해설 핵심·차이 키워드 3색 자동 하이라이트 (2026-12-25) ════════════════
+   · 골드(mark.num-hi · kw-num) = 기간·숫자·비율·기준어(현행·개정·신설)
+   · 민트(kw-pos) = 긍정·인정·성립·유효·가능·추인·해지·O   /   코랄(kw-neg) = 무효·불가·취소·금지·거절·X·~않
+   · 색 원칙 — '배경에 묻히는 같은 계열색' 금지:
+     라이트(밝은 블루·밝은 그린)       골드 #8a4b00 + #fef3c7 · 포지 #065f46 + #d1fae5 · 네거 #9f1239 + #ffe4e6
+     다크 딥 네이비 / 딥 포레스트(어두운 배경) 골드 #ffe066 + rgba(255,212,102,.16) · 포지 #7ef9d4 + rgba(16,185,129,.22) · 네거 #ffb4bf + rgba(244,63,94,.24)
+     로열 블루 / 에메랄드(밝은 배경)    밝은 tint 칩은 배경에 묻힘 → 짙은 대비 칩으로 교체(대비 4.5 이상 실측)
+     2호(공인중개사) 다크               초록 배경 위 초록 글자 금지 → 긍정은 스카이블루-화이트 #e0f2fe + 짙은 하늘칩 */
+.ex-kw { font-weight: 800; padding: 0 3px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+mark.num-hi { background: #fef3c7; color: #8a4b00; font-weight: 800; padding: 0 3px; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ex-kw.kw-num { color: #8a4b00; background: #fef3c7; }
+.ex-kw.kw-pos { color: #065f46; background: #d1fae5; }
+.ex-kw.kw-neg { color: #9f1239; background: #ffe4e6; }
+
+/* 다크 — 딥 네이비(1호 기본)·딥 포레스트(2호 기본): 어두운 배경이라 밝은 tint 칩이 또렷하다 */
+.study-screen.theme-dark .ex-kw.kw-num { color: #ffe066; background: rgba(255, 212, 102, .16); }
+.study-screen.theme-dark .ex-kw.kw-pos { color: #7ef9d4; background: rgba(16, 185, 129, .22); }
+.study-screen.theme-dark .ex-kw.kw-neg { color: #ffb4bf; background: rgba(244, 63, 94, .24); }
+.study-screen.theme-dark mark.num-hi { background: rgba(255, 212, 102, .16); color: #ffe066; font-weight: 900; padding: 0 3px; border-radius: 5px; }
+
+/* 2호 공인중개사 다크(딥 포레스트·에메랄드) — 초록 배경 위 민트/초록 금지 → 긍정은 스카이블루-화이트 + 짙은 하늘칩 */
+body[data-exam="junggae"] .study-screen.theme-dark .ex-kw.kw-pos { color: #e0f2fe; background: rgba(1, 64, 98, .62); }
+
+/* 로열 블루(1호 · 밝은 파랑 배경) — 밝은 tint 칩은 묻힘 → 짙은 대비 칩 */
+.study-screen.theme-royal .ex-kw.kw-num,
+.study-screen.theme-royal mark.num-hi { color: #ffe066; background: rgba(24, 15, 0, .52); }
+.study-screen.theme-royal .ex-kw.kw-pos { color: #7ef9d4; background: rgba(3, 46, 40, .60); }
+.study-screen.theme-royal .ex-kw.kw-neg { color: #ffb4bf; background: rgba(66, 8, 28, .58); }
+
+/* 에메랄드(2호 · 맑은 초록 배경) — 짙은 대비 칩 (긍정은 스카이블루-화이트 + 짙은 하늘칩) */
+body[data-exam="junggae"] .study-screen.theme-emerald .ex-kw.kw-num,
+body[data-exam="junggae"] .study-screen.theme-emerald mark.num-hi { color: #ffe066; background: rgba(32, 22, 0, .52); }
+body[data-exam="junggae"] .study-screen.theme-emerald .ex-kw.kw-pos { color: #e0f2fe; background: rgba(1, 56, 88, .70); }
+body[data-exam="junggae"] .study-screen.theme-emerald .ex-kw.kw-neg { color: #ffb4bf; background: rgba(70, 8, 27, .64); }

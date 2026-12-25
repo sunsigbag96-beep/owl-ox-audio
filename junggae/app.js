@@ -3672,11 +3672,101 @@
     return out;
   }
 
-  var EX_NUM_RE = /(?:20\d{2}년\s?\d{1,2}월\s?\d{1,2}일|20\d{2}[-.]\s?\d{1,2}[-.]\s?\d{1,2}|\d{1,2}월\s?\d{1,2}일|\d[\d,]*(?:\.\d+)?\s*(?:천)?분의\s?\d[\d,]*|\d[\d,]*(?:\.\d+)?\s*(?:년도|년|개월|일|시간|분|초|세|명|인|회|차|개|천만원|만원|억원|원|점|%|퍼센트|㎡|제곱미터|m²|m2|mm|cm|km|m|평|리터|ℓ|kg|톤|층|호|실|동|가구|세대|배|등|번|월|주|조|항|시|℃|lx|kW|W|MPa|Pa))/g;
+  var EX_NUM_RE = /(?:20\d{2}년\s?\d{1,2}월\s?\d{1,2}일|20\d{2}[-.]\s?\d{1,2}[-.]\s?\d{1,2}|\d{1,2}월\s?\d{1,2}일|\d[\d,]*(?:\.\d+)?\s*(?:천)?분의\s?\d[\d,]*|\d[\d,]*(?:\.\d+)?\s*(?:년도|년|개월|일|시간|분|초|세대|세|명|인|회|차|개|천만원|만원|억원|원|점|%|퍼센트|㎡|제곱미터|m²|m2|mm|cm|km|m|평|리터|ℓ|kg|톤|층|호|실|동|가구|배|등|번|월|주|조|항|시|℃|lx|kW|W|MPa|Pa))/g;
   function numHi(t) {
     return String(t == null ? '' : t).replace(EX_NUM_RE, function (m) { return '<mark class="num-hi">' + m + '</mark>'; });
   }
   function numHiCount(t) { var m = String(t == null ? '' : t).match(EX_NUM_RE); return m ? m.length : 0; }
+
+  // ───────────────────────────────────── ✨ 해설 핵심·차이 키워드 3색 자동 하이라이트 (2026-12-25)
+  //   · 골드 kw-num = 숫자·기간·비율(기존 mark.num-hi 그대로) + 기준어(현행·개정·신설·원칙적으로)
+  //   · 민트 kw-pos = 긍정·인정·성립·유효·가능·추인·해지·O
+  //   · 코랄 kw-neg = 부정·무효·취소·불가·금지·거절·X·~않(~할 수 없)
+  //   · 가독성 최우선: 문장당 3곳 이하 · 문단당 최대 5곳(짧을수록 더 적게) · 같은 단어 1회만 · 색 종류별 상한(긍정 2·부정 2·기준어 1)
+  //   · esc() → numHi() 로 만든 HTML 안에서 '태그 밖 본문'에만 span 을 끼워 넣는다(중첩 span 0 · 원시 태그 0 · mark 내부 침범 0)
+  //   · 규칙 순서(p 우선): 부정(무효·불가능·~않) → 긍정(인정·유효·적법·가능) → 기준어. 겹치면 높은 p 하나만 남긴다.
+  var EX_KW_RULES = [
+    { k: 'neg', p: 130, re: /[가-힣]{0,3}(?:할|될|들일|받을|볼|올|갈|줄|얻을|쓸|있을)\s*수\s*없(?:습니다|다|음|는|어|게)?/g },
+    { k: 'neg', p: 128, re: /효력이?\s*없(?:습니다|다|음|는|어|게)?/g },
+    { k: 'neg', p: 126, re: /(?:추인|인정|성립|유효|적법|추정)(?:되지|하지)\s*않(?:습니다|다|는다|는|아|음|고|게)?/g },
+    { k: 'neg', p: 124, re: /추인\s*거절|취소\s*간주|무효화|불가능|불인정|소급효/g },
+    { k: 'neg', p: 122, re: /→\s*X|틀립니다|틀렸습니다|틀린\s*설명|옳지\s*않(?:습니다|다|는다|는)?/g },
+    { k: 'neg', p: 120, re: /금지|위법|위반|거절|과태료|벌칙|박탈|상실|무효/g },
+    { k: 'neg', p: 100, re: /부정(?!\s*(?:지|청탁|당))|불가(?![분능피])|취소|소멸(?!\s*시효)|제외|제한(?!\s*(?:능력|기간))/g },
+    { k: 'neg', p: 98, re: /않습니다|않는다|않는|않게|않으면|않은|않음|아닙니다|아니다|아닌/g },
+    { k: 'pos', p: 90, re: /인정(?:됩니다|된다|되는|됨|되어|된|할|받|해|하며|하고|하여)?/g },
+    { k: 'pos', p: 89, re: /유효(?!\s*발열)(?:합니다|하다|한|로|하게|이|해|하며|하고|하여)?/g },
+    { k: 'pos', p: 88, re: /적법(?:합니다|하다|한|하게|성|이|해|하며|하고|하여)?/g },
+    { k: 'pos', p: 87, re: /추인(?:됩니다|된다|되는|됨|되어|된|할|으로|에|하며|하고|하여|해)?/g },
+    { k: 'pos', p: 86, re: /성립(?!\s*(?:요소|요건))(?:합니다|한다|됩니다|된다|되는|하는|하며|하고|하여|해|한|할|됨)?/g },
+    { k: 'pos', p: 85, re: /장래효|맞습니다|옳습니다|→\s*O|O가?\s*맞/g },
+    { k: 'pos', p: 84, re: /가능(?!\s*(?:여부|액|가치|총소득|성))/g },
+    { k: 'pos', p: 82, re: /해지(?!\s*(?:위약금|권|통고|신고|사유|요건|청구|비용|·))|허용|면제|보장|효력이\s*(?:있|생|발생|미치)[가-힣]{0,3}/g },
+    { k: 'num', p: 80, re: /현행|원칙적으로|개정\s*(?:전|후|된|되는|됩니다|된다|으로|에\s*따라)|신설/g },
+    { k: 'pos', p: 50, able: true, re: /할\s*수\s*있(?:습니다|다|는|음|고|어)?/g },
+  ];
+  function exKwMaxFor(raw, opt) {
+    if (opt && opt.max != null) return opt.max;
+    var n = String(raw || '').length;
+    return n >= 150 ? 5 : n >= 80 ? 4 : n >= 34 ? 3 : 2;
+  }
+  function exKwHi(raw, opt) {
+    raw = String(raw == null ? '' : raw);
+    if (!raw) return '';
+    opt = opt || {};
+    var html = numHi(esc(raw));
+    if (opt.plain) return html;
+    if (/함정\s*(?:유형\s*:\s*)?없음/.test(raw)) return html;   // '함정 없음 — 정개념 확인' 상투구는 색칠하지 않는다
+    // 1) 보호 구간 — 이미 마크된 숫자(num-hi) 내부와 출처 문장('근거:'·'출처:'·'Q-Net' 이후)은 건드리지 않는다
+    var prot = [], m, reMark = /<mark class="num-hi">[\s\S]*?<\/mark>/g;
+    while ((m = reMark.exec(html))) prot.push([m.index, m.index + m[0].length]);
+    var srcAt = -1, ks = ['근거:', '출처:', 'Q-Net', '공공누리'];
+    for (var ki = 0; ki < ks.length; ki++) { var ii = html.indexOf(ks[ki]); if (ii >= 0 && (srcAt < 0 || ii < srcAt)) srcAt = ii; }
+    if (srcAt >= 0) prot.push([srcAt, html.length]);
+    function inProt(s, e) { for (var i = 0; i < prot.length; i++) if (s < prot[i][1] && e > prot[i][0]) return true; return false; }
+    // 2) 규칙별 매치 수집 (태그 밖 본문에만 — 규칙은 한글 단어라 ASCII 태그와 겹치지 않는다)
+    var cands = [];
+    for (var ri = 0; ri < EX_KW_RULES.length; ri++) {
+      var R = EX_KW_RULES[ri];
+      if (opt.skipAble && R.able) continue;
+      R.re.lastIndex = 0;
+      var mm;
+      while ((mm = R.re.exec(html))) {
+        if (!mm[0]) { R.re.lastIndex += 1; continue; }
+        var s0 = mm.index, e0 = s0 + mm[0].length;
+        if (inProt(s0, e0)) continue;
+        cands.push({ s: s0, e: e0, t: mm[0], k: R.k, p: R.p });
+      }
+    }
+    cands.sort(function (a, b) { return (b.p - a.p) || ((b.e - b.s) - (a.e - a.s)) || (a.s - b.s); });
+    // 3) 문장 인덱스 — 문장당 3곳 이하
+    var sentEnds = [], sx = /[.!?](?=\s|$)/g;
+    while ((m = sx.exec(html))) sentEnds.push(m.index);
+    function sentOf(pos) { var c = 0; for (var i = 0; i < sentEnds.length; i++) { if (sentEnds[i] < pos) c++; else break; } return c; }
+    var maxTotal = exKwMaxFor(raw, opt);
+    var chosen = [], used = {}, sentCnt = {}, kindCnt = { num: 0, pos: 0, neg: 0 };
+    for (var ci = 0; ci < cands.length; ci++) {
+      var c0 = cands[ci];
+      if (chosen.length >= maxTotal) break;
+      var key = c0.t.replace(/\s+/g, '');
+      if (used[key]) continue;
+      var bad = false;
+      for (var cj = 0; cj < chosen.length; cj++) if (c0.s < chosen[cj].e && c0.e > chosen[cj].s) { bad = true; break; }
+      if (bad) continue;
+      var si0 = sentOf(c0.s);
+      if ((sentCnt[si0] || 0) >= 3) continue;
+      if (kindCnt[c0.k] >= (c0.k === 'num' ? 1 : 2)) continue;
+      chosen.push(c0); used[key] = 1; sentCnt[si0] = (sentCnt[si0] || 0) + 1; kindCnt[c0.k]++;
+    }
+    if (!chosen.length) return html;
+    chosen.sort(function (a, b) { return a.s - b.s; });
+    var out = '', cur = 0;
+    for (var ai = 0; ai < chosen.length; ai++) {
+      out += html.slice(cur, chosen[ai].s) + '<span class="ex-kw kw-' + chosen[ai].k + '">' + html.slice(chosen[ai].s, chosen[ai].e) + '</span>';
+      cur = chosen[ai].e;
+    }
+    return out + html.slice(cur);
+  }
 
   function explainParts(it) {
     var e = (it && it.e) || [];
@@ -3700,9 +3790,9 @@
     if (!c || !c.left || !c.right) return '';
     if (!c.left.label || !c.right.label || !c.left.body || !c.right.body) return '';
     return '<div class="cmp-card" data-cmp="' + esc(c.kind || '') + '">' +
-      '<div class="cmp-col cmp-left"><div class="cmp-label">' + numHi(esc(c.left.label)) + '</div><div class="cmp-body">' + numHi(esc(c.left.body)) + '</div></div>' +
+      '<div class="cmp-col cmp-left"><div class="cmp-label">' + exKwHi(c.left.label, { max: 1 }) + '</div><div class="cmp-body">' + exKwHi(c.left.body, { max: 2 }) + '</div></div>' +
       '<div class="cmp-vs" aria-hidden="true">VS</div>' +
-      '<div class="cmp-col cmp-right"><div class="cmp-label">' + numHi(esc(c.right.label)) + '</div><div class="cmp-body">' + numHi(esc(c.right.body)) + '</div></div>' +
+      '<div class="cmp-col cmp-right"><div class="cmp-label">' + exKwHi(c.right.label, { max: 1 }) + '</div><div class="cmp-body">' + exKwHi(c.right.body, { max: 2 }) + '</div></div>' +
     '</div>';
   }
   function e2RowsHTML(rows) {
@@ -3717,7 +3807,7 @@
       var txt = String(r.v || '');
       // 긴 '근거'·'출처' 문단(Q-Net … 공공누리 …)은 기본 접힘 — 탭하면 100% 원문 그대로 펼쳐진다 (데이터 보존 100%)
       if ((r.k === '근거' || r.k === '출처') && txt.length >= 40) { folded.push(r); return; }
-      inline += '<div class="e2-row ' + cls + '"><span class="e2-k">' + esc(r.k) + '</span><span class="e2-v">' + numHi(esc(r.v)) + '</span></div>';
+      inline += '<div class="e2-row ' + cls + '"><span class="e2-k">' + esc(r.k) + '</span><span class="e2-v">' + ((cls === 'concept' || cls === 'variant') ? exKwHi(r.v, { max: cls === 'concept' ? 2 : 1, skipAble: cls === 'variant' }) : numHi(esc(r.v))) + '</span></div>';
     });
     folded.forEach(function (r) {
       inline += '<details class="e2-row ' + (clsMap[r.k] || 'basis') + ' e2-more" data-e2-k="' + esc(r.k) + '">' +
@@ -3836,11 +3926,11 @@
     var verdict = p.verdict ? '<span class="ex-verdict ' + p.verdictKind + '">' + (p.verdictKind === 'ok' ? '✓' : '✗') + ' ' + esc(p.verdict) + '</span>' : '';
     var cmp = cmpCardHTML(p.compare);
     var traps = trapChipsHTML(p.trapWords);
-    var e1body = (p.lead ? '<p class="ex-lead">' + numHi(esc(p.lead)) + '</p>' : '') +
-                 (p.body ? '<p class="ex-body">' + numHi(esc(p.body)) + '</p>' : '') + cmp;
-    if (!e1body) e1body = '<p class="ex-body">' + numHi(esc(cleanUI((it.e && it.e[0]) || ''))) + '</p>';
-    var e2body = p.e1rows.length ? e2RowsHTML(p.e1rows) : (p.e1 ? '<p>' + numHi(esc(p.e1)) + '</p>' : '');
-    var e3body = traps + (p.e2 ? '<p>' + numHi(esc(p.e2)) + '</p>' : '');
+    var e1body = (p.lead ? '<p class="ex-lead">' + exKwHi(p.lead, { max: 2 }) + '</p>' : '') +
+                 (p.body ? '<p class="ex-body">' + exKwHi(p.body) + '</p>' : '') + cmp;
+    if (!e1body) e1body = '<p class="ex-body">' + exKwHi(cleanUI((it.e && it.e[0]) || ''), { max: 4 }) + '</p>';
+    var e2body = p.e1rows.length ? e2RowsHTML(p.e1rows) : (p.e1 ? '<p>' + exKwHi(p.e1, { max: 3 }) + '</p>' : '');
+    var e3body = traps + (p.e2 ? '<p>' + exKwHi(p.e2, { max: 2 }) + '</p>' : '');
     var nb = neighborHTML(it);
     var darkExp = isStudyDarkTheme();
     var t1 = darkExp ? ('왜 ' + word + '인가? (핵심 원리)') : ('왜 ' + word + '인가');
@@ -6568,6 +6658,8 @@
     explainHtmlFor: function (it, ok) { return explainHTML({ ok: ok !== false, msg: '', requeued: {} }, it); },
     numHi: function (s) { return numHi(s); },
     numHiCount: function (s) { return numHiCount(s); },
+    exKwHi: function (s, o) { return exKwHi(s, o); },
+    exKwRules: function () { return EX_KW_RULES.map(function (r) { return { k: r.k, p: r.p, src: r.re.source, able: !!r.able }; }); },
     paywall: function () { return { enabled: paywallEnabled(), limit: paywallLimit(), blocked: paywallBlocked(), plan: S.settings.plan, hasPlan: hasPlan(), expired: planExpired(), expiresAt: S.settings.planExpiresAt || '', canceled: !!S.settings.planCanceled, demo: demoMode() }; },
     setPaywall: function (on) { if (S.meta && S.meta.paywall) { S.meta.paywall.enabled = !!on; render(); } return paywallBlocked(); },
     unlock: function (planId) { applyPlan(planId || 'monthly'); render(); return S.settings.plan; },
