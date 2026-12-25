@@ -160,8 +160,33 @@
       short: d.short || (g === 'male' ? '남' : '여'),
     };
   }
-  // 학습 화면 테마 — 기본 'shorts'(쇼츠형 다크 네이비 + 골드 · 사용자 승인 디자인) · 'light'(기존 77a7bff 밝은 블루 그대로 보존)
-  function studyTheme() { return (S.settings && S.settings.studyTheme === 'light') ? 'light' : 'shorts'; }
+  // 학습 화면 테마 — 시험별 3종 (S.settings.studyTheme · localStorage 저장 · ⚙️ 설정 바텀시트 3단 칩)
+  //   · 1호 주택관리사보: 'shorts' 딥 네이비(기본) · 'royal' 로열 블루 · 'light' 밝은 블루
+  //   · 2호 공인중개사:   'shorts' 딥 포레스트(기본) · 'emerald' 에메랄드 · 'light' 밝은 그린
+  //   'light'만 기존 라이트 화면, 나머지(theme-dark)는 쇼츠형 다크 레이아웃을 공유한다.
+  function studyThemeOptions() {
+    if (S.meta && S.meta.examId === 'junggae') return [
+      { id: 'shorts', label: '딥 포레스트', name: '딥 포레스트' },
+      { id: 'emerald', label: '에메랄드', name: '에메랄드' },
+      { id: 'light', label: '밝은 그린', name: '밝은 그린' },
+    ];
+    return [
+      { id: 'shorts', label: '딥 네이비', name: '딥 네이비' },
+      { id: 'royal', label: '로열 블루', name: '로열 블루' },
+      { id: 'light', label: '밝은 블루', name: '밝은 블루' },
+    ];
+  }
+  function studyThemeOption(id) {
+    var list = studyThemeOptions();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function studyTheme() {
+    var v = S.settings && S.settings.studyTheme;
+    return studyThemeOption(v) ? v : 'shorts';
+  }
+  function isStudyDarkTheme(th) { return (th || studyTheme()) !== 'light'; }
+  function studyThemeLabel(id) { var o = studyThemeOption(id || studyTheme()); return o ? o.label : ''; }
   // 화면에 작게 보여 주는 현재 설정 요약 (예: 남 · 1.2x · 자동) — 상세 설정은 ⚙️ 바텀시트 안에만
   function studySettingsSummary() {
     var st = S.settings || {};
@@ -3319,7 +3344,7 @@
     var tipHtml = '<div class="ab-tip' + (voiceOx && (!st.voice || V.gestureNeeded) ? ' need' : '') + '" id="voiceTip">' + esc(tipTxt) + '</div>';
     // ── 🦉 쇼츠형 다크 테마: 화면 밖에는 슬림 [▶ 문제 듣기 / ▶ 해설 듣기] · [🎤 음성답하기] · 작은 설정 요약만 —
     //    여/남·배속·자동 낭독·자동 넘김·해설 듣기 모드·음성 답하기·테마는 전부 ⚙️ 바텀시트(studySheetHTML) 안에 모은다.
-    if (studyTheme() === 'shorts') {
+    if (isStudyDarkTheme()) {
       if (s.answered) {
         var infS = audioInfo(it);
         var eLenS = infS ? Math.max(0, infS.e[1] - infS.e[0]) : 0;
@@ -3713,7 +3738,7 @@
       }
     }
     if (srsTxt) parts.push('<span class="srs-chip slim-chip" id="srsChip" title="망각곡선 간격 반복(SRS) — 다음 자동 복습 일정">' + esc(srsTxt) + '</span>');
-    if (studyTheme() === 'shorts') {
+    if (isStudyDarkTheme()) {
       // 🦉 쇼츠형 다크 — 상단 3D O/X 배지 + 대형 [정답은 O/X!] 배너 (+ 핵심 한 줄·연속·SRS)
       var isOx = it.qt === 'ox';
       var ansLetter = isOx ? (it.a === 'O' ? 'O' : 'X') : (ok ? '✓' : '✗');
@@ -3762,12 +3787,12 @@
     var e2body = p.e1rows.length ? e2RowsHTML(p.e1rows) : (p.e1 ? '<p>' + numHi(esc(p.e1)) + '</p>' : '');
     var e3body = traps + (p.e2 ? '<p>' + numHi(esc(p.e2)) + '</p>' : '');
     var nb = neighborHTML(it);
-    var shorts = studyTheme() === 'shorts';
-    var t1 = shorts ? ('왜 ' + word + '인가? (핵심 원리)') : ('왜 ' + word + '인가');
-    var t2 = shorts ? '같이 알아야 할 핵심 비교' : '핵심 개념';
-    var t3 = shorts ? '함정 포인트 · 바꿔치기 주의' : '함정 · 바꿔치기';
+    var darkExp = isStudyDarkTheme();
+    var t1 = darkExp ? ('왜 ' + word + '인가? (핵심 원리)') : ('왜 ' + word + '인가');
+    var t2 = darkExp ? '같이 알아야 할 핵심 비교' : '핵심 개념';
+    var t3 = darkExp ? '함정 포인트 · 바꿔치기 주의' : '함정 · 바꿔치기';
     var expHead = ''; // 쇼츠형: '핵심 해설' 골드 배지는 해설 듣기 줄(audiobar) 왼쪽에 함께 — 줄 하나를 아낀다
-    var srcHtml = it.src ? (shorts
+    var srcHtml = it.src ? (darkExp
       ? '<details class="shorts-src"><summary>📄 출처·근거 보기 (눌러서 펼치기)</summary><div class="srcline">출처: ' + esc(cleanUI(it.src)) + '</div></details>'
       : '<div class="srcline">출처: ' + esc(cleanUI(it.src)) + '</div>') : '';
     return banner + expHead +
@@ -3910,7 +3935,7 @@
   function studyHeaderHTML(s, essShow, curNo, total, theme) {
     var chip = essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '';
     var step = '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>';
-    if (theme !== 'shorts') {
+    if (!isStudyDarkTheme(theme)) {
       return topbar({ title: s.title, sub: s.sub, right: chip + step + studyGearHTML() });
     }
     var su = (s.si != null && S.meta.subjects[s.si]) ? S.meta.subjects[s.si] : null;
@@ -3939,7 +3964,15 @@
     var open = !!S.studySheetOpen;
     var fem = audioDisplay('female'), mal = audioDisplay('male');
     var inner;
-    if (theme === 'shorts') {
+    var curTheme = studyTheme();
+    var themeBtns = studyThemeOptions().map(function (o) {
+      var on = curTheme === o.id;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-study-theme" data-v="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
+    }).join('');
+    var themeSub = isStudyDarkTheme(theme) ? '탭 한 번으로 바꾸고 자동 저장해요' : ('지금은 ' + studyThemeLabel(curTheme) + ' 화면이에요');
+    var themeRow = '<div class="sh-row sh-row-col sh-theme-row"><div class="sh-label"><b>학습 화면 테마</b><span>' + esc(themeSub) + '</span></div>' +
+      '<div class="seg sh-seg sh-theme-seg" id="studyThemeSeg" role="group" aria-label="학습 화면 테마">' + themeBtns + '</div></div>';
+    if (isStudyDarkTheme(theme)) {
       var rateBtns = rateOptions().map(function (r) {
         return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
       }).join('');
@@ -3957,11 +3990,9 @@
           '<div class="ex-toggles ab-explain-toggles sh-explain" id="abExplainMode" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div></div>' +
         '<div class="sh-row"><div class="sh-label"><b>음성 답하기</b><span>“참” / “거짓”으로 말로 답해요</span></div>' +
           '<button type="button" class="toggle sh-toggle' + (st.voice ? ' on' : '') + '" id="studyVoiceToggle" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div>' +
-        '<div class="sh-row sh-theme-row"><div class="sh-label"><b>학습 화면 테마</b><span>언제든 1초 만에 되돌려 쓸 수 있어요</span></div>' +
-          '<div class="seg sh-seg" id="studyThemeSeg" aria-label="학습 화면 테마"><button type="button" class="on" data-act="set-study-theme" data-v="shorts">쇼츠형 다크</button><button type="button" data-act="set-study-theme" data-v="light">밝은 블루</button></div></div>';
+        themeRow;
     } else {
-      inner = '<div class="sh-row sh-theme-row"><div class="sh-label"><b>학습 화면 테마</b><span>지금은 밝은 블루 화면이에요</span></div>' +
-          '<div class="seg sh-seg" id="studyThemeSeg" aria-label="학습 화면 테마"><button type="button" data-act="set-study-theme" data-v="shorts">쇼츠형 다크</button><button type="button" class="on" data-act="set-study-theme" data-v="light">밝은 블루</button></div></div>' +
+      inner = themeRow +
           '<p class="sh-note">음성·학습 설정은 문제 화면 아래 오디오 바에서 바로 바꿀 수 있어요.</p>';
     }
     return '<div class="study-sheet-wrap' + (open ? ' open' : '') + '" id="studySheetWrap">' +
@@ -4007,7 +4038,7 @@
     var askBtn = s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>';
     var qTxtClean = cleanUI(it.q);
     var qCls = qTxtClean.length > 100 ? ' q-xl' : qTxtClean.length > 58 ? ' q-lg' : '';
-    return '<div class="screen narrow study-screen theme-' + theme + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '">' +
+    return '<div class="screen narrow study-screen theme-' + theme + (isStudyDarkTheme(theme) ? ' theme-dark' : '') + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '">' +
       studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="study-body">' +
@@ -5761,10 +5792,10 @@
         if (S.studySheetOpen) { S.studySheetOpen = false; render(); }
         break;
       case 'set-study-theme': {
-        var thv = el.getAttribute('data-v') === 'light' ? 'light' : 'shorts';
-        if (studyTheme() === thv) break;
-        S.settings.studyTheme = thv; saveSettings();
-        toast(thv === 'shorts' ? '학습 화면을 쇼츠형 다크로 바꿨어요.' : '학습 화면을 밝은 블루로 되돌렸어요.');
+        var thOpt = studyThemeOption(el.getAttribute('data-v'));
+        if (!thOpt || studyTheme() === thOpt.id) break;
+        S.settings.studyTheme = thOpt.id; saveSettings();
+        toast('학습 화면을 ' + thOpt.name + ' 테마로 바꿨어요.');
         render();
         break;
       }
@@ -6326,7 +6357,7 @@
       if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
       if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
       if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
-      if (S.settings.studyTheme !== 'light') S.settings.studyTheme = 'shorts';
+      if (!studyThemeOption(S.settings.studyTheme)) S.settings.studyTheme = 'shorts';
       if (!S.settings.types || typeof S.settings.types !== 'object' || Array.isArray(S.settings.types)) S.settings.types = { ox: true, calc: true, short: true };
       TYPE_KEYS.forEach(function (k) { if (typeof S.settings.types[k] !== 'boolean') S.settings.types[k] = true; });
       (function () {
@@ -6400,7 +6431,8 @@
     audioInfo: function (it) { return audioInfo(it); },
     parseVoice: function (s) { return parseVoice(s); },
     studyTheme: function () { return studyTheme(); },
-    setStudyTheme: function (v) { S.settings.studyTheme = (v === 'light') ? 'light' : 'shorts'; saveSettings(); render(); return studyTheme(); },
+    studyThemes: function () { return studyThemeOptions(); },
+    setStudyTheme: function (v) { if (studyThemeOption(v)) S.settings.studyTheme = v; saveSettings(); render(); return studyTheme(); },
     studySheetOpen: function () { return !!S.studySheetOpen; },
     neighbors: function () { return S.neighbors; },
     neighborFor: function (it) { return neighborFor(it); },
