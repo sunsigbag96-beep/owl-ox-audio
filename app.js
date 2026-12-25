@@ -118,6 +118,8 @@
     sheet: null,
     playingKind: null,
     explainPanelOpen: false,   // 채점 후 컴팩트 오디오 미니 바의 '⚙ 상세' 펼침 상태 (다음 문제로 넘어가면 자동 접힘)
+    studySheetOpen: false,     // 학습 화면 ⚙️ 음성·화면 설정 바텀시트 열림 상태
+    subjectSheetOpen: false,   // 과목 상세 ⚙️ 학습 범위·유형 설정 바텀시트 열림 상태
     voiceMsg: '',
     renderToken: 0,
     lastFeedback: null,
@@ -157,6 +159,16 @@
       label: d.label || d.name || g,
       short: d.short || (g === 'male' ? '남' : '여'),
     };
+  }
+  // 학습 화면 테마 — 기본 'shorts'(쇼츠형 다크 네이비 + 골드 · 사용자 승인 디자인) · 'light'(기존 77a7bff 밝은 블루 그대로 보존)
+  function studyTheme() { return (S.settings && S.settings.studyTheme === 'light') ? 'light' : 'shorts'; }
+  // 화면에 작게 보여 주는 현재 설정 요약 (예: 남 · 1.2x · 자동) — 상세 설정은 ⚙️ 바텀시트 안에만
+  function studySettingsSummary() {
+    var st = S.settings || {};
+    var flags = [audioDisplay(st.gender === 'male' ? 'male' : 'female').short, Number(st.rate || 1).toFixed(1) + 'x'];
+    if (st.autoRead) flags.push('자동');
+    if (st.autoNext) flags.push('넘김');
+    return flags.join(' · ');
   }
 
   // ───────────────────────────────────────────────────── 문제 유형(OX·계산·단답) 필터 + 단답형 노출 정책
@@ -337,6 +349,7 @@
       voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free',
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
       essenceMode: false,
+      studyTheme: 'shorts',
       types: { ox: true, calc: true, short: true },
       wrongType: 'all', reviewType: 'all',
     };
@@ -673,6 +686,8 @@
     S.playingKind = null;
     S.voiceMsg = '';
     if (S.sheet) { S.sheet = null; renderSheet(); }
+    S.studySheetOpen = false;
+    S.subjectSheetOpen = false;
     window.scrollTo(0, 0);
     render();
   }
@@ -1412,7 +1427,7 @@
     if (!srAvailable()) return '🎤 이 브라우저는 음성 인식을 지원하지 않아요 — O / X 버튼으로 답해 주세요';
     if (!S.settings.voice) return '🎤 음성답하기가 꺼져 있어요 — 버튼을 한 번 누르면 바로 켜져요';
     if (V.gestureNeeded) return '🎤 한 번 누르면 마이크 권한을 묻는 창이 떠요 — “허용”을 누르면 그다음부터는 자동으로 들어요';
-    return '🎤 다시 듣기: “다시”·“한번 더” / 답변: “오”·“맞다”·“참” · “엑스”·“거짓”·“틀리다”';
+    return '🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”·“오”·“엑스”)';
   }
   function voiceErrText(err) {
     if (err === 'service-not-allowed') return '이 브라우저에서는 음성 인식 서비스를 쓸 수 없어요 — O / X 버튼으로 답해 주세요.';
@@ -1435,18 +1450,26 @@
   }
 
   var AGAIN_RE = /다시|한번만?더|또읽|문제다시|리플레이|못들었|뭐라고|잘안들렸/;
+  // 🎤 답 키워드 (2026-12-25 사용자: "오 한 번으로 잘 안 되고, 참·거짓이 한 번에 인식된다")
+  //   · "참"/"거짓" = 최우선·단독 판정 (다른 키워드에 묻히지 않게 먼저 본다)
+  //   · O: 참 · 맞다/맞아/맞음/맞아요 · 그렇다 · 정답 · 동그라미 · 예/네 · 영 · 오 · o/O · ok
+  //   · X: 거짓 · 틀리다/틀려/틀림/틀려요 · 엑스/액스 · 아니/아냐/아니다 · 오답 · 크로스 · x/X
   function parseVoice(raw) {
     var said = String(raw == null ? '' : raw).trim();
     var c = said.replace(/\s+/g, '');
     if (!c) return { cmd: '?', action: 'unknown' };
     if (AGAIN_RE.test(c)) return { cmd: 'again', action: 'repeat', heard: said };
+    var strongO = c.indexOf('참') >= 0, strongX = c.indexOf('거짓') >= 0;
+    if (strongO && !strongX) return { cmd: 'O', action: 'answer', heard: said };
+    if (strongX && !strongO) return { cmd: 'X', action: 'answer', heard: said };
     var t = c, x = false, o = false;
-    var XW = ['아니요', '아니오', '아닙니다', '아니다', '아니', '엑스', '틀립니다', '틀리다', '틀려요', '틀려', '거짓', '오답', '크로스'];
+    var XW = ['틀립니다', '틀리다', '틀려요', '틀려', '틀림', '엑스', '액스', '아니요', '아니오', '아닙니다', '아니다', '아니', '아냐', '오답', '크로스'];
     for (var i = 0; i < XW.length; i++) if (t.indexOf(XW[i]) >= 0) { x = true; t = t.split(XW[i]).join(' '); }
     if (/(^|[^a-z])x([^a-z]|$)/i.test(t)) x = true;
-    var OW = ['맞습니다', '맞아요', '맞다', '맞아', '그렇다', '그렇소', '그래요', '그래', '정답', '동그라미', '예', '네', '참', '오'];
+    var OW = ['맞습니다', '맞아요', '맞다', '맞아', '맞음', '그렇다', '그렇소', '그래요', '그래', '정답', '동그라미', '예', '네', '영', '오'];
     for (var j = 0; j < OW.length; j++) if (t.indexOf(OW[j]) >= 0) { o = true; break; }
     if (/(^|[^a-z])o([^a-z]|$)/i.test(t)) o = true;
+    if (/(^|[^a-z])ok([^a-z]|$)/i.test(t)) o = true;
     if (x && !o) return { cmd: 'X', action: 'answer', heard: said };
     if (o && !x) return { cmd: 'O', action: 'answer', heard: said };
     return { cmd: '?', action: 'unknown', heard: said };
@@ -1481,7 +1504,7 @@
       render(); return;
     }
     if (V.active) {
-      if (gesture) { S.voiceMsg = '🎤 듣고 있어요 — “오” 또는 “엑스”라고 말해 주세요.'; render(); }
+      if (gesture) { S.voiceMsg = '🎤 듣고 있어요 — “참” 또는 “거짓”이라고 말해 주세요.'; render(); }
       return;
     }
     if (gesture && (A.cur || S.playingKind)) { // 마이크가 아나운서 소리를 듣지 않도록 재생을 먼저 멈춘다
@@ -1495,8 +1518,8 @@
     V.recog = rec; V.active = true;
     rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
     var failed = false, gotResult = false;
-    S.voiceMsg = '🎤 듣는 중… “오” 또는 “엑스”라고 말해 주세요.';
-    if (gesture) toast('🎤 음성으로 답하기를 시작했어요 — “오” 또는 “엑스”라고 말해 주세요.');
+    S.voiceMsg = '🎤 듣는 중… “참” 또는 “거짓”이라고 말해 주세요.';
+    if (gesture) toast('🎤 음성으로 답하기를 시작했어요 — “참” 또는 “거짓”이라고 말해 주세요.');
     render();
     rec.onstart = function () {
       if (V.recog !== rec) return;
@@ -1534,7 +1557,7 @@
         answerOX(p.cmd);
         return;
       }
-      S.voiceMsg = '“' + said + '” — 애매해요. “오” 또는 “엑스” 중 하나만 말해 주세요.';
+      S.voiceMsg = '“' + said + '” — 애매해요. “참” 또는 “거짓” 중 하나만 말해 주세요.';
       render();
       if (S.settings.voice && S.session === s && !s.answered && V.armed) {
         V.retryCount += 1;
@@ -1548,7 +1571,7 @@
       var err = (ev && ev.error) || '';
       var resumable = false;
       if (err === 'no-speech') {
-        S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 말해 주세요.';
+        S.voiceMsg = '🎤 “참” 또는 “거짓”이 들리지 않았어요 — 다시 말해 주세요.';
         resumable = true;
       } else if (err === 'aborted') {
         S.voiceMsg = '🎤 듣기가 끊겼어요 — 다시 말해 주세요.';
@@ -1574,12 +1597,12 @@
       if (S.settings.voice && V.armed && !V.gestureNeeded) {
         V.retryCount += 1;
         if (V.retryCount <= V.retryMax) {
-          scheduleVoiceRestart(s, 450, '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 말해 주세요.');
+          scheduleVoiceRestart(s, 450, '🎤 “참” 또는 “거짓”이 들리지 않았어요 — 다시 말해 주세요.');
           render();
           return;
         }
       }
-      S.voiceMsg = '🎤 “오” 또는 “엑스”가 들리지 않았어요 — 다시 [🎤 음성답하기]를 누르거나 O / X 버튼을 눌러 주세요.';
+      S.voiceMsg = '🎤 “참” 또는 “거짓”이 들리지 않았어요 — 다시 [🎤 음성답하기]를 누르거나 O / X 버튼을 눌러 주세요.';
       if (S.route.name === 'study') render();
     };
     try { rec.start(); } catch (e) { V.active = false; V.recog = null; S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); }
@@ -1616,7 +1639,7 @@
       if (!S.listen || S.listen !== L) return;
       if (p.cmd === 'O' || p.cmd === 'X') { V.retryCount = 0; listenAnswer(p.cmd); }
       else if (p.cmd === 'again') listenStart(L.idx);
-      else { toast('“' + said + '” — “오” 또는 “엑스”라고 말해 주세요.'); startListenVoice({ auto: true }); }
+      else { toast('“' + said + '” — “참” 또는 “거짓”이라고 말해 주세요.'); startListenVoice({ auto: true }); }
     };
     rec.onerror = function (ev) {
       if (V.recog !== rec) return;
@@ -2191,11 +2214,19 @@
           });
         }
         entries2 = shuffle(entries2);
+        // 이어 풀기 지점(같은 과목에서 마지막으로 풀던 문항)이 있으면 그 문항부터 이어서 — 없으면 1번부터
+        var rotIdx = 0;
+        var lastP = S.progress.last;
+        if (lastP && Number(lastP.si) === Number(si2) && lastP.id) {
+          for (var lpi = 0; lpi < entries2.length; lpi++) if (entries2[lpi].it.id === lastP.id) { rotIdx = lpi; break; }
+        }
+        if (rotIdx > 0) entries2 = entries2.slice(rotIdx).concat(entries2.slice(0, rotIdx));
         return newSession({
           key: key, mode: 'subject', si: si2, ui: null,
           title: su.name + (ess2 ? ' 엑기스 핵심' : ' 전체'),
           sub: su.round + (ess2 ? ' · 🔥 엑기스 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
           queue: entries2, total: entries2.length,
+          stats: { done: rotIdx, correct: 0, wrong: 0 },
         });
       });
     } else if (mode === 'quick') {
@@ -2429,6 +2460,7 @@
     var s = S.session;
     if (!s) return;
     S.explainPanelOpen = false;
+    S.studySheetOpen = false;
     resetExplainState();
     stopVoice(); stopAudio();
     S.playingKind = null; S.voiceMsg = '';
@@ -2786,15 +2818,18 @@
       var ab = (su.audioComplete && va >= subjTot) ? '<span class="badge audio">🎧 음성 완비</span>'
         : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '</span>'
         : '<span class="badge plain">🎧 준비 중</span>';
-      return '<button type="button" class="subj-card" data-tone="' + roundTone(su.round) + '" data-act="go" data-href="#/subject/' + su.si + '">' +
-        '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
-        '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
-          (essenceOn()
-            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
-            : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
-          '<span>패스 ' + fmt(passed) + '</span></div>' +
-        '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
-        '</button>';
+      return '<div class="subj-card" data-tone="' + roundTone(su.round) + '" data-si="' + su.si + '">' +
+        '<button type="button" class="subj-main" data-act="start-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 바로 풀기">' +
+          '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '</div>' +
+          '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
+            (essenceOn()
+              ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
+              : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
+            '<span>패스 ' + fmt(passed) + '</span></div>' +
+          '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
+        '</button>' +
+        '<button type="button" class="subj-units" data-act="open-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 단원별로 보기">단원 ›</button>' +
+        '</div>';
     }).join('');
     return '<div class="round-block">' +
       '<div class="round-head"><span class="round-pill' + roundPillCls(round) + '">' + esc(round) + '</span><span class="round-name">' + esc(round) + ' 시험</span>' +
@@ -3019,11 +3054,14 @@
             : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
           (cntTxt ? '<span>' + cntTxt + '</span>' : '') + '</div>'
         : '<div class="subj-meta"><span>문항 준비 중</span></div>';
-      return '<button type="button" class="subj-card" data-tone="' + roundTone(su.round) + '" data-act="go" data-href="#/subject/' + su.si + '">' +
-        '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '<span class="subj-chev" aria-hidden="true">›</span></div>' +
-        metaLine +
-        '<div class="subj-bar"><div class="bar ' + roundTone(su.round) + '"><i style="width:' + pct + '%"></i></div><span class="pct">패스 ' + fmt(passed) + ' · ' + pct + '%</span></div>' +
-        '</button>';
+      return '<div class="subj-card" data-tone="' + roundTone(su.round) + '" data-si="' + su.si + '">' +
+        '<button type="button" class="subj-main" data-act="start-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 바로 풀기">' +
+          '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '</div>' +
+          metaLine +
+          '<div class="subj-bar"><div class="bar ' + roundTone(su.round) + '"><i style="width:' + pct + '%"></i></div><span class="pct">패스 ' + fmt(passed) + ' · ' + pct + '%</span></div>' +
+        '</button>' +
+        '<button type="button" class="subj-units" data-act="open-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 단원별로 보기">단원 ›</button>' +
+        '</div>';
     }).join('');
     if (!list) {
       list = '<div class="card empty"><div class="empty-ico">🦉</div><b>문항 준비 중이에요</b><p>' + esc(S.meta.dataNote || '데이터를 연결하면 여기에 과목이 나타나요.') + '</p></div>';
@@ -3043,6 +3081,10 @@
   }
 
   // ───────────────────────────────────────────────────── 화면: 과목 상세(단원 목록)
+  // 2026-12-25 사용자 요청("엑기스문제선택했으면 바로 문제풀이화면… 설정 버튼이 너무 많지 않나?") —
+  //   중복된 거대 설정(전체/엑기스 · 유형 토글 · 귀로 듣기 · 한눈에 보기 숫자 박스)을 걷어내고,
+  //   맨 위에 [과목명 + 현재 모드 한 줄 요약 + 큰 [바로 풀기 →]] · 바로 아래 단원(파트) 목록만 보인다.
+  //   설정 변경은 오른쪽 위 ⚙️ 바텀시트에서 (기존과 100% 동일하게 즉시 반영).
   function viewSubject(si) {
     var su = S.meta.subjects[si];
     if (!su) return '<div class="screen narrow">' + topbar({ title: '과목' }) + '<div class="empty"><b>과목을 찾을 수 없어요.</b></div></div>';
@@ -3102,35 +3144,41 @@
     });
     var hasAudio = su.oxWithAudio > 0;
     var sumSub = sessHasDate(d) ? su.round + ' 시험 · ' + dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') ' + ddayText(d.examDate) : su.round + ' 시험 · 일정 확인 중';
-    var summary = '';
+    var tpNow = typePrefs();
+    var tcNow = suCounts(su);
+    var typeNames = TYPE_KEYS.filter(function (k) { return tpNow[k] && tcNow[k] > 0; }).map(function (k) { return TYPE_LABEL[k]; }).join('·') || '전체';
+    var modeN = essOn ? essenceSubjectCount(si) : visTotal;
+    if (modeN == null) modeN = visTotal;
+    var summaryHTML = '';
+    var sheetHTML = '';
     if (su.total > 0) {
-      summary = '<section class="card summary-card">' +
-        '<div class="summary-top">' +
-          '<div><div class="summary-title">한눈에 보기</div><div class="summary-sub">' + esc(sumSub) + '</div></div>' +
-          '<span class="badge ' + (tone === 'navy' ? 'navy' : tone) + '">' + esc(su.round) + '</span>' +
+      summaryHTML = '<section class="subj-hero" data-tone="' + tone + '" id="subjectHero">' +
+          '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? '🔥 엑기스' : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span>' +
+            '<span class="badge ' + (tone === 'navy' ? 'navy' : tone) + '">' + esc(su.round) + '</span></div>' +
+          '<div class="sh-sub" id="subjectSubSummary">전체 ' + fmt(visTotal) + '문항 · 🎧 음성 ' + fmt(visibleAudioSubject(su)) + ' · 패스 ' + fmt(passed) + ' (' + pct + '%) · ' + esc(sumSub) + '</div>' +
+          '<div class="type-line" id="subjectTypes">' + typeBadgesHTML(suCounts(su)) + '</div>' +
+          '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
+          '<button type="button" class="btn ' + (essOn ? 'coral' : 'navy') + ' wide sh-go" id="subjectStudyBtn" data-act="start-subject" data-si="' + si + '">바로 풀기 →</button>' +
+        '</section>' + unitsHtml;
+      sheetHTML = '<div class="study-sheet-wrap' + (S.subjectSheetOpen ? ' open' : '') + '" id="subjectSheetWrap">' +
+        '<div class="study-sheet-backdrop" data-act="close-subject-settings"></div>' +
+        '<div class="study-sheet subj-sheet" role="dialog" aria-modal="true" aria-label="학습 범위·유형 설정">' +
+          '<div class="sheet-grip"></div>' +
+          '<div class="study-sheet-head"><h3>⚙️ 학습 범위 · 유형 설정</h3><button type="button" class="study-sheet-close" id="subjectSheetClose" data-act="close-subject-settings" aria-label="설정 닫기">✕</button></div>' +
+          essenceToggleHTML(true) +
+          typeFilterHTML(si) +
+          (hasAudio ? '<div class="subj-sheet-extra"><button type="button" class="btn line wide" data-act="listen-subject" data-si="' + si + '">🎧 귀로 듣기</button></div>' : '') +
+          '<p class="sh-note">바꾸는 즉시 이 과목의 문항 수와 [바로 풀기] 범위에 반영돼요.</p>' +
         '</div>' +
-        (essOn ? '<div class="essence-strip" id="essenceStrip"><span class="ess-strip-ico" aria-hidden="true">🔥</span>엑기스 핵심 <b>' + essenceNumHTML('subj', si) + '문항</b> / 전체 ' + fmt(visTotal) + '문항</div>' : '') +
-        '<div class="stat-grid">' +
-          '<div class="stat-tile"><b>' + fmt(visTotal) + '</b><span>문항</span></div>' +
-          '<div class="stat-tile gold"><b>' + su.units.length + '</b><span>단원</span></div>' +
-          '<div class="stat-tile emerald"><b>' + fmt(visibleAudioSubject(su)) + '</b><span>🎧 음성</span></div>' +
-          '<div class="stat-tile"><b>' + fmt(passed) + '</b><span>패스</span></div>' +
-        '</div>' +
-        '<div class="type-line">' + typeBadgesHTML(suCounts(su)) + '</div>' +
-        '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '% · ' + fmt(passed) + ' / ' + fmt(visTotal) + ' 패스</span></div>' +
-        '<div class="cta-row">' +
-          '<button type="button" class="btn ' + (essOn ? 'coral' : 'navy') + ' grow" id="subjectStudyBtn" data-act="go" data-href="#/study/subject/' + si + '">' + (essOn ? '🔥 ' + esc(su.name) + ' 엑기스 섞어 풀기' : esc(su.name) + ' 전체 섞어 풀기') + '</button>' +
-          (hasAudio ? '<button type="button" class="btn line" data-act="listen-subject" data-si="' + si + '">🎧 귀로 듣기</button>' : '') +
-        '</div>' +
-      '</section>' + unitsHtml;
+      '</div>';
     } else {
-      summary = '<section class="card data-empty"><div class="de-ico">🦉</div><h2>' + esc(su.name) + ' 문항 준비 중</h2>' +
+      summaryHTML = '<section class="card data-empty"><div class="de-ico">🦉</div><h2>' + esc(su.name) + ' 문항 준비 중</h2>' +
         '<p>' + esc(S.meta.dataNote || '이 과목의 문항 데이터는 아직 연결되지 않았어요.') + '</p></section>';
     }
-    return '<div class="screen narrow">' +
-      topbar({ title: su.name, sub: su.round + ' 시험 · ' + su.units.length + '단원 · ' + fmt(visTotal) + '문항' }) +
-      (su.total > 0 ? essenceToggleHTML(true) + typeFilterHTML(si) : '') +
-      summary +
+    return '<div class="screen narrow subject-clean">' +
+      topbar({ title: su.name, sub: su.round + ' 시험 · ' + su.units.length + '단원 · ' + fmt(visTotal) + '문항', gear: false,
+        right: (su.total > 0 ? '<button type="button" class="gear-btn" id="subjectGearBtn" data-act="open-subject-settings" aria-label="학습 범위·유형 설정" title="학습 범위·유형 설정"><span aria-hidden="true">⚙️</span></button>' : '') }) +
+      (su.total > 0 ? summaryHTML + sheetHTML : summaryHTML) +
     '</div>';
   }
 
@@ -3217,7 +3265,7 @@
     if (!srAvailable()) return { on: false, text: '🎤 음성답하기 · 이 기기 미지원 — O/X 버튼으로 답해 주세요' };
     if (!S.settings.voice) return { on: false, text: '🎤 음성답하기 꺼짐 — 여기를 누르면 켜져요' };
     if (V.gestureNeeded) return { on: false, text: '🎤 음성답하기 꺼짐 — 여기를 한 번 누르면 자동으로 들어요' };
-    return { on: true, text: '🎤 음성답하기 켜짐 — “오” 또는 “엑스”로 답해요' };
+    return { on: true, text: '🎤 음성답하기 켜짐 — “참” 또는 “거짓”으로 답해요' };
   }
 
   function audioBarHTML(s, it) {
@@ -3252,7 +3300,7 @@
         '<div class="ab-actions">' +
           '<button type="button" class="ab-btn primary" data-act="play" data-v="q"' + (has ? '' : ' disabled') + '>' + (playing === 'q' ? '⏸ 일시정지' : '▶ 문제 듣기') + '</button>' +
           '<button type="button" class="ab-btn" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '📖 해설') + '</button>' +
-          '<button type="button" class="ab-btn voice' + voiceCls + '" id="voiceBtn" data-act="mic"' + (voiceOx ? '' : ' data-voice="off-qt"') + ' title="' + voiceTitle + '" aria-pressed="' + (voiceOx && st.voice ? 'true' : 'false') + '">🎤 음성답하기</button>' +
+          '<button type="button" class="ab-btn voice' + voiceCls + '" id="voiceBtn" data-act="mic"' + (voiceOx ? '' : ' data-voice="off-qt"') + ' title="' + voiceTitle + '" aria-pressed="' + (voiceOx && st.voice ? 'true' : 'false') + '">🎤 음성답하기 ("참"/"거짓")</button>' +
         '</div>' +
         '<div class="ab-opts">' +
           '<div class="seg small" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.short) + '</button></div>' +
@@ -3269,6 +3317,38 @@
         '<div class="ex-toggles ab-explain-toggles" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div>' +
       '</div>';
     var tipHtml = '<div class="ab-tip' + (voiceOx && (!st.voice || V.gestureNeeded) ? ' need' : '') + '" id="voiceTip">' + esc(tipTxt) + '</div>';
+    // ── 🦉 쇼츠형 다크 테마: 화면 밖에는 슬림 [▶ 문제 듣기 / ▶ 해설 듣기] · [🎤 음성답하기] · 작은 설정 요약만 —
+    //    여/남·배속·자동 낭독·자동 넘김·해설 듣기 모드·음성 답하기·테마는 전부 ⚙️ 바텀시트(studySheetHTML) 안에 모은다.
+    if (studyTheme() === 'shorts') {
+      if (s.answered) {
+        var infS = audioInfo(it);
+        var eLenS = infS ? Math.max(0, infS.e[1] - infS.e[0]) : 0;
+        var initTimeS = has ? ('0:00 / ' + fmtTime(eLenS)) : '';
+        var vNameS = audioDisplay(st.gender === 'male' ? 'male' : 'female').name;
+        var rateTxtS = Number(st.rate).toFixed(1) + 'x';
+        return '<div class="audiobar compact shorts-answered' + (has ? '' : ' noaudio') + '" id="audiobar">' +
+          '<div class="ab-mini">' +
+            '<span class="exp-pill">핵심 해설</span>' +
+            '<button type="button" class="ab-btn primary ab-mini-play sh-explain-play" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ ' : '▶ ') + esc(vNameS) + ' · ' + rateTxtS + ' 해설 듣기</button>' +
+            (has ? '<span class="ab-mini-time" id="audtime">' + esc(initTimeS) + '</span>' : '') +
+            '<span class="ab-mini-prog" aria-hidden="true"><i id="audbar" style="width:0%"></i></span>' +
+          '</div>' +
+          '<div class="ab-status ab-mini-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span></div>' +
+          '<span class="sr-only" id="voiceTip">' + esc(tipTxt) + '</span>' +
+        '</div>';
+      }
+      return '<div class="audiobar shorts-bar' + (has ? '' : ' noaudio') + '" id="audiobar">' +
+          '<div class="sb-main">' +
+            '<button type="button" class="ab-btn primary sb-play" id="abPlayQ" data-act="play" data-v="q"' + (has ? '' : ' disabled') + '>' + (playing === 'q' ? '⏸ 듣는 중…' : '▶ 문제 듣기') + '</button>' +
+            '<span class="sb-spacer"></span>' +
+            '<button type="button" class="ab-btn voice' + voiceCls + '" id="voiceBtn" data-act="mic"' + (voiceOx ? '' : ' data-voice="off-qt"') + ' title="' + voiceTitle + '" aria-pressed="' + (voiceOx && st.voice ? 'true' : 'false') + '">🎤 음성답하기 ("참"/"거짓")</button>' +
+            '<button type="button" class="sb-summary" id="studySettingChip" data-act="open-study-settings" aria-label="음성·화면 설정 열기">' + esc(studySettingsSummary()) + '</button>' +
+          '</div>' +
+          '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
+          '<div class="ab-prog"><i id="audbar" style="width:0%"></i></div>' +
+          '<span class="sr-only" id="voiceTip">' + esc(tipTxt) + '</span>' +
+        '</div>';
+    }
     // ── 채점 후: 거대한 오디오 패널을 슬림 1줄 미니 바(약 46px)로 자동 접힘 ──
     //    [▶/⏸ 해설] [진행시간] [슬림 진행바] [여/남] [1.2x] [⚙ 상세] + 상태 한 줄
     //    ⚙ 상세를 누르면 기존 전체 패널(문제 듣기·음성답하기·자동 낭독·문제 자동 넘김·모든 해설/틀린 문제만 해설·힌트)이
@@ -3633,6 +3713,24 @@
       }
     }
     if (srsTxt) parts.push('<span class="srs-chip slim-chip" id="srsChip" title="망각곡선 간격 반복(SRS) — 다음 자동 복습 일정">' + esc(srsTxt) + '</span>');
+    if (studyTheme() === 'shorts') {
+      // 🦉 쇼츠형 다크 — 상단 3D O/X 배지 + 대형 [정답은 O/X!] 배너 (+ 핵심 한 줄·연속·SRS)
+      var isOx = it.qt === 'ox';
+      var ansLetter = isOx ? (it.a === 'O' ? 'O' : 'X') : (ok ? '✓' : '✗');
+      var badgeCls = isOx ? (it.a === 'O' ? 'o' : 'x') : (ok ? 'ok' : 'no');
+      var titleS = isOx ? (ok ? ('정답은 ' + it.a + '! 🎉') : ('아쉬워요! 정답은 ' + it.a))
+        : (ok ? '정답이에요! 🎉' : ('아쉬워요! 정답은 ' + ansTxt));
+      var leadS = '';
+      try { leadS = explainParts(it).lead || ''; } catch (eS) {}
+      return '<div class="resultbanner slim shorts-banner ' + (ok ? 'correct' : 'wrong') + '">' +
+        '<div class="rmark ans-badge ' + badgeCls + '">' + esc(ansLetter) + '</div>' +
+        '<div class="ans-info">' +
+          '<b class="rtitle">' + esc(titleS) + '</b>' +
+          (leadS ? '<div class="ans-sub">' + esc(leadS) + '</div>' : '') +
+          '<div class="rmini">' + parts.join('<span class="rdot" aria-hidden="true">·</span>') + '</div>' +
+        '</div>' +
+      '</div>';
+    }
     return '<div class="resultbanner slim ' + (ok ? 'correct' : 'wrong') + '">' +
       '<div class="rmark">' + (ok ? '✓' : '✗') + '</div>' +
       '<b class="rtitle">' + (ok ? '정답입니다!' : '오답입니다!') + '</b>' +
@@ -3664,14 +3762,22 @@
     var e2body = p.e1rows.length ? e2RowsHTML(p.e1rows) : (p.e1 ? '<p>' + numHi(esc(p.e1)) + '</p>' : '');
     var e3body = traps + (p.e2 ? '<p>' + numHi(esc(p.e2)) + '</p>' : '');
     var nb = neighborHTML(it);
-    return banner +
+    var shorts = studyTheme() === 'shorts';
+    var t1 = shorts ? ('왜 ' + word + '인가? (핵심 원리)') : ('왜 ' + word + '인가');
+    var t2 = shorts ? '같이 알아야 할 핵심 비교' : '핵심 개념';
+    var t3 = shorts ? '함정 포인트 · 바꿔치기 주의' : '함정 · 바꿔치기';
+    var expHead = ''; // 쇼츠형: '핵심 해설' 골드 배지는 해설 듣기 줄(audiobar) 왼쪽에 함께 — 줄 하나를 아낀다
+    var srcHtml = it.src ? (shorts
+      ? '<details class="shorts-src"><summary>📄 출처·근거 보기 (눌러서 펼치기)</summary><div class="srcline">출처: ' + esc(cleanUI(it.src)) + '</div></details>'
+      : '<div class="srcline">출처: ' + esc(cleanUI(it.src)) + '</div>') : '';
+    return banner + expHead +
       '<div class="explain">' +
-        '<div class="ecard e1"><div class="ehead"><span class="enum">1</span><span class="etitle">왜 ' + esc(word) + '인가</span>' + verdict + '</div>' + e1body + extra + '</div>' +
-        '<div class="ecard e2"><div class="ehead"><span class="enum">2</span><span class="etitle">핵심 개념</span></div>' + e2body + '</div>' +
-        '<div class="ecard e3"><div class="ehead"><span class="enum">3</span><span class="etitle">함정 · 바꿔치기</span></div>' + e3body + '</div>' +
+        '<div class="ecard e1"><div class="ehead"><span class="enum">1</span><span class="etitle">' + esc(t1) + '</span>' + verdict + '</div>' + e1body + extra + '</div>' +
+        '<div class="ecard e2"><div class="ehead"><span class="enum">2</span><span class="etitle">' + esc(t2) + '</span></div>' + e2body + '</div>' +
+        '<div class="ecard e3"><div class="ehead"><span class="enum">3</span><span class="etitle">' + esc(t3) + '</span></div>' + e3body + '</div>' +
         nb +
       '</div>' +
-      (it.src ? '<div class="srcline">출처: ' + esc(cleanUI(it.src)) + '</div>' : '');
+      srcHtml;
   }
 
   function viewFinish(s) {
@@ -3795,6 +3901,79 @@
     '</div>';
   }
 
+  function studyGearHTML() {
+    return '<button type="button" class="gear-btn study-gear" id="studyGearBtn" data-act="open-study-settings" aria-label="음성·화면 설정" title="음성·화면 설정"><span aria-hidden="true">⚙️</span></button>';
+  }
+
+  // 학습 화면 머리말 — 쇼츠형(다크): [←] [시험] [과목] … [⚙️] / 아래 줄: 단원 · 차수 · 🔥 엑기스 + n / total
+  //                    밝은 블루: 기존 topbar 그대로 (오른쪽에 ⚙️ 만 추가)
+  function studyHeaderHTML(s, essShow, curNo, total, theme) {
+    var chip = essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '';
+    var step = '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>';
+    if (theme !== 'shorts') {
+      return topbar({ title: s.title, sub: s.sub, right: chip + step + studyGearHTML() });
+    }
+    var su = (s.si != null && S.meta.subjects[s.si]) ? S.meta.subjects[s.si] : null;
+    var examTxt = S.meta.name || '';
+    var subjTxt = su ? su.name : (s.title || '');
+    var subBits = [];
+    if (s.title && su) subBits.push(s.title);
+    if (su && su.round) subBits.push(su.round);
+    if (!su && s.sub) subBits.push(s.sub);
+    return '<header class="topbar shorts-top">' +
+        '<button type="button" class="backbtn" data-act="back" aria-label="전단계로 돌아가기" title="전단계로"><span aria-hidden="true">←</span></button>' +
+        '<div class="shorts-pills"><span class="sp-pill sp-exam">' + esc(examTxt) + '</span>' +
+          (subjTxt ? '<span class="sp-pill sp-subj">' + esc(subjTxt) + '</span>' : '') + '</div>' +
+        '<div class="topbar-right">' + studyGearHTML() + '</div>' +
+      '</header>' +
+      '<div class="shorts-subline">' +
+        '<span class="shorts-subtxt">' + esc(subBits.join(' · ')) + (subBits.length && chip ? ' · ' : '') + chip + '</span>' + step +
+      '</div>';
+  }
+
+  // ⚙️ 음성·화면 설정 바텀시트 — 화면 밖의 모든 상세 설정(목소리·배속·자동 낭독·자동 넘김·해설 듣기 모드·음성 답하기·테마)을 여기 한 곳에 모은다.
+  //   · shorts 테마: 전체 설정 · 맨 아래 '학습 화면 테마: 쇼츠형 다크 / 밝은 블루'(localStorage 저장 · 언제든 되돌리기)
+  //   · light 테마: 테마 전환만 (나머지 설정은 기존 오디오 바에서 그대로 · 중복 ID 방지)
+  function studySheetHTML(theme) {
+    var st = S.settings;
+    var open = !!S.studySheetOpen;
+    var fem = audioDisplay('female'), mal = audioDisplay('male');
+    var inner;
+    if (theme === 'shorts') {
+      var rateBtns = rateOptions().map(function (r) {
+        return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
+      }).join('');
+      inner =
+        '<div class="sh-row"><div class="sh-label"><b>목소리</b><span>편안한 아나운서 톤</span></div>' +
+          '<div class="seg sh-seg" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + ' (' + esc(fem.name.replace(/^[여남]성\s*/, '')) + ')</button>' +
+          '<button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.short) + ' (' + esc(mal.name.replace(/^[여남]성\s*/, '')) + ')</button></div></div>' +
+        '<div class="sh-row"><div class="sh-label"><b>재생 속도</b><span>출퇴근엔 1.2x 추천</span></div>' +
+          '<div class="seg sh-seg" aria-label="배속">' + rateBtns + '</div></div>' +
+        '<div class="sh-row"><div class="sh-label"><b>자동 낭독</b><span>문제 바뀌면 자동 재생</span></div>' +
+          '<button type="button" class="toggle sh-toggle' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" role="switch" aria-checked="' + (st.autoRead ? 'true' : 'false') + '" aria-label="자동 낭독"></button></div>' +
+        '<div class="sh-row"><div class="sh-label"><b>문제 자동 넘김</b><span>해설 끝나면 다음 문제 (끄면 반복 재생)</span></div>' +
+          '<button type="button" class="toggle sh-toggle' + (st.autoNext ? ' on' : '') + '" id="autoNextChip" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="문제 자동 넘김"></button></div>' +
+        '<div class="sh-row sh-row-col"><div class="sh-label"><b>해설 듣기</b><span>모든 해설 vs 틀린 문제만</span></div>' +
+          '<div class="ex-toggles ab-explain-toggles sh-explain" id="abExplainMode" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div></div>' +
+        '<div class="sh-row"><div class="sh-label"><b>음성 답하기</b><span>“참” / “거짓”으로 말로 답해요</span></div>' +
+          '<button type="button" class="toggle sh-toggle' + (st.voice ? ' on' : '') + '" id="studyVoiceToggle" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div>' +
+        '<div class="sh-row sh-theme-row"><div class="sh-label"><b>학습 화면 테마</b><span>언제든 1초 만에 되돌려 쓸 수 있어요</span></div>' +
+          '<div class="seg sh-seg" id="studyThemeSeg" aria-label="학습 화면 테마"><button type="button" class="on" data-act="set-study-theme" data-v="shorts">쇼츠형 다크</button><button type="button" data-act="set-study-theme" data-v="light">밝은 블루</button></div></div>';
+    } else {
+      inner = '<div class="sh-row sh-theme-row"><div class="sh-label"><b>학습 화면 테마</b><span>지금은 밝은 블루 화면이에요</span></div>' +
+          '<div class="seg sh-seg" id="studyThemeSeg" aria-label="학습 화면 테마"><button type="button" data-act="set-study-theme" data-v="shorts">쇼츠형 다크</button><button type="button" class="on" data-act="set-study-theme" data-v="light">밝은 블루</button></div></div>' +
+          '<p class="sh-note">음성·학습 설정은 문제 화면 아래 오디오 바에서 바로 바꿀 수 있어요.</p>';
+    }
+    return '<div class="study-sheet-wrap' + (open ? ' open' : '') + '" id="studySheetWrap">' +
+      '<div class="study-sheet-backdrop" data-act="close-study-settings"></div>' +
+      '<div class="study-sheet" role="dialog" aria-modal="true" aria-label="음성·화면 설정">' +
+        '<div class="sheet-grip"></div>' +
+        '<div class="study-sheet-head"><h3>⚙️ 음성 · 화면 설정</h3><button type="button" class="study-sheet-close" id="studySheetClose" data-act="close-study-settings" aria-label="설정 닫기">✕</button></div>' +
+        inner +
+      '</div>' +
+    '</div>';
+  }
+
   function viewStudy(s) {
     if (s && s.mode === 'review' && s.total === 0) return s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
     if (s && s.mode === 'wrong' && s.total === 0 && s.wrongEmpty) return viewWrongEmpty(s);
@@ -3824,25 +4003,27 @@
       barHtml = '<div class="study-hints" id="studyHints">' + studyHintsHTML(s, it) + '</div>' + studyControlsHTML(s, it);
     }
     var essShow = essenceOn() && (s.mode === 'unit' || s.mode === 'subject' || s.mode === 'quick' || s.mode === 'resume');
-    return '<div class="screen narrow study-screen' + (s.answered ? ' answered' : '') + '">' +
-      topbar({
-        title: s.title, sub: s.sub,
-        right: (essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '') + '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>'
-      }) +
+    var theme = studyTheme();
+    var askBtn = s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>';
+    var qTxtClean = cleanUI(it.q);
+    var qCls = qTxtClean.length > 100 ? ' q-xl' : qTxtClean.length > 58 ? ' q-lg' : '';
+    return '<div class="screen narrow study-screen theme-' + theme + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '">' +
+      studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       '<div class="study-body">' +
         (s.mode === 'review' ? rvFilterBarHTML('review', srsDueTypeCounts(), reviewTypeSel()) : '') +
-        '<section class="qcard" id="qcard">' +
-          '<div class="qmeta">' + questionMetaChips(it) +
-            (s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>') +
-          '</div>' +
-          given +
-          '<p class="qtext">' + esc(cleanUI(it.q)) + '</p>' +
-        '</section>' +
-        audioBarHTML(s, it) +
+        '<div class="study-hero">' +
+          '<section class="qcard" id="qcard">' +
+            '<div class="qmeta">' + questionMetaChips(it) + askBtn + '</div>' +
+            given +
+            '<p class="qtext' + qCls + '">' + esc(qTxtClean) + '</p>' +
+          '</section>' +
+          audioBarHTML(s, it) +
+        '</div>' +
         '<section id="explainArea">' + (s.answered ? explainHTML(s, it) : '') + '</section>' +
       '</div>' +
       '<div class="actbar" id="actbar"><div class="actbar-inner">' + barHtml + '</div></div>' +
+      studySheetHTML(theme) +
     '</div>';
   }
 
@@ -5378,6 +5559,7 @@
       if (token !== S.renderToken || html == null) return;
       document.body.dataset.screen = S.route.name;
       document.body.dataset.essence = essenceOn() ? 'on' : 'off';
+      document.body.dataset.studyTheme = (S.route.name === 'study') ? studyTheme() : '';
       app.innerHTML = html;
       renderTabbar();
       updateDemoBar();
@@ -5574,6 +5756,36 @@
         break;
       }
       case 'resume': navigate('#/study/resume'); break;
+      case 'open-study-settings': S.studySheetOpen = true; render(); break;
+      case 'close-study-settings':
+        if (S.studySheetOpen) { S.studySheetOpen = false; render(); }
+        break;
+      case 'set-study-theme': {
+        var thv = el.getAttribute('data-v') === 'light' ? 'light' : 'shorts';
+        if (studyTheme() === thv) break;
+        S.settings.studyTheme = thv; saveSettings();
+        toast(thv === 'shorts' ? '학습 화면을 쇼츠형 다크로 바꿨어요.' : '학습 화면을 밝은 블루로 되돌렸어요.');
+        render();
+        break;
+      }
+      case 'open-subject-settings': S.subjectSheetOpen = true; render(); break;
+      case 'close-subject-settings':
+        if (S.subjectSheetOpen) { S.subjectSheetOpen = false; render(); }
+        break;
+      case 'start-subject': {
+        // 홈·과목 목록의 과목 카드 본문 탭 → 과목 상세(중복 설정 화면) 없이 바로 현재 모드 문제 풀이(쇼츠형 풀스크린)로 직행
+        var stSi = parseInt(el.getAttribute('data-si'), 10);
+        if (!isFinite(stSi) || !S.meta.subjects[stSi]) break;
+        navigate('#/study/subject/' + stSi);
+        break;
+      }
+      case 'open-subject': {
+        // 과목 카드의 작은 [단원 ›] 보조 버튼 → 단원(파트) 목록이 있는 과목 상세로
+        var osSi = parseInt(el.getAttribute('data-si'), 10);
+        if (!isFinite(osSi) || !S.meta.subjects[osSi]) break;
+        navigate('#/subject/' + osSi);
+        break;
+      }
       case 'open-goal': openSheet('goal'); break;
       case 'goal-pick': {
         S.settings.goal = clampGoal(parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20));
@@ -6114,6 +6326,7 @@
       if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
       if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
       if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
+      if (S.settings.studyTheme !== 'light') S.settings.studyTheme = 'shorts';
       if (!S.settings.types || typeof S.settings.types !== 'object' || Array.isArray(S.settings.types)) S.settings.types = { ox: true, calc: true, short: true };
       TYPE_KEYS.forEach(function (k) { if (typeof S.settings.types[k] !== 'boolean') S.settings.types[k] = true; });
       (function () {
@@ -6186,6 +6399,9 @@
     stack: function () { return S.nav.stack.slice(); },
     audioInfo: function (it) { return audioInfo(it); },
     parseVoice: function (s) { return parseVoice(s); },
+    studyTheme: function () { return studyTheme(); },
+    setStudyTheme: function (v) { S.settings.studyTheme = (v === 'light') ? 'light' : 'shorts'; saveSettings(); render(); return studyTheme(); },
+    studySheetOpen: function () { return !!S.studySheetOpen; },
     neighbors: function () { return S.neighbors; },
     neighborFor: function (it) { return neighborFor(it); },
     neighborHtmlFor: function (it) { return neighborHTML(it); },
