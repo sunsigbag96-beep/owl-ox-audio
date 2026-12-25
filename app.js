@@ -2374,7 +2374,7 @@
       queue: [], total: 0, stats: { done: 0, correct: 0, wrong: 0 },
       requeued: {}, answered: false, ok: null, msg: '', given: '', draft: '',
       hints: {}, finished: false, isWrongMode: false, pendingRequeue: null,
-      seen: {}, pendingMaster: [], masterSkip: {},   // 🎯 마스터 모드 — 이 세션에 나온 문항 · 삽입 대기 보강 · 건너뛴 개념
+      seen: {}, pendingMaster: [], masterSkip: {}, masterQueued: {},   // 🎯 마스터 모드 — 이 세션에 나온 문항 · 삽입 대기 보강 · 건너뛴 개념 · 보강 예약 기록
     }, base);
   }
 
@@ -3666,6 +3666,48 @@
     '</div>';
   }
 
+  // 🎯 마스터 모드 "작동 중" 미니 배지 — 학습 화면 상단(진행 바 아래)의 아주 작은 알약(높이 24px · 탭 없는 표시 전용).
+  //   · 이번 세션에서 마스터 모드가 추적 중인 개념(masterQueued — 오답·'모르겠어요'로 보강 예약) 중
+  //     아직 mastered 전이고 '이 개념 나중에'(masterSkip)로 건너뛰지 않은 개념이 1개 이상일 때만 보인다.
+  //   · 대기 구간(보강 문제가 나오기 전 · 보강 정답 1회 뒤 2연속 정답 전) → '🎯 마스터 모드 작동 중 · 대기 N'
+  //   · 보강 문항이 실제로 출제된 화면 → 같은 자리에서 '🎯 마스터 모드 작동 중 · {개념명} · 0/2' (또는 1/2)
+  //   · 2연속 정답으로 마스터 완료되면(status='mastered') 자동으로 사라진다(기존 '🎉 마스터 완료!' 토스트 유지).
+  function masterActiveConceptIds(s) {
+    var out = [];
+    if (!s || !masterOn()) return out;
+    var mq = s.masterQueued || {};
+    for (var cid in mq) {
+      if (!Object.prototype.hasOwnProperty.call(mq, cid)) continue;
+      if (s.masterSkip && s.masterSkip[cid]) continue;
+      var m = masteryRecord(cid);
+      if (!m || m.status === 'mastered') continue;
+      out.push(cid);
+    }
+    return out;
+  }
+  function masterMiniBadgeHTML(s, e, it) {
+    if (!s || !masterOn()) return '';
+    var active = masterActiveConceptIds(s);
+    if (e && e._isMasterFollowup && masteryOnItem(it)) {
+      var m = masteryRecord(it.conceptId);
+      if (!(m && m.status === 'mastered')) {
+        var cname = e._followupReason || it.conceptName || '';
+        var streak = Math.max(0, Math.min(2, Number(m && m.streak) || 0));
+        return '<div class="master-mini-row" id="masterMiniRow">' +
+          '<span class="master-mini-badge followup" id="masterMiniBadge" role="status" aria-live="polite" data-state="followup" data-count="' + active.length + '" data-streak="' + streak + '" data-concept-id="' + esc(it.conceptId) + '">' +
+            '<span class="mmb-lead">🎯 마스터 모드 작동 중 · </span><span class="mmb-name">' + esc(cname) + '</span><span class="mmb-tail"> · ' + streak + '/2</span>' +
+          '</span>' +
+        '</div>';
+      }
+    }
+    if (!active.length) return '';
+    return '<div class="master-mini-row" id="masterMiniRow">' +
+      '<span class="master-mini-badge" id="masterMiniBadge" role="status" aria-live="polite" data-state="waiting" data-count="' + active.length + '">' +
+        '<span class="mmb-lead">🎯 마스터 모드 작동 중 · </span><span class="mmb-tail">대기 ' + active.length + '</span>' +
+      '</span>' +
+    '</div>';
+  }
+
   function voiceStateInfo() {
     if (!srAvailable()) return { on: false, text: '🎤 음성답하기 · 이 기기 미지원 — O/X 버튼으로 답해 주세요' };
     if (!S.settings.voice) return { on: false, text: '🎤 음성답하기 꺼짐 — 여기를 누르면 켜져요' };
@@ -4508,6 +4550,7 @@
     return '<div class="screen narrow study-screen theme-' + theme + (isStudyDarkTheme(theme) ? ' theme-dark' : '') + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '">' +
       studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
+      masterMiniBadgeHTML(s, e, it) +
       '<div class="study-body">' +
         (s.mode === 'review' ? rvFilterBarHTML('review', reviewDueTypeCounts(), reviewTypeSel()) + reviewMasterSummaryHTML() : '') +
         '<div class="study-hero">' +
@@ -6292,6 +6335,7 @@
         saveSettings();
         if (!S.settings.masterMode && S.session) {
           S.session.pendingMaster = [];
+          S.session.masterQueued = {};   // 미니 배지·보강 추적 초기화(다시 ON 해도 이전 세션 예약이 되살아나지 않게)
           var qM = [], addM = 0;
           (S.session.queue || []).forEach(function (e2) {
             if (e2 && e2._isMasterFollowup) {
