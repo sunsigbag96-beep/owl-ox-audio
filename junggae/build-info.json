@@ -2,9 +2,9 @@
  "examId": "junggae",
  "order": 2,
  "name": "공인중개사",
- "builtAt": "2026-12-25T19:14:23+09:00",
- "buildHash": "0f7e7558",
- "cacheName": "owl-frame-junggae-0f7e7558",
+ "builtAt": "2026-12-25T19:36:06+09:00",
+ "buildHash": "c77d6807",
+ "cacheName": "owl-frame-junggae-c77d6807",
  "total": 6973,
  "counts": {
   "ox": 6376,
@@ -83,13 +83,13 @@
   "exams/junggae/merged/s1.json": "17c27c770392be37df45ab69368cdd91182d61977b49efbd52fe2e0a4a07cdbc",
   "exams/junggae/merged/s2.json": "fe789c6e5e21461e48eefd1f057daa744945dc874ab0d5e277ac000e493a82b3",
   "exams/junggae/merged/s3.json": "82eaeac0f124b72f2df010e1d734597c7075386ac709efcb26858293fed96b85",
-  "exams/junggae/merged/s4.json": "61eebcceb259eec6b16a123d0040ae104c76ea23d5b6ad9a4861f5dd25e7fa8a",
-  "exams/junggae/merged/s5.json": "0cd8b9117c3c7efa12317cb5bc87e989e27805dcb30336f2054eef8126afbb6c",
+  "exams/junggae/merged/s4.json": "4b90658a635b7a58c38e6ae985561d1d7573b2d25d210ffe1992f85b0c5ed8fd",
+  "exams/junggae/merged/s5.json": "7ac2bf6c47f9eb40b7191e163bfe09d025160f33b16a4fa238e30e32805fe356",
   "audio_index": "123a6a787a09ac4b6c30f1ec8ab233bedbbc21af9c798b160d1d915a0c2c08e0",
   "catalog": "d047cdda5e0cf6843c51b3b6a4a288e1cda4d5436f2d877dae38277477ecccba"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 14943779,
- "distMB": 14.25
+ "distBytes": 15328155,
+ "distMB": 14.62
 }
