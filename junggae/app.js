@@ -5239,6 +5239,29 @@
           '<div class="goal-custom-row"><input id="goalCustomInput" class="af-input" type="number" inputmode="numeric" min="' + goalMin() + '" max="' + goalMax() + '" step="1" data-allow-select value="' + st.goal + '">' +
           '<button type="button" class="btn navy" id="goalCustomSave" data-act="goal-custom-save">저장</button></div>' +
           '<div class="goal-preview" id="goalPreview">' + esc(goalPaceText(st.goal)) + '</div></div></div>';
+    // ③-2 학습 화면 — 학습 화면 테마 · 출제 순서 (학습 화면 ⚙️ 시트와 같은 설정 · 같은 set-study-theme / set-order-mode 동작 재사용 · localStorage 저장)
+    //   · 테마 3종: 1호 딥 네이비 / 로열 블루 / 밝은 블루 · 2호 딥 포레스트 / 에메랄드 / 밝은 그린 (1줄 균등 3열)
+    //   · 출제 순서 2종: 랜덤(기본) / 순서대로 (1줄 균등 2열) — ⚙️ 시트와 S.settings 를 함께 읽어 항상 같은 선택값을 보여 준다
+    var curTheme = studyTheme();
+    var setThemeBtns = studyThemeOptions().map(function (o) {
+      var on = curTheme === o.id;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-study-theme" data-v="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
+    }).join('');
+    var curOrder = orderMode();
+    var setOrderBtns = orderModeOptions().map(function (o) {
+      var on = curOrder === o.id;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-order-mode" data-v="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
+    }).join('');
+    var displayHtml = '<section class="section" id="setDisplay"><div class="section-head"><h2 class="section-title">학습 화면 <small>테마 · 출제 순서</small></h2></div>' +
+        '<div class="card set-card set-display-card" id="setThemeCard"><div class="set-display-row">' +
+          '<div class="set-label"><b>학습 화면 테마</b><span>학습 화면 배경색을 바꿔요 · 탭 한 번으로 저장</span></div>' +
+          '<div class="seg set-display-seg set-theme-seg" id="studyThemeSeg" role="group" aria-label="학습 화면 테마">' + setThemeBtns + '</div>' +
+        '</div></div>' +
+        '<div class="card set-card set-display-card" id="setOrderCard"><div class="set-display-row">' +
+          '<div class="set-label"><b>출제 순서</b><span>' + (curOrder === 'seq' ? '단원 안 문항을 1번부터 차례대로 출제해요' : '새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제해요') + '</span></div>' +
+          '<div class="seg set-display-seg set-order-seg" id="studyOrderSeg" role="group" aria-label="출제 순서">' + setOrderBtns + '</div>' +
+        '</div></div>' +
+      '</section>';
     return '<div class="screen narrow settings-screen" id="settingsScreen">' +
       topbar({ title: '설정', sub: '결제 · 알람 · 학습 환경', gear: false }) +
       '<section class="section" id="setPlan"><div class="section-head"><h2 class="section-title">결제 · 이용권</h2></div>' +
@@ -5247,6 +5270,7 @@
         '<div class="card set-card" id="alarmCard">' + alarmHtml + '</div></section>' +
       '<section class="section" id="setFree"><div class="section-head"><h2 class="section-title">무료 문제 안내</h2></div>' +
         '<div class="card set-card" id="freeCard">' + freeHtml + '</div></section>' +
+      displayHtml +
       '<section class="section" id="setStudy"><div class="section-head"><h2 class="section-title">학습 환경</h2></div>' +
         '<div class="card set-card" id="studyCard">' + studyHtml + '</div></section>' +
       '<section class="section" id="setAccount"><div class="section-head"><h2 class="section-title">계정 · 법적 고지</h2></div>' +
