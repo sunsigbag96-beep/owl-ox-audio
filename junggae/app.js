@@ -160,9 +160,10 @@
       short: d.short || (g === 'male' ? '남' : '여'),
     };
   }
-  // 학습 화면 테마 — 시험별 3종 (S.settings.studyTheme · localStorage 저장 · ⚙️ 설정 바텀시트 3단 칩)
+  // 앱 테마 — 시험별 3종 (S.settings.studyTheme · localStorage 저장 · 설정 탭 + 학습 화면 ⚙️ 시트 3단 칩)
   //   · 1호 주택관리사보: 'shorts' 딥 네이비(기본) · 'royal' 로열 블루 · 'light' 밝은 블루
   //   · 2호 공인중개사:   'shorts' 딥 포레스트(기본) · 'emerald' 에메랄드 · 'light' 밝은 그린
+  //   2026-12-25 사용자 확정: 학습 화면뿐 아니라 앱 전체(홈·과목·오답노트·내 학습·설정·탭 바·헤더·카드·시트)에 즉시 반영.
   //   'light'만 기존 라이트 화면, 나머지(theme-dark)는 쇼츠형 다크 레이아웃을 공유한다.
   function studyThemeOptions() {
     if (S.meta && S.meta.examId === 'junggae') return [
@@ -187,6 +188,22 @@
   }
   function isStudyDarkTheme(th) { return (th || studyTheme()) !== 'light'; }
   function studyThemeLabel(id) { var o = studyThemeOption(id || studyTheme()); return o ? o.label : ''; }
+  // 앱 전체 테마 동기화(2026-12-25) — S.settings.studyTheme 를 html·body 클래스로 즉시 반영
+  //   · body.app-theme-shorts / app-theme-royal / app-theme-emerald / app-theme-light (+ app-theme-dark)
+  //   · 설정 탭에서 탭하는 순간 홈·설정·탭 바·헤더·카드 색이 한 번에 바뀐다(core/styles.css 테마 레이어가 이 클래스를 읽는다)
+  var APP_THEME_CLASSES = ['app-theme-shorts', 'app-theme-royal', 'app-theme-emerald', 'app-theme-light', 'app-theme-dark'];
+  function applyAppTheme(th) {
+    var id = th || studyTheme();
+    if (!studyThemeOption(id)) id = 'shorts';
+    var dark = id !== 'light';
+    [document.documentElement, document.body].forEach(function (el) {
+      if (!el || !el.classList) return;
+      for (var i = 0; i < APP_THEME_CLASSES.length; i++) el.classList.remove(APP_THEME_CLASSES[i]);
+      el.classList.add('app-theme-' + id);
+      if (dark) el.classList.add('app-theme-dark');
+      el.setAttribute('data-app-theme', id);
+    });
+  }
   // 화면에 작게 보여 주는 현재 설정 요약 (예: 남 · 1.2x · 자동) — 상세 설정은 ⚙️ 바텀시트 안에만
   function studySettingsSummary() {
     var st = S.settings || {};
@@ -4022,9 +4039,9 @@
       var on = curTheme === o.id;
       return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-study-theme" data-v="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
     }).join('');
-    var themeSub = '탭 한 번으로 바꾸고 자동 저장해요';
-    var themeRow = '<div class="sh-row sh-row-col sh-theme-row"><div class="sh-label"><b>학습 화면 테마</b><span>' + esc(themeSub) + '</span></div>' +
-      '<div class="seg sh-seg sh-theme-seg" id="studyThemeSeg" role="group" aria-label="학습 화면 테마">' + themeBtns + '</div></div>';
+    var themeSub = '앱 전체 색상을 바꿔요 · 탭 한 번으로 자동 저장';
+    var themeRow = '<div class="sh-row sh-row-col sh-theme-row"><div class="sh-label"><b>앱 테마</b><span>' + esc(themeSub) + '</span></div>' +
+      '<div class="seg sh-seg sh-theme-seg" id="studyThemeSeg" role="group" aria-label="앱 테마">' + themeBtns + '</div></div>';
     // 🔀 출제 순서 — 랜덤(기본 · 새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제) ↔ 순서대로(원래 순서 1번→끝)
     //   · 단원(소분류) 진입: 그 단원 안 문항만 섞는다 · 과목 상세 [바로 풀기 →]: 과목 전체 문항을 섞는다
     //   · 단원 순서 자체(1→2→3…)는 절대 안 섞는다 — 단원 완주 후 [다음 단원: ○○○ →] 로 다음 소분류로
@@ -5198,10 +5215,10 @@
       var on = curOrder === o.id;
       return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-order-mode" data-v="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
     }).join('');
-    var displayHtml = '<section class="section" id="setDisplay"><div class="section-head"><h2 class="section-title">학습 화면 <small>테마 · 출제 순서</small></h2></div>' +
+    var displayHtml = '<section class="section" id="setDisplay"><div class="section-head"><h2 class="section-title">앱 테마 <small>색상 · 출제 순서</small></h2></div>' +
         '<div class="card set-card set-display-card" id="setThemeCard"><div class="set-display-row">' +
-          '<div class="set-label"><b>학습 화면 테마</b><span>학습 화면 배경색을 바꿔요 · 탭 한 번으로 저장</span></div>' +
-          '<div class="seg set-display-seg set-theme-seg" id="studyThemeSeg" role="group" aria-label="학습 화면 테마">' + setThemeBtns + '</div>' +
+          '<div class="set-label"><b>앱 테마</b><span>앱 전체 색상을 바꿔요 · 탭 한 번으로 저장</span></div>' +
+          '<div class="seg set-display-seg set-theme-seg" id="studyThemeSeg" role="group" aria-label="앱 테마">' + setThemeBtns + '</div>' +
         '</div></div>' +
         '<div class="card set-card set-display-card" id="setOrderCard"><div class="set-display-row">' +
           '<div class="set-label"><b>출제 순서</b><span>' + (curOrder === 'seq' ? '단원 안 문항을 1번부터 차례대로 출제해요' : '새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제해요') + '</span></div>' +
@@ -5676,6 +5693,7 @@
       document.body.dataset.screen = S.route.name;
       document.body.dataset.essence = essenceOn() ? 'on' : 'off';
       document.body.dataset.studyTheme = (S.route.name === 'study') ? studyTheme() : '';
+      applyAppTheme();   // 앱 전체 테마 — html·body.app-theme-* 항상 현재 S.settings.studyTheme 와 동기화
       app.innerHTML = html;
       renderTabbar();
       updateDemoBar();
@@ -5880,7 +5898,8 @@
         var thOpt = studyThemeOption(el.getAttribute('data-v'));
         if (!thOpt || studyTheme() === thOpt.id) break;
         S.settings.studyTheme = thOpt.id; saveSettings();
-        toast('학습 화면을 ' + thOpt.name + ' 테마로 바꿨어요.');
+        applyAppTheme(thOpt.id);   // 탭하는 순간 홈·설정·탭 바·헤더·카드까지 즉시 전환
+        toast('앱 전체를 ' + thOpt.name + ' 테마로 바꿨어요.');
         render();
         break;
       }
@@ -6540,7 +6559,7 @@
     orderMode: function () { return orderMode(); },
     orderState: function () { return loadOrderState(); },
     nextUnitAfter: function (si, ui) { return nextUnitAfter(si, ui); },
-    setStudyTheme: function (v) { if (studyThemeOption(v)) S.settings.studyTheme = v; saveSettings(); render(); return studyTheme(); },
+    setStudyTheme: function (v) { if (studyThemeOption(v)) { S.settings.studyTheme = v; applyAppTheme(v); } saveSettings(); render(); return studyTheme(); },
     studySheetOpen: function () { return !!S.studySheetOpen; },
     neighbors: function () { return S.neighbors; },
     neighborFor: function (it) { return neighborFor(it); },
