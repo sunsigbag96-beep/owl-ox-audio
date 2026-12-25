@@ -2053,3 +2053,87 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
   .rv-chip { font-size: 12px; gap: 3px; padding: 0 2px; }
   .rv-chip .rv-count { font-size: 10px; min-width: 20px; padding: 0 4px; }
 }
+
+/* ═══════════════ 채점 후 한 화면 컴팩트 해설 모드 (2026-12-25) ═══════════════
+   정답을 채점한 뒤에는 ① 오디오 패널을 슬림 1줄 미니 바(≈46px, ⚙ 상세로 펼침)
+   ② 결과 배너를 슬림 1줄(정답 O · 3연속 · 14일 뒤 복습 통합) ③ 3단 해설 카드를 컴팩트하게 다듬어
+   390×844 한 화면에 1·2·3단 해설이 함께 들어오게 한다. (채점 전 화면은 기존 그대로) */
+.study-screen.answered { padding-bottom: 120px; }
+.study-screen.answered .study-progress { margin: 2px 0 8px; }
+.study-screen.answered .study-body { gap: 8px; }
+.study-screen.answered .qcard { padding: 10px 16px 11px; border-radius: 20px; }
+.study-screen.answered .qmeta { margin-bottom: 5px; gap: 5px; }
+.study-screen.answered .qmeta .qtype { padding: 4px 9px; font-size: 11.5px; }
+.study-screen.answered .qmeta .badge { padding: 2px 7px; font-size: 11px; }
+.study-screen.answered .qmeta .badge.stars { font-size: 12px; padding: 2px 7px; }
+.study-screen.answered .qmeta .meta-plain { font-size: 10.5px; padding: 1px 2px; }
+.study-screen.answered .given-chips { margin-bottom: 6px; }
+.study-screen.answered .qtext { font-size: 19px; line-height: 1.42; }
+
+/* 슬림 1줄 결과 배너 (+ SRS 복습 일정 칩 통합) */
+.resultbanner.slim { min-height: 44px; padding: 7px 11px; gap: 8px; border-radius: 16px; }
+.resultbanner.slim .rmark { width: 26px; height: 26px; border-radius: 9px; font-size: 14px; }
+.resultbanner.slim .rtitle { flex: 0 0 auto; font-size: 14.5px; line-height: 1.2; white-space: nowrap; margin: 0; }
+.resultbanner.slim .rmini { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 10.8px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; line-height: 1.2; }
+.resultbanner.slim .rdot { flex: 0 0 auto; opacity: .5; }
+.resultbanner.slim .srs-chip.slim-chip { flex: 0 0 auto; padding: 0; border: 0; background: transparent; font-size: 10.8px; font-weight: 800; color: inherit; }
+
+/* 슬림 1줄 미니 오디오 바 — [▶/⏸ 해설] [진행시간] [슬림 바] [여/남] [1.2x] [⚙ 상세] */
+.audiobar.compact { padding: 4px 8px 3px; border-radius: 16px; background: #fff; }
+.ab-mini { display: flex; align-items: center; gap: 4px; height: 26px; min-width: 0; }
+.audiobar.compact .ab-mini-play { flex: 0 0 auto; padding: 4px 8px; font-size: 11.5px; min-height: 26px; box-shadow: 0 3px 8px rgba(30, 78, 140, .22); }
+.ab-mini-time { flex: 0 0 auto; font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.02em; }
+.ab-mini-prog { flex: 1 1 24px; min-width: 14px; height: 4px; border-radius: 999px; background: #EEF2F7; overflow: hidden; display: block; }
+.ab-mini-prog > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald-2), var(--emerald)); border-radius: 999px; transition: width .15s linear; }
+.audiobar.compact .ab-mini-seg { flex: 0 0 auto; padding: 2px; }
+.audiobar.compact .ab-mini-seg > button { padding: 2px 6px; font-size: 10.5px; }
+.ab-mini-rate { flex: 0 0 auto; border: 1px solid var(--line-2); background: #fff; border-radius: 999px; padding: 3px 6px; font-size: 10.5px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
+.audiobar.compact .ab-mini-more { flex: 0 0 auto; padding: 3px 7px; font-size: 10.5px; min-height: 24px; }
+.ab-mini-status { margin-top: 1px; font-size: 10.5px; min-height: 12px; line-height: 1.15; gap: 5px; }
+.ab-mini-status #audstatus { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ab-full { margin-top: 6px; padding-top: 7px; border-top: 1px solid var(--line); }
+.ab-full .ab-tip { margin-top: 5px; }
+
+/* 3단 해설 카드 컴팩트 */
+.study-screen.answered .explain { gap: 5px; margin-top: 5px; }
+.study-screen.answered .ecard { padding: 7px 12px 8px; border-radius: 16px; }
+.study-screen.answered .ehead { margin-bottom: 3px; gap: 6px; }
+.study-screen.answered .enum { width: 20px; height: 20px; border-radius: 7px; font-size: 11px; }
+.study-screen.answered .etitle { font-size: 12.5px; }
+.study-screen.answered .ex-verdict { padding: 2px 8px; font-size: 10.5px; }
+.study-screen.answered .ecard p { font-size: 13px; line-height: 1.44; }
+.study-screen.answered .ecard p.ex-lead { font-size: 15.5px; line-height: 1.36; }
+.study-screen.answered .ecard p.ex-body { margin-top: 3px; font-size: 13px; line-height: 1.44; }
+.study-screen.answered .ecard.e3 p { font-size: 13px; line-height: 1.42; }
+.study-screen.answered .e2-rows { gap: 4px; }
+.study-screen.answered .e2-row { grid-template-columns: 52px minmax(0, 1fr); gap: 6px; }
+.study-screen.answered .e2-k { padding: 2px 0 1px; border-radius: 6px; font-size: 10px; }
+.study-screen.answered .e2-v { font-size: 13px; line-height: 1.4; }
+.study-screen.answered .e2-row.concept .e2-v { font-size: 14px; line-height: 1.36; }
+.study-screen.answered .e2-row.basis .e2-v { font-size: 11.5px; line-height: 1.5; }
+.study-screen.answered .e2-more > summary { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 6px; }
+.study-screen.answered .trap-chips { margin: 0 0 4px; gap: 4px; }
+.study-screen.answered .trap-head { font-size: 10.5px; }
+.study-screen.answered .trap-chip { padding: 2px 8px; font-size: 11px; }
+.study-screen.answered .cmp-card { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 5px; margin-top: 6px; align-items: stretch; }
+.study-screen.answered .cmp-col { padding: 6px 8px 7px 10px; border-radius: 12px; }
+.study-screen.answered .cmp-label { font-size: 12.5px; line-height: 1.3; }
+.study-screen.answered .cmp-body { font-size: 11.8px; line-height: 1.38; }
+.study-screen.answered .cmp-vs { width: 22px; height: 20px; font-size: 9px; }
+.study-screen.answered .stepsbox { margin-top: 6px; padding: 8px 10px; border-radius: 12px; }
+.study-screen.answered .stepsbox li { font-size: 12.5px; line-height: 1.42; }
+.study-screen.answered .srcline { font-size: 10.5px; line-height: 1.4; }
+
+/* 2번 카드 — 긴 근거·출처는 기본 접힘(<details>), 탭하면 원문 100% 펼침 */
+.e2-row.e2-more { display: block; }
+.e2-more > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.e2-more > summary::-webkit-details-marker { display: none; }
+.e2-more .e2-sum-txt { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; }
+.e2-more .e2-chev { font-size: 11px; color: var(--muted); transition: transform .15s ease; }
+.e2-more[open] .e2-chev { transform: rotate(180deg); }
+.e2-more[open] .e2-sum-txt { color: var(--navy); }
+.e2-more > .e2-v { margin-top: 5px; padding: 7px 9px; background: #F7F9FC; border-radius: 10px; }
+@media (max-width: 380px) {
+  .resultbanner.slim .rmini { font-size: 10px; }
+  .resultbanner.slim .srs-chip.slim-chip { font-size: 10px; }
+}

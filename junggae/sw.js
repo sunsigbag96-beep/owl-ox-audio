@@ -4,7 +4,7 @@
  * index.html 끝에 다음 한 줄을 넣거나 registerSw.js 를 추가한다:
  *   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
  */
-var CACHE = 'owl-frame-junggae-3b22bae1';
+var CACHE = 'owl-frame-junggae-fa2c57b5';
 var CORE = [
   "./",
   "./index.html",

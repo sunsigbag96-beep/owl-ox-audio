@@ -117,6 +117,7 @@
     listen: null,
     sheet: null,
     playingKind: null,
+    explainPanelOpen: false,   // 채점 후 컴팩트 오디오 미니 바의 '⚙ 상세' 펼침 상태 (다음 문제로 넘어가면 자동 접힘)
     voiceMsg: '',
     renderToken: 0,
     lastFeedback: null,
@@ -2336,6 +2337,7 @@
     var e = s.queue[0];
     if (A.cur) stopAudio();
     S.playingKind = null;
+    S.explainPanelOpen = false;   // 채점 직후에는 항상 슬림 미니 바로 접어 두고, 원하면 ⚙ 상세로 펼친다
     resetExplainState();
     stopVoice();
     if (S.voiceMsg && S.voiceMsg.charAt(0) === '🎤') S.voiceMsg = '';
@@ -2426,6 +2428,7 @@
   function nextQuestion() {
     var s = S.session;
     if (!s) return;
+    S.explainPanelOpen = false;
     resetExplainState();
     stopVoice(); stopAudio();
     S.playingKind = null; S.voiceMsg = '';
@@ -3245,8 +3248,7 @@
     var voiceCls = voiceOx ? (st.voice ? ' on' : ' ready') + (V.gestureNeeded ? ' need' : '') : ' off-qt';
     var voiceTitle = voiceOx ? '마이크로 말로 답하기 — 꺼져 있으면 누르면 바로 켜져요' : '음성 답하기는 O/X 문제 전용이에요 — 계산·단답은 입력칸에 직접 답해 주세요';
     var tipTxt = voiceOx ? voiceTipText() : '🎤 음성답하기는 O/X 문제에서만 쓰는 기능이에요 — 계산·단답은 아래 입력칸에 답을 적어 주세요';
-    return '<div class="audiobar' + (has ? '' : ' noaudio') + '" id="audiobar">' +
-      '<div class="ab-row">' +
+    var rowHtml = '<div class="ab-row">' +
         '<div class="ab-actions">' +
           '<button type="button" class="ab-btn primary" data-act="play" data-v="q"' + (has ? '' : ' disabled') + '>' + (playing === 'q' ? '⏸ 일시정지' : '▶ 문제 듣기') + '</button>' +
           '<button type="button" class="ab-btn" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '📖 해설') + '</button>' +
@@ -3256,18 +3258,43 @@
           '<div class="seg small" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.short) + '</button></div>' +
           '<div class="seg small" aria-label="배속">' + rateBtns + '</div>' +
         '</div>' +
-      '</div>' +
-      '<div class="ab-autoread">' +
+      '</div>';
+    var autoreadHtml = '<div class="ab-autoread">' +
         '<button type="button" class="ab-btn autoread' + (st.autoRead ? ' on' : '') + '" id="autoReadChip" data-act="toggle-autoread" aria-pressed="' + (st.autoRead ? 'true' : 'false') + '" title="문제 화면에 들어오거나 다음 문제로 넘어갈 때 아나운서 음성을 자동으로 읽어 드려요">' + (st.autoRead ? '🔊 자동 낭독 ON' : '🔇 자동 낭독 정지') + '</button>' +
         '<button type="button" class="ab-btn autoread' + (st.autoNext ? ' on' : ' repeat') + '" id="autoNextChip" data-act="toggle-autonext" aria-pressed="' + (st.autoNext ? 'true' : 'false') + '" title="' + (st.autoNext ? '⏭ 문제 자동 넘김 — 해설이 끝나면 다음 문제로 넘어가요 (누르면 🔁 문제 반복 재생)' : '🔁 문제 반복 재생 — 해설이 끝나면 이 문제를 처음부터 계속 다시 읽어 드려요 (누르면 ⏭ 문제 자동 넘김)') + '">' + (st.autoNext ? '⏭ 문제 자동 넘김' : '🔁 문제 반복 재생') + '</button>' +
         '<span class="ar-note" id="autoReadHint">' + esc(autoReadHintText(!!st.autoRead)) + '</span>' +
-      '</div>' +
-      '<div class="ab-explain" id="abExplainMode">' +
+      '</div>';
+    var explainHtml = '<div class="ab-explain" id="abExplainMode">' +
         '<span class="ab-explain-label">해설 듣기</span>' +
         '<div class="ex-toggles ab-explain-toggles" role="group" aria-label="해설 듣기 모드">' + explainToggleHTML('') + '</div>' +
-      '</div>' +
+      '</div>';
+    var tipHtml = '<div class="ab-tip' + (voiceOx && (!st.voice || V.gestureNeeded) ? ' need' : '') + '" id="voiceTip">' + esc(tipTxt) + '</div>';
+    // ── 채점 후: 거대한 오디오 패널을 슬림 1줄 미니 바(약 46px)로 자동 접힘 ──
+    //    [▶/⏸ 해설] [진행시간] [슬림 진행바] [여/남] [1.2x] [⚙ 상세] + 상태 한 줄
+    //    ⚙ 상세를 누르면 기존 전체 패널(문제 듣기·음성답하기·자동 낭독·문제 자동 넘김·모든 해설/틀린 문제만 해설·힌트)이
+    //    그 자리에서 그대로 펼쳐지고, 다시 누르면 접혀요.
+    if (s.answered) {
+      var open = !!S.explainPanelOpen;
+      var infA = audioInfo(it);
+      var eLen = infA ? Math.max(0, infA.e[1] - infA.e[0]) : 0;
+      var initTime = has ? ('0:00 / ' + fmtTime(eLen)) : '';
+      return '<div class="audiobar compact' + (open ? ' open' : '') + (has ? '' : ' noaudio') + '" id="audiobar">' +
+        '<div class="ab-mini">' +
+          (open ? '' : '<button type="button" class="ab-btn primary ab-mini-play" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '▶ 해설') + '</button>') +
+          (has ? '<span class="ab-mini-time" id="audtime">' + esc(initTime) + '</span>' : '') +
+          '<span class="ab-mini-prog" aria-hidden="true"><i id="audbar" style="width:0%"></i></span>' +
+          (open ? '' : '<div class="seg small ab-mini-seg" aria-label="목소리"><button type="button" class="' + (st.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.short) + '</button><button type="button" class="' + (st.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.short) + '</button></div>') +
+          (open ? '' : '<button type="button" class="ab-mini-rate" data-act="cycle-rate" title="배속 바꾸기 — 누를 때마다 ' + esc(rateOptions().map(function (r) { return Number(r).toFixed(1) + 'x'; }).join(' → ')) + '" aria-label="배속 바꾸기">' + Number(st.rate).toFixed(1) + 'x</button>') +
+          '<button type="button" class="ab-btn ab-mini-more" id="abPanelBtn" data-act="toggle-ab-panel" aria-expanded="' + (open ? 'true' : 'false') + '" title="' + (open ? '오디오 상세 접기' : '오디오 상세 펼치기 — 문제 듣기 · 음성답하기 · 자동 낭독 · 문제 자동 넘김 · 해설 듣기') + '">' + (open ? '⚙ 접기' : '⚙ 상세') + '</button>' +
+        '</div>' +
+        '<div class="ab-status ab-mini-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span></div>' +
+        (open ? '<div class="ab-full">' + rowHtml + autoreadHtml + explainHtml + tipHtml + '</div>' : '') +
+      '</div>';
+    }
+    return '<div class="audiobar' + (has ? '' : ' noaudio') + '" id="audiobar">' +
+      rowHtml + autoreadHtml + explainHtml +
       '<div class="ab-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span>' + (has ? '<span id="audtime" style="margin-left:auto"></span>' : '') + '</div>' +
-      '<div class="ab-tip' + (voiceOx && (!st.voice || V.gestureNeeded) ? ' need' : '') + '" id="voiceTip">' + esc(tipTxt) + '</div>' +
+      tipHtml +
       '<div class="ab-prog"><i id="audbar" style="width:0%"></i></div>' +
     '</div>';
   }
@@ -3524,9 +3551,21 @@
     var list = (rows || []).filter(function (r) { return r && r.v; });
     if (!list.length) return '';
     list = list.slice().sort(function (a, b) { return (rank[a.k] == null ? 9 : rank[a.k]) - (rank[b.k] == null ? 9 : rank[b.k]); });
-    return '<div class="e2-rows">' + list.map(function (r) {
-      return '<div class="e2-row ' + (clsMap[r.k] || 'etc') + '"><span class="e2-k">' + esc(r.k) + '</span><span class="e2-v">' + numHi(esc(r.v)) + '</span></div>';
-    }).join('') + '</div>';
+    var inline = '', folded = [];
+    list.forEach(function (r) {
+      var cls = clsMap[r.k] || 'etc';
+      var txt = String(r.v || '');
+      // 긴 '근거'·'출처' 문단(Q-Net … 공공누리 …)은 기본 접힘 — 탭하면 100% 원문 그대로 펼쳐진다 (데이터 보존 100%)
+      if ((r.k === '근거' || r.k === '출처') && txt.length >= 40) { folded.push(r); return; }
+      inline += '<div class="e2-row ' + cls + '"><span class="e2-k">' + esc(r.k) + '</span><span class="e2-v">' + numHi(esc(r.v)) + '</span></div>';
+    });
+    folded.forEach(function (r) {
+      inline += '<details class="e2-row ' + (clsMap[r.k] || 'basis') + ' e2-more" data-e2-k="' + esc(r.k) + '">' +
+        '<summary class="e2-sum"><span class="e2-k">' + esc(r.k) + '</span><span class="e2-sum-txt">' + esc(r.k === '출처' ? '출처 보기' : '출처·근거 보기') + '</span><span class="e2-chev" aria-hidden="true">▾</span></summary>' +
+        '<div class="e2-v">' + numHi(esc(r.v)) + '</div>' +
+      '</details>';
+    });
+    return '<div class="e2-rows">' + inline + '</div>';
   }
   function trapChipsHTML(words) {
     if (!words || !words.length) return '';
@@ -3571,18 +3610,40 @@
     '</section>';
   }
 
+  // 채점 후 슬림 1줄 결과 배너 — [✓ 정답입니다!] + [정답 O · 3연속 · 🔄 14일 뒤 복습]
+  //   기존 배너(정답/오답 + 연속 정답 문구 + 정답 표기)와 SRS 복습 일정 칩(#srsChip)을 한 줄에 통합한다.
+  function slimBannerHTML(s, it, ok, ansTxt) {
+    var srsTxt = srsChipText(S.srs[it.id]);
+    var msg = String(s.msg || '');
+    var parts = [];
+    if (ok) {
+      parts.push('<span class="rmini-ans">정답 ' + esc(it.qt === 'ox' ? it.a : ansTxt) + '</span>');
+      var mm = /(\d+)\s*번\s*연속\s*정답/.exec(msg);
+      if (mm) parts.push('<span class="rmini-streak">' + esc(mm[1] + '연속') + '</span>');
+      else if (msg.indexOf('오답노트에서 지웠어요') >= 0) parts.push('<span class="rmini-streak">오답노트 정리</span>');
+    } else {
+      parts.push('<span class="rmini-ans">정답 ' + esc(ansTxt) + '</span>');
+      if (s.mode === 'trial') {
+        if (s.requeued && s.requeued[it.id]) parts.push('<span class="rmini-streak">' + featInt('requeueMin', 3) + '~' + featInt('requeueMax', 5) + '문제 뒤 재출제</span>');
+      } else if (s.isWrongMode) {
+        parts.push('<span class="rmini-streak">오답노트 유지</span>');
+      } else {
+        parts.push('<span class="rmini-streak">오답노트 담김</span>');
+        if (s.requeued && s.requeued[it.id]) parts.push('<span class="rmini-streak">' + featInt('requeueMin', 3) + '~' + featInt('requeueMax', 5) + '문제 뒤 재출제</span>');
+      }
+    }
+    if (srsTxt) parts.push('<span class="srs-chip slim-chip" id="srsChip" title="망각곡선 간격 반복(SRS) — 다음 자동 복습 일정">' + esc(srsTxt) + '</span>');
+    return '<div class="resultbanner slim ' + (ok ? 'correct' : 'wrong') + '">' +
+      '<div class="rmark">' + (ok ? '✓' : '✗') + '</div>' +
+      '<b class="rtitle">' + (ok ? '정답입니다!' : '오답입니다!') + '</b>' +
+      '<div class="rmini">' + parts.join('<span class="rdot" aria-hidden="true">·</span>') + '</div>' +
+    '</div>';
+  }
+
   function explainHTML(s, it) {
     var ok = s.ok;
     var ansTxt = answerDisplay(it);
-    var banner;
-    if (ok) {
-      banner = '<div class="resultbanner correct"><div class="rmark">✓</div><div class="rbody"><b>정답입니다!</b><div class="rsub">' + esc(s.msg || '') + '</div></div>' +
-        '<div class="rans">정답<b>' + esc(it.qt === 'ox' ? it.a : ansTxt) + '</b></div></div>';
-    } else {
-      banner = '<div class="resultbanner wrong"><div class="rmark">✗</div><div class="rbody"><b>아쉬워요' + (it.qt === 'ox' ? ' — 정답은 ' + it.a : '') + '</b>' +
-        '<div class="rsub">' + esc(s.msg || '') + (s.requeued[it.id] ? ' · ' + featInt('requeueMin', 3) + '~' + featInt('requeueMax', 5) + '문제 뒤 다시 나와요' : '') + '</div></div>' +
-        '<div class="rans">정답<b>' + esc(ansTxt) + '</b></div></div>';
-    }
+    var banner = slimBannerHTML(s, it, ok, ansTxt);
     var word = it.qt === 'ox' ? (it.a === 'O' ? 'O' : 'X') : '이 답';
     var extra = '';
     if (it.qt === 'calc') {
@@ -3604,7 +3665,6 @@
     var e3body = traps + (p.e2 ? '<p>' + numHi(esc(p.e2)) + '</p>' : '');
     var nb = neighborHTML(it);
     return banner +
-      '<div class="srs-row"><span class="srs-chip" id="srsChip" title="망각곡선 간격 반복(SRS) — 다음 자동 복습 일정">' + esc(srsChipText(S.srs[it.id])) + '</span></div>' +
       '<div class="explain">' +
         '<div class="ecard e1"><div class="ehead"><span class="enum">1</span><span class="etitle">왜 ' + esc(word) + '인가</span>' + verdict + '</div>' + e1body + extra + '</div>' +
         '<div class="ecard e2"><div class="ehead"><span class="enum">2</span><span class="etitle">핵심 개념</span></div>' + e2body + '</div>' +
@@ -3764,7 +3824,7 @@
       barHtml = '<div class="study-hints" id="studyHints">' + studyHintsHTML(s, it) + '</div>' + studyControlsHTML(s, it);
     }
     var essShow = essenceOn() && (s.mode === 'unit' || s.mode === 'subject' || s.mode === 'quick' || s.mode === 'resume');
-    return '<div class="screen narrow study-screen">' +
+    return '<div class="screen narrow study-screen' + (s.answered ? ' answered' : '') + '">' +
       topbar({
         title: s.title, sub: s.sub,
         right: (essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '') + '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>'
@@ -5580,6 +5640,25 @@
         render();
         break;
       }
+      case 'cycle-rate': {
+        // 채점 후 슬림 미니 바의 [1.2x] 칩 — 누를 때마다 다음 배속으로 순환 (1.0x → 1.2x → 1.5x → 1.0x)
+        var rOpts = rateOptions();
+        var curRate = Number(S.settings.rate) || 1;
+        var rIdx = 0;
+        for (var ri = 0; ri < rOpts.length; ri++) if (Math.abs(Number(rOpts[ri]) - curRate) < 0.001) rIdx = ri;
+        var nextRate = Number(rOpts[(rIdx + 1) % rOpts.length]) || 1;
+        S.settings.rate = nextRate; saveSettings();
+        if (A.el) { try { A.el.playbackRate = nextRate; } catch (e) {} }
+        toast('배속 ' + nextRate.toFixed(1) + 'x');
+        render();
+        break;
+      }
+      case 'toggle-ab-panel': {
+        // 채점 후 컴팩트 오디오 미니 바의 [⚙ 상세] — 기존 전체 오디오 패널을 그 자리에서 펼치고/접는다
+        S.explainPanelOpen = !S.explainPanelOpen;
+        render();
+        break;
+      }
       case 'set-goal': {
         S.settings.goal = clampGoal(parseInt(el.getAttribute('data-v'), 10) || featInt('goalDefault', 20)); saveSettings();
         toast('하루 목표를 ' + S.settings.goal + '문제로 바꿨어요.');
@@ -6161,6 +6240,7 @@
           S.playingKind = null; S.voiceMsg = '';
           autoReadState.key = null;
           s.answered = false; s.ok = null; s.msg = ''; s.given = ''; s.draft = ''; s.hints = {};
+          S.explainPanelOpen = false;
           render();
           return true;
         }
