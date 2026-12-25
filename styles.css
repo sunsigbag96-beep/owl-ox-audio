@@ -2146,25 +2146,28 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
    ════════════════════════════════════════════════════════════ */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* ── 과목 카드: 본문 탭 = 바로 문제 풀이(쇼츠형 직행) · [단원 ›] = 과목 상세(단원 목록) ── */
+/* ── 과목 카드: 본문 탭 = 단원별 선택 화면(#/subject/{si}) 으로 (2026-12-25 사용자 요청 — [단원 ›] 보조 버튼 제거) ── */
 .subj-card { padding: 0; }
-.subj-main { display: block; width: 100%; border: 0; background: transparent; text-align: left; padding: 15px 92px 14px 20px; border-radius: var(--r-lg); color: inherit; }
-.subj-units { position: absolute; top: 11px; right: 11px; z-index: 2; border: 1px solid rgba(20, 36, 62, .14); background: #fff; color: var(--navy); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; line-height: 1; box-shadow: var(--shadow-sm); white-space: nowrap; }
-.subj-units:hover { background: var(--navy-soft); }
-.subj-units:active { transform: scale(.96); }
+.subj-main { display: block; width: 100%; border: 0; background: transparent; text-align: left; padding: 15px 16px 14px 20px; border-radius: var(--r-lg); color: inherit; }
 
-/* ── 과목 상세(단원 목록) 정리 — 상단 1줄 요약 + 큰 [바로 풀기 →] + 단원 목록 ── */
+/* ── 과목 상세(단원 목록) 정리 — 슬림 요약(절반 높이) + 컴팩트 [바로 풀기 →] + 단원 목록 ── */
 .subject-clean { animation: none; } /* rise(fill both) 애니메이션이 fixed 바텀시트의 기준 상자를 만들지 않게 */
-.subj-hero { position: relative; margin: 4px 0 14px; padding: 15px 16px 15px 20px; border-radius: var(--r-lg); border: 1px solid rgba(25, 45, 75, .10); background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFE 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(20, 36, 62, .09), 0 2px 4px rgba(20, 36, 62, .06); overflow: hidden; }
+.subj-hero { position: relative; margin: 4px 0 10px; padding: 11px 12px 11px 16px; border-radius: 16px; border: 1px solid rgba(25, 45, 75, .10); background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFE 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(20, 36, 62, .09), 0 2px 4px rgba(20, 36, 62, .06); overflow: hidden; }
 .subj-hero::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #3B7BE8 0%, #2458A3 55%, #163A6B 100%); }
 .subj-hero[data-tone="emerald"]::before { background: linear-gradient(180deg, #2EC3A2 0%, #0F9B7E 55%, #0B745D 100%); }
 .subj-hero[data-tone="gold"]::before { background: linear-gradient(180deg, #F0C56E 0%, #D9A441 100%); }
-.subj-hero .sh-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.subj-hero .sh-mode { font-size: 19px; font-weight: 900; letter-spacing: -.02em; color: var(--navy); line-height: 1.25; }
-.subj-hero .sh-sub { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 5px; line-height: 1.45; }
-.subj-hero .type-line { margin-top: 9px; display: flex; gap: 6px; flex-wrap: wrap; }
-.subj-hero .sum-bar { margin: 10px 0 12px; }
-.subj-hero .sh-go { min-height: 54px; font-size: 17px; font-weight: 900; border-radius: 18px; letter-spacing: -.01em; }
+.subj-hero .sh-main { flex: 1 1 auto; min-width: 0; }
+.subj-hero .sh-line { display: flex; align-items: center; gap: 6px; }
+.subj-hero .sh-mode { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.02em; color: var(--navy); line-height: 1.25; }
+.subj-hero .sh-sub { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; line-height: 1.4; }
+.subj-hero .sh-sub .sh-pass { white-space: nowrap; }
+.subj-hero .type-line { margin-top: 5px; display: flex; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+.subj-hero .type-line .badge { font-size: 10.5px; padding: 1px 7px; line-height: 1.35; }
+.subj-hero .sum-bar { margin: 6px 0 0; gap: 8px; }
+.subj-hero .sum-bar .bar { height: 6px; }
+.subj-hero .sum-bar .pct { font-size: 11px; }
+.subj-hero .sh-go { flex: 0 0 auto; align-self: center; min-height: 44px; padding: 0 13px; font-size: 14px; font-weight: 900; border-radius: 14px; letter-spacing: -.01em; white-space: nowrap; }
+.subj-hero.slim { display: flex; align-items: center; gap: 10px; }
 
 /* ── ⚙️ 학습 범위·유형 / 음성·화면 설정 바텀시트 (기본 = 라이트 시트 · .theme-shorts 안에서는 다크 시트) ── */
 .study-sheet-wrap { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
@@ -2245,9 +2248,15 @@ body[data-screen="study"][data-study-theme="shorts"] { background-color: #0a1424
 .study-screen.theme-shorts .study-body { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; max-width: 100%; margin: 0; }
 .study-screen.theme-shorts .study-hero { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; background: rgba(255, 255, 255, .045); border: 1.5px dashed rgba(246, 196, 83, .38); border-radius: 22px; padding: 13px 16px 13px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 10px 28px rgba(0, 0, 0, .28); }
 .study-screen.theme-shorts .qcard { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; background: transparent; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
-.study-screen.theme-shorts .qmeta { flex-wrap: nowrap; overflow-x: auto; margin-right: 112px; margin-bottom: 4px; gap: 5px; scrollbar-width: none; }
-.study-screen.theme-shorts .qmeta::-webkit-scrollbar { display: none; }
-.study-screen.theme-shorts .qmeta > * { flex: 0 0 auto; }
+/* 2026-12-25 사용자 지적("기출 2회 · 20…" 칩 잘림) → 쇼츠형은 한 줄 가로스크롤 대신 줄바꿈 — 어떤 칩도 잘리지 않는다.
+   오른쪽 [▶ 문제 듣기] 자리는 padding-right 로 비워 두고, 칩을 약간 조여 3줄 안으로 정리. */
+.study-screen.theme-shorts .qmeta { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 88px; margin-bottom: 4px; gap: 5px 4px; align-items: center; }
+.study-screen.theme-shorts .qmeta > * { flex: 0 0 auto; max-width: 100%; }
+.study-screen.theme-shorts .qmeta .qtype { padding: 3px 8px; }
+.study-screen.theme-shorts .qmeta .badge { font-size: 10.5px; padding: 2px 5px; }
+.study-screen.theme-shorts .qmeta .badge.stars { font-size: 11.5px; padding: 2px 5px; }
+.study-screen.theme-shorts .qmeta .meta-plain { font-size: 10px; padding: 1px 2px; }
+.study-screen.theme-shorts .qmeta .askbtn { font-size: 10.5px; padding: 4px 8px; }
 .study-screen.theme-shorts .qmeta .meta-plain { color: var(--sk-muted); }
 .study-screen.theme-shorts .qmeta .askbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #e2e8f0; }
 .study-screen.theme-shorts .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 14px 4px 10px; font-size: 29px; font-weight: 900; line-height: 1.44; letter-spacing: -.025em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); word-break: keep-all; }

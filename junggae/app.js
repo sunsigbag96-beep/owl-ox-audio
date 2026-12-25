@@ -2819,7 +2819,7 @@
         : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '</span>'
         : '<span class="badge plain">🎧 준비 중</span>';
       return '<div class="subj-card" data-tone="' + roundTone(su.round) + '" data-si="' + su.si + '">' +
-        '<button type="button" class="subj-main" data-act="start-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 바로 풀기">' +
+        '<button type="button" class="subj-main" data-act="open-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 단원별로 보기">' +
           '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '</div>' +
           '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
             (essenceOn()
@@ -2828,7 +2828,6 @@
             '<span>패스 ' + fmt(passed) + '</span></div>' +
           '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
         '</button>' +
-        '<button type="button" class="subj-units" data-act="open-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 단원별로 보기">단원 ›</button>' +
         '</div>';
     }).join('');
     return '<div class="round-block">' +
@@ -3055,12 +3054,11 @@
           (cntTxt ? '<span>' + cntTxt + '</span>' : '') + '</div>'
         : '<div class="subj-meta"><span>문항 준비 중</span></div>';
       return '<div class="subj-card" data-tone="' + roundTone(su.round) + '" data-si="' + su.si + '">' +
-        '<button type="button" class="subj-main" data-act="start-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 바로 풀기">' +
+        '<button type="button" class="subj-main" data-act="open-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 단원별로 보기">' +
           '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '</div>' +
           metaLine +
           '<div class="subj-bar"><div class="bar ' + roundTone(su.round) + '"><i style="width:' + pct + '%"></i></div><span class="pct">패스 ' + fmt(passed) + ' · ' + pct + '%</span></div>' +
         '</button>' +
-        '<button type="button" class="subj-units" data-act="open-subject" data-si="' + su.si + '" aria-label="' + esc(su.name) + ' 단원별로 보기">단원 ›</button>' +
         '</div>';
     }).join('');
     if (!list) {
@@ -3070,7 +3068,7 @@
       ? roundObj.name + ' 시험일 ' + dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate)
       : roundObj.name + ' 시험일 · 일정 확인 중';
     return '<div class="screen narrow">' +
-      topbar({ title: '과목', sub: S.meta.subjects.length + '과목 · ' + fmt(visibleTotal()) + '문항 · 단원을 누르면 바로 문제 풀이' }) +
+      topbar({ title: '과목', sub: S.meta.subjects.length + '과목 · ' + fmt(visibleTotal()) + '문항 · 과목을 누르면 단원별로 골라 풀어요' }) +
       essenceToggleHTML(true) +
       typeFilterHTML(null) +
       '<div class="seg-wrap"><div class="seg" role="tablist">' + seg + '</div></div>' +
@@ -3143,7 +3141,6 @@
       unitsHtml += '</div>';
     });
     var hasAudio = su.oxWithAudio > 0;
-    var sumSub = sessHasDate(d) ? su.round + ' 시험 · ' + dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') ' + ddayText(d.examDate) : su.round + ' 시험 · 일정 확인 중';
     var tpNow = typePrefs();
     var tcNow = suCounts(su);
     var typeNames = TYPE_KEYS.filter(function (k) { return tpNow[k] && tcNow[k] > 0; }).map(function (k) { return TYPE_LABEL[k]; }).join('·') || '전체';
@@ -3152,13 +3149,16 @@
     var summaryHTML = '';
     var sheetHTML = '';
     if (su.total > 0) {
-      summaryHTML = '<section class="subj-hero" data-tone="' + tone + '" id="subjectHero">' +
-          '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? '🔥 엑기스' : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span>' +
-            '<span class="badge ' + (tone === 'navy' ? 'navy' : tone) + '">' + esc(su.round) + '</span></div>' +
-          '<div class="sh-sub" id="subjectSubSummary">전체 ' + fmt(visTotal) + '문항 · 🎧 음성 ' + fmt(visibleAudioSubject(su)) + ' · 패스 ' + fmt(passed) + ' (' + pct + '%) · ' + esc(sumSub) + '</div>' +
-          '<div class="type-line" id="subjectTypes">' + typeBadgesHTML(suCounts(su)) + '</div>' +
-          '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
-          '<button type="button" class="btn ' + (essOn ? 'coral' : 'navy') + ' wide sh-go" id="subjectStudyBtn" data-act="start-subject" data-si="' + si + '">바로 풀기 →</button>' +
+      // 2026-12-25 사용자 요청("총 전체 엑기스문제듣기의 크기는 좀 줄이는 게 반정도로") — 상단 요약을 절반 높이로 슬림하게:
+      //   좌측 = 모드 한 줄 + 보조줄(전체·음성·패스) + 유형 배지 + 얇은 진행바, 우측 = 컴팩트 [바로 풀기 →] 나란히.
+      summaryHTML = '<section class="subj-hero slim" data-tone="' + tone + '" id="subjectHero">' +
+          '<div class="sh-main">' +
+            '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? '🔥 엑기스' : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span></div>' +
+            '<div class="sh-sub" id="subjectSubSummary">전체 ' + fmt(visTotal) + '문항 · 🎧 음성 ' + fmt(visibleAudioSubject(su)) + ' · <span class="sh-pass">패스 ' + fmt(passed) + ' (' + pct + '%)</span></div>' +
+            '<div class="type-line" id="subjectTypes">' + typeBadgesHTML(suCounts(su)) + '</div>' +
+            '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
+          '</div>' +
+          '<button type="button" class="btn ' + (essOn ? 'coral' : 'navy') + ' sh-go" id="subjectStudyBtn" data-act="start-subject" data-si="' + si + '">바로 풀기 →</button>' +
         '</section>' + unitsHtml;
       sheetHTML = '<div class="study-sheet-wrap' + (S.subjectSheetOpen ? ' open' : '') + '" id="subjectSheetWrap">' +
         '<div class="study-sheet-backdrop" data-act="close-subject-settings"></div>' +
