@@ -953,58 +953,58 @@
     {
      "ui": 0,
      "name": "국토계획법",
-     "total": 453,
+     "total": 454,
      "counts": {
-      "ox": 428,
+      "ox": 429,
       "calc": 25,
       "short": 0
      },
-     "withAudio": 453,
+     "withAudio": 454,
      "audioCounts": {
-      "ox": 428,
+      "ox": 429,
       "calc": 25,
       "short": 0
      },
-     "ox": 428,
-     "oxWithAudio": 428,
+     "ox": 429,
+     "oxWithAudio": 429,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "도시개발법",
-     "total": 249,
+     "total": 250,
      "counts": {
-      "ox": 233,
+      "ox": 234,
       "calc": 16,
       "short": 0
      },
-     "withAudio": 249,
+     "withAudio": 250,
      "audioCounts": {
-      "ox": 233,
+      "ox": 234,
       "calc": 16,
       "short": 0
      },
-     "ox": 233,
-     "oxWithAudio": 233,
+     "ox": 234,
+     "oxWithAudio": 234,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "도시정비법",
-     "total": 232,
+     "total": 231,
      "counts": {
-      "ox": 220,
+      "ox": 219,
       "calc": 12,
       "short": 0
      },
-     "withAudio": 232,
+     "withAudio": 231,
      "audioCounts": {
-      "ox": 220,
+      "ox": 219,
       "calc": 12,
       "short": 0
      },
-     "ox": 220,
-     "oxWithAudio": 220,
+     "ox": 219,
+     "oxWithAudio": 219,
      "hiddenShort": 0
     },
     {
@@ -1048,20 +1048,20 @@
     {
      "ui": 5,
      "name": "농지법",
-     "total": 137,
+     "total": 136,
      "counts": {
-      "ox": 130,
+      "ox": 129,
       "calc": 7,
       "short": 0
      },
-     "withAudio": 137,
+     "withAudio": 136,
      "audioCounts": {
-      "ox": 130,
+      "ox": 129,
       "calc": 7,
       "short": 0
      },
-     "ox": 130,
-     "oxWithAudio": 130,
+     "ox": 129,
+     "oxWithAudio": 129,
      "hiddenShort": 0
     }
    ],
@@ -1073,7 +1073,7 @@
       0,
       1
      ],
-     "total": 702
+     "total": 704
     },
     {
      "name": "2파트",
@@ -1082,7 +1082,7 @@
       2,
       3
      ],
-     "total": 428
+     "total": 427
     },
     {
      "name": "3파트",
@@ -1091,7 +1091,7 @@
       4,
       5
      ],
-     "total": 378
+     "total": 377
     }
    ]
   },
