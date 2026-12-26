@@ -2,7 +2,7 @@
  "examId": "junggae",
  "order": 2,
  "name": "공인중개사",
- "builtAt": "2026-12-26T09:53:57+09:00",
+ "builtAt": "2026-12-26T10:45:13+09:00",
  "buildHash": "c77d6807",
  "cacheName": "owl-frame-junggae-c77d6807",
  "total": 6973,
@@ -80,7 +80,7 @@
  "devNote": "",
  "sourceSnapshot": {
   "exams/junggae/merged/s0.json": "90bfbe3d86aa0fc5422c59a42052d29fa71baa380efe9fc5cfd9230f78ea03a2",
-  "exams/junggae/merged/s1.json": "96b3530352141d89134e5673cad00bdf6aabb01d53d871bba44fe0a97930f639",
+  "exams/junggae/merged/s1.json": "6f836ae05014466bfc3b5b12241411f0097a99ae3ba46b0456854b2ca9eda15d",
   "exams/junggae/merged/s2.json": "950b06c6ad95e0614e579fa21d4d2edb87117b858b56e1393f9b76534a423efd",
   "exams/junggae/merged/s3.json": "8078b16bfd88c0e3570de55473e7216d9a11899d9070e42bfd332c3581971b42",
   "exams/junggae/merged/s4.json": "d88295694ddee12ab361eedd8a4d5e77ee5f4036d66b20184ced39fb7594c0b5",
@@ -90,6 +90,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 19393706,
- "distMB": 18.5
+ "distBytes": 19862292,
+ "distMB": 18.94
 }
