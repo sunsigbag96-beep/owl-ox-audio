@@ -1,0 +1,90 @@
+{
+ "examId": "jeongisan",
+ "order": 4,
+ "name": "전기산업기사",
+ "builtAt": "2026-12-26T22:43:49+09:00",
+ "buildHash": "942b2cd4",
+ "cacheName": "owl-frame-jeongisan-942b2cd4",
+ "total": 713,
+ "counts": {
+  "ox": 678,
+  "calc": 35,
+  "short": 0
+ },
+ "withAudio": 713,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "전기자기학",
+   "round": "필기",
+   "total": 147,
+   "withAudio": 147,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 9
+  },
+  {
+   "si": 1,
+   "name": "전력공학",
+   "round": "필기",
+   "total": 145,
+   "withAudio": 145,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 2,
+   "name": "전기기기",
+   "round": "필기",
+   "total": 148,
+   "withAudio": 148,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7
+  },
+  {
+   "si": 3,
+   "name": "회로이론",
+   "round": "필기",
+   "total": 148,
+   "withAudio": 148,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 9
+  },
+  {
+   "si": 4,
+   "name": "전기설비기술기준",
+   "round": "필기",
+   "total": 125,
+   "withAudio": 125,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 35,
+ "dataEmpty": false,
+ "contentMix": {
+  "past": 0,
+  "selfVariant": 573,
+  "selfMade": 140,
+  "other": 0
+ },
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jeongisan/main/s0.json": "36ba27d009dccc22da5765e4502e0b42272df307bb838a7912bf0462d35bafe9",
+  "exams/jeongisan/main/s1.json": "e0ba9aecf3621281bd8610d0ac7191610693b1870c524f3033ba7e5b916686d5",
+  "exams/jeongisan/main/s2.json": "3a5c0bc6d3d59514111683aa932cf20fa9a3d8d49533301bad28d319d028428d",
+  "exams/jeongisan/main/s3.json": "cb7b2cb96471f213b6429b13491e0f648442d499bbee777635584505642fd746",
+  "exams/jeongisan/main/s4.json": "e0aee4e8d8560a9497b9481353165ad6439b95b39cdb6cf02c288480bdd9b8e3",
+  "audio_index": "b268454ade4896e74338e690cff10a77789cd3a99c4fefc75b435867b48c349d",
+  "catalog": "6ead1d0f0ef1dbf3e41eb78a158c98cf0591f5d1203dd7416a6142d808635099"
+ },
+ "iconMode": "generated",
+ "files": 19,
+ "distBytes": 2252339,
+ "distMB": 2.15
+}

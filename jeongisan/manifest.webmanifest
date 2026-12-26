@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 전기산업기사 OX 문제집",
+  "short_name": "전기산업기사OX",
+  "description": "출퇴근·자투리 시간에 누르고 말로 답하는 전기산업기사 필기 5과목 OX·계산 문제. 3단 해설·오답노트·마스터 모드.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F7FB",
+  "theme_color": "#0B4D5C",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

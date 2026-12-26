@@ -1,0 +1,1014 @@
+{
+ "schemaVersion": 1,
+ "examId": "jeongisan",
+ "order": 4,
+ "name": "전기산업기사",
+ "nameLong": "전기산업기사(국가기술자격)",
+ "shortName": "전기산업기사OX",
+ "appTitle": "부엉이 전기산업기사 OX 문제집",
+ "appName": "부엉이 전기산업기사 OX 문제집",
+ "description": "출퇴근·자투리 시간에 누르고 말로 답하는 전기산업기사 필기 5과목 OX·계산 문제. 3단 해설·오답노트·마스터 모드.",
+ "brand": {
+  "sub": "필기 5과목 · 2027 시험 대비",
+  "mascotVariant": {
+   "id": "electric-indigo",
+   "label": "딥 틸 불꽃 부엉이",
+   "concept": "번개 · 회로",
+   "prop": "bolt",
+   "deco": "bolt"
+  }
+ },
+ "theme": {
+  "themeColor": "#0B4D5C",
+  "backgroundColor": "#F6F7FB",
+  "primary": "#0B4D5C",
+  "primary2": "#126578",
+  "primary3": "#248499",
+  "primarySoft": "#E0F0F4",
+  "accent": "#F5C451",
+  "accent2": "#F9D77E",
+  "accentSoft": "#FEF5DA",
+  "accentInk": "#7A5200",
+  "heroGlow": "rgba(245,196,81,.42)",
+  "heroGlow2": "rgba(36,132,153,.42)",
+  "bodyGlow": "rgba(245,196,81,.16)",
+  "bodyGlow2": "rgba(11,77,92,.10)",
+  "series": {
+   "concept": "번개 · 회로",
+   "deco": "bolt",
+   "decoLabel": "딥 틸 번개 회로도"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "문항별 표시 — KEC·전기설비기술기준 2026-12-21·26 기준",
+  "builtAt": "2026-12-26",
+  "allowShort": false,
+  "contentMix": {
+   "past": 0,
+   "selfVariant": 573,
+   "selfMade": 140,
+   "other": 0
+  }
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "2027년 시험 일정은 아직 공식 공고 전 — 한국산업인력공단(Q-Net) 공고 확인 중",
+  "caution": "시험일·접수기간·합격발표일은 공식 시행계획 공고가 나오면 이 화면에 반영돼요. 지어낸 날짜는 넣지 않았어요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "확인 중",
+    "extraLabel": "확인 중",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "tbd"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격 시험 기준(현행) — 시행계획 공고 시 재확인",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "과목당 100점 만점 기준 · 매 과목 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "필기 합격 후 실기(작업형·필답형) 응시 자격이 주어져요. 세부 일정·문항 수는 공고 확인 중이에요."
+   }
+  }
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "jeongisan"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "법령·기준(KEC) 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 전기산업기사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "전기산업기사 학습 플랜",
+  "pricingStatus": "확정 가격 (1안 · 월 4,900 / 1년 39,000 / 합격까지 49,000)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "매일 무료 5문제 맛보기 체험이 열려 있어요. 출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·인앱) 후 플랜이 열려요.",
+  "plans": [
+   {
+    "id": "monthly",
+    "name": "월 구독",
+    "price": "₩4,900",
+    "period": "/월",
+    "badge": "",
+    "note": "모든 과목·모든 문항 무제한 · 아나운서 음성 포함",
+    "listPrice": "₩4,900",
+    "discount": "매월 정기결제 · 언제든 해지",
+    "duration": "결제일로부터 1개월",
+    "autoRenew": true,
+    "renewalNote": "매월 같은 날짜에 자동 결제돼요. 해지 방법: Google Play/App Store 구독 관리 또는 앱 내 [설정 → 결제 · 이용권]에서 다음 결제일 전날까지 해지할 수 있어요. 해지하면 이미 결제한 기간이 끝날 때까지 이용할 수 있어요."
+   },
+   {
+    "id": "yearly",
+    "name": "1년 이용권",
+    "price": "₩39,000",
+    "period": "/1회",
+    "badge": "",
+    "note": "월 구독 12개월(₩58,800) 대비 34% 절약 · 자동결제 없음",
+    "listPrice": "₩58,800",
+    "discount": "월 구독 12개월 대비 34% 할인",
+    "duration": "결제일로부터 1년",
+    "autoRenew": false
+   },
+   {
+    "id": "exam-pass",
+    "name": "합격까지",
+    "price": "₩49,000",
+    "period": "/1회",
+    "badge": "",
+    "note": "2027년 시험일까지 무제한 (공식 공고 전에는 결제일로부터 10개월 적용 · 공고 후 시험일로 갱신)",
+    "listPrice": "₩58,800",
+    "discount": "월 구독 12개월 대비 17% 할인",
+    "duration": "2027년 시험일까지 무제한 (공고 전 결제일+10개월)",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(Q-Net)",
+  "sourceNotice": "이 앱의 문항은 모두 자체 창작 변형 문제(OX·계산형 단답)로, 한국산업인력공단(Q-Net)에 공개된 기출문제를 그대로 전재하지 않고 학습 주제에 맞춰 새로 쓴 문항입니다. 문항별 출처와 법령 기준일을 표시하며, 공개 기출·공공저작물을 사용한 부분이 생기면 해당 이용 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 713,
+ "counts": {
+  "ox": 678,
+  "calc": 35,
+  "short": 0
+ },
+ "withAudio": 713,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "전기자기학",
+   "round": "필기",
+   "total": 147,
+   "counts": {
+    "ox": 140,
+    "calc": 7,
+    "short": 0
+   },
+   "withAudio": 147,
+   "audioCounts": {
+    "ox": 140,
+    "calc": 7,
+    "short": 0
+   },
+   "oxWithAudio": 140,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "벡터 해석",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "진공 중의 정전계",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "진공 중의 도체계",
+     "total": 22,
+     "counts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 22,
+     "audioCounts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 22,
+     "oxWithAudio": 22,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "유전체",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "전계의 특수해법 및 전류",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "자계",
+     "total": 19,
+     "counts": {
+      "ox": 18,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 19,
+     "audioCounts": {
+      "ox": 18,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 18,
+     "oxWithAudio": 18,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "자성체와 자기회로",
+     "total": 22,
+     "counts": {
+      "ox": 21,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 22,
+     "audioCounts": {
+      "ox": 21,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 21,
+     "oxWithAudio": 21,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "전자유도 및 인덕턴스",
+     "total": 21,
+     "counts": {
+      "ox": 17,
+      "calc": 4,
+      "short": 0
+     },
+     "withAudio": 21,
+     "audioCounts": {
+      "ox": 17,
+      "calc": 4,
+      "short": 0
+     },
+     "ox": 17,
+     "oxWithAudio": 17,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "전자계",
+     "total": 26,
+     "counts": {
+      "ox": 25,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 26,
+     "audioCounts": {
+      "ox": 25,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 25,
+     "oxWithAudio": 25,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "전력공학",
+   "round": "필기",
+   "total": 145,
+   "counts": {
+    "ox": 138,
+    "calc": 7,
+    "short": 0
+   },
+   "withAudio": 145,
+   "audioCounts": {
+    "ox": 138,
+    "calc": 7,
+    "short": 0
+   },
+   "oxWithAudio": 138,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "송·배전선로의 전기적 특성",
+     "total": 36,
+     "counts": {
+      "ox": 35,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 36,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 35,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "송·배전방식과 그 설비 및 운용",
+     "total": 38,
+     "counts": {
+      "ox": 35,
+      "calc": 3,
+      "short": 0
+     },
+     "withAudio": 38,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 3,
+      "short": 0
+     },
+     "ox": 35,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "계통보호 방식 및 설비",
+     "total": 38,
+     "counts": {
+      "ox": 35,
+      "calc": 3,
+      "short": 0
+     },
+     "withAudio": 38,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 3,
+      "short": 0
+     },
+     "ox": 35,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "개폐기류의 종류와 특성",
+     "total": 9,
+     "counts": {
+      "ox": 9,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 9,
+     "audioCounts": {
+      "ox": 9,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 9,
+     "oxWithAudio": 9,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "발·변전 일반",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "배전반 및 제어기기의 종류와 특성",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "전기기기",
+   "round": "필기",
+   "total": 148,
+   "counts": {
+    "ox": 141,
+    "calc": 7,
+    "short": 0
+   },
+   "withAudio": 148,
+   "audioCounts": {
+    "ox": 141,
+    "calc": 7,
+    "short": 0
+   },
+   "oxWithAudio": 141,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "직류기",
+     "total": 26,
+     "counts": {
+      "ox": 25,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 26,
+     "audioCounts": {
+      "ox": 25,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 25,
+     "oxWithAudio": 25,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "동기기",
+     "total": 32,
+     "counts": {
+      "ox": 31,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 31,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 31,
+     "oxWithAudio": 31,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "변압기",
+     "total": 27,
+     "counts": {
+      "ox": 27,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 27,
+     "audioCounts": {
+      "ox": 27,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 27,
+     "oxWithAudio": 27,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "유도전동기",
+     "total": 29,
+     "counts": {
+      "ox": 28,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 29,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "전력변환기",
+     "total": 30,
+     "counts": {
+      "ox": 27,
+      "calc": 3,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 27,
+      "calc": 3,
+      "short": 0
+     },
+     "ox": 27,
+     "oxWithAudio": 27,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "교류정류자기",
+     "total": 1,
+     "counts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 1,
+     "audioCounts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1,
+     "oxWithAudio": 1,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "제어용기기 및 보호기기",
+     "total": 3,
+     "counts": {
+      "ox": 2,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "회로이론",
+   "round": "필기",
+   "total": 148,
+   "counts": {
+    "ox": 141,
+    "calc": 7,
+    "short": 0
+   },
+   "withAudio": 148,
+   "audioCounts": {
+    "ox": 141,
+    "calc": 7,
+    "short": 0
+   },
+   "oxWithAudio": 141,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전기회로의 기초",
+     "total": 3,
+     "counts": {
+      "ox": 2,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "직류회로",
+     "total": 13,
+     "counts": {
+      "ox": 13,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 13,
+     "audioCounts": {
+      "ox": 13,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 13,
+     "oxWithAudio": 13,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "교류 회로",
+     "total": 31,
+     "counts": {
+      "ox": 29,
+      "calc": 2,
+      "short": 0
+     },
+     "withAudio": 31,
+     "audioCounts": {
+      "ox": 29,
+      "calc": 2,
+      "short": 0
+     },
+     "ox": 29,
+     "oxWithAudio": 29,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "비정현파 교류",
+     "total": 21,
+     "counts": {
+      "ox": 19,
+      "calc": 2,
+      "short": 0
+     },
+     "withAudio": 21,
+     "audioCounts": {
+      "ox": 19,
+      "calc": 2,
+      "short": 0
+     },
+     "ox": 19,
+     "oxWithAudio": 19,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "다상교류",
+     "total": 21,
+     "counts": {
+      "ox": 20,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 21,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "대칭좌표법",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "4단자 및 2단자",
+     "total": 18,
+     "counts": {
+      "ox": 18,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 18,
+     "audioCounts": {
+      "ox": 18,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 18,
+     "oxWithAudio": 18,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "라플라스 변환",
+     "total": 17,
+     "counts": {
+      "ox": 17,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 17,
+     "audioCounts": {
+      "ox": 17,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 17,
+     "oxWithAudio": 17,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "과도현상",
+     "total": 17,
+     "counts": {
+      "ox": 16,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 17,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "전기설비기술기준",
+   "round": "필기",
+   "total": 125,
+   "counts": {
+    "ox": 118,
+    "calc": 7,
+    "short": 0
+   },
+   "withAudio": 125,
+   "audioCounts": {
+    "ox": 118,
+    "calc": 7,
+    "short": 0
+   },
+   "oxWithAudio": 118,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "총칙",
+     "total": 34,
+     "counts": {
+      "ox": 33,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 34,
+     "audioCounts": {
+      "ox": 33,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 33,
+     "oxWithAudio": 33,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "저압전기설비",
+     "total": 60,
+     "counts": {
+      "ox": 54,
+      "calc": 6,
+      "short": 0
+     },
+     "withAudio": 60,
+     "audioCounts": {
+      "ox": 54,
+      "calc": 6,
+      "short": 0
+     },
+     "ox": 54,
+     "oxWithAudio": 54,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "고압 및 특고압 전기설비",
+     "total": 27,
+     "counts": {
+      "ox": 27,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 27,
+     "audioCounts": {
+      "ox": 27,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 27,
+     "oxWithAudio": 27,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "분산형 전원설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
