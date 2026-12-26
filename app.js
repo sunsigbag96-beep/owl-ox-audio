@@ -172,6 +172,11 @@
       { id: 'emerald', label: '에메랄드', name: '에메랄드' },
       { id: 'light', label: '밝은 그린', name: '밝은 그린' },
     ];
+    if (S.meta && S.meta.examId === 'jeongigisa') return [
+      { id: 'shorts', label: '일렉트릭 블루', name: '일렉트릭 블루' },
+      { id: 'royal', label: '로열 블루', name: '로열 블루' },
+      { id: 'light', label: '밝은 블루', name: '밝은 블루' },
+    ];
     return [
       { id: 'shorts', label: '딥 네이비', name: '딥 네이비' },
       { id: 'royal', label: '로열 블루', name: '로열 블루' },
@@ -247,7 +252,7 @@
         si: s.si, ui: s.ui, mode: s.mode, order: orderMode(),
         ids: s.queue.map(function (e) { return e.it.id; }), at: Date.now(),
       }));
-    } catch (e) {}
+    } catch (e) { noteStoreFail(); }
   }
   function loadOrderState() {
     var o = loadStore(LS.order, null);
@@ -472,11 +477,18 @@
   }
   function defaultTrial() { return { date: '', ids: [], done: false, score: 0 }; }
   function isMember() { return !!(S.auth && S.auth.mode === 'member'); }
+  // 저장 실패(용량 초과·사생활 보호 모드 등)를 조용히 삼키지 않고 한 번만 알린다 (2026-12-26 크로스체크 P1)
+  var storeFailWarned = false;
+  function noteStoreFail() {
+    if (storeFailWarned) return;
+    storeFailWarned = true;
+    try { toast('저장 공간이 부족해 학습 기록을 저장하지 못했어요. 브라우저 저장 공간을 비워 주세요.'); } catch (e) {}
+  }
   function saveAuth() {
-    try { localStorage.setItem(LS.auth, JSON.stringify(S.auth)); } catch (e) {}
+    try { localStorage.setItem(LS.auth, JSON.stringify(S.auth)); } catch (e) { noteStoreFail(); }
   }
   function saveFeedback() {
-    try { localStorage.setItem(LS.feedback, JSON.stringify(S.feedback)); } catch (e) {}
+    try { localStorage.setItem(LS.feedback, JSON.stringify(S.feedback)); } catch (e) { noteStoreFail(); }
   }
   function legalCfg() { return (S.meta && S.meta.legal) || {}; }
   function lv(v) { var t = String(v == null ? '' : v).trim(); return t || '출시 전 입력 예정'; }
@@ -491,19 +503,19 @@
     } catch (e) { return def; }
   }
   function saveProgress() {
-    try { localStorage.setItem(LS.progress, JSON.stringify(S.progress)); } catch (e) {}
+    try { localStorage.setItem(LS.progress, JSON.stringify(S.progress)); } catch (e) { noteStoreFail(); }
   }
   function saveSettings() {
-    try { localStorage.setItem(LS.settings, JSON.stringify(S.settings)); } catch (e) {}
+    try { localStorage.setItem(LS.settings, JSON.stringify(S.settings)); } catch (e) { noteStoreFail(); }
   }
   function saveQuestions() {
-    try { localStorage.setItem(LS.questions, JSON.stringify(S.questions)); } catch (e) {}
+    try { localStorage.setItem(LS.questions, JSON.stringify(S.questions)); } catch (e) { noteStoreFail(); }
   }
   function saveSrs() {
-    try { localStorage.setItem(LS.srs, JSON.stringify(S.srs)); } catch (e) {}
+    try { localStorage.setItem(LS.srs, JSON.stringify(S.srs)); } catch (e) { noteStoreFail(); }
   }
   function saveMastery() {
-    try { localStorage.setItem(LS.mastery, JSON.stringify(S.mastery)); } catch (e) {}
+    try { localStorage.setItem(LS.mastery, JSON.stringify(S.mastery)); } catch (e) { noteStoreFail(); }
   }
 
   // ───────────────────────────────────────────────────── 🎯 마스터 모드 (개념 단위 정복 · conceptId)
@@ -1259,7 +1271,7 @@
     try {
       if (!LS.essence || !S.essence.ready) return;
       localStorage.setItem(LS.essence, JSON.stringify({ sig: essenceSignature(), total: S.essence.total, bySubject: S.essence.bySubject }));
-    } catch (e) {}
+    } catch (e) { noteStoreFail(); }
   }
   function finalizeEssenceSummary() {
     var total = 0, covered = 0, unitsN = 0, minPer = null;
@@ -1362,16 +1374,26 @@
     '</section>';
   }
 
-  // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형] · [섞기] 균등 1줄 그리드 (전체 범위: 홈·과목 목록)
+  // '단답형' 모드 버튼 이름 — 실제 주관식(단답)이 하나도 없고 계산형만 있으면 '계산형'으로 표기한다
+  //   (실제 단답 0 · 계산 1,269 인 시험에서 '단답형 1,269' 라고 잘못 보이던 표기 수정 · 2026-12-26)
+  function shortModeLabel() {
+    var c = examCounts();
+    return ((Number(c.short) || 0) === 0 && (Number(c.calc) || 0) > 0) ? '계산형' : '단답형';
+  }
+  function shortModeToast() {
+    return shortModeLabel() === '계산형' ? '계산형 모드 — 계산형 단답만 골라요.' : '단답형 모드 — 계산형·주관식 단답만 골라요.';
+  }
+  // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형/계산형] · [섞기] 균등 1줄 그리드 (전체 범위: 홈·과목 목록)
   function homeModeHTML() {
     var c = examCounts();
     var nOx = Number(c.ox) || 0, nCalc = Number(c.calc) || 0, nShortOnly = Number(c.short) || 0;
     var nShort = nCalc + nShortOnly, nAll = nOx + nShort;
     if (!nAll) return '';
     var cur = examTypeMode();
+    var smLabel = shortModeLabel();
     var defs = [
       { k: 'ox', label: 'O/X·출퇴근', n: nOx, aria: 'O/X·출퇴근 모드 — O/X 문제만' },
-      { k: 'short', label: '단답형', n: nShort, aria: '단답형 모드 — 계산형·주관식 단답만' },
+      { k: 'short', label: smLabel, n: nShort, aria: smLabel + ' 모드 — ' + (smLabel === '계산형' ? '계산형 단답만' : '계산형·주관식 단답만') },
       { k: 'all', label: '섞기', n: nAll, aria: '섞기 모드 — 모든 유형 섞어서' },
     ].filter(function (b) { return b.k === 'all' || b.n > 0; });
     var btns = defs.map(function (b) {
@@ -1663,6 +1685,7 @@
   }
   function stopAudio() {
     initAudio();
+    A.token++; // 로딩 중이던 playSegment 예약을 무효화 — 정지·이동 뒤 뒤늦게 재생이 시작되던 문제 방지 (2026-12-26 크로스체크 P1)
     try { A.el.pause(); } catch (e) {}
     if (A.cur) finishAudio('stopped');
   }
@@ -2389,7 +2412,7 @@
     return !!(t.done && t.ids && t.ids.length);
   }
   function saveTrial() {
-    try { localStorage.setItem(LS.trial, JSON.stringify(S.trial)); } catch (e) {}
+    try { localStorage.setItem(LS.trial, JSON.stringify(S.trial)); } catch (e) { noteStoreFail(); }
   }
   function finalizeTrialDone(s) {
     S.trial = { date: todayKST(), ids: (s.trialIds || []).slice(), done: true, score: s.stats.correct };
@@ -6277,7 +6300,7 @@
         saveSettings();
         if (S.route.name === 'study') S.session = null;
         toast(pm === 'ox' ? 'O/X·출퇴근 모드 — O/X 문제만 골라요. 귀로 듣고 O/X로 답해요.'
-          : pm === 'short' ? '단답형 모드 — 계산형·주관식 단답만 골라요.'
+          : pm === 'short' ? shortModeToast()
           : '섞기 모드 — 모든 유형을 섞어 풀어요.');
         render();
         break;

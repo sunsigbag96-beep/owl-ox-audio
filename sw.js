@@ -4,7 +4,9 @@
  * index.html 끝에 다음 한 줄을 넣거나 registerSw.js 를 추가한다:
  *   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
  */
-var CACHE = 'owl-frame-jutaek-a74bc211';
+var CACHE = 'owl-frame-jutaek-cab49986';
+// 이 시험 앱의 옛 캐시만 지운다 — 같은 오리진(GitHub Pages)의 다른 시험 앱 캐시(예: owl-frame-junggae-*)는 건드리지 않는다 (2026-12-26 크로스체크 P1)
+var CACHE_PREFIX = CACHE.replace(/[^-]+$/, '');
 var CORE = [
   "./",
   "./index.html",
@@ -31,7 +33,7 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
@@ -40,12 +42,12 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // 아나운서 음성(GitHub) 등 외부 요청은 그대로 통과
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(function () { return caches.match('./index.html'); }));
+    e.respondWith(fetch(req).catch(function () { return caches.match('./index.html', { ignoreSearch: true }); }));
     return;
   }
   e.respondWith(fetch(req).then(function (res) {
     var copy = res.clone();
     if (res.ok) caches.open(CACHE).then(function (c) { c.put(req, copy); });
     return res;
-  }).catch(function () { return caches.match(req); }));
+  }).catch(function () { return caches.match(req, { ignoreSearch: true }); })); // app.js?v=해시 같은 버전 쿼리가 붙은 요청도 CORE(./app.js) 캐시와 매칭
 });
