@@ -125,7 +125,8 @@
    "junggaereal",
    "junggaecivil",
    "junggaepublic",
-   "junggaegongsi"
+   "junggaegongsi",
+   "junggaelaw"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
