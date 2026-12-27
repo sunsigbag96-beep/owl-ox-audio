@@ -1,0 +1,511 @@
+{
+ "schemaVersion": 1,
+ "examId": "yoyangbohosa",
+ "order": 9,
+ "name": "요양보호사",
+ "nameLong": "요양보호사 국가시험(요양보호론 필기 35 · 실기 45)",
+ "shortName": "요양보호사OX",
+ "appTitle": "부엉이 요양보호사 기출 OX 문제집",
+ "appName": "부엉이 요양보호사 기출 OX 문제집",
+ "description": "고령 수험생 눈높이의 핵심 엑기스 O/X. 요양보호론 4영역 15단원 1,038문항을 시원한 3줄 해설과 큰 글씨·큰 버튼으로 익혀요. 필기 35문항·실기 45문항 각각 60% 합격, 상시 CBT 대비.",
+ "brand": {
+  "sub": "요양보호론 필기 35 + 실기 45 · 상시 CBT · 각 60% 합격",
+  "mascotVariant": {
+   "id": "sage-gold",
+   "label": "딥 세이지 연두 요양보호사 부엉이",
+   "concept": "세이지 잎 · 딥 세이지 연두",
+   "prop": "leaf",
+   "deco": "leaf"
+  }
+ },
+ "theme": {
+  "themeColor": "#4C6B3C",
+  "backgroundColor": "#33492A",
+  "primary": "#33492A",
+  "primary2": "#4C6B3C",
+  "primary3": "#6E9158",
+  "primarySoft": "#e6efe0",
+  "accent": "#F6C945",
+  "accent2": "#ffd96a",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#24331c",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(140,175,110,.34)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(76,107,60,.12)",
+  "series": {
+   "badge": "9호 · 요양보호사 상시 CBT",
+   "concept": "세이지 잎 · 딥 세이지 연두",
+   "deco": "leaf",
+   "decoLabel": "세이지 잎 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2026,
+  "lawAsOf": "2026-12-26 현행 기준 — 2026 개정 표준교재(2027년 1월 시험부터 적용)·2025 한국 심폐소생술 가이드라인 반영",
+  "builtAt": "2026-12-26",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "요양보호론",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "요양보호사 국가시험은 국시원 CBT 시험장에서 상시 시행 — 시험일 7일 전까지 접수(국시원 안내 확인)",
+  "caution": "요양보호사 시험은 정해진 시험일 없이 국시원 CBT 시험장에서 상시 시행돼요. 시험일 7일 전까지 접수해야 하고, 필기(요양보호론 35문항)와 실기(45문항)를 각각 60% 이상 맞혀야 합격이에요. 2027년 1월 시험부터 2026 개정 표준교재가 적용돼요. 시험일·시험장 사정은 국시원 안내에서 확인해 주세요 — 지어낸 날짜는 넣지 않았어요.",
+  "sessions": {
+   "요양보호론": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "시험일 7일 전까지 접수",
+    "extraLabel": "—",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "always",
+    "alwaysDay": "상시 CBT",
+    "alwaysDate": "시험일 7일 전까지 접수"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "노인복지법 시행규칙 제29조의4·제29조의8 · 한국보건의료인국가시험원 요양보호사 시험 안내 — 응시 전 공식 안내 재확인",
+  "rounds": {
+   "요양보호론": {
+    "type": "절대평가",
+    "lines": [
+     "필기 요양보호론 35문항 중 21문항 이상 (60%)",
+     "실기 45문항 중 27문항 이상 (60%)",
+     "필기·실기 각각 60% 이상 (평균 아님)"
+    ],
+    "note": "필기 요양보호론 35문항 + 실기 45문항 = 80문항, 시험시간 110분(오전 10:00~11:50 / 오후 13:30~15:20), 상시 CBT예요. 실기는 객관식 45문항이에요. 2027년 1월 시험부터 2026 개정 표준교재가 적용되고, 문항 수·합격선은 국시원 안내를 다시 확인해 주세요."
+   }
+  },
+  "passLine": 60,
+  "noFailCut": true,
+  "noFailNote": "필기·실기 각각 {passLine}% 이상"
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "yoyangbohosa"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "요양보호 기준·법령 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 요양보호사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "요양보호사 합격 학습 플랜",
+  "pricingStatus": "확정 — 1회 결제 9,900원",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "한 번 결제(9,900원)로 모든 문항을 무제한 이용해요. 자동결제·추가 결제는 없어요. 출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 · 평생 이용",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 추가 결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일로부터 별도 만료 없이 계속 이용",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국보건의료인국가시험원(국시원) · 보건복지부",
+  "sourceShort": "자체제작·창작변형 (국시원 원문 복제 없음) — 요양보호사 출제기준·현행 법령·2026 개정 표준교재·2025 CPR 가이드라인 기반",
+  "sourceNotice": "이 앱의 문항은 요양보호사 국가시험 출제기준과 현행 법령(노인복지법·노인장기요양보험법 등), 2026 개정 요양보호사 표준교재, 2025 한국 심폐소생술 가이드라인을 바탕으로 자체 제작하거나 창작 변형한 학습용 OX 문제(자체제작·창작변형, 국시원 원문 복제 없음)입니다. 한국보건의료인국가시험원(국시원)의 기출문제 원문을 복제하지 않았으며, 국시원·보건복지부와 제휴·보증 관계가 없는 독자 학습 서비스이자 공식 기관의 앱이 아닙니다. 문항별 출처와 근거는 각 문항의 출처 표시에 담았습니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 1038,
+ "counts": {
+  "ox": 1020,
+  "calc": 18,
+  "short": 0
+ },
+ "withAudio": 1038,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "요양보호론",
+   "round": "요양보호론",
+   "total": 1038,
+   "counts": {
+    "ox": 1020,
+    "calc": 18,
+    "short": 0
+   },
+   "withAudio": 1038,
+   "audioCounts": {
+    "ox": 1020,
+    "calc": 18,
+    "short": 0
+   },
+   "oxWithAudio": 1020,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "요양보호 대상자 이해",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "노인복지와 장기요양제도",
+     "total": 127,
+     "counts": {
+      "ox": 123,
+      "calc": 4,
+      "short": 0
+     },
+     "withAudio": 127,
+     "audioCounts": {
+      "ox": 123,
+      "calc": 4,
+      "short": 0
+     },
+     "ox": 123,
+     "oxWithAudio": 123,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "인권과 직업윤리",
+     "total": 59,
+     "counts": {
+      "ox": 59,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 59,
+     "audioCounts": {
+      "ox": 59,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 59,
+     "oxWithAudio": 59,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "인권보호와 자기계발",
+     "total": 59,
+     "counts": {
+      "ox": 56,
+      "calc": 3,
+      "short": 0
+     },
+     "withAudio": 59,
+     "audioCounts": {
+      "ox": 56,
+      "calc": 3,
+      "short": 0
+     },
+     "ox": 56,
+     "oxWithAudio": 56,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "노화에 따른 변화와 질환",
+     "total": 71,
+     "counts": {
+      "ox": 71,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 71,
+     "audioCounts": {
+      "ox": 71,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 71,
+     "oxWithAudio": 71,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "치매, 뇌졸중, 파킨슨질환",
+     "total": 35,
+     "counts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 35,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 35,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "건강증진 및 질병예방",
+     "total": 69,
+     "counts": {
+      "ox": 67,
+      "calc": 2,
+      "short": 0
+     },
+     "withAudio": 69,
+     "audioCounts": {
+      "ox": 67,
+      "calc": 2,
+      "short": 0
+     },
+     "ox": 67,
+     "oxWithAudio": 67,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "의사소통과 정서 지원",
+     "total": 48,
+     "counts": {
+      "ox": 48,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 48,
+     "audioCounts": {
+      "ox": 48,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 48,
+     "oxWithAudio": 48,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "기록과 업무보고",
+     "total": 44,
+     "counts": {
+      "ox": 40,
+      "calc": 4,
+      "short": 0
+     },
+     "withAudio": 44,
+     "audioCounts": {
+      "ox": 40,
+      "calc": 4,
+      "short": 0
+     },
+     "ox": 40,
+     "oxWithAudio": 40,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "신체활동 지원",
+     "total": 118,
+     "counts": {
+      "ox": 115,
+      "calc": 3,
+      "short": 0
+     },
+     "withAudio": 118,
+     "audioCounts": {
+      "ox": 115,
+      "calc": 3,
+      "short": 0
+     },
+     "ox": 115,
+     "oxWithAudio": 115,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "가사 및 일상생활 지원",
+     "total": 39,
+     "counts": {
+      "ox": 39,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 39,
+     "audioCounts": {
+      "ox": 39,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 39,
+     "oxWithAudio": 39,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "치매 요양보호",
+     "total": 109,
+     "counts": {
+      "ox": 108,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 109,
+     "audioCounts": {
+      "ox": 108,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 108,
+     "oxWithAudio": 108,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "임종 요양보호",
+     "total": 54,
+     "counts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 54,
+     "audioCounts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 54,
+     "oxWithAudio": 54,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "응급상황 대처 및 감염관리",
+     "total": 131,
+     "counts": {
+      "ox": 130,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 131,
+     "audioCounts": {
+      "ox": 130,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 130,
+     "oxWithAudio": 130,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "상황별 사례",
+     "total": 55,
+     "counts": {
+      "ox": 55,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 55,
+     "audioCounts": {
+      "ox": 55,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 55,
+     "oxWithAudio": 55,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

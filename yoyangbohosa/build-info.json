@@ -1,0 +1,40 @@
+{
+ "examId": "yoyangbohosa",
+ "order": 9,
+ "name": "요양보호사",
+ "builtAt": "2026-12-27T15:52:42+09:00",
+ "buildHash": "b1bc94ad",
+ "cacheName": "owl-frame-yoyangbohosa-b1bc94ad",
+ "total": 1038,
+ "counts": {
+  "ox": 1020,
+  "calc": 18,
+  "short": 0
+ },
+ "withAudio": 1038,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "요양보호론",
+   "round": "요양보호론",
+   "total": 1038,
+   "withAudio": 1038,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 15
+  }
+ ],
+ "units": 15,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/yoyangbohosa/main/s0.json": "fda127cf8277c598b688d84e11d29c83aed8d39a954f81b8bce6e94efb195ca9",
+  "audio_index": "18c903a0c4d613709d460b0e0658f1336c32403218a9ae0a0d9de52135b7e6b9",
+  "catalog": "d1ad69b7d8f4fe593655419a5e63cc48fa15ceb72b147517b69c4c7328236a17"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 3771633,
+ "distMB": 3.6
+}

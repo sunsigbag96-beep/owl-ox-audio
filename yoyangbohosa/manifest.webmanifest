@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 요양보호사 기출 OX 문제집",
+  "short_name": "요양보호사OX",
+  "description": "고령 수험생 눈높이의 핵심 엑기스 O/X. 요양보호론 4영역 15단원 1,038문항을 시원한 3줄 해설과 큰 글씨·큰 버튼으로 익혀요. 필기 35문항·실기 45문항 각각 60% 합격, 상시 CBT 대비.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#33492A",
+  "theme_color": "#4C6B3C",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
