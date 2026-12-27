@@ -3952,7 +3952,7 @@ body.app-theme-dark .screen.home .subj-card .subj-bar.subj-bar-diag:active { bac
 .achdiag-coach { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; border: 1px solid var(--gold); background: var(--gold-soft); border-radius: 14px; padding: 10px 12px; }
 .achdiag-coach .adc-ico { flex: 0 0 auto; font-size: 16px; line-height: 1.3; }
 .achdiag-coach .adc-txt { font-size: 12.5px; font-weight: 700; color: var(--gold-ink); line-height: 1.5; word-break: keep-all; }
-.achdiag-coach .adc-txt b { display: inline-block; font-weight: 800; margin-right: 3px; padding: 1px 6px; border-radius: 7px; background: var(--gold); color: var(--gold-ink); font-size: 10.5px; vertical-align: 1px; }
+.achdiag-coach .adc-txt b { display: inline-block; font-weight: 800; margin-right: 3px; padding: 1px 6px; border-radius: 7px; background: var(--gold); color: #101B36; font-size: 10.5px; vertical-align: 1px; }
 .achdiag-points { margin-top: 14px; border: 1px solid var(--line-2); border-radius: 14px; padding: 10px 12px; background: var(--card); }
 .achdiag-pt-title { font-size: 12px; font-weight: 800; color: var(--ink); }
 .achdiag-pt { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
