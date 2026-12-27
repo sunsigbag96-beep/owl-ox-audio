@@ -4413,8 +4413,8 @@
     if (S.voiceMsg) { status = S.voiceMsg; statusCls = ' warn'; }
     else if (!has) { status = '🎧 이 문항은 아나운서 음성 준비 중 — 화면으로 읽고 답해 주세요'; }
     else if (playing === 'q') { status = '🔊 문제를 읽는 중…'; statusCls = ' live'; }
-    else if (playing === 'e' && A.paused) { status = '⏸ 멈춤 — 화면 해설·비교표를 천천히 읽고 [▶ 계속] 또는 [↺ 한 번 더]를 눌러 주세요'; statusCls = ' live'; }
-    else if (explainHold === 'timer') { status = '⏸ 멈춤 — 자동 넘김도 멈춰 두었어요 · [▶ 계속]을 누르면 다음 문제로 넘어가요'; statusCls = ' live'; }
+    else if (playing === 'e' && A.paused) { status = '⏸ 멈춤 — 비교표를 천천히 읽고 [▶ 계속]·[↺ 한 번 더]로 이어 들으세요'; statusCls = ' live'; }
+    else if (explainHold === 'timer') { status = '⏸ 멈춤 — 자동 넘김을 멈춰 두었어요 · [▶ 계속] 누르면 넘어가요'; statusCls = ' live'; }
     else if (playing === 'e') { status = '📖 해설을 읽는 중…'; statusCls = ' live'; }
     else if (autoNextState.dueAt) {
       // 예약된 자동 흐름 — 자동 넘김이면 다음 문제로, 반복 재생이면 이 문제를 처음부터 다시 읽는다
