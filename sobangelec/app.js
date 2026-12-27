@@ -923,6 +923,7 @@
       case 'study':
         if (parts[1] === 'quick') return mkRoute('study', { mode: 'quick' }, '#/study/quick');
         if (parts[1] === 'prescription') return mkRoute('study', { mode: 'prescription' }, '#/study/prescription');
+        if (parts[1] === 'weak10') return mkRoute('study', { mode: 'weak10' }, '#/study/weak10');
         if (parts[1] === 'unit' && parts[2] != null && parts[3] != null) {
           si = parseInt(parts[2], 10); ui = parseInt(parts[3], 10);
           if (!isNaN(si) && !isNaN(ui)) return mkRoute('study', { mode: 'unit', si: si, ui: ui }, '#/study/unit/' + si + '/' + ui);
@@ -962,7 +963,7 @@
       case 'feedback': return '#/my';
       case 'study':
         if (route.params.mode === 'unit' || route.params.mode === 'subject') return '#/subject/' + route.params.si;
-        if (route.params.mode === 'wrong') return '#/wrong';
+        if (route.params.mode === 'wrong' || route.params.mode === 'weak10') return '#/wrong';
         if (route.params.mode === 'trial') return '#/';
         return '#/';
       default: return '#/';
@@ -2355,6 +2356,7 @@
   function readinessInfo() {
     var meta = S.meta || {};
     var pcRounds = (meta.passCriteria && meta.passCriteria.rounds) || {};
+    var noFailCut = achNoFailCut(achPcOf());   // 과목별 과락 없는 시험(전기기능사 등)은 ⚠ 과락 위험을 만들지 않는다
     var subs = [];
     var totalQ = 0, practicedAll = 0, accNum = 0, accDen = 0, weighted = 0;
     (meta.subjects || []).forEach(function (su) {
@@ -2371,7 +2373,7 @@
       subs.push({
         si: su.si, name: su.name, round: su.round, total: vtot, practiced: practiced,
         coverage: cov, accuracy: acc, answers: st ? st.n : 0,
-        readiness: Math.round(100 * frac), risk: !!(acc != null && acc < READINESS_RISK && absolute),
+        readiness: Math.round(100 * frac), risk: !!(acc != null && acc < READINESS_RISK && absolute && !noFailCut),
         absolute: absolute,
       });
       practicedAll += practiced;
@@ -2390,6 +2392,7 @@
       total: totalQ,
       practiced: practicedAll,
       riskCount: subs.filter(function (x) { return x.risk; }).length,
+      noFailCut: noFailCut,
       subs: subs,
       formula: '과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 / 전체 문항',
     };
@@ -2443,7 +2446,7 @@
   // ───────────────────────────────────────────────────── 세션(문제 풀이)
   function saveLastFromSession(s) {
     if (!s || !s.queue.length) return;
-    if (s.mode === 'wrong' || s.mode === 'quick' || s.mode === 'trial' || s.mode === 'review') return; // 오답 풀기·랜덤 퀵·맛보기·망각곡선 복습은 '이어 풀기' 위치를 덮지 않음
+    if (s.mode === 'wrong' || s.mode === 'weak10' || s.mode === 'quick' || s.mode === 'trial' || s.mode === 'review') return; // 오답 풀기·약점 10문제·랜덤 퀵·맛보기·망각곡선 복습은 '이어 풀기' 위치를 덮지 않음
     var e = s.queue[0];
     var idx = 0;
     if (s.mode === 'unit' || s.mode === 'resume') idx = s.stats.done;
@@ -2705,9 +2708,24 @@
     var m = /(?:평균|총점)[^0-9]{0,8}(\d{2})\s*점/.exec(txt) || /전\s*과목[^0-9]{0,8}(\d{2})\s*점/.exec(txt);
     return m ? Number(m[1]) : ACH_PASS_DEFAULT;
   }
-  // 과락선(%) — config passCriteria.subjectFailLine 우선, 없으면 '매 과목 N점' 문구에서, 없으면 40
+  // 과목별 과락 없음 여부 — config passCriteria.noFailCut · passRule.noFailCut · passRule.perSubjectMin(0/null) · subjectFailLine 0
+  //   예: 전기기능사 필기는 1과목 통합 60점 이상 합격(과목별 과락 없음) → 과락선·과락 주의를 표시하지 않는다.
+  function achNoFailCut(pc) {
+    var o = pc && typeof pc === 'object' ? pc : {};
+    function ruleNoFail(pr) {
+      if (!pr || typeof pr !== 'object') return false;
+      if (pr.noFailCut === true) return true;
+      if (pr.perSubjectMin === null) return true;
+      if (pr.perSubjectMin !== undefined && pr.perSubjectMin !== '' && Number(pr.perSubjectMin) === 0) return true;
+      if (pr.subjectFailLine !== undefined && pr.subjectFailLine !== null && Number(pr.subjectFailLine) === 0) return true;
+      return false;
+    }
+    return o.noFailCut === true || ruleNoFail(o.passRule) || ruleNoFail(o);
+  }
+  // 과락선(%) — 과락 없음 옵션이면 0(과락선 없음) · config passCriteria.subjectFailLine 우선, 없으면 '매 과목 N점' 문구에서, 없으면 40
   function achFailLineFrom(pc) {
     var o = pc && typeof pc === 'object' ? pc : {};
+    if (achNoFailCut(o)) return 0;
     if (isFinite(Number(o.subjectFailLine)) && Number(o.subjectFailLine) > 0) return Number(o.subjectFailLine);
     var txt = '';
     try { txt = JSON.stringify(o.rounds || {}); } catch (e) { txt = ''; }
@@ -2720,7 +2738,9 @@
   function achCompute(concepts, stateMap, calibration, passLine, failLine, opts) {
     var cal = (isFinite(Number(calibration)) && Number(calibration) > 0) ? Number(calibration) : 1.0;
     var pl = (isFinite(Number(passLine)) && Number(passLine) > 0) ? Number(passLine) : ACH_PASS_DEFAULT;
-    var fl = (isFinite(Number(failLine)) && Number(failLine) > 0) ? Number(failLine) : ACH_FAIL_DEFAULT;
+    // failLine 0 = 과락 없음(noFailCut) — undefined/null/빈값/음수만 기본 40 으로 폴백
+    var flNum = Number(failLine);
+    var fl = (failLine !== undefined && failLine !== null && failLine !== '' && isFinite(flNum) && flNum >= 0) ? flNum : ACH_FAIL_DEFAULT;
     var list = concepts || [];
     var sm = stateMap || {};
     var o = (opts && typeof opts === 'object') ? opts : {};
@@ -2761,7 +2781,7 @@
     var subs = subOrder.map(function (k) {
       var b = bySub[k];
       var p = pctOf(b.earned, b.weight);
-      return { si: b.si, name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl, started: b.earnedBefore > 0 };
+      return { si: b.si, name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: fl > 0 && p < fl, started: b.earnedBefore > 0 };
     });
     subs.sort(function (a, b2) { return a.si - b2.si; });
     var minSub = null;
@@ -2769,7 +2789,7 @@
     var rounds = roundOrder.map(function (k) {
       var b = byRound[k];
       var p = pctOf(b.earned, b.weight);
-      return { name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl };
+      return { name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: fl > 0 && p < fl };
     });
     return {
       pct: pct, rawPct: totalW > 0 ? earned / totalW * 100 : 0, calibration: cal,
@@ -2913,8 +2933,17 @@
     c[cid] = achApply(c[cid], !!ok, qkey, qkey, todayKST(), !!isReview);
     saveAch();
   }
+  // 시험 기준 객체 — passCriteria + (선택) meta.passRule → 과락 없음 옵션(noFailCut · passRule.perSubjectMin 0/null)을 두 위치 모두에서 읽는다
+  function achPcOf() {
+    var base = (S.meta && S.meta.passCriteria) || {};
+    var pc = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) pc[k] = base[k];
+    var pr = S.meta && S.meta.passRule;
+    if (pr && typeof pr === 'object' && !pc.passRule) pc.passRule = pr;
+    return pc;
+  }
   function achInfo() {
-    var pc = (S.meta && S.meta.passCriteria) || {};
+    var pc = achPcOf();
     var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
     var idx = achBuildIndex();
     if (!idx || !idx.list.length) {
@@ -2960,11 +2989,11 @@
     var list = [];
     for (var i = 0; i < ids.length; i++) { var c = idx.map[ids[i]]; if (c) list.push(c); }
     if (!list.length) return null;
-    var pc = (S.meta && S.meta.passCriteria) || {};
+    var pc = achPcOf();
     var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
     var um = {}; um[String(si)] = {}; um[String(si)][String(ui)] = ids;   // 이 단원 자체가 100% 마스터면 감쇠 면제 (#35334)
     var r = achCompute(list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {}, unitMap: um });
-    return { pct: r.pct, earned: r.earned, weight: r.totalWeight, concepts: list.length, belowFail: r.pct < failLine, started: r.earned > 0, protectedIds: Object.keys(achProtectIds(um, achStore())).length };
+    return { pct: r.pct, earned: r.earned, weight: r.totalWeight, concepts: list.length, belowFail: failLine > 0 && r.pct < failLine, started: r.earned > 0, protectedIds: Object.keys(achProtectIds(um, achStore())).length };
   }
   // 홈 상단 우측 — 기존 알람 카드 자리: 1·2차 분리 시험은 '1차 성취도 X.X%' · '2차 성취도 Y.Y%' 미니 카드 2장,
   //   단일 시험은 '성취도 X.X%' 미니 카드 1장 (미니 바 + 합격선 60% 점선 · 탭하면 내 학습) — 2026-12-27 사장님 확정(#35220)
@@ -2976,7 +3005,7 @@
       var w = a.ready ? Math.max(0, Math.min(100, o.pct)) : 0;
       var rname = o.round ? String(o.round) : '';
       var aria = (rname ? rname + ' ' : '') + '학업성취도 ' + (a.ready ? pctTxt + '%' : '계산 중') + ' · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기';
-      return '<button type="button" class="ach-mini' + (rname ? ' rnd' : ' single') + '" id="homeAchMini' + (multi ? '-' + i : '') + '"' + (rname ? ' data-round="' + esc(rname) + '"' : '') +
+      return '<button type="button" class="ach-mini' + (rname ? ' rnd' : ' single') + '" id="homeAchMini-' + i + '"' + (rname ? ' data-round="' + esc(rname) + '"' : '') +
         ' data-act="go" data-href="#/my" data-ach="' + (a.ready ? 'ready' : 'loading') + '" aria-label="' + esc(aria) + '">' +
         '<span class="am-head"><span class="am-name">' + (rname ? '<b class="am-rnd">' + esc(rname) + '</b> ' : '') + '성취도</span><span class="am-val">' + esc(a.ready ? pctTxt + '%' : '계산 중…') + '</span></span>' +
         '<span class="am-track"><i class="am-fill" style="width:' + w.toFixed(1) + '%"></i><span class="am-mark" style="left:' + pl + '%" aria-hidden="true"></span></span>' +
@@ -3013,10 +3042,14 @@
     var remTxt = a.ready ? achPct1(a.remaining) : achPct1(a.passLine);
     var pl = achPassPos(a.passLine);
     var w = a.ready ? Math.max(0, Math.min(100, a.pct)) : 0;
+    var noFail = !(a.failLine > 0);   // 과목별 과락 없는 시험(전기기능사 등) — 과락선·과락 주의 대신 정직한 합격 기준
+    var passLineHtml = noFail
+      ? '평균 <b>' + a.passLine + '점</b> 이상 · 과목 과락 없음'
+      : '합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)';
     var low = '';
     if (a.ready && a.minSubject) {
       var ms = a.minSubject;
-      low = '<div class="ach-low' + (ms.belowFail ? ' warn' : '') + '" id="achLow">최저 과목: <b>' + esc(ms.name) + '</b> ' + achPct1(ms.pct) + '%' + (ms.belowFail ? ' · <span class="ach-fail-tag">⚠ 과락 주의</span>' : ' · 과락선(' + a.failLine + '%) 이상') + '</div>';
+      low = '<div class="ach-low' + (ms.belowFail ? ' warn' : '') + '" id="achLow">최저 과목: <b>' + esc(ms.name) + '</b> ' + achPct1(ms.pct) + '%' + (noFail ? '' : (ms.belowFail ? ' · <span class="ach-fail-tag">⚠ 과락 주의</span>' : ' · 과락선(' + a.failLine + '%) 이상')) + '</div>';
     }
     var roundsHtml = '';
     if (a.ready && a.rounds && a.rounds.length >= 2) {
@@ -3042,7 +3075,7 @@
         '<span class="ach-info" id="achInfo" title="가중치 = 빈출도 tier × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 복습 오답 감점 / 복습 예정일 지난 개념은 하루 0.03 완만 감쇠(하한 0.50·0.25)">ⓘ</span></div>' +
       '<div class="ach-score-row"><div class="ach-num" id="myAchPct">' + pctTxt + '%</div>' +
         '<div class="ach-side"><div class="ach-remain' + (a.ready && a.reached ? ' reached' : '') + '" id="achRemain">합격선까지 ' + remTxt + '% 남음!</div>' +
-          '<div class="ach-passline" id="achPassLine">합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)</div></div></div>' +
+          '<div class="ach-passline" id="achPassLine">' + passLineHtml + '</div></div></div>' +
       '<div class="ach-gauge" role="img" aria-label="학업성취도 ' + pctTxt + '% · 합격선 ' + a.passLine + '%"><i id="myAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ach-gauge-mark" style="left:' + pl + '%" aria-hidden="true"></span></div>' +
       roundsHtml +
       decHtml +
@@ -3431,6 +3464,26 @@
           sub: (rvT === 'all' ? '' : RV_LABEL[rvT] + '만 · ') + '복습 대기 ' + entries.length + '문제' + (mCnt ? ' (🧠 기억 유지 ' + mCnt + ')' : '') + ' · 맞히면 다음 복습일이 뒤로 밀려요',
           queue: entries, total: entries.length,
           reviewTypeEmpty: !entries.length && rvT !== 'all' && rvCountsTotal(dueCounts) > 0,
+        });
+      });
+    } else if (mode === 'weak10') {
+      // 🧭 오답노트 + 약점 코치 — [약점 10문제만 바로 잡기 →] 1탭 세션
+      //   보강 개념 TOP 3의 오답 → 같은 개념의 다른 문항(안 본 문항 우선) → 나머지 오답 순으로 최대 10문제 · 맞히면 오답노트에서 지워져요(isWrongMode)
+      var wkSis = [];
+      Object.keys(S.progress.wrong || {}).forEach(function (id) {
+        var w = S.progress.wrong[id]; if (w && wkSis.indexOf(w.si) < 0) wkSis.push(w.si);
+      });
+      chain = Promise.all(wkSis.map(function (si7) { return ensureSubject(si7); })).then(function () {
+        var wk = buildWeak10Entries(10);
+        var wkTop = (wk.diag && wk.diag.topConcepts) ? wk.diag.topConcepts.length : 0;
+        return newSession({
+          key: key, mode: 'weak10', si: null, ui: null,
+          title: '약점 10문제 바로 잡기',
+          sub: wk.entries.length
+            ? ('보강 개념 TOP ' + Math.min(3, wkTop) + ' · ' + wk.entries.length + '문제 — 맞히면 오답노트에서 지워져요')
+            : '지금은 모을 약점 문항이 없어요',
+          queue: wk.entries, total: wk.entries.length, isWrongMode: true,
+          wrongEmpty: !wk.entries.length,
         });
       });
     } else if (mode === 'wrong') {
@@ -5196,7 +5249,7 @@
     var wc = wrongCount();
     var backHref = '#/', backLabel = '홈으로';
     if (s.mode === 'unit' || s.mode === 'resume' || s.mode === 'subject') { backHref = '#/subject/' + s.si; backLabel = '과목으로'; }
-    else if (s.mode === 'wrong') { backHref = '#/wrong'; backLabel = '오답노트로'; }
+    else if (s.mode === 'wrong' || s.mode === 'weak10') { backHref = '#/wrong'; backLabel = '오답노트로'; }
     // 망각곡선 복습 — 한 유형만 골라 끝냈는데 오늘 복습 대기가 남아 있으면 이어서 할 수 있게 안내
     var revRemain = s.mode === 'review' ? rvCountsTotal(reviewDueTypeCounts()) : 0;
     // 🔀 소분류(단원) 완주 — 원래 단원 순서(1→2→3…)의 바로 아래 [다음 단원: ○○○ →] 를 크게 · 마지막 단원이면 과목 완료 안내
@@ -5422,7 +5475,7 @@
 
   function viewStudy(s) {
     if (s && s.mode === 'review' && s.total === 0) return s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
-    if (s && s.mode === 'wrong' && s.total === 0 && s.wrongEmpty) return viewWrongEmpty(s);
+    if (s && (s.mode === 'wrong' || s.mode === 'weak10') && s.total === 0 && s.wrongEmpty) return viewWrongEmpty(s);
     if (s && s.typeEmpty) return viewTypeEmpty(s);
     if (s && s.essenceEmpty) return viewEssenceEmpty(s);
     if (!s || s.finished || !s.queue.length) {
@@ -5491,6 +5544,215 @@
   }
 
   // ───────────────────────────────────────────────────── 화면: 오답노트
+  // ───────────────────────────────────────────────────── 🧭 오답노트 + 약점 코치 (2026-12-27)
+  //   · 오답노트 맨 위 진단 카드 1장 — ① 계산형 vs 개념형 ② 자주 틀리는 이유(함정 TOP 3) ③ 보강할 개념 TOP 3 + [약점 10문제만 바로 잡기 →]
+  //   · 이미 쌓이는 오답 기록(S.progress.wrong) · 문항의 qt(계산형) · trapType/e[2]/q(함정 패턴) · conceptId·conceptName(개념) 만으로 집계한다.
+  //   · 차분한 앰버/네이비 딥 톤 — 빨강 남발 금지 · 긴 사족 금지 · 데이터가 없으면 정직하게 "오답이 쌓이면 분석돼요".
+  //   ※ [COACH-ENGINE-BEGIN] ~ [COACH-ENGINE-END] 는 DOM·저장소 의존 없는 순수 함수만 담는다 — scripts/test_coach_engine.py 가 그대로 추출해 검증한다.
+  // [COACH-ENGINE-BEGIN]
+  var COACH_TRAP_ORDER = ['neg', 'number', 'revision', 'opposite', 'view', 'exception', 'swap', 'confuse'];
+  var COACH_TRAP_LABELS = {
+    neg: '부정어', number: '숫자·기한', revision: '개정·최신 기준', opposite: '반대 개념',
+    exception: '예외·조건 누락', view: '보기·사례 적용', swap: '용어·바꿔치기', confuse: '개념·분류 혼동'
+  };
+  var COACH_NEG_STEM_RE = /(옳지\s*(?:않은|않는|못한)\s*(?:것|설명|보기)?|(?:아닌|틀린|잘못된)\s*것(?:은|을)|해당하지\s*않는\s*것(?:은|을)|거리가\s*먼\s*것|관계(?:가)?\s*없는\s*것(?:은|을)|아닌\s*설명(?:은|을)?)/;
+  var COACH_TRAP_RES = {
+    number: /수치|숫자|계산|기한|기간|비율|금액|날짜|개월|면적|단위|공식|연도|시점/,
+    revision: /개정|신설|폐지|현행|구법|한시/,
+    opposite: /반대|역전|거꾸로|뒤집|인과/,
+    exception: /예외|조건\s*누락|조건누락|누락|빠뜨|제외/,
+    view: /보기|사례|적용\s*오류|판례/,
+    swap: /바꿔치기|바꿔|주체|기관|명칭|순서|위치|호칭|대상/,
+    confuse: /혼동|구분|분류|용어|개념|회상|오인|착각|암기|진위|핵심/
+  };
+  // 문항 1개 → 함정 패턴 키('' = 함정 데이터 없음(정개념·빈값))
+  function coachTrapKey(it) {
+    if (!it) return '';
+    var tt = String(it.trapType || '').trim();
+    if (!tt || /^없음/.test(tt)) return '';
+    var q = String(it.q || '');
+    var e = it.e || [];
+    var e2 = String(e[2] || '');
+    if (COACH_NEG_STEM_RE.test(q)) return 'neg';
+    if (/부정어|옳지\s*않은|틀린\s*것/.test(tt)) return 'neg';
+    for (var i = 0; i < COACH_TRAP_ORDER.length; i++) {
+      var k = COACH_TRAP_ORDER[i];
+      if (k !== 'neg' && COACH_TRAP_RES[k].test(tt)) return k;
+    }
+    if (/개정\s*전|구법|폐지|한시|신설/.test(e2)) return 'revision';
+    return 'swap';
+  }
+  function coachTrapLabel(key) { return COACH_TRAP_LABELS[key] || '기타'; }
+  // 오답 목록(entries: [{ it, w, si, subName, round }]) → 진단 { total, calc{ n, pct }, concept{ n, pct }, traps[], topTraps[], concepts[], topConcepts[] }
+  function coachDiag(entries) {
+    var list = entries || [];
+    var total = list.length, calcN = 0;
+    var trapCounts = {}, trapSeen = [];
+    var conceptMap = {}, conceptList = [];
+    for (var i = 0; i < total; i++) {
+      var en = list[i] || {};
+      var it = en.it || en;
+      var qt = String(it.qt || 'ox');
+      if (qt === 'calc') calcN += 1;
+      var tk = coachTrapKey(it);
+      if (tk) {
+        if (!trapCounts[tk]) { trapCounts[tk] = 0; trapSeen.push(tk); }
+        trapCounts[tk] += 1;
+      }
+      var cid = String(it.conceptId || it.conceptName || it.concept || it.id || '');
+      if (!cid) continue;
+      var c = conceptMap[cid];
+      if (!c) {
+        c = conceptMap[cid] = {
+          cid: cid, name: String(it.conceptName || it.concept || cid),
+          si: Number(en.si != null ? en.si : (en.w && en.w.si)) || 0,
+          subName: String(en.subName || ''), round: String(en.round || ''),
+          n: 0, wrongSum: 0, calc: false, tier: 0
+        };
+        conceptList.push(c);
+      }
+      c.n += 1;
+      var wc = en.w ? Number(en.w.wrongCount) : 1;
+      c.wrongSum += (isFinite(wc) && wc > 0) ? wc : 1;
+      if (qt === 'calc') c.calc = true;
+      var sm = String(it.stars || '').match(/★/g);
+      var tr = sm ? Math.min(3, sm.length) : 1;
+      if (tr > c.tier) c.tier = tr;
+      if (!c.subName && en.subName) c.subName = String(en.subName);
+      if (!c.round && en.round) c.round = String(en.round);
+    }
+    var traps = trapSeen.map(function (k) { return { key: k, label: coachTrapLabel(k), n: trapCounts[k] }; });
+    traps.sort(function (a, b) { return (b.n - a.n) || (COACH_TRAP_ORDER.indexOf(a.key) - COACH_TRAP_ORDER.indexOf(b.key)); });
+    conceptList.sort(function (a, b) {
+      return (b.n - a.n) || (b.wrongSum - a.wrongSum)
+        || ((b.tier * (b.calc ? 1.5 : 1)) - (a.tier * (a.calc ? 1.5 : 1)))
+        || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    });
+    var calcPct = total ? Math.round(calcN / total * 100) : 0;
+    return {
+      total: total,
+      calc: { n: calcN, pct: calcPct },
+      concept: { n: total - calcN, pct: total ? 100 - calcPct : 0 },
+      traps: traps,
+      topTraps: traps.slice(0, 3),
+      concepts: conceptList,
+      topConcepts: conceptList.slice(0, 3)
+    };
+  }
+  // [COACH-ENGINE-END]
+
+  // 현재 오답노트(선택한 유형 필터 반영) → 코치 입력 목록
+  function wrongCoachEntries() {
+    var sel = wrongTypeSel();
+    var out = [];
+    Object.keys((S.progress && S.progress.wrong) || {}).forEach(function (id) {
+      var w = S.progress.wrong[id]; if (!w) return;
+      var pay = S.subjects[w.si]; if (!pay || !pay.units) return;
+      var u = pay.units[w.ui]; if (!u) return;
+      var it = null;
+      for (var i = 0; i < u.items.length; i++) if (u.items[i].id === id) { it = u.items[i]; break; }
+      if (!it) return;
+      var qt = it.qt || w.qt || 'ox';
+      if (qt === 'short' && !subjectAllowsShort(w.si)) return;
+      if (sel !== 'all' && qt !== sel) return;
+      var su = S.meta.subjects[w.si];
+      out.push({ it: it, w: w, si: w.si, ui: w.ui, subName: su ? su.name : '', round: su ? su.round : '' });
+    });
+    return out;
+  }
+
+  // [약점 10문제만 바로 잡기 →] 1탭 세션 큐 — 보강 개념 TOP 3의 오답 → 같은 개념의 다른 문항(안 본 문항 우선) → 나머지 오답 순으로 최대 limit문제
+  function buildWeak10Entries(limit) {
+    var lim = Math.max(1, Number(limit) || 10);
+    var entries = wrongCoachEntries();
+    if (!entries.length) return { entries: [], diag: null };
+    var diag = coachDiag(entries);
+    var top = (diag.topConcepts || []).slice();
+    var sel = wrongTypeSel();
+    var picked = [], used = {};
+    function add(en) {
+      if (!en || !en.it || used[en.it.id] || picked.length >= lim) return false;
+      used[en.it.id] = true;
+      picked.push({ it: en.it, si: en.si, ui: en.ui });
+      return true;
+    }
+    // ① 보강 개념 TOP 3 의 오답부터 — 약점이 큰 개념 순
+    top.forEach(function (c) {
+      entries.filter(function (en) { return String(en.it.conceptId || '') === c.cid; })
+        .sort(function (a, b) { return (Number(a.w && a.w.addedAt) || 0) - (Number(b.w && b.w.addedAt) || 0); })
+        .forEach(add);
+    });
+    // ② 같은 개념의 다른 문항(아직 안 본 문항 우선)으로 10문제까지
+    var where = (S.progress && S.progress.where) || {};
+    top.forEach(function (c) {
+      var pay = S.subjects[c.si]; if (!pay || !pay.units) return;
+      var cand = [];
+      pay.units.forEach(function (u, ui) {
+        (u.items || []).forEach(function (it) {
+          if (!it || String(it.conceptId || '') !== c.cid || used[it.id]) return;
+          var qt = it.qt || 'ox';
+          if (qt === 'short' && !subjectAllowsShort(c.si)) return;
+          if (sel !== 'all' && qt !== sel) return;
+          cand.push({ it: it, si: c.si, ui: ui, seen: where[it.id] ? 1 : 0 });
+        });
+      });
+      cand.sort(function (a, b) { return a.seen - b.seen; });
+      cand.forEach(add);
+    });
+    // ③ 그래도 10개가 안 되면 — 나머지 오답(다른 개념)까지
+    entries.forEach(add);
+    return { entries: picked, diag: diag };
+  }
+
+  // 오답노트 맨 위 진단 카드 1장 — 차분한 앰버/네이비 딥 톤 · 빨강 0
+  function wrongCoachHTML(d) {
+    if (!d || !d.total) return '';
+    var traps = d.topTraps || [], cons = d.topConcepts || [];
+    var maxTrap = traps.length ? traps[0].n : 1;
+    var maxCon = cons.length ? cons[0].n : 1;
+    var trapRows = traps.map(function (t, i) {
+      var w = Math.max(8, Math.round(t.n / maxTrap * 100));
+      return '<div class="coach-rank" data-trap="' + esc(t.key) + '"><span class="cr-no">' + (i + 1) + '</span>' +
+        '<span class="cr-label">' + esc(t.label) + '</span>' +
+        '<span class="cr-bar" aria-hidden="true"><i style="width:' + w + '%"></i></span>' +
+        '<span class="cr-cnt">' + t.n + '건</span></div>';
+    }).join('');
+    var conRows = cons.map(function (c, i) {
+      var bits = [c.subName, c.round].filter(Boolean).join(' · ');
+      var w = Math.max(10, Math.round(c.n / maxCon * 100));
+      return '<li class="coach-con" data-cid="' + esc(c.cid) + '"><span class="cc-no">' + (i + 1) + '</span>' +
+        '<div class="cc-body"><b class="cc-name">' + esc(c.name) + '</b>' +
+        '<span class="cc-meta">' + esc((bits ? bits + ' · ' : '') + '오답 ' + c.n + '건') + '</span></div>' +
+        '<span class="cc-bar" aria-hidden="true"><i style="width:' + w + '%"></i></span></li>';
+    }).join('');
+    var calcPct = d.calc.pct, conPct = d.concept.pct;
+    return '<section class="card coach-card" id="wrongCoachCard" aria-label="오답노트 + 약점 코치">' +
+      '<div class="coach-head"><span class="coach-ico" aria-hidden="true">🧭</span>' +
+        '<div class="coach-headtxt"><h2 class="coach-title" id="coachTitle">오답노트 + 약점 코치</h2>' +
+        '<span class="coach-sub">내 오답 ' + d.total + '건을 진단했어요</span></div></div>' +
+      '<div class="coach-sec" id="coachArea">' +
+        '<div class="coach-sec-head"><span class="coach-num">1</span><b>부족한 영역</b><span class="coach-hint">계산형 vs 개념형</span></div>' +
+        '<div class="coach-split" role="img" aria-label="계산형 ' + d.calc.n + '건 ' + calcPct + '%, 개념형 ' + d.concept.n + '건 ' + conPct + '%">' +
+          '<i class="cs-calc" style="width:' + calcPct + '%"></i><i class="cs-concept" style="width:' + conPct + '%"></i></div>' +
+        '<div class="coach-legend">' +
+          '<span class="cl-item calc" id="coachCalc"><i></i>계산형 <b>' + d.calc.n + '건</b><em>' + calcPct + '%</em></span>' +
+          '<span class="cl-item concept" id="coachConcept"><i></i>개념형 <b>' + d.concept.n + '건</b><em>' + conPct + '%</em></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="coach-sec" id="coachTraps">' +
+        '<div class="coach-sec-head"><span class="coach-num">2</span><b>자주 틀리는 이유</b><span class="coach-hint">함정 TOP 3</span></div>' +
+        (traps.length ? '<div class="coach-ranks" id="coachTrapList">' + trapRows + '</div>'
+          : '<p class="coach-empty" id="coachTrapEmpty">오답이 쌓이면 분석돼요</p>') +
+      '</div>' +
+      '<div class="coach-sec" id="coachConcepts">' +
+        '<div class="coach-sec-head"><span class="coach-num">3</span><b>보강할 개념 TOP 3</b></div>' +
+        (cons.length ? '<ol class="coach-cons" id="coachConceptList">' + conRows + '</ol>'
+          : '<p class="coach-empty" id="coachConceptEmpty">오답이 쌓이면 보강 개념을 추천해요</p>') +
+        '<button type="button" class="btn coach-go" id="coachGoBtn" data-act="go" data-href="#/study/weak10">약점 10문제만 바로 잡기 <span aria-hidden="true">→</span></button>' +
+      '</div>' +
+    '</section>';
+  }
+
   function viewWrong(token) {
     var ids = Object.keys(S.progress.wrong || {});
     var sis = [];
@@ -5539,6 +5801,18 @@
           total += arr.length;
         });
       });
+      var coachEntries = [];
+      if (total) {
+        Object.keys(fgroups).forEach(function (si) {
+          var suC = S.meta.subjects[si];
+          Object.keys(fgroups[si]).forEach(function (ui) {
+            fgroups[si][ui].forEach(function (x) {
+              coachEntries.push({ it: x.it, w: x.w, si: Number(si), ui: Number(ui), subName: suC ? suC.name : '', round: suC ? suC.round : '' });
+            });
+          });
+        });
+      }
+      var coachHtml = total ? wrongCoachHTML(coachDiag(coachEntries)) : '';
       var body = '';
       if (!totalAll) {
         body = '<div class="card empty"><div class="empty-ico">📕</div><b>아직 오답이 없어요</b>' +
@@ -5586,6 +5860,7 @@
           '<button type="button" class="btn coral wh-cta" id="wrongAllBtn" data-act="go" data-href="#/study/wrong"' + (total ? '' : ' disabled') + '>' + esc(ctaLabel) + '</button>' +
         '</div>' +
         (totalAll ? rvFilterBarHTML('wrong', counts, sel) : '') +
+        coachHtml +
         body +
       '</div>';
     });
@@ -5594,11 +5869,12 @@
   // 오답 풀이 세션에서 선택한 유형의 오답이 0건일 때(직접 주소 진입 등) — 친절 안내 + 전체로 복귀
   function viewWrongEmpty(s) {
     var sel = wrongTypeSel();
-    var title = sel === 'all' ? '이 범위에는 오답이 없어요' : '이 유형의 오답은 없어요';
-    var msg = sel === 'all' ? '다시 풀 오답 문제가 없어요.' : '‘' + RV_LABEL[sel] + '’ 유형으로 틀린 문제는 아직 없어요.';
+    var isWeak = !!(s && s.mode === 'weak10');
+    var title = isWeak ? '약점 문항이 없어요' : (sel === 'all' ? '이 범위에는 오답이 없어요' : '이 유형의 오답은 없어요');
+    var msg = isWeak ? '오답이 쌓이면 약점 문항을 모아 10문제로 만들어 드려요.' : (sel === 'all' ? '다시 풀 오답 문제가 없어요.' : '‘' + RV_LABEL[sel] + '’ 유형으로 틀린 문제는 아직 없어요.');
     return '<div class="screen narrow study-screen">' +
       topbar({ title: (s && s.title) || '오답 풀기', sub: '오답 0문제' }) +
-      '<section class="card empty wrong-type-empty" id="wrongTypeEmpty"><div class="empty-ico">📕</div><b>' + esc(title) + '</b>' +
+      '<section class="card empty wrong-type-empty" id="wrongTypeEmpty"' + (isWeak ? ' data-mode="weak10"' : '') + '><div class="empty-ico">📕</div><b>' + esc(title) + '</b>' +
       '<p>' + esc(msg) + '<br>다른 유형을 고르거나 전체 오답노트로 돌아가 보세요.</p>' +
       '<div class="cta-row">' +
         '<button type="button" class="btn navy wide" id="wrongTypeAllBtn" data-act="wrong-type" data-v="all" data-href="#/wrong">전체 오답 보기</button>' +
@@ -5734,7 +6010,7 @@
       var tc = q.type === '법령·오류 제보' ? 'coral' : q.type === '기타' ? 'plain' : 'navy';
       return '<div class="card qcard2" data-qid="' + esc(q.qid) + '">' +
         '<div class="q2-top"><span class="badge ' + tc + '">' + esc(q.type || '질문') + '</span>' +
-          '<span class="badge gold">⏳ 답변 대기</span><span class="q2-when">' + when + (q.channel === 'blog' ? ' · 블로그' : '') + '</span>' +
+          '<span class="badge gold">⏳ 답변 대기</span><span class="q2-when">' + when + (q.channel === 'blog' ? ' · 블로그' : '') + (q.visibility === 'public' ? ' · 🌐 공개 FAQ' : (q.visibility === 'private' ? ' · 🔒 비공개' : '')) + '</span>' +
           '<button type="button" class="delbtn" data-act="question-del" data-qid="' + esc(q.qid) + '" aria-label="질문 삭제" title="질문 삭제">🗑</button></div>' +
         '<div class="q2-ref">' + esc([q.exam || examName, q.subject, q.unit].filter(Boolean).join(' · ')) + ' · <span class="q2-id">' + esc(q.itemId || '') + '</span></div>' +
         '<div class="q2-text">' + esc(q.text || '') + '</div>' +
@@ -5797,7 +6073,7 @@
     }
     return '<section class="card readiness-card" id="readinessCard">' +
       head + subsHtml +
-      '<p class="rd-formula" id="readinessFormula" title="' + esc(formula) + '">공식: 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 ÷ 전체 문항 · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험</p>' +
+      '<p class="rd-formula" id="readinessFormula" title="' + esc(formula) + '">공식: 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 ÷ 전체 문항' + (r.noFailCut ? ' · 이 시험은 과목 과락 없음(평균 ' + achPassLineFrom(achPcOf()) + '점 이상 합격)' : ' · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험') + '</p>' +
     '</section>';
   }
 
@@ -6057,6 +6333,21 @@
     }
     if (trialDoneToday()) return Promise.resolve(viewTrialLocked());
     return prepareStudy(S.route, token).then(function (x) { return x ? viewStudy(x) : null; });
+  }
+
+  // 🧭 약점 10문제 바로 잡기 라우트(#/study/weak10) — 10문제를 다 풀면 완료 화면을 보여 주고, 다시 들어오면 지금 오답으로 새로 만든다
+  function viewWeak10Route(token) {
+    var s = S.session;
+    if (s && s.mode === 'weak10') {
+      if (s.finished) return Promise.resolve(viewFinish(s));
+      if (s.queue.length) return Promise.resolve(viewStudy(s));
+      if (s.total === 0 && s.wrongEmpty) return Promise.resolve(viewWrongEmpty(s));
+    }
+    return prepareStudy(S.route, token).then(function (x) {
+      if (!x) return null;
+      if (x.mode === 'weak10' && x.total === 0 && x.wrongEmpty) return viewWrongEmpty(x);
+      return viewStudy(x);
+    });
   }
 
   // 망각곡선 복습 라우트(#/review) — 복습 큐 세션을 유지하고, 다 풀면 복습 완료 화면을 보여 준다
@@ -6696,7 +6987,9 @@
           '<li><b>망각곡선 자동 복습(간격 반복)</b> — 풀고 나면 해설 아래 칩으로 다음 복습일을 알려줘요. 정답 1회 → 내일 · 2회 연속 → 3일 뒤 · 3회 연속 → 7일 뒤 · 4회 이상 → 14·28·56·60일(최대 60일). 틀리면 오늘 바로 복습 대상이 돼요.</li>' +
           '<li>홈의 <b>오늘의 망각곡선 복습</b> 카드나 내 학습의 <b>오늘 / 내일 / 장기 기억</b> 요약에서 복습 대기 문항을 확인하고, 1탭으로 복습을 시작해요. 복습 일정은 시험마다 따로 저장돼요.</li>' +
           '<li><b>합격 준비도</b> = 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균. 정답률은 최근 풀이 가중(지수평활 α=0.2), 커버율 = 푼 문항 ÷ 전체 문항.</li>' +
-          '<li>절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이면 그 과목 막대 옆에 <b>⚠ 과락 위험</b> 배지가 붙어요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>' +
+          (achNoFailCut(achPcOf())
+            ? '<li>이 시험은 <b>과목별 과락이 없어요</b> — 전 과목 평균 ' + achPassLineFrom(achPcOf()) + '점 이상이면 합격이에요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>'
+            : '<li>절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이면 그 과목 막대 옆에 <b>⚠ 과락 위험</b> 배지가 붙어요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>') +
         '</ul>' +
       '</section>' +
       '<p class="fineprint">' + esc(meta.name) + ' ' + roundSummary + ' · ' + unitTotal + '단원 ' + fmt(meta.total) + '문항 (OX ' + fmt(meta.counts.ox) + ' · 계산 ' + fmt(meta.counts.calc) + ' · 단답 ' + fmt(meta.counts.short) + ')</p>' +
@@ -6797,27 +7090,42 @@
     var un = su && su.units[e.ui];
     S.sheet = {
       kind: 'ask',
-      data: { type: (S.meta.ask.types || ['질문'])[0], text: '' },
+      data: { type: (S.meta.ask.types || ['질문'])[0], text: '', visibility: 'private' },
       ref: {
         exam: S.meta.name,
         itemId: it.id, si: e.si, ui: e.ui,
         subject: su ? su.name : '', unit: un ? un.name : '', round: su ? su.round : '',
         q: it.q, qt: it.qt,
       },
+      idCopied: null,
     };
     renderSheet();
     setTimeout(function () { var ta = document.getElementById('askInput'); if (ta) ta.focus(); }, 60);
+    // ① 현재 문제 번호 자동 복사(있을 때) — 시트를 연 직후 문항 ID를 클립보드에 복사하고 칩으로 알려 준다
+    var refNow = S.sheet.ref;
+    if (refNow && refNow.itemId && !refNow.general && refNow.itemId !== '일반') {
+      copyText(refNow.itemId).then(function (ok) {
+        if (!S.sheet || S.sheet.kind !== 'ask' || S.sheet.ref !== refNow) return;
+        S.sheet.idCopied = !!ok;
+        var elC = document.getElementById('askIdCopied');
+        if (elC) {
+          elC.classList.add(ok ? 'ok' : 'fail');
+          elC.textContent = ok ? '✅ 문제 번호 복사됨' : '📋 문제 번호 — 아래 버튼으로 복사';
+        }
+      });
+    }
   }
 
   function openAskGeneral() {
     S.sheet = {
       kind: 'ask',
-      data: { type: (S.meta.ask.types || ['질문'])[0], text: '' },
+      data: { type: (S.meta.ask.types || ['질문'])[0], text: '', visibility: 'private' },
       ref: {
         exam: S.meta.name, general: true,
         itemId: '일반', si: null, ui: null,
         subject: '전체', unit: '공통', round: '', q: '', qt: '',
       },
+      idCopied: null,
     };
     renderSheet();
     setTimeout(function () { var ta = document.getElementById('askInput'); if (ta) ta.focus(); }, 60);
@@ -6855,11 +7163,93 @@
       exam: ref.exam || S.meta.name,
       itemId: ref.itemId, si: ref.si, ui: ref.ui, subject: ref.subject, unit: ref.unit,
       q: String(ref.q || '').slice(0, 220), type: S.sheet.data.type, text: text,
+      visibility: askVisOf(),
       createdAt: Date.now(), status: 'waiting', channel: channel,
     };
     S.questions.unshift(rec);
     saveQuestions();
     return rec;
+  }
+
+  // ───── 🦉 부엉이에게 질문하기 — 공개/비공개 선택 · 전용 이메일(mailto) · 질문 내용 복사
+  //   · 티스토리는 외부 비공개 글쓰기 API가 없어서, 질문은 메일(1:1 접수) 또는 복사로 받는다.
+  //   · 받을 주소 = config(S.meta.ask.email · S.meta.legal.supportEmail) 중 실제 이메일 형식만 사용(placeholder 무시)
+  //     → 없으면 받는 사람이 빈 `mailto:?subject=…&body=…` 안전 폴백.
+  function askSupportEmail() {
+    var a = (S.meta && S.meta.ask) || {};
+    var lg = (S.meta && S.meta.legal) || {};
+    var cands = [a.email, a.supportEmail, a.contactEmail, lg.supportEmail];
+    for (var i = 0; i < cands.length; i++) {
+      var v = String(cands[i] || '').trim();
+      if (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v)) return v;
+    }
+    return '';
+  }
+  function askVisOf() {
+    var d = (S.sheet && S.sheet.data) || {};
+    return d.visibility === 'public' ? 'public' : 'private';
+  }
+  function askVisLabel(v) { return v === 'public' ? '공개 FAQ 허용(익명)' : '비공개로만 답변받기'; }
+  function askComposeBlock(ref, type, vis, text) {
+    var lines = [askTags(ref || {}, type), '[답변 방식] ' + askVisLabel(vis), '[질문] ' + text];
+    if (ref && ref.q) lines.push('[지문] ' + ref.q);
+    return lines.join('\n');
+  }
+  function askMailtoUrl() {
+    if (!S.sheet || S.sheet.kind !== 'ask') return '';
+    var ref = S.sheet.ref || {};
+    var type = (S.sheet.data && S.sheet.data.type) || '';
+    var vis = askVisOf();
+    var text = askTextNow();
+    var email = askSupportEmail();
+    var subj = '[부엉이 질문] ' + (ref.exam || S.meta.name) + (ref.itemId && !ref.general ? ' · ' + ref.itemId : '') + (type ? ' · ' + type : '');
+    var body = askComposeBlock(ref, type, vis, text);
+    return 'mailto:' + email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  }
+  function askMail() {
+    if (!S.sheet || S.sheet.kind !== 'ask') return;
+    var text = askTextNow();
+    if (!text) { toast('질문 내용을 먼저 적어 주세요.'); var ta = document.getElementById('askInput'); if (ta) ta.focus(); return; }
+    var vis = askVisOf();
+    pushQuestion(text, 'email');
+    var url = askMailtoUrl();
+    S.askLastMailto = url;
+    closeSheet();
+    try {
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } catch (e) { try { location.href = url; } catch (e2) {} }
+    toast(askSupportEmail() ? '메일 앱에 질문을 담았어요 — 보내기를 누르면 접수돼요.' : '메일 앱에 질문을 담았어요 — [질문 내용 복사]로도 보낼 수 있어요.');
+    render();
+  }
+  function askCopyAll() {
+    if (!S.sheet || S.sheet.kind !== 'ask') return;
+    var text = askTextNow();
+    if (!text) { toast('질문 내용을 먼저 적어 주세요.'); var ta = document.getElementById('askInput'); if (ta) ta.focus(); return; }
+    var ref = S.sheet.ref;
+    var block = askComposeBlock(ref, S.sheet.data.type, askVisOf(), text);
+    pushQuestion(text, 'copy');
+    S.askLastBlock = block;
+    closeSheet();
+    copyText(block).then(function (ok) {
+      toast(ok ? '질문 내용을 복사했어요 — 이메일·블로그 질문 게시판에 붙여넣어 주세요.' : '복사하지 못했어요 — 질문 내용을 길게 눌러 직접 복사해 주세요.');
+      render();
+    });
+  }
+  function askCopyId() {
+    if (!S.sheet || S.sheet.kind !== 'ask') return;
+    var ref = S.sheet.ref || {};
+    if (!ref.itemId || ref.general || ref.itemId === '일반') { toast('현재 문항이 없어 문제 번호가 없어요.'); return; }
+    copyText(ref.itemId).then(function (ok) {
+      toast(ok ? '문제 번호를 복사했어요 — ' + ref.itemId : '문제 번호를 복사하지 못했어요.');
+      if (ok && S.sheet && S.sheet.ref === ref) S.sheet.idCopied = true;
+      var elC = document.getElementById('askIdCopied');
+      if (elC) {
+        elC.classList.toggle('ok', !!ok);
+        elC.textContent = ok ? '✅ 문제 번호 복사됨' : '📋 문제 번호 — 아래 버튼으로 복사';
+      }
+    });
   }
 
   function askTags(ref, type) {
@@ -6889,11 +7279,10 @@
     var ref = S.sheet.ref;
     var blogUrl = (S.meta.ask && S.meta.ask.blogUrl) || '';
     var blogHost = blogUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-    var block = askTags(ref, S.sheet.data.type) + '\n' +
-      '[질문] ' + text + '\n' +
-      '[지문] ' + ref.q + '\n' +
-      '(' + blogHost + ' 질문 게시판에 남겨 주세요)';
+    var block = askComposeBlock(ref, S.sheet.data.type, askVisOf(), text) +
+      '\n(' + blogHost + ' 질문 게시판에 남겨 주세요)';
     pushQuestion(text, 'blog');
+    S.askLastBlock = block;
     closeSheet();
     try { window.open(blogUrl, '_blank', 'noopener'); } catch (e) {}
     copyText(block).then(function (ok) {
@@ -6973,6 +7362,10 @@
     } else if (k === 'ask') {
       var ref = S.sheet.ref;
       var types = (S.meta.ask && S.meta.ask.types) || ['질문'];
+      var vis = askVisOf();
+      var askTo = askSupportEmail();
+      var hasId = !!(ref.itemId && !ref.general && ref.itemId !== '일반');
+      var idChipTxt = S.sheet.idCopied === true ? '✅ 문제 번호 복사됨' : (S.sheet.idCopied === false ? '📋 문제 번호 — 아래 버튼으로 복사' : '📋 문제 번호 자동 복사 중…');
       var refBlock;
       if (ref.general) {
         refBlock = '<div class="ask-ref">' +
@@ -6982,14 +7375,26 @@
       } else {
         refBlock = '<div class="ask-ref">' +
           '<div class="ask-ref-top"><span class="badge navy">' + (ref.qt === 'ox' ? 'O/X' : ref.qt === 'calc' ? '계산' : '단답') + '</span><b>' + esc((ref.round ? ref.round + ' · ' : '') + ref.subject + ' · ' + ref.unit) + '</b></div>' +
-          '<div class="ask-ref-id">문항 ID · ' + esc(ref.itemId) + '</div>' +
+          '<div class="ask-ref-id">문항 ID · <b>' + esc(ref.itemId) + '</b>' +
+            (hasId ? ' <span class="ask-id-chip' + (S.sheet.idCopied === true ? ' ok' : '') + '" id="askIdCopied">' + esc(idChipTxt) + '</span>' : '') + '</div>' +
           '<div class="ask-ref-q">' + esc(ref.q) + '</div>' +
         '</div>';
       }
       inner = '<div class="sheet-grip"></div>' +
         '<h3>🦉 부엉이에게 질문하기</h3>' +
-        '<p class="sheet-sub">' + (ref.general ? '시험 이름과 질문 유형이 자동으로 붙어요. 저장해 두고 내 학습에서 답변 대기를 확인할 수 있어요.' : '이 문제의 문항 ID·과목/단원·지문이 자동으로 붙어요. 저장해 두고 내 학습에서 답변 대기를 확인할 수 있어요.') + '</p>' +
+        '<p class="sheet-sub">' + (ref.general ? '궁금한 점을 적어 주시면 부엉이 선생님이 확인해서 답해 드려요.' : '이 문제의 문항 ID·과목/단원·지문이 자동으로 붙어요. 질문을 적고 답변 방식을 골라 주세요.') + '</p>' +
         refBlock +
+        '<div class="ask-field-label">답변 방식</div>' +
+        '<div class="ask-vis" role="radiogroup" aria-label="답변 방식">' +
+          '<label class="ask-radio' + (vis === 'private' ? ' on' : '') + '" id="askVisPrivateWrap" for="askVisPrivate">' +
+            '<input type="radio" name="askQuestionVisibility" id="askVisPrivate" value="private" data-act="ask-vis"' + (vis === 'private' ? ' checked' : '') + '>' +
+            '<span class="ar-body"><b>🔒 비공개로만 답변받기</b><small>질문과 답변은 나만 봐요 (1:1 답변)</small></span>' +
+          '</label>' +
+          '<label class="ask-radio' + (vis === 'public' ? ' on' : '') + '" id="askVisPublicWrap" for="askVisPublic">' +
+            '<input type="radio" name="askQuestionVisibility" id="askVisPublic" value="public" data-act="ask-vis"' + (vis === 'public' ? ' checked' : '') + '>' +
+            '<span class="ar-body"><b>🌐 공개 FAQ 허용(익명)</b><small>이름 없이 익명으로 블로그 공개 FAQ에 쌓여요</small></span>' +
+          '</label>' +
+        '</div>' +
         '<div class="ask-field-label">시험 종류</div>' +
         '<div class="ask-exams">' +
           '<button type="button" class="ask-exam on" data-act="ask-exam" aria-pressed="true">🦉 ' + esc(ref.exam || S.meta.name) + ' <span class="chk">✓</span></button>' +
@@ -7001,11 +7406,19 @@
         }).join('') + '</div>' +
         '<div class="ask-tagpreview" data-allow-select>복사될 양식 맨 위: <code>' + esc(askTags(ref, S.sheet.data.type)) + '</code></div>' +
         '<textarea id="askInput" data-allow-select class="ask-textarea" rows="4" placeholder="궁금한 점을 적어 주세요. (예: 해설이 잘 이해되지 않아요)" aria-label="질문 내용">' + esc(S.sheet.data.text || '') + '</textarea>' +
-        '<div class="sheet-actions">' +
-          '<button type="button" class="btn soft grow" data-act="ask-save">질문 기록 저장</button>' +
-          '<button type="button" class="btn navy grow" data-act="ask-blog">블로그 질문 게시판으로 보내기</button>' +
+        (hasId ? '<button type="button" class="ask-idbtn" id="askCopyIdBtn" data-act="ask-copy-id">📋 현재 문제 번호 복사 (' + esc(ref.itemId) + ')</button>' : '') +
+        '<div class="sheet-actions ask-main-actions">' +
+          '<button type="button" class="btn navy wide" id="askMailBtn" data-act="ask-mail">' + (askTo ? '📧 이메일로 질문 보내기' : '📧 메일 앱으로 질문 보내기') + '</button>' +
         '</div>' +
-        '<p class="ask-note">서버 없이 0원으로 바로 동작해요 — 질문은 이 기기에 저장되고, 블로그 질문 게시판으로 보내면 질문 내용이 클립보드에 복사되며 새 창이 열려요. 나중에 서버·알림을 연결하면 답변을 받아볼 수 있어요.</p>';
+        '<div class="sheet-actions ask-sub-actions">' +
+          '<button type="button" class="btn line grow" id="askCopyBtn" data-act="ask-copy">📋 질문 내용 복사</button>' +
+          '<button type="button" class="btn soft grow" id="askSaveBtn" data-act="ask-save">질문 기록 저장</button>' +
+        '</div>' +
+        '<div class="ask-mailrow">' +
+          '<span class="ask-mailto" id="askMailTo">' + (askTo ? '받는 곳 · ' + esc(askTo) : '메일 앱에 제목·본문이 미리 채워져 열려요') + '</span>' +
+          '<button type="button" class="ask-boardlink" id="askBlogBtn" data-act="ask-blog">블로그 질문 게시판 ›</button>' +
+        '</div>' +
+        '<p class="ask-note">질문 내용은 이 기기에도 저장돼 <b>내 학습 › 내가 남긴 질문</b>에서 확인할 수 있어요. <b>비공개로만 답변받기</b>는 질문·답변을 공개하지 않고, <b>공개 FAQ 허용(익명)</b>을 고른 질문만 이름 없이 블로그 공개 FAQ에 소개될 수 있어요.</p>';
     }
     root.innerHTML = '<div class="overlay" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true">' + inner + '</div></div>';
   }
@@ -7034,6 +7447,7 @@
     else if (rt.name === 'subject') chain = Promise.resolve(viewSubject(rt.params.si));
     else if (rt.name === 'study' && rt.params.mode === 'trial') chain = viewTrialRoute(token);
     else if (rt.name === 'study' && rt.params.mode === 'review') chain = viewReviewRoute(token);
+    else if (rt.name === 'study' && rt.params.mode === 'weak10') chain = viewWeak10Route(token);
     else if (rt.name === 'study') chain = prepareStudy(rt, token).then(function (s) { return s ? viewStudy(s) : null; });
     else if (rt.name === 'wrong') chain = viewWrong(token);
     else if (rt.name === 'listen') chain = viewListen(token);
@@ -7223,7 +7637,7 @@
         if (wrongTypeSel() === wv && !whref) break;
         S.settings.wrongType = wv;
         saveSettings();
-        if (S.session && S.session.mode === 'wrong') S.session = null;
+        if (S.session && (S.session.mode === 'wrong' || S.session.mode === 'weak10')) S.session = null;
         if (whref) navigate(whref); else render();
         break;
       }
@@ -7477,6 +7891,22 @@
         break;
       case 'ask-save': askSave(); break;
       case 'ask-blog': askToBlog(); break;
+      case 'ask-mail': askMail(); break;
+      case 'ask-copy': askCopyAll(); break;
+      case 'ask-copy-id': askCopyId(); break;
+      case 'ask-vis': {
+        if (!S.sheet || S.sheet.kind !== 'ask') break;
+        askTextNow();
+        var av = el.value === 'public' ? 'public' : 'private';
+        S.sheet.data.visibility = av;
+        var wPriv = document.getElementById('askVisPrivateWrap'), wPub = document.getElementById('askVisPublicWrap');
+        if (wPriv) wPriv.classList.toggle('on', av === 'private');
+        if (wPub) wPub.classList.toggle('on', av === 'public');
+        var rPriv = document.getElementById('askVisPrivate'), rPub = document.getElementById('askVisPublic');
+        if (rPriv) rPriv.checked = (av === 'private');
+        if (rPub) rPub.checked = (av === 'public');
+        break;
+      }
       case 'ask-exam': toast('지금은 ' + S.meta.name + ' 전용 질문함이에요. 다른 시험은 다음 확장에서 열려요.'); break;
       case 'question-del': {
         var qid = el.getAttribute('data-qid');
@@ -8000,6 +8430,15 @@
     ach: function () { return S.ach; },
     rxPreview: function () { return buildPrescriptionEntries(15); },
     weakAudioPreview: function () { return buildWeakAudioEntries(); },
+    coachDiag: function (entries) { return coachDiag(entries); },
+    coachTrapKey: function (it) { return coachTrapKey(it); },
+    coachPreview: function () {
+      var en = wrongCoachEntries();
+      if (!en.length) return { total: 0, diag: null, weak10Ids: [] };
+      var d = coachDiag(en);
+      return { total: d.total, diag: d, weak10Ids: buildWeak10Entries(10).entries.map(function (x) { return x.it.id; }) };
+    },
+    askInfo: function () { return { email: askSupportEmail(), lastMailto: S.askLastMailto || '', lastBlock: S.askLastBlock || '', visibility: askVisOf() }; },
     refreshAch: function () { refreshAchDom(); return achInfo(); },
     audioEl: function () { return A.el; },
     audioCur: function () { return A.cur; },

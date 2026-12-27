@@ -870,6 +870,49 @@ body[data-essence="on"] .study-progress > i {
 .witem-meta { display: flex; align-items: center; gap: 5px; margin-top: 3px; flex-wrap: wrap; }
 .witem .delbtn { flex: 0 0 auto; border: 0; background: transparent; color: var(--faint); font-size: 15px; padding: 4px 6px; border-radius: 8px; }
 .witem .delbtn:hover { background: var(--coral-soft); color: var(--coral); }
+
+/* ─────────────────────────────── 🧭 오답노트 + 약점 코치 (2026-12-27) — 차분한 앰버·네이비 딥 톤 · 빨강 0 */
+.coach-card { margin-top: 10px; border-radius: var(--r-lg); padding: 14px 14px 12px; border: 1px solid rgba(217, 164, 65, .32); background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 56%, #FBFCFE 100%); box-shadow: 0 8px 22px rgba(20, 36, 62, .07); }
+.coach-head { display: flex; align-items: center; gap: 10px; }
+.coach-ico { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(140deg, #1D3457 0%, #14243E 100%); color: var(--gold-2); font-size: 18px; }
+.coach-headtxt { min-width: 0; }
+.coach-title { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); line-height: 1.25; }
+.coach-sub { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.coach-sec { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line); }
+.coach-sec-head { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+.coach-num { width: 18px; height: 18px; border-radius: 50%; background: var(--gold); color: #1B2233; display: inline-grid; place-items: center; font-size: 11px; font-weight: 800; flex: 0 0 auto; }
+.coach-sec-head b { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.coach-hint { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.coach-split { display: flex; width: 100%; height: 10px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.coach-split i { display: block; height: 100%; }
+.coach-split .cs-calc { background: linear-gradient(90deg, #F0C56E 0%, #D9A441 100%); }
+.coach-split .cs-concept { background: linear-gradient(90deg, #4F8BEA 0%, #2458A3 100%); }
+.coach-legend { display: flex; gap: 14px; margin-top: 7px; font-size: 12px; font-weight: 700; color: var(--muted); flex-wrap: wrap; }
+.coach-legend .cl-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.coach-legend .cl-item i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.coach-legend .cl-item.calc i { background: #D9A441; }
+.coach-legend .cl-item.concept i { background: #2B6BE6; }
+.coach-legend .cl-item b { color: var(--ink); font-weight: 800; }
+.coach-legend .cl-item em { font-style: normal; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.coach-ranks { display: grid; gap: 6px; }
+.coach-rank { display: flex; align-items: center; gap: 7px; min-height: 22px; }
+.coach-rank .cr-no, .coach-con .cc-no { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%; background: #E9EEF6; color: #14243E; display: inline-grid; place-items: center; font-size: 10.5px; font-weight: 800; }
+.coach-rank .cr-label { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.coach-rank .cr-bar { flex: 1 1 auto; min-width: 36px; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.coach-rank .cr-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #EAC26C 0%, #D9A441 100%); }
+.coach-rank .cr-cnt { flex: 0 0 auto; min-width: 30px; text-align: right; font-size: 11.5px; font-weight: 800; color: var(--gold-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.coach-cons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.coach-con { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 12px; background: #F7F9FC; min-width: 0; overflow: hidden; }
+.coach-con .cc-body { flex: 1 1 auto; min-width: 0; }
+.coach-con .cc-name { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coach-con .cc-meta { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coach-con .cc-bar { flex: 0 0 38px; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.coach-con .cc-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4F8BEA 0%, #2458A3 100%); }
+.coach-empty { margin: 2px 0 0; padding: 9px 10px; border-radius: 12px; background: #F7F9FC; font-size: 12px; font-weight: 600; color: var(--muted); }
+.coach-go { display: flex; width: 100%; margin-top: 11px; min-height: 46px; padding: 11px 14px; border-radius: 14px; border: 0; color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -.01em; background: linear-gradient(135deg, var(--sapphire-hi, #2B6BE6) 0%, var(--sapphire-2, #1E4E8C) 100%); box-shadow: var(--sapphire-shadow); }
+.coach-go:hover { filter: brightness(1.05); }
+.coach-go:active { transform: scale(.988); }
+.coach-go span { margin-left: 2px; }
 .empty { text-align: center; padding: 40px 20px 34px; }
 .empty .empty-ico { font-size: 44px; }
 .empty b { display: block; font-size: 17px; font-weight: 800; margin-top: 10px; }
@@ -1225,6 +1268,24 @@ body[data-screen="study"] .toast { bottom: calc(112px + env(safe-area-inset-bott
 .ask-textarea { width: 100%; margin-top: 10px; border: 1.5px solid var(--line-2); border-radius: 16px; padding: 12px 13px; font-size: 14.5px; line-height: 1.55; font-family: inherit; color: var(--ink); resize: vertical; min-height: 104px; background: #fff; }
 .ask-textarea:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(217, 164, 65, .16); }
 .ask-note { font-size: 11.5px; color: var(--muted); line-height: 1.6; font-weight: 600; margin-top: 10px; }
+/* 🦉 질문하기 시트 — 답변 방식 라디오 · 문제 번호 자동 복사 칩 · 이메일/복사 버튼 (2026-12-27) */
+.ask-vis { display: grid; gap: 6px; margin-top: 6px; }
+.ask-radio { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line-2); background: #fff; cursor: pointer; }
+.ask-radio.on { border-color: var(--gold); background: var(--gold-soft); }
+.ask-radio input { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; accent-color: #D9A441; }
+.ask-radio .ar-body { min-width: 0; display: block; }
+.ask-radio .ar-body b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.ask-radio .ar-body small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; line-height: 1.35; }
+.ask-radio.on .ar-body small { color: var(--gold-ink); }
+.ask-id-chip { display: inline-block; margin-left: 4px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.ask-id-chip.ok { color: #1F8A70; }
+.ask-idbtn { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; border: 1px solid var(--line-2); background: #F7F9FC; border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; color: var(--navy); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-idbtn:hover { background: var(--gold-soft); border-color: rgba(217, 164, 65, .45); }
+.ask-main-actions { margin-top: 12px; }
+.ask-main-actions .btn, .ask-sub-actions .btn { min-height: 44px; }
+.ask-mailrow { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.ask-mailto { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-boardlink { margin-left: auto; border: 0; background: transparent; padding: 4px 2px; font-size: 11.5px; font-weight: 800; color: var(--navy); white-space: nowrap; flex: 0 0 auto; }
 
 .qlist { display: grid; gap: 10px; }
 .q-empty { padding: 16px; border-radius: 18px; display: grid; gap: 4px; }
@@ -2943,6 +3004,20 @@ body.app-theme-dark .trial-card.done .qs-title { color: var(--app-em-ink); }
 body.app-theme-dark .wrong-hero { background: linear-gradient(140deg, rgba(239, 68, 68, .22) 0%, rgba(239, 68, 68, .10) 100%); border-color: rgba(248, 113, 113, .32); }
 body.app-theme-dark .wrong-hero .wh-label { color: #ffc9c9; }
 body.app-theme-dark .witem { background: var(--app-surface-3); }
+/* 🧭 오답노트 + 약점 코치 — 다크(딥 네이비·로열·에메랄드)에서도 앰버/네이비 톤 유지 */
+body.app-theme-dark .coach-card { background: linear-gradient(180deg, var(--card) 0%, var(--app-card-2) 100%); border-color: rgba(246, 196, 83, .34); box-shadow: inset 0 1px 0 var(--app-card-hi), 0 8px 20px rgba(0, 0, 0, .26); }
+body.app-theme-dark .coach-ico { background: linear-gradient(140deg, #2A4874 0%, #14243E 100%); }
+body.app-theme-dark .coach-num { background: var(--app-gold); color: var(--app-gold-ink); }
+body.app-theme-dark .coach-rank .cr-no, body.app-theme-dark .coach-con .cc-no { background: rgba(255, 255, 255, .13); color: var(--ink); }
+body.app-theme-dark .coach-con, body.app-theme-dark .coach-empty { background: var(--app-surface-3); }
+body.app-theme-dark .coach-rank .cr-cnt { color: var(--app-gold); }
+body.app-theme-dark .coach-split, body.app-theme-dark .coach-rank .cr-bar, body.app-theme-dark .coach-con .cc-bar { background: var(--app-track); }
+body.app-theme-dark .coach-go { color: #fff; }
+body.app-theme-dark .ask-radio { background: var(--app-surface-3); border-color: var(--line-2); }
+body.app-theme-dark .ask-radio.on { border-color: var(--gold); background: var(--gold-soft); }
+body.app-theme-dark .ask-idbtn { background: var(--app-surface-3); border-color: var(--line-2); color: var(--ink); }
+body.app-theme-dark .ask-radio.on .ar-body small { color: var(--gold-ink); }
+body.app-theme-dark .ask-id-chip.ok { color: var(--app-em); }
 body.app-theme-dark .srs-chip { border-color: var(--line-2); }
 body.app-theme-dark .rev-tile { background: var(--app-surface-3); }
 body.app-theme-dark .risk-badge { color: var(--app-coral-ink); }

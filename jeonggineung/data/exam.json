@@ -85,7 +85,9 @@
     ],
     "note": "필기 합격 후 실기(전기설비 작업형) 응시 자격이 주어져요. 세부 일정·문항 수는 공고 확인 중이에요."
    }
-  }
+  },
+  "passLine": 60,
+  "noFailCut": true
  },
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",

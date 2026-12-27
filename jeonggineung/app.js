@@ -2367,6 +2367,7 @@
   function readinessInfo() {
     var meta = S.meta || {};
     var pcRounds = (meta.passCriteria && meta.passCriteria.rounds) || {};
+    var noFailCut = achNoFailCut(achPcOf());   // 과목별 과락 없는 시험(전기기능사 등)은 ⚠ 과락 위험을 만들지 않는다
     var subs = [];
     var totalQ = 0, practicedAll = 0, accNum = 0, accDen = 0, weighted = 0;
     (meta.subjects || []).forEach(function (su) {
@@ -2383,7 +2384,7 @@
       subs.push({
         si: su.si, name: su.name, round: su.round, total: vtot, practiced: practiced,
         coverage: cov, accuracy: acc, answers: st ? st.n : 0,
-        readiness: Math.round(100 * frac), risk: !!(acc != null && acc < READINESS_RISK && absolute),
+        readiness: Math.round(100 * frac), risk: !!(acc != null && acc < READINESS_RISK && absolute && !noFailCut),
         absolute: absolute,
       });
       practicedAll += practiced;
@@ -2402,6 +2403,7 @@
       total: totalQ,
       practiced: practicedAll,
       riskCount: subs.filter(function (x) { return x.risk; }).length,
+      noFailCut: noFailCut,
       subs: subs,
       formula: '과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 / 전체 문항',
     };
@@ -2717,9 +2719,24 @@
     var m = /(?:평균|총점)[^0-9]{0,8}(\d{2})\s*점/.exec(txt) || /전\s*과목[^0-9]{0,8}(\d{2})\s*점/.exec(txt);
     return m ? Number(m[1]) : ACH_PASS_DEFAULT;
   }
-  // 과락선(%) — config passCriteria.subjectFailLine 우선, 없으면 '매 과목 N점' 문구에서, 없으면 40
+  // 과목별 과락 없음 여부 — config passCriteria.noFailCut · passRule.noFailCut · passRule.perSubjectMin(0/null) · subjectFailLine 0
+  //   예: 전기기능사 필기는 1과목 통합 60점 이상 합격(과목별 과락 없음) → 과락선·과락 주의를 표시하지 않는다.
+  function achNoFailCut(pc) {
+    var o = pc && typeof pc === 'object' ? pc : {};
+    function ruleNoFail(pr) {
+      if (!pr || typeof pr !== 'object') return false;
+      if (pr.noFailCut === true) return true;
+      if (pr.perSubjectMin === null) return true;
+      if (pr.perSubjectMin !== undefined && pr.perSubjectMin !== '' && Number(pr.perSubjectMin) === 0) return true;
+      if (pr.subjectFailLine !== undefined && pr.subjectFailLine !== null && Number(pr.subjectFailLine) === 0) return true;
+      return false;
+    }
+    return o.noFailCut === true || ruleNoFail(o.passRule) || ruleNoFail(o);
+  }
+  // 과락선(%) — 과락 없음 옵션이면 0(과락선 없음) · config passCriteria.subjectFailLine 우선, 없으면 '매 과목 N점' 문구에서, 없으면 40
   function achFailLineFrom(pc) {
     var o = pc && typeof pc === 'object' ? pc : {};
+    if (achNoFailCut(o)) return 0;
     if (isFinite(Number(o.subjectFailLine)) && Number(o.subjectFailLine) > 0) return Number(o.subjectFailLine);
     var txt = '';
     try { txt = JSON.stringify(o.rounds || {}); } catch (e) { txt = ''; }
@@ -2732,7 +2749,9 @@
   function achCompute(concepts, stateMap, calibration, passLine, failLine, opts) {
     var cal = (isFinite(Number(calibration)) && Number(calibration) > 0) ? Number(calibration) : 1.0;
     var pl = (isFinite(Number(passLine)) && Number(passLine) > 0) ? Number(passLine) : ACH_PASS_DEFAULT;
-    var fl = (isFinite(Number(failLine)) && Number(failLine) > 0) ? Number(failLine) : ACH_FAIL_DEFAULT;
+    // failLine 0 = 과락 없음(noFailCut) — undefined/null/빈값/음수만 기본 40 으로 폴백
+    var flNum = Number(failLine);
+    var fl = (failLine !== undefined && failLine !== null && failLine !== '' && isFinite(flNum) && flNum >= 0) ? flNum : ACH_FAIL_DEFAULT;
     var list = concepts || [];
     var sm = stateMap || {};
     var o = (opts && typeof opts === 'object') ? opts : {};
@@ -2773,7 +2792,7 @@
     var subs = subOrder.map(function (k) {
       var b = bySub[k];
       var p = pctOf(b.earned, b.weight);
-      return { si: b.si, name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl, started: b.earnedBefore > 0 };
+      return { si: b.si, name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: fl > 0 && p < fl, started: b.earnedBefore > 0 };
     });
     subs.sort(function (a, b2) { return a.si - b2.si; });
     var minSub = null;
@@ -2781,7 +2800,7 @@
     var rounds = roundOrder.map(function (k) {
       var b = byRound[k];
       var p = pctOf(b.earned, b.weight);
-      return { name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl };
+      return { name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: fl > 0 && p < fl };
     });
     return {
       pct: pct, rawPct: totalW > 0 ? earned / totalW * 100 : 0, calibration: cal,
@@ -2925,8 +2944,17 @@
     c[cid] = achApply(c[cid], !!ok, qkey, qkey, todayKST(), !!isReview);
     saveAch();
   }
+  // 시험 기준 객체 — passCriteria + (선택) meta.passRule → 과락 없음 옵션(noFailCut · passRule.perSubjectMin 0/null)을 두 위치 모두에서 읽는다
+  function achPcOf() {
+    var base = (S.meta && S.meta.passCriteria) || {};
+    var pc = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) pc[k] = base[k];
+    var pr = S.meta && S.meta.passRule;
+    if (pr && typeof pr === 'object' && !pc.passRule) pc.passRule = pr;
+    return pc;
+  }
   function achInfo() {
-    var pc = (S.meta && S.meta.passCriteria) || {};
+    var pc = achPcOf();
     var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
     var idx = achBuildIndex();
     if (!idx || !idx.list.length) {
@@ -2972,11 +3000,11 @@
     var list = [];
     for (var i = 0; i < ids.length; i++) { var c = idx.map[ids[i]]; if (c) list.push(c); }
     if (!list.length) return null;
-    var pc = (S.meta && S.meta.passCriteria) || {};
+    var pc = achPcOf();
     var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
     var um = {}; um[String(si)] = {}; um[String(si)][String(ui)] = ids;   // 이 단원 자체가 100% 마스터면 감쇠 면제 (#35334)
     var r = achCompute(list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {}, unitMap: um });
-    return { pct: r.pct, earned: r.earned, weight: r.totalWeight, concepts: list.length, belowFail: r.pct < failLine, started: r.earned > 0, protectedIds: Object.keys(achProtectIds(um, achStore())).length };
+    return { pct: r.pct, earned: r.earned, weight: r.totalWeight, concepts: list.length, belowFail: failLine > 0 && r.pct < failLine, started: r.earned > 0, protectedIds: Object.keys(achProtectIds(um, achStore())).length };
   }
   // 홈 상단 우측 — 기존 알람 카드 자리: 1·2차 분리 시험은 '1차 성취도 X.X%' · '2차 성취도 Y.Y%' 미니 카드 2장,
   //   단일 시험은 '성취도 X.X%' 미니 카드 1장 (미니 바 + 합격선 60% 점선 · 탭하면 내 학습) — 2026-12-27 사장님 확정(#35220)
@@ -2988,7 +3016,7 @@
       var w = a.ready ? Math.max(0, Math.min(100, o.pct)) : 0;
       var rname = o.round ? String(o.round) : '';
       var aria = (rname ? rname + ' ' : '') + '학업성취도 ' + (a.ready ? pctTxt + '%' : '계산 중') + ' · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기';
-      return '<button type="button" class="ach-mini' + (rname ? ' rnd' : ' single') + '" id="homeAchMini' + (multi ? '-' + i : '') + '"' + (rname ? ' data-round="' + esc(rname) + '"' : '') +
+      return '<button type="button" class="ach-mini' + (rname ? ' rnd' : ' single') + '" id="homeAchMini-' + i + '"' + (rname ? ' data-round="' + esc(rname) + '"' : '') +
         ' data-act="go" data-href="#/my" data-ach="' + (a.ready ? 'ready' : 'loading') + '" aria-label="' + esc(aria) + '">' +
         '<span class="am-head"><span class="am-name">' + (rname ? '<b class="am-rnd">' + esc(rname) + '</b> ' : '') + '성취도</span><span class="am-val">' + esc(a.ready ? pctTxt + '%' : '계산 중…') + '</span></span>' +
         '<span class="am-track"><i class="am-fill" style="width:' + w.toFixed(1) + '%"></i><span class="am-mark" style="left:' + pl + '%" aria-hidden="true"></span></span>' +
@@ -3025,10 +3053,14 @@
     var remTxt = a.ready ? achPct1(a.remaining) : achPct1(a.passLine);
     var pl = achPassPos(a.passLine);
     var w = a.ready ? Math.max(0, Math.min(100, a.pct)) : 0;
+    var noFail = !(a.failLine > 0);   // 과목별 과락 없는 시험(전기기능사 등) — 과락선·과락 주의 대신 정직한 합격 기준
+    var passLineHtml = noFail
+      ? '평균 <b>' + a.passLine + '점</b> 이상 · 과목 과락 없음'
+      : '합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)';
     var low = '';
     if (a.ready && a.minSubject) {
       var ms = a.minSubject;
-      low = '<div class="ach-low' + (ms.belowFail ? ' warn' : '') + '" id="achLow">최저 과목: <b>' + esc(ms.name) + '</b> ' + achPct1(ms.pct) + '%' + (ms.belowFail ? ' · <span class="ach-fail-tag">⚠ 과락 주의</span>' : ' · 과락선(' + a.failLine + '%) 이상') + '</div>';
+      low = '<div class="ach-low' + (ms.belowFail ? ' warn' : '') + '" id="achLow">최저 과목: <b>' + esc(ms.name) + '</b> ' + achPct1(ms.pct) + '%' + (noFail ? '' : (ms.belowFail ? ' · <span class="ach-fail-tag">⚠ 과락 주의</span>' : ' · 과락선(' + a.failLine + '%) 이상')) + '</div>';
     }
     var roundsHtml = '';
     if (a.ready && a.rounds && a.rounds.length >= 2) {
@@ -3054,7 +3086,7 @@
         '<span class="ach-info" id="achInfo" title="가중치 = 빈출도 tier × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 복습 오답 감점 / 복습 예정일 지난 개념은 하루 0.03 완만 감쇠(하한 0.50·0.25)">ⓘ</span></div>' +
       '<div class="ach-score-row"><div class="ach-num" id="myAchPct">' + pctTxt + '%</div>' +
         '<div class="ach-side"><div class="ach-remain' + (a.ready && a.reached ? ' reached' : '') + '" id="achRemain">합격선까지 ' + remTxt + '% 남음!</div>' +
-          '<div class="ach-passline" id="achPassLine">합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)</div></div></div>' +
+          '<div class="ach-passline" id="achPassLine">' + passLineHtml + '</div></div></div>' +
       '<div class="ach-gauge" role="img" aria-label="학업성취도 ' + pctTxt + '% · 합격선 ' + a.passLine + '%"><i id="myAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ach-gauge-mark" style="left:' + pl + '%" aria-hidden="true"></span></div>' +
       roundsHtml +
       decHtml +
@@ -6050,7 +6082,7 @@
     }
     return '<section class="card readiness-card" id="readinessCard">' +
       head + subsHtml +
-      '<p class="rd-formula" id="readinessFormula" title="' + esc(formula) + '">공식: 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 ÷ 전체 문항 · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험</p>' +
+      '<p class="rd-formula" id="readinessFormula" title="' + esc(formula) + '">공식: 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균 · 정답률은 최근 풀이 가중(α=0.2) · 커버율 = 푼 문항 ÷ 전체 문항' + (r.noFailCut ? ' · 이 시험은 과목 과락 없음(평균 ' + achPassLineFrom(achPcOf()) + '점 이상 합격)' : ' · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험') + '</p>' +
     '</section>';
   }
 
@@ -6964,7 +6996,9 @@
           '<li><b>망각곡선 자동 복습(간격 반복)</b> — 풀고 나면 해설 아래 칩으로 다음 복습일을 알려줘요. 정답 1회 → 내일 · 2회 연속 → 3일 뒤 · 3회 연속 → 7일 뒤 · 4회 이상 → 14·28·56·60일(최대 60일). 틀리면 오늘 바로 복습 대상이 돼요.</li>' +
           '<li>홈의 <b>오늘의 망각곡선 복습</b> 카드나 내 학습의 <b>오늘 / 내일 / 장기 기억</b> 요약에서 복습 대기 문항을 확인하고, 1탭으로 복습을 시작해요. 복습 일정은 시험마다 따로 저장돼요.</li>' +
           '<li><b>합격 준비도</b> = 과목별 (정답률 × 70% + 커버율 × 30%) → 문항 수 가중 평균. 정답률은 최근 풀이 가중(지수평활 α=0.2), 커버율 = 푼 문항 ÷ 전체 문항.</li>' +
-          '<li>절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이면 그 과목 막대 옆에 <b>⚠ 과락 위험</b> 배지가 붙어요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>' +
+          (achNoFailCut(achPcOf())
+            ? '<li>이 시험은 <b>과목별 과락이 없어요</b> — 전 과목 평균 ' + achPassLineFrom(achPcOf()) + '점 이상이면 합격이에요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>'
+            : '<li>절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이면 그 과목 막대 옆에 <b>⚠ 과락 위험</b> 배지가 붙어요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>') +
         '</ul>' +
       '</section>' +
       '<p class="fineprint">' + esc(meta.name) + ' ' + roundSummary + ' · ' + unitTotal + '단원 ' + fmt(meta.total) + '문항 (OX ' + fmt(meta.counts.ox) + ' · 계산 ' + fmt(meta.counts.calc) + ' · 단답 ' + fmt(meta.counts.short) + ')</p>' +
