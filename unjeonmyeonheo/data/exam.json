@@ -1,0 +1,339 @@
+{
+ "schemaVersion": 1,
+ "examId": "unjeonmyeonheo",
+ "order": 10,
+ "name": "운전면허(1·2종 보통)",
+ "nameLong": "도로교통공단 운전면허 학과시험(1·2종 보통)",
+ "shortName": "운전면허OX",
+ "appTitle": "부엉이 운전면허 기출 OX 문제집",
+ "appName": "부엉이 운전면허 기출 OX 문제집",
+ "description": "출퇴근·자투리 시간에 누르고 답하며 익히는 운전면허 1·2종 보통 학과시험 O/X. 공식 문제은행 문장형 816문항을 보기별 OX로 담고 짧은 핵심 해설과 오답노트·마스터 모드로 1~2주 단기 합격을 돕습니다.",
+ "brand": {
+  "sub": "1·2종 보통 필기 · 1~2주 단기 합격",
+  "mascotVariant": {
+   "id": "rose-gold",
+   "label": "딥 더스티 로즈 운전면허 부엉이",
+   "concept": "핸들 · 딥 더스티 로즈",
+   "prop": "wheel",
+   "deco": "road"
+  }
+ },
+ "theme": {
+  "themeColor": "#763E4A",
+  "backgroundColor": "#4D2832",
+  "primary": "#4D2832",
+  "primary2": "#763E4A",
+  "primary3": "#A05B6B",
+  "primarySoft": "#f3e3e7",
+  "accent": "#F6C945",
+  "accent2": "#ffd96a",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3a1f26",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(190,120,138,.34)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(118,62,74,.12)",
+  "series": {
+   "badge": "10호 · 운전면허 단기 합격",
+   "concept": "핸들 · 딥 더스티 로즈",
+   "deco": "road",
+   "decoLabel": "로즈 도로 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2026,
+  "lawAsOf": "2026-11-30 시행 운전면허 학과시험 문제은행 기준",
+  "builtAt": "2026-12-26",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "운전면허 학과시험은 정해진 시험일 없이 운전면허시험장에서 수시 응시 — 응시일·예약은 도로교통공단 safedriving.or.kr에서 확인",
+  "caution": "학과시험은 운전면허시험장별 예약제 상시 응시예요. 응시 전 교통안전교육을 이수한 뒤 최초 응시일부터 1년 안에 합격해야 하고, 합격 후 1년 안에 기능시험에 응시해야 해요. 응시 일정·시험장 사정은 safedriving.or.kr 공지에서 확인해 주세요. 지어낸 날짜는 넣지 않았어요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "운전면허시험장 예약제(상시)",
+    "extraLabel": "—",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "always",
+    "alwaysDay": "상시 응시",
+    "alwaysDate": "운전면허시험장 예약제(상시)"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "도로교통공단 안전운전 통합민원 학과시험 안내 확인(2026-12-27) — 1종 보통 70점 이상 · 2종 보통 60점 이상 · 40문항·40분·객관식 선다형 · 과목별 과락 없음(단일 과목)",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "1종 보통 70점 이상 (40문항 중 28문항)",
+     "2종 보통 60점 이상 (40문항 중 24문항)"
+    ],
+    "note": "학과시험은 40문항(객관식 4지선다) · 40분 · 운전면허 학과시험 문제은행(2026-11-30 시행)에서 출제돼요. 응시 전 교통안전교육을 이수해야 하고, 최초 응시일부터 1년 안에 합격, 합격 후 1년 안에 기능시험에 응시해야 해요. 문항 수·배점·합격선은 safedriving.or.kr 안내를 다시 확인해 주세요."
+   }
+  },
+  "passLine": 60,
+  "noFailCut": true,
+  "noFailNote": "2종 보통 {passLine}점 · 1종 보통 70점 이상"
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "unjeonmyeonheo"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "도로교통법·운전면허 기준 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 운전면허(1·2종 보통) 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "운전면허 단기 합격 학습 플랜",
+  "pricingStatus": "확정 — 1회 결제 4,900원",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "한 번 결제(4,900원)로 모든 문항을 무제한 이용해요. 자동결제·추가 결제는 없어요. 출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요.",
+  "plans": [
+   {
+    "id": "once",
+    "name": "1회 결제 · 평생 이용",
+    "price": "₩4,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 추가 결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩4,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일로부터 별도 만료 없이 계속 이용",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국도로교통공단",
+  "sourceShort": "한국도로교통공단 운전면허 학과시험 문제은행(2026-11-30 시행, 공공누리 제1유형)",
+  "sourceNotice": "이 앱의 문항은 한국도로교통공단이 공개한 「[2026년 11월 30일 시행] 1·2종보통, 대형·특수 학과시험 문제은행 (한국어)」의 문장형 문항을 보기별 O/X 진술로 정리한 학습용 문제입니다. 원문은 공공누리 제1유형(출처표시) 조건에 따라 이용했으며, 출처: 한국도로교통공단, [2026년 11월 30일 시행] 1·2종보통, 대형·특수 학과시험 문제은행 (한국어), safedriving.or.kr. 자체 제작 보강 문항은 문항별로 출처를 표시했습니다. 이 앱은 한국도로교통공단과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 3496,
+ "counts": {
+  "ox": 3478,
+  "calc": 18,
+  "short": 0
+ },
+ "withAudio": 3496,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "운전면허 학과시험 (1·2종 보통)",
+   "round": "필기",
+   "total": 3496,
+   "counts": {
+    "ox": 3478,
+    "calc": 18,
+    "short": 0
+   },
+   "withAudio": 3496,
+   "audioCounts": {
+    "ox": 3478,
+    "calc": 18,
+    "short": 0
+   },
+   "oxWithAudio": 3478,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "기본·면허·신호·표지",
+     "total": 278,
+     "counts": {
+      "ox": 277,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 278,
+     "audioCounts": {
+      "ox": 277,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 277,
+     "oxWithAudio": 277,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "통행방법·교차로·주정차",
+     "total": 1606,
+     "counts": {
+      "ox": 1596,
+      "calc": 10,
+      "short": 0
+     },
+     "withAudio": 1606,
+     "audioCounts": {
+      "ox": 1596,
+      "calc": 10,
+      "short": 0
+     },
+     "ox": 1596,
+     "oxWithAudio": 1596,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "안전운전·특수환경·친환경",
+     "total": 746,
+     "counts": {
+      "ox": 741,
+      "calc": 5,
+      "short": 0
+     },
+     "withAudio": 746,
+     "audioCounts": {
+      "ox": 741,
+      "calc": 5,
+      "short": 0
+     },
+     "ox": 741,
+     "oxWithAudio": 741,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "교통사고 처리·응급처치·보험",
+     "total": 182,
+     "counts": {
+      "ox": 181,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 182,
+     "audioCounts": {
+      "ox": 181,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 181,
+     "oxWithAudio": 181,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "자동차 구조·점검·관리",
+     "total": 338,
+     "counts": {
+      "ox": 337,
+      "calc": 1,
+      "short": 0
+     },
+     "withAudio": 338,
+     "audioCounts": {
+      "ox": 337,
+      "calc": 1,
+      "short": 0
+     },
+     "ox": 337,
+     "oxWithAudio": 337,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "벌점·행정처분·면허 관리",
+     "total": 346,
+     "counts": {
+      "ox": 346,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 346,
+     "audioCounts": {
+      "ox": 346,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 346,
+     "oxWithAudio": 346,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

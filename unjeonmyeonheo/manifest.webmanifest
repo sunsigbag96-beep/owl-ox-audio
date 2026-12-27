@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 운전면허 기출 OX 문제집",
+  "short_name": "운전면허OX",
+  "description": "출퇴근·자투리 시간에 누르고 답하며 익히는 운전면허 1·2종 보통 학과시험 O/X. 공식 문제은행 문장형 816문항을 보기별 OX로 담고 짧은 핵심 해설과 오답노트·마스터 모드로 1~2주 단기 합격을 돕습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4D2832",
+  "theme_color": "#763E4A",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
