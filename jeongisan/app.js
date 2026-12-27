@@ -2662,6 +2662,25 @@
     out.decay = Math.round((orig - sc) * 10000) / 10000;
     return out;
   }
+  // 🛡️ 완전 마스터 단원 보호(#35334) — 단원(ui)의 모든 개념이 score 1.0(마스터)이면 그 개념들은 시간 경과 감쇠 면제
+  //   unitMap: { si: { ui: [cid…] } } · stateMap → { cid: true } (여러 단원에 걸친 개념은 하나라도 100% 단원에 속하면 보호)
+  function achProtectIds(unitMap, stateMap) {
+    var out = {};
+    if (!unitMap || typeof unitMap !== 'object') return out;
+    var sm = stateMap || {};
+    for (var si in unitMap) {
+      if (!Object.prototype.hasOwnProperty.call(unitMap, si)) continue;
+      var uo = unitMap[si]; if (!uo || typeof uo !== 'object') continue;
+      for (var ui in uo) {
+        if (!Object.prototype.hasOwnProperty.call(uo, ui)) continue;
+        var ids = uo[ui]; if (!Array.isArray(ids) || !ids.length) continue;
+        var full = true;
+        for (var i = 0; i < ids.length; i++) { if (achNormState(sm[ids[i]]).score < ACH_SCORE_MASTER) { full = false; break; } }
+        if (full) for (var k = 0; k < ids.length; k++) out[String(ids[k])] = true;
+      }
+    }
+    return out;
+  }
   // 상태 전이 — ok 정답 여부 · qid 문항 id · baseQid 변형 원문항 id(it._variantOf || it.id) · today 'YYYY-MM-DD' · isReview 망각곡선 복습 화면 여부
   //   정답: streak 0 → 0.5 · 이미 1.0 → 유지 · 다른 날(복습 간격) 또는 다른 문항(변형) → 1.0 · 같은 날 같은 문항만 2연속 → 0.7
   //   오답: 망각곡선 복습 → 1.0/0.7 → 0.5, 0.5 → 0.0 (한 단계 강등 · streak 1/0) · 일반 오답 → 0.0 (연속 초기화)
@@ -2717,6 +2736,8 @@
     var nowMs = (o.nowMs != null && isFinite(Number(o.nowMs))) ? Number(o.nowMs) : Date.now();
     var today = o.today ? String(o.today) : achKstDayOf(nowMs);
     var mastery = (o.mastery && typeof o.mastery === 'object') ? o.mastery : null;
+    var prot = achProtectIds(o.unitMap, sm);          // 🛡️ 100% 마스터 단원 개념 → 시간 감쇠 면제 (#35334)
+    var protHit = 0;
     var totalW = 0, earned = 0, earnedBefore = 0, bySub = {}, subOrder = [], byRound = {}, roundOrder = [];
     var decayCount = 0, decayLoss = 0, decayed = [];
     for (var i = 0; i < list.length; i++) {
@@ -2724,7 +2745,9 @@
       var w = Number(c.weight) || 0;
       var st = achNormState(sm[c.id]);
       var scBefore = st.score;
-      var dinfo = mastery ? achDecayInfo(st, mastery[c.id], nowMs, today) : { overdueDays: 0, score: scBefore, decay: 0 };
+      var isProt = !!prot[c.id];
+      if (isProt && scBefore >= ACH_SCORE_MASTER) protHit += 1;
+      var dinfo = (mastery && !isProt) ? achDecayInfo(st, mastery[c.id], nowMs, today) : { overdueDays: 0, score: scBefore, decay: 0 };
       var sc = dinfo.score;
       if (dinfo.decay > 0) {
         decayCount += 1; decayLoss += w * dinfo.decay;
@@ -2767,7 +2790,8 @@
       decayCount: decayCount,
       decayLoss: decayLoss,
       decayLossPct: totalW > 0 ? (decayLoss / totalW) * 100 * cal : 0,
-      decayed: decayed
+      decayed: decayed,
+      protectedMastered: protHit
     };
   }
   // [ACH-ENGINE-END]
@@ -2905,7 +2929,7 @@
     if (!idx || !idx.list.length) {
       return { ready: false, pct: 0, rawPct: 0, calibration: CALIBRATION_FACTOR, passLine: passLine, failLine: failLine, remaining: passLine, reached: false, totalWeight: 0, earned: 0, subjects: [], minSubject: null, failCount: 0, indexed: 0, rounds: [], pctBeforeDecay: 0, decayCount: 0, decayLoss: 0, decayLossPct: 0, decayed: [] };
     }
-    var r = achCompute(idx.list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {} });
+    var r = achCompute(idx.list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {}, unitMap: idx.unitMap });
     r.ready = true;
     r.indexed = idx.list.length;
     return r;
@@ -2947,8 +2971,9 @@
     if (!list.length) return null;
     var pc = (S.meta && S.meta.passCriteria) || {};
     var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
-    var r = achCompute(list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {} });
-    return { pct: r.pct, earned: r.earned, weight: r.totalWeight, concepts: list.length, belowFail: r.pct < failLine, started: r.earned > 0 };
+    var um = {}; um[String(si)] = {}; um[String(si)][String(ui)] = ids;   // 이 단원 자체가 100% 마스터면 감쇠 면제 (#35334)
+    var r = achCompute(list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {}, unitMap: um });
+    return { pct: r.pct, earned: r.earned, weight: r.totalWeight, concepts: list.length, belowFail: r.pct < failLine, started: r.earned > 0, protectedIds: Object.keys(achProtectIds(um, achStore())).length };
   }
   // 홈 상단 우측 — 기존 알람 카드 자리: 1·2차 분리 시험은 '1차 성취도 X.X%' · '2차 성취도 Y.Y%' 미니 카드 2장,
   //   단일 시험은 '성취도 X.X%' 미니 카드 1장 (미니 바 + 합격선 60% 점선 · 탭하면 내 학습) — 2026-12-27 사장님 확정(#35220)
