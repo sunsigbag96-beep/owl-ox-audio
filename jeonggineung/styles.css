@@ -428,6 +428,13 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
 .ring .ring-fg { fill: none; stroke: var(--gold-2); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset .4s ease; }
 .ring-text { position: relative; text-align: center; line-height: 1.05; }
 .ring-text b { display: block; font-size: 22px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+/* 🎯 목표 원 숫자 자동 축소 (2026-12-27) — 원(92px · 테두리 안쪽 ≈65px) 밖으로 삐져나오지 않게 글자 수별 크기
+   · 기본(≤5자): 22px · 6자(.sm) 16.5px · 7자(.xs) 13.5px · 8자(.xs2) 11.5px · 9자+(.xs3) 10px */
+.ring-text b.ring-val { white-space: nowrap; }
+.ring-text b.sm { font-size: 16.5px; letter-spacing: -.02em; }
+.ring-text b.xs { font-size: 13.5px; letter-spacing: -.02em; }
+.ring-text b.xs2 { font-size: 11.5px; letter-spacing: -.02em; }
+.ring-text b.xs3 { font-size: 10px; letter-spacing: -.02em; }
 .ring-text span { display: block; font-size: 10.5px; color: rgba(233, 240, 251, .68); }
 .goal-info { min-width: 0; }
 .goal-kicker { font-size: 11.5px; font-weight: 700; color: var(--gold-2); letter-spacing: .04em; }
@@ -3663,6 +3670,22 @@ body.app-theme-dark .ach-fail-badge { background: rgba(246,196,83,.16); border-c
 body.app-theme-dark .ach-review-btn { background: var(--app-surface-3); border-color: var(--line-2); color: var(--ink); }
 body.app-theme-dark .ach-act { background: var(--card); border-color: var(--app-card-border); }
 body.app-theme-dark .ach-act.rx { border-color: rgba(233,93,62,.55); background: linear-gradient(160deg, rgba(233,93,62,.20) 0%, var(--card) 70%); }
+
+/* ═══ 🎚 과락선 눈금 (2026-12-27 사장님 확정 #35726) — 과락 있는 시험(failLine>0) 성취도 긴 바에 `과락선 40%` 얇은 점선 눈금 ═══
+   · ① 홈 상단 미니 카드(.am-fail) · ② 홈 과목 카드(.subj-fail) · ③ 과목 상세 상단 바(.ach-sum-fail + 라벨) · ④ 내 학습 게이지(.ach-gauge-fail + 라벨) · 과목별 바(.ach-sub-fail)
+   · 합격선 점선(dashed · 흰/네이비)과 구분: 과락선은 골드 계열 얇은 **점선(dotted)** · 과락 없는 시험은 마크업 자체가 없다(숨김) */
+body { --fail-mark: #B07C1A; --fail-mark-ink: #8A6314; }
+body.app-theme-dark { --fail-mark: #FFD166; --fail-mark-ink: #FFE08A; }
+.ach-mini .am-fail { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dotted #FFD166; pointer-events: none; }
+.subj-bar .bar { position: relative; overflow: visible; }
+.subj-bar .subj-fail { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dotted var(--fail-mark); pointer-events: none; }
+.ach-sum-bar .ach-sum-fail { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dotted var(--fail-mark); pointer-events: none; }
+.ach-sum-bar .ach-sum-fail-txt { position: absolute; left: 0; top: 16px; transform: translateX(-50%); font-size: 8.5px; line-height: 1; font-weight: 800; font-style: normal; letter-spacing: -.01em; color: var(--fail-mark-ink); white-space: nowrap; }
+.ach-gauge.has-fail { margin-bottom: 15px; }
+.ach-gauge .ach-gauge-fail { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dotted var(--fail-mark); pointer-events: none; }
+.ach-gauge .ach-gauge-fail-txt { position: absolute; left: 0; top: 21px; transform: translateX(-50%); font-size: 8.5px; line-height: 1; font-weight: 800; font-style: normal; letter-spacing: -.01em; color: var(--fail-mark-ink); white-space: nowrap; }
+.ach-sub-bar { position: relative; overflow: visible; }
+.ach-sub-bar .ach-sub-fail { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1.5px dotted var(--fail-mark); pointer-events: none; }
 
 /* 귀로만 — 약점 오디오북 상단 태그 */
 .listen-weak-tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; color: #FFE08A; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }

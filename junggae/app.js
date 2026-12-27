@@ -2960,6 +2960,21 @@
   }
   function achPct1(p) { return (Math.round(Number(p || 0) * 10) / 10).toFixed(1); }
   function achPassPos(passLine) { return Math.max(4, Math.min(96, Number(passLine) || ACH_PASS_DEFAULT)); }
+  // 🎚 과락선 눈금 위치(%) — 과락 기준이 있는 시험(failLine > 0)만 · 없으면 null (2026-12-27 사장님 확정 #35726)
+  function achFailPos(failLine) {
+    var fl = Number(failLine);
+    if (!isFinite(fl) || fl <= 0) return null;
+    return Math.max(2, Math.min(98, fl));
+  }
+  // 과락선 점선 눈금 HTML — cls: am-fail / subj-fail / ach-sum-fail / ach-gauge-fail / ach-sub-fail
+  //   labelText 가 있으면 눈금에 라벨(<em class="cls-txt">과락선 40%</em>)을 함께 단다(긴 바용)
+  function achFailTickHTML(failLine, cls, labelText) {
+    var fl = achFailPos(failLine);
+    if (fl == null) return '';
+    var lab = labelText || ('과락선 ' + Number(failLine) + '%');
+    return '<span class="' + cls + '" style="left:' + fl + '%" aria-hidden="true" title="' + esc(lab) + '">' +
+      (labelText ? '<em class="' + cls + '-txt">' + esc(lab) + '</em>' : '') + '</span>';
+  }
   // 감쇠 손실 % 문구 — 0.05 미만은 소수 둘째 자리로 정직하게(−0.04% 등), 그 외 한 자리(−1.8%)
   function achDecayLossTxt(p) { var v = Number(p) || 0; if (v <= 0) return '0.0'; if (v < 0.05) return v.toFixed(2); return achPct1(v); }
   // ⏳ 기한 지난 개념이 1개 이상일 때만 보이는 차분한 안내 (감쇠 0개면 빈 문자열 → 표시하지 않음)
@@ -3008,11 +3023,11 @@
       var pctTxt = a.ready ? achPctRound(o.pct) : '…';
       var w = a.ready ? Math.max(0, Math.min(100, o.pct)) : 0;
       var rname = o.round ? String(o.round) : '';
-      var aria = (rname ? rname + ' ' : '') + '학업성취도 ' + (a.ready ? pctTxt + '%' : '계산 중') + ' · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기';
+      var aria = (rname ? rname + ' ' : '') + '학업성취도 ' + (a.ready ? pctTxt + '%' : '계산 중') + ' · 합격선 ' + a.passLine + '%' + (achFailPos(a.failLine) != null ? ' · 과락선 ' + a.failLine + '%' : '') + ' — 눌러서 내 학습에서 자세히 보기';
       return '<button type="button" class="ach-mini' + (rname ? ' rnd' : ' single') + '" id="homeAchMini-' + i + '"' + (rname ? ' data-round="' + esc(rname) + '"' : '') +
         ' data-act="go" data-href="#/my" data-ach="' + (a.ready ? 'ready' : 'loading') + '" aria-label="' + esc(aria) + '">' +
         '<span class="am-head"><span class="am-name">' + (rname ? '<b class="am-rnd">' + esc(rname) + '</b> ' : '') + '성취도</span><span class="am-val">' + esc(a.ready ? pctTxt + '%' : '계산 중…') + '</span></span>' +
-        '<span class="am-track"><i class="am-fill" style="width:' + w.toFixed(1) + '%"></i><span class="am-mark" style="left:' + pl + '%" aria-hidden="true"></span></span>' +
+        '<span class="am-track"><i class="am-fill" style="width:' + w.toFixed(1) + '%"></i><span class="am-mark" style="left:' + pl + '%" aria-hidden="true"></span>' + achFailTickHTML(a.failLine, 'am-fail') + '</span>' +
       '</button>';
     }
     if (multi) return a.rounds.map(function (r, i) { return card({ round: r.name, pct: r.pct }, i); }).join('');
@@ -3071,7 +3086,7 @@
           (x.belowFail ? '<span class="ach-fail-badge">과락 주의</span>' : '') +
           '<span class="ach-sub-pct">' + p + '%</span>' +
           '<button type="button" class="ach-review-btn" data-act="go" data-href="#/study/subject/' + x.si + '" aria-label="' + esc(x.name) + ' 바로 복습">바로 복습 ›</button></div>' +
-        '<div class="ach-sub-bar"><i style="width:' + Math.max(0, Math.min(100, x.pct)).toFixed(1) + '%"></i></div>' +
+        '<div class="ach-sub-bar' + (noFail ? '' : ' has-fail') + '"><i style="width:' + Math.max(0, Math.min(100, x.pct)).toFixed(1) + '%"></i>' + achFailTickHTML(a.failLine, 'ach-sub-fail') + '</div>' +
       '</div>';
     }).join('');
     return '<section class="card ach-card" id="myAchCard" data-ready="' + (a.ready ? '1' : '0') + '" data-fail-count="' + (a.ready ? a.failCount : 0) + '" data-decay-count="' + (a.ready ? a.decayCount : 0) + '">' +
@@ -3080,7 +3095,7 @@
       '<div class="ach-score-row"><div class="ach-num" id="myAchPct">' + pctTxt + '%</div>' +
         '<div class="ach-side"><div class="ach-remain' + (a.ready && a.reached ? ' reached' : '') + '" id="achRemain">합격선까지 ' + remTxt + '% 남음!</div>' +
           '<div class="ach-passline" id="achPassLine">' + passLineHtml + '</div></div></div>' +
-      '<div class="ach-gauge" role="img" aria-label="학업성취도 ' + pctTxt + '% · 합격선 ' + a.passLine + '%"><i id="myAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ach-gauge-mark" style="left:' + pl + '%" aria-hidden="true"></span></div>' +
+      '<div class="ach-gauge' + (noFail ? '' : ' has-fail') + '" role="img" aria-label="학업성취도 ' + pctTxt + '% · 합격선 ' + a.passLine + '%' + (noFail ? '' : ' · 과락선 ' + a.failLine + '%') + '"><i id="myAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ach-gauge-mark" style="left:' + pl + '%" aria-hidden="true"></span>' + achFailTickHTML(a.failLine, 'ach-gauge-fail', noFail ? '' : ('과락선 ' + a.failLine + '%')) + '</div>' +
       roundsHtml +
       decHtml +
       low +
@@ -4140,6 +4155,7 @@
     var achA = achInfo();
     var achBySi = {};
     if (achA && achA.ready) (achA.subjects || []).forEach(function (x) { achBySi[x.si] = x; });
+    var achFailH = (achA && achA.failLine > 0) ? achA.failLine : 0;   // 🎚 과락선 눈금 — 과락 있는 시험만
     var rows = subs.map(function (su) {
       var subjTot = visibleSubjectTotal(su);
       var as = achBySi[su.si] || null;
@@ -4157,7 +4173,7 @@
             (essenceOn()
               ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span>'
               : '<span>' + fmt(subjTot) + '문항</span>') + '</div>' +
-          '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i id="subjAchFill-' + su.si + '" style="width:' + Math.max(0, Math.min(100, aPct)).toFixed(1) + '%"></i></div><span class="pct' + (aLow ? ' low' : '') + '" id="subjAchPct-' + su.si + '" data-pct="' + aTxt + '" aria-label="' + esc(su.name + ' 성취도 ' + aTxt + '%') + '">' + aTxt + '%</span></div>' +
+          '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i id="subjAchFill-' + su.si + '" style="width:' + Math.max(0, Math.min(100, aPct)).toFixed(1) + '%"></i>' + achFailTickHTML(achFailH, 'subj-fail') + '</div><span class="pct' + (aLow ? ' low' : '') + '" id="subjAchPct-' + su.si + '" data-pct="' + aTxt + '" aria-label="' + esc(su.name + ' 성취도 ' + aTxt + '%' + (achFailH > 0 ? ' · 과락선 ' + achFailH + '%' : '')) + '">' + aTxt + '%</span></div>' +
         '</button>' +
         '</div>';
     }).join('');
@@ -4258,6 +4274,11 @@
     var today = todayCount();
     var goal = S.settings.goal;
     var pct = goal > 0 ? clamp(today / goal, 0, 1) : 0;
+    // 🎯 목표 원 숫자 자동 축소 (2026-12-27 사장님 스크린샷 포착 — 138/120 이 원 밖으로 삐져나오던 문제)
+    //   원 지름 92px · 테두리 안쪽 지름 ≈ 65px → 글자 수 6자 이상이면 단계별로 글자 크기를 줄여 원 안에 쏙 들어가게 한다.
+    var goalTxt = today + '/' + goal;
+    var goalLen = String(goalTxt).length;
+    var goalSzCls = goalLen >= 9 ? ' xs3' : goalLen >= 8 ? ' xs2' : goalLen >= 7 ? ' xs' : goalLen >= 6 ? ' sm' : '';
     var C = 2 * Math.PI * 37;
     var ringOffset = C * (1 - pct);
     var wc = wrongCount();
@@ -4297,7 +4318,7 @@
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
             '<svg viewBox="0 0 92 92" aria-hidden="true"><circle class="ring-bg" cx="46" cy="46" r="37"/>' +
             '<circle class="ring-fg" cx="46" cy="46" r="37" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + ringOffset.toFixed(1) + '"/></svg>' +
-            '<span class="ring-text"><b>' + today + '/' + goal + '</b><span>오늘의 목표</span></span>' +
+            '<span class="ring-text"><b class="ring-val' + goalSzCls + '">' + goalTxt + '</b><span>오늘의 목표</span></span>' +
           '</button>' +
           '<div class="goal-info">' +
             '<div class="goal-kicker">TODAY\'S GOAL</div>' +
@@ -4496,6 +4517,7 @@
     var achP = achSub ? achSub.pct : 0;
     var achTxt = achSub ? achPct1(achP) : '…';
     var achPl = achPassPos(achAll.passLine);
+    var achFailS = (achAll && achAll.failLine > 0) ? achAll.failLine : 0;   // 🎚 과락선 눈금 — 과락 있는 시험만
     var summaryHTML = '';
     var sheetHTML = '';
     if (su.total > 0) {
@@ -4506,8 +4528,8 @@
             '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? '🔥 엑기스' : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span></div>' +
             '<div class="sh-sub" id="subjectSubSummary">전체 ' + fmt(visTotal) + '문항 · 🎧 음성 ' + fmt(visibleAudioSubject(su)) + ' · <span class="sh-pass">패스 ' + fmt(passed) + ' (' + pct + '%)</span></div>' +
             '<div class="type-line" id="subjectTypes">' + typeBadgesHTML(suCounts(su)) + '</div>' +
-            '<div class="sum-bar ach-sum-bar" id="subjectAchBar" data-ach="' + (achSub ? 'ready' : 'loading') + '" role="img" aria-label="' + esc(su.name + ' 학업성취도 ' + achTxt + '% · 합격선 ' + achAll.passLine + '%') + '">' +
-              '<div class="bar ' + tone + ' ach-track"><i id="subjectAchFill" style="width:' + Math.max(0, Math.min(100, achP)).toFixed(1) + '%"></i><span class="ach-sum-mark" style="left:' + achPl + '%"><em class="ach-sum-mark-txt">합격선 ' + achAll.passLine + '%</em></span></div>' +
+            '<div class="sum-bar ach-sum-bar" id="subjectAchBar" data-ach="' + (achSub ? 'ready' : 'loading') + '"' + (achFailS > 0 ? ' data-fail="' + achFailS + '"' : '') + ' role="img" aria-label="' + esc(su.name + ' 학업성취도 ' + achTxt + '% · 합격선 ' + achAll.passLine + '%' + (achFailS > 0 ? ' · 과락선 ' + achFailS + '%' : '')) + '">' +
+              '<div class="bar ' + tone + ' ach-track"><i id="subjectAchFill" style="width:' + Math.max(0, Math.min(100, achP)).toFixed(1) + '%"></i><span class="ach-sum-mark" style="left:' + achPl + '%"><em class="ach-sum-mark-txt">합격선 ' + achAll.passLine + '%</em></span>' + achFailTickHTML(achFailS, 'ach-sum-fail', achFailS > 0 ? ('과락선 ' + achFailS + '%') : '') + '</div>' +
               '<span class="pct" id="subjectAchVal">학업성취도 ' + achTxt + '%</span>' +
             '</div>' +
           '</div>' +
