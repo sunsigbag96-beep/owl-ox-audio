@@ -350,13 +350,15 @@ body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="we
   border: 1px solid rgba(255, 255, 255, .12);
   pointer-events: none;
 }
-.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-right: 44px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-right: 0; }
+.hero-top > .brand { padding-right: 44px; min-width: 0; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .owl-svg { width: 64px; height: 64px; flex: 0 0 auto; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .25)); }
 .brand-name { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: #fff; }
 .brand-sub { font-size: 12px; color: rgba(233, 240, 251, .68); margin-top: 2px; letter-spacing: .01em; }
 
-.dday-alarm-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: stretch; }
+/* #36261·#36273·#36275 — D-day | 성취도 행: D-day 칩은 내용만큼, 오른쪽 성취도 미니 카드는 남은 폭 전부(오른쪽 끝선 = 아래 CTA·처방 카드 우측선) */
+.dday-alarm-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: stretch; flex: 1 1 100%; width: 100%; min-width: 0; }
 .home-alarm-box { display: flex; flex-direction: column; gap: 5px; min-width: 112px; }
 .home-alarm-box .home-alarm-btn { flex: 1 1 auto; }
 .hab-time-link {
@@ -3892,8 +3894,8 @@ body.app-theme-dark .ach-sum-bar .ach-sum-mark { border-left-color: rgba(255,255
 body.app-theme-dark .ach-sum-bar .pct { color: var(--ink); }
 
 /* 2026-12-27 홈 상단 컴팩트 개편(#35220) — D-day 행 오른쪽 성취도 미니 카드(1·2차 분리 / 단일) + 아래 한 줄 라벨·감쇠 안내 */
-.home-ach-mini { display: flex; flex-direction: column; gap: 6px; min-width: 110px; max-width: 152px; }
-.ach-mini { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 auto; min-width: 110px; padding: 7px 8px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.09); color: #F5F8FD; text-align: left; cursor: pointer; font-family: inherit; transition: transform .12s ease, background .15s ease; }
+.home-ach-mini { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-width: none; width: 100%; }
+.ach-mini { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 auto; min-width: 0; padding: 7px 8px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.09); color: #F5F8FD; text-align: left; cursor: pointer; font-family: inherit; transition: transform .12s ease, background .15s ease; }
 .ach-mini:hover { background: rgba(255,255,255,.15); }
 .ach-mini:active { transform: scale(.97); }
 .ach-mini .am-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; line-height: 1.15; white-space: nowrap; }
@@ -3903,7 +3905,8 @@ body.app-theme-dark .ach-sum-bar .pct { color: var(--ink); }
 .ach-mini .am-track { position: relative; display: block; height: 5px; margin-top: 6px; border-radius: 999px; background: rgba(255,255,255,.20); }
 .ach-mini .am-fill { position: absolute; left: 0; top: 0; bottom: 0; display: block; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2, #EAC26C), var(--gold, #D9A441)); }
 .ach-mini .am-mark { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dashed rgba(255,255,255,.92); }
-.home-ach-foot { flex: 1 1 100%; display: flex; flex-direction: column; gap: 3px; margin-top: 8px; min-width: 0; }
+/* #36285 — 성취도 안내 줄은 D-day | 성취도 행 바로 위(grid-column 1/-1)로 — 아래쪽 붕 뜬 줄 제거 */
+.home-ach-foot { grid-column: 1 / -1; flex: 1 1 100%; display: flex; flex-direction: column; gap: 3px; margin-top: 0; margin-bottom: -2px; min-width: 0; }
 .home-ach-foot .haf-label { font-size: 10.5px; font-weight: 800; color: rgba(233,240,251,.84); letter-spacing: -.01em; line-height: 1.3; }
 .home-ach-foot .haf-label small { font-size: 9.5px; font-weight: 700; color: rgba(233,240,251,.64); }
 .home-ach-foot .haf-decay { display: block; font-size: 10.5px; font-weight: 800; color: #F4D58C; line-height: 1.35; word-break: keep-all; }

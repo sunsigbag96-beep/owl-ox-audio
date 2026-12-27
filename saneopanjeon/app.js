@@ -4281,6 +4281,11 @@
     var today = todayCount();
     var goal = S.settings.goal;
     var pct = goal > 0 ? clamp(today / goal, 0, 1) : 0;
+    // 🎯 목표 원 숫자 자동 축소 (2026-12-27 사장님 스크린샷 포착 — 138/120 이 원 밖으로 삐져나오던 문제)
+    //   원 지름 92px · 테두리 안쪽 지름 ≈ 65px → 글자 수 6자 이상이면 단계별로 글자 크기를 줄여 원 안에 쏙 들어가게 한다.
+    var goalTxt = today + '/' + goal;
+    var goalLen = String(goalTxt).length;
+    var goalSzCls = goalLen >= 9 ? ' xs3' : goalLen >= 8 ? ' xs2' : goalLen >= 7 ? ' xs' : goalLen >= 6 ? ' sm' : '';
     var C = 2 * Math.PI * 37;
     var ringOffset = C * (1 - pct);
     var wc = wrongCount();
@@ -4313,14 +4318,14 @@
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
           brandBlockHTML() + gearBtnHTML('hero') +
-          '<div class="dday-alarm-grid"><div class="dday-row">' + chips + '</div>' + homeAchMiniHTML() + '</div>' +
-          homeAchFootHTML() +
+          // 2026-12-27 #36285 — 성취도 안내 줄을 D-day | 성취도 행 바로 위(grid-column 1/-1)로 묶는다
+          '<div class="dday-alarm-grid">' + homeAchFootHTML() + '<div class="dday-row">' + chips + '</div>' + homeAchMiniHTML() + '</div>' +
         '</div>' +
         '<div class="hero-main">' +
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
             '<svg viewBox="0 0 92 92" aria-hidden="true"><circle class="ring-bg" cx="46" cy="46" r="37"/>' +
             '<circle class="ring-fg" cx="46" cy="46" r="37" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + ringOffset.toFixed(1) + '"/></svg>' +
-            '<span class="ring-text"><b>' + today + '/' + goal + '</b><span>오늘의 목표</span></span>' +
+            '<span class="ring-text"><b class="ring-val' + goalSzCls + '">' + goalTxt + '</b><span>오늘의 목표</span></span>' +
           '</button>' +
           '<div class="goal-info">' +
             '<div class="goal-kicker">TODAY\'S GOAL</div>' +

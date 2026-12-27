@@ -4311,8 +4311,8 @@
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
           brandBlockHTML() + gearBtnHTML('hero') +
-          '<div class="dday-alarm-grid"><div class="dday-row">' + chips + '</div>' + homeAchMiniHTML() + '</div>' +
-          homeAchFootHTML() +
+          // 2026-12-27 #36285 — 성취도 안내 줄을 D-day | 성취도 행 바로 위(grid-column 1/-1)로 묶는다
+          '<div class="dday-alarm-grid">' + homeAchFootHTML() + '<div class="dday-row">' + chips + '</div>' + homeAchMiniHTML() + '</div>' +
         '</div>' +
         '<div class="hero-main">' +
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
