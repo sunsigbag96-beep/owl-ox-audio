@@ -3414,3 +3414,20 @@ body[data-screen="listen"] .listen-screen .topbar-sub { color: rgba(234,241,251,
 body.app-theme-dark[data-screen="listen"] .gear-btn,
 body[data-screen="listen"] .listen-screen .gear-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: #F2F6FD; box-shadow: none; }
 /* ═══ 끝 📊 학업성취도 + 킬러 2종 공통 모듈 ═══ */
+
+
+/* ═══ ⏸ 멈춤 · ▶ 계속 · ↺ 한 번 더 · 🎤 해설 명령 — 해설 재생 바 버튼 분리 + 오답 배너 글자 잘림 수정 (2026-12-27) ═══ */
+.ab-mini.ab-mini-2row { flex-wrap: wrap; height: auto; row-gap: 5px; }
+.ab-mini.ab-mini-2row .ab-mini-progwrap { flex: 1 1 100%; display: flex; align-items: center; gap: 7px; min-width: 0; }
+.audiobar.compact .ab-mini-2row .ab-mini-play { flex: 0 0 auto; padding: 4px 9px; font-size: 11.5px; min-height: 26px; }
+.audiobar.compact .ab-ex-again { flex: 0 0 auto; padding: 4px 8px; font-size: 11px; min-height: 26px; background: #fff; }
+.audiobar.compact .ab-ex-mic { flex: 0 0 auto; padding: 4px 7px; font-size: 12px; min-height: 26px; }
+.study-screen.theme-dark .shorts-answered .ab-mini.ab-mini-2row { height: auto; row-gap: 6px; }
+.study-screen.theme-dark .shorts-answered .ab-ex-again { flex: 0 0 auto; padding: 0 11px; min-height: 32px; font-size: 12px; font-weight: 800; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.24); color: #e2e8f0; box-shadow: none; }
+.study-screen.theme-dark .shorts-answered .ab-ex-mic { flex: 0 0 auto; padding: 0 9px; min-height: 32px; font-size: 13px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.24); color: #e2e8f0; box-shadow: none; }
+.study-screen.theme-light .shorts-answered .ab-mini.ab-mini-2row { height: auto; row-gap: 5px; }
+/* 🩹 슬림 결과 배너 — '오답노트 담김' 왼쪽 글자 잘림(overflow:hidden + nowrap + flex-end) 수정: 정보 칩 줄을 아래 줄로 내려 줄바꿈 허용 */
+.resultbanner.slim { flex-wrap: wrap; row-gap: 4px; }
+.resultbanner.slim .rmini { flex: 1 1 100%; justify-content: flex-start; flex-wrap: wrap; white-space: normal; overflow: visible; row-gap: 2px; padding-left: 34px; }
+.study-screen.theme-dark .resultbanner.shorts-banner .rmini { padding-left: 0; }
+@media (max-width: 380px) { .resultbanner.slim .rmini { padding-left: 30px; } .study-screen.theme-dark .resultbanner.shorts-banner .rmini { padding-left: 0; } }

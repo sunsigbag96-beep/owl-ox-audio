@@ -1487,13 +1487,14 @@
   }
 
   // ───────────────────────────────────────────────────── 오디오 엔진 (아나운서 .m4a 스프라이트만)
-  var A = { el: null, cur: null, resolve: null, token: 0, endTimer: null };
+  var A = { el: null, cur: null, resolve: null, token: 0, endTimer: null, paused: false };   // paused: 해설 일시정지(⏸ 멈춤 · ▶ 계속)
   // 자동 낭독(문제 화면 진입·다음 문제 이동 시 아나운서 음성을 자동 재생) 상태
   var autoReadState = { key: null, blocked: false, unlocked: false };
   // ⏭ 문제 자동 넘김 ↔ 🔁 문제 반복 재생 상태 — S.settings.autoNext 하나로 2상태(기존 저장값 100% 호환)
   //   autoNext=true  → ⏭ 문제 자동 넘김 : 해설이 끝나면 1.6초(생략 1.0초) 뒤 다음 문제로 이동 + 다음 문제 낭독
   //   autoNext=false → 🔁 문제 반복 재생 : 해설이 끝나면 1.6초(생략 1.2초) 뒤 다음 문제로 가지 않고 현재 문제를 처음부터 다시 낭독(계속 반복)
-  var autoNextState = { timer: null, dueAt: 0, explainDone: false, skipped: false, repeat: false };
+  var autoNextState = { timer: null, dueAt: 0, explainDone: false, skipped: false, repeat: false, holdSkipped: false };
+  var explainHold = null;   // ⏸ 멈춤으로 보류해 둔 자동 넘김/반복 타이머 ('timer')
   var AUTO_NEXT_DELAY = 1600;
   var AUTO_NEXT_SKIP_DELAY = 1000;
   var AUTO_REPEAT_SKIP_DELAY = 1200;
@@ -1564,7 +1565,7 @@
     autoNextState.skipped = false;
     autoNextState.repeat = false;
   }
-  function resetExplainState() { clearAutoNext(); autoNextState.explainDone = false; autoNextState.skipped = false; }
+  function resetExplainState() { clearAutoNext(); autoNextState.explainDone = false; autoNextState.skipped = false; explainHold = null; }
   // 자동 흐름은 '자동 낭독 ON'(autoRead)일 때만 돈다 — autoRead OFF(자동 낭독 정지)면 무한 반복이 돌지 않게 아무것도 예약하지 않는다(안전 가드)
   function autoFlowOn() { return !!S.settings.autoRead; }
   function autoNextOn() { return !!S.settings.autoRead && !!S.settings.autoNext; }      // ⏭ 문제 자동 넘김
@@ -1736,6 +1737,7 @@
     initAudio();
     try { A.el.pause(); } catch (e) {}
     if (A.cur) finishAudio('stopped');
+    A.paused = false;
   }
   function audioInfo(it) {
     if (!it || !it.aud || !S.audio) return null;
@@ -1763,6 +1765,7 @@
     if (A.resolve) { var old = A.resolve; A.cur = null; A.resolve = null; old('stopped'); }
     return new Promise(function (resolve) {
       A.cur = { start: seg[0], end: seg[1], kind: kind, url: url };
+      A.paused = false;
       A.resolve = resolve;
       var ensure = Promise.resolve();
       if (A.el.dataset.src !== url) {
@@ -1841,6 +1844,7 @@
   }
 
   var AGAIN_RE = /다시|한번만?더|또읽|문제다시|리플레이|못들었|뭐라고|잘안들렸/;
+  var PAUSE_RE = /멈춰|멈춤|멈춰줘|멈춰주세요|정지|스톱|stop|중지|일시정지/;
   // 🎤 답 키워드 (2026-12-25 사용자: "오 한 번으로 잘 안 되고, 참·거짓이 한 번에 인식된다";
   //   2026-12-26 사용자: 경상도 사투리 "으"도 참(O)으로 받고, "오"는 한 번에 넘어가게 — 숫자 5("오")와 헷갈리지 않게)
   //   · "참"/"거짓" = 최우선·단독 판정 (다른 키워드에 묻히지 않게 먼저 본다)
@@ -1863,6 +1867,8 @@
     var c = said.replace(/[\s.,!?~…·'"“”‘’`^_/\\():;]+/g, '').toLowerCase();
     if (!c) return { cmd: '?', action: 'unknown' };
     if (AGAIN_RE.test(c)) return { cmd: 'again', action: 'repeat', heard: said };
+    // 2026-12-27 — 해설 중 “멈춰” → pause (다시·한 번 더는 위 AGAIN_RE 가 again 으로 받는다)
+    if (PAUSE_RE.test(c)) return { cmd: 'pause', action: 'pause', heard: said };
     var strongO = c.indexOf('참') >= 0, strongX = c.indexOf('거짓') >= 0;
     if (strongO && !strongX) return { cmd: 'O', action: 'answer', heard: said };
     if (strongX && !strongO) return { cmd: 'X', action: 'answer', heard: said };
@@ -1901,10 +1907,10 @@
     } catch (e) {}
     if (!alts.length) alts = [''];
     var first = { said: alts[0], p: parseVoice(alts[0]), alts: alts };
-    if (first.p.cmd === 'O' || first.p.cmd === 'X' || first.p.cmd === 'again') return first;
+    if (first.p.cmd === 'O' || first.p.cmd === 'X' || first.p.cmd === 'again' || first.p.cmd === 'pause') return first;
     for (var k = 1; k < alts.length; k++) {
       var p = parseVoice(alts[k]);
-      if (p.cmd === 'O' || p.cmd === 'X' || p.cmd === 'again') return { said: alts[k], p: p, alts: alts };
+      if (p.cmd === 'O' || p.cmd === 'X' || p.cmd === 'again' || p.cmd === 'pause') return { said: alts[k], p: p, alts: alts };
     }
     return first;
   }
@@ -1915,13 +1921,8 @@
     var s = S.session;
     if (!s || !s.queue.length) return;
     if (s.answered) {
-      // 해설을 읽는 중(이미 답한 뒤)에 눌렀을 때 — 예전에는 아무 말 없이 return 해서 '무반응'으로 보였다
-      if (gesture) {
-        clearVoiceRetry();
-        S.voiceMsg = '이미 답했어요 — ' + (autoNextOn() ? '해설이 끝나면 다음 문제에서 음성으로 답할 수 있어요.'
-          : (autoRepeatOn() ? '해설이 끝나면 이 문제를 처음부터 다시 읽어 드려요.' : '다음 문제에서 음성으로 답할 수 있어요.'));
-        render();
-      }
+      // 2026-12-27 — 답한 뒤(해설 화면)에는 🎤 버튼이 '해설 명령 듣기'("멈춰" · "한 번 더")로 바뀐다
+      if (gesture) { clearVoiceRetry(); startExplainVoice(s, true); }
       return;
     }
     var it = s.queue[0].it;
@@ -1965,6 +1966,14 @@
       var pick = pickVoiceAlt(ev);
       var said = pick.said, p = pick.p;
       abortRecog();
+      if (p.cmd === 'pause') {
+        var hadPlay = !!(S.playingKind || A.cur);
+        if (hadPlay) { stopAudio(); S.playingKind = null; }
+        S.voiceMsg = '“' + said + '” — ' + (hadPlay ? '멈췄어요.' : '멈췄어요. [▶ 문제 듣기]로 다시 들을 수 있어요.');
+        render();
+        if (S.settings.voice && S.session === s && !s.answered && V.armed) scheduleVoiceRestart(s, 800, null);
+        return;
+      }
       if (p.cmd === 'again') {
         S.voiceMsg = '“' + said + '” — 문제를 다시 읽어 드려요.';
         render();
@@ -2071,6 +2080,7 @@
       if (!S.listen || S.listen !== L) return;
       if (p.cmd === 'O' || p.cmd === 'X') { V.retryCount = 0; listenAnswer(p.cmd); }
       else if (p.cmd === 'again') listenStart(L.idx);
+      else if (p.cmd === 'pause') { stopAudio(); L.playing = false; toast('“' + said + '” — 멈췄어요.'); render(); }
       else { toast('“' + said + '” — “참” 또는 “거짓”이라고 말해 주세요.'); startListenVoice({ auto: true }); }
     };
     rec.onerror = function (ev) {
@@ -3428,6 +3438,158 @@
     render();
   }
 
+  // ───────────────────────────────────────────────────── ⏸ 멈춤 · ▶ 계속 · ↺ 한 번 더 (해설 재생 제어 · 2026-12-27)
+  //   · 멈춤: 해설 오디오를 그 자리에서 일시정지하고, 자동 넘김/반복 타이머도 함께 멈춰 세운다 → 비교표를 천천히 읽는다
+  //   · 계속: 멈춘 자리에서 이어 듣기(또는 보류된 자동 넘김 타이머 재개)
+  //   · 한 번 더: 0:00부터 즉시 재재생 + 자동 넘김 상태(explainDone·타이머) 리셋
+  function pauseExplainPlayback() {
+    var s = S.session;
+    if (!s || !s.queue.length || !s.answered) return false;
+    if (S.playingKind === 'e' && A.cur && !A.paused) {
+      if (A.endTimer) { clearTimeout(A.endTimer); A.endTimer = null; }
+      try { A.el.pause(); } catch (e) {}
+      A.paused = true;
+      render();
+      return true;
+    }
+    if (autoNextState.dueAt || autoNextState.timer) {
+      autoNextState.holdSkipped = !!autoNextState.skipped;
+      clearAutoNext();
+      explainHold = 'timer';
+      render();
+      return true;
+    }
+    return false;
+  }
+  function resumeExplainPlayback() {
+    var s = S.session;
+    if (!s || !s.queue.length || !s.answered) return false;
+    if (S.playingKind === 'e' && A.paused && A.cur && A.el) {
+      A.paused = false;
+      S.voiceMsg = '';
+      try { A.el.playbackRate = Number(S.settings.rate) || 1; } catch (e) {}
+      try { var p = A.el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      armEndTimer();
+      render();
+      return true;
+    }
+    if (explainHold === 'timer') {
+      explainHold = null;
+      var skip = !!autoNextState.holdSkipped;
+      var delay = skip ? (S.settings.autoNext ? AUTO_NEXT_SKIP_DELAY : AUTO_REPEAT_SKIP_DELAY) : AUTO_NEXT_DELAY;
+      scheduleAutoNext(s, delay, skip);
+      render();
+      return true;
+    }
+    return false;
+  }
+  function explainToggleAct() {
+    var s = S.session;
+    if (!s || !s.queue.length || !s.answered) return;
+    var it = s.queue[0].it;
+    if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
+    // 재생 중이거나 자동 넘김 대기 중 → 멈춤
+    if ((S.playingKind === 'e' && A.cur && !A.paused) || (autoNextState.dueAt && explainHold !== 'timer')) { pauseExplainPlayback(); return; }
+    // 일시정지 중 → 계속
+    if ((S.playingKind === 'e' && A.paused) || explainHold === 'timer') { resumeExplainPlayback(); return; }
+    // 멈춰 있던 흐름이 없으면 처음부터 해설 재생
+    explainHold = null;
+    studyPlay('e');
+  }
+  function explainAgainAct() {
+    var s = S.session;
+    if (!s || !s.queue.length || !s.answered) return;
+    var it = s.queue[0].it;
+    if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
+    explainHold = null;
+    S.voiceMsg = '';
+    stopVoice();
+    resetExplainState();          // 자동 넘김 타이머·explainDone 리셋
+    A.paused = false;
+    S.playingKind = 'e';
+    render();
+    playSegment(it, 'e').then(function (res) {
+      if (S.route.name !== 'study' || S.session !== s) return;
+      if (S.playingKind === 'e') S.playingKind = null;
+      if (res === 'done' && s.answered) { onExplainEnd(s); return; }
+      render();
+    });
+  }
+  // 🎤 해설 명령 듣기 — 답한 뒤(해설 화면)에도 "멈춰" · "다시"/"한 번 더"를 음성으로 인식 (2026-12-27)
+  function scheduleExplainVoiceRestart(s, delay) {
+    clearVoiceRetry();
+    V.retryTimer = setTimeout(function () {
+      V.retryTimer = null;
+      if (S.route.name !== 'study' || S.session !== s || !s || !s.answered) return;
+      if (!S.settings.voice || V.active || !V.armed || V.gestureNeeded) return;
+      if (S.playingKind === 'e' && A.cur && !A.paused) return;   // 해설 재생 중에는 마이크를 듣지 않는다(아나운서 목소리 혼입 방지)
+      startExplainVoice(s, false);
+    }, delay);
+  }
+  function startExplainVoice(s, gesture) {
+    if (!s || !s.answered) return;
+    if (!srAvailable()) {
+      if (gesture) { S.voiceMsg = '이 기기에서는 음성 명령을 지원하지 않아요 — [↺ 한 번 더] 버튼을 눌러 주세요.'; render(); }
+      return;
+    }
+    if (gesture) {
+      if (!S.settings.voice) { S.settings.voice = true; S.settings.voiceUserOff = false; saveSettings(); }
+      V.armed = true; V.gestureNeeded = false; V.retryCount = 0;
+      clearVoiceRetry();
+      // 아나운서 소리가 마이크에 섞이지 않게 해설을 잠시 멈춰 둔다(멈춤 상태 → [▶ 계속]·[↺ 한 번 더]로 이어 듣기)
+      if ((S.playingKind === 'e' && A.cur && !A.paused) || (autoNextState.dueAt && explainHold !== 'timer')) pauseExplainPlayback();
+    }
+    if (!S.settings.voice) { if (gesture) { S.voiceMsg = '🎤 음성 명령이 꺼져 있어요 — 🎤 버튼을 한 번 누르면 켜져요.'; render(); } return; }
+    if (V.active) { if (gesture) { S.voiceMsg = '🎤 해설 명령을 듣고 있어요 — “멈춰” 또는 “한 번 더”라고 말해 주세요.'; render(); } return; }
+    clearVoiceRetry();
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null;
+    try { rec = new SR(); } catch (e) { rec = null; }
+    if (!rec) return;
+    V.recog = rec; V.active = true;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true; rec.maxAlternatives = 5;
+    S.voiceMsg = '🎤 해설 명령 듣는 중… “멈춰” · “한 번 더”라고 말해 주세요.';
+    if (gesture) toast('🎤 해설 명령을 들을게요 — “멈춰” · “한 번 더”');
+    render();
+    rec.onstart = function () { if (V.recog === rec) { V.armed = true; V.gestureNeeded = false; } };
+    rec.onresult = function (ev) {
+      if (V.recog !== rec) return;
+      var pick = pickVoiceAlt(ev);
+      var said = pick.said, p = pick.p;
+      abortRecog();
+      if (S.route.name !== 'study' || S.session !== s || !s.answered) return;
+      if (p.cmd === 'pause') {
+        var did = pauseExplainPlayback();
+        S.voiceMsg = '“' + said + '” — ' + (did ? '멈췄어요. [▶ 계속]·[↺ 한 번 더]로 이어 들으세요.' : '멈출 해설이 없어요 — [▶ 해설 듣기]를 눌러 주세요.');
+        render();
+        scheduleExplainVoiceRestart(s, 900);
+        return;
+      }
+      if (p.cmd === 'again') { explainAgainAct(); return; }
+      S.voiceMsg = '“' + said + '” — 해설 중에는 “멈춰” 또는 “한 번 더”라고 말해 주세요.';
+      render();
+      scheduleExplainVoiceRestart(s, 900);
+    };
+    rec.onerror = function (ev) {
+      if (V.recog !== rec) return;
+      V.active = false; V.recog = null;
+      var err = (ev && ev.error) || '';
+      if (err === 'not-allowed') V.gestureNeeded = true;
+      if (err === 'no-speech' || err === 'aborted') {
+        if (S.route.name === 'study' && S.session === s && s.answered && S.settings.voice && V.armed && !V.gestureNeeded) scheduleExplainVoiceRestart(s, 600);
+      }
+      if (S.route.name === 'study') render();
+    };
+    rec.onend = function () {
+      if (V.recog === rec) { V.active = false; V.recog = null; }
+      if (S.route.name !== 'study' || S.session !== s || !s.answered) return;
+      if (!S.settings.voice || !V.armed || V.gestureNeeded) return;
+      if (S.playingKind === 'e' && A.cur && !A.paused) return;
+      scheduleExplainVoiceRestart(s, 600);
+    };
+    try { rec.start(); } catch (e) { V.active = false; V.recog = null; }
+  }
+
   function studyPlay(kind) {
     var s = S.session;
     if (!s || !s.queue.length) return;
@@ -4287,6 +4449,8 @@
     if (S.voiceMsg) { status = S.voiceMsg; statusCls = ' warn'; }
     else if (!has) { status = '🎧 이 문항은 아나운서 음성 준비 중 — 화면으로 읽고 답해 주세요'; }
     else if (playing === 'q') { status = '🔊 문제를 읽는 중…'; statusCls = ' live'; }
+    else if (playing === 'e' && A.paused) { status = '⏸ 멈춤 — 화면 해설·비교표를 천천히 읽고 [▶ 계속] 또는 [↺ 한 번 더]를 눌러 주세요'; statusCls = ' live'; }
+    else if (explainHold === 'timer') { status = '⏸ 멈춤 — 자동 넘김도 멈춰 두었어요 · [▶ 계속]을 누르면 다음 문제로 넘어가요'; statusCls = ' live'; }
     else if (playing === 'e') { status = '📖 해설을 읽는 중…'; statusCls = ' live'; }
     else if (autoNextState.dueAt) {
       // 예약된 자동 흐름 — 자동 넘김이면 다음 문제로, 반복 재생이면 이 문제를 처음부터 다시 읽는다
@@ -4307,18 +4471,22 @@
     //    (색감은 테마별 CSS — 다크는 골드 계열, 라이트는 기존 흰 카드·사파이어/에메랄드 포인트 그대로)
     var isDark = isStudyDarkTheme();
     if (s.answered) {
-      // 채점 후 — 슬림 1줄 '해설 듣기' 바: [핵심 해설] [▶ 이름 · 1.0x 해설 듣기] [진행시간] [진행바] + 상태 한 줄
+      // 채점 후 — 2026-12-27 사장님 지시: 해설 재생 줄을 [⏸ 멈춤 / ▶ 계속] · [↺ 한 번 더] 두 버튼으로 분리
+      //   (+ 🎤 해설 명령 · 진행시간 · 진행바) · 멈춤 중에는 자동 넘김 타이머도 멈춰 비교표를 충분히 읽는다
       var infS = audioInfo(it);
       var eLenS = infS ? Math.max(0, infS.e[1] - infS.e[0]) : 0;
       var initTimeS = has ? ('0:00 / ' + fmtTime(eLenS)) : '';
-      var vNameS = audioDisplay(st.gender === 'male' ? 'male' : 'female').name;
-      var rateTxtS = Number(st.rate).toFixed(1) + 'x';
-      return '<div class="audiobar compact shorts-answered' + (has ? '' : ' noaudio') + '" id="audiobar">' +
-        '<div class="ab-mini">' +
+      var exBusy = (playing === 'e' && A.cur && !A.paused) || (!!autoNextState.dueAt && explainHold !== 'timer');
+      var exPaused = (playing === 'e' && A.paused) || explainHold === 'timer';
+      var exToggleLabel = exBusy ? '⏸ 멈춤' : (exPaused ? '▶ 계속' : '▶ 해설 듣기');
+      var exToggleAria = exBusy ? '해설 재생 멈춤 — 비교표를 천천히 읽어요' : (exPaused ? '해설 이어 듣기' : '해설 듣기 시작');
+      return '<div class="audiobar compact shorts-answered' + (has ? '' : ' noaudio') + (exPaused ? ' ex-paused' : '') + '" id="audiobar">' +
+        '<div class="ab-mini ab-mini-2row">' +
           '<span class="exp-pill">핵심 해설</span>' +
-          '<button type="button" class="ab-btn primary ab-mini-play sh-explain-play" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ ' : '▶ ') + esc(vNameS) + ' · ' + rateTxtS + ' 해설 듣기</button>' +
-          (has ? '<span class="ab-mini-time" id="audtime">' + esc(initTimeS) + '</span>' : '') +
-          '<span class="ab-mini-prog" aria-hidden="true"><i id="audbar" style="width:0%"></i></span>' +
+          '<button type="button" class="ab-btn primary ab-mini-play sh-explain-play ab-ex-toggle" id="explainToggleBtn" data-act="explain-toggle"' + (has ? '' : ' disabled') + ' aria-label="' + esc(exToggleAria) + '">' + exToggleLabel + '</button>' +
+          '<button type="button" class="ab-btn ab-ex-again" id="explainAgainBtn" data-act="explain-again"' + (has ? '' : ' disabled') + ' aria-label="해설을 처음부터 다시 듣기">↺ 한 번 더</button>' +
+          '<button type="button" class="ab-btn voice ab-ex-mic" id="explainVoiceBtn" data-act="mic" aria-label="음성 명령 — 멈춰 · 다시" title="음성 명령 — ‘멈춰’·‘한 번 더’라고 말해요">🎤</button>' +
+          (has ? '<span class="ab-mini-progwrap"><span class="ab-mini-time" id="audtime">' + esc(initTimeS) + '</span><span class="ab-mini-prog" aria-hidden="true"><i id="audbar" style="width:0%"></i></span></span>' : '') +
         '</div>' +
         '<div class="ab-status ab-mini-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span></div>' +
         '<span class="sr-only" id="voiceTip">' + esc(tipTxt) + '</span>' +
@@ -7051,6 +7219,8 @@
         break;
       case 'next': nextQuestion(); break;
       case 'play': studyPlay(el.getAttribute('data-v') || 'q'); break;
+      case 'explain-toggle': explainToggleAct(); break;
+      case 'explain-again': explainAgainAct(); break;
       case 'mic': startStudyVoice({ gesture: true }); break;
       case 'listen-mic': startListenVoice({ gesture: true }); break;
       case 'set-gender': {
