@@ -935,6 +935,13 @@
           si = parseInt(parts[2], 10); ui = parseInt(parts[3], 10);
           if (!isNaN(si) && !isNaN(ui)) return mkRoute('study', { mode: 'unit', si: si, ui: ui }, '#/study/unit/' + si + '/' + ui);
         }
+        if (parts[1] === 'concept' && parts[2] != null && parts[3] != null) {
+          // 🎯 conceptId 단독 집중 출제 — #/study/concept/{si}/{conceptId}
+          si = parseInt(parts[2], 10);
+          var cidRaw = String(parts[3] || '');
+          try { cidRaw = decodeURIComponent(cidRaw); } catch (eCid) {}
+          if (!isNaN(si) && cidRaw) return mkRoute('study', { mode: 'concept', si: si, cid: cidRaw }, '#/study/concept/' + si + '/' + encodeURIComponent(cidRaw));
+        }
         if (parts[1] === 'subject' && parts[2] != null) {
           si = parseInt(parts[2], 10);
           if (!isNaN(si)) return mkRoute('study', { mode: 'subject', si: si }, '#/study/subject/' + si);
@@ -969,7 +976,7 @@
       case 'checkout': return '#/plans';
       case 'feedback': return '#/my';
       case 'study':
-        if (route.params.mode === 'unit' || route.params.mode === 'subject') return '#/subject/' + route.params.si;
+        if (route.params.mode === 'unit' || route.params.mode === 'subject' || route.params.mode === 'concept') return '#/subject/' + route.params.si;
         if (route.params.mode === 'wrong' || route.params.mode === 'weak10') return '#/wrong';
         if (route.params.mode === 'trial') return '#/';
         return '#/';
@@ -3135,12 +3142,80 @@
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // 🩺 성취도 2단계 부족 진단 — 차수/전체 과목별(1단계) → 과목 쪽집게 코치(2단계: 소단원 › 개념)
-  //   · 2026-12-27 사장님 확정 #36526·#36529 — "1차 성취도를 누르면 어떤 과목이 부족한지, 각 과목을 누르면 어떤 부분이 부족한지"
-  //   · #36545·#36587 쪽집게 코치 — "시설개론의 설비파트의 펌프용량계산이 부족하다" 처럼 과목 → 소단원(파트) → 정확한 한글 개념명 TOP 5
+  // 🩺 성취도 진단(차수/전체 과목별 1단계 → 과목 쪽집게 2단계) — 3단계 진행도 분기 (#36952)
+  //   · 2026-12-27 사장님 확정: "대부분 공부가 안 되었다면 안 된 부분을 짚는 게 아니라 대체로 공부가 안 되었다 평가하고…
+  //     공부가 된 상태에서 짚는다면 부족한 부분들을 짚어야 할 것이야"
+  //   · 진행도 = 실제로 푼 문항이 있는 개념 수 ÷ 전체 개념 수
+  //       - 초기(early): 푼 개념 0개 또는 20% 미만 → 특정 개념을 '부족·급하다'고 단정하지 않는다
+  //       - 진행 중(mid): 20% 이상 ~ 60% 미만 → 실제로 틀렸거나 복습 지연된 개념만 '약점 보강 필요' · 안 푼 개념은 '아직 안 푼 핵심'
+  //       - 후반(late): 60% 이상 → 본격 쪽집게 코치(남은 약점 개념 TOP 5)
   //   · 데이터: data/ach-index.json 경량 인덱스(conceptId·name·tier·calc·단원별 conceptId) + S.mastery.wrongCount + 과목 JSON(대표 소단원)
   //   · #36574 — 화면 문구에 내부 계산 공식·숫자(가중치·보정계수·감쇠 상수 등)는 절대 노출하지 않는다
+  //   · [개념 카드] [이 개념 바로 풀기 →] → #/study/concept/{si}/{conceptId} (해당 conceptId 문항만 단독 집중 출제)
+  //   ※ [DIAG-STAGE-BEGIN] ~ [DIAG-STAGE-END] 는 DOM·저장소 의존 없는 순수 함수만 담는다 —
+  //     scripts/test_diag_stage_concept.py 가 그대로 추출해 검증한다.
   // ══════════════════════════════════════════════════════════════════════════
+  // [DIAG-STAGE-BEGIN]
+  var DIAG_EARLY_MAX = 0.20, DIAG_LATE_MIN = 0.60;
+  // 실제로 푼 적이 있는 개념인지 — 학업성취도 상태(점수>0 또는 푼 날짜) · 마스터 기록(오답·연속정답·마스터)
+  function diagConceptTouched(st, mrec) {
+    if (st && typeof st === 'object') {
+      if (Number(st.score) > 0) return true;
+      if (String(st.date || '') !== '') return true;
+    }
+    if (mrec && typeof mrec === 'object') {
+      if (Number(mrec.wrongCount) > 0) return true;
+      if (Number(mrec.streak) >= 1) return true;
+      if (mrec.status === 'mastered') return true;
+    }
+    return false;
+  }
+  // 3단계 분기 — 푼 개념 수(touched) ÷ 전체 개념 수(total) · 푼 개념 0개 또는 20% 미만 = early · 60% 미만 = mid · 60% 이상 = late
+  function diagStageOf(touched, total) {
+    var t = Math.max(0, Number(touched) || 0);
+    var n = Math.max(0, Number(total) || 0);
+    if (t <= 0 || n <= 0) return 'early';
+    var ratio = t / n;
+    if (ratio < DIAG_EARLY_MAX) return 'early';
+    if (ratio < DIAG_LATE_MIN) return 'mid';
+    return 'late';
+  }
+  function diagProgressOf(touched, total) {
+    var t = Math.max(0, Number(touched) || 0), n = Math.max(0, Number(total) || 0);
+    return { touched: t, total: n, ratio: n > 0 ? t / n : 0, stage: diagStageOf(t, n) };
+  }
+  // '약점 보강 필요' — 실제로 풀어서 틀렸거나(wrong>0) 복습 지연(overdueDays>0)된 개념만 (한 번도 안 푼 개념은 절대 약점 아님)
+  function diagIsWeak(c) {
+    if (!c || !c.touched) return false;
+    return (Number(c.wrong) || 0) > 0 || (Number(c.overdueDays) || 0) > 0;
+  }
+  // 개념 카드 상태 태그 — 'weak'(약점 보강 필요) · 'todo'(아직 안 푼 핵심) · 'doing'(학습 중)
+  function diagConceptTag(c) {
+    if (!c) return '';
+    if (diagIsWeak(c)) return 'weak';
+    if (!c.touched) return 'todo';
+    return 'doing';
+  }
+  // 개념 단독 집중 출제 라벨 — 예: "설비수치·적산 › 펌프 양정·동력 계산 · 집중 8문제"
+  function conceptFocusLabel(unitName, conceptName, n) {
+    var u = String(unitName || '').trim(), c = String(conceptName || '').trim();
+    var path = u && c ? (u + ' › ' + c) : (c || u || '핵심 개념');
+    return path + ' · 집중 ' + Math.max(0, Number(n) || 0) + '문제';
+  }
+  // 과목 데이터에서 개념(conceptId) 문항만 뽑는다 — [{ it, si, ui }]
+  function conceptFocusEntries(units, si, cid) {
+    var out = [], c = String(cid || '');
+    if (!c || !units || !units.length) return out;
+    for (var ui = 0; ui < units.length; ui++) {
+      var items = (units[ui] && units[ui].items) || [];
+      for (var k = 0; k < items.length; k++) {
+        if (items[k] && items[k].conceptId === c) out.push({ it: items[k], si: Number(si) || 0, ui: ui });
+      }
+    }
+    return out;
+  }
+  // [DIAG-STAGE-END]
+
   function achDiagStars(tier) {
     var t = Math.max(1, Math.min(3, Number(tier) || 1));
     return '빈출 ' + (t >= 3 ? '★★★' : t === 2 ? '★★' : '★');
@@ -3200,7 +3275,24 @@
     if (bestUi != null && bestOv > 0) return { ui: bestUi, confident: true };
     return { ui: cands[0], confident: false };
   }
+  // 과목(들) 진행도 — 전체 개념 수 대비 실제로 푼 적이 있는 개념 수(초기/진행 중/후반 3단계 분기의 근거)
+  function achDiagProgressForSis(sis) {
+    var idx = achBuildIndex();
+    if (!idx || !idx.list) return diagProgressOf(0, 0);
+    var store = achStore(), mast = S.mastery || {};
+    var set = {}, i;
+    for (i = 0; i < (sis || []).length; i++) set[String(sis[i])] = true;
+    var total = 0, touched = 0;
+    for (i = 0; i < idx.list.length; i++) {
+      var c = idx.list[i];
+      if (!set[String(c.si)]) continue;
+      total += 1;
+      if (diagConceptTouched(store[c.id], mast[c.id])) touched += 1;
+    }
+    return diagProgressOf(touched, total);
+  }
   // 과목의 부족 개념 목록(가장 부족한 순 — 부족도 = 개념 가중치 × (1 − 현재 상태) 내림차순 · 100% 마스터 개념 제외 · 감쇠로 내려온 개념 포함)
+  //   · touched(실제로 푼 적 있음) · weak('약점 보강 필요') · tag('weak'|'todo'|'doing') 를 함께 붙인다
   function achDiagConcepts(si, aIn, limit) {
     var idx = achBuildIndex();
     if (!idx || !idx.list) return [];
@@ -3227,9 +3319,11 @@
         path: (pu.confident && uname) ? (uname + ' › ' + label) : label,
         tier: c.tier, calc: !!c.calc, score: cur, baseScore: st.score, weight: w,
         deficit: w * (1 - cur), decay: dd ? (Number(dd.decay) || 0) : 0, overdueDays: dd ? (Number(dd.overdueDays) || 0) : 0,
-        wrong: Number(mrec && mrec.wrongCount) || 0, started: st.score > 0
+        wrong: Number(mrec && mrec.wrongCount) || 0, started: st.score > 0,
+        touched: diagConceptTouched(store[c.id], mrec)
       });
     }
+    out.forEach(function (c) { c.weak = diagIsWeak(c); c.tag = diagConceptTag(c); });
     out.sort(function (p, q) {
       if (Math.abs(q.deficit - p.deficit) > 1e-9) return q.deficit - p.deficit;
       if (q.tier !== p.tier) return q.tier - p.tier;
@@ -3239,7 +3333,7 @@
     });
     return (limit > 0) ? out.slice(0, limit) : out;
   }
-  // 1단계 — 차수(1차/2차 · 단일 시험은 전체) 과목별 부족 진단 (그 차수 과목만 · 성취도 낮은 순 · 상태 칩 · 급한 쪽집게 개념 1줄)
+  // 1단계 — 차수(1차/2차 · 단일 시험은 전체) 과목별 진단 (그 차수 과목만 · 진행도 3단계 분기 · 상태 칩 · 미리보기 1줄)
   function achDiagRoundData(round) {
     var a = achInfo();
     var meta = S.meta || {};
@@ -3252,27 +3346,60 @@
     }
     var decayBySi = {};
     (a.decayed || []).forEach(function (x) { var k = String(x.si); decayBySi[k] = (decayBySi[k] || 0) + 1; });
-    var rows = [];
+    var rows = [], sisInRound = [];
     (a.subjects || []).forEach(function (x) {
       var su = meta.subjects && meta.subjects[x.si];
       var roundOf = (su && su.round) || '';
       if (rname && roundOf !== rname) return;   // 🎯 1차 시트에는 1차 과목만 · 2차 시트에는 2차 과목만 (#36574)
-      rows.push({ si: x.si, name: x.name, pct: x.pct, belowFail: !!x.belowFail, started: !!x.started, decayN: decayBySi[String(x.si)] || 0, round: roundOf });
+      sisInRound.push(x.si);
+      var sd = achDiagSubjectData(x.si);
+      rows.push({
+        si: x.si, name: x.name, pct: x.pct, belowFail: !!x.belowFail, started: !!x.started, decayN: decayBySi[String(x.si)] || 0, round: roundOf,
+        stage: sd ? sd.stage : 'early', touched: sd ? sd.progTouched : 0, total: sd ? sd.progTotal : 0,
+        weakN: sd ? sd.weakConcepts.length : 0, todoN: sd ? sd.todoConcepts.length : 0,
+        hotConcept: (sd && sd.concepts.length) ? sd.concepts[0] : null,
+        hotWeak: (sd && sd.weakConcepts.length) ? sd.weakConcepts[0] : null,
+        hotTodo: (sd && sd.todoConcepts.length) ? sd.todoConcepts[0] : null
+      });
     });
-    rows.sort(function (p, q) { return (p.pct - q.pct) || (p.si - q.si); });
+    var prog = achDiagProgressForSis(sisInRound);
+    // 진행 중(mid)에는 실제로 약점이 있는 과목을 우선 상단 정렬 · 그 밖에는 성취도 낮은 순
+    rows.sort(function (p, q) {
+      if (prog.stage === 'mid') {
+        var pw = p.weakN > 0 ? 0 : 1, qw = q.weakN > 0 ? 0 : 1;
+        if (pw !== qw) return pw - qw;
+      }
+      return (p.pct - q.pct) || (p.si - q.si);
+    });
     rows.forEach(function (row, i) {
-      var chips = [];
-      if (i === 0 && row.pct < 100) chips.push({ k: 'low', t: '가장 부족' });
-      if (row.belowFail) chips.push({ k: 'fail', t: '과락 주의' });
-      if (row.decayN > 0) chips.push({ k: 'decay', t: '복습 지연 ' + row.decayN + '개' });
-      if (!chips.length) chips.push({ k: 'ok', t: '양호' });
+      var chips = [], hot = '';
+      if (row.stage === 'early') {
+        // 초기: '가장 부족'·'급한 곳' 처럼 특정 과목·개념을 단정하지 않는다 (#36952)
+        if (row.todoN > 0) chips.push({ k: 'todo', t: '아직 안 푼 핵심' });
+        if (row.decayN > 0) chips.push({ k: 'decay', t: '복습 지연 ' + row.decayN + '개' });
+        if (!chips.length) chips.push({ k: 'ok', t: '학습 중' });
+      } else if (row.stage === 'mid') {
+        if (row.weakN > 0) chips.push({ k: 'low', t: '약점 보강 필요' });
+        if (row.belowFail && row.weakN > 0) chips.push({ k: 'fail', t: '과락 주의' });
+        if (row.todoN > 0) chips.push({ k: 'todo', t: '아직 안 푼 핵심' });
+        if (row.decayN > 0) chips.push({ k: 'decay', t: '복습 지연 ' + row.decayN + '개' });
+        if (!chips.length) chips.push({ k: 'ok', t: '학습 중' });
+        if (row.hotWeak) hot = '약점 보강: ' + row.hotWeak.path + ' (' + achDiagMetaBits(row.hotWeak) + ')';
+        else if (row.hotTodo) hot = '아직 안 푼 핵심: ' + row.hotTodo.path;
+      } else {
+        if (i === 0 && row.pct < 100) chips.push({ k: 'low', t: '가장 부족' });
+        if (row.belowFail) chips.push({ k: 'fail', t: '과락 주의' });
+        if (row.decayN > 0) chips.push({ k: 'decay', t: '복습 지연 ' + row.decayN + '개' });
+        if (!chips.length) chips.push({ k: 'ok', t: '양호' });
+        if (row.hotConcept) hot = '급한 곳: ' + row.hotConcept.path;
+      }
       row.chips = chips;
-      var top = achDiagConcepts(row.si, a, 1);
-      row.hot = top.length ? top[0] : null;
+      row.hot = hot;
     });
-    return { multi: multi, round: rname, titleName: titleName, pct: targetPct, rows: rows, failLine: a.failLine || 0, passLine: a.passLine || 0, ready: !!a.ready };
+    return { multi: multi, round: rname, titleName: titleName, pct: targetPct, rows: rows, failLine: a.failLine || 0, passLine: a.passLine || 0, ready: !!a.ready,
+      touched: prog.touched, total: prog.total, progress: prog.ratio, stage: prog.stage };
   }
-  // 2단계 — 과목 부족 부분 진단 데이터: 쪽집게 개념 TOP 5 · 부족한 소단원 TOP 5 · 핵심 포인트 요약
+  // 2단계 — 과목 진단 데이터: 진행도 3단계 · 쪽집게/약점/안 푼 핵심 개념 · 소단원 TOP 5 · 핵심 포인트 요약
   function achDiagSubjectData(si) {
     var su = S.meta && S.meta.subjects ? S.meta.subjects[si] : null;
     if (!su) return null;
@@ -3301,9 +3428,20 @@
     }
     units.sort(function (p, q) { return (p.pct - q.pct) || (p.ui - q.ui); });
     var concepts = achDiagConcepts(si, a);
+    // 약점 보강 필요 = 실제로 풀어서 틀렸거나(wrong>0) 복습 지연(overdueDays>0)된 개념만 — 오답 많은 순 → 지연 긴 순 → 부족도 순
+    var weakConcepts = concepts.filter(function (c) { return diagIsWeak(c); });
+    weakConcepts.sort(function (p, q) {
+      return ((q.wrong || 0) - (p.wrong || 0)) || ((q.overdueDays || 0) - (p.overdueDays || 0)) || (q.deficit - p.deficit)
+        || (q.tier - p.tier) || (p.calc !== q.calc ? (p.calc ? -1 : 1) : 0) || (String(p.id) < String(q.id) ? -1 : (String(p.id) > String(q.id) ? 1 : 0));
+    });
+    var todoConcepts = concepts.filter(function (c) { return !c.touched; });                    // 한 번도 안 푼 개념(빈출 가중치 순 그대로)
+    var doingConcepts = concepts.filter(function (c) { return c.touched && !diagIsWeak(c); });  // 풀긴 했지만 아직 약점은 아닌 개념
+    var prog = achDiagProgressForSis([Number(si)]);
     var allMaster = units.length > 0 && units.every(function (u2) { return u2.pct >= 100; });
     return { si: Number(si), name: su.name || '', pct: subj ? subj.pct : 0, belowFail: !!(subj && subj.belowFail), started: !!(subj && subj.started),
-      units: units, concepts: concepts, starMiss: starMiss, calcMiss: calcMiss, decayN: decayN, left: left, total: total,
+      units: units, concepts: concepts, weakConcepts: weakConcepts, todoConcepts: todoConcepts, doingConcepts: doingConcepts,
+      starMiss: starMiss, calcMiss: calcMiss, decayN: decayN, left: left, total: total,
+      progTouched: prog.touched, progTotal: prog.total, progress: prog.ratio, stage: prog.stage,
       failLine: a.failLine || 0, passLine: a.passLine || 0, allMaster: allMaster, ready: !!a.ready, loaded: !!(S.subjects && S.subjects[si]) };
   }
   // 과목 JSON을 백그라운드로 불러와 대표 소단원 경로를 정확히 다시 그린다 (이 개념 바로 풀기 목적지 = 주 소단원)
@@ -3327,17 +3465,49 @@
   function achDiagNoteHTML() {
     return '<p class="achdiag-note">빈출도와 최근 학습 기록을 종합한 참고 지표예요. 실제 시험 점수를 보장하지 않아요.</p>';
   }
-  // 1단계 시트 — 차수/전체 과목별 부족 진단 (제목: '1차 성취도 진단 · 12.6%' / 단일: '전체 성취도 진단 · 12.6%')
+  // 개념 카드 묶음 — 태그: weak('약점 보강 필요') · todo('아직 안 푼 핵심') · doing('학습 중') · ''(표시 없음)
+  //   [이 개념 바로 풀기 →] → #/study/concept/{si}/{conceptId} (해당 conceptId 문항만 단독 집중 출제)
+  function achDiagConceptCardsHTML(si, list, tagKind, isTopSection, startNo) {
+    var no0 = Math.max(1, Number(startNo) || 1);
+    return list.map(function (c, i) {
+      var w = Math.max(0, Math.min(100, Number(c.score) * 100));
+      var tagTxt = tagKind === 'weak' ? '약점 보강 필요' : tagKind === 'todo' ? '아직 안 푼 핵심' : tagKind === 'doing' ? '학습 중' : '';
+      var topCls = (i === 0 && isTopSection) ? ' top' : '';
+      var href = '#/study/concept/' + si + '/' + encodeURIComponent(c.id);
+      return '<div class="achdiag-crow' + topCls + (tagKind === 'weak' ? ' weak' : '') + '" data-cid="' + esc(c.id) + '" data-ui="' + (c.ui != null ? c.ui : '') + '" data-tag="' + tagKind + '">' +
+        '<div class="achdiag-crow-top"><span class="achdiag-cno">' + (no0 + i) + '</span><span class="achdiag-cname">' + esc(c.path) + '</span><span class="achdiag-pct">' + Math.round(w) + '%</span></div>' +
+        (tagTxt ? '<div class="achdiag-ctagline"><span class="achdiag-ctag ' + tagKind + '">' + tagTxt + '</span></div>' : '') +
+        '<div class="achdiag-bar thin"><i style="width:' + w.toFixed(1) + '%"></i></div>' +
+        '<div class="achdiag-crow-foot"><span class="achdiag-cmeta">' + esc(achDiagMetaBits(c)) + '</span>' +
+          '<button type="button" class="achdiag-go concept" data-act="go" data-href="' + esc(href) + '" data-cid="' + esc(c.id) + '" aria-label="' + esc(c.label + ' 이 개념 바로 풀기') + '">이 개념 바로 풀기 →</button>' +
+        '</div></div>';
+    }).join('');
+  }
+  // 1단계 시트 — 차수/전체 과목별 진단 (제목: '1차 성취도 진단 · 12.6%' / 단일: '전체 성취도 진단 · 12.6%')
+  //   · 진행도 3단계 분기 — 초기: "아직 대부분 미학습 상태예요. 빈출 과목부터 첫 문제를 풀어 보세요." (특정 과목·개념 단정 금지)
   function achDiagRoundSheetHTML(round) {
     var d = achDiagRoundData(round);
     var title = (d.titleName === '전체' ? '전체 성취도 진단' : d.titleName + ' 성취도 진단') + ' · ' + (d.ready ? achPct1(d.pct) : '0.0') + '%';
     var crit = d.failLine > 0 ? ('합격선 ' + d.passLine + '% · 과락선 ' + d.failLine + '%') : ('합격선 ' + d.passLine + '% · 과락 없음');
+    var subTxt = d.stage === 'early'
+      ? ('아직 학습을 시작하기 전 단계예요. 과목을 누르면 빈출 ★★★ 핵심 개념부터 차례대로 안내해요. (' + crit + ')')
+      : (d.stage === 'mid'
+        ? ('공부가 진행 중이에요. 실제로 틀렸거나 복습이 밀린 과목부터 보강해 보세요. (' + crit + ')')
+        : ('성취도 낮은 순 — 가장 부족한 과목이 맨 위예요. 과목을 누르면 부족한 단원·개념을 짚어 드려요. (' + crit + ')'));
+    var coach = '';
+    if (d.stage === 'early') {
+      coach = '<div class="achdiag-coach stage-early" id="achDiagCoach" data-stage="early"><span class="adc-ico" aria-hidden="true">🌱</span><span class="adc-txt"><b>학습 코치</b> 아직 대부분 미학습 상태예요. 빈출 과목부터 첫 문제를 풀어 보세요.</span></div>';
+    } else if (d.stage === 'mid') {
+      coach = '<div class="achdiag-coach stage-mid" id="achDiagCoach" data-stage="mid"><span class="adc-ico" aria-hidden="true">💪</span><span class="adc-txt"><b>약점 코치</b> 실제로 풀다가 틀렸거나 복습이 밀린 과목은 약점 보강 필요, 아직 안 푼 과목은 아직 안 푼 핵심이에요.</span></div>';
+    } else {
+      coach = '<div class="achdiag-coach stage-late" id="achDiagCoach" data-stage="late"><span class="adc-ico" aria-hidden="true">🩺</span><span class="adc-txt"><b>쪽집게 코치</b> 학습이 많이 진행됐어요! 남은 약점 과목부터 정밀 타격해 보세요.</span></div>';
+    }
     var rows = d.rows.map(function (r) {
       var pctTxt = achPct1(r.pct);
       var w = Math.max(0, Math.min(100, r.pct));
       var chips = r.chips.map(function (c) { return '<span class="achdiag-chip ' + c.k + '">' + esc(c.t) + '</span>'; }).join('');
-      var hot = r.hot ? '<div class="achdiag-hot">급한 곳: ' + esc(r.hot.path) + '</div>' : '';
-      return '<div class="achdiag-row' + (r.belowFail ? ' warn' : '') + '" role="button" tabindex="0" data-act="ach-diag-subject" data-si="' + r.si + '" data-round="' + esc(d.round) + '" aria-label="' + esc(r.name + ' 성취도 ' + pctTxt + '% — 눌러서 부족한 단원·개념 진단 보기') + '">' +
+      var hot = r.hot ? '<div class="achdiag-hot">' + esc(r.hot) + '</div>' : '';
+      return '<div class="achdiag-row' + (r.belowFail && r.stage !== 'early' ? ' warn' : '') + '" data-stage="' + r.stage + '" role="button" tabindex="0" data-act="ach-diag-subject" data-si="' + r.si + '" data-round="' + esc(d.round) + '" aria-label="' + esc(r.name + ' 성취도 ' + pctTxt + '% — 눌러서 학습 진단 보기') + '">' +
         '<div class="achdiag-row-top"><span class="achdiag-name">' + esc(r.name) + '</span><span class="achdiag-pct">' + pctTxt + '%</span>' +
           '<button type="button" class="achdiag-go" data-act="go" data-href="#/study/subject/' + r.si + '" aria-label="' + esc(r.name + ' 바로 풀기') + '">바로 풀기 →</button></div>' +
         '<div class="achdiag-bar"><i style="width:' + w.toFixed(1) + '%"></i>' + achFailTickHTML(d.failLine, 'achdiag-fail') + '</div>' +
@@ -3346,50 +3516,93 @@
     }).join('');
     return '<div class="sheet-grip"></div>' +
       '<div class="achdiag-head"><div><h3 id="achDiagTitle">' + esc(title) + '</h3>' +
-        '<p class="sheet-sub">성취도 낮은 순 — 가장 부족한 과목이 맨 위예요. 과목을 누르면 부족한 단원·개념을 짚어 드려요. (' + esc(crit) + ')</p></div>' +
+        '<p class="sheet-sub">' + esc(subTxt) + '</p></div>' +
         '<button type="button" class="achdiag-close" id="achDiagClose" data-act="close-sheet" aria-label="진단 닫기">✕</button></div>' +
+      coach +
       (rows ? '<div class="achdiag-list" id="achDiagList">' + rows + '</div>' : '<p class="achdiag-empty">성취도를 계산하고 있어요… 잠시 뒤 다시 열어 주세요.</p>') +
       achDiagNoteHTML();
   }
-  // 2단계 시트 — 과목 부족 부분 진단(쪽집게 코치: 과목 → 소단원(파트) → 정확한 한글 개념명 TOP 5 · 소단원 TOP 5 · 핵심 포인트)
+  // 2단계 시트 — 과목 진단(진행도 3단계 분기: 초기 학습 시작 안내 · 진행 중 약점 보강/아직 안 푼 핵심 구분 · 후반 쪽집게 코치)
   function achDiagSubjectSheetHTML(si, fromRound) {
     var d = achDiagSubjectData(si);
     if (!d) return '<div class="sheet-grip"></div><h3>과목을 찾을 수 없어요</h3>';
     var pctTxt = d.ready ? achPct1(d.pct) : '0.0';
-    var title = d.name + ' 부족 부분 진단 · ' + pctTxt + '%';
+    var stage = d.stage;
+    var title = stage === 'early' ? (d.name + ' 학습 진단 · ' + pctTxt + '%')
+      : stage === 'mid' ? (d.name + ' 약점 진단 · ' + pctTxt + '%')
+      : (d.name + ' 부족 부분 진단 · ' + pctTxt + '%');
     var failPos = d.failLine > 0 ? d.failLine : 0;
-    var topN = d.concepts.slice(0, 5);
-    var hot = topN.length ? topN[0] : null;
     var back = fromRound ? '<button type="button" class="achdiag-back" data-act="ach-diag-round" data-round="' + esc(fromRound) + '">← ' + esc(fromRound) + ' 과목별 진단</button>' : '';
+    var subTxt = stage === 'early'
+      ? (d.name + '은 아직 공부를 시작하기 전 단계예요. 빈출 ★★★ 핵심 개념부터 차례대로 열어 보세요.')
+      : stage === 'mid'
+        ? (d.name + '에서 실제로 틀렸거나 복습이 밀린 개념은 약점 보강 필요, 아직 한 번도 안 푼 개념은 아직 안 푼 핵심으로 구분했어요.')
+        : (d.name + '에서 지금 가장 부족한 개념과 소단원을 짚어 드려요.');
     var head = '<div class="sheet-grip"></div>' +
       '<div class="achdiag-head"><div><h3 id="achDiagTitle">' + esc(title) + '</h3>' +
-        '<p class="sheet-sub">' + esc(d.name) + '에서 지금 가장 부족한 개념과 소단원을 짚어 드려요.' + (d.loaded ? '' : ' <span id="achDiagLoading">소단원 경로 확인 중…</span>') + '</p></div>' +
+        '<p class="sheet-sub">' + esc(subTxt) + (d.loaded ? '' : ' <span id="achDiagLoading">소단원 경로 확인 중…</span>') + '</p></div>' +
         '<button type="button" class="achdiag-close" id="achDiagClose" data-act="close-sheet" aria-label="진단 닫기">✕</button></div>' + back;
-    var coach = hot
-      ? '<div class="achdiag-coach" id="achDiagCoach"><span class="adc-ico" aria-hidden="true">🩺</span><span class="adc-txt"><b>쪽집게 코치</b> 지금 가장 급한 건 「' + esc(hot.path) + '」이에요! (' + esc(achDiagStars(hot.tier) + (hot.calc ? ' · 계산형' : '')) + ')</span></div>'
-      : '';
+    var coach = '';
+    if (stage === 'early') {
+      coach = '<div class="achdiag-coach stage-early" id="achDiagCoach" data-stage="early"><span class="adc-ico" aria-hidden="true">🌱</span><span class="adc-txt"><b>학습 코치</b> 대체로 아직 공부가 시작 전이에요! 빈출 ★★★ 핵심 개념부터 차례대로 열어 보세요.</span></div>';
+    } else if (stage === 'mid') {
+      var wTop = d.weakConcepts[0];
+      if (wTop) {
+        coach = '<div class="achdiag-coach stage-mid" id="achDiagCoach" data-stage="mid"><span class="adc-ico" aria-hidden="true">💪</span><span class="adc-txt"><b>약점 코치</b> 실제로 풀다가 틀렸거나 복습이 밀린 「' + esc(wTop.path) + '」부터 보강해 보세요! (' + esc(achDiagMetaBits(wTop)) + ')</span></div>';
+      } else {
+        coach = '<div class="achdiag-coach stage-mid" id="achDiagCoach" data-stage="mid"><span class="adc-ico" aria-hidden="true">💪</span><span class="adc-txt"><b>약점 코치</b> 아직 틀린 개념은 없어요. 아직 안 푼 핵심 개념부터 차례대로 열어 보세요.</span></div>';
+      }
+    } else {
+      var hot = d.concepts.length ? d.concepts[0] : null;
+      coach = hot
+        ? '<div class="achdiag-coach stage-late" id="achDiagCoach" data-stage="late"><span class="adc-ico" aria-hidden="true">🩺</span><span class="adc-txt"><b>쪽집게 코치</b> 지금 가장 급한 건 「' + esc(hot.path) + '」이에요! (' + esc(achDiagStars(hot.tier) + (hot.calc ? ' · 계산형' : '')) + ')</span></div>'
+        : '';
+    }
     var conceptsHtml = '';
-    if (topN.length) {
-      conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">🎯 쪽집게 부족 개념 TOP ' + topN.length + '</div>' +
-        '<div class="achdiag-concepts" id="achDiagConcepts">' + topN.map(function (c, i) {
-          var w = Math.max(0, Math.min(100, Number(c.score) * 100));
-          var canGo = c.ui != null;
-          return '<div class="achdiag-crow' + (i === 0 ? ' top' : '') + '" data-cid="' + esc(c.id) + '" data-ui="' + (c.ui != null ? c.ui : '') + '">' +
-            '<div class="achdiag-crow-top"><span class="achdiag-cno">' + (i + 1) + '</span><span class="achdiag-cname">' + esc(c.path) + '</span><span class="achdiag-pct">' + Math.round(w) + '%</span></div>' +
-            '<div class="achdiag-bar thin"><i style="width:' + w.toFixed(1) + '%"></i></div>' +
-            '<div class="achdiag-crow-foot"><span class="achdiag-cmeta">' + esc(achDiagMetaBits(c)) + '</span>' +
-              (canGo ? '<button type="button" class="achdiag-go concept" data-act="go" data-href="#/study/unit/' + si + '/' + c.ui + '" data-cid="' + esc(c.id) + '" aria-label="' + esc(c.label + ' 이 개념 바로 풀기') + '">이 개념 바로 풀기 →</button>' : '') +
-            '</div></div>';
-        }).join('') + '</div>';
-    } else if (!d.allMaster) {
-      conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">🎯 쪽집게 부족 개념 TOP 5</div><p class="achdiag-empty" id="achDiagConcepts">지금은 마스터하지 못한 개념이 없어요.</p>';
+    if (d.allMaster) {
+      conceptsHtml = '';
+    } else if (stage === 'early') {
+      var earlyList = d.todoConcepts.slice(0, 5);
+      if (earlyList.length) {
+        conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">🎯 빈출 ★★★ 핵심 개념 TOP ' + earlyList.length + '</div>' +
+          '<div class="achdiag-concepts" id="achDiagConcepts">' + achDiagConceptCardsHTML(si, earlyList, 'todo', true) + '</div>';
+      } else {
+        conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">🎯 빈출 ★★★ 핵심 개념</div><p class="achdiag-empty" id="achDiagConcepts">아직 안 푼 핵심 개념이 없어요.</p>';
+      }
+    } else if (stage === 'mid') {
+      var weakList = d.weakConcepts.slice(0, 5);
+      var todoList = d.todoConcepts.slice(0, 5);
+      var doingList = (!weakList.length && !todoList.length) ? d.doingConcepts.slice(0, 5) : [];
+      var secs = [];
+      if (weakList.length) secs.push({ kind: 'weak', head: '💪 약점 보강 필요 TOP ' + weakList.length, list: weakList, top: true });
+      if (todoList.length) secs.push({ kind: 'todo', head: '🌱 아직 안 푼 핵심 개념 TOP ' + todoList.length, list: todoList, top: !secs.length });
+      if (doingList.length) secs.push({ kind: 'doing', head: '📘 학습 중 개념 TOP ' + doingList.length, list: doingList, top: !secs.length });
+      if (secs.length) {
+        conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">' + (weakList.length ? '🎯 지금 보강할 개념' : '🎯 빈출 ★★★ 핵심 개념') + '</div>' +
+          '<div class="achdiag-concepts" id="achDiagConcepts">' + secs.map(function (sec) {
+            return '<div class="achdiag-subhead" data-kind="' + sec.kind + '">' + esc(sec.head) + '</div>' + achDiagConceptCardsHTML(si, sec.list, sec.kind, sec.top);
+          }).join('') + '</div>';
+      } else {
+        conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">🎯 빈출 ★★★ 핵심 개념</div><p class="achdiag-empty" id="achDiagConcepts">지금은 보강할 개념이 없어요.</p>';
+      }
+    } else {
+      var topN = d.concepts.slice(0, 5);
+      if (topN.length) {
+        conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">🎯 쪽집게 부족 개념 TOP ' + topN.length + '</div>' +
+          '<div class="achdiag-concepts" id="achDiagConcepts">' + topN.map(function (c, i) {
+            return achDiagConceptCardsHTML(si, [c], c.tag || '', i === 0, i + 1);
+          }).join('') + '</div>';
+      } else {
+        conceptsHtml = '<div class="achdiag-sec-title" id="achDiagConceptTitle">🎯 쪽집게 부족 개념 TOP 5</div><p class="achdiag-empty" id="achDiagConcepts">지금은 마스터하지 못한 개념이 없어요.</p>';
+      }
     }
     var units = d.units.filter(function (u) { return u.pct < 100; }).slice(0, 5);
     var unitsHtml = '';
     if (d.allMaster) {
       unitsHtml = '<div class="achdiag-done" id="achDiagDone"><span class="ad-ico" aria-hidden="true">🎉</span><b>🎉 모든 단원을 마스터했어요! 복습만 가볍게 챙기세요!</b></div>';
     } else if (units.length) {
-      unitsHtml = '<div class="achdiag-sec-title" id="achDiagUnitTitle">📚 부족한 소단원 TOP ' + units.length + '</div>' +
+      var unitTitle = stage === 'early' ? '📚 남은 소단원 TOP ' : (stage === 'mid' ? '📚 보강할 소단원 TOP ' : '📚 부족한 소단원 TOP ');
+      unitsHtml = '<div class="achdiag-sec-title" id="achDiagUnitTitle">' + unitTitle + units.length + '</div>' +
         '<div class="achdiag-units" id="achDiagUnits">' + units.map(function (u) {
           var w = Math.max(0, Math.min(100, u.pct));
           return '<div class="achdiag-unit' + (u.belowFail ? ' warn' : '') + '" data-ui="' + u.ui + '">' +
@@ -3401,7 +3614,8 @@
     }
     var pts = '';
     if (d.total > 0) {
-      pts = '<div class="achdiag-points" id="achDiagPoints"><div class="achdiag-pt-title">🧩 부족한 핵심 포인트</div>' +
+      var ptTitle = stage === 'early' ? '🧩 남은 핵심 포인트' : (stage === 'mid' ? '🧩 보강할 핵심 포인트' : '🧩 부족한 핵심 포인트');
+      pts = '<div class="achdiag-points" id="achDiagPoints"><div class="achdiag-pt-title">' + ptTitle + '</div>' +
         '<div class="achdiag-pt"><span>빈출(★★★) 미마스터</span><b>' + d.starMiss + '개</b></div>' +
         '<div class="achdiag-pt"><span>계산형 미마스터</span><b>' + d.calcMiss + '개</b></div>' +
         '<div class="achdiag-pt"><span>복습 지연</span><b>' + d.decayN + '개</b></div></div>';
@@ -3548,7 +3762,7 @@
     //   (완료 화면의 [다음 단원: ○○○ →]·[과목으로]·[홈으로] 버튼은 data-act="go" 가 S.session=null 후 이동 · 다시 들어오면 onHashChange 가 S.session 을 비워 새 세션)
     //   · 오답·자투리 등 나머지 모드는 예전처럼 완주 뒤 다시 만들어진다(오답노트 유형 0건 안내 등).
     if (S.session && S.session.key === key && !S.session.typeEmpty
-        && (!S.session.finished || S.session.mode === 'unit' || S.session.mode === 'subject' || S.session.mode === 'resume')) return Promise.resolve(S.session);
+        && (!S.session.finished || S.session.mode === 'unit' || S.session.mode === 'subject' || S.session.mode === 'resume' || S.session.mode === 'concept')) return Promise.resolve(S.session);
     var p = route.params;
     var mode = p.mode;
     var chain;
@@ -3638,6 +3852,51 @@
           sub: su.round + (ess2 ? ' · 🔥 엑기스 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
           queue: entries2, total: entries2.length,
           stats: { done: rotIdx, correct: 0, wrong: 0 },
+        });
+      });
+    } else if (mode === 'concept') {
+      // 🎯 conceptId 단독 집중 출제 — #/study/concept/{si}/{conceptId}
+      //   · 해당 개념(conceptId)의 문항만 모아 집중 풀이 — 진행률·오답노트·망각곡선(SRS)·학업성취도·마스터 모드는 recordAnswer 공통 경로로 그대로 반영
+      //   · 매핑 문항이 0개면(예외 방어) viewConceptEmpty — 친절 안내 + 해당 소단원(없으면 과목) 전체 풀기
+      var siC = Number(p.si), cidC = String(p.cid || '');
+      chain = ensureSubject(siC).then(function (pay) {
+        var suC = S.meta.subjects[siC];
+        if (!suC) throw new Error('과목을 찾을 수 없어요.');
+        var cnameC = '', unitNameC = '', anyUi = null;
+        var allC = conceptFocusEntries((pay && pay.units) || [], siC, cidC);
+        var idxC = achBuildIndex();
+        var cMeta = (idxC && idxC.map && idxC.map[cidC]) ? idxC.map[cidC] : null;
+        if (cMeta) cnameC = achConceptLabel(cMeta);
+        if (!cnameC && allC.length) cnameC = String(allC[0].it.conceptName || allC[0].it.concept || '').trim();
+        // 대표 소단원: ① 과목 JSON 문항 최다 단원 ② ach-index 단원 매핑에서 찾은 단원 ③ 없으면 과목 전체
+        if (allC.length) {
+          var bestU = achDiagItemUnitBest(siC);
+          anyUi = (bestU && bestU[cidC] != null) ? bestU[cidC] : allC[0].ui;
+        } else {
+          if (cMeta) {
+            var puC = achDiagConceptUnit(siC, cMeta, idxC, null);
+            if (puC && puC.confident && puC.ui != null) anyUi = puC.ui;
+          }
+          if (anyUi == null && idxC && idxC.unitMap && idxC.unitMap[String(siC)]) {
+            var umC = idxC.unitMap[String(siC)], kk;
+            for (kk in umC) { if (Object.prototype.hasOwnProperty.call(umC, kk) && umC[kk] && umC[kk].indexOf(cidC) >= 0) { anyUi = Number(kk); break; } }
+          }
+        }
+        if (anyUi != null && suC.units && suC.units[anyUi]) unitNameC = String(suC.units[anyUi].name || '');
+        var entriesC = allC.filter(function (en) { return qtVisible(en.it.qt || 'ox', en.si); });
+        if (!entriesC.length) {
+          return newSession({
+            key: key, mode: 'concept', si: siC, ui: anyUi, cid: cidC, title: cnameC || '개념 집중', unitName: unitNameC, focusN: 0,
+            sub: suC.name + ' · 집중 0문제', queue: [], total: 0, conceptEmpty: true,
+          });
+        }
+        // 🔀 출제 순서 — 랜덤(기본)이면 이 개념 문항만 새로 섞는다 · 순서대로(seq)면 원래 순서 그대로
+        if (orderMode() !== 'seq') entriesC = orderShuffle(entriesC);
+        return newSession({
+          key: key, mode: 'concept', si: siC, ui: anyUi, cid: cidC,
+          title: cnameC || '핵심 개념', unitName: unitNameC, focusN: entriesC.length,
+          sub: suC.name + ' · 집중 ' + entriesC.length + '문제',
+          queue: entriesC, total: entriesC.length,
         });
       });
     } else if (mode === 'quick') {
@@ -5556,7 +5815,7 @@
     var rate = attempted ? Math.round(s.stats.correct / attempted * 100) : 0;
     var wc = wrongCount();
     var backHref = '#/', backLabel = '홈으로';
-    if (s.mode === 'unit' || s.mode === 'resume' || s.mode === 'subject') { backHref = '#/subject/' + s.si; backLabel = '과목으로'; }
+    if (s.mode === 'unit' || s.mode === 'resume' || s.mode === 'subject' || s.mode === 'concept') { backHref = '#/subject/' + s.si; backLabel = '과목으로'; }
     else if (s.mode === 'wrong' || s.mode === 'weak10') { backHref = '#/wrong'; backLabel = '오답노트로'; }
     // 망각곡선 복습 — 한 유형만 골라 끝냈는데 오늘 복습 대기가 남아 있으면 이어서 할 수 있게 안내
     var revRemain = s.mode === 'review' ? rvCountsTotal(reviewDueTypeCounts()) : 0;
@@ -5594,6 +5853,31 @@
           (wc > 0 ? '<button type="button" class="btn coral wide" data-act="go" data-href="#/study/wrong">오답 ' + wc + '문제 다시 풀기</button>' : '') +
           '<button type="button" class="btn navy wide" data-act="go" data-href="' + backHref + '">' + backLabel + '</button>' +
           '<button type="button" class="btn line wide" data-act="go" data-href="#/">홈으로</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  // 🎯 개념 단독 집중 출제 예외 방어 — 이 conceptId 에 매핑된 문항이 0개일 때 친절 안내 + 해당 소단원(없으면 과목) 전체 풀기
+  function viewConceptEmpty(s) {
+    var su = (s && s.si != null && S.meta.subjects[s.si]) ? S.meta.subjects[s.si] : null;
+    var subjName = su ? su.name : '이 과목';
+    var cname = (s && s.title && s.title !== '개념 집중') ? s.title : '요청한 개념';
+    var unitName = (s && s.unitName) ? s.unitName : '';
+    var canUnit = !!(su && s.ui != null && su.units && su.units[s.ui]);
+    var unitBtn = canUnit
+      ? '<button type="button" class="btn gold wide" id="conceptEmptyUnitBtn" data-act="go" data-href="#/study/unit/' + s.si + '/' + s.ui + '" aria-label="' + esc(unitName + ' 전체 풀기') + '">' + esc(unitName) + ' 전체 풀기 →</button>'
+      : '';
+    var subjBtn = '<button type="button" class="' + (canUnit ? 'btn line' : 'btn gold') + ' wide" id="conceptEmptySubjectBtn" data-act="go" data-href="#/study/subject/' + (s && s.si != null ? s.si : 0) + '" aria-label="' + esc(subjName + ' 전체 풀기') + '">' + esc(subjName) + ' 전체 풀기 →</button>';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: cname, sub: '개념 집중 출제' }) +
+      '<section class="card empty concept-empty" id="conceptEmpty">' +
+        '<div class="empty-ico">🦉</div>' +
+        '<b>이 개념에 연결된 문항을 찾지 못했어요</b>' +
+        '<p>「' + esc(cname) + '」 개념에 매핑된 문항이 아직 없어요.<br>' +
+          (canUnit ? '대신 <b>' + esc(unitName) + '</b> 소단원 전체를 풀어 보세요.' : esc(subjName) + ' 전체를 풀어 보세요.') + '</p>' +
+        '<div class="cta-row">' + unitBtn + subjBtn +
+          '<button type="button" class="btn line wide" data-act="go" data-href="#/subject/' + (s && s.si != null ? s.si : 0) + '">과목 상세로</button>' +
         '</div>' +
       '</section>' +
     '</div>';
@@ -5704,9 +5988,15 @@
     var examTxt = S.meta.name || '';
     var subjTxt = su ? su.name : (s.title || '');
     var subBits = [];
-    if (s.title && su) subBits.push(s.title);
-    if (su && su.round) subBits.push(su.round);
-    if (!su && s.sub) subBits.push(s.sub);
+    if (s.mode === 'concept') {
+      subBits.push((s.unitName ? s.unitName + ' › ' : '') + (s.title || '개념'));
+      subBits.push('집중 ' + s.total + '문제');
+      if (su && su.round) subBits.push(su.round);
+    } else {
+      if (s.title && su) subBits.push(s.title);
+      if (su && su.round) subBits.push(su.round);
+      if (!su && s.sub) subBits.push(s.sub);
+    }
     return '<header class="topbar shorts-top">' +
         '<button type="button" class="backbtn" data-act="back" aria-label="전단계로 돌아가기" title="전단계로"><span aria-hidden="true">←</span></button>' +
         '<div class="shorts-pills"><span class="sp-pill sp-exam">' + esc(examTxt) + '</span>' +
@@ -5785,6 +6075,7 @@
     if (s && s.mode === 'review' && s.total === 0) return s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
     if (s && (s.mode === 'wrong' || s.mode === 'weak10') && s.total === 0 && s.wrongEmpty) return viewWrongEmpty(s);
     if (s && s.typeEmpty) return viewTypeEmpty(s);
+    if (s && s.conceptEmpty) return viewConceptEmpty(s);
     if (s && s.essenceEmpty) return viewEssenceEmpty(s);
     if (!s || s.finished || !s.queue.length) {
       if (s && s.mode === 'trial') return s.trialItems && s.trialItems.length ? viewTrialFinish(s) : viewTrialEmpty();
@@ -5831,6 +6122,7 @@
       studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       masterMiniBadgeHTML(s, e, it) +
+      (s.mode === 'concept' ? '<div class="concept-focus-bar" id="conceptFocusBar"><span class="cfb-ico" aria-hidden="true">🎯</span><span class="cfb-txt">' + esc(conceptFocusLabel(s.unitName, s.title, s.total)) + '</span></div>' : '') +
       '<div class="study-body">' +
         (s.mode === 'review' ? rvFilterBarHTML('review', reviewDueTypeCounts(), reviewTypeSel()) + reviewMasterSummaryHTML() : '') +
         '<div class="study-hero">' +
@@ -7731,7 +8023,12 @@
       // 🩺 성취도 2단계 부족 진단 시트 — 1단계(차수/전체 과목별) ↔ 2단계(과목 쪽집게: 소단원 › 개념 TOP 5 · 소단원 TOP 5)
       inner = S.sheet.level === 'subject' ? achDiagSubjectSheetHTML(S.sheet.si, S.sheet.fromRound) : achDiagRoundSheetHTML(S.sheet.round);
     }
-    root.innerHTML = '<div class="overlay" data-act="close-sheet"><div class="sheet' + (k === 'achdiag' ? ' achdiag-sheet' : '') + '" role="dialog" aria-modal="true"' + (k === 'achdiag' ? ' aria-label="성취도 부족 진단"' : '') + '>' + inner + '</div></div>';
+    var adStageAttr = '';
+    if (k === 'achdiag') {
+      var adStageData = S.sheet.level === 'subject' ? achDiagSubjectData(S.sheet.si) : achDiagRoundData(S.sheet.round);
+      adStageAttr = ' data-stage="' + ((adStageData && adStageData.stage) || 'early') + '"';
+    }
+    root.innerHTML = '<div class="overlay" data-act="close-sheet"><div class="sheet' + (k === 'achdiag' ? ' achdiag-sheet' : '') + '" role="dialog" aria-modal="true"' + (k === 'achdiag' ? ' aria-label="학습 진단"' + adStageAttr : '') + '>' + inner + '</div></div>';
   }
 
   // ───────────────────────────────────────────────────── 토스트
@@ -8019,7 +8316,7 @@
         if (orderMode() === omNext) break;
         S.settings.orderMode = omNext;
         saveSettings();
-        if (S.route.name === 'study' && S.session && (S.session.mode === 'unit' || S.session.mode === 'resume' || S.session.mode === 'subject')) {
+        if (S.route.name === 'study' && S.session && (S.session.mode === 'unit' || S.session.mode === 'resume' || S.session.mode === 'subject' || S.session.mode === 'concept')) {
           stopAudio(); stopVoice(); resetExplainState();
           S.playingKind = null; S.voiceMsg = '';
           S.session = null;   // 다음 render → prepareStudy 가 새 orderMode 로 세션을 다시 만든다

@@ -4069,3 +4069,25 @@ body.app-theme-dark .screen.home .subj-card .subj-bar.subj-bar-diag:active { bac
 .achdiag-empty { margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.5; }
 .achdiag-note { margin-top: 12px; font-size: 10.5px; font-weight: 700; line-height: 1.55; color: var(--muted); word-break: keep-all; }
 body.app-theme-dark .achdiag-bar { background: var(--app-track, rgba(255, 255, 255, .18)); }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   🩺 쪽집게 코치 3단계 진행도 분기 · 🎯 conceptId 단독 집중 출제 (2026-12-27 사장님 확정 #36952)
+   · 초기(0~20% 미만): '아직 안 푼 핵심' 태그 · 단정 금지 · 진행 중(20~60% 미만): '약점 보강 필요' vs '아직 안 푼 핵심' 구분 · 후반(60% 이상): 쪽집게 코치
+   · 기존 테마 변수(var(--card)·var(--line)·var(--ink)·var(--gold) 등)만 재사용 — 딥 톤·라이트 3색 모두 고대비
+   ════════════════════════════════════════════════════════════════════════════ */
+.achdiag-chip.todo { border-style: dashed; border-color: var(--line-2); background: var(--app-surface-3, #EEF2F7); color: var(--ink-2); }
+.achdiag-ctagline { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+.achdiag-ctag { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line-2); background: var(--app-surface-3, #EEF2F7); color: var(--ink-2); }
+.achdiag-ctag.weak { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-ink); }
+.achdiag-ctag.todo { border-style: dashed; border-color: var(--line-2); background: var(--app-surface-3, #EEF2F7); color: var(--ink-2); }
+.achdiag-ctag.doing { border-color: rgba(31, 138, 112, .38); background: var(--emerald-soft, #E5F4EF); color: var(--app-em-ink, var(--emerald)); }
+.achdiag-crow.weak { border-color: var(--gold); }
+.achdiag-subhead { margin-top: 6px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); letter-spacing: -.01em; line-height: 1.4; word-break: keep-all; }
+/* 초기(학습 시작 전) 코치 박스 — 차분한 중립 톤(단정·경고 금지). 뱃지는 기존 노란 알약 + #101B36 고대비 그대로 */
+.achdiag-coach.stage-early { border-color: var(--line-2); background: var(--app-surface-3, #F6F8FB); }
+.achdiag-coach.stage-early .adc-txt { color: var(--ink); }
+/* 🎯 conceptId 단독 집중 출제 — 학습 화면 상단 라벨 ("소단원 › 개념명 · 집중 N문제") */
+.concept-focus-bar { display: flex; align-items: flex-start; gap: 6px; margin: 2px 2px 8px; padding: 8px 11px; border-radius: 12px; border: 1px solid rgba(217, 164, 65, .65); background: #FBF2DF; color: #8A6314; font-size: 12px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+.concept-focus-bar .cfb-ico { flex: 0 0 auto; font-size: 14px; line-height: 1.3; }
+.concept-focus-bar .cfb-txt { flex: 1 1 auto; min-width: 0; }
+.study-screen.theme-dark .concept-focus-bar { border-color: rgba(246, 196, 83, .55); background: rgba(246, 196, 83, .16); color: #FFE08A; }
