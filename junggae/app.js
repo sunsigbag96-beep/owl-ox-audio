@@ -172,6 +172,12 @@
       { id: 'emerald', label: '에메랄드', name: '에메랄드' },
       { id: 'light', label: '밝은 그린', name: '밝은 그린' },
     ];
+    // 3호 전기기사 — 부엉이 에듀 패밀리룩 '코발트 인디고' (기본) · 딥 사파이어 · 밝은 인디고
+    if (S.meta && S.meta.examId === 'jeongigisa') return [
+      { id: 'shorts', label: '코발트 인디고', name: '코발트 인디고' },
+      { id: 'royal', label: '딥 사파이어', name: '딥 사파이어' },
+      { id: 'light', label: '밝은 인디고', name: '밝은 인디고' },
+    ];
     return [
       { id: 'shorts', label: '딥 네이비', name: '딥 네이비' },
       { id: 'royal', label: '로열 블루', name: '로열 블루' },
@@ -247,7 +253,7 @@
         si: s.si, ui: s.ui, mode: s.mode, order: orderMode(),
         ids: s.queue.map(function (e) { return e.it.id; }), at: Date.now(),
       }));
-    } catch (e) {}
+    } catch (e) { noteStoreFail(); }
   }
   function loadOrderState() {
     var o = loadStore(LS.order, null);
@@ -472,11 +478,18 @@
   }
   function defaultTrial() { return { date: '', ids: [], done: false, score: 0 }; }
   function isMember() { return !!(S.auth && S.auth.mode === 'member'); }
+  // 저장 실패(용량 초과·사생활 보호 모드 등)를 조용히 삼키지 않고 한 번만 알린다 (2026-12-26 크로스체크 P1)
+  var storeFailWarned = false;
+  function noteStoreFail() {
+    if (storeFailWarned) return;
+    storeFailWarned = true;
+    try { toast('저장 공간이 부족해 학습 기록을 저장하지 못했어요. 브라우저 저장 공간을 비워 주세요.'); } catch (e) {}
+  }
   function saveAuth() {
-    try { localStorage.setItem(LS.auth, JSON.stringify(S.auth)); } catch (e) {}
+    try { localStorage.setItem(LS.auth, JSON.stringify(S.auth)); } catch (e) { noteStoreFail(); }
   }
   function saveFeedback() {
-    try { localStorage.setItem(LS.feedback, JSON.stringify(S.feedback)); } catch (e) {}
+    try { localStorage.setItem(LS.feedback, JSON.stringify(S.feedback)); } catch (e) { noteStoreFail(); }
   }
   function legalCfg() { return (S.meta && S.meta.legal) || {}; }
   function lv(v) { var t = String(v == null ? '' : v).trim(); return t || '출시 전 입력 예정'; }
@@ -491,19 +504,19 @@
     } catch (e) { return def; }
   }
   function saveProgress() {
-    try { localStorage.setItem(LS.progress, JSON.stringify(S.progress)); } catch (e) {}
+    try { localStorage.setItem(LS.progress, JSON.stringify(S.progress)); } catch (e) { noteStoreFail(); }
   }
   function saveSettings() {
-    try { localStorage.setItem(LS.settings, JSON.stringify(S.settings)); } catch (e) {}
+    try { localStorage.setItem(LS.settings, JSON.stringify(S.settings)); } catch (e) { noteStoreFail(); }
   }
   function saveQuestions() {
-    try { localStorage.setItem(LS.questions, JSON.stringify(S.questions)); } catch (e) {}
+    try { localStorage.setItem(LS.questions, JSON.stringify(S.questions)); } catch (e) { noteStoreFail(); }
   }
   function saveSrs() {
-    try { localStorage.setItem(LS.srs, JSON.stringify(S.srs)); } catch (e) {}
+    try { localStorage.setItem(LS.srs, JSON.stringify(S.srs)); } catch (e) { noteStoreFail(); }
   }
   function saveMastery() {
-    try { localStorage.setItem(LS.mastery, JSON.stringify(S.mastery)); } catch (e) {}
+    try { localStorage.setItem(LS.mastery, JSON.stringify(S.mastery)); } catch (e) { noteStoreFail(); }
   }
 
   // ───────────────────────────────────────────────────── 🎯 마스터 모드 (개념 단위 정복 · conceptId)
@@ -1259,7 +1272,7 @@
     try {
       if (!LS.essence || !S.essence.ready) return;
       localStorage.setItem(LS.essence, JSON.stringify({ sig: essenceSignature(), total: S.essence.total, bySubject: S.essence.bySubject }));
-    } catch (e) {}
+    } catch (e) { noteStoreFail(); }
   }
   function finalizeEssenceSummary() {
     var total = 0, covered = 0, unitsN = 0, minPer = null;
@@ -1362,16 +1375,26 @@
     '</section>';
   }
 
-  // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형] · [섞기] 균등 1줄 그리드 (전체 범위: 홈·과목 목록)
+  // '단답형' 모드 버튼 이름 — 실제 주관식(단답)이 하나도 없고 계산형만 있으면 '계산형'으로 표기한다
+  //   (실제 단답 0 · 계산 1,269 인 시험에서 '단답형 1,269' 라고 잘못 보이던 표기 수정 · 2026-12-26)
+  function shortModeLabel() {
+    var c = examCounts();
+    return ((Number(c.short) || 0) === 0 && (Number(c.calc) || 0) > 0) ? '계산형' : '단답형';
+  }
+  function shortModeToast() {
+    return shortModeLabel() === '계산형' ? '계산형 모드 — 계산형 단답만 골라요.' : '단답형 모드 — 계산형·주관식 단답만 골라요.';
+  }
+  // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형/계산형] · [섞기] 균등 1줄 그리드 (전체 범위: 홈·과목 목록)
   function homeModeHTML() {
     var c = examCounts();
     var nOx = Number(c.ox) || 0, nCalc = Number(c.calc) || 0, nShortOnly = Number(c.short) || 0;
     var nShort = nCalc + nShortOnly, nAll = nOx + nShort;
     if (!nAll) return '';
     var cur = examTypeMode();
+    var smLabel = shortModeLabel();
     var defs = [
       { k: 'ox', label: 'O/X·출퇴근', n: nOx, aria: 'O/X·출퇴근 모드 — O/X 문제만' },
-      { k: 'short', label: '단답형', n: nShort, aria: '단답형 모드 — 계산형·주관식 단답만' },
+      { k: 'short', label: smLabel, n: nShort, aria: smLabel + ' 모드 — ' + (smLabel === '계산형' ? '계산형 단답만' : '계산형·주관식 단답만') },
       { k: 'all', label: '섞기', n: nAll, aria: '섞기 모드 — 모든 유형 섞어서' },
     ].filter(function (b) { return b.k === 'all' || b.n > 0; });
     var btns = defs.map(function (b) {
@@ -1663,6 +1686,7 @@
   }
   function stopAudio() {
     initAudio();
+    A.token++; // 로딩 중이던 playSegment 예약을 무효화 — 정지·이동 뒤 뒤늦게 재생이 시작되던 문제 방지 (2026-12-26 크로스체크 P1)
     try { A.el.pause(); } catch (e) {}
     if (A.cur) finishAudio('stopped');
   }
@@ -1770,29 +1794,72 @@
   }
 
   var AGAIN_RE = /다시|한번만?더|또읽|문제다시|리플레이|못들었|뭐라고|잘안들렸/;
-  // 🎤 답 키워드 (2026-12-25 사용자: "오 한 번으로 잘 안 되고, 참·거짓이 한 번에 인식된다")
+  // 🎤 답 키워드 (2026-12-25 사용자: "오 한 번으로 잘 안 되고, 참·거짓이 한 번에 인식된다";
+  //   2026-12-26 사용자: 경상도 사투리 "으"도 참(O)으로 받고, "오"는 한 번에 넘어가게 — 숫자 5("오")와 헷갈리지 않게)
   //   · "참"/"거짓" = 최우선·단독 판정 (다른 키워드에 묻히지 않게 먼저 본다)
-  //   · O: 참 · 맞다/맞아/맞음/맞아요 · 그렇다 · 정답 · 동그라미 · 예/네 · 영 · 오 · o/O · ok
-  //   · X: 거짓 · 틀리다/틀려/틀림/틀려요 · 엑스/액스 · 아니/아냐/아니다 · 오답 · 크로스 · x/X
+  //   · X 단어를 긴 것부터 먼저 걷어낸 뒤 O를 본다 — "아니오"·"엑스오"·"틀렸어요" 속의 "오"가 O로 새지 않게
+  //   · O(단어 안에 들어 있어도 인식): 맞습니다/맞아요/맞다/맞아/맞음 · 타당합니다/타당해요/타당하다/타당함 · 정답 · 그렇다/그렇소 · 그래요/그래 · 동그라미 · o/O · ok
+  //   · X(단어 안에 들어 있어도 인식): 틀렸습니다/틀렸어요/틀렸어 · 틀립니다/틀리다/틀려요/틀려/틀림 · 아닙니다/아니에요/아니다/아니오/아니요/아뇨/아니/아냐 · 엑스오/엑스/액스 · 오답 · 크로스 · x/X
+  //   · 한 음절 감탄사 O: 오 · 응 · 어 · 으 · 예 · 네 · 영 · 타당 / X: 노 · 아뇨 — 공백·문장부호를 지운 뒤 '그 말만' 있을 때만(정확 일치).
+  //     "오 분"(숫자 5)·"어떻게"·"영어"·"노동"처럼 다른 말 속에 우연히 들어간 음절·단어는 O/X로 받지 않는다.
+  //     "오오"·"으으"처럼 같은 감탄사를 되풀이한 것도 인정한다.
+  var VOICE_XW = ['틀렸습니다', '틀렸어요', '틀렸어', '틀립니다', '틀리다', '틀려요', '틀려', '틀림',
+                  '아닙니다', '아니에요', '아니다', '아니오', '아니요', '아뇨', '아니', '아냐',
+                  '엑스오', '엑스', '액스', '오답', '크로스'];
+  var VOICE_OW = ['타당합니다', '타당해요', '타당하다', '타당함',
+                  '맞습니다', '맞아요', '맞다', '맞아', '맞음', '그렇다', '그렇소', '그래요', '그래', '정답', '동그라미'];
+  var VOICE_OEX = ['오', '응', '어', '으', '예', '네', '영', '타당'];
+  var VOICE_XEX = ['노', '아뇨'];
   function parseVoice(raw) {
     var said = String(raw == null ? '' : raw).trim();
-    var c = said.replace(/\s+/g, '');
+    // 공백·문장부호를 지우고 소문자로 — "오."·"O"·"오, 오"도 같은 말로 본다
+    var c = said.replace(/[\s.,!?~…·'"“”‘’`^_/\\():;]+/g, '').toLowerCase();
     if (!c) return { cmd: '?', action: 'unknown' };
     if (AGAIN_RE.test(c)) return { cmd: 'again', action: 'repeat', heard: said };
     var strongO = c.indexOf('참') >= 0, strongX = c.indexOf('거짓') >= 0;
     if (strongO && !strongX) return { cmd: 'O', action: 'answer', heard: said };
     if (strongX && !strongO) return { cmd: 'X', action: 'answer', heard: said };
     var t = c, x = false, o = false;
-    var XW = ['틀립니다', '틀리다', '틀려요', '틀려', '틀림', '엑스', '액스', '아니요', '아니오', '아닙니다', '아니다', '아니', '아냐', '오답', '크로스'];
-    for (var i = 0; i < XW.length; i++) if (t.indexOf(XW[i]) >= 0) { x = true; t = t.split(XW[i]).join(' '); }
+    for (var i = 0; i < VOICE_XW.length; i++) if (t.indexOf(VOICE_XW[i]) >= 0) { x = true; t = t.split(VOICE_XW[i]).join(' '); }
     if (/(^|[^a-z])x([^a-z]|$)/i.test(t)) x = true;
-    var OW = ['맞습니다', '맞아요', '맞다', '맞아', '맞음', '그렇다', '그렇소', '그래요', '그래', '정답', '동그라미', '예', '네', '영', '오'];
-    for (var j = 0; j < OW.length; j++) if (t.indexOf(OW[j]) >= 0) { o = true; break; }
+    for (var j = 0; j < VOICE_OW.length; j++) if (t.indexOf(VOICE_OW[j]) >= 0) { o = true; break; }
     if (/(^|[^a-z])o([^a-z]|$)/i.test(t)) o = true;
     if (/(^|[^a-z])ok([^a-z]|$)/i.test(t)) o = true;
+    // 한 음절 감탄사는 정확 일치만 — 같은 말을 되풀이한 형태("오오", "으으")도 인정
+    for (var k = 0; k < VOICE_OEX.length; k++) {
+      var oe = VOICE_OEX[k];
+      if (c === oe || new RegExp('^(?:' + oe + '){2,8}$').test(c)) { o = true; break; }
+    }
+    // 숫자 5는 "오"를 STT가 숫자로 적은 것 — 단독(또는 "55"처럼 되풀이)일 때만 O.
+    // "5분"·"5개"·"50"처럼 다른 말에 붙어 있으면 받지 않는다.
+    if (/^5{1,8}$/.test(c)) o = true;
+    for (var m = 0; m < VOICE_XEX.length; m++) {
+      var xe = VOICE_XEX[m];
+      if (c === xe || new RegExp('^(?:' + xe + '){2,8}$').test(c)) { x = true; break; }
+    }
     if (x && !o) return { cmd: 'X', action: 'answer', heard: said };
     if (o && !x) return { cmd: 'O', action: 'answer', heard: said };
     return { cmd: '?', action: 'unknown', heard: said };
+  }
+
+  // maxAlternatives(5) 후보 중 가장 먼저 나오는 확정 답(O/X/다시)을 채택 — 1순위가 애매('?')여도 2순위 이하에서 살린다
+  function pickVoiceAlt(ev) {
+    var alts = [];
+    try {
+      var r = ev.results[0];
+      for (var i = 0; i < r.length; i++) {
+        var t = String(r[i].transcript || '').trim();
+        if (t) alts.push(t);
+      }
+    } catch (e) {}
+    if (!alts.length) alts = [''];
+    var first = { said: alts[0], p: parseVoice(alts[0]), alts: alts };
+    if (first.p.cmd === 'O' || first.p.cmd === 'X' || first.p.cmd === 'again') return first;
+    for (var k = 1; k < alts.length; k++) {
+      var p = parseVoice(alts[k]);
+      if (p.cmd === 'O' || p.cmd === 'X' || p.cmd === 'again') return { said: alts[k], p: p, alts: alts };
+    }
+    return first;
   }
 
   function startStudyVoice(opts) {
@@ -1836,7 +1903,7 @@
     try { rec = new SR(); } catch (e) { rec = null; }
     if (!rec) { S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); return; }
     V.recog = rec; V.active = true;
-    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true; rec.maxAlternatives = 5;
     var failed = false, gotResult = false;
     S.voiceMsg = '🎤 듣는 중… “참” 또는 “거짓”이라고 말해 주세요.';
     if (gesture) toast('🎤 음성으로 답하기를 시작했어요 — “참” 또는 “거짓”이라고 말해 주세요.');
@@ -1848,9 +1915,8 @@
     rec.onresult = function (ev) {
       if (V.recog !== rec) return;
       gotResult = true;
-      var said = '';
-      try { said = ev.results[0][0].transcript || ''; } catch (e) {}
-      var p = parseVoice(said);
+      var pick = pickVoiceAlt(ev);
+      var said = pick.said, p = pick.p;
       abortRecog();
       if (p.cmd === 'again') {
         S.voiceMsg = '“' + said + '” — 문제를 다시 읽어 드려요.';
@@ -1946,15 +2012,14 @@
     try { rec = new SR(); } catch (e) { rec = null; }
     if (!rec) return;
     V.recog = rec; V.active = true;
-    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true; rec.maxAlternatives = 5;
     var failed = false, gotResult = false;
     rec.onstart = function () { if (V.recog === rec) { V.armed = true; V.gestureNeeded = false; } };
     rec.onresult = function (ev) {
       if (V.recog !== rec) return;
       gotResult = true;
-      var said = '';
-      try { said = ev.results[0][0].transcript || ''; } catch (e) {}
-      var p = parseVoice(said);
+      var pick = pickVoiceAlt(ev);
+      var said = pick.said, p = pick.p;
       abortRecog();
       if (!S.listen || S.listen !== L) return;
       if (p.cmd === 'O' || p.cmd === 'X') { V.retryCount = 0; listenAnswer(p.cmd); }
@@ -2389,7 +2454,7 @@
     return !!(t.done && t.ids && t.ids.length);
   }
   function saveTrial() {
-    try { localStorage.setItem(LS.trial, JSON.stringify(S.trial)); } catch (e) {}
+    try { localStorage.setItem(LS.trial, JSON.stringify(S.trial)); } catch (e) { noteStoreFail(); }
   }
   function finalizeTrialDone(s) {
     S.trial = { date: todayKST(), ids: (s.trialIds || []).slice(), done: true, score: s.stats.correct };
@@ -3253,6 +3318,19 @@
     var yr = (meta.exam && meta.exam.year) || '';
     var trust = '핵심 기출문제 기반' + (yr ? ' · ' + yr + '년 시험 대비' : '');
     var freeN = paywallLimit();
+    // 대문 특징 문구는 실제 탑재 상태에 맞춘다 — 녹음 음성(withAudio)이 0이면 '음성 준비 중', 이웃 개념 판(nb)이 비면 이웃 비교 문구를 쓰지 않는다 (2026-12-26 뮤즈 P0-6)
+    var audioReady = Number(meta.withAudio) > 0;
+    var nbReady = !!(S.neighbors && S.neighbors.groups && S.neighbors.groups.length);
+    var wcVoiceChip = audioReady ? '여성·남성 음성' : '아나운서 음성 준비 중';
+    var wcVoiceCard = audioReady
+      ? '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>100% 아나운서 사람 목소리</b><span>' + esc(fem.name + ' · ' + mal.name) + ' — 기계음 대신 사람 아나운서 녹음</span></div></div>'
+      : '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>아나운서 음성 준비 중</b><span>기계음 대신 사람 아나운서 녹음을 준비하고 있어요 — 지금은 문제와 해설을 화면으로 읽어요</span></div></div>';
+    var wcConceptCard = nbReady
+      ? '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🧩</div><div class="wc-cardbody"><b>입체 해설 &amp; 이웃 개념 한눈에 비교</b><span>왜 맞는지 3단 해설 · 헷갈리는 이웃 개념을 나란히 비교</span></div></div>'
+      : '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🧩</div><div class="wc-cardbody"><b>입체 해설 3단</b><span>왜 맞는지 3단 해설 — 핵심 개념과 변형 예시, 함정까지</span></div></div>';
+    var wcHandsCard = audioReady
+      ? '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎧</div><div class="wc-cardbody"><b>출퇴근·잠들기 전 핸즈프리</b><span>음성 답하기 + O/X 버튼 — 손대지 않고 듣고 답해요</span></div></div>'
+      : '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎧</div><div class="wc-cardbody"><b>출퇴근 길 반복 학습</b><span>O/X 버튼과 음성 답하기 — 음성 해설이 준비되면 손대지 않고 이어 들을 수 있어요</span></div></div>';
     return '<div class="screen narrow welcome" id="welcomeScreen">' +
       '<section class="wc-hero">' + heroDecoHTML() +
         '<div class="wc-hero-in">' +
@@ -3266,7 +3344,7 @@
           '</div>' +
           '<p class="wc-copy"><span class="wc-copy-a">듣기만 하면 졸립니다.</span><br><b class="wc-copy-b">듣고, 답해야 넘어가는 기출 학습.</b></p>' +
           '<ul class="wc-chips" id="welcomeChips" aria-label="한눈에 보는 핵심 기능">' +
-            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">🎧</span>여성·남성 음성</li>' +
+            '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">🎧</span>' + wcVoiceChip + '</li>' +
             '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">🎤</span>음성답하기</li>' +
             '<li class="wc-chip"><span class="wc-chip-ico wc-dots" aria-hidden="true"><i>●</i>○○</span>3회 패스</li>' +
             '<li class="wc-chip"><span class="wc-chip-ico" aria-hidden="true">💾</span>진도 자동 저장</li>' +
@@ -3281,9 +3359,9 @@
         '<button type="button" class="wc-skip" id="welcomeSkip" data-act="welcome-go" data-v="home">둘러보기 (홈으로)</button>' +
       '</section>' +
       '<section class="wc-cards" id="welcomeCards" aria-label="앱 핵심 특징">' +
-        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>100% 아나운서 사람 목소리</b><span>' + esc(fem.name + ' · ' + mal.name) + ' — 기계음 대신 사람 아나운서 녹음</span></div></div>' +
-        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🧩</div><div class="wc-cardbody"><b>입체 해설 &amp; 이웃 개념 한눈에 비교</b><span>왜 맞는지 3단 해설 · 헷갈리는 이웃 개념을 나란히 비교</span></div></div>' +
-        '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎧</div><div class="wc-cardbody"><b>출퇴근·잠들기 전 핸즈프리</b><span>음성 답하기 + O/X 버튼 — 손대지 않고 듣고 답해요</span></div></div>' +
+        wcVoiceCard +
+        wcConceptCard +
+        wcHandsCard +
       '</section>' +
       '<div class="wc-trust" id="welcomeTrust"><span class="wc-trust-ico" aria-hidden="true">🛡️</span>' + esc(trust) + '</div>' +
     '</div>';
@@ -5374,7 +5452,7 @@
         '<li>만 14세 미만 아동은 유료 이용권을 구매할 수 없으며, 미성년자가 결제하는 경우 법정대리인의 동의가 필요합니다.</li></ul>' +
       '<h3>제5조 (서비스의 내용)</h3><ul>' +
         '<li>문제은행: 핵심 기출문제를 OX·계산·단답 형식으로 재구성한 문항</li>' +
-        '<li>아나운서 음성 해설: 여성·남성 아나운서 목소리로 문제와 해설을 읽어 주는 기능</li>' +
+        '<li>아나운서 음성 해설: 여성·남성 아나운서 목소리로 문제와 해설을 읽어 주는 기능' + (Number(S.meta && S.meta.withAudio) > 0 ? '' : ' (아직 준비 중이며, 녹음이 끝난 문항부터 제공)') + '</li>' +
         '<li>3단 해설, 계산·단답 문제 풀이, 오답노트와 오답 집중 다시 풀기</li>' +
         '<li>학습 진도 관리, 매일 무료 맛보기 5문제, 음성 답하기(선택·지원 기기), 화면 켜짐 유지(지원 기기)</li></ul>' +
       '<h3>제6조 (결제)</h3><ul>' +
@@ -5395,7 +5473,7 @@
         '<li>서비스의 영구 종료 시에는 최소 30일 전에 안내하고, 이용 중인 유료 이용권에 대해서는 잔여 기간에 비례하여 환불합니다.</li></ul>' +
       '<h3>제10조 (지적재산권 및 콘텐츠 출처)</h3><ul>' +
         '<li>서비스와 콘텐츠에 관한 저작권·상표권 등 일체의 지식재산권은 운영자 또는 정당한 권리자에게 귀속됩니다. 개인적인 학습 목적의 이용은 허용됩니다.</li>' +
-        '<li>기출문제는 공개 기출을 참고해 OX·계산·단답 형식으로 재구성했으며, 문항별로 출처와 기준을 표시합니다. 공공저작물(공공누리 제1유형 등)을 사용한 부분은 그 출처와 이용 조건을 표시합니다.</li>' +
+        '<li>기출문제는 공개 기출과 공개 복원자료를 참고해 OX·계산·단답 형식으로 재구성했으며, 문항별로 출처와 기준, 라이선스 확인 상태를 표시합니다. 공공저작물을 사용한 부분은 해당 이용 조건에 따라 출처를 표시합니다.</li>' +
         '<li>권리 침해가 있다고 판단되는 경우 고객센터 이메일로 연락해 주시면 확인 후 지체 없이 조치합니다.</li></ul>' +
       '<h3>제11조 (정확성·면책)</h3><ul>' +
         '<li>서비스는 시험 학습을 돕기 위한 보조 자료이며, 합격을 보장하지 않습니다.</li>' +
@@ -5428,7 +5506,7 @@
         '<li><b>앱 평가·질문 기록</b> — 이용자가 남긴 별점·카테고리·한 줄 의견과 질문은 이 기기에만 저장됩니다.</li></ul>' +
       '<h3>2. 개인정보의 처리 목적</h3><ul>' +
         '<li>학습 진도·오답노트 저장 및 학습 이어하기</li>' +
-        '<li>아나운서 음성 해설·음성 답하기·맛보기 체험 등 앱 기능 제공</li>' +
+        '<li>아나운서 음성 해설(음성이 준비된 문항)·음성 답하기·맛보기 체험 등 앱 기능 제공</li>' +
         '<li>유료 이용권의 구매 확인 및 이용 기간 관리</li>' +
         '<li>서비스 오류·의견 접수 대응 및 품질 개선</li>' +
         '<li>법령상 의무 이행</li></ul>' +
@@ -5456,7 +5534,7 @@
       '<h3>9. 쿠키·자동 수집 장치</h3><p>앱은 광고·분석 목적의 쿠키나 추적 SDK를 사용하지 않습니다. 앱 동작을 위해 기기 저장소(localStorage)에 학습 기록·설정만 저장합니다.</p>' +
       '<h3>10. 콘텐츠 출처 및 지식재산권 안내</h3><ul>' +
         '<li>앱의 문제·해설·음성·화면 디자인은 운영자 또는 정당한 권리자의 저작물이며, 무단 복제·배포·판매를 금합니다.</li>' +
-        '<li>기출문제는 ' + esc(L.org) + '에 공개된 기출문제를 보기별로 대조해 OX·계산·단답으로 재구성하고, 문항마다 출처와 기준을 표시했습니다. 공공저작물(공공누리 제1유형 등)을 사용한 부분은 그 출처와 이용 조건을 표시합니다.</li>' +
+        '<li>기출문제는 ' + esc(L.org) + '에 공개된 기출문제와 공개 복원자료를 참고해 OX·계산·단답으로 재구성하고, 문항마다 출처와 기준, 라이선스 확인 상태를 표시했습니다. 공공저작물을 사용한 부분은 해당 이용 조건에 따라 출처를 표시합니다.</li>' +
         '<li>해설은 자체 문장으로 새로 작성했습니다. 기출문제의 정답·해설에 오류가 있다고 판단되면 고객센터 이메일로 알려 주시기 바랍니다.</li></ul>' +
       '<h3>11. 개인정보처리방침의 변경</h3><p>이 방침을 변경하는 경우 시행일 7일 전부터 앱 내 공지 및 이 페이지에 게시합니다. 이용자 권리에 중대한 변경(수집 항목·제3자 제공·보관 기간 등)이 있는 경우 30일 전에 알립니다.</p>' +
       '<h3>12. 문의처 및 권리 구제</h3>' + legalContactHtml(L) +
@@ -5501,9 +5579,9 @@
       '<h3>콘텐츠 출처 · 이용 조건</h3>' +
       '<div class="source-box" id="sourceNotice">' + esc(L.notice) + '</div>' +
       '<ul>' +
-        '<li><b>공공누리 제1유형 (출처표시)</b> — 공공저작물을 사용한 부분은 출처와 이용 조건을 표시합니다.</li>' +
+        '<li><b>출처·이용 조건</b> — 공공저작물을 사용한 부분은 해당 이용 조건에 따라 출처를 표시하며, 문항별 라이선스 확인 상태를 데이터에 표시합니다.</li>' +
         '<li><b>기출 출처</b> — ' + esc(L.org) + ' 공개 기출을 참고해 재구성하고, 문항별 출처(회차·조문·교재)를 표시합니다.</li>' +
-        '<li><b>해설·음성</b> — 해설은 자체 문장으로 새로 작성했고, 아나운서 음성은 운영자가 제작했습니다.</li>' +
+        '<li><b>해설·음성</b> — 해설은 자체 문장으로 새로 작성했습니다. ' + (Number(S.meta && S.meta.withAudio) > 0 ? '아나운서 음성은 운영자가 제작했습니다.' : '아나운서 음성은 아직 준비 중이며, 녹음이 끝난 문항부터 순차 제공합니다.') + '</li>' +
         '<li><b>면책</b> — 이 앱은 ' + esc(L.org) + ' 등 공식 기관과 제휴하거나 보증을 받은 앱이 아닌 독자 학습 서비스입니다.</li></ul>' +
       '<h3>콘텐츠 보호 안내</h3>' +
       '<p>앱의 문제·해설·음성은 저작권법의 보호를 받습니다. 화면의 복사·우클릭·드래그를 기본 차단하고 있으며, 무단 복제·배포·판매는 금지됩니다. 브라우저 차단은 일반 사용자 보호 수준이며, 화면 캡처·개발자 도구까지 완전히 막는 기술적 조치는 출시 시 네이티브 보안으로 보완합니다.</p>' +
@@ -6277,7 +6355,7 @@
         saveSettings();
         if (S.route.name === 'study') S.session = null;
         toast(pm === 'ox' ? 'O/X·출퇴근 모드 — O/X 문제만 골라요. 귀로 듣고 O/X로 답해요.'
-          : pm === 'short' ? '단답형 모드 — 계산형·주관식 단답만 골라요.'
+          : pm === 'short' ? shortModeToast()
           : '섞기 모드 — 모든 유형을 섞어 풀어요.');
         render();
         break;

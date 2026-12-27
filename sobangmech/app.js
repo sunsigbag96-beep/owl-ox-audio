@@ -1873,6 +1873,9 @@
       var oe = VOICE_OEX[k];
       if (c === oe || new RegExp('^(?:' + oe + '){2,8}$').test(c)) { o = true; break; }
     }
+    // 숫자 5는 "오"를 STT가 숫자로 적은 것 — 단독(또는 "55"처럼 되풀이)일 때만 O.
+    // "5분"·"5개"·"50"처럼 다른 말에 붙어 있으면 받지 않는다.
+    if (/^5{1,8}$/.test(c)) o = true;
     for (var m = 0; m < VOICE_XEX.length; m++) {
       var xe = VOICE_XEX[m];
       if (c === xe || new RegExp('^(?:' + xe + '){2,8}$').test(c)) { x = true; break; }
@@ -1880,6 +1883,26 @@
     if (x && !o) return { cmd: 'X', action: 'answer', heard: said };
     if (o && !x) return { cmd: 'O', action: 'answer', heard: said };
     return { cmd: '?', action: 'unknown', heard: said };
+  }
+
+  // maxAlternatives(5) 후보 중 가장 먼저 나오는 확정 답(O/X/다시)을 채택 — 1순위가 애매('?')여도 2순위 이하에서 살린다
+  function pickVoiceAlt(ev) {
+    var alts = [];
+    try {
+      var r = ev.results[0];
+      for (var i = 0; i < r.length; i++) {
+        var t = String(r[i].transcript || '').trim();
+        if (t) alts.push(t);
+      }
+    } catch (e) {}
+    if (!alts.length) alts = [''];
+    var first = { said: alts[0], p: parseVoice(alts[0]), alts: alts };
+    if (first.p.cmd === 'O' || first.p.cmd === 'X' || first.p.cmd === 'again') return first;
+    for (var k = 1; k < alts.length; k++) {
+      var p = parseVoice(alts[k]);
+      if (p.cmd === 'O' || p.cmd === 'X' || p.cmd === 'again') return { said: alts[k], p: p, alts: alts };
+    }
+    return first;
   }
 
   function startStudyVoice(opts) {
@@ -1923,7 +1946,7 @@
     try { rec = new SR(); } catch (e) { rec = null; }
     if (!rec) { S.voiceMsg = '음성 인식을 시작하지 못했어요 — O/X 버튼으로 답해 주세요.'; render(); return; }
     V.recog = rec; V.active = true;
-    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true; rec.maxAlternatives = 5;
     var failed = false, gotResult = false;
     S.voiceMsg = '🎤 듣는 중… “참” 또는 “거짓”이라고 말해 주세요.';
     if (gesture) toast('🎤 음성으로 답하기를 시작했어요 — “참” 또는 “거짓”이라고 말해 주세요.');
@@ -1935,9 +1958,8 @@
     rec.onresult = function (ev) {
       if (V.recog !== rec) return;
       gotResult = true;
-      var said = '';
-      try { said = ev.results[0][0].transcript || ''; } catch (e) {}
-      var p = parseVoice(said);
+      var pick = pickVoiceAlt(ev);
+      var said = pick.said, p = pick.p;
       abortRecog();
       if (p.cmd === 'again') {
         S.voiceMsg = '“' + said + '” — 문제를 다시 읽어 드려요.';
@@ -2033,15 +2055,14 @@
     try { rec = new SR(); } catch (e) { rec = null; }
     if (!rec) return;
     V.recog = rec; V.active = true;
-    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true; rec.maxAlternatives = 5;
     var failed = false, gotResult = false;
     rec.onstart = function () { if (V.recog === rec) { V.armed = true; V.gestureNeeded = false; } };
     rec.onresult = function (ev) {
       if (V.recog !== rec) return;
       gotResult = true;
-      var said = '';
-      try { said = ev.results[0][0].transcript || ''; } catch (e) {}
-      var p = parseVoice(said);
+      var pick = pickVoiceAlt(ev);
+      var said = pick.said, p = pick.p;
       abortRecog();
       if (!S.listen || S.listen !== L) return;
       if (p.cmd === 'O' || p.cmd === 'X') { V.retryCount = 0; listenAnswer(p.cmd); }
