@@ -1,0 +1,73 @@
+{
+ "examId": "sobangelec",
+ "order": 6,
+ "name": "소방설비기사(전기)",
+ "builtAt": "2026-12-27T10:02:17+09:00",
+ "buildHash": "e3680fda",
+ "cacheName": "owl-frame-sobangelec-e3680fda",
+ "total": 4329,
+ "counts": {
+  "ox": 3713,
+  "calc": 616,
+  "short": 0
+ },
+ "withAudio": 4329,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "소방원론",
+   "round": "필기",
+   "total": 912,
+   "withAudio": 912,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 1,
+   "name": "소방전기일반",
+   "round": "필기",
+   "total": 1815,
+   "withAudio": 1815,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 2,
+   "name": "소방관계법규",
+   "round": "필기",
+   "total": 897,
+   "withAudio": 897,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "소방전기시설의 구조 및 원리",
+   "round": "필기",
+   "total": 705,
+   "withAudio": 705,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 15
+  }
+ ],
+ "units": 32,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/sobangelec/main/s0.json": "33fa26f63482a3b833dc86bbfe8cd37e042512f57149d78891244fcc40813901",
+  "exams/sobangelec/main/s1.json": "31b21fe1f6561b4fbb91ac93b38668323f866bb9508a2ba99fdf4342701557a7",
+  "exams/sobangelec/main/s2.json": "f696ee6537ecfe51309e9cce9c18084627e3cb76e3da336dc921381a7a4c8bb6",
+  "exams/sobangelec/main/s3.json": "de8e77819ffe8ca710c7b07f562f529457ad426f284a045c99fb08153188f0f7",
+  "audio_index": "21f0d0eaa7898735615d12c71c36346947efa73bde4ed6721bc9b1ff205f1779",
+  "catalog": "0138cca096faf5891fed02060513fd2f14918588c7a0695e2a91f9068bf8b969"
+ },
+ "iconMode": "generated",
+ "files": 18,
+ "distBytes": 14274416,
+ "distMB": 13.61
+}
