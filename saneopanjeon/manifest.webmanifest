@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 산업안전기사 기출 OX 문제집",
+  "short_name": "산업안전기사OX",
+  "description": "출퇴근·자투리 시간에 누르고 답하며 익히는 산업안전기사 필기 5과목 O/X·계산. 3단 해설·오답노트·마스터 모드.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#23260f",
+  "theme_color": "#464A21",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
