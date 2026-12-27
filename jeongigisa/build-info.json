@@ -2,7 +2,7 @@
  "examId": "jeongigisa",
  "order": 3,
  "name": "전기기사",
- "builtAt": "2026-12-27T17:32:57+09:00",
+ "builtAt": "2026-12-27T18:58:08+09:00",
  "buildHash": "c882e3f9",
  "cacheName": "owl-frame-jeongigisa-c882e3f9",
  "total": 4594,
@@ -74,11 +74,11 @@
   "exams/jeongigisa/main/s2.json": "589c6470198d0718a28b40df7de67f5a347e41402d2b630ff544b4a06032e9a2",
   "exams/jeongigisa/main/s3.json": "4304c118b6cf94bdf6b1824500dc353a186167b2036217ed2abba7cc35865447",
   "exams/jeongigisa/main/s4.json": "5a07dd0adb008a312d4069662250d2c986cf8100b368ee6401c1917e1ae10d08",
-  "audio_index": "7e16de03b50de8b1105070d8866e468f5f2d2cee6fb659074a785defd7b20837",
+  "audio_index": "e974961d6394d774b242ef3f65e5a4dc604917dd5eed8aa403f5d2265d60ef10",
   "catalog": "71545b31e89fc76a987466909fb06b4669b74b479a5b06bbb36ac1966e76ece1"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 14525871,
+ "distBytes": 14525924,
  "distMB": 13.85
 }
