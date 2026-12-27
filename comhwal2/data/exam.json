@@ -1,0 +1,401 @@
+{
+ "schemaVersion": 1,
+ "examId": "comhwal2",
+ "order": 12,
+ "name": "컴퓨터활용능력 2급",
+ "nameLong": "컴퓨터활용능력 2급(대한상공회의소)",
+ "shortName": "컴활2급OX",
+ "appTitle": "부엉이 컴퓨터활용능력 2급 기출 OX 문제집",
+ "appName": "부엉이 컴퓨터활용능력 2급 기출 OX 문제집",
+ "description": "필기 2과목(컴퓨터 일반·스프레드시트 일반)을 300문항 O/X로 익히는 컴퓨터활용능력 2급 문제집. Windows 10·Excel 2021 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "brand": {
+  "sub": "필기 2과목 40문항 · 40분",
+  "mascotVariant": {
+   "id": "cyan-navy",
+   "label": "딥 사이언 네이비 컴활 부엉이",
+   "concept": "컴퓨터·스프레드시트 · 딥 사이언 네이비",
+   "prop": "monitor",
+   "deco": "grid"
+  }
+ },
+ "theme": {
+  "themeColor": "#0C3D59",
+  "backgroundColor": "#041B29",
+  "primary": "#0C3D59",
+  "primary2": "#15557A",
+  "primary3": "#1B6A92",
+  "primarySoft": "#d9e8f0",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(90,190,230,.30)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(12,61,89,.12)",
+  "series": {
+   "badge": "12호 · 컴활 2급",
+   "concept": "컴퓨터·스프레드시트 · 딥 사이언 네이비",
+   "deco": "grid",
+   "decoLabel": "사이언 스프레드시트 그리드 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "문항 기준 대한상공회의소 2024~2026년 컴퓨터활용능력 출제기준(Windows 10 / Excel 2021) · 2027-01-01부터 2027~2029년 출제기준 적용",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "대한상공회의소 자격평가사업단 상시검정 안내 확인(2026-12-28) — 컴퓨터활용능력 2급 필기는 정기 회차 없이 전국 상공회의소에서 상시 시행 · 2027년 접수 시작 1월 4일(월) · 첫 시험 1월 8일(금)(지역 상의별 상이)",
+  "caution": "컴활 2급 필기는 정해진 정기 회차 없이 시험장(전국 46개 상공회의소)별 상시검정으로 시행해요. 원서접수는 시험장 개설일부터 시험일 4일 전까지이고, 시험장마다 여는 날짜가 달라요. 정확한 시험일·잔여 좌석은 대한상공회의소 자격평가사업단(license.korcham.net) 접수 화면에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "상시 접수(시험일 4일 전 마감)",
+    "extraLabel": "—",
+    "announceDate": null,
+    "announceLabel": "시험 다음 날 10시",
+    "announceTitle": "합격발표",
+    "status": "always",
+    "alwaysDay": "상시 검정",
+    "alwaysDate": "2027.1.4 접수 시작 · 1.8 첫 시험(상의별 상이)"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "대한상공회의소 자격평가사업단 컴퓨터활용능력 종목소개·FAQ 확인(2026-12-28) — 필기: 매 과목 100점 만점에 과목당 40점 이상이고 평균 60점 이상 · 2급 필기 2과목 객관식 40문항 · 40분",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "매 과목 100점 만점 · 과목당 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "2급 필기시험은 컴퓨터 일반·스프레드시트 일반 2과목 객관식 40문항 · 40분(과목당 20문항)이에요. 합격은 매 과목 40점 이상이면서 평균 60점 이상이어야 해요. 실기(스프레드시트 실무)는 컴퓨터 작업형 40분 · 100점 만점에 70점 이상이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "comhwal2"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·Windows/Excel 기능 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 컴퓨터활용능력 2급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "컴퓨터활용능력 2급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "대한상공회의소 자격평가사업단",
+  "sourceShort": "컴활 2급 필기 출제기준(대한상공회의소) 기반 자체 창작 변형 300문항",
+  "sourceNotice": "이 앱의 문항은 대한상공회의소 컴퓨터활용능력 2급 필기 출제기준(2024~2026)과 Windows 10·Excel 2021 환경을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 대한상공회의소 자격평가사업단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "컴퓨터 일반",
+   "round": "필기",
+   "total": 150,
+   "counts": {
+    "ox": 150,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 150,
+   "audioCounts": {
+    "ox": 150,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 150,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "운영체제 개요 및 파일 시스템",
+     "total": 38,
+     "counts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 38,
+     "audioCounts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 38,
+     "oxWithAudio": 38,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "중앙처리장치·기억장치·주변장치",
+     "total": 36,
+     "counts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 36,
+     "audioCounts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 36,
+     "oxWithAudio": 36,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "언어·유형·진법·미디어 형식",
+     "total": 38,
+     "counts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 38,
+     "audioCounts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 38,
+     "oxWithAudio": 38,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "통신 장비·프로토콜·보안 위협",
+     "total": 38,
+     "counts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 38,
+     "audioCounts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 38,
+     "oxWithAudio": 38,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "스프레드시트 일반",
+   "round": "필기",
+   "total": 150,
+   "counts": {
+    "ox": 150,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 150,
+   "audioCounts": {
+    "ox": 150,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 150,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "통합문서·데이터 입력·셀 참조",
+     "total": 39,
+     "counts": {
+      "ox": 39,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 39,
+     "audioCounts": {
+      "ox": 39,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 39,
+     "oxWithAudio": 39,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "분류별 필수 함수 및 오류값",
+     "total": 48,
+     "counts": {
+      "ox": 48,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 48,
+     "audioCounts": {
+      "ox": 48,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 48,
+     "oxWithAudio": 48,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "정렬·필터·부분합·피벗·가상분석",
+     "total": 35,
+     "counts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 35,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 35,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "시각화·출력·자동화 기초",
+     "total": 28,
+     "counts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 28,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

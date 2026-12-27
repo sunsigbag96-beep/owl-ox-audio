@@ -1,0 +1,40 @@
+{
+ "examId": "hangeom_adv",
+ "order": 15,
+ "name": "한국사능력검정(심화)",
+ "builtAt": "2026-12-28T04:03:06+09:00",
+ "buildHash": "a4587862",
+ "cacheName": "owl-frame-hangeom_adv-a4587862",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "한국사(심화)",
+   "round": "심화",
+   "total": 300,
+   "withAudio": 300,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/hangeom_adv/main/s0.json": "4c49691ec64a64d2ec4154bef82d681c3f172f3f62c0292ff6c983bc14ec7193",
+  "audio_index": "2a615ba19077401c6ad788692081ee1c69829a9e030c192c632bf16b657fef3d",
+  "catalog": "820abccbb0857b8215f8b75b9557ca84604074098b3244f239abf93bebbcc35a"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 2320567,
+ "distMB": 2.21
+}

@@ -1,0 +1,51 @@
+{
+ "examId": "comhwal2",
+ "order": 12,
+ "name": "컴퓨터활용능력 2급",
+ "builtAt": "2026-12-28T04:03:06+09:00",
+ "buildHash": "b33091bf",
+ "cacheName": "owl-frame-comhwal2-b33091bf",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "컴퓨터 일반",
+   "round": "필기",
+   "total": 150,
+   "withAudio": 150,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "스프레드시트 일반",
+   "round": "필기",
+   "total": 150,
+   "withAudio": 150,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 8,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/comhwal2/main/s0.json": "372e1bf6aa4f156254dc514451a82dfc3831b93a4ec08be76055d3c0cec7ee2f",
+  "exams/comhwal2/main/s1.json": "51c00965846445a8b1130543cebfe39373f892329c9aa389acfcf6a78c97abaa",
+  "audio_index": "5e79c59f65b581db5f192c563dccdb8ee158c7db3b1b9f41e3bbbfd286af9734",
+  "catalog": "c6787b7e0ac90d6373c84dd18abaf5d17182ac3933bebd43a8ecadde9f2a69f6"
+ },
+ "iconMode": "copied",
+ "files": 17,
+ "distBytes": 2404019,
+ "distMB": 2.29
+}
