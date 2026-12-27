@@ -1,0 +1,84 @@
+{
+ "examId": "gamjeong_core",
+ "order": 24,
+ "name": "감정평가사 1차",
+ "builtAt": "2026-12-28T07:02:13+09:00",
+ "buildHash": "a2c37e6d",
+ "cacheName": "owl-frame-gamjeong_core-a2c37e6d",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "민법",
+   "round": "1차",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "경제학원론",
+   "round": "1차",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 2,
+   "name": "부동산학원론",
+   "round": "1차",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 3,
+   "name": "감정평가관계법규",
+   "round": "1차",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 4,
+   "name": "회계학",
+   "round": "1차",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/gamjeong_core/main/s0.json": "a80395a4d007efb6cd187062efdd8a53a6456be6db6f37251ee8ad0914abd1fc",
+  "exams/gamjeong_core/main/s1.json": "ffe89c0f72de0ee9a854b6b170ce5ed8e05b5f5a0cddf6bf3382dbd035c6c828",
+  "exams/gamjeong_core/main/s2.json": "8472cf0aaa0315676f651c838f4079c3e8c161fb3ebf5a8787f9caf79622338f",
+  "exams/gamjeong_core/main/s3.json": "af5b7031fe1e8429326dffa2ef4b828ebe841953c62a3d01c8140f2736d89738",
+  "exams/gamjeong_core/main/s4.json": "30be4d37ff402f5330558bdae1aac77c6a9cf3d086a7f61c59918650ae65f692",
+  "audio_index": "4d1fc13f78ce203d52e91232e92191a71358abb76e74c907d328b36fd5fddfaa",
+  "catalog": "c4d4a5a14c604f7dbce6fe2e3874dd0206cb5cf7d5ded5c67b7be9aedd091897"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 2348227,
+ "distMB": 2.24
+}
