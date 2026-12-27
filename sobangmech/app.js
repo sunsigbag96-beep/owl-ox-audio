@@ -14,7 +14,7 @@
   var DEMO_SESSION_KEY = 'owl_demo_customer';
   var _demoActive = false;
   var _demoEntry = '';
-  var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '', essence: '', order: '', mastery: '' };
+  var LS = { progress: '', settings: '', questions: '', auth: '', feedback: '', trial: '', srs: '', welcome: '', essence: '', order: '', mastery: '', ach: '' };
 
   // ───────────────────────────────────────────────────── 신규 고객 체험 모드 (?demo=customer)
   // 실제 출시와 같은 완제품 동선(대문 → 무료 5문제 → 결제 → 전체 이용)을 그대로 체험하는 임시 모드.
@@ -129,6 +129,8 @@
     trial: null,
     srs: {},
     mastery: {},     // 🎯 마스터 모드 — conceptId 단위 { streak: 0|1|2, status: 'learning'|'mastered', nextDueAt, wrongCount, lastQid }
+    ach: null,       // 📊 학업성취도 — conceptId 단위 { score, streak, date, base, lastQid } (별도 LS 키 owl_frame_{examId}_ach)
+    achIdx: null,    // 📊 학업성취도 — 과목 데이터 로드 뒤 만드는 개념 가중치 인덱스 (메모리 전용)
     neighbors: null,
     authUi: { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null },
     checkout: null,
@@ -817,6 +819,8 @@
     S.srs = {};
     S.mastery = defaultMastery();
     try { if (LS.mastery) localStorage.removeItem(LS.mastery); } catch (e) {}
+    S.ach = defaultAch(); S.achIdx = null;
+    try { if (LS.ach) localStorage.removeItem(LS.ach); } catch (e) {}
     S.checkout = null;
     S.session = null;
     S.listen = null;
@@ -931,7 +935,9 @@
         break;
       case 'wrong': return mkRoute('wrong', {}, '#/wrong');
       case 'review': return mkRoute('study', { mode: 'review' }, '#/review');
-      case 'listen': return mkRoute('listen', {}, '#/listen');
+      case 'listen':
+        if (parts[1] === 'weak') return mkRoute('listen', { weak: true }, '#/listen/weak');
+        return mkRoute('listen', {}, '#/listen');
       case 'my': return mkRoute('my', {}, '#/my');
       case 'settings': return mkRoute('settings', {}, '#/settings');
       case 'plans': return mkRoute('plans', {}, '#/plans');
@@ -953,6 +959,7 @@
       case 'trial': return mkRoute('study', { mode: 'trial' }, '#/trial');
       case 'study':
         if (parts[1] === 'quick') return mkRoute('study', { mode: 'quick' }, '#/study/quick');
+        if (parts[1] === 'prescription') return mkRoute('study', { mode: 'prescription' }, '#/study/prescription');
         if (parts[1] === 'unit' && parts[2] != null && parts[3] != null) {
           si = parseInt(parts[2], 10); ui = parseInt(parts[3], 10);
           if (!isNaN(si) && !isNaN(ui)) return mkRoute('study', { mode: 'unit', si: si, ui: ui }, '#/study/unit/' + si + '/' + ui);
@@ -2424,7 +2431,7 @@
   }
 
   // ───────────────────────────────────────────────────── 학습 기록(진행)
-  function recordAnswer(e, ok, isWrongMode) {
+  function recordAnswer(e, ok, isWrongMode, isReview) {
     var id = e.it.id;
     S.progress.totalAnswered = (S.progress.totalAnswered || 0) + 1;
     if (ok) S.progress.totalCorrect = (S.progress.totalCorrect || 0) + 1;
@@ -2441,6 +2448,8 @@
     // 망각곡선 자동 복습 — 모든 풀이 결과(일반·오답노트·귀로만·맛보기)를 SRS에 반영
     S.srs[id] = srsNext(S.srs[id], !!ok, today);
     saveSrs();
+    // 📊 학업성취도 상태 갱신 — 개념(conceptId) 단위 · 망각곡선 복습(isReview) 오답은 한 단계 강등
+    try { applyAchievementAnswer(e, !!ok, !!isReview); } catch (errAch) {}
     var goal = passStreakGoal();
     var msg = '';
     if (ok) {
@@ -2581,6 +2590,433 @@
     });
   }
 
+  // ══════════════════════════════════════════════════════════════════════════
+  // 📊 학업성취도 (예상 · 참고용) — 과학적 가중치 엔진 [부엉이 에듀 패밀리 공통 기본 스펙 · 영구 표준 · 2026-12-27]
+  //   공유 core(work/owl-app-frame/core/)에 고정 — 1·2·4·6·8호는 물론 이후 빌드되는 모든 신규 앱
+  //   (3·5·7·9·10·11호 · 단기 자격증 · 중·고등 · 부엉이 에듀 통합 앱)에도 추가 수정 없이 자동 적용된다.
+  //   · 개념(conceptId) 단위 가중치 = 빈출도 tier(★★★=3 · ★★=2 · ★=1 · 미표기=1, ★4 이상은 3) × 계산형 보정(×1.5 — 계산형 문항을 포함한 개념)
+  //   · 상태 점수: 미풀이 0.0 · 1회 정답 0.5 · 같은 날 같은 문항만 2연속 0.7 · 다른 날(복습 간격) 또는 다른 문항(변형)으로 2연속 이상 1.0
+  //   · 망각곡선 복습 오답 감점: 1.0/0.7 → 0.5, 0.5 → 0.0 (최저 0.0) · 다시 맞히면 회복
+  //   · 예상 성취도(%) = (∑ 가중치×상태점수 ÷ ∑ 가중치) × 100 × CALIBRATION_FACTOR (0~100)
+  //   · 과목별 성취도 % · 최저 과목 40% 미만이면 과락 주의(부드러운 앰버 톤 — 진한 원색 빨강 0%) · 합격선(기본 60%, config passCriteria.passLine) 점선 기준선
+  //   · 저장: owl_frame_{examId}_ach = { v:1, c:{ [conceptId]: { score, streak, date, base, lastQid } } } — 기존 mastery·srs·progress 와 별도 키(충돌 0)
+  //   · 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북 도 같은 블록 아래에 둔다.
+  //   ※ [ACH-ENGINE-BEGIN] ~ [ACH-ENGINE-END] 는 DOM·저장소 의존 없는 순수 함수만 담는다 —
+  //     scripts/test_achievement_math.py 가 그대로 추출해 수치 검증한다.
+  // ══════════════════════════════════════════════════════════════════════════
+  // [ACH-ENGINE-BEGIN]
+  // 보정 계수 CALIBRATION_FACTOR — 지금은 1.0(보정 없음).
+  //   산출: 예상 성취도(%) = (∑ 가중치×상태점수 ÷ ∑ 가중치) × 100 × CALIBRATION_FACTOR  → 0~100 클램프
+  //   조정: 4·5지선다 모의고사 실측 점수·실제 합격자 후기 평균이 이 엔진보다 +k%p 높으면 1 + k/100, 낮으면 1 − k/100.
+  //         (예: 엔진이 58%일 때 모의고사 평균이 64%면 CALIBRATION_FACTOR = 1.10)
+  var CALIBRATION_FACTOR = 1.0;
+  var ACH_TIER_MIN = 1, ACH_TIER_MAX = 3, ACH_CALC_BONUS = 1.5;
+  var ACH_SCORE_NONE = 0, ACH_SCORE_ONE = 0.5, ACH_SCORE_SAME_DAY = 0.7, ACH_SCORE_MASTER = 1.0;
+  var ACH_PASS_DEFAULT = 60, ACH_FAIL_DEFAULT = 40;
+
+  // 빈출도 별점(★★★) → tier 1~3 (미표기 1 · ★4 이상은 3으로 상한)
+  function achTierFromStars(stars) {
+    var m = String(stars == null ? '' : stars).match(/★/g);
+    var n = m ? m.length : 0;
+    if (n <= 1) return 1;
+    if (n === 2) return 2;
+    return 3;
+  }
+  // 개념 기본 가중치 = 빈출도 tier × (계산형 포함 개념 ×1.5)
+  function achWeightOf(tier, isCalc) {
+    var t = Math.max(ACH_TIER_MIN, Math.min(ACH_TIER_MAX, Number(tier) || 1));
+    return t * (isCalc ? ACH_CALC_BONUS : 1);
+  }
+  function achBlankState() { return { score: 0, streak: 0, date: '', base: '', lastQid: '' }; }
+  function achNormState(s) {
+    if (!s || typeof s !== 'object') return achBlankState();
+    var sc = Number(s.score); if (!isFinite(sc) || sc < 0) sc = 0; if (sc > 1) sc = 1;
+    return { score: sc, streak: Math.max(0, Number(s.streak) || 0), date: String(s.date || ''), base: String(s.base || ''), lastQid: String(s.lastQid || '') };
+  }
+  function achScoreOf(s) { return achNormState(s).score; }
+  // 상태 전이 — ok 정답 여부 · qid 문항 id · baseQid 변형 원문항 id(it._variantOf || it.id) · today 'YYYY-MM-DD' · isReview 망각곡선 복습 화면 여부
+  //   정답: streak 0 → 0.5 · 이미 1.0 → 유지 · 다른 날(복습 간격) 또는 다른 문항(변형) → 1.0 · 같은 날 같은 문항만 2연속 → 0.7
+  //   오답: 망각곡선 복습 → 1.0/0.7 → 0.5, 0.5 → 0.0 (한 단계 강등 · streak 1/0) · 일반 오답 → 0.0 (연속 초기화)
+  function achApply(state, ok, qid, baseQid, today, isReview) {
+    var st = achNormState(state);
+    var score = st.score, streak = st.streak, date = st.date, base = st.base, lastQid = st.lastQid;
+    var bq = String(baseQid || qid || '');
+    var day = String(today || '');
+    if (ok) {
+      if (streak <= 0) { streak = 1; score = ACH_SCORE_ONE; }
+      else if (score >= ACH_SCORE_MASTER) { streak += 1; score = ACH_SCORE_MASTER; }
+      else if (day !== date || bq !== base) { streak += 1; score = ACH_SCORE_MASTER; }
+      else { streak += 1; score = ACH_SCORE_SAME_DAY; }
+      date = day; base = bq; lastQid = String(qid || '');
+    } else if (isReview) {
+      if (score >= ACH_SCORE_SAME_DAY) { score = ACH_SCORE_ONE; streak = 1; }
+      else if (score >= ACH_SCORE_ONE) { score = ACH_SCORE_NONE; streak = 0; }
+      else { score = ACH_SCORE_NONE; streak = 0; }
+      date = day; base = bq;   // 같은 날 같은 문항으로 바로 되돌리면 0.7 상한 — 다른 날·다른 문항 정답이면 1.0 회복
+    } else {
+      score = ACH_SCORE_NONE; streak = 0; date = day; base = bq;
+    }
+    return { score: score, streak: streak, date: date, base: base, lastQid: lastQid };
+  }
+  // 합격선(%) — config passCriteria.passLine 우선, 없으면 '평균 N점' 문구에서, 없으면 60 (70점 시험은 70)
+  function achPassLineFrom(pc) {
+    var o = pc && typeof pc === 'object' ? pc : {};
+    if (isFinite(Number(o.passLine)) && Number(o.passLine) > 0) return Number(o.passLine);
+    var txt = '';
+    try { txt = JSON.stringify(o.rounds || {}); } catch (e) { txt = ''; }
+    var m = /(?:평균|총점)[^0-9]{0,8}(\d{2})\s*점/.exec(txt) || /전\s*과목[^0-9]{0,8}(\d{2})\s*점/.exec(txt);
+    return m ? Number(m[1]) : ACH_PASS_DEFAULT;
+  }
+  // 과락선(%) — config passCriteria.subjectFailLine 우선, 없으면 '매 과목 N점' 문구에서, 없으면 40
+  function achFailLineFrom(pc) {
+    var o = pc && typeof pc === 'object' ? pc : {};
+    if (isFinite(Number(o.subjectFailLine)) && Number(o.subjectFailLine) > 0) return Number(o.subjectFailLine);
+    var txt = '';
+    try { txt = JSON.stringify(o.rounds || {}); } catch (e) { txt = ''; }
+    var m = /매\s*과목[^0-9]{0,8}(\d{2})\s*점/.exec(txt) || /과목당[^0-9]{0,12}(\d{2})\s*점/.exec(txt);
+    return m ? Number(m[1]) : ACH_FAIL_DEFAULT;
+  }
+  // 집계 — concepts: [{ id, si, subName, name, weight }] · stateMap: { [cid]: state } · calibration · passLine · failLine
+  function achCompute(concepts, stateMap, calibration, passLine, failLine) {
+    var cal = (isFinite(Number(calibration)) && Number(calibration) > 0) ? Number(calibration) : 1.0;
+    var pl = (isFinite(Number(passLine)) && Number(passLine) > 0) ? Number(passLine) : ACH_PASS_DEFAULT;
+    var fl = (isFinite(Number(failLine)) && Number(failLine) > 0) ? Number(failLine) : ACH_FAIL_DEFAULT;
+    var list = concepts || [];
+    var sm = stateMap || {};
+    var totalW = 0, earned = 0, bySub = {}, subOrder = [];
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i]; if (!c) continue;
+      var w = Number(c.weight) || 0;
+      var sc = achScoreOf(sm[c.id]);
+      totalW += w; earned += w * sc;
+      var key = String(c.si);
+      var b = bySub[key];
+      if (!b) { b = bySub[key] = { si: c.si, name: c.subName || c.name || '', weight: 0, earned: 0 }; subOrder.push(key); }
+      b.weight += w; b.earned += w * sc;
+    }
+    function pctOf(e, w) { return w > 0 ? Math.max(0, Math.min(100, e / w * 100 * cal)) : 0; }
+    var pct = pctOf(earned, totalW);
+    var subs = subOrder.map(function (k) {
+      var b = bySub[k];
+      var p = pctOf(b.earned, b.weight);
+      return { si: b.si, name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl };
+    });
+    subs.sort(function (a, b2) { return a.si - b2.si; });
+    var minSub = null;
+    for (var j = 0; j < subs.length; j++) if (!minSub || subs[j].pct < minSub.pct) minSub = subs[j];
+    return {
+      pct: pct, rawPct: totalW > 0 ? earned / totalW * 100 : 0, calibration: cal,
+      passLine: pl, failLine: fl, remaining: Math.max(0, pl - pct), reached: pct >= pl,
+      totalWeight: totalW, earned: earned, subjects: subs, minSubject: minSub,
+      failCount: subs.filter(function (x) { return x.belowFail; }).length
+    };
+  }
+  // [ACH-ENGINE-END]
+
+  // ───── 📊 학업성취도 — 앱 상태 연결 (개념 인덱스 · LS 저장 · 시딩 · 표시) ─────
+  function defaultAch() { return { v: 1, c: {} }; }
+  function achStore() {
+    if (!S.ach || typeof S.ach !== 'object') S.ach = defaultAch();
+    if (!S.ach.c || typeof S.ach.c !== 'object' || Array.isArray(S.ach.c)) S.ach.c = {};
+    return S.ach.c;
+  }
+  function saveAch() { try { if (LS.ach) localStorage.setItem(LS.ach, JSON.stringify(S.ach)); } catch (e) {} }
+  // 기존 마스터 기록(S.mastery) 시딩 — 2026-12-27 이전 기록은 날짜 구분이 없어 보수적으로 mastered → 0.7 · learning(1회 정답) → 0.5
+  function achSeedFromMastery() {
+    if (!S.mastery || typeof S.mastery !== 'object') return;
+    var c = achStore(), changed = false;
+    for (var cid in S.mastery) {
+      var m = S.mastery[cid]; if (!m || c[cid]) continue;
+      if (m.status === 'mastered') { c[cid] = { score: ACH_SCORE_SAME_DAY, streak: 2, date: '', base: '', lastQid: String(m.lastQid || '') }; changed = true; }
+      else if (Number(m.streak) >= 1) { c[cid] = { score: ACH_SCORE_ONE, streak: 1, date: '', base: '', lastQid: String(m.lastQid || '') }; changed = true; }
+    }
+    if (changed) saveAch();
+  }
+  // 개념 가중치 인덱스 — 과목 데이터(S.subjects)가 모두 로드됐을 때만 만든다 (아직이면 null)
+  function achBuildIndex() {
+    if (S.achIdx) return S.achIdx;
+    var meta = S.meta || {}, subs = meta.subjects || [];
+    if (!subs.length) return null;
+    for (var a = 0; a < subs.length; a++) if (!S.subjects[subs[a].si]) return null;
+    var map = {}, list = [];
+    for (var s = 0; s < subs.length; s++) {
+      var su = subs[s], pay = S.subjects[su.si]; if (!pay || !pay.units) continue;
+      for (var ui = 0; ui < pay.units.length; ui++) {
+        var items = (pay.units[ui] && pay.units[ui].items) || [];
+        for (var k = 0; k < items.length; k++) {
+          var it = items[k]; if (!it || !it.conceptId) continue;
+          var c = map[it.conceptId];
+          if (!c) { c = map[it.conceptId] = { id: it.conceptId, si: su.si, subName: su.name || '', name: it.conceptName || it.concept || it.conceptId, tier: 0, calc: false }; list.push(c); }
+          var t = achTierFromStars(it.stars); if (t > c.tier) c.tier = t;
+          if (it.qt === 'calc') c.calc = true;
+        }
+      }
+    }
+    for (var m = 0; m < list.length; m++) list[m].weight = achWeightOf(list[m].tier, list[m].calc);
+    var idx = { list: list, map: map };
+    S.achIdx = idx;
+    achSeedFromProgress();
+    return idx;
+  }
+  // 문항별 연속 정답 기록(progress.counts) 시딩 — 개념 기록이 아직 없을 때만: counts≥2 → 0.7 · counts=1 → 0.5
+  function achSeedFromProgress() {
+    var c = achStore(), counts = (S.progress && S.progress.counts) || {};
+    var best = {}, subs = (S.meta && S.meta.subjects) || [];
+    for (var s = 0; s < subs.length; s++) {
+      var pay = S.subjects[subs[s].si]; if (!pay || !pay.units) continue;
+      for (var ui = 0; ui < pay.units.length; ui++) {
+        var items = (pay.units[ui] && pay.units[ui].items) || [];
+        for (var k = 0; k < items.length; k++) {
+          var it = items[k]; if (!it || !it.conceptId) continue;
+          var n = Number(counts[it.id]) || 0; if (n <= 0) continue;
+          if (!best[it.conceptId] || n > best[it.conceptId].n) best[it.conceptId] = { n: n, id: it.id };
+        }
+      }
+    }
+    var changed = false;
+    for (var cid in best) {
+      if (c[cid]) continue;
+      var b = best[cid];
+      c[cid] = b.n >= 2 ? { score: ACH_SCORE_SAME_DAY, streak: b.n, date: '', base: '', lastQid: b.id }
+                        : { score: ACH_SCORE_ONE, streak: 1, date: '', base: '', lastQid: b.id };
+      changed = true;
+    }
+    if (changed) saveAch();
+  }
+  // 풀이 1건마다 호출(recordAnswer) — 개념 상태 전이 후 LS 저장. isReview=망각곡선 복습이면 오답 한 단계 강등
+  function applyAchievementAnswer(e, ok, isReview) {
+    var it = e && e.it; if (!it) return;
+    var cid = it.conceptId; if (!cid) return;
+    var c = achStore();
+    // 같은 문항 판정 키 — 변형(it._isVariant)은 원문항과 다른 문항으로 본다('원id#v') → 다른 날/변형 정답이면 1.0(진짜 마스터)
+    var qkey = it._isVariant ? (String(it._variantOf || it.id) + '#v') : String(it.id);
+    c[cid] = achApply(c[cid], !!ok, qkey, qkey, todayKST(), !!isReview);
+    saveAch();
+  }
+  function achInfo() {
+    var pc = (S.meta && S.meta.passCriteria) || {};
+    var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
+    var idx = achBuildIndex();
+    if (!idx || !idx.list.length) {
+      return { ready: false, pct: 0, rawPct: 0, calibration: CALIBRATION_FACTOR, passLine: passLine, failLine: failLine, remaining: passLine, reached: false, totalWeight: 0, earned: 0, subjects: [], minSubject: null, failCount: 0, indexed: 0 };
+    }
+    var r = achCompute(idx.list, achStore(), CALIBRATION_FACTOR, passLine, failLine);
+    r.ready = true;
+    r.indexed = idx.list.length;
+    return r;
+  }
+  function achPct1(p) { return (Math.round(Number(p || 0) * 10) / 10).toFixed(1); }
+  function achPassPos(passLine) { return Math.max(4, Math.min(96, Number(passLine) || ACH_PASS_DEFAULT)); }
+
+  // 홈 상단 — 일정 | 알람 박스 바로 아래 가로 한 줄 '학업성취도 (예상 · 참고용) XX.X%' 진행 막대 + 합격선 점선 기준선 (클릭 → 내 학습)
+  function homeAchBarHTML() {
+    var a = achInfo();
+    var pctTxt = a.ready ? achPct1(a.pct) : '…';
+    var w = a.ready ? Math.max(0, Math.min(100, a.pct)) : 0;
+    var pl = achPassPos(a.passLine);
+    var aria = a.ready
+      ? ('학업성취도 예상 참고용 ' + pctTxt + '% · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기')
+      : '학업성취도 계산 중 — 눌러서 내 학습에서 자세히 보기';
+    return '<button type="button" class="home-ach" id="homeAchBar" data-act="go" data-href="#/my" data-ach="' + (a.ready ? 'ready' : 'loading') + '" aria-label="' + esc(aria) + '">' +
+      '<span class="ha-head"><span class="ha-label">📊 학업성취도 <small>(예상 · 참고용)</small></span><span class="ha-val" id="homeAchPct">' + esc(a.ready ? pctTxt + '%' : '계산 중…') + '</span></span>' +
+      '<span class="ha-track"><i class="ha-fill" id="homeAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ha-mark" style="left:' + pl + '%"><em class="ha-mark-txt">합격선 ' + a.passLine + '%</em></span></span>' +
+    '</button>';
+  }
+  // 홈 — 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북 (1탭 실행)
+  function killerRowHTML() {
+    return '<div class="killer-row" id="killerRow">' +
+      '<button type="button" class="killer-btn rx" id="rxCard" data-act="go" data-href="#/study/prescription"><span class="kb-ico" aria-hidden="true">🔥</span><span class="kb-body"><b>오늘의 처방 15문제</b><span>복습 도래 + 빈출 미마스터</span></span></button>' +
+      '<button type="button" class="killer-btn weakaudio" id="weakAudioCard" data-act="go" data-href="#/listen/weak"><span class="kb-ico" aria-hidden="true">🎧</span><span class="kb-body"><b>내 약점 10분 오디오북</b><span>자주 틀린·미마스터 연속 듣기</span></span></button>' +
+    '</div>';
+  }
+  // 내 학습 상세 — 큰 학업성취도 % 카드 + 합격선까지 N.N% 남음! + 최저 과목(과락 주의) + 과목별 막대(약한 과목부터 바로 복습)
+  function myAchCardHTML() {
+    var a = achInfo();
+    var pctTxt = a.ready ? achPct1(a.pct) : '0.0';
+    var remTxt = a.ready ? achPct1(a.remaining) : achPct1(a.passLine);
+    var pl = achPassPos(a.passLine);
+    var w = a.ready ? Math.max(0, Math.min(100, a.pct)) : 0;
+    var low = '';
+    if (a.ready && a.minSubject) {
+      var ms = a.minSubject;
+      low = '<div class="ach-low' + (ms.belowFail ? ' warn' : '') + '" id="achLow">최저 과목: <b>' + esc(ms.name) + '</b> ' + achPct1(ms.pct) + '%' + (ms.belowFail ? ' · <span class="ach-fail-tag">⚠ 과락 주의</span>' : ' · 과락선(' + a.failLine + '%) 이상') + '</div>';
+    }
+    var subs = a.ready ? a.subjects.slice().sort(function (x, y) { return (x.pct - y.pct) || (x.si - y.si); }) : [];
+    var rows = subs.map(function (x) {
+      var p = achPct1(x.pct);
+      return '<div class="ach-sub-row' + (x.belowFail ? ' warn' : '') + '" data-si="' + x.si + '" data-pct="' + p + '" data-fail="' + (x.belowFail ? '1' : '0') + '">' +
+        '<div class="ach-sub-top"><span class="ach-sub-name">' + esc(x.name) + '</span>' +
+          (x.belowFail ? '<span class="ach-fail-badge">과락 주의</span>' : '') +
+          '<span class="ach-sub-pct">' + p + '%</span>' +
+          '<button type="button" class="ach-review-btn" data-act="go" data-href="#/study/subject/' + x.si + '" aria-label="' + esc(x.name) + ' 바로 복습">바로 복습 ›</button></div>' +
+        '<div class="ach-sub-bar"><i style="width:' + Math.max(0, Math.min(100, x.pct)).toFixed(1) + '%"></i></div>' +
+      '</div>';
+    }).join('');
+    return '<section class="card ach-card" id="myAchCard" data-ready="' + (a.ready ? '1' : '0') + '" data-fail-count="' + (a.ready ? a.failCount : 0) + '">' +
+      '<div class="ach-head"><b>📊 학업성취도</b><span class="ach-sub-label">(예상 · 참고용)</span>' +
+        '<span class="ach-info" id="achInfo" title="가중치 = 빈출도 tier × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 복습 오답 감점">ⓘ</span></div>' +
+      '<div class="ach-score-row"><div class="ach-num" id="myAchPct">' + pctTxt + '%</div>' +
+        '<div class="ach-side"><div class="ach-remain' + (a.ready && a.reached ? ' reached' : '') + '" id="achRemain">합격선까지 ' + remTxt + '% 남음!</div>' +
+          '<div class="ach-passline" id="achPassLine">합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)</div></div></div>' +
+      '<div class="ach-gauge" role="img" aria-label="학업성취도 ' + pctTxt + '% · 합격선 ' + a.passLine + '%"><i id="myAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ach-gauge-mark" style="left:' + pl + '%" aria-hidden="true"></span></div>' +
+      low +
+      (rows ? '<div class="ach-subs" id="achSubs">' + rows + '</div>' : '<p class="ach-hint" id="achHint">과목 데이터를 불러오면 과목별 성취도가 표시돼요.</p>') +
+      '<div class="ach-actions">' +
+        '<button type="button" class="ach-act rx" id="myRxBtn" data-act="go" data-href="#/study/prescription"><b>🔥 오늘의 처방 15문제</b><span>복습 도래 + 빈출 미마스터 자동 조합</span></button>' +
+        '<button type="button" class="ach-act weakaudio" id="myWeakAudioBtn" data-act="go" data-href="#/listen/weak"><b>🎧 내 약점 10분 오디오북</b><span>자주 틀린·미마스터 문항 연속 듣기</span></button>' +
+      '</div>' +
+      '<p class="ach-formula" id="achFormula">공식: 개념 가중치 = 빈출도(★★★=3 · ★★=2 · ★=1 · 미표기 1) × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 망각곡선 복습 오답 감점(1.0·0.7→0.5, 0.5→0.0) · 예상 성취도 = (∑ 가중치×상태 ÷ ∑ 가중치)×100×보정계수 ' + Number(a.calibration).toFixed(1) + ' · 예상·참고용이며 실제 시험 점수를 보장하지 않아요.</p>' +
+    '</section>';
+  }
+  // 과목 데이터 로드 완료 뒤 성취도 표시 갱신 (홈 성취도 바 · 내 학습 카드)
+  function refreshAchDom() {
+    var a = achInfo();
+    if (!a.ready) return;
+    var bar = document.getElementById('homeAchBar');
+    if (bar) {
+      var pctTxt = achPct1(a.pct);
+      bar.setAttribute('data-ach', 'ready');
+      bar.setAttribute('aria-label', '학업성취도 예상 참고용 ' + pctTxt + '% · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기');
+      var pctEl = document.getElementById('homeAchPct'); if (pctEl) pctEl.textContent = pctTxt + '%';
+      var fill = document.getElementById('homeAchFill'); if (fill) fill.style.width = Math.max(0, Math.min(100, a.pct)).toFixed(1) + '%';
+    }
+    var card = document.getElementById('myAchCard');
+    if (card) card.outerHTML = myAchCardHTML();
+  }
+
+  // ───────────────────────────────────────────────────── 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북
+  //   · 처방: ① 망각곡선 복습 도래(감점 위험 — SRS 복습 기한 + 🧠 마스터 기억 유지 도래) → ② 빈출(★★★) 미마스터 개념 → ③ 그 외 미마스터 개념 → ④ 남은 문항 보충
+  //   · 약점 오디오북: 오답노트·미마스터(0.5·0.7) 개념의 황금 아나운서 음성 OX 문항만 — 약 10분(600초) 예산으로 연속 재생. 약점이 0개면 빈출(★★★) 미풀이로 안내 후 실행
+  function buildPrescriptionEntries(limit) {
+    var lim = Math.max(1, Number(limit) || 15);
+    var idx = achBuildIndex();
+    var store = achStore();
+    var all = [], byId = {};
+    (S.meta.subjects || []).forEach(function (su) {
+      var pay = S.subjects[su.si]; if (!pay) return;
+      subjectEntries(pay, su.si).forEach(function (en) { all.push(en); byId[en.it.id] = en; });
+    });
+    var picked = [], used = {};
+    function addEntry(en, tag) {
+      if (!en || used[en.it.id] || picked.length >= lim) return false;
+      used[en.it.id] = true;
+      picked.push({ it: en.it, si: en.si, ui: en.ui, _rx: tag });
+      return true;
+    }
+    var dueN = 0, starN = 0, fillN = 0;
+    // ① 망각곡선 복습 도래 — 틀리면 감점 위험
+    var dueList = srsDueList(todayKST()).map(function (x) { return byId[x.id]; }).filter(Boolean);
+    dueList.sort(function (a, b) { return (Number((S.srs[b.it.id] || {}).lapses) || 0) - (Number((S.srs[a.it.id] || {}).lapses) || 0); });
+    dueList.forEach(function (en) { if (addEntry(en, 'due')) dueN += 1; });
+    if (picked.length < lim) {
+      masteryDueList(Date.now()).forEach(function (x) {
+        if (picked.length >= lim) return;
+        var cands = masterConceptEntries(x.cid), pick = null;
+        for (var a = 0; a < cands.length; a++) {
+          var id = cands[a].it.id;
+          if (byId[id] && !used[id]) { pick = byId[id]; if (id === x.m.lastQid) break; }
+        }
+        if (pick && addEntry(pick, 'due')) dueN += 1;
+      });
+    }
+    function conceptOrder(minTier) {
+      if (!idx) return [];
+      return idx.list.filter(function (c) { return c.tier >= minTier && achScoreOf(store[c.id]) < ACH_SCORE_MASTER; })
+        .sort(function (x, y) {
+          var sx = achScoreOf(store[x.id]), sy = achScoreOf(store[y.id]);
+          if (sx !== sy) return sx - sy;
+          if (x.tier !== y.tier) return y.tier - x.tier;
+          return (y.weight - x.weight) || (x.si - y.si);
+        });
+    }
+    function takeByConcept(minTier, tag) {
+      conceptOrder(minTier).forEach(function (c) {
+        if (picked.length >= lim) return;
+        var en = null, pay = S.subjects[c.si];
+        if (pay) {
+          for (var ui = 0; ui < pay.units.length && !en; ui++) {
+            var items = (pay.units[ui] && pay.units[ui].items) || [];
+            for (var k = 0; k < items.length; k++) {
+              var it = items[k];
+              if (it && it.conceptId === c.id && byId[it.id] && !used[it.id]) { en = byId[it.id]; break; }
+            }
+          }
+        }
+        if (en && addEntry(en, tag)) { if (tag === 'star') starN += 1; else fillN += 1; }
+      });
+    }
+    takeByConcept(3, 'star');              // ② 빈출 ★★★ 미마스터
+    if (picked.length < lim) takeByConcept(1, 'weak');   // ③ 그 외 미마스터(0.0·0.5·0.7)
+    if (picked.length < lim) {             // ④ 부족하면 풀 수 있는 만큼 안전하게 보충
+      var rest = all.filter(function (en) { return !used[en.it.id]; });
+      shuffle(rest);
+      rest.forEach(function (en) { if (addEntry(en, 'fill')) fillN += 1; });
+    }
+    var parts = [];
+    if (dueN) parts.push('복습 도래 ' + dueN);
+    if (starN) parts.push('빈출 ★★★ ' + starN);
+    if (fillN) parts.push('미마스터·보충 ' + fillN);
+    var sub = (parts.length ? parts.join(' · ') + ' · ' : '') + picked.length + '문제';
+    return { entries: picked, sub: sub, due: dueN, star: starN, fill: fillN };
+  }
+
+  function buildWeakAudioEntries() {
+    var idx = achBuildIndex();
+    var store = achStore();
+    var wrong = (S.progress && S.progress.wrong) || {};
+    var where = (S.progress && S.progress.where) || {};
+    var mastery = S.mastery || {};
+    var srsMap = S.srs || {};
+    var weak = [], starPool = [];
+    (S.meta.subjects || []).forEach(function (su) {
+      var pay = S.subjects[su.si]; if (!pay || !pay.units) return;
+      pay.units.forEach(function (u, ui) {
+        (u.items || []).forEach(function (it) {
+          if (!it || it.qt !== 'ox') return;
+          var info = audioInfo(it); if (!info) return;
+          var cid = it.conceptId || '';
+          var st = cid ? achNormState(store[cid]) : achBlankState();
+          var w = wrong[it.id];
+          var m = cid ? mastery[cid] : null;
+          var tier = achTierFromStars(it.stars);
+          var secs = Math.max(5, Number(info.e[1]) - Number(info.q[0]));
+          var wc = w ? (Number(w.wrongCount) || 1) : 0;
+          var weakConcept = (cid && st.score > 0 && st.score < ACH_SCORE_MASTER) || (m && m.status !== 'mastered' && ((Number(m.wrongCount) || 0) > 0 || Number(m.streak) >= 1));
+          var en = { it: it, si: su.si, ui: ui };
+          if (w || weakConcept) {
+            var sc = wc * 100 + (st.score > 0 && st.score < 1 ? (0.8 - st.score) * 60 : 0) + tier * 5 + ((Number((srsMap[it.id] || {}).lapses) || 0) * 8);
+            weak.push({ en: en, score: sc, secs: secs });
+          } else if (tier >= 3 && !where[it.id] && st.score === 0) {
+            starPool.push({ en: en, score: tier * 10, secs: secs });
+          }
+        });
+      });
+    });
+    var fallback = false, pool = weak;
+    if (!pool.length) { fallback = true; pool = starPool; }
+    pool.sort(function (a, b) { return b.score - a.score; });
+    var picked = [], total = 0, CAP = 600, MAXN = 30;
+    for (var i = 0; i < pool.length && picked.length < MAXN; i++) {
+      if (picked.length && total + pool[i].secs > CAP) continue;
+      picked.push(pool[i].en); total += pool[i].secs;
+      if (total >= CAP) break;
+    }
+    return { items: picked, fallback: fallback, estSec: total };
+  }
+
+  function viewWeakListen(token) {
+    if (S.listen && S.listen.weak) return Promise.resolve(renderListenHTML());
+    var sis = ((S.meta && S.meta.subjects) || []).filter(function (su) { return su.total > 0; }).map(function (su) { return su.si; });
+    return Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
+      if (token !== S.renderToken) return null;
+      if (S.listen && S.listen.weak) return renderListenHTML();
+      var b = buildWeakAudioEntries();
+      S.listen = { weak: true, si: null, ui: null, items: b.items, idx: 0, phase: 'idle', answered: false, ok: null, playing: false, token: 0,
+        repeatTimer: null, repeatDueAt: 0, repeatDelay: 0, weakFallback: !!b.fallback, estSec: b.estSec };
+      return renderListenHTML();
+    });
+  }
+
   function prepareStudy(route, token) {
     var key = route.hash;
     // 같은 화면의 세션이 살아 있으면 그대로 이어 간다 — 단원·과목·이어 풀기 세션은 완주(finished)한 뒤에도 유지해 완료 화면(viewFinish)을 보여 준다.
@@ -2707,6 +3143,19 @@
           });
         });
       })();
+    } else if (mode === 'prescription') {
+      // 🔥 오늘의 처방 15문제 — 망각곡선 복습 도래(감점 위험) + 빈출(★★★) 미마스터 개념 자동 조합 1탭 세션
+      var rxSis = (S.meta.subjects || []).filter(function (su) { return su.total > 0; }).map(function (su) { return su.si; });
+      chain = Promise.all(rxSis.map(function (si5) { return ensureSubject(si5); })).then(function () {
+        var rx = buildPrescriptionEntries(15);
+        return newSession({
+          key: key, mode: 'prescription', si: null, ui: null,
+          title: '오늘의 처방 15문제',
+          sub: rx.sub,
+          queue: rx.entries, total: rx.entries.length,
+          typeEmpty: !rx.entries.length && typeHiddenIn(examCounts()), typeEmptyKind: 'prescription',
+        });
+      });
     } else if (mode === 'trial') {
       chain = pickTrialEntries().then(function (picked) {
         var st = trialState();
@@ -2857,7 +3306,7 @@
     s.ok = !!ok;
     s.stats.done += 1;
     if (ok) s.stats.correct += 1; else s.stats.wrong += 1;
-    s.msg = recordAnswer(e, ok, s.isWrongMode);
+    s.msg = recordAnswer(e, ok, s.isWrongMode, s.mode === 'review');
     if (!ok && !s.requeued[e.it.id] && s.mode !== 'trial') {
       s.requeued[e.it.id] = true;
       var rmin = featInt('requeueMin', 3), rmax = Math.max(rmin, featInt('requeueMax', 5));
@@ -3098,7 +3547,7 @@
     var my = ++L.token;
     stopVoice(); stopAudio();
     L.answered = true; L.ok = ok; L.phase = 'e'; L.playing = true;
-    recordAnswer(e, ok, false);
+    recordAnswer(e, ok, false, false);
     render();
     playSegment(it, 'e').then(function (res) {
       if (S.listen !== L || my !== L.token) return;
@@ -3113,7 +3562,7 @@
     if (S.listen !== L || my !== L.token) return;
     if (S.settings.autoNext) {
       if (L.idx + 1 < L.items.length) listenStart(L.idx + 1);
-      else { L.phase = 'idle'; render(); toast('이 단원을 다 들었어요! 🎉'); }
+      else { L.phase = 'idle'; render(); toast(L.weak ? '약점 오디오북을 다 들었어요! 🎉' : '이 단원을 다 들었어요! 🎉'); }
       return;
     }
     // 반복 재생 — 채점 상태(L.answered·ok)와 정답/오답 기록은 유지하고 음성만 다시 재생한다(중복 집계 0)
@@ -3184,32 +3633,6 @@
   }
 
   // ───────────────────────────────────────────────────── 공통 조각
-  // 2026-12-24 부엉이 상표 업그레이드 — 딥 네이비·에메랄드·블루 어떤 배경 위에서도 묻히지 않도록
-  // 아이보리 원형 배지 + 골드 테두리 안에 귀(깃뿔)·둥근 머리·얼굴판·양 날개·배깃털·발까지 또렷한 부엉이 실루엣.
-  // 상표 인상(큰 눈·흰 눈동자 하이라이트·노란 부리·귀)은 그대로 유지한다.
-  var OWL_SVG = '<svg class="owl-svg" viewBox="0 0 64 64" aria-hidden="true">' +
-    '<circle cx="32" cy="32" r="30" fill="#FBF5E6"/>' +
-    '<circle cx="32" cy="32" r="29.4" fill="none" stroke="#E2A83B" stroke-width="2.4"/>' +
-    '<path d="M14.2 22.2 L18.5 13.8 L23.6 19.6 Z" fill="#E2A83B" stroke="#14243E" stroke-width="1.1" stroke-linejoin="round"/>' +
-    '<path d="M49.8 22.2 L45.5 13.8 L40.4 19.6 Z" fill="#E2A83B" stroke="#14243E" stroke-width="1.1" stroke-linejoin="round"/>' +
-    '<ellipse cx="32" cy="43.2" rx="13.6" ry="12.4" fill="#1B2F55"/>' +
-    '<circle cx="32" cy="25.4" r="13.6" fill="#1B2F55"/>' +
-    '<path d="M18.8 35.6 C13.2 38.6 11.6 46.6 15.6 52.4 C19 50.8 20.6 45 21.2 36.8 Z" fill="#31558C" stroke="#14243E" stroke-width=".8"/>' +
-    '<path d="M45.2 35.6 C50.8 38.6 52.4 46.6 48.4 52.4 C45 50.8 43.4 45 42.8 36.8 Z" fill="#31558C" stroke="#14243E" stroke-width=".8"/>' +
-    '<ellipse cx="32" cy="46" rx="8.6" ry="8.3" fill="#F4DCA8"/>' +
-    '<path d="M27.4 43 l2.3 2 2.3-2 2.3 2 2.3-2 M26.6 47.2 l2.4 2 3-2 3 2 2.4-2 M29.2 51.4 l1.4 1.3 1.4-1.3 1.4 1.3 1.4-1.3" fill="none" stroke="#C4923A" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="25.3" cy="25.6" r="8.2" fill="#294A78"/>' +
-    '<circle cx="38.7" cy="25.6" r="8.2" fill="#294A78"/>' +
-    '<circle cx="25.3" cy="25.6" r="6.1" fill="#FFFFFF" stroke="#E2A83B" stroke-width="1.1"/>' +
-    '<circle cx="38.7" cy="25.6" r="6.1" fill="#FFFFFF" stroke="#E2A83B" stroke-width="1.1"/>' +
-    '<circle cx="25.8" cy="26.1" r="3.3" fill="#14243E"/>' +
-    '<circle cx="38.2" cy="26.1" r="3.3" fill="#14243E"/>' +
-    '<circle cx="26.9" cy="24.9" r="1.3" fill="#FFFFFF"/>' +
-    '<circle cx="39.3" cy="24.9" r="1.3" fill="#FFFFFF"/>' +
-    '<path d="M32 28.4 L35.4 32.4 L32 36.4 L28.6 32.4 Z" fill="#E9B04A" stroke="#A9711A" stroke-width=".8" stroke-linejoin="round"/>' +
-    '<path d="M25.4 54.4 V57.2 M25.4 57.2 l-2.3 2.4 M25.4 57.2 l2.3 2.4 M38.6 54.4 V57.2 M38.6 57.2 l-2.3 2.4 M38.6 57.2 l2.3 2.4" fill="none" stroke="#C8891F" stroke-width="1.8" stroke-linecap="round"/>' +
-    '</svg>';
-
   // 부엉이 시리즈 정체성 — 부엉이 상표(얼굴·눈)는 모든 앱이 그대로 쓰고, config 의 brand.mascotVariant · theme.series 로
   // 시험별 소품(prop) · 히어로 배경 데코(deco) · 시리즈 배지가 자동으로 바뀐다 (core 하드코딩 0).
   var PROP_ICONS = {
@@ -3233,12 +3656,10 @@
   function owlMascotHTML() {
     var mv = mascotVariant();
     var prop = PROP_ICONS[mv.prop] ? '<span class="owl-prop" data-prop="' + esc(mv.prop) + '" title="' + esc(mv.concept || '') + '">' + PROP_ICONS[mv.prop] + '</span>' : '';
-    // 2026-12-27 🦉 헤더 부엉이 가시성 — 평면 테마색 아이콘(어두운 딥 톤 배경에서 눈·부리만 떠 보임) 대신
-    //   아이보리 원형 배지(#FBF5E6) + 골드 테두리 + 전신 부엉이 실루엣(OWL_SVG: 귀·머리·양 날개·배깃털·발)으로 교체.
-    //   1호(jutaek)·2호(junggae)는 밝은 바탕 3D 부엉이 이미지라 종전 그대로 둔다.
-    var _examIdForOwl = (S.meta && S.meta.examId) || '';
-    var _flatOwlIcon = !!_examIdForOwl && _examIdForOwl !== 'jutaek' && _examIdForOwl !== 'junggae';
-    var art = _flatOwlIcon ? OWL_SVG : '<img class="owl-svg owl-img" src="icons/icon-192.png" alt="부엉이" decoding="async">';
+    // 2026-12-27 사장님 확정 — 🦉 부엉이 캐릭터는 1호 주택관리사보의 3D 부엉이(헤드셋·파란 O) 원본 이미지 하나로 전 앱 통일.
+    //   모든 앱 icons/icon-192.png 가 이 원본이라 헤더 .brand·대문 .wc-brand 가 같은 3D 부엉이를 보여 준다.
+    //   (임시 평면 부엉이 SVG 벡터 제거 · 시험별 소형 소품 배지 PROP_ICONS 는 그대로 유지)
+    var art = '<img class="owl-svg owl-img" src="icons/icon-192.png" alt="부엉이" decoding="async">';
     return '<span class="owl-mark" data-mascot="' + esc(mv.id || 'base') + '" title="' + esc(mv.label || '부엉이') + '">' + art + prop + '</span>';
   }
   function heroDecoHTML() {
@@ -3431,7 +3852,7 @@
   function viewHome() {
     var meta = S.meta;
     if (meta.dataEmpty || !meta.total) return viewHomeEmpty();
-    ensureEssenceReady();
+    ensureEssenceReady().then(refreshAchDom);
     var essOn = essenceOn();
     var today = todayCount();
     var goal = S.settings.goal;
@@ -3476,6 +3897,7 @@
         '<div class="hero-top">' +
           brandBlockHTML() + gearBtnHTML('hero') +
           '<div class="dday-alarm-grid"><div class="dday-row">' + chips + '</div>' + alarmCard + '</div>' +
+        homeAchBarHTML() +
         '</div>' +
         '<div class="hero-main">' +
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
@@ -3499,6 +3921,7 @@
           '</button>' +
         '</div>' +
       '</section>' +
+      killerRowHTML() +
       essenceToggleHTML(false) +
       typeFilterHTML(null) +
       '<div class="quick-start">' +
@@ -4857,13 +5280,14 @@
     var su = S.meta.subjects[L.si];
     var un = su && su.units[L.ui];
     var pickLabel = (su ? su.name + ' · ' : '') + (un ? un.name : '단원 선택');
-    var pickRight = '<button type="button" class="pickbtn" data-act="open-listener" aria-label="단원 선택">' + esc(pickLabel) + ' ▾</button>';
+    var pickRight = L.weak ? '<span class="listen-weak-tag">🎧 약점 ' + L.items.length + '문제</span>'
+      : '<button type="button" class="pickbtn" data-act="open-listener" aria-label="단원 선택">' + esc(pickLabel) + ' ▾</button>';
     if (!L.items.length) {
       return '<div class="listen-screen">' +
-        topbar({ title: '귀로만 모드', sub: '아나운서 음성 O/X', right: pickRight }) +
-        '<div class="listen-main"><div class="empty" style="color:#EAF1FB"><div class="empty-ico">🎧</div><b>귀를 풀 O/X 음성이 아직 없어요</b>' +
-        '<p style="color:rgba(234,241,251,.6)">아나운서 음성이 준비된 단원이 생기면 여기에서 들을 수 있어요.</p></div>' +
-        (su && su.oxWithAudio > 0 ? '<button type="button" class="btn gold" data-act="open-listener">단원 선택하기</button>' : '') +
+        topbar({ title: L.weak ? '내 약점 10분 오디오북' : '귀로만 모드', sub: L.weak ? '약점 문항 오디오' : '아나운서 음성 O/X', right: pickRight }) +
+        '<div class="listen-main"><div class="empty" style="color:#EAF1FB"><div class="empty-ico">🎧</div><b>' + (L.weak ? '지금은 약점 오디오북으로 모을 문항이 없어요' : '귀를 풀 O/X 음성이 아직 없어요') + '</b>' +
+        '<p style="color:rgba(234,241,251,.6)">' + (L.weak ? '문제를 조금 풀면 자주 틀린·미마스터 문항을 여기에 모아 드려요.' : '아나운서 음성이 준비된 단원이 생기면 여기에서 들을 수 있어요.') + '</p></div>' +
+        (L.weak ? '<button type="button" class="btn gold" data-act="go" data-href="#/">홈으로</button>' : (su && su.oxWithAudio > 0 ? '<button type="button" class="btn gold" data-act="open-listener">단원 선택하기</button>' : '')) +
         '</div></div>';
     }
     var e = L.items[L.idx], it = e.it;
@@ -4889,7 +5313,7 @@
     var vs = voiceStateInfo();
     var voiceLabel = '<button type="button" class="voice-state ' + (vs.on ? 'on' : 'off') + '" id="listenVoiceLabel" data-act="listen-mic" title="누르면 음성답하기를 켜고 바로 듣기 시작해요"><span class="vs-dot"></span>' + esc(vs.text) + '</button>';
     return '<div class="listen-screen">' +
-      topbar({ title: '귀로만 모드', sub: '아나운서 음성 O/X · 손대지 않고 이어 듣기', right: pickRight }) +
+      topbar({ title: L.weak ? '내 약점 10분 오디오북' : '귀로만 모드', sub: L.weak ? ('자주 틀린·미마스터 문항 · 약 ' + Math.max(1, Math.round((Number(L.estSec) || 0) / 60)) + '분') : '아나운서 음성 O/X · 손대지 않고 이어 듣기', right: pickRight }) +
       '<main class="listen-main">' +
         '<div class="listen-count">문제 ' + (L.idx + 1) + ' / ' + L.items.length + '</div>' +
         '<div class="wave' + (isPlaying ? ' on' : '') + '" id="wave" aria-hidden="true">' + bars + '</div>' +
@@ -4913,12 +5337,13 @@
           '<div class="seg dark small" aria-label="목소리"><button type="button" class="' + (S.settings.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (S.settings.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div>' +
           '<div class="seg dark small" aria-label="배속">' + rateBtns + '</div>' +
         '</div>' +
-        '<div class="lc-note">아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? '맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.' : '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.') + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)</div>' +
+        '<div class="lc-note">' + (L.weak ? esc(L.weakFallback ? '약점 기록이 아직 없어 빈출(★★★) 미풀이 문항으로 준비했어요.' : '자주 틀렸거나 아직 마스터하지 못한 문항만 모았어요.') : ('아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')))) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? '맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.' : '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.') + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)</div>' +
       '</footer>' +
     '</div>';
   }
 
   function viewListen(token) {
+    if (S.route && S.route.params && S.route.params.weak) return viewWeakListen(token);
     var si = S.settings.listenSi, ui = S.settings.listenUi;
     var su = si != null ? S.meta.subjects[si] : null;
     var unitOk = su && su.units && su.units[ui] && su.units[ui].oxWithAudio > 0;
@@ -5076,8 +5501,10 @@
         return '<button type="button" class="' + (st.goal === n ? 'on' : '') + '" data-act="set-goal" data-v="' + n + '">' + n + '</button>';
       }).join('');
     }
+    ensureEssenceReady().then(refreshAchDom);
     return '<div class="screen narrow">' +
       topbar({ title: '내 학습', sub: '통계와 학습 설정' }) +
+      myAchCardHTML() +
       readinessCardHTML() +
       reviewSummaryHTML() +
       accountCardHTML() +
@@ -6716,6 +7143,7 @@
         S.progress = defaultProgress(); saveProgress();
         S.srs = defaultSrs(); saveSrs();
         S.mastery = defaultMastery(); saveMastery();
+        S.ach = defaultAch(); saveAch(); S.achIdx = null;
         closeSheet(); S.session = null; S.listen = null;
         toast('학습 기록을 초기화했어요.');
         render();
@@ -6928,6 +7356,7 @@
         S.trial = defaultTrial(); saveTrial();
         S.srs = defaultSrs(); saveSrs();
         S.mastery = defaultMastery(); saveMastery();
+        S.ach = defaultAch(); saveAch(); S.achIdx = null;
         try { localStorage.removeItem(LS.order); } catch (e) {}
         S.session = null; S.listen = null; S.checkout = null;
         S.authUi = { tab: 'login', agreeTerms: false, marketing: false, email: '' };
@@ -7091,6 +7520,7 @@
       LS.essence = pfx + ex + '_essence';
       LS.order = pfx + ex + '_order';
       LS.mastery = pfx + ex + '_mastery';
+      LS.ach = pfx + ex + '_ach';
       document.title = S.meta.appTitle || document.title;
       document.body.dataset.exam = ex;
       document.body.classList.add('owl-protected');
@@ -7106,6 +7536,10 @@
       if (!S.srs || typeof S.srs !== 'object' || Array.isArray(S.srs)) S.srs = {};
       S.mastery = loadStore(LS.mastery, {});
       if (!S.mastery || typeof S.mastery !== 'object' || Array.isArray(S.mastery)) S.mastery = {};
+      S.ach = loadStore(LS.ach, defaultAch());
+      if (!S.ach || typeof S.ach !== 'object' || Array.isArray(S.ach)) S.ach = defaultAch();
+      if (!S.ach.c || typeof S.ach.c !== 'object' || Array.isArray(S.ach.c)) S.ach.c = {};
+      achSeedFromMastery();
       if (!Array.isArray(S.questions)) S.questions = [];
       if (!S.progress.counts) S.progress.counts = {};
       if (!S.progress.where) S.progress.where = {};
@@ -7175,7 +7609,7 @@
   // 검증·결제 연동용 훅 (읽기 전용 상태 노출 + 유료화 플러그인 제어)
   window.__OWL = {
     route: function () { return S.route; },
-    state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, mastery: S.mastery, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome, order: LS.order, mastery: LS.mastery } }; },
+    state: function () { return { progress: S.progress, settings: S.settings, meta: S.meta, questions: S.questions, auth: S.auth, feedback: S.feedback, trial: S.trial, srs: S.srs, mastery: S.mastery, ach: S.ach, checkout: S.checkout, keys: { progress: LS.progress, settings: LS.settings, questions: LS.questions, auth: LS.auth, feedback: LS.feedback, trial: LS.trial, srs: LS.srs, welcome: LS.welcome, order: LS.order, mastery: LS.mastery, ach: LS.ach } }; },
     welcome: function () { return { seen: welcomeSeen(), key: LS.welcome, route: S.route.name }; },
     demo: function () { return { active: demoMode(), entry: _demoEntry, sessionKey: DEMO_SESSION_KEY, prefix: DEMO_LS_PREFIX, bar: !!document.getElementById('demoBar'), keys: { progress: LS.progress, settings: LS.settings, auth: LS.auth, trial: LS.trial, welcome: LS.welcome } }; },
     demoReset: function () { resetDemoState(); return true; },
@@ -7198,6 +7632,11 @@
     masterOnItem: function (it) { return masteryOnItem(it); },
     masteryDue: function () { return masteryDueList().map(function (x) { return { cid: x.cid, conceptName: x.conceptName, nextDueAt: x.m.nextDueAt, lastQid: x.m.lastQid }; }); },
     readiness: function () { return readinessInfo(); },
+    achievement: function () { return achInfo(); },
+    ach: function () { return S.ach; },
+    rxPreview: function () { return buildPrescriptionEntries(15); },
+    weakAudioPreview: function () { return buildWeakAudioEntries(); },
+    refreshAch: function () { refreshAchDom(); return achInfo(); },
     audioEl: function () { return A.el; },
     audioCur: function () { return A.cur; },
     session: function () { return S.session; },

@@ -115,7 +115,9 @@
     ],
     "note": "선발예정인원·응시료는 개별 시행계획 공고 때 확정돼요. (평균 60점 이상인 사람이 선발예정인원에 못 미치면 매 과목 40점 이상자 중 고득점자 순으로 충원)"
    }
-  }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
  },
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",

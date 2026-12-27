@@ -3314,3 +3314,103 @@ body[data-exam="jeongisan"].app-theme-royal .btn.gold {
   box-shadow: 0 0 0 1.5px #281704, 0 0 0 3px rgba(255, 255, 255, .32), 0 6px 14px rgba(40, 23, 4, .55);
 }
 /* ═══ 끝 ★ ② [jeongisan] ═══ */
+
+
+/* ════════════════════════════════════════════════════════════
+   📊 학업성취도 (예상 · 참고용) + 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북
+   부엉이 에듀 패밀리 공통 기본 스펙 — 영구 표준 (2026-12-27) · 모든 앱 빌드 자동 적용
+   ════════════════════════════════════════════════════════════ */
+/* 홈 상단 — 일정 | 알람 박스 바로 아래 가로 한 줄 성취도 바 */
+.home-ach { flex: 1 1 100%; width: 100%; display: block; margin-top: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); border-radius: 14px; padding: 9px 13px 11px; text-align: left; color: #fff; cursor: pointer; font-family: inherit; transition: transform .12s ease, background .15s ease; }
+.home-ach:hover { background: rgba(255,255,255,.13); }
+.home-ach:active { transform: scale(.985); }
+.home-ach .ha-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.home-ach .ha-label { font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: #F5F8FD; white-space: nowrap; }
+.home-ach .ha-label small { font-size: 10px; font-weight: 700; color: rgba(233,240,251,.72); margin-left: 2px; }
+.home-ach .ha-val { font-size: 15px; font-weight: 800; color: var(--gold-2, #EAC26C); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.home-ach .ha-track { position: relative; display: block; height: 8px; margin-top: 17px; border-radius: 999px; background: rgba(255,255,255,.20); }
+.home-ach .ha-fill { position: absolute; left: 0; top: 0; bottom: 0; display: block; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2, #EAC26C), var(--gold, #D9A441)); }
+.home-ach .ha-mark { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 1.5px dashed rgba(255,255,255,.92); }
+.home-ach .ha-mark-txt { position: absolute; left: 0; top: -13px; transform: translateX(-50%); font-size: 9.5px; line-height: 1; font-weight: 800; font-style: normal; letter-spacing: -.01em; color: rgba(233,240,251,.84); white-space: nowrap; }
+
+/* 홈 — 킬러 2종 1탭 버튼 */
+.killer-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+.killer-btn { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 11px 11px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--card); color: var(--ink); text-align: left; box-shadow: var(--shadow-sm); cursor: pointer; transition: transform .12s ease; }
+.killer-btn:active { transform: scale(.98); }
+.killer-btn .kb-ico { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; font-size: 17px; line-height: 1; background: var(--gold-soft); }
+.killer-btn .kb-body { min-width: 0; display: flex; flex-direction: column; line-height: 1.22; }
+.killer-btn .kb-body b { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+.killer-btn .kb-body span { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 2px; word-break: keep-all; }
+.killer-btn.rx { border-color: rgba(233,93,62,.36); background: linear-gradient(160deg, rgba(233,93,62,.09) 0%, var(--card) 64%); }
+.killer-btn.rx .kb-ico { background: rgba(233,93,62,.15); }
+.killer-btn.weakaudio .kb-ico { background: rgba(18,160,129,.15); }
+body.app-theme-dark .killer-btn { background: linear-gradient(180deg, var(--card) 0%, var(--app-card-2) 100%); border-color: var(--app-card-border); box-shadow: inset 0 1px 0 var(--app-card-hi), 0 6px 18px rgba(0,0,0,.22); }
+body.app-theme-dark .killer-btn.rx { border-color: rgba(233,93,62,.55); background: linear-gradient(160deg, rgba(233,93,62,.20) 0%, var(--card) 72%); }
+body.app-theme-dark .killer-btn .kb-body b { color: var(--ink); }
+
+/* 내 학습 — 학업성취도 상세 카드 */
+.ach-card { padding: 16px 16px 14px; margin-top: 6px; }
+.ach-head { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 800; color: var(--ink); }
+.ach-head .ach-sub-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+.ach-head .ach-info { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--navy-soft); color: var(--navy); font-size: 11px; font-weight: 800; cursor: help; margin-left: auto; }
+.ach-score-row { display: flex; align-items: flex-end; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+.ach-num { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; color: var(--navy); font-variant-numeric: tabular-nums; }
+.ach-side { min-width: 0; flex: 1 1 150px; padding-bottom: 3px; }
+.ach-remain { font-size: 14px; font-weight: 800; color: var(--gold-ink); letter-spacing: -.01em; word-break: keep-all; }
+.ach-remain.reached { color: var(--emerald); }
+.ach-passline { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+.ach-gauge { position: relative; height: 12px; border-radius: 999px; background: #EAEEF5; margin-top: 14px; }
+.ach-gauge > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2, #EAC26C), var(--gold, #D9A441) 45%, var(--navy)); }
+.ach-gauge .ach-gauge-mark { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dashed var(--navy-3, #2A4874); }
+.ach-low { margin-top: 11px; padding: 8px 11px; border-radius: 12px; background: var(--navy-soft); font-size: 12px; font-weight: 700; color: var(--ink-2); word-break: keep-all; }
+.ach-low b { color: var(--ink); font-weight: 800; }
+.ach-low.warn { background: var(--gold-soft); color: var(--gold-ink); border: 1px solid rgba(217,164,65,.45); }
+.ach-low.warn b { color: var(--gold-ink); }
+.ach-low .ach-fail-tag { font-weight: 800; }
+.ach-subs { display: grid; gap: 11px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ach-sub-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ach-sub-name { font-size: 12.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.ach-sub-pct { font-size: 12px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap; }
+.ach-sub-row.warn .ach-sub-pct { color: var(--gold-ink); }
+.ach-fail-badge { font-size: 10px; font-weight: 800; color: var(--gold-ink); background: var(--gold-soft); border: 1px solid rgba(217,164,65,.45); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.ach-review-btn { border: 1px solid var(--line-2); background: var(--card); color: var(--navy); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; cursor: pointer; }
+.ach-review-btn:active { transform: scale(.96); }
+.ach-sub-bar { height: 8px; border-radius: 999px; background: #EAEEF5; margin-top: 5px; overflow: hidden; }
+.ach-sub-bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--navy-3, #2A4874), var(--navy)); }
+.ach-sub-row.warn .ach-sub-bar > i { background: linear-gradient(90deg, #E7B75A, var(--gold, #D9A441)); }
+.ach-hint { font-size: 12px; color: var(--ink-2); font-weight: 700; line-height: 1.55; margin-top: 10px; }
+.ach-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 13px; }
+.ach-act { display: flex; flex-direction: column; gap: 2px; padding: 10px 11px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); text-align: left; cursor: pointer; min-width: 0; }
+.ach-act b { font-size: 12px; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+.ach-act span { font-size: 10.5px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.ach-act.rx { border-color: rgba(233,93,62,.40); background: linear-gradient(160deg, rgba(233,93,62,.08) 0%, var(--card) 65%); }
+.ach-formula { font-size: 10.5px; color: var(--muted); font-weight: 700; line-height: 1.55; margin-top: 10px; word-break: keep-all; }
+body.app-theme-dark .ach-gauge, body.app-theme-dark .ach-sub-bar { background: var(--app-track); }
+body.app-theme-dark .ach-gauge > i { background: linear-gradient(90deg, var(--app-gold-2), var(--app-gold)); }
+body.app-theme-dark .ach-gauge .ach-gauge-mark { border-left-color: rgba(255,255,255,.85); }
+body.app-theme-dark .ach-low { background: var(--app-surface-3); color: var(--ink-2); }
+body.app-theme-dark .ach-low b { color: var(--ink); }
+body.app-theme-dark .ach-low.warn { background: var(--gold-soft); color: var(--gold-ink); border-color: rgba(246,196,83,.45); }
+body.app-theme-dark .ach-low.warn b { color: var(--gold-ink); }
+body.app-theme-dark .ach-sub-bar > i { background: linear-gradient(90deg, var(--app-gold-2), var(--app-gold)); }
+body.app-theme-dark .ach-sub-row.warn .ach-sub-pct,
+body.app-theme-dark .ach-fail-badge { color: var(--gold-ink); }
+body.app-theme-dark .ach-fail-badge { background: rgba(246,196,83,.16); border-color: rgba(246,196,83,.45); }
+body.app-theme-dark .ach-review-btn { background: var(--app-surface-3); border-color: var(--line-2); color: var(--ink); }
+body.app-theme-dark .ach-act { background: var(--card); border-color: var(--app-card-border); }
+body.app-theme-dark .ach-act.rx { border-color: rgba(233,93,62,.55); background: linear-gradient(160deg, rgba(233,93,62,.20) 0%, var(--card) 70%); }
+
+/* 귀로만 — 약점 오디오북 상단 태그 */
+.listen-weak-tag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; color: #FFE08A; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+/* 귀로만 모드(약점 오디오북 포함) 상단바 — 다크 앱 테마에서도 밤색 유지 (--bg 가 라이트 토큰으로 덮여 흰 바탕에 흰 글자가 되던 문제 수정) */
+body.app-theme-dark[data-screen="listen"] .topbar,
+body[data-screen="listen"] .listen-screen .topbar { background: var(--night); border-bottom-color: transparent; }
+body.app-theme-dark[data-screen="listen"] .backbtn,
+body[data-screen="listen"] .listen-screen .backbtn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: #F2F6FD; box-shadow: none; }
+body.app-theme-dark[data-screen="listen"] .topbar-title,
+body[data-screen="listen"] .listen-screen .topbar-title { color: #F2F6FD; }
+body.app-theme-dark[data-screen="listen"] .topbar-sub,
+body[data-screen="listen"] .listen-screen .topbar-sub { color: rgba(234,241,251,.55); }
+body.app-theme-dark[data-screen="listen"] .gear-btn,
+body[data-screen="listen"] .listen-screen .gear-btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: #F2F6FD; box-shadow: none; }
+/* ═══ 끝 📊 학업성취도 + 킬러 2종 공통 모듈 ═══ */

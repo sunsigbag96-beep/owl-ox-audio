@@ -114,7 +114,9 @@
     ],
     "note": "선발예정인원·응시료는 시행계획 공고에서 확인해 주세요."
    }
-  }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
  },
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
