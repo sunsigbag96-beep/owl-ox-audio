@@ -162,7 +162,7 @@
     };
   }
   // 앱 테마 — 시험별 3종 (S.settings.studyTheme · localStorage 저장 · 설정 탭 + 학습 화면 ⚙️ 시트 3단 칩)
-  //   · 6호 소방설비기사(전기): 'shorts' 딥 테라코타(기본) · 'royal' 세이지 그린 · 'light' 밝은 브론즈
+  //   · 6호 소방설비기사(전기): 'shorts' 딥 테라코타(기본) · 'royal' 로열 네이비 · 'light' 밝은 브론즈
   //   2026-12-25 사용자 확정: 학습 화면뿐 아니라 앱 전체(홈·과목·오답노트·내 학습·설정·탭 바·헤더·카드·시트)에 즉시 반영.
   //   'light'만 기존 라이트 화면, 나머지(theme-dark)는 쇼츠형 다크 레이아웃을 공유한다.
   function studyThemeOptions() {
@@ -186,7 +186,7 @@
     ];
     if (S.meta && S.meta.examId === 'sobangelec') return [
       { id: 'shorts', label: '딥 테라코타', name: '딥 테라코타' },
-      { id: 'royal', label: '세이지 그린', name: '세이지 그린' },
+      { id: 'royal', label: '로열 네이비', name: '로열 네이비' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

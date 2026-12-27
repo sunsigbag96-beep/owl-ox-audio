@@ -2,9 +2,9 @@
  "examId": "sobangelec",
  "order": 6,
  "name": "소방설비기사(전기)",
- "builtAt": "2026-12-27T10:47:38+09:00",
- "buildHash": "322e0d95",
- "cacheName": "owl-frame-sobangelec-322e0d95",
+ "builtAt": "2026-12-27T11:08:01+09:00",
+ "buildHash": "f0d18fd8",
+ "cacheName": "owl-frame-sobangelec-f0d18fd8",
  "total": 4329,
  "counts": {
   "ox": 3713,
@@ -68,6 +68,6 @@
  },
  "iconMode": "generated",
  "files": 18,
- "distBytes": 14276379,
+ "distBytes": 14276368,
  "distMB": 13.62
 }

@@ -162,8 +162,8 @@
     };
   }
   // 앱 테마 — 시험별 3종 (S.settings.studyTheme · localStorage 저장 · 설정 탭 + 학습 화면 ⚙️ 시트 3단 칩)
-  //   · 1호 주택관리사보: 'shorts' 로열 블루(기본) · 'royal' 세이지 그린 · 'light' 밝은 블루
-  //   · 2호 공인중개사:   'shorts' 딥 에메랄드(기본) · 'royal' 로열 네이비 · 'light' 밝은 그린
+  //   · 1호 주택관리사보: 'shorts' 로열 블루(기본) · 'royal' 딥 머스타드 · 'light' 밝은 블루
+  //   · 2호 공인중개사:   'shorts' 딥 에메랄드(기본) · 'royal' 더스티 로즈 · 'light' 밝은 그린
   //   2026-12-25 사용자 확정: 학습 화면뿐 아니라 앱 전체(홈·과목·오답노트·내 학습·설정·탭 바·헤더·카드·시트)에 즉시 반영.
   //   'light'만 기존 라이트 화면, 나머지(theme-dark)는 쇼츠형 다크 레이아웃을 공유한다.
   function studyThemeOptions() {
@@ -171,7 +171,7 @@
     //   · ① 딥 톤(기본 shorts) · ② 확 다른 딥 톤(royal) · ③ 기존 밝은 라이트 그대로(light).
     if (S.meta && S.meta.examId === 'junggae') return [
       { id: 'shorts', label: '딥 에메랄드', name: '딥 에메랄드' },
-      { id: 'royal', label: '로열 네이비', name: '로열 네이비' },
+      { id: 'royal', label: '더스티 로즈', name: '더스티 로즈' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     // 3호 전기기사(보류) — 기존 그대로: 코발트 인디고 · 딥 사파이어 · 밝은 인디고
@@ -182,7 +182,7 @@
     ];
     if (S.meta && S.meta.examId === 'jutaek') return [
       { id: 'shorts', label: '로열 블루', name: '로열 블루' },
-      { id: 'royal', label: '세이지 그린', name: '세이지 그린' },
+      { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

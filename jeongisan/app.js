@@ -168,7 +168,7 @@
     };
   }
   // 앱 테마 — 시험별 3종 (S.settings.studyTheme · localStorage 저장 · 설정 탭 + 학습 화면 ⚙️ 시트 3단 칩)
-  //   · 4호 전기산업기사: 'shorts' 딥 틸 블루(기본) · 'royal' 세이지 그린 · 'light' 밝은 틸
+  //   · 4호 전기산업기사: 'shorts' 딥 틸 블루(기본) · 'royal' 딥 앰버 · 'light' 밝은 틸
   //   2026-12-25 사용자 확정: 학습 화면뿐 아니라 앱 전체(홈·과목·오답노트·내 학습·설정·탭 바·헤더·카드·시트)에 즉시 반영.
   //   'light'만 기존 라이트 화면, 나머지(theme-dark)는 쇼츠형 다크 레이아웃을 공유한다.
   function studyThemeOptions() {
@@ -187,7 +187,7 @@
     ];
     if (S.meta && S.meta.examId === 'jeongisan') return [
       { id: 'shorts', label: '딥 틸 블루', name: '딥 틸 블루' },
-      { id: 'royal', label: '세이지 그린', name: '세이지 그린' },
+      { id: 'royal', label: '딥 앰버', name: '딥 앰버' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [
