@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 소방안전관리자 2급 기출 OX 문제집",
+  "short_name": "소방안전관리자2급OX",
+  "description": "강습 직후 60분 시험을 위해 숫자·기한·점검표·수원·방수량 계산·응급처치까지 짚어 주는 소방안전관리자 2급 제1·제2과목 O/X·계산. 3단 해설·오답노트·마스터 모드.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4F3F12",
+  "theme_color": "#7A6220",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
