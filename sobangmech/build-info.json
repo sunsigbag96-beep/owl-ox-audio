@@ -1,0 +1,73 @@
+{
+ "examId": "sobangmech",
+ "order": 8,
+ "name": "소방설비기사(기계)",
+ "builtAt": "2026-12-27T09:00:16+09:00",
+ "buildHash": "2517497c",
+ "cacheName": "owl-frame-sobangmech-2517497c",
+ "total": 3987,
+ "counts": {
+  "ox": 2870,
+  "calc": 1117,
+  "short": 0
+ },
+ "withAudio": 3987,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "소방원론",
+   "round": "필기",
+   "total": 1031,
+   "withAudio": 1031,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 1,
+   "name": "소방유체역학",
+   "round": "필기",
+   "total": 1166,
+   "withAudio": 1166,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7
+  },
+  {
+   "si": 2,
+   "name": "소방관계법규",
+   "round": "필기",
+   "total": 927,
+   "withAudio": 927,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "소방기계시설의 구조 및 원리",
+   "round": "필기",
+   "total": 863,
+   "withAudio": 863,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 40,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/sobangmech/main/s0.json": "d642b17b6a67a9cef391df825c3a0439ad9501ad3bcee54e88a1073bda178194",
+  "exams/sobangmech/main/s1.json": "1d0ad22ef6efa492c9949a74ee2492bda200c9686477f235addf5ab7504f5adf",
+  "exams/sobangmech/main/s2.json": "55c57d325aeda5d2b214892bae533ef67c0e066357e506e796fbc32d47415950",
+  "exams/sobangmech/main/s3.json": "f8ae4dab7ffb4cdb71e140fb388cda5cc177407e5a9f292b35d29d9a39f70420",
+  "audio_index": "02eb35895da46872a5a09c5b84fe34a81a862059e6fb2f5b58b593265b4aec6c",
+  "catalog": "fab52349166f9002e36e409a5a6abf14dc81c3604efdd76d10b6c17027abcc7d"
+ },
+ "iconMode": "generated",
+ "files": 18,
+ "distBytes": 13319927,
+ "distMB": 12.7
+}
