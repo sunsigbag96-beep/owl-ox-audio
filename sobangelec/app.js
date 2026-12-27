@@ -162,16 +162,18 @@
     };
   }
   // 앱 테마 — 시험별 3종 (S.settings.studyTheme · localStorage 저장 · 설정 탭 + 학습 화면 ⚙️ 시트 3단 칩)
-  //   · 1호 주택관리사보: 'shorts' 딥 네이비(기본) · 'royal' 로열 블루 · 'light' 밝은 블루
-  //   · 2호 공인중개사:   'shorts' 딥 포레스트(기본) · 'emerald' 에메랄드 · 'light' 밝은 그린
+  //   · 6호 소방설비기사(전기): 'shorts' 딥 테라코타(기본) · 'royal' 세이지 그린 · 'light' 밝은 브론즈
   //   2026-12-25 사용자 확정: 학습 화면뿐 아니라 앱 전체(홈·과목·오답노트·내 학습·설정·탭 바·헤더·카드·시트)에 즉시 반영.
   //   'light'만 기존 라이트 화면, 나머지(theme-dark)는 쇼츠형 다크 레이아웃을 공유한다.
   function studyThemeOptions() {
+    // 2026-12-27 사장님 지시 — 3색 옵션이 1·2가 거의 같다 → 서로 완전히 다른 딥 톤 3계열(이종 원칙 · FAMILY-COLOR-SYSTEM.md §3)로 교체.
+    //   · ① 딥 톤(기본 shorts) · ② 확 다른 딥 톤(royal) · ③ 기존 밝은 라이트 그대로(light).
     if (S.meta && S.meta.examId === 'junggae') return [
       { id: 'shorts', label: '딥 포레스트', name: '딥 포레스트' },
       { id: 'emerald', label: '에메랄드', name: '에메랄드' },
       { id: 'light', label: '밝은 그린', name: '밝은 그린' },
     ];
+    // 3호 전기기사(보류) — 기존 그대로: 코발트 인디고 · 딥 사파이어 · 밝은 인디고
     if (S.meta && S.meta.examId === 'jeongigisa') return [
       { id: 'shorts', label: '일렉트릭 블루', name: '일렉트릭 블루' },
       { id: 'royal', label: '로열 블루', name: '로열 블루' },
@@ -184,12 +186,12 @@
     ];
     if (S.meta && S.meta.examId === 'sobangelec') return [
       { id: 'shorts', label: '딥 테라코타', name: '딥 테라코타' },
-      { id: 'royal', label: '번트 앰버', name: '번트 앰버' },
-      { id: 'light', label: '밝은 브론즈', name: '밝은 브론즈' },
+      { id: 'royal', label: '세이지 그린', name: '세이지 그린' },
+      { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [
-      { id: 'shorts', label: '딥 네이비', name: '딥 네이비' },
-      { id: 'royal', label: '로열 블루', name: '로열 블루' },
+      { id: 'shorts', label: '로열 블루', name: '로열 블루' },
+      { id: 'royal', label: '세이지 그린', name: '세이지 그린' },
       { id: 'light', label: '밝은 블루', name: '밝은 블루' },
     ];
   }
@@ -3180,7 +3182,12 @@
   function owlMascotHTML() {
     var mv = mascotVariant();
     var prop = PROP_ICONS[mv.prop] ? '<span class="owl-prop" data-prop="' + esc(mv.prop) + '" title="' + esc(mv.concept || '') + '">' + PROP_ICONS[mv.prop] + '</span>' : '';
-    var art = '<img class="owl-svg owl-img" src="icons/icon-192.png" alt="부엉이" decoding="async">';
+    // 2026-12-27 🦉 헤더 부엉이 가시성 — 평면 테마색 아이콘(어두운 딥 톤 배경에서 눈·부리만 떠 보임) 대신
+    //   아이보리 원형 배지(#FBF5E6) + 골드 테두리 + 전신 부엉이 실루엣(OWL_SVG: 귀·머리·양 날개·배깃털·발)으로 교체.
+    //   1호(jutaek)·2호(junggae)는 밝은 바탕 3D 부엉이 이미지라 종전 그대로 둔다.
+    var _examIdForOwl = (S.meta && S.meta.examId) || '';
+    var _flatOwlIcon = !!_examIdForOwl && _examIdForOwl !== 'jutaek' && _examIdForOwl !== 'junggae';
+    var art = _flatOwlIcon ? OWL_SVG : '<img class="owl-svg owl-img" src="icons/icon-192.png" alt="부엉이" decoding="async">';
     return '<span class="owl-mark" data-mascot="' + esc(mv.id || 'base') + '" title="' + esc(mv.label || '부엉이') + '">' + art + prop + '</span>';
   }
   function heroDecoHTML() {

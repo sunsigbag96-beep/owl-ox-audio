@@ -2,9 +2,9 @@
  "examId": "sobangmech",
  "order": 8,
  "name": "소방설비기사(기계)",
- "builtAt": "2026-12-27T10:19:38+09:00",
- "buildHash": "0f1da7a7",
- "cacheName": "owl-frame-sobangmech-0f1da7a7",
+ "builtAt": "2026-12-27T10:47:38+09:00",
+ "buildHash": "6f3ca023",
+ "cacheName": "owl-frame-sobangmech-6f3ca023",
  "total": 3987,
  "counts": {
   "ox": 2870,
@@ -68,6 +68,6 @@
  },
  "iconMode": "generated",
  "files": 18,
- "distBytes": 13320924,
- "distMB": 12.7
+ "distBytes": 13322601,
+ "distMB": 12.71
 }
