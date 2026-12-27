@@ -1,0 +1,62 @@
+{
+ "examId": "jeonggineung",
+ "order": 5,
+ "name": "전기기능사",
+ "builtAt": "2026-12-27T13:56:36+09:00",
+ "buildHash": "a36402c8",
+ "cacheName": "owl-frame-jeonggineung-a36402c8",
+ "total": 641,
+ "counts": {
+  "ox": 626,
+  "calc": 15,
+  "short": 0
+ },
+ "withAudio": 641,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "전기이론",
+   "round": "필기",
+   "total": 180,
+   "withAudio": 180,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 1,
+   "name": "전기기기",
+   "round": "필기",
+   "total": 190,
+   "withAudio": 190,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 2,
+   "name": "전기설비",
+   "round": "필기",
+   "total": 271,
+   "withAudio": 271,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jeonggineung/main/s0.json": "83c4aefe8772954ee19e6f83893c4522d18f29069124c69b3046f2ad4258d47b",
+  "exams/jeonggineung/main/s1.json": "f6437da63973353f4c1a4cf6a4189aaec1b0470f16256eb0c08c46b47ad2de77",
+  "exams/jeonggineung/main/s2.json": "77af6cdcd4d3cc5f0acf5ad1ef6ddc69982c73424f2b5f99d5d4d0471ac9d0c8",
+  "audio_index": "3f6d2e99ed558643792284fff20e32b4f18d1c280cc406c9771a65a87c521269",
+  "catalog": "71545b31e89fc76a987466909fb06b4669b74b479a5b06bbb36ac1966e76ece1"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 2839983,
+ "distMB": 2.71
+}
