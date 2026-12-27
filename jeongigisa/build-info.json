@@ -1,0 +1,84 @@
+{
+ "examId": "jeongigisa",
+ "order": 3,
+ "name": "전기기사",
+ "builtAt": "2026-12-27T12:23:44+09:00",
+ "buildHash": "17ef9781",
+ "cacheName": "owl-frame-jeongigisa-17ef9781",
+ "total": 4594,
+ "counts": {
+  "ox": 3325,
+  "calc": 1269,
+  "short": 0
+ },
+ "withAudio": 4594,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "전기자기학",
+   "round": "필기",
+   "total": 710,
+   "withAudio": 710,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 1,
+   "name": "전력공학",
+   "round": "필기",
+   "total": 845,
+   "withAudio": 845,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7
+  },
+  {
+   "si": 2,
+   "name": "전기기기",
+   "round": "필기",
+   "total": 949,
+   "withAudio": 949,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "회로이론 및 제어공학",
+   "round": "필기",
+   "total": 1185,
+   "withAudio": 1185,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 4,
+   "name": "전기설비기술기준 및 판단기준",
+   "round": "필기",
+   "total": 905,
+   "withAudio": 905,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 28,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jeongigisa/main/s0.json": "b4e2f181d917de572a86ec4dce74607871d40164e6f5e3c2bd3e70c5aa1a98c6",
+  "exams/jeongigisa/main/s1.json": "441f02b41bf6d76741984ef2a6caf78a90646c3731a224708f0a36127efa85dd",
+  "exams/jeongigisa/main/s2.json": "589c6470198d0718a28b40df7de67f5a347e41402d2b630ff544b4a06032e9a2",
+  "exams/jeongigisa/main/s3.json": "4304c118b6cf94bdf6b1824500dc353a186167b2036217ed2abba7cc35865447",
+  "exams/jeongigisa/main/s4.json": "5a07dd0adb008a312d4069662250d2c986cf8100b368ee6401c1917e1ae10d08",
+  "audio_index": "7e16de03b50de8b1105070d8866e468f5f2d2cee6fb659074a785defd7b20837",
+  "catalog": "71545b31e89fc76a987466909fb06b4669b74b479a5b06bbb36ac1966e76ece1"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 14335813,
+ "distMB": 13.67
+}
