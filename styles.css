@@ -3421,3 +3421,22 @@ body[data-exam="junggae"].app-theme-light .study-sheet .sh-theme-seg > button.on
   background: linear-gradient(180deg, #17A47E 0%, #0B745D 100%); color: #fff;
   box-shadow: 0 2px 8px rgba(11, 116, 93, .30), inset 0 0 0 1.5px rgba(15, 155, 126, .55);
 }
+
+/* ═══ ★ ② [jutaek] 딥 머스타드 — 골드 버튼 경계 보강 (apply_royal_recolor.py · ② 블록 밖 파일 끝) ═══ */
+/* ★ ② 딥 머스타드 — 노랑·황금 계열 배경에서 골드 포인트(#F6C945) 버튼이 묻히지 않게: 짙은 테두리 + 크림 헤일로 + 딥 섀도 */
+body[data-exam="jutaek"].app-theme-royal .cta {
+  box-shadow: 0 0 0 2px #211905, 0 0 0 4px rgba(255, 255, 255, .42), 0 14px 28px rgba(33, 25, 5, .55);
+}
+body[data-exam="jutaek"].app-theme-royal .tab.on {
+  box-shadow: 0 0 0 1.5px #211905, 0 0 0 3px rgba(255, 255, 255, .36), 0 4px 12px rgba(33, 25, 5, .55), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+body[data-exam="jutaek"].app-theme-royal .seg > button.on,
+body[data-exam="jutaek"].app-theme-royal .settings-screen .set-display-seg > button.on,
+body[data-exam="jutaek"].app-theme-royal .study-sheet .sh-theme-seg > button.on {
+  box-shadow: 0 0 0 1.5px #211905, 0 0 0 3px rgba(255, 255, 255, .36), 0 2px 8px rgba(33, 25, 5, .55);
+}
+body[data-exam="jutaek"].app-theme-royal .study-screen.theme-royal .actbar .nextbtn,
+body[data-exam="jutaek"].app-theme-royal .btn.gold {
+  box-shadow: 0 0 0 1.5px #211905, 0 0 0 3px rgba(255, 255, 255, .32), 0 6px 14px rgba(33, 25, 5, .55);
+}
+/* ═══ 끝 ★ ② [jutaek] ═══ */
