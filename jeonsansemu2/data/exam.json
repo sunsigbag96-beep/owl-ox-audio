@@ -1,0 +1,602 @@
+{
+ "schemaVersion": 1,
+ "examId": "jeonsansemu2",
+ "order": 21,
+ "name": "전산세무 2급",
+ "nameLong": "전산세무 2급(한국세무사회) — 이론",
+ "shortName": "전산세무2급OX",
+ "appTitle": "부엉이 전산세무 2급 기출 OX 문제집",
+ "appName": "부엉이 전산세무 2급 기출 OX 문제집",
+ "description": "전산세무 2급 이론(재무회계·원가회계·부가가치세·소득세) 300문항을 O/X로 익히는 문제집. 이론 30%(객관식 15문항) + 실무 70% 합산 100점 만점 70점 이상, 2026년 개정 세법·회계기준까지 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "brand": {
+  "sub": "이론 4과목 · 실무 KcLep 70% 합산",
+  "mascotVariant": {
+   "id": "plum",
+   "label": "딥 플럼 전산세무 부엉이",
+   "concept": "세무 회계 · 딥 플럼",
+   "prop": "calculator",
+   "deco": "receipt"
+  }
+ },
+ "theme": {
+  "themeColor": "#552A4F",
+  "backgroundColor": "#1A0C18",
+  "primary": "#552A4F",
+  "primary2": "#7E4C77",
+  "primary3": "#80547A",
+  "primarySoft": "#f0dceb",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(225,160,215,.30)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(85,42,79,.12)",
+  "series": {
+   "badge": "21호 · 전산세무 2급",
+   "concept": "세무 회계 · 딥 플럼",
+   "deco": "receipt",
+   "decoLabel": "플럼 세무 영수증 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국세무사회 전산세무 2급 출제범위 · 일반기업회계기준·부가가치세법·소득세법 2026년 귀속 현행 기준(2026-12-28 확인)",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "이론",
+   "subjects": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국세무사회 전산세무 2급 2027년 시험일정(2026-12-09 공고 확인 · 2026-12-28 재확인) — 제130회 접수 2027-01-01~01-08 · 시험 2027-01-30(토) · 합격발표 2027-02-25 · 연 6회 시행(제130~135회) · 시험 12:30~14:00(90분)",
+  "caution": "접수 마감은 2027년 1월 8일 18시까지예요. 시험은 12:30~14:00(90분)에 이론(객관식 15문항, 30%)과 실무(KcLep, 70%)를 함께 치러요. 회차별 시험장·시험 시간은 한국세무사회(license.kacpta.or.kr) 공식 공고에서 다시 확인해 주세요.",
+  "sessions": {
+   "이론": {
+    "examDate": "2027-01-30",
+    "examDay": "토",
+    "regStart": "2027-01-01",
+    "regEnd": "2027-01-08",
+    "regLabel": "1.1~1.8",
+    "extraLabel": "제130회",
+    "announceDate": "2027-02-25",
+    "announceLabel": "2.25",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "한국세무사회 전산세무 2급 시험 안내 확인(2026-12-28) — 이론 30%(객관식 4지선다 15문항 · 재무회계 10%·원가회계 10%·세무회계(부가가치세·소득세) 10%) + 실무 70%(KcLep 프로그램 실기) 합산 100점 만점 70점 이상 · 이론·실무별 최저 점수 없음 · 시험시간 90분",
+  "rounds": {
+   "이론": {
+    "type": "절대평가",
+    "lines": [
+     "이론 30% + 실무 70% 합산 100점 만점",
+     "70점 이상 합격 · 과목별 과락 없음"
+    ],
+    "note": "이 앱은 전산세무 2급 이론(30%)만 다뤄요. 이론은 객관식 4지선다 15문항(문항당 2점)으로 재무회계·원가회계·세무회계(부가가치세·소득세)에서 10%씩 나와요. 실무는 KcLep(케이렙) 프로그램 실기 70점이고, 이론·실무를 합산해 100점 만점에 70점 이상이면 합격해요. 이론·실무별 최저 점수(과락)는 없어요."
+   }
+  },
+  "passLine": 70,
+  "noFailCut": true,
+  "noFailNote": "이론 30% + 실무 70% 합산 100점 만점 70점 이상"
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "jeonsansemu2"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "회계기준·세법 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 전산세무 2급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "전산세무 2급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국세무사회 전산세무 2급",
+  "sourceShort": "한국세무사회 전산세무 2급 출제범위 기반 자체 창작 변형 300문항(이론)",
+  "sourceNotice": "이 앱의 문항은 한국세무사회 전산세무 2급 출제범위와 일반기업회계기준·부가가치세법·소득세법 2026년 귀속 현행 기준을 바탕으로 직접 작성한 자체 창작 변형 300문항(이론)입니다. 기출문제의 복제가 아니며, 한국세무사회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다. 실무(KcLep 실기)는 다루지 않습니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재무회계",
+   "round": "이론",
+   "total": 93,
+   "counts": {
+    "ox": 93,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 93,
+   "audioCounts": {
+    "ox": 93,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 93,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "재무보고 개념체계와 재무제표",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "당좌자산과 재고자산",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "유형자산·무형자산 및 투자자산",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "부채와 충당부채·자본",
+     "total": 23,
+     "counts": {
+      "ox": 23,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 23,
+     "audioCounts": {
+      "ox": 23,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 23,
+     "oxWithAudio": 23,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "수익인식과 회계변경·오류수정",
+     "total": 14,
+     "counts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 14,
+     "audioCounts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 14,
+     "oxWithAudio": 14,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "원가회계",
+   "round": "이론",
+   "total": 57,
+   "counts": {
+    "ox": 57,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 57,
+   "audioCounts": {
+    "ox": 57,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 57,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "원가의 분류와 제조원가명세서",
+     "total": 14,
+     "counts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 14,
+     "audioCounts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 14,
+     "oxWithAudio": 14,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "부문별 원가계산",
+     "total": 14,
+     "counts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 14,
+     "audioCounts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 14,
+     "oxWithAudio": 14,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "개별원가계산과 종합원가계산",
+     "total": 22,
+     "counts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 22,
+     "audioCounts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 22,
+     "oxWithAudio": 22,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "결합원가계산과 원가조정",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "부가가치세",
+   "round": "이론",
+   "total": 89,
+   "counts": {
+    "ox": 89,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 89,
+   "audioCounts": {
+    "ox": 89,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 89,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "총칙과 과세거래",
+     "total": 31,
+     "counts": {
+      "ox": 31,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 31,
+     "audioCounts": {
+      "ox": 31,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 31,
+     "oxWithAudio": 31,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "과세표준과 세금계산서",
+     "total": 22,
+     "counts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 22,
+     "audioCounts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 22,
+     "oxWithAudio": 22,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "매입세액 불공제·의제매입·공통매입",
+     "total": 15,
+     "counts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 15,
+     "audioCounts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 15,
+     "oxWithAudio": 15,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "신고·납부·간이과세·가산세",
+     "total": 21,
+     "counts": {
+      "ox": 21,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 21,
+     "audioCounts": {
+      "ox": 21,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 21,
+     "oxWithAudio": 21,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "소득세",
+   "round": "이론",
+   "total": 61,
+   "counts": {
+    "ox": 61,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 61,
+   "audioCounts": {
+    "ox": 61,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 61,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "납세의무자와 소득의 구분",
+     "total": 23,
+     "counts": {
+      "ox": 23,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 23,
+     "audioCounts": {
+      "ox": 23,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 23,
+     "oxWithAudio": 23,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "인적공제와 특별·기타 소득공제",
+     "total": 15,
+     "counts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 15,
+     "audioCounts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 15,
+     "oxWithAudio": 15,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "세액공제와 원천징수·신고",
+     "total": 23,
+     "counts": {
+      "ox": 23,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 23,
+     "audioCounts": {
+      "ox": 23,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 23,
+     "oxWithAudio": 23,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

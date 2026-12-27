@@ -1,0 +1,73 @@
+{
+ "examId": "jeongcheo_func",
+ "order": 20,
+ "name": "프로그래밍기능사",
+ "builtAt": "2026-12-28T04:41:35+09:00",
+ "buildHash": "f6424464",
+ "cacheName": "owl-frame-jeongcheo_func-f6424464",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "프로그래밍 언어",
+   "round": "필기",
+   "total": 90,
+   "withAudio": 90,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 1,
+   "name": "응용SW기초기술",
+   "round": "필기",
+   "total": 90,
+   "withAudio": 90,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 2,
+   "name": "SQL 활용",
+   "round": "필기",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 3,
+   "name": "정보시스템 기초기술",
+   "round": "필기",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  }
+ ],
+ "units": 10,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jeongcheo_func/main/s0.json": "c210d3afe0a5f277c37f49fd34ee1dddde5dc670ba240cd04abe06cc61cd13b6",
+  "exams/jeongcheo_func/main/s1.json": "b2213ef7a72bb71af22fa07a68e022c70ab966867cdd42ff72cc6735605ab879",
+  "exams/jeongcheo_func/main/s2.json": "c786faff80e8ca5bd64f7c1cb4992776b17b25d74b965b06f6b6a5a069b6bf01",
+  "exams/jeongcheo_func/main/s3.json": "4b6244e98ec694611b5aeddce0e5fa35c5724092311144ce1ccffedad561d8d8",
+  "audio_index": "f1da9c48d480cff123227c98be8e97edf5656cb6eb88c58dbcd5864853ab4e86",
+  "catalog": "845dc9e147fd6cafe86adddfd77cebf561ec0f10babb0604ae63d4a06b5aba09"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 2273991,
+ "distMB": 2.17
+}

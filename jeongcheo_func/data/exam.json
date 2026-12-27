@@ -1,0 +1,488 @@
+{
+ "schemaVersion": 1,
+ "examId": "jeongcheo_func",
+ "order": 20,
+ "name": "프로그래밍기능사",
+ "nameLong": "프로그래밍기능사(구 정보처리기능사)(한국산업인력공단 큐넷)",
+ "shortName": "프로그래밍OX",
+ "appTitle": "부엉이 프로그래밍기능사 기출 OX 문제집",
+ "appName": "부엉이 프로그래밍기능사 기출 OX 문제집",
+ "description": "프로그래밍기능사(구 정보처리기능사) 필기 4과목(프로그래밍 언어·응용SW기초기술·SQL 활용·정보시스템 기초기술) 300문항을 O/X로 익히는 문제집. 60문항·60분, 100점 만점 60점 이상(과락 없음), 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "brand": {
+  "sub": "필기 60문항 · 60분",
+  "mascotVariant": {
+   "id": "amethyst",
+   "label": "딥 아메시스트 프로그래밍 부엉이",
+   "concept": "프로그래밍·SQL · 딥 아메시스트",
+   "prop": "terminal",
+   "deco": "codeblock"
+  }
+ },
+ "theme": {
+  "themeColor": "#45306B",
+  "backgroundColor": "#140E24",
+  "primary": "#45306B",
+  "primary2": "#4F3877",
+  "primary3": "#65509A",
+  "primarySoft": "#dcd5f0",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(175,150,235,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(69,48,107,.12)",
+  "series": {
+   "badge": "20호 · 프로그래밍기능사",
+   "concept": "프로그래밍·SQL · 딥 아메시스트",
+   "deco": "codeblock",
+   "decoLabel": "아메시스트 코드 블록 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "프로그래밍기능사(구 정보처리기능사) 출제기준(2026 개편) · 한국산업인력공단 큐넷 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27) · 큐넷 프로그래밍기능사 종목안내 확인(2026-12-28) — 2027년 기능사 정기검정 연 4회 · 제1회 필기 원서접수 2027-01-05~01-08 · 필기시험 2027-01-19~01-23 · 필기 합격발표 2027-01-29 · 실기 원서접수 2027-02-02~02-05 · 실기시험 2027-03-13~03-31 · 최종 합격발표 1차 2027-04-09 / 2차 2027-04-16",
+  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 1.19~1.23 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 필기 합격자는 실기 원서접수(2.2~2.5)를 따로 해야 하고, 회차별 시험장과 변경 여부는 큐넷 공고에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-01-19",
+    "examDay": "화",
+    "regStart": "2027-01-05",
+    "regEnd": "2027-01-08",
+    "regLabel": "1.5~1.8",
+    "extraLabel": "제1회",
+    "announceDate": "2027-01-29",
+    "announceLabel": "1.29",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격법 시행령 제20조① · 한국산업인력공단 큐넷 프로그래밍기능사 종목안내 확인(2026-12-28) — 필기: 프로그래밍 언어·응용SW기초기술·SQL 활용·정보시스템 기초기술 4과목, 객관식 4지 택일형 60문항·60분 · 100점 만점 60점 이상(60문항 중 36문항) · 과목 구분 없이 총점만 반영(과목별 과락 없음) · 실기: 기초프로그래밍 실무 100점 만점 60점 이상",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "100점 만점 60점 이상(60문항 중 36문항)",
+     "4과목 통합 60문항 · 과목별 과락 없음"
+    ],
+    "note": "프로그래밍기능사(구 정보처리기능사) 필기는 프로그래밍 언어·응용SW기초기술·SQL 활용·정보시스템 기초기술 4과목을 합쳐 객관식 4지 택일형 60문항·60분으로 치러요. 과목을 나누지 않아 과락이 없고 100점 만점에 60점 이상(36문항)이면 합격이에요. 실기는 기초프로그래밍 실무로 100점 만점에 60점 이상이에요."
+   }
+  },
+  "passLine": 60,
+  "noFailCut": true,
+  "noFailNote": "필기 100점 만점 60점 이상(과락 없음)"
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "jeongcheo_func"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·코드·SQL 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 프로그래밍기능사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "프로그래밍기능사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(큐넷) · 프로그래밍기능사(구 정보처리기능사) 출제기준",
+  "sourceShort": "프로그래밍기능사(구 정보처리기능사) 출제기준(큐넷) 기반 자체 창작 변형 300문항",
+  "sourceNotice": "이 앱의 문항은 한국산업인력공단 프로그래밍기능사(구 정보처리기능사) 출제기준(2026년 개편)을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "프로그래밍 언어",
+   "round": "필기",
+   "total": 90,
+   "counts": {
+    "ox": 90,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 90,
+   "audioCounts": {
+    "ox": 90,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 90,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "변수·자료형·연산자",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "조건문과 반복문",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "배열·함수·포인터·객체지향",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "응용SW기초기술",
+   "round": "필기",
+   "total": 90,
+   "counts": {
+    "ox": 90,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 90,
+   "audioCounts": {
+    "ox": 90,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 90,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "CPU·기억장치·진법 변환",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "운영체제와 프로세스 관리",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "네트워크와 정보보안",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "SQL 활용",
+   "round": "필기",
+   "total": 60,
+   "counts": {
+    "ox": 60,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 60,
+   "audioCounts": {
+    "ox": 60,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 60,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "관계형 DB 모델과 키",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "DDL·DML·DCL과 조회문",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "정보시스템 기초기술",
+   "round": "필기",
+   "total": 60,
+   "counts": {
+    "ox": 60,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 60,
+   "audioCounts": {
+    "ox": 60,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 60,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "SW 생명주기와 요구분석",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "테스트와 형상관리·패키지",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

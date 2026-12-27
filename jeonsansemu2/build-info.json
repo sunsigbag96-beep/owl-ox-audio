@@ -1,0 +1,73 @@
+{
+ "examId": "jeonsansemu2",
+ "order": 21,
+ "name": "전산세무 2급",
+ "builtAt": "2026-12-28T04:41:35+09:00",
+ "buildHash": "a20d71c2",
+ "cacheName": "owl-frame-jeonsansemu2-a20d71c2",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재무회계",
+   "round": "이론",
+   "total": 93,
+   "withAudio": 93,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 1,
+   "name": "원가회계",
+   "round": "이론",
+   "total": 57,
+   "withAudio": 57,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 2,
+   "name": "부가가치세",
+   "round": "이론",
+   "total": 89,
+   "withAudio": 89,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 3,
+   "name": "소득세",
+   "round": "이론",
+   "total": 61,
+   "withAudio": 61,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  }
+ ],
+ "units": 16,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jeonsansemu2/main/s0.json": "213d8e9fe26b3d5e114115720a209ee746b3ebde4856c882865cafc83338dd71",
+  "exams/jeonsansemu2/main/s1.json": "22bc90d858e3c0fb77e652ad57b0fe0cd6327a873a815f10d4882e54f30702f5",
+  "exams/jeonsansemu2/main/s2.json": "de67f0023161efd400115c41cd615caa1ec6a9c8de28f90634b48102a870120b",
+  "exams/jeonsansemu2/main/s3.json": "fe36234e6d3977790567022268627afc17387a72b6afa767ad30c423e73cc513",
+  "audio_index": "9fc828a79ba9759a27653c775abfffddf1b5882b31bc8f9e78f9e0a2175f0606",
+  "catalog": "903002723acc16d8c746a1bb1d2a6867d5c9ec912bfcfa22fd65d2c3455a40b4"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 2390524,
+ "distMB": 2.28
+}
