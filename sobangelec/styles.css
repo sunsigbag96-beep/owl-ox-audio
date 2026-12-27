@@ -3446,7 +3446,7 @@ body[data-exam="sobangelec"] .study-screen .resultbanner .rtitle { overflow-wrap
 
 
 /* ════════════════════════════════════════════════════════════
-   📊 학업성취도 (예상 · 참고용) + 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북
+   📊 학업성취도 (빈출·개념이해 종합) · ⏳ 시간 감쇠 + 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북
    부엉이 에듀 패밀리 공통 기본 스펙 — 영구 표준 (2026-12-27) · 모든 앱 빌드 자동 적용
    ════════════════════════════════════════════════════════════ */
 /* 홈 상단 — 일정 | 알람 박스 바로 아래 가로 한 줄 성취도 바 */
@@ -3461,6 +3461,69 @@ body[data-exam="sobangelec"] .study-screen .resultbanner .rtitle { overflow-wrap
 .home-ach .ha-fill { position: absolute; left: 0; top: 0; bottom: 0; display: block; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2, #EAC26C), var(--gold, #D9A441)); }
 .home-ach .ha-mark { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 1.5px dashed rgba(255,255,255,.92); }
 .home-ach .ha-mark-txt { position: absolute; left: 0; top: -13px; transform: translateX(-50%); font-size: 9.5px; line-height: 1; font-weight: 800; font-style: normal; letter-spacing: -.01em; color: rgba(233,240,251,.84); white-space: nowrap; }
+
+/* ⏳ 시간 감쇠 안내 + 1차/2차 차수별 성취도 한 줄 (홈 성취도 바 · 2026-12-27) */
+.home-ach .ha-decay { display: block; margin-top: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; color: #F4D58C; line-height: 1.35; word-break: keep-all; }
+.home-ach .ach-rounds.ha { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 7px; font-size: 11px; font-weight: 800; color: rgba(233,240,251,.92); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.home-ach .ach-rounds.ha .ach-rnd b { font-weight: 800; color: #F5F8FD; margin-right: 2px; }
+.home-ach .ach-rounds.ha .ach-rnd-sep { color: rgba(233,240,251,.5); }
+
+/* 1차/2차 차수별 성취도 — 내 학습 카드 (미니 바 2줄) */
+.ach-rounds-box { display: grid; gap: 6px; margin-top: 11px; padding: 9px 11px; border-radius: 12px; background: var(--navy-soft); }
+.ach-rnd-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
+.ach-rnd-name { flex: 0 0 auto; min-width: 26px; color: var(--ink); font-weight: 800; }
+.ach-rnd-bar { flex: 1 1 auto; height: 7px; border-radius: 999px; background: #E2E8F2; overflow: hidden; }
+.ach-rnd-bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2, #EAC26C), var(--gold, #D9A441) 45%, var(--navy)); }
+.ach-rnd-pct { flex: 0 0 auto; min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; color: var(--navy); }
+
+/* ⏳ 복습 지연 안내 (내 학습 카드) — 차분한 앰버 · 빨강 0% */
+.ach-decay-note { margin-top: 10px; padding: 8px 11px; border-radius: 12px; background: var(--gold-soft); border: 1px solid rgba(217,164,65,.42); font-size: 11.5px; font-weight: 800; color: var(--gold-ink); line-height: 1.45; word-break: keep-all; }
+
+/* 홈 내 과목 카드 — 과목 제목 옆 과목별 성취도 알약 (🎧 음성 배지 왼쪽) */
+.subj-top { min-width: 0; }
+.subj-bar .pct.low { color: var(--gold-ink); }
+.unit-bar { display: flex; align-items: center; gap: 8px; }
+.unit-bar .bar { flex: 1 1 auto; }
+.unit-bar .unit-ach-pct { flex: 0 0 auto; min-width: 30px; text-align: right; font-size: 11px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.unit-bar .unit-ach-pct.low { color: var(--gold-ink); }
+body.app-theme-dark .subj-bar .pct { color: var(--ink); }
+body.app-theme-dark .subj-bar .pct.low, body.app-theme-dark .unit-bar .unit-ach-pct.low { color: var(--app-gold-2, #EAC26C); }
+body.app-theme-dark .unit-bar .unit-ach-pct { color: var(--ink); }
+/* #35220 홈 상단 컴팩트 — D-day 칩(1차/2차·필기 D-day) 글자 세로 깨짐 방지 */
+.dday-chip .dc-round, .dday-chip .dc-day, .dday-chip .dc-date, .dday-chip .dc-info { white-space: nowrap; flex: 0 0 auto; }
+.dday-chip { gap: 7px; }
+
+/* 과목 상세 상단 카드 — 학업성취도 바 + 합격선 점선 (기존 진행 막대 활용) */
+.subj-hero .sum-bar.ach-sum-bar { margin-top: 18px; }
+.sum-bar.ach-sum-bar .bar.ach-track { position: relative; overflow: visible; }
+.ach-sum-bar .ach-sum-mark { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dashed var(--navy-3, #2A4874); }
+.ach-sum-bar .ach-sum-mark-txt { position: absolute; left: 0; top: -12px; transform: translateX(-50%); font-size: 8.5px; line-height: 1; font-weight: 800; font-style: normal; letter-spacing: -.01em; color: var(--muted); white-space: nowrap; }
+.ach-sum-bar .pct { font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 다크 앱 테마 보정 */
+body.app-theme-dark .ach-rounds-box { background: var(--app-surface-3); }
+body.app-theme-dark .ach-rnd-name, body.app-theme-dark .ach-rnd-pct { color: var(--ink); }
+body.app-theme-dark .ach-rnd-bar { background: var(--app-track); }
+body.app-theme-dark .ach-decay-note { background: rgba(246,196,83,.14); border-color: rgba(246,196,83,.42); color: var(--app-gold-2, #EAC26C); }
+body.app-theme-dark .ach-sum-bar .ach-sum-mark { border-left-color: rgba(255,255,255,.85); }
+body.app-theme-dark .ach-sum-bar .pct { color: var(--ink); }
+
+/* 2026-12-27 홈 상단 컴팩트 개편(#35220) — D-day 행 오른쪽 성취도 미니 카드(1·2차 분리 / 단일) + 아래 한 줄 라벨·감쇠 안내 */
+.home-ach-mini { display: flex; flex-direction: column; gap: 6px; min-width: 110px; max-width: 152px; }
+.ach-mini { display: flex; flex-direction: column; align-items: stretch; flex: 1 1 auto; min-width: 110px; padding: 7px 8px 8px; border-radius: 14px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.09); color: #F5F8FD; text-align: left; cursor: pointer; font-family: inherit; transition: transform .12s ease, background .15s ease; }
+.ach-mini:hover { background: rgba(255,255,255,.15); }
+.ach-mini:active { transform: scale(.97); }
+.ach-mini .am-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; line-height: 1.15; white-space: nowrap; }
+.ach-mini .am-name { font-size: 9.5px; font-weight: 800; color: rgba(233,240,251,.86); letter-spacing: -.01em; white-space: nowrap; }
+.ach-mini .am-name .am-rnd { font-size: 9.5px; font-weight: 800; color: #1B2233; background: var(--gold-2, #EAC26C); border-radius: 6px; padding: 1px 3px; margin-right: 2px; }
+.ach-mini .am-val { font-size: 11.5px; font-weight: 800; color: var(--gold-2, #EAC26C); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ach-mini .am-track { position: relative; display: block; height: 5px; margin-top: 6px; border-radius: 999px; background: rgba(255,255,255,.20); }
+.ach-mini .am-fill { position: absolute; left: 0; top: 0; bottom: 0; display: block; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2, #EAC26C), var(--gold, #D9A441)); }
+.ach-mini .am-mark { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dashed rgba(255,255,255,.92); }
+.home-ach-foot { flex: 1 1 100%; display: flex; flex-direction: column; gap: 3px; margin-top: 8px; min-width: 0; }
+.home-ach-foot .haf-label { font-size: 10.5px; font-weight: 800; color: rgba(233,240,251,.84); letter-spacing: -.01em; line-height: 1.3; }
+.home-ach-foot .haf-label small { font-size: 9.5px; font-weight: 700; color: rgba(233,240,251,.64); }
+.home-ach-foot .haf-decay { display: block; font-size: 10.5px; font-weight: 800; color: #F4D58C; line-height: 1.35; word-break: keep-all; }
 
 /* 홈 — 킬러 2종 1탭 버튼 */
 .killer-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 12px; }

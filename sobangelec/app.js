@@ -2556,13 +2556,15 @@
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // 📊 학업성취도 (예상 · 참고용) — 과학적 가중치 엔진 [부엉이 에듀 패밀리 공통 기본 스펙 · 영구 표준 · 2026-12-27]
+  // 📊 학업성취도 (빈출·개념이해 종합) — 과학적 가중치 엔진 + 시간 감쇠(Overdue Decay) + 1차/2차 차수별 [부엉이 에듀 패밀리 공통 기본 스펙 · 영구 표준 · 2026-12-27]
   //   공유 core(work/owl-app-frame/core/)에 고정 — 1·2·4·6·8호는 물론 이후 빌드되는 모든 신규 앱
   //   (3·5·7·9·10·11호 · 단기 자격증 · 중·고등 · 부엉이 에듀 통합 앱)에도 추가 수정 없이 자동 적용된다.
   //   · 개념(conceptId) 단위 가중치 = 빈출도 tier(★★★=3 · ★★=2 · ★=1 · 미표기=1, ★4 이상은 3) × 계산형 보정(×1.5 — 계산형 문항을 포함한 개념)
   //   · 상태 점수: 미풀이 0.0 · 1회 정답 0.5 · 같은 날 같은 문항만 2연속 0.7 · 다른 날(복습 간격) 또는 다른 문항(변형)으로 2연속 이상 1.0
   //   · 망각곡선 복습 오답 감점: 1.0/0.7 → 0.5, 0.5 → 0.0 (최저 0.0) · 다시 맞히면 회복
   //   · 예상 성취도(%) = (∑ 가중치×상태점수 ÷ ∑ 가중치) × 100 × CALIBRATION_FACTOR (0~100)
+  //   · ⏳ 시간 감쇠(Overdue Decay): 복습 예정일(nextDueAt) 지난 개념만 하루 −0.03 (하한 0.50/0.25, 오늘 푼 개념·예정일 전은 0, 다시 맞히면 즉시 회복)
+  //   · 1차/2차 시험이면 rounds[] 차수별 성취도 · 빌드 산출 data/ach-index.json 경량 인덱스로 홈에서 즉시 계산
   //   · 과목별 성취도 % · 최저 과목 40% 미만이면 과락 주의(부드러운 앰버 톤 — 진한 원색 빨강 0%) · 합격선(기본 60%, config passCriteria.passLine) 점선 기준선
   //   · 저장: owl_frame_{examId}_ach = { v:1, c:{ [conceptId]: { score, streak, date, base, lastQid } } } — 기존 mastery·srs·progress 와 별도 키(충돌 0)
   //   · 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북 도 같은 블록 아래에 둔다.
@@ -2578,6 +2580,14 @@
   var ACH_TIER_MIN = 1, ACH_TIER_MAX = 3, ACH_CALC_BONUS = 1.5;
   var ACH_SCORE_NONE = 0, ACH_SCORE_ONE = 0.5, ACH_SCORE_SAME_DAY = 0.7, ACH_SCORE_MASTER = 1.0;
   var ACH_PASS_DEFAULT = 60, ACH_FAIL_DEFAULT = 40;
+  // ⏳ 황금 규칙 시간 감쇠(Overdue Decay) — 복습 예정일이 지난 개념만 아주 완만하게(하루 −0.03) 깎는다.
+  //   · 유예: 오늘 푼 개념(state.date === today) 또는 복습 예정일 전(nowMs <= nextDueAt) → 감쇠 0
+  //   · 하한: 원래 score ≥ 0.7(마스터·2연속)은 최저 0.50, 0.5(1회 정답)는 최저 0.25 — 0점 초기화 금지
+  //   · 회복: 다시 풀어 정답 처리되면 achApply 정상 규칙으로 즉시 회복 (감쇠는 저장하지 않고 계산 시점에만 적용)
+  var ACH_DAY_MS = 86400000;
+  var ACH_DECAY_PER_DAY = 0.03;
+  var ACH_DECAY_FLOOR_HIGH = 0.50;
+  var ACH_DECAY_FLOOR_LOW = 0.25;
 
   // 빈출도 별점(★★★) → tier 1~3 (미표기 1 · ★4 이상은 3으로 상한)
   function achTierFromStars(stars) {
@@ -2599,6 +2609,50 @@
     return { score: sc, streak: Math.max(0, Number(s.streak) || 0), date: String(s.date || ''), base: String(s.base || ''), lastQid: String(s.lastQid || '') };
   }
   function achScoreOf(s) { return achNormState(s).score; }
+  // KST 날짜 문자열('YYYY-MM-DD') — epoch ms → 한국 시간 기준 하루
+  function achKstDayOf(ms) {
+    var t = Number(ms); if (!isFinite(t)) t = 0;
+    return new Date(t + 9 * 3600000).toISOString().slice(0, 10);
+  }
+  // 'YYYY-MM-DD' → 정수 일 번호 (두 날짜의 차이 = 일수)
+  function achDayNum(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+    if (!m) return NaN;
+    return Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / ACH_DAY_MS);
+  }
+  // 시간 감쇠 계산 — state(개념 상태) · masteryRec(mastery[cid]: { nextDueAt }) · nowMs · today('YYYY-MM-DD')
+  //   반환 { overdueDays, score(감쇠 반영 상태 점수), decay(깎인 양) }
+  function achDecayInfo(state, masteryRec, nowMs, today) {
+    var st = achNormState(state);
+    var orig = st.score;
+    var out = { overdueDays: 0, score: orig, decay: 0 };
+    if (!(orig > 0)) return out;                                   // 미풀이·0점은 깎을 것 없음
+    var now = Number(nowMs); if (!isFinite(now)) now = Date.now();
+    var day = today ? String(today) : achKstDayOf(now);
+    if (st.date && st.date === day) return out;                    // 오늘 푼 개념 → 유예(감쇠 0)
+    var m = masteryRec && typeof masteryRec === 'object' ? masteryRec : null;
+    var due = m ? (Number(m.nextDueAt) || 0) : 0;
+    var od = 0;
+    if (due > 0) {
+      if (now <= due) return out;                                  // 복습 예정일 전 → 유예(감쇠 0)
+      od = Math.floor((now - due) / ACH_DAY_MS);
+      if (od < 1) od = 1;                                          // 예정일이 지났으면 최소 1일
+    } else if (st.date) {                                          // nextDueAt 없는 개념은 마지막 풀이일(date) 기준
+      var dn = achDayNum(day), sn = achDayNum(st.date);
+      if (!isFinite(dn) || !isFinite(sn)) return out;
+      od = dn - sn;
+      if (od < 1) return out;                                      // 오늘·미래 날짜 → 감쇠 0
+    } else {
+      return out;
+    }
+    var floor = orig >= ACH_SCORE_SAME_DAY ? ACH_DECAY_FLOOR_HIGH : ACH_DECAY_FLOOR_LOW;
+    var sc = Math.max(floor, orig - od * ACH_DECAY_PER_DAY);
+    sc = Math.round(sc * 10000) / 10000;
+    out.overdueDays = od;
+    out.score = sc;
+    out.decay = Math.round((orig - sc) * 10000) / 10000;
+    return out;
+  }
   // 상태 전이 — ok 정답 여부 · qid 문항 id · baseQid 변형 원문항 id(it._variantOf || it.id) · today 'YYYY-MM-DD' · isReview 망각곡선 복습 화면 여부
   //   정답: streak 0 → 0.5 · 이미 1.0 → 유지 · 다른 날(복습 간격) 또는 다른 문항(변형) → 1.0 · 같은 날 같은 문항만 2연속 → 0.7
   //   오답: 망각곡선 복습 → 1.0/0.7 → 0.5, 0.5 → 0.0 (한 단계 강등 · streak 1/0) · 일반 오답 → 0.0 (연속 초기화)
@@ -2641,39 +2695,70 @@
     var m = /매\s*과목[^0-9]{0,8}(\d{2})\s*점/.exec(txt) || /과목당[^0-9]{0,12}(\d{2})\s*점/.exec(txt);
     return m ? Number(m[1]) : ACH_FAIL_DEFAULT;
   }
-  // 집계 — concepts: [{ id, si, subName, name, weight }] · stateMap: { [cid]: state } · calibration · passLine · failLine
-  function achCompute(concepts, stateMap, calibration, passLine, failLine) {
+  // 집계 — concepts: [{ id, si, subName, name, round?, weight }] · stateMap · calibration · passLine · failLine
+  //   opts(선택): { nowMs, today, mastery } — 기한 지난 개념에만 완만 시간 감쇠(Overdue Decay) 반영. 생략하면 감쇠 0(하위 호환).
+  //   반환에는 과목별(subjects) · 차수별(rounds: 1차/2차 등) 성취도와 감쇠 집계(decayCount · decayLossPct · decayed[])가 함께 들어간다.
+  function achCompute(concepts, stateMap, calibration, passLine, failLine, opts) {
     var cal = (isFinite(Number(calibration)) && Number(calibration) > 0) ? Number(calibration) : 1.0;
     var pl = (isFinite(Number(passLine)) && Number(passLine) > 0) ? Number(passLine) : ACH_PASS_DEFAULT;
     var fl = (isFinite(Number(failLine)) && Number(failLine) > 0) ? Number(failLine) : ACH_FAIL_DEFAULT;
     var list = concepts || [];
     var sm = stateMap || {};
-    var totalW = 0, earned = 0, bySub = {}, subOrder = [];
+    var o = (opts && typeof opts === 'object') ? opts : {};
+    var nowMs = (o.nowMs != null && isFinite(Number(o.nowMs))) ? Number(o.nowMs) : Date.now();
+    var today = o.today ? String(o.today) : achKstDayOf(nowMs);
+    var mastery = (o.mastery && typeof o.mastery === 'object') ? o.mastery : null;
+    var totalW = 0, earned = 0, earnedBefore = 0, bySub = {}, subOrder = [], byRound = {}, roundOrder = [];
+    var decayCount = 0, decayLoss = 0, decayed = [];
     for (var i = 0; i < list.length; i++) {
       var c = list[i]; if (!c) continue;
       var w = Number(c.weight) || 0;
-      var sc = achScoreOf(sm[c.id]);
-      totalW += w; earned += w * sc;
+      var st = achNormState(sm[c.id]);
+      var scBefore = st.score;
+      var dinfo = mastery ? achDecayInfo(st, mastery[c.id], nowMs, today) : { overdueDays: 0, score: scBefore, decay: 0 };
+      var sc = dinfo.score;
+      if (dinfo.decay > 0) {
+        decayCount += 1; decayLoss += w * dinfo.decay;
+        decayed.push({ id: String(c.id), si: c.si, overdueDays: dinfo.overdueDays, original: scBefore, score: sc, decay: dinfo.decay });
+      }
+      totalW += w; earned += w * sc; earnedBefore += w * scBefore;
       var key = String(c.si);
       var b = bySub[key];
-      if (!b) { b = bySub[key] = { si: c.si, name: c.subName || c.name || '', weight: 0, earned: 0 }; subOrder.push(key); }
-      b.weight += w; b.earned += w * sc;
+      if (!b) { b = bySub[key] = { si: c.si, name: c.subName || c.name || '', weight: 0, earned: 0, earnedBefore: 0 }; subOrder.push(key); }
+      b.weight += w; b.earned += w * sc; b.earnedBefore += w * scBefore;
+      var rk = c.round ? String(c.round) : '';
+      if (rk) {
+        var rb = byRound[rk];
+        if (!rb) { rb = byRound[rk] = { name: rk, weight: 0, earned: 0 }; roundOrder.push(rk); }
+        rb.weight += w; rb.earned += w * sc;
+      }
     }
     function pctOf(e, w) { return w > 0 ? Math.max(0, Math.min(100, e / w * 100 * cal)) : 0; }
     var pct = pctOf(earned, totalW);
     var subs = subOrder.map(function (k) {
       var b = bySub[k];
       var p = pctOf(b.earned, b.weight);
-      return { si: b.si, name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl };
+      return { si: b.si, name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl, started: b.earnedBefore > 0 };
     });
     subs.sort(function (a, b2) { return a.si - b2.si; });
     var minSub = null;
     for (var j = 0; j < subs.length; j++) if (!minSub || subs[j].pct < minSub.pct) minSub = subs[j];
+    var rounds = roundOrder.map(function (k) {
+      var b = byRound[k];
+      var p = pctOf(b.earned, b.weight);
+      return { name: b.name, weight: b.weight, earned: b.earned, pct: p, belowFail: p < fl };
+    });
     return {
       pct: pct, rawPct: totalW > 0 ? earned / totalW * 100 : 0, calibration: cal,
       passLine: pl, failLine: fl, remaining: Math.max(0, pl - pct), reached: pct >= pl,
       totalWeight: totalW, earned: earned, subjects: subs, minSubject: minSub,
-      failCount: subs.filter(function (x) { return x.belowFail; }).length
+      failCount: subs.filter(function (x) { return x.belowFail; }).length,
+      rounds: rounds,
+      pctBeforeDecay: pctOf(earnedBefore, totalW),
+      decayCount: decayCount,
+      decayLoss: decayLoss,
+      decayLossPct: totalW > 0 ? (decayLoss / totalW) * 100 * cal : 0,
+      decayed: decayed
     };
   }
   // [ACH-ENGINE-END]
@@ -2703,25 +2788,71 @@
     var meta = S.meta || {}, subs = meta.subjects || [];
     if (!subs.length) return null;
     for (var a = 0; a < subs.length; a++) if (!S.subjects[subs[a].si]) return null;
-    var map = {}, list = [];
+    var map = {}, list = [], unitMap = {};
     for (var s = 0; s < subs.length; s++) {
       var su = subs[s], pay = S.subjects[su.si]; if (!pay || !pay.units) continue;
+      var uo = unitMap[String(su.si)] = {};
       for (var ui = 0; ui < pay.units.length; ui++) {
         var items = (pay.units[ui] && pay.units[ui].items) || [];
+        var uids = [], useen = {};
         for (var k = 0; k < items.length; k++) {
           var it = items[k]; if (!it || !it.conceptId) continue;
+          if (!useen[it.conceptId]) { useen[it.conceptId] = true; uids.push(String(it.conceptId)); }
           var c = map[it.conceptId];
-          if (!c) { c = map[it.conceptId] = { id: it.conceptId, si: su.si, subName: su.name || '', name: it.conceptName || it.concept || it.conceptId, tier: 0, calc: false }; list.push(c); }
+          if (!c) { c = map[it.conceptId] = { id: it.conceptId, si: su.si, subName: su.name || '', name: it.conceptName || it.concept || it.conceptId, round: su.round || '', tier: 0, calc: false }; list.push(c); }
           var t = achTierFromStars(it.stars); if (t > c.tier) c.tier = t;
           if (it.qt === 'calc') c.calc = true;
         }
+        if (uids.length) uo[String(ui)] = uids;
       }
     }
     for (var m = 0; m < list.length; m++) list[m].weight = achWeightOf(list[m].tier, list[m].calc);
-    var idx = { list: list, map: map };
+    var idx = { list: list, map: map, unitMap: unitMap };
     S.achIdx = idx;
     achSeedFromProgress();
     return idx;
+  }
+  // 빌드 산출 data/ach-index.json  // 빌드 산출 data/ach-index.json(경량 개념 가중치 인덱스 · 15~40KB) → S.achIdx 즉시 구성
+  //   문항 원문(12~19MB)을 내려받지 않고도 홈 학업성취도·과목별 성취도를 바로 계산한다 ('계산 중…' 멈춤 방지)
+  function achIdxFromDoc(doc) {
+    if (!doc || typeof doc !== 'object' || !Array.isArray(doc.concepts)) return null;
+    var ex = (S.meta && S.meta.examId) || '';
+    if (doc.examId && ex && String(doc.examId) !== String(ex)) return null;
+    var list = [], map = {}, unitMap = {};
+    for (var i = 0; i < doc.concepts.length; i++) {
+      var x = doc.concepts[i]; if (!x || !x.id) continue;
+      var c = { id: String(x.id), si: Number(x.si) || 0, subName: String(x.subName || ''), name: String(x.name || x.id), round: String(x.round || ''), tier: Math.max(ACH_TIER_MIN, Math.min(ACH_TIER_MAX, Number(x.tier) || 1)), calc: !!x.calc };
+      c.weight = achWeightOf(c.tier, c.calc);
+      map[c.id] = c; list.push(c);
+    }
+    if (!list.length) return null;
+    // 소단원별 conceptId 목록 (빌드 산출 units) — 소단원 카드 '성취도 XX%' 바 계산용
+    if (doc.units && typeof doc.units === 'object') {
+      for (var us in doc.units) {
+        if (!Object.prototype.hasOwnProperty.call(doc.units, us)) continue;
+        var uo = doc.units[us]; if (!uo || typeof uo !== 'object') continue;
+        var dst = unitMap[String(us)] = {};
+        for (var uk in uo) { if (!Object.prototype.hasOwnProperty.call(uo, uk)) continue; var arr = uo[uk]; if (Array.isArray(arr) && arr.length) dst[String(uk)] = arr.slice(); }
+      }
+    }
+    return { list: list, map: map, unitMap: unitMap, doc: true };
+  }
+  // 성취도 인덱스 보장 — ach-index.json 이 없거나  // 성취도 인덱스 보장 — ach-index.json 이 없거나(구버전 배포) 비면 과목 데이터를 직접 불러와 인덱스를 만든다 (폴백)
+  function ensureAchReady() {
+    var idx = achBuildIndex();
+    if (idx && idx.list.length) { achSeedFromProgress(); return Promise.resolve(idx); }
+    if (S.achLoading) return S.achLoading;
+    var subs = (S.meta && S.meta.subjects) || [];
+    if (!subs.length) return Promise.resolve(null);
+    S.achLoading = Promise.all(subs.map(function (su) {
+      if (S.subjects[su.si]) return Promise.resolve(S.subjects[su.si]);
+      return ensureSubject(su.si).then(function (x) { return x; }, function () { return null; });
+    })).then(function () {
+      S.achLoading = null;
+      S.achIdx = null;
+      return achBuildIndex();
+    }, function () { S.achLoading = null; return null; });
+    return S.achLoading;
   }
   // 문항별 연속 정답 기록(progress.counts) 시딩 — 개념 기록이 아직 없을 때만: counts≥2 → 0.7 · counts=1 → 0.5
   function achSeedFromProgress() {
@@ -2763,31 +2894,87 @@
     var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
     var idx = achBuildIndex();
     if (!idx || !idx.list.length) {
-      return { ready: false, pct: 0, rawPct: 0, calibration: CALIBRATION_FACTOR, passLine: passLine, failLine: failLine, remaining: passLine, reached: false, totalWeight: 0, earned: 0, subjects: [], minSubject: null, failCount: 0, indexed: 0 };
+      return { ready: false, pct: 0, rawPct: 0, calibration: CALIBRATION_FACTOR, passLine: passLine, failLine: failLine, remaining: passLine, reached: false, totalWeight: 0, earned: 0, subjects: [], minSubject: null, failCount: 0, indexed: 0, rounds: [], pctBeforeDecay: 0, decayCount: 0, decayLoss: 0, decayLossPct: 0, decayed: [] };
     }
-    var r = achCompute(idx.list, achStore(), CALIBRATION_FACTOR, passLine, failLine);
+    var r = achCompute(idx.list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {} });
     r.ready = true;
     r.indexed = idx.list.length;
     return r;
   }
   function achPct1(p) { return (Math.round(Number(p || 0) * 10) / 10).toFixed(1); }
   function achPassPos(passLine) { return Math.max(4, Math.min(96, Number(passLine) || ACH_PASS_DEFAULT)); }
-
-  // 홈 상단 — 일정 | 알람 박스 바로 아래 가로 한 줄 '학업성취도 (예상 · 참고용) XX.X%' 진행 막대 + 합격선 점선 기준선 (클릭 → 내 학습)
-  function homeAchBarHTML() {
-    var a = achInfo();
-    var pctTxt = a.ready ? achPct1(a.pct) : '…';
-    var w = a.ready ? Math.max(0, Math.min(100, a.pct)) : 0;
-    var pl = achPassPos(a.passLine);
-    var aria = a.ready
-      ? ('학업성취도 예상 참고용 ' + pctTxt + '% · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기')
-      : '학업성취도 계산 중 — 눌러서 내 학습에서 자세히 보기';
-    return '<button type="button" class="home-ach" id="homeAchBar" data-act="go" data-href="#/my" data-ach="' + (a.ready ? 'ready' : 'loading') + '" aria-label="' + esc(aria) + '">' +
-      '<span class="ha-head"><span class="ha-label">📊 학업성취도 <small>(예상 · 참고용)</small></span><span class="ha-val" id="homeAchPct">' + esc(a.ready ? pctTxt + '%' : '계산 중…') + '</span></span>' +
-      '<span class="ha-track"><i class="ha-fill" id="homeAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ha-mark" style="left:' + pl + '%"><em class="ha-mark-txt">합격선 ' + a.passLine + '%</em></span></span>' +
-    '</button>';
+  // 감쇠 손실 % 문구 — 0.05 미만은 소수 둘째 자리로 정직하게(−0.04% 등), 그 외 한 자리(−1.8%)
+  function achDecayLossTxt(p) { var v = Number(p) || 0; if (v <= 0) return '0.0'; if (v < 0.05) return v.toFixed(2); return achPct1(v); }
+  // ⏳ 기한 지난 개념이 1개 이상일 때만 보이는 차분한 안내 (감쇠 0개면 빈 문자열 → 표시하지 않음)
+  function achDecayNoticeHTML(a) {
+    if (!a || !a.ready || !(a.decayCount > 0)) return '';
+    return '복습 지연 ' + a.decayCount + '개 · −' + achDecayLossTxt(a.decayLossPct) + '% 반영 중 (오늘 복습하면 바로 회복!)';
   }
-  // 홈 — 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북 (1탭 실행)
+  // 1차/2차 시험이면 차수별 성취도 한 줄 (단일 차수 시험은 빈 문자열 → 표시하지 않음)
+  function achRoundLineHTML(a, cls) {
+    if (!a || !a.ready || !a.rounds || a.rounds.length < 2) return '';
+    var parts = a.rounds.map(function (r) { return '<span class="ach-rnd"><b>' + esc(r.name) + '</b> ' + achPct1(r.pct) + '%</span>'; });
+    return '<span class="ach-rounds' + (cls ? ' ' + cls : '') + '" id="' + (cls === 'ha' ? 'homeAchRounds' : 'achRounds') + '">' + parts.join('<span class="ach-rnd-sep" aria-hidden="true">·</span>') + '</span>';
+  }
+  // 화면에 그린 성취도 값 시그니처 — refreshAchDom 이 다시 그릴 필요가 있을 때만 render() 하도록 비교용
+  function achSigOf(a) {
+    if (!a || !a.ready) return '';
+    var parts = [achPct1(a.pct), String(a.decayCount), achDecayLossTxt(a.decayLossPct)];
+    (a.rounds || []).forEach(function (r) { parts.push(r.name + ':' + achPct1(r.pct)); });
+    (a.subjects || []).forEach(function (s) { parts.push(s.si + ':' + achPct1(s.pct)); });
+    return parts.join('|');
+  }
+
+  // 아주 짧은 정수 % ('72%') — 카드 배지·미니 카드용 (상세 화면은 소수 한 자리)
+  function achPctRound(p) { var v = Number(p) || 0; return String(Math.round(v)); }
+  // 소단원(unit) 가중치 학업성취도 — ach-index.json 의 단원별 conceptId 목록 × 개념 가중치 × 현재 상태(시간 감쇠 반영)
+  function achUnitInfo(si, ui) {
+    var idx = achBuildIndex();
+    if (!idx || !idx.unitMap) return null;
+    var uo = idx.unitMap[String(si)]; if (!uo) return null;
+    var ids = uo[String(ui)]; if (!ids || !ids.length) return null;
+    var list = [];
+    for (var i = 0; i < ids.length; i++) { var c = idx.map[ids[i]]; if (c) list.push(c); }
+    if (!list.length) return null;
+    var pc = (S.meta && S.meta.passCriteria) || {};
+    var passLine = achPassLineFrom(pc), failLine = achFailLineFrom(pc);
+    var r = achCompute(list, achStore(), CALIBRATION_FACTOR, passLine, failLine, { nowMs: Date.now(), today: todayKST(), mastery: S.mastery || {} });
+    return { pct: r.pct, earned: r.earned, weight: r.totalWeight, concepts: list.length, belowFail: r.pct < failLine, started: r.earned > 0 };
+  }
+  // 홈 상단 우측 — 기존 알람 카드 자리: 1·2차 분리 시험은 '1차 성취도 X.X%' · '2차 성취도 Y.Y%' 미니 카드 2장,
+  //   단일 시험은 '성취도 X.X%' 미니 카드 1장 (미니 바 + 합격선 60% 점선 · 탭하면 내 학습) — 2026-12-27 사장님 확정(#35220)
+  function homeAchMiniInnerHTML(a) {
+    var pl = achPassPos(a.passLine);
+    var multi = !!(a.rounds && a.rounds.length >= 2);
+    function card(o, i) {
+      var pctTxt = a.ready ? achPctRound(o.pct) : '…';
+      var w = a.ready ? Math.max(0, Math.min(100, o.pct)) : 0;
+      var rname = o.round ? String(o.round) : '';
+      var aria = (rname ? rname + ' ' : '') + '학업성취도 ' + (a.ready ? pctTxt + '%' : '계산 중') + ' · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기';
+      return '<button type="button" class="ach-mini' + (rname ? ' rnd' : ' single') + '" id="homeAchMini' + (multi ? '-' + i : '') + '"' + (rname ? ' data-round="' + esc(rname) + '"' : '') +
+        ' data-act="go" data-href="#/my" data-ach="' + (a.ready ? 'ready' : 'loading') + '" aria-label="' + esc(aria) + '">' +
+        '<span class="am-head"><span class="am-name">' + (rname ? '<b class="am-rnd">' + esc(rname) + '</b> ' : '') + '성취도</span><span class="am-val">' + esc(a.ready ? pctTxt + '%' : '계산 중…') + '</span></span>' +
+        '<span class="am-track"><i class="am-fill" style="width:' + w.toFixed(1) + '%"></i><span class="am-mark" style="left:' + pl + '%" aria-hidden="true"></span></span>' +
+      '</button>';
+    }
+    if (multi) return a.rounds.map(function (r, i) { return card({ round: r.name, pct: r.pct }, i); }).join('');
+    return card({ round: '', pct: a.pct }, 0);
+  }
+  function homeAchMiniHTML() {
+    var a = achInfo();
+    var multi = !!(a.rounds && a.rounds.length >= 2);
+    return '<div class="home-ach-mini' + (multi ? ' multi' : '') + '" id="homeAchMini">' + homeAchMiniInnerHTML(a) + '</div>';
+  }
+  // 홈 성취도 미니 카드 아래 한 줄 — '📊 학업성취도 (빈출·개념이해 종합) · 합격선 60%' + 기한 지난 개념 있을 때만 차분한 앰버 안내
+  function homeAchFootInnerHTML(a) {
+    var dec = achDecayNoticeHTML(a);
+    return '<span class="haf-label" id="homeAchLabel">📊 학업성취도 <small>(빈출·개념이해 종합)</small> · <small>합격선 ' + a.passLine + '%</small></span>' +
+      (dec ? '<span class="haf-decay" id="homeAchDecay" role="status">' + dec + '</span>' : '');
+  }
+  function homeAchFootHTML() {
+    return '<div class="home-ach-foot" id="homeAchFoot">' + homeAchFootInnerHTML(achInfo()) + '</div>';
+  }
+  // 홈 — 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북 (1탭 실행)  // 홈 — 🔥 오늘의 처방 15문제 · 🎧 내 약점 10분 오디오북 (1탭 실행)
   function killerRowHTML() {
     return '<div class="killer-row" id="killerRow">' +
       '<button type="button" class="killer-btn rx" id="rxCard" data-act="go" data-href="#/study/prescription"><span class="kb-ico" aria-hidden="true">🔥</span><span class="kb-body"><b>오늘의 처방 15문제</b><span>복습 도래 + 빈출 미마스터</span></span></button>' +
@@ -2806,6 +2993,14 @@
       var ms = a.minSubject;
       low = '<div class="ach-low' + (ms.belowFail ? ' warn' : '') + '" id="achLow">최저 과목: <b>' + esc(ms.name) + '</b> ' + achPct1(ms.pct) + '%' + (ms.belowFail ? ' · <span class="ach-fail-tag">⚠ 과락 주의</span>' : ' · 과락선(' + a.failLine + '%) 이상') + '</div>';
     }
+    var roundsHtml = '';
+    if (a.ready && a.rounds && a.rounds.length >= 2) {
+      roundsHtml = '<div class="ach-rounds-box" id="achRoundsBox">' + a.rounds.map(function (r) {
+        return '<div class="ach-rnd-row" data-round="' + esc(r.name) + '"><span class="ach-rnd-name">' + esc(r.name) + '</span><span class="ach-rnd-bar"><i style="width:' + Math.max(0, Math.min(100, r.pct)).toFixed(1) + '%"></i></span><b class="ach-rnd-pct">' + achPct1(r.pct) + '%</b></div>';
+      }).join('') + '</div>';
+    }
+    var decTxt = achDecayNoticeHTML(a);
+    var decHtml = decTxt ? '<div class="ach-decay-note" id="myAchDecay" role="status">⏳ ' + decTxt + '</div>' : '';
     var subs = a.ready ? a.subjects.slice().sort(function (x, y) { return (x.pct - y.pct) || (x.si - y.si); }) : [];
     var rows = subs.map(function (x) {
       var p = achPct1(x.pct);
@@ -2817,34 +3012,43 @@
         '<div class="ach-sub-bar"><i style="width:' + Math.max(0, Math.min(100, x.pct)).toFixed(1) + '%"></i></div>' +
       '</div>';
     }).join('');
-    return '<section class="card ach-card" id="myAchCard" data-ready="' + (a.ready ? '1' : '0') + '" data-fail-count="' + (a.ready ? a.failCount : 0) + '">' +
-      '<div class="ach-head"><b>📊 학업성취도</b><span class="ach-sub-label">(예상 · 참고용)</span>' +
-        '<span class="ach-info" id="achInfo" title="가중치 = 빈출도 tier × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 복습 오답 감점">ⓘ</span></div>' +
+    return '<section class="card ach-card" id="myAchCard" data-ready="' + (a.ready ? '1' : '0') + '" data-fail-count="' + (a.ready ? a.failCount : 0) + '" data-decay-count="' + (a.ready ? a.decayCount : 0) + '">' +
+      '<div class="ach-head"><b>📊 학업성취도</b><span class="ach-sub-label">(빈출·개념이해 종합)</span>' +
+        '<span class="ach-info" id="achInfo" title="가중치 = 빈출도 tier × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 복습 오답 감점 / 복습 예정일 지난 개념은 하루 0.03 완만 감쇠(하한 0.50·0.25)">ⓘ</span></div>' +
       '<div class="ach-score-row"><div class="ach-num" id="myAchPct">' + pctTxt + '%</div>' +
         '<div class="ach-side"><div class="ach-remain' + (a.ready && a.reached ? ' reached' : '') + '" id="achRemain">합격선까지 ' + remTxt + '% 남음!</div>' +
           '<div class="ach-passline" id="achPassLine">합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)</div></div></div>' +
       '<div class="ach-gauge" role="img" aria-label="학업성취도 ' + pctTxt + '% · 합격선 ' + a.passLine + '%"><i id="myAchFill" style="width:' + w.toFixed(1) + '%"></i><span class="ach-gauge-mark" style="left:' + pl + '%" aria-hidden="true"></span></div>' +
+      roundsHtml +
+      decHtml +
       low +
       (rows ? '<div class="ach-subs" id="achSubs">' + rows + '</div>' : '<p class="ach-hint" id="achHint">과목 데이터를 불러오면 과목별 성취도가 표시돼요.</p>') +
       '<div class="ach-actions">' +
         '<button type="button" class="ach-act rx" id="myRxBtn" data-act="go" data-href="#/study/prescription"><b>🔥 오늘의 처방 15문제</b><span>복습 도래 + 빈출 미마스터 자동 조합</span></button>' +
         '<button type="button" class="ach-act weakaudio" id="myWeakAudioBtn" data-act="go" data-href="#/listen/weak"><b>🎧 내 약점 10분 오디오북</b><span>자주 틀린·미마스터 문항 연속 듣기</span></button>' +
       '</div>' +
-      '<p class="ach-formula" id="achFormula">공식: 개념 가중치 = 빈출도(★★★=3 · ★★=2 · ★=1 · 미표기 1) × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 망각곡선 복습 오답 감점(1.0·0.7→0.5, 0.5→0.0) · 예상 성취도 = (∑ 가중치×상태 ÷ ∑ 가중치)×100×보정계수 ' + Number(a.calibration).toFixed(1) + ' · 예상·참고용이며 실제 시험 점수를 보장하지 않아요.</p>' +
+      '<p class="ach-formula" id="achFormula">공식: 개념 가중치 = 빈출도(★★★=3 · ★★=2 · ★=1 · 미표기 1) × 계산형 1.5 · 상태 = 1회 정답 0.5 / 같은 날 같은 문항 2연속 0.7 / 다른 날·다른 문항 2연속 1.0 / 망각곡선 복습 오답 감점(1.0·0.7→0.5, 0.5→0.0) · 복습 예정일이 지난 개념은 하루 0.03씩 완만 감쇠(1.0·0.7은 최저 0.50, 0.5는 최저 0.25, 다시 맞히면 즉시 회복) · 예상 성취도 = (∑ 가중치×상태 ÷ ∑ 가중치)×100×보정계수 ' + Number(a.calibration).toFixed(1) + ' · 실제 시험 점수를 보장하지 않는 참고 지표예요.</p>' +
     '</section>';
   }
   // 과목 데이터 로드 완료 뒤 성취도 표시 갱신 (홈 성취도 바 · 내 학습 카드)
   function refreshAchDom() {
     var a = achInfo();
-    if (!a.ready) return;
-    var bar = document.getElementById('homeAchBar');
-    if (bar) {
-      var pctTxt = achPct1(a.pct);
-      bar.setAttribute('data-ach', 'ready');
-      bar.setAttribute('aria-label', '학업성취도 예상 참고용 ' + pctTxt + '% · 합격선 ' + a.passLine + '% — 눌러서 내 학습에서 자세히 보기');
-      var pctEl = document.getElementById('homeAchPct'); if (pctEl) pctEl.textContent = pctTxt + '%';
-      var fill = document.getElementById('homeAchFill'); if (fill) fill.style.width = Math.max(0, Math.min(100, a.pct)).toFixed(1) + '%';
+    var viewName = S.route ? S.route.name : '';
+    var achView = (viewName === 'home' || viewName === 'my' || viewName === 'subject');
+    if (!a.ready) { if (achView) S.achStale = true; return; }
+    // 성취도 인덱스가 늦게 준비됐거나(폴백 로드·시딩) 화면에 그린 값과 지금 계산이 다르면 한 번 다시 그린다 (무한 루프 방지: 시그니처 비교)
+    if (achView) {
+      var sig = achSigOf(a);
+      if (S.achStale || S.achRenderSig !== sig) { S.achStale = false; S.achRenderSig = sig; render(); return; }
+      S.achRenderSig = sig;
     }
+    var mini = document.getElementById('homeAchMini');
+    if (mini) {
+      mini.className = 'home-ach-mini' + ((a.rounds && a.rounds.length >= 2) ? ' multi' : '');
+      mini.innerHTML = homeAchMiniInnerHTML(a);
+    }
+    var foot = document.getElementById('homeAchFoot');
+    if (foot) foot.innerHTML = homeAchFootInnerHTML(a);
     var card = document.getElementById('myAchCard');
     if (card) card.outerHTML = myAchCardHTML();
   }
@@ -3853,10 +4057,15 @@
   function homeRoundBlock(round, idx) {
     var subs = S.meta.subjects.filter(function (s) { return s.round === round; });
     var d = sessionOf(round) || {};
+    var achA = achInfo();
+    var achBySi = {};
+    if (achA && achA.ready) (achA.subjects || []).forEach(function (x) { achBySi[x.si] = x; });
     var rows = subs.map(function (su) {
-      var passed = passedInSubject(su.si);
       var subjTot = visibleSubjectTotal(su);
-      var pct = subjTot ? Math.min(100, Math.round(passed / subjTot * 100)) : 0;
+      var as = achBySi[su.si] || null;
+      var aPct = as ? as.pct : 0;
+      var aTxt = as ? achPctRound(aPct) : '…';
+      var aLow = !!(as && as.belowFail && as.earned > 0);
       var va = visibleAudioSubject(su);
       var ab = (su.audioComplete && va >= subjTot) ? '<span class="badge audio">🎧 음성 완비</span>'
         : va > 0 ? '<span class="badge audio">🎧 ' + fmt(va) + '</span>'
@@ -3866,10 +4075,9 @@
           '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '</div>' +
           '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
             (essenceOn()
-              ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
-              : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
-            '<span>패스 ' + fmt(passed) + '</span></div>' +
-          '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
+              ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span>'
+              : '<span>' + fmt(subjTot) + '문항</span>') + '</div>' +
+          '<div class="subj-bar"><div class="bar ' + (idx === 0 ? 'navy' : idx === 1 ? 'emerald' : 'gold') + '"><i id="subjAchFill-' + su.si + '" style="width:' + Math.max(0, Math.min(100, aPct)).toFixed(1) + '%"></i></div><span class="pct' + (aLow ? ' low' : '') + '" id="subjAchPct-' + su.si + '" data-pct="' + aTxt + '" aria-label="' + esc(su.name + ' 성취도 ' + aTxt + '%') + '">' + aTxt + '%</span></div>' +
         '</button>' +
         '</div>';
     }).join('');
@@ -3963,7 +4171,9 @@
   function viewHome() {
     var meta = S.meta;
     if (meta.dataEmpty || !meta.total) return viewHomeEmpty();
-    ensureEssenceReady().then(refreshAchDom);
+    ensureEssenceReady();
+    ensureAchReady().then(refreshAchDom);
+    S.achRenderSig = achSigOf(achInfo());
     var essOn = essenceOn();
     var today = todayCount();
     var goal = S.settings.goal;
@@ -3994,21 +4204,14 @@
       weakHref = '#/study/unit/' + weak.si + '/' + weak.ui;
     }
     var qCount = featInt('quickCount', 10), qMin = featInt('quickMinutes', 5);
-    var alarmOn = !!(S.settings && S.settings.alarmOn);
-    var alarmTime = (S.settings && S.settings.alarmTime) || '08:00';
-    var alarmCard = '<div class="home-alarm-box' + (alarmOn ? ' on' : '') + '">' +
-      '<button type="button" class="home-alarm-btn' + (alarmOn ? ' on' : '') + '" id="homeAlarmBtn" data-act="alarm-toggle" aria-pressed="' + (alarmOn ? 'true' : 'false') + '" aria-label="하루 1번 학습 알람 켜고 끄기">' +
-        '<span class="hab-ico">' + (alarmOn ? '🔔' : '🔕') + '</span>' +
-        '<span class="hab-body"><b>' + (alarmOn ? '알람 ON' : '알람 OFF') + '</b><span>' + (alarmOn ? '매일 ' + esc(alarmTime) : '탭해서 켜기') + '</span></span>' +
-      '</button>' +
-      '<button type="button" class="hab-time-link" data-go="#/settings" aria-label="알람 시간 설정">시간 설정 ›</button>' +
-    '</div>';
+    // 2026-12-27 사장님 확정(#35220): 홈 상단 컴팩트 개편 — 알람 ON/OFF·시간 설정 카드는 ⚙️ 설정(#/settings · #setAlarm)으로 이동.
+    //   D-day 행 오른쪽 자리에 차수별(1·2차) 또는 단일 '성취도 X.X%' 미니 카드를 나란히 두고, 가로 학업성취도 박스는 제거.
     return '<div class="screen home">' +
       '<section class="hero">' + heroDecoHTML() +
         '<div class="hero-top">' +
           brandBlockHTML() + gearBtnHTML('hero') +
-          '<div class="dday-alarm-grid"><div class="dday-row">' + chips + '</div>' + alarmCard + '</div>' +
-        homeAchBarHTML() +
+          '<div class="dday-alarm-grid"><div class="dday-row">' + chips + '</div>' + homeAchMiniHTML() + '</div>' +
+          homeAchFootHTML() +
         '</div>' +
         '<div class="hero-main">' +
           '<button type="button" class="ring" id="goalRing" data-act="open-goal" aria-label="오늘의 목표 바꾸기">' +
@@ -4144,7 +4347,7 @@
   function viewSubject(si) {
     var su = S.meta.subjects[si];
     if (!su) return '<div class="screen narrow">' + topbar({ title: '과목' }) + '<div class="empty"><b>과목을 찾을 수 없어요.</b></div></div>';
-    if (su.total > 0) ensureEssenceReady();
+    if (su.total > 0) { ensureEssenceReady(); ensureAchReady().then(refreshAchDom); S.achRenderSig = achSigOf(achInfo()); }
     var essOn = essenceOn();
     var passed = passedInSubject(si);
     var visTotal = visibleSubjectTotal(su);
@@ -4182,15 +4385,17 @@
           var uc = unitCounts(si, u), tp = typePrefs();
           TYPE_KEYS.forEach(function (k) { if (tp[k] && uc[k]) bits.push(TYPE_META_LABEL[k] + ' ' + fmt(uc[k])); });
         }
+        var uach = achUnitInfo(si, ui);
+        var uachTxt = uach ? achPctRound(uach.pct) : '…';
+        var uachLow = !!(uach && uach.belowFail && uach.earned > 0);
         var flags = '';
         if (wc > 0) flags += '<span class="badge weak">오답 ' + wc + '</span>';
         else if (upct >= 100) flags += '<span class="badge mastery">숙달</span>';
-        else if (upct > 0) flags += '<span class="badge plain">' + upct + '%</span>';
         unitsHtml += '<button type="button" class="unit-row" data-tone="' + tone + '" data-act="go" data-href="#/study/unit/' + si + '/' + ui + '">' +
           '<div class="unit-main">' +
             '<div class="unit-top"><span class="unit-name">' + esc(u.name) + '</span>' + ab + '</div>' +
             '<div class="unit-meta">' + bits.join(' · ') + '</div>' +
-            '<div class="unit-bar"><div class="bar ' + tone + '"><i style="width:' + upct + '%"></i></div></div>' +
+            '<div class="unit-bar"><div class="bar ' + tone + '"><i style="width:' + (uach ? Math.max(0, Math.min(100, uach.pct)).toFixed(1) : 0) + '%"></i></div><span class="unit-ach-pct' + (uachLow ? ' low' : '') + '" id="unitAchPct-' + si + '-' + ui + '" data-pct="' + uachTxt + '" aria-label="' + esc(u.name + ' 성취도 ' + uachTxt + '%') + '">' + uachTxt + '%</span></div>' +
             (flags ? '<div class="uflag-row" style="margin-top:6px">' + flags + '</div>' : '') +
           '</div>' +
           '<span class="unit-chev" aria-hidden="true">›</span>' +
@@ -4204,6 +4409,13 @@
     var typeNames = TYPE_KEYS.filter(function (k) { return tpNow[k] && tcNow[k] > 0; }).map(function (k) { return TYPE_LABEL[k]; }).join('·') || '전체';
     var modeN = essOn ? essenceSubjectCount(si) : visTotal;
     if (modeN == null) modeN = visTotal;
+    // 📊 이 과목의 학업성취도 — 상단 카드 진행 막대에 반영 (학업성취도 X.X% + 합격선 점선)
+    var achAll = achInfo();
+    var achSub = null;
+    if (achAll && achAll.ready) { for (var asi = 0; asi < (achAll.subjects || []).length; asi++) if (Number(achAll.subjects[asi].si) === Number(si)) { achSub = achAll.subjects[asi]; break; } }
+    var achP = achSub ? achSub.pct : 0;
+    var achTxt = achSub ? achPct1(achP) : '…';
+    var achPl = achPassPos(achAll.passLine);
     var summaryHTML = '';
     var sheetHTML = '';
     if (su.total > 0) {
@@ -4214,7 +4426,10 @@
             '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? '🔥 엑기스' : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span></div>' +
             '<div class="sh-sub" id="subjectSubSummary">전체 ' + fmt(visTotal) + '문항 · 🎧 음성 ' + fmt(visibleAudioSubject(su)) + ' · <span class="sh-pass">패스 ' + fmt(passed) + ' (' + pct + '%)</span></div>' +
             '<div class="type-line" id="subjectTypes">' + typeBadgesHTML(suCounts(su)) + '</div>' +
-            '<div class="sum-bar"><div class="bar ' + tone + '"><i style="width:' + pct + '%"></i></div><span class="pct">' + pct + '%</span></div>' +
+            '<div class="sum-bar ach-sum-bar" id="subjectAchBar" data-ach="' + (achSub ? 'ready' : 'loading') + '" role="img" aria-label="' + esc(su.name + ' 학업성취도 ' + achTxt + '% · 합격선 ' + achAll.passLine + '%') + '">' +
+              '<div class="bar ' + tone + ' ach-track"><i id="subjectAchFill" style="width:' + Math.max(0, Math.min(100, achP)).toFixed(1) + '%"></i><span class="ach-sum-mark" style="left:' + achPl + '%"><em class="ach-sum-mark-txt">합격선 ' + achAll.passLine + '%</em></span></div>' +
+              '<span class="pct" id="subjectAchVal">학업성취도 ' + achTxt + '%</span>' +
+            '</div>' +
           '</div>' +
           '<button type="button" class="btn ' + (essOn ? 'coral' : 'navy') + ' sh-go" id="subjectStudyBtn" data-act="start-subject" data-si="' + si + '">바로 풀기 →</button>' +
         '</section>' + unitsHtml;
@@ -5617,7 +5832,9 @@
         return '<button type="button" class="' + (st.goal === n ? 'on' : '') + '" data-act="set-goal" data-v="' + n + '">' + n + '</button>';
       }).join('');
     }
-    ensureEssenceReady().then(refreshAchDom);
+    ensureEssenceReady();
+    ensureAchReady().then(refreshAchDom);
+    S.achRenderSig = achSigOf(achInfo());
     return '<div class="screen narrow">' +
       topbar({ title: '내 학습', sub: '통계와 학습 설정' }) +
       myAchCardHTML() +
@@ -7619,11 +7836,14 @@
     Promise.all([
       fetch('data/exam.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('시험 데이터를 불러오지 못했어요 (' + r.status + ')'); return r.json(); }),
       fetch('data/audio/index.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('음성 목록을 불러오지 못했어요 (' + r.status + ')'); return r.json(); }),
-      fetch('data/neighbors.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch('data/neighbors.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      // 📊 학업성취도 경량 개념 인덱스 (빌드 산출 data/ach-index.json · 15~40KB) — 문항 원문(12~19MB) 없이 홈에서 즉시 계산. 없으면 null → 과목 데이터 폴백
+      fetch('data/ach-index.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
       S.meta = res[0];
       var aj = res[1];
       var nb = res[2];
+      var achDoc = res[3] || null;
       S.neighbors = (nb && Array.isArray(nb.groups) && nb.items) ? nb : { groups: [], items: {} };
       var ex = S.meta.examId;
       var pfx = demoMode() ? DEMO_LS_PREFIX : LS_PREFIX;
@@ -7693,6 +7913,7 @@
       S.settings.reviewType = rvClampSel(S.settings.reviewType);
       S.settings.goal = clampGoal(S.settings.goal);
       loadEssenceCache();
+      S.achIdx = achIdxFromDoc(achDoc);   // 빌드 개념 인덱스로 즉시 성취도 준비 — 기존 사용자(엑기스 캐시) '계산 중…' 멈춤 수정
       // 2026-12-24 복구: 예전 코드는 마이크 오류(not-allowed 등)가 나면 settings.voice 를 몰래 false 로 저장했다.
       // 사용자가 직접 설정에서 끈 것(voiceUserOff)이 아니면 한 번 되돌려 버튼이 다시 살아나게 한다.
       if (S.settings.voice === false && !S.settings.voiceUserOff) { S.settings.voice = true; saveSettings(); }
