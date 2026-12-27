@@ -1,0 +1,40 @@
+{
+ "examId": "jigyecha",
+ "order": 16,
+ "name": "지게차운전기능사",
+ "builtAt": "2026-12-28T04:25:21+09:00",
+ "buildHash": "dd72fc90",
+ "cacheName": "owl-frame-jigyecha-dd72fc90",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "지게차 주행·화물적재·운반·하역·안전관리",
+   "round": "필기",
+   "total": 300,
+   "withAudio": 300,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  }
+ ],
+ "units": 6,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jigyecha/main/s0.json": "fc45669e5cc365a67a282eb5a4e06ea1f7c8fe39b62cbefff0d6e71a87eb3ca2",
+  "audio_index": "39044d71b0c3f64923046d6ea2db67de4b55e4a93c776c53f8893df8602f337b",
+  "catalog": "b92518b6af1f311905430bb93d2e16c2b0ddde06385cf1a608bc2a07857f4ae5"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 2362824,
+ "distMB": 2.25
+}

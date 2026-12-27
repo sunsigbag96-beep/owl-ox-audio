@@ -1,0 +1,339 @@
+{
+ "schemaVersion": 1,
+ "examId": "hansik",
+ "order": 17,
+ "name": "한식조리기능사",
+ "nameLong": "한식조리기능사(한국산업인력공단 큐넷)",
+ "shortName": "한식조리OX",
+ "appTitle": "부엉이 한식조리기능사 기출 OX 문제집",
+ "appName": "부엉이 한식조리기능사 기출 OX 문제집",
+ "description": "한식조리기능사 필기(한식 재료관리, 음식조리 및 위생관리) 300문항을 O/X로 익히는 문제집. 60문항·60분, 100점 만점 60점 이상(과락 없음), 위생·법규·조리법까지 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "brand": {
+  "sub": "필기 60문항 · 60분",
+  "mascotVariant": {
+   "id": "ginger-amber",
+   "label": "딥 진저 앰버 한식조리 부엉이",
+   "concept": "한식 조리 · 딥 진저 앰버",
+   "prop": "pot",
+   "deco": "steam"
+  }
+ },
+ "theme": {
+  "themeColor": "#6E4A18",
+  "backgroundColor": "#2A1B06",
+  "primary": "#6E4A18",
+  "primary2": "#83591D",
+  "primary3": "#946A2A",
+  "primarySoft": "#f0e4cc",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(240,185,115,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(110,74,24,.12)",
+  "series": {
+   "badge": "17호 · 한식조리기능사",
+   "concept": "한식 조리 · 딥 진저 앰버",
+   "deco": "steam",
+   "decoLabel": "진저 증기 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한식조리기능사 출제기준(2026.1.1~2028.12.31) · 식품위생법 2026년 현행 기준 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단 2027년도 국가기술자격 상시검정 시행계획 공고(제2026-229호, 2026-12-22) · 2027년도 국가기술자격검정 시행공고(제2026-195호, 2026-11-27) 확인(2026-12-28) — 한식조리기능사은 상시검정 14종목(정기 기능사 회차 없음) · 2027년 상시 1회 필기 접수 1.5~1.6 · 시험 1.11~1.15 · 필기 합격 여부는 CBT 시험 종료 직후 확인 · 회차별 일정은 큐넷 상시검정 공지",
+  "caution": "한식조리기능사은 정기 기능사 회차 없이 전국 시험장별 상시검정으로 연중 시행해요. 원서접수는 큐넷(q-net.or.kr) 상시검정 메뉴에서 회차·시험장별로 열리고, 접수 첫날 10:00부터 마지막 날 18:00까지 선착순으로 마감돼요. 시험장과 종목마다 시행 날짜가 다르니 회차별 접수일·시험일·잔여 좌석은 큐넷 공지에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "상시 1회 1.5~1.6 · 회차별 큐넷 공고",
+    "extraLabel": "—",
+    "announceDate": null,
+    "announceLabel": "CBT 즉시 확인",
+    "announceTitle": "합격발표",
+    "status": "always",
+    "alwaysDay": "상시 검정",
+    "alwaysDate": "1.5 접수 · 1.11 시험"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격법 시행령 제20조① · 한국산업인력공단 큐넷 한식조리기능사 종목안내 확인(2026-12-28) — 필기: 객관식 4지 택일형 60문항·60분 · 100점 만점 60점 이상(60문항 중 36문항) · 단일 과목(한식 재료관리, 음식조리 및 위생관리)으로 과목별 과락 없음 · 실기: 조리작업(약 70분) 100점 만점 60점 이상",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "100점 만점 60점 이상(60문항 중 36문항)",
+     "단일 과목 · 과목별 과락 없음"
+    ],
+    "note": "한식조리기능사 필기는 한식 재료관리, 음식조리 및 위생관리 단일 과목 객관식 4지 택일형 60문항 · 60분이에요. 과목을 나누지 않아 과락이 없고 100점 만점에 60점 이상(36문항)이면 합격이에요. 실기는 조리작업 작업형(약 70분)으로 100점 만점 60점 이상이에요."
+   }
+  },
+  "passLine": 60,
+  "noFailCut": true,
+  "noFailNote": "필기 100점 만점 60점 이상(과락 없음)"
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "hansik"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "식품위생법·출제기준 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 한식조리기능사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "한식조리기능사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(큐넷) · 한식조리기능사 출제기준",
+  "sourceShort": "한식조리기능사 출제기준(큐넷) 기반 자체 창작 변형 300문항",
+  "sourceNotice": "이 앱의 문항은 한국산업인력공단 한식조리기능사 출제기준(2026.1.1~2028.12.31)과 식품위생법·식품등의 표시·광고에 관한 법률 등 현행 법령을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "한식 재료관리, 음식조리 및 위생관리",
+   "round": "필기",
+   "total": 300,
+   "counts": {
+    "ox": 300,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 300,
+   "audioCounts": {
+    "ox": 300,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 300,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "위생관리와 식중독 원인·예방",
+     "total": 60,
+     "counts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 60,
+     "audioCounts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 60,
+     "oxWithAudio": 60,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "식품위생 관련 법규",
+     "total": 45,
+     "counts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 45,
+     "audioCounts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 45,
+     "oxWithAudio": 45,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "감염병 예방과 위생해충 관리",
+     "total": 45,
+     "counts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 45,
+     "audioCounts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 45,
+     "oxWithAudio": 45,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "기초 영양소와 식품 성분",
+     "total": 45,
+     "counts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 45,
+     "audioCounts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 45,
+     "oxWithAudio": 45,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "식재료 손질과 한식 조리법",
+     "total": 60,
+     "counts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 60,
+     "audioCounts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 60,
+     "oxWithAudio": 60,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "구매·원가·안전관리",
+     "total": 45,
+     "counts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 45,
+     "audioCounts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 45,
+     "oxWithAudio": 45,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

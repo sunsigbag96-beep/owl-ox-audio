@@ -1,0 +1,62 @@
+{
+ "examId": "adsp",
+ "order": 19,
+ "name": "ADsP(데이터분석 준전문가)",
+ "builtAt": "2026-12-28T04:25:21+09:00",
+ "buildHash": "64cc3346",
+ "cacheName": "owl-frame-adsp-64cc3346",
+ "total": 300,
+ "counts": {
+  "ox": 300,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 300,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "데이터 이해",
+   "round": "필기",
+   "total": 61,
+   "withAudio": 61,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 1,
+   "name": "데이터분석 기획",
+   "round": "필기",
+   "total": 60,
+   "withAudio": 60,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 2,
+   "name": "데이터분석",
+   "round": "필기",
+   "total": 179,
+   "withAudio": 179,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 8,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/adsp/main/s0.json": "bf1c71164884638f5e253dd155695b199e42d760adc62c1126736070b88e442c",
+  "exams/adsp/main/s1.json": "7da85ab08acdbaf7f81952ef4d0c09aed6030eed9dd943e563f424aa0e7c8834",
+  "exams/adsp/main/s2.json": "1dc6394e38d19062370b0b2f8e20b830f314b58c0bcfe613301a37c908069401",
+  "audio_index": "68147f8c9973ac157e62eb8d2d8c8f94d943e0af3ec0b6ae11d8fa026df6c362",
+  "catalog": "e10aea86fae416777651c48265f91ae87f6800dd1a41127be503ee2c3eb9ed76"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 2406086,
+ "distMB": 2.29
+}
