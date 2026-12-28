@@ -1,0 +1,49 @@
+{
+ "examId": "jutaek_2cha",
+ "name": "주택관리사보 2차 주관식 기출카드",
+ "builtAt": "2026-12-29T07:40:23+09:00",
+ "buildHash": "08bed520",
+ "count": 224,
+ "stars": {
+  "1": 169,
+  "2": 29,
+  "3": 26
+ },
+ "stats": {
+  "lawQuotes": 222,
+  "noQuote": 2,
+  "changed": 12,
+  "unverified": 3,
+  "noteOnly": 6
+ },
+ "rounds": {
+  "23": 32,
+  "24": 32,
+  "25": 32,
+  "26": 32,
+  "27": 32,
+  "28": 32,
+  "29": 32
+ },
+ "subjects": {
+  "주택관리관계법규": 112,
+  "공동주택관리실무": 112
+ },
+ "files": [
+  "app.js",
+  "data/cards.json",
+  "data/meta.json",
+  "icons/favicon-64.png",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/welcome-banner.webp",
+  "index.html",
+  "manifest.webmanifest",
+  "styles.css",
+  "sw.js"
+ ],
+ "fileCount": 13,
+ "distBytes": 2342473
+}
