@@ -2,7 +2,7 @@
  "examId": "claims_adjuster_1",
  "order": 39,
  "name": "손해사정사 1차",
- "builtAt": "2026-12-28T17:53:37+09:00",
+ "builtAt": "2026-12-28T19:30:38+09:00",
  "buildHash": "a935836b",
  "cacheName": "owl-frame-claims_adjuster_1-a935836b",
  "total": 80,
@@ -48,6 +48,20 @@
  "units": 12,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 27,
+   "medium": 29,
+   "hard": 24
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/claims_adjuster_1.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/claims_adjuster_1/main/s0.json": "ab0aa1eb31cc78336c445fee42fe7afed590ed3b521ca3b0bd7866389a8eb6bc",
   "exams/claims_adjuster_1/main/s1.json": "2fdce3a4fe89dd11d52634f44dad363f3abd05e8f80158424ab289bec8a023ea",
@@ -57,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1891161,
- "distMB": 1.8
+ "distBytes": 1892979,
+ "distMB": 1.81
 }

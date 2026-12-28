@@ -2,7 +2,7 @@
  "examId": "hazmat_ind_eng",
  "order": 51,
  "name": "위험물산업기사",
- "builtAt": "2026-12-28T19:16:01+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "2f6f849f",
  "cacheName": "owl-frame-hazmat_ind_eng-2f6f849f",
  "total": 80,
@@ -48,6 +48,20 @@
  "units": 14,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 18,
+   "medium": 41,
+   "hard": 21
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/hazmat_ind_eng.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/hazmat_ind_eng/main/s0.json": "c88b475806aa3ea75f9e620037c999b46bb2dc9dc5305d75ad74da987f00c60d",
   "exams/hazmat_ind_eng/main/s1.json": "efd81e1dcc4922cc91da71d7e9dd2eb2913809469e86b51aa49d15cd19682133",
@@ -57,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1915180,
+ "distBytes": 1917022,
  "distMB": 1.83
 }

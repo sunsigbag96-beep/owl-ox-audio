@@ -2,7 +2,7 @@
  "examId": "fire1",
  "order": 13,
  "name": "소방안전관리자 1급",
- "builtAt": "2026-12-28T15:19:07+09:00",
+ "builtAt": "2026-12-28T19:30:39+09:00",
  "buildHash": "7238a6a2",
  "cacheName": "owl-frame-fire1-7238a6a2",
  "total": 100,
@@ -38,6 +38,20 @@
  "units": 25,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 100,
+  "fromSource": 0,
+  "fromMap": 100,
+  "missing": 0,
+  "distribution": {
+   "easy": 10,
+   "medium": 63,
+   "hard": 27
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/fire1.json",
+  "mapEntries": 100,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/fire1/main/s0.json": "533267c1eb7f2db091d4d1eb847b6fbd7fd3ecde26731dc3a1bf71c828ea8349",
   "exams/fire1/main/s1.json": "ea40c184b460fd2c8ac41a6a9f3d9ab305c8994ccb5175348cf2a4b9bcc0863c",
@@ -46,6 +60,6 @@
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 1965342,
- "distMB": 1.87
+ "distBytes": 1967668,
+ "distMB": 1.88
 }

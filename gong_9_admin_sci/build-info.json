@@ -2,7 +2,7 @@
  "examId": "gong_9_admin_sci",
  "order": 30,
  "name": "9급 행정학개론",
- "builtAt": "2026-12-28T17:06:02+09:00",
+ "builtAt": "2026-12-28T19:30:40+09:00",
  "buildHash": "852fa103",
  "cacheName": "owl-frame-gong_9_admin_sci-852fa103",
  "total": 80,
@@ -28,6 +28,20 @@
  "units": 6,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 0,
+   "medium": 67,
+   "hard": 13
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gong_9_admin_sci.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/gong_9_admin_sci/main/s0.json": "18130a51e33edff5221cbabc546985a35bbccf92356f835e8e1b78316383ec18",
   "audio_index": "a98ffbf679a4c3ac88d7b749ab56139e212d0f513e00b1a10483abef59a25ca0",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1898596,
+ "distBytes": 1900490,
  "distMB": 1.81
 }

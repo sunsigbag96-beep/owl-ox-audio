@@ -2,7 +2,7 @@
  "examId": "nomusa1_intro",
  "order": 25,
  "name": "공인노무사 1차 입문",
- "builtAt": "2026-12-28T19:16:01+09:00",
+ "builtAt": "2026-12-28T19:30:42+09:00",
  "buildHash": "389d5bf7",
  "cacheName": "owl-frame-nomusa1_intro-389d5bf7",
  "total": 80,
@@ -68,6 +68,20 @@
  "units": 15,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 17,
+   "medium": 41,
+   "hard": 22
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/nomusa1_intro.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/nomusa1_intro/main/s0.json": "e5dfa47fb8f9f812873a7ebe67e187509a5c500556351677c6fea9c7e8b6c5e9",
   "exams/nomusa1_intro/main/s1.json": "6b2f7e8decd4ff71a7de9aa94ba5221163139b1a75348239a03275a681950a74",
@@ -79,6 +93,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1908301,
+ "distBytes": 1910143,
  "distMB": 1.82
 }

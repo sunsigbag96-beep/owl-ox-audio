@@ -2,7 +2,7 @@
  "examId": "energy_mgmt_eng",
  "order": 44,
  "name": "에너지관리기사",
- "builtAt": "2026-12-28T17:56:09+09:00",
+ "builtAt": "2026-12-28T19:30:39+09:00",
  "buildHash": "c9ee2dda",
  "cacheName": "owl-frame-energy_mgmt_eng-c9ee2dda",
  "total": 80,
@@ -58,6 +58,20 @@
  "units": 16,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 7,
+   "medium": 43,
+   "hard": 30
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/energy_mgmt_eng.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/energy_mgmt_eng/main/s0.json": "ef41521b4e9aaf8bbb54247503ea1e39fd7dbc18fce2973a651f3bcf0088162a",
   "exams/energy_mgmt_eng/main/s1.json": "e4a45de6e42e97befc40c1947c60c260b91706096f771114f06028e6cdc397f3",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1917207,
+ "distBytes": 1919053,
  "distMB": 1.83
 }

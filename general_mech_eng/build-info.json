@@ -2,7 +2,7 @@
  "examId": "general_mech_eng",
  "order": 40,
  "name": "일반기계기사",
- "builtAt": "2026-12-28T17:53:37+09:00",
+ "builtAt": "2026-12-28T19:30:40+09:00",
  "buildHash": "9216573f",
  "cacheName": "owl-frame-general_mech_eng-9216573f",
  "total": 80,
@@ -58,6 +58,20 @@
  "units": 20,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 17,
+   "medium": 33,
+   "hard": 30
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/general_mech_eng.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/general_mech_eng/main/s0.json": "07a0f203f8847bf355d477242917564a901d6477870a1fdcc2ead2fa23c8062f",
   "exams/general_mech_eng/main/s1.json": "7e9a6d0e94e5bada8feb5afa5d1cff17290715f0014bc1bf2e0a1ec89c6a1dc3",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1898680,
+ "distBytes": 1900506,
  "distMB": 1.81
 }

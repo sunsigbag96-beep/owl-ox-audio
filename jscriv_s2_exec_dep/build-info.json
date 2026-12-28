@@ -2,7 +2,7 @@
  "examId": "jscriv_s2_exec_dep",
  "order": 26,
  "name": "법무사 1차 집행·공탁 심화",
- "builtAt": "2026-12-28T09:37:44+09:00",
+ "builtAt": "2026-12-28T19:30:42+09:00",
  "buildHash": "77c05e15",
  "cacheName": "owl-frame-jscriv_s2_exec_dep-77c05e15",
  "total": 80,
@@ -28,6 +28,20 @@
  "units": 20,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 3,
+   "medium": 75,
+   "hard": 2
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s2_exec_dep.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/jscriv_s2_exec_dep/main/s0.json": "756f49e715711b426e43b2e20cb54356756a09e64bbddb4f7042e4a6e3f93bc3",
   "audio_index": "559adcd890815ab1b521a5a926e4777bced142731a3a7c5afb055164944c4abf",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1926320,
+ "distBytes": 1928230,
  "distMB": 1.84
 }

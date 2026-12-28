@@ -2,7 +2,7 @@
  "examId": "sqld",
  "order": 18,
  "name": "SQLD(SQL 개발자)",
- "builtAt": "2026-12-28T04:25:21+09:00",
+ "builtAt": "2026-12-28T19:30:43+09:00",
  "buildHash": "bbc7ffd8",
  "cacheName": "owl-frame-sqld-bbc7ffd8",
  "total": 300,
@@ -38,6 +38,20 @@
  "units": 6,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 300,
+  "fromSource": 0,
+  "fromMap": 300,
+  "missing": 0,
+  "distribution": {
+   "easy": 90,
+   "medium": 150,
+   "hard": 60
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/sqld.json",
+  "mapEntries": 300,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/sqld/main/s0.json": "2b68510fd832090eaf8e397372ea05bb0ae61096824ea5e8163f667cd9d5de68",
   "exams/sqld/main/s1.json": "d74c52bda3132d3beb0dd51e4163753b7844e8414fc848ab6e895ceebc0dc431",
@@ -46,6 +60,6 @@
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 2387532,
+ "distBytes": 2394432,
  "distMB": 2.28
 }

@@ -2,7 +2,7 @@
  "examId": "saneopanjeon",
  "order": 7,
  "name": "산업안전기사",
- "builtAt": "2026-12-28T17:31:52+09:00",
+ "builtAt": "2026-12-28T19:30:43+09:00",
  "buildHash": "35d8110c",
  "cacheName": "owl-frame-saneopanjeon-35d8110c",
  "total": 80,
@@ -78,6 +78,20 @@
  "units": 24,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 18,
+   "medium": 44,
+   "hard": 18
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/saneopanjeon.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/saneopanjeon/main/s0.json": "26084d3938750d1765a8a1b0a8e66938f4ca1ae8204b47f786ed8e1c9dbbb40d",
   "exams/saneopanjeon/main/s1.json": "d53fb441b15442788ce504dade8cdd2bd80cfe64a3fbc89d632850fba9b64fd6",
@@ -90,6 +104,6 @@
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 1907314,
+ "distBytes": 1909162,
  "distMB": 1.82
 }

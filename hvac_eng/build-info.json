@@ -2,7 +2,7 @@
  "examId": "hvac_eng",
  "order": 28,
  "name": "공조냉동기계기사",
- "builtAt": "2026-12-28T16:32:38+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "7520bcde",
  "cacheName": "owl-frame-hvac_eng-7520bcde",
  "total": 80,
@@ -58,6 +58,20 @@
  "units": 20,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 17,
+   "medium": 34,
+   "hard": 29
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/hvac_eng.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/hvac_eng/main/s0.json": "1abf2fa89035eb00f4c308164ccce74da9ff5a921df48fd43b8d96595545e712",
   "exams/hvac_eng/main/s1.json": "1dc72a1a69952ebe7a2b397652ee228ae10f30871fa8eb73915f23e1a599e71e",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1899917,
+ "distBytes": 1901745,
  "distMB": 1.81
 }

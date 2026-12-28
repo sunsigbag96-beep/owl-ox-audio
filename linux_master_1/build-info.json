@@ -2,7 +2,7 @@
  "examId": "linux_master_1",
  "order": 47,
  "name": "리눅스마스터 1급",
- "builtAt": "2026-12-28T18:19:52+09:00",
+ "builtAt": "2026-12-28T19:30:42+09:00",
  "buildHash": "245cdf98",
  "cacheName": "owl-frame-linux_master_1-245cdf98",
  "total": 80,
@@ -48,6 +48,20 @@
  "units": 14,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 30,
+   "medium": 27,
+   "hard": 23
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/linux_master_1.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/linux_master_1/main/s0.json": "d276eb725bf3258966ffe44a0198a0e47a8374a9dfdc6b39ea7265845caa2bca",
   "exams/linux_master_1/main/s1.json": "901e8305ab6562938247c905a1b4b7fb47ffcb2772fec4cf41a0c66a7798823d",
@@ -57,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1887337,
+ "distBytes": 1889151,
  "distMB": 1.8
 }

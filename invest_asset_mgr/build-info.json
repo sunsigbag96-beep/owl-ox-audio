@@ -2,7 +2,7 @@
  "examId": "invest_asset_mgr",
  "order": 38,
  "name": "투자자산운용사",
- "builtAt": "2026-12-28T17:33:15+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "9a63b3fe",
  "cacheName": "owl-frame-invest_asset_mgr-9a63b3fe",
  "total": 80,
@@ -48,6 +48,20 @@
  "units": 21,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 28,
+   "medium": 30,
+   "hard": 22
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/invest_asset_mgr.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/invest_asset_mgr/main/s0.json": "b3ffbeb2602b0fe4e2f8d15830c9472e313a49bf8b049f196f52a96389bd8317",
   "exams/invest_asset_mgr/main/s1.json": "4d1b1f6f60be7a2b6e5ceaf26a3ee5bee198abf0212164dae17c0437e2a68f20",
@@ -57,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1895867,
+ "distBytes": 1897687,
  "distMB": 1.81
 }

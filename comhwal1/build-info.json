@@ -2,7 +2,7 @@
  "examId": "comhwal1",
  "order": 22,
  "name": "컴퓨터활용능력 1급",
- "builtAt": "2026-12-28T11:39:12+09:00",
+ "builtAt": "2026-12-28T19:30:38+09:00",
  "buildHash": "8196a91a",
  "cacheName": "owl-frame-comhwal1-8196a91a",
  "total": 100,
@@ -48,6 +48,20 @@
  "units": 24,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 100,
+  "fromSource": 0,
+  "fromMap": 100,
+  "missing": 0,
+  "distribution": {
+   "easy": 40,
+   "medium": 44,
+   "hard": 16
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/comhwal1.json",
+  "mapEntries": 100,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/comhwal1/main/s0.json": "237162832169f82858738901ce24a81a86f30f0e65ff5201e12a36b655426aa5",
   "exams/comhwal1/main/s1.json": "1ede0373d694d57cf5a050d56fb5447eb7852fa1b224f319029ecb09ea8ce30a",
@@ -57,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1945151,
+ "distBytes": 1947439,
  "distMB": 1.86
 }

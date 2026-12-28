@@ -2,7 +2,7 @@
  "examId": "police_admin",
  "order": 49,
  "name": "경찰공무원 경찰학",
- "builtAt": "2026-12-28T18:34:26+09:00",
+ "builtAt": "2026-12-28T19:30:42+09:00",
  "buildHash": "cbc0c568",
  "cacheName": "owl-frame-police_admin-cbc0c568",
  "total": 80,
@@ -28,6 +28,20 @@
  "units": 10,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 30,
+   "medium": 30,
+   "hard": 20
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/police_admin.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/police_admin/main/s0.json": "8c92a5ce24d4e88273109c16cbeeab36589aef5053b6cb42f2ff279121ceded9",
   "audio_index": "929b026d026f5fc214af4fbfa5237c0425b199901e571a454a5c91816b4bb93f",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1901433,
- "distMB": 1.81
+ "distBytes": 1903253,
+ "distMB": 1.82
 }

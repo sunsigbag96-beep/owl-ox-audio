@@ -2,7 +2,7 @@
  "examId": "chem_eng",
  "order": 41,
  "name": "화공기사",
- "builtAt": "2026-12-28T17:53:37+09:00",
+ "builtAt": "2026-12-28T19:30:38+09:00",
  "buildHash": "14fcdcc6",
  "cacheName": "owl-frame-chem_eng-14fcdcc6",
  "total": 80,
@@ -58,6 +58,20 @@
  "units": 19,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 17,
+   "medium": 32,
+   "hard": 31
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/chem_eng.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/chem_eng/main/s0.json": "41bbb642b62ae6d947590c99f55e83439e37ff8140632ec2172940679720262e",
   "exams/chem_eng/main/s1.json": "5f99123545b2c1605dfa8faae67e12075a63db3a1c9c6d7368725c4178e567e1",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1896940,
+ "distBytes": 1898764,
  "distMB": 1.81
 }

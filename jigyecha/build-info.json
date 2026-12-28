@@ -2,7 +2,7 @@
  "examId": "jigyecha",
  "order": 16,
  "name": "지게차운전기능사",
- "builtAt": "2026-12-28T18:19:55+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "0cd4c420",
  "cacheName": "owl-frame-jigyecha-0cd4c420",
  "total": 100,
@@ -28,6 +28,20 @@
  "units": 16,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 100,
+  "fromSource": 0,
+  "fromMap": 100,
+  "missing": 0,
+  "distribution": {
+   "easy": 28,
+   "medium": 48,
+   "hard": 24
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jigyecha.json",
+  "mapEntries": 100,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/jigyecha/main/s0.json": "9222f753db906be17c8f7f5eb39d05d4c18b2fb9841185ab71c2ba65be1b8884",
   "audio_index": "f3805f5d7109dfa9bee0f6916b253f9376da6305ae7be5994e48d47db2febe7b",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1948628,
+ "distBytes": 1950924,
  "distMB": 1.86
 }

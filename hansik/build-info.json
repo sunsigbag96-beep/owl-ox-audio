@@ -2,7 +2,7 @@
  "examId": "hansik",
  "order": 17,
  "name": "한식조리기능사",
- "builtAt": "2026-12-28T11:17:00+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "daab79f8",
  "cacheName": "owl-frame-hansik-daab79f8",
  "total": 100,
@@ -28,6 +28,20 @@
  "units": 27,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 100,
+  "fromSource": 0,
+  "fromMap": 100,
+  "missing": 0,
+  "distribution": {
+   "easy": 35,
+   "medium": 58,
+   "hard": 7
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/hansik.json",
+  "mapEntries": 100,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/hansik/main/s0.json": "09da585c6bef376e6312a6fef950493d06692c4c4280b3b7a161a33d3dcde760",
   "audio_index": "edd3dbd49bc8749d02f5234ca4bad4f09779915b6a2d0add647cab5d085c4bbb",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1962478,
+ "distBytes": 1964794,
  "distMB": 1.87
 }

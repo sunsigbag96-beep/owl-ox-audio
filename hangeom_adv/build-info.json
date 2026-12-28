@@ -2,7 +2,7 @@
  "examId": "hangeom_adv",
  "order": 15,
  "name": "한국사능력검정(심화)",
- "builtAt": "2026-12-28T17:30:37+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "3ebd07e0",
  "cacheName": "owl-frame-hangeom_adv-3ebd07e0",
  "total": 100,
@@ -88,6 +88,20 @@
  "units": 29,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 100,
+  "fromSource": 0,
+  "fromMap": 100,
+  "missing": 0,
+  "distribution": {
+   "easy": 54,
+   "medium": 27,
+   "hard": 19
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/hangeom_adv.json",
+  "mapEntries": 100,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/hangeom_adv/main/s0.json": "5ec157704b1270de5b90fb78f168159d780496852d6acfbc5b8954efb10b116e",
   "exams/hangeom_adv/main/s1.json": "cabc197f680a93cf3264891cd575b2d450d38bcc049a556e08c6e38696924c64",
@@ -101,6 +115,6 @@
  },
  "iconMode": "copied",
  "files": 22,
- "distBytes": 1958080,
+ "distBytes": 1960334,
  "distMB": 1.87
 }

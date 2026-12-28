@@ -2,7 +2,7 @@
  "examId": "gamjeong_core",
  "order": 24,
  "name": "감정평가사 1차",
- "builtAt": "2026-12-28T14:58:46+09:00",
+ "builtAt": "2026-12-28T19:30:40+09:00",
  "buildHash": "9781b9c9",
  "cacheName": "owl-frame-gamjeong_core-9781b9c9",
  "total": 80,
@@ -68,6 +68,20 @@
  "units": 16,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 15,
+   "medium": 44,
+   "hard": 21
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gamjeong_core.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/gamjeong_core/main/s0.json": "1acb6051f54f8dd5185048c99365941546bda6888f9ed7b73500f10b5db5abcb",
   "exams/gamjeong_core/main/s1.json": "2c47e53011430c52219461a982ab2dc3683f096baf83c44728154fb96276398b",
@@ -79,6 +93,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1903910,
+ "distBytes": 1905758,
  "distMB": 1.82
 }

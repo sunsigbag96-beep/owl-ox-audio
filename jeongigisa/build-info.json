@@ -2,7 +2,7 @@
  "examId": "jeongigisa",
  "order": 3,
  "name": "전기기사",
- "builtAt": "2026-12-28T16:32:38+09:00",
+ "builtAt": "2026-12-28T19:30:43+09:00",
  "buildHash": "10364775",
  "cacheName": "owl-frame-jeongigisa-10364775",
  "total": 80,
@@ -68,6 +68,20 @@
  "units": 26,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 17,
+   "medium": 42,
+   "hard": 21
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeongigisa.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/jeongigisa/main/s0.json": "23cf47f1395c492d85d6358c105cfdad20b53667fa11851ec3f1355231f94b51",
   "exams/jeongigisa/main/s1.json": "e93f508202d5ff20cb183407ee7343724b347c11065e28664c62aa4cb74f93f2",
@@ -79,6 +93,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1880366,
- "distMB": 1.79
+ "distBytes": 1882210,
+ "distMB": 1.8
 }

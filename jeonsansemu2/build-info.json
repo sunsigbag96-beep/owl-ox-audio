@@ -2,7 +2,7 @@
  "examId": "jeonsansemu2",
  "order": 21,
  "name": "전산세무 2급",
- "builtAt": "2026-12-28T18:22:20+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "5cb193b0",
  "cacheName": "owl-frame-jeonsansemu2-5cb193b0",
  "total": 97,
@@ -58,6 +58,20 @@
  "units": 15,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 97,
+  "fromSource": 0,
+  "fromMap": 97,
+  "missing": 0,
+  "distribution": {
+   "easy": 26,
+   "medium": 51,
+   "hard": 20
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeonsansemu2.json",
+  "mapEntries": 97,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/jeonsansemu2/main/s0.json": "95822c3da162094cad12b721f16d825eb7a37fd4deb82114e3e63952b66e4485",
   "exams/jeonsansemu2/main/s1.json": "2a9254e3add71e0e5e69c8fe80e89919f67a5e4a3802146c456dee6f60dfc1d8",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1931108,
+ "distBytes": 1933344,
  "distMB": 1.84
 }

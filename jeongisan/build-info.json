@@ -2,7 +2,7 @@
  "examId": "jeongisan",
  "order": 4,
  "name": "전기산업기사",
- "builtAt": "2026-12-28T17:31:49+09:00",
+ "builtAt": "2026-12-28T19:30:39+09:00",
  "buildHash": "048ee062",
  "cacheName": "owl-frame-jeongisan-048ee062",
  "total": 80,
@@ -74,6 +74,20 @@
   "other": 0
  },
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 19,
+   "medium": 42,
+   "hard": 19
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeongisan.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/jeongisan/main/s0.json": "92b4a0e4366ed150d71c58add469a86a9a6eaf5aa214ee93ee5656c55915fb02",
   "exams/jeongisan/main/s1.json": "043b02b74160934dd165b40894043a8d389f12c80059c997278455550f849c8f",
@@ -85,6 +99,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1869986,
- "distMB": 1.78
+ "distBytes": 1871830,
+ "distMB": 1.79
 }

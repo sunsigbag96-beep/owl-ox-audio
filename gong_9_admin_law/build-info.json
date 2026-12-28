@@ -2,7 +2,7 @@
  "examId": "gong_9_admin_law",
  "order": 29,
  "name": "9급 행정법총론",
- "builtAt": "2026-12-28T17:06:02+09:00",
+ "builtAt": "2026-12-28T19:30:40+09:00",
  "buildHash": "cb650091",
  "cacheName": "owl-frame-gong_9_admin_law-cb650091",
  "total": 80,
@@ -28,6 +28,20 @@
  "units": 6,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 0,
+   "medium": 58,
+   "hard": 22
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gong_9_admin_law.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/gong_9_admin_law/main/s0.json": "dd69a354cf45e8029bdb27b7326916f6255d1499dcc81f8877e58b1b2a3c9888",
   "audio_index": "fca27686952763a47aa1cf02d1ec0b5e3ecd260a32972872df8de8a5fcab4d7d",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1902654,
- "distMB": 1.81
+ "distBytes": 1904530,
+ "distMB": 1.82
 }

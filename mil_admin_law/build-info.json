@@ -2,7 +2,7 @@
  "examId": "mil_admin_law",
  "order": 33,
  "name": "군무원 행정법",
- "builtAt": "2026-12-28T17:06:02+09:00",
+ "builtAt": "2026-12-28T19:30:42+09:00",
  "buildHash": "86c003cd",
  "cacheName": "owl-frame-mil_admin_law-86c003cd",
  "total": 80,
@@ -28,6 +28,20 @@
  "units": 10,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 20,
+   "medium": 40,
+   "hard": 20
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/mil_admin_law.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/mil_admin_law/main/s0.json": "e19f0cd580b4c0cdd4cef976f8c27f19e2a911833262bd1fce1678d259619487",
   "audio_index": "1b0a8b9e4f6ba6e72f026662b579cdc100605c59c95af1a05ab8257fcb1fe9c4",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1904517,
+ "distBytes": 1906357,
  "distMB": 1.82
 }

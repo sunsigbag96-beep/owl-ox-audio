@@ -2,7 +2,7 @@
  "examId": "police_crim_law",
  "order": 32,
  "name": "경찰공무원 형사법",
- "builtAt": "2026-12-28T17:06:02+09:00",
+ "builtAt": "2026-12-28T19:30:42+09:00",
  "buildHash": "971dd221",
  "cacheName": "owl-frame-police_crim_law-971dd221",
  "total": 80,
@@ -28,6 +28,20 @@
  "units": 10,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 30,
+   "medium": 30,
+   "hard": 20
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/police_crim_law.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/police_crim_law/main/s0.json": "1c98e49a4bc5f38dcbb748e5417e6bff93908befc9a895c7aee19d75c98db684",
   "audio_index": "b67f3591671a59a2babd2d916aa0af406620a39821fa6d2d7551536857c9caf8",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1909264,
+ "distBytes": 1911084,
  "distMB": 1.82
 }

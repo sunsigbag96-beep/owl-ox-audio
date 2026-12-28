@@ -2,7 +2,7 @@
  "examId": "elevator_eng",
  "order": 43,
  "name": "승강기기사",
- "builtAt": "2026-12-28T17:56:09+09:00",
+ "builtAt": "2026-12-28T19:30:39+09:00",
  "buildHash": "c79c6428",
  "cacheName": "owl-frame-elevator_eng-c79c6428",
  "total": 80,
@@ -58,6 +58,20 @@
  "units": 20,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 20,
+   "medium": 29,
+   "hard": 31
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/elevator_eng.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/elevator_eng/main/s0.json": "6210b1ad5fbec89a66ca3d07213ffb39315b8ba8d86f9737f68c731bb8a6955a",
   "exams/elevator_eng/main/s1.json": "50acf73c5292d17bb68144206698f64336e9b3395ff03d9f7ee20af82aff30d5",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1898899,
+ "distBytes": 1900717,
  "distMB": 1.81
 }

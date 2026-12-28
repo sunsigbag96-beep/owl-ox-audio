@@ -2,7 +2,7 @@
  "examId": "yoyangbohosa",
  "order": 9,
  "name": "요양보호사",
- "builtAt": "2026-12-28T11:46:06+09:00",
+ "builtAt": "2026-12-28T19:30:38+09:00",
  "buildHash": "da054660",
  "cacheName": "owl-frame-yoyangbohosa-da054660",
  "total": 1038,
@@ -28,6 +28,20 @@
  "units": 15,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 1038,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 1038,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/yoyangbohosa/main/s0.json": "c652f3a2a62395c9a95327aeeadfc841f9d58bffe90cc345e2e24619005a67e7",
   "audio_index": "8e01de81d85bb79e2b9a39329b04ff9bbe568709324834e8056b9120cfd982cc",

@@ -2,7 +2,7 @@
  "examId": "jeongcheo_func",
  "order": 20,
  "name": "프로그래밍기능사",
- "builtAt": "2026-12-28T11:17:00+09:00",
+ "builtAt": "2026-12-28T19:30:41+09:00",
  "buildHash": "1554a60d",
  "cacheName": "owl-frame-jeongcheo_func-1554a60d",
  "total": 68,
@@ -58,6 +58,20 @@
  "units": 17,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 68,
+  "fromSource": 0,
+  "fromMap": 68,
+  "missing": 0,
+  "distribution": {
+   "easy": 27,
+   "medium": 37,
+   "hard": 4
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeongcheo_func.json",
+  "mapEntries": 68,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/jeongcheo_func/main/s0.json": "9b562724cc13bfad7a89a1daf7362e55fdc5148c8ec38cffbb70ce86056776ef",
   "exams/jeongcheo_func/main/s1.json": "bdd4e2524910bfa937ca0384def826470383a5d04bdbb189fe7818404fa4ae43",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1893952,
+ "distBytes": 1895522,
  "distMB": 1.81
 }

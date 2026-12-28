@@ -2,7 +2,7 @@
  "examId": "sobangmech",
  "order": 8,
  "name": "소방설비기사(기계)",
- "builtAt": "2026-12-28T17:05:28+09:00",
+ "builtAt": "2026-12-28T19:30:39+09:00",
  "buildHash": "57967806",
  "cacheName": "owl-frame-sobangmech-57967806",
  "total": 80,
@@ -58,6 +58,20 @@
  "units": 20,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 16,
+   "medium": 45,
+   "hard": 19
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/sobangmech.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/sobangmech/main/s0.json": "aef77676506ab960a393ad09d04c628f1234f7d21764a81811c31f2cfc6aa243",
   "exams/sobangmech/main/s1.json": "a17d875eb0b7b2d9766142170e786269786e2f5bd918a12b560a67992e57d254",
@@ -68,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1909508,
+ "distBytes": 1911358,
  "distMB": 1.82
 }

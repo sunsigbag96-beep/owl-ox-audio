@@ -2,7 +2,7 @@
  "examId": "jscriv_s3_reg_nonlit",
  "order": 26,
  "name": "법무사 1차 등기·비송 심화",
- "builtAt": "2026-12-28T09:37:44+09:00",
+ "builtAt": "2026-12-28T19:30:42+09:00",
  "buildHash": "254a3298",
  "cacheName": "owl-frame-jscriv_s3_reg_nonlit-254a3298",
  "total": 80,
@@ -28,6 +28,20 @@
  "units": 19,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 4,
+   "medium": 73,
+   "hard": 3
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s3_reg_nonlit.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/jscriv_s3_reg_nonlit/main/s0.json": "b0ea1a377a7fdd247a5dc0ed6e3d744fafa0e0a5a2d5b7e00e6d6a9f325f5266",
   "audio_index": "f63f2235569bdeb9476dbfe0ec19827cc2d6fc3611e609cec1b42cb7c91d9873",
@@ -35,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1927486,
+ "distBytes": 1929392,
  "distMB": 1.84
 }

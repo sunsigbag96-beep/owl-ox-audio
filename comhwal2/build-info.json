@@ -2,7 +2,7 @@
  "examId": "comhwal2",
  "order": 12,
  "name": "컴퓨터활용능력 2급",
- "builtAt": "2026-12-28T13:11:56+09:00",
+ "builtAt": "2026-12-28T19:30:38+09:00",
  "buildHash": "609e3072",
  "cacheName": "owl-frame-comhwal2-609e3072",
  "total": 100,
@@ -38,6 +38,20 @@
  "units": 13,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 100,
+  "fromSource": 0,
+  "fromMap": 100,
+  "missing": 0,
+  "distribution": {
+   "easy": 48,
+   "medium": 35,
+   "hard": 17
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/comhwal2.json",
+  "mapEntries": 100,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/comhwal2/main/s0.json": "d641c5477ed7935fac8d64613d163c7acd803e2291ba5f9844a26608d5790b0a",
   "exams/comhwal2/main/s1.json": "7dd708cc7b03fbdad2791a31f86e1698a71af11f17a3c6529726532dcd0c0e89",
@@ -46,6 +60,6 @@
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 1946252,
+ "distBytes": 1948522,
  "distMB": 1.86
 }

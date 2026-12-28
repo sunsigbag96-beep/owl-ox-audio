@@ -2,7 +2,7 @@
  "examId": "adsp",
  "order": 19,
  "name": "ADsP(데이터분석 준전문가)",
- "builtAt": "2026-12-28T17:05:28+09:00",
+ "builtAt": "2026-12-28T19:30:38+09:00",
  "buildHash": "2b37bc26",
  "cacheName": "owl-frame-adsp-2b37bc26",
  "total": 80,
@@ -48,6 +48,20 @@
  "units": 8,
  "dataEmpty": false,
  "devNote": "",
+ "difficulty": {
+  "total": 80,
+  "fromSource": 0,
+  "fromMap": 80,
+  "missing": 0,
+  "distribution": {
+   "easy": 18,
+   "medium": 42,
+   "hard": 20
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/adsp.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
  "sourceSnapshot": {
   "exams/adsp/main/s0.json": "f4e138a87450e3f8f7e961ca019868fc53da862e688db7c7ad6d8adc29f5161d",
   "exams/adsp/main/s1.json": "fd63d498535d2f688c30b5b062a6af35310c6db7761a9beba54910b6e1d018e4",
@@ -57,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1894456,
+ "distBytes": 1896300,
  "distMB": 1.81
 }
