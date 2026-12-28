@@ -2,83 +2,72 @@
  "examId": "jeongcheogi",
  "order": 23,
  "name": "정보처리기사",
- "builtAt": "2026-12-28T05:28:11+09:00",
- "buildHash": "6bd91117",
- "cacheName": "owl-frame-jeongcheogi-6bd91117",
- "total": 300,
+ "builtAt": "2026-12-28T16:32:38+09:00",
+ "buildHash": "f6750c2b",
+ "cacheName": "owl-frame-jeongcheogi-f6750c2b",
+ "total": 80,
  "counts": {
-  "ox": 300,
+  "ox": 80,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "소프트웨어 설계",
+   "name": "1과목 소프트웨어 개발",
    "round": "필기",
-   "total": 60,
-   "withAudio": 60,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 6
   },
   {
    "si": 1,
-   "name": "소프트웨어 개발",
+   "name": "2과목 데이터베이스 구축",
    "round": "필기",
-   "total": 60,
-   "withAudio": 60,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 5
   },
   {
    "si": 2,
-   "name": "데이터베이스 구축",
+   "name": "3과목 프로그래밍 언어 활용",
    "round": "필기",
-   "total": 60,
-   "withAudio": 60,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
   },
   {
    "si": 3,
-   "name": "프로그래밍 언어 활용",
+   "name": "4과목 정보시스템 구축관리",
    "round": "필기",
-   "total": 60,
-   "withAudio": 60,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": 4
-  },
-  {
-   "si": 4,
-   "name": "정보시스템 구축 관리",
-   "round": "필기",
-   "total": 60,
-   "withAudio": 60,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
   }
  ],
- "units": 20,
+ "units": 19,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/jeongcheogi/main/s0.json": "20391a748c0b6da9ecb113e15e873d69194585a16bd5431999961964814bff59",
-  "exams/jeongcheogi/main/s1.json": "1ac5d34a285ef7f0e7333380e0c74a9a402d1bb8fadee4edd59238c23ef4afe9",
-  "exams/jeongcheogi/main/s2.json": "3f07dc96b5caefd139d2abebd34dcb70bead1805ebc2257556d41863d6d6b171",
-  "exams/jeongcheogi/main/s3.json": "750d7a930d41dd056bac6eeb6024bd36a9845147211a1f19129b9df729185996",
-  "exams/jeongcheogi/main/s4.json": "949fcb499ccd1939205bb7caf1e4bb73a960918ef41b4bc7afbdf2d726d0d495",
-  "audio_index": "e151539dc642b4ca957602cf35c196474f0de3ed41b14279ab6a9379c7190d8f",
-  "catalog": "9c76bb2eae558742703a408ca36b8d27f1b35d23abba543ce45f532d3ff0f0d0"
+  "exams/jeongcheogi/main/s0.json": "ba5343fc785236495b978fdc09eeb6aa6b5215b3008672c19911e069bb4b9255",
+  "exams/jeongcheogi/main/s1.json": "320e8c3924d74d9aebd785c6d3a7755b755c211629a321bfbc47a91c508798d8",
+  "exams/jeongcheogi/main/s2.json": "08b0cd78debb2f88b5d1a4d6589c01d3c34e457a304b4a1ffd5a250af9b0a28c",
+  "exams/jeongcheogi/main/s3.json": "8a3e3af3bb236ae057962f14d68a77e07473f6ebff80ad0ee6c8a88c71a5b7e2",
+  "audio_index": "afbae3e777678538fac6bf338c60720aa4a09229c499a5445474cc0ab2515b91",
+  "catalog": "d6600f3e8d87f4bb3c5dd1401a07c971213a2c860a84bcf499e06c7d136f68ef"
  },
  "iconMode": "copied",
- "files": 20,
- "distBytes": 2343174,
- "distMB": 2.23
+ "files": 19,
+ "distBytes": 1918820,
+ "distMB": 1.83
 }

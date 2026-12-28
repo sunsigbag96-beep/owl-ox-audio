@@ -1,0 +1,73 @@
+{
+ "examId": "hvac_eng",
+ "order": 28,
+ "name": "공조냉동기계기사",
+ "builtAt": "2026-12-28T16:32:38+09:00",
+ "buildHash": "7520bcde",
+ "cacheName": "owl-frame-hvac_eng-7520bcde",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 에너지 관리",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 1,
+   "name": "2과목 공조냉동 설계",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 2,
+   "name": "3과목 시운전 및 안전관리",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "4과목 유지보수 공사관리",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/hvac_eng/main/s0.json": "1abf2fa89035eb00f4c308164ccce74da9ff5a921df48fd43b8d96595545e712",
+  "exams/hvac_eng/main/s1.json": "1dc72a1a69952ebe7a2b397652ee228ae10f30871fa8eb73915f23e1a599e71e",
+  "exams/hvac_eng/main/s2.json": "9ffcb26bd8e243d1789a9767321094131282ec13a7045d0f78b75e80e449c07b",
+  "exams/hvac_eng/main/s3.json": "12872ee18e9feae3677d59beacd3a8dc5cc3fb2276af47be9b105d54231fc743",
+  "audio_index": "6619617435bda9e7d56df8cb4434d7afb5197482152c1ed4a10ee85aba821088",
+  "catalog": "9a4704466ae2fa732c3a2870586a2c8ebca591f20fb9f960a2a0a853d2387280"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 1899917,
+ "distMB": 1.81
+}
