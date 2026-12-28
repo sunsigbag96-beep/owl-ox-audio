@@ -3828,7 +3828,7 @@ body.app-theme-dark .achdiag-bar { background: var(--app-track, rgba(255, 255, 2
 
 
 /* ════════════════════════════════════════════════════════════════════════════
-   2026-12-27 🎨 21호 전산세무 2급(이론) — 3색 테마: ① 딥 플럼 (기본) · ② 딥 앤티크 브론즈 · ③ 라이트 (기존 밝은 라이트 그대로)
+   2026-12-27 🎨 21호 전산세무 2급 — 3색 테마: ① 딥 플럼 (기본) · ② 딥 앤티크 브론즈 · ③ 라이트 (기존 밝은 라이트 그대로)
    · ①·② 는 서로 완전히 다른 고급 딥 톤 계열 · 골드 포인트 #F6C945 · 진한 원색 빨강·검정 0% · 흰 글자 WCAG 대비 ≥ 4.5
    · app-theme-shorts(①) = theme-shorts · app-theme-royal(②) = theme-royal · app-theme-light(③) = 기존 라이트 그대로
    ════════════════════════════════════════════════════════════════════════════ */
@@ -3964,17 +3964,17 @@ body[data-exam="jeonsansemu2"] .study-screen.theme-dark .actbar .nextbtn { backg
 body[data-exam="jeonsansemu2"] .study-screen.theme-dark .actbar .hintbox { background: rgba(246, 201, 69, .16); color: #FFE9A8; }
 body[data-exam="jeonsansemu2"] .study-screen.theme-dark .study-sheet-head h3 { color: #F6C945; }
 
-/* ── ③ 라이트 (light) — 21호 전산세무 2급 플럼 포인트 라이트 ── */
-body[data-exam="jeonsansemu2"].app-theme-light .tab { color: #7E4C77; }
-body[data-exam="jeonsansemu2"].app-theme-light .tab.on { background: linear-gradient(180deg, #7E4C77 0%, #552A4F 100%); color: #fff; box-shadow: 0 4px 12px rgba(85, 42, 79, .30), inset 0 1px 0 rgba(255, 255, 255, .30); }
+/* ── ③ 라이트 (light) — 21호 전산세무 2급 딥 플럼 포인트 라이트 ── */
+body[data-exam="jeonsansemu2"].app-theme-light .tab { color: #80547A; }
+body[data-exam="jeonsansemu2"].app-theme-light .tab.on { background: linear-gradient(180deg, #80547A 0%, #552A4F 100%); color: #fff; box-shadow: 0 4px 12px rgba(85, 42, 79, .30), inset 0 1px 0 rgba(255, 255, 255, .30); }
 body[data-exam="jeonsansemu2"].app-theme-light .tab .tabdot { box-shadow: 0 0 0 2px #fff; }
 body[data-exam="jeonsansemu2"].app-theme-light .settings-screen .set-display-seg > button.on,
 body[data-exam="jeonsansemu2"].app-theme-light .study-sheet .sh-theme-seg > button.on {
-  background: linear-gradient(180deg, #7E4C77 0%, #552A4F 100%); color: #fff;
-  box-shadow: 0 2px 8px rgba(85, 42, 79, .30), inset 0 0 0 1.5px rgba(126, 76, 119, .55);
+  background: linear-gradient(180deg, #80547A 0%, #552A4F 100%); color: #fff;
+  box-shadow: 0 2px 8px rgba(85, 42, 79, .30), inset 0 0 0 1.5px rgba(128, 84, 122, .55);
 }
 
-/* 21호 전산세무 2급 — 긴 문장·수식 줄바꿈 보호 · 출처 한 줄 · 브랜드 이름 줄바꿈 보호 */
+/* 21호 전산세무 2급 — 긴 문장·법조문 줄바꿈 보호 · 출처 한 줄 · 브랜드 이름 줄바꿈 보호 */
 body[data-exam="jeonsansemu2"] .study-screen .ecard,
 body[data-exam="jeonsansemu2"] .study-screen .stepsbox,
 body[data-exam="jeonsansemu2"] .study-screen .cmp-card,

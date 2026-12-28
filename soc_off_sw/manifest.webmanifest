@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 사회복지직 사회복지학개론 기출 OX 문제집",
+  "short_name": "사회복지직OX",
+  "description": "사회복지직 9급 공무원 사회복지학개론(사회복지의 개념·역사·정책·실천·조사 등 10단원) v7 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027년 지방직 9급 사회복지직 필기(국어·영어·사회복지학개론·행정법총론 4과목 100문항) 중 사회복지학개론 핵심 쟁점 80문항만 담은 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1F18",
+  "theme_color": "#215E49",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

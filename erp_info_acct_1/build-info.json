@@ -1,0 +1,73 @@
+{
+ "examId": "erp_info_acct_1",
+ "order": 46,
+ "name": "ERP정보관리사 회계1급",
+ "builtAt": "2026-12-28T18:22:20+09:00",
+ "buildHash": "6397ed3f",
+ "cacheName": "owl-frame-erp_info_acct_1-6397ed3f",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 경영혁신과 ERP",
+   "round": "필기",
+   "total": 16,
+   "withAudio": 16,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 1,
+   "name": "2과목 재무회계",
+   "round": "필기",
+   "total": 28,
+   "withAudio": 28,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 2,
+   "name": "3과목 세무회계",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 3,
+   "name": "4과목 관리회계",
+   "round": "필기",
+   "total": 16,
+   "withAudio": 16,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  }
+ ],
+ "units": 12,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/erp_info_acct_1/main/s0.json": "eba9a84e15495c227d4446585420cbbf1b645cf1510ac0ce48b9a22620b874d5",
+  "exams/erp_info_acct_1/main/s1.json": "b668f03a370d67d84d7c4f1248f75ba041284ba0a23b3123fad180dd2d7bb291",
+  "exams/erp_info_acct_1/main/s2.json": "1041753172a0d810936a2071b7b63de322ae78ad105672340c046fb3f84f139d",
+  "exams/erp_info_acct_1/main/s3.json": "b0f78ebcd908d2987b3756c2a7a4e497f0020323db073fd84d929ef32aef7fbb",
+  "audio_index": "8d3435ca07eabe57ce2178bd0b8f45b6708f2c10e77885af76b4ff0b4017ef13",
+  "catalog": "8e82f75b51d210985e0fc8ab872a0cb0507ee181f6459dd3405ffa82242f9ceb"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 1891640,
+ "distMB": 1.8
+}

@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 ERP정보관리사 회계1급 기출 OX 문제집",
+  "short_name": "ERP회계1급OX",
+  "description": "ERP정보관리사 회계1급 4과목(경영혁신과 ERP·재무회계·세무회계·관리회계) v7.1 정예 80문항을 O/X로 익히는 문제집. 이론형·실무형 평균 70점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 실제 시험 이론 32문항·실무 25문항 전체가 아닌 이론 핵심 쟁점 80문항만 담은 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090920",
+  "theme_color": "#1D1D5D",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

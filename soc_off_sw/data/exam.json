@@ -1,0 +1,412 @@
+{
+ "schemaVersion": 1,
+ "examId": "soc_off_sw",
+ "order": 45,
+ "name": "사회복지직 사회복지학개론",
+ "nameLong": "사회복지직 사회복지학개론 80문항(v7 정예) — 지방직 9급 사회복지직 공개경쟁임용시험 사회복지학개론",
+ "shortName": "사회복지직OX",
+ "appTitle": "부엉이 사회복지직 사회복지학개론 기출 OX 문제집",
+ "appName": "부엉이 사회복지직 사회복지학개론 기출 OX 문제집",
+ "description": "사회복지직 9급 공무원 사회복지학개론(사회복지의 개념·역사·정책·실천·조사 등 10단원) v7 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027년 지방직 9급 사회복지직 필기(국어·영어·사회복지학개론·행정법총론 4과목 100문항) 중 사회복지학개론 핵심 쟁점 80문항만 담은 범위 한정판이에요.",
+ "brand": {
+  "sub": "사회복지학개론 80문항 · v7 정예",
+  "mascotVariant": {
+   "id": "jade-care",
+   "label": "딥 제이드 복지 부엉이",
+   "concept": "사회복지·돌봄 · 딥 제이드 그린",
+   "prop": "heart",
+   "deco": "care"
+  }
+ },
+ "theme": {
+  "themeColor": "#215E49",
+  "backgroundColor": "#0A1F18",
+  "primary": "#215E49",
+  "primary2": "#286C54",
+  "primary3": "#317C62",
+  "primarySoft": "#E0E8E6",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(135,232,198,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(33,94,73,.12)",
+  "series": {
+   "badge": "45호 · 사회복지직 사회복지학개론",
+   "concept": "사회복지·돌봄 · 딥 제이드 그린",
+   "deco": "care",
+   "decoLabel": "제이드 복지 하트 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "지방직 9급 사회복지직 공개경쟁임용시험 사회복지학개론 출제영역(2027년부터 4과목 100문항·110분 · 과목당 25문항, 한국사는 한국사능력검정시험 3급 이상 대체) · 2026-12-28 현행 법령 기준 · 사회복지학개론 핵심 쟁점 v7 정예 80문항 범위 한정판 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "지방자치단체 인터넷원서접수센터 「2027년도 지방공무원 공개경쟁 임용시험 일정」 공지(2026-11-26 · 2026-12-28 확인) — 2027년 지방직 9급 공채 등 원서접수 2027-03-22 09:00~03-26 18:00 · 필기시험 2027-06-19(토) · 시험장소 공고·면접·최종 합격자 발표는 시·도별 시행계획 공고 · 전국 동시 시행으로 원서는 1개 지방자치단체에만 접수",
+  "caution": "원서접수는 각 시·도 지방자치단체 인터넷원서접수센터(local.gosi.go.kr)에서 받고, 전국 동시 시행이라 한 지방자치단체에만 낼 수 있어요. 2027년 지방직 9급 공채는 원서접수 3.22~3.26, 필기시험 6.19(토)예요. 2027년부터 9급 필기는 한국사가 한국사능력검정시험(3급 이상)으로 대체되고 국어·영어·사회복지학개론·행정법총론 4과목 각 25문항(총 100문항·110분)으로 시행될 예정이에요. 이 앱은 사회복지학개론 핵심 쟁점 v7 정예 80문항만 담은 범위 한정판이에요. 선발인원·응시자격·시험장소·면접·최종 발표는 지원 시·도 시행계획 공고에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-06-19",
+    "examDay": "토",
+    "regStart": "2027-03-22",
+    "regEnd": "2027-03-26",
+    "regLabel": "3.22~3.26",
+    "extraLabel": "2027년 9급 공채",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "공무원임용시험령 제25조 · 지방자치단체 인터넷원서접수센터 「2027년도 지방공무원 공개경쟁 임용시험 일정」 공지(2026-11-26) · 2026년 시·도 시행계획 공고 확인(2026-12-28) — 지방직 9급 사회복지직 필기: 국어·영어·사회복지학개론·행정법총론 4과목(2027년부터 한국사는 한국사능력검정시험 3급 이상으로 대체 · 과목당 25문항 · 총 100문항·110분 예정) · 매 과목 만점의 40% 이상 득점한 사람 중 총득점이 높은 순으로 선발예정인원의 1.5배수 범위에서 필기 합격자 결정 · 이 앱은 사회복지학개론 핵심 쟁점 80문항(v7 정예)만 담은 범위 한정판 — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "과락 40% · 총점 순",
+    "lines": [
+     "매 과목 100점 만점 · 과목당 40점 이상(과락)",
+     "선발예정인원의 1.5배수 범위에서 총득점 순"
+    ],
+    "note": "지방직 9급 사회복지직 필기는 국어·영어·사회복지학개론·행정법총론 4과목이에요(2027년부터 한국사는 한국사능력검정시험 3급 이상으로 대체). 2027년부터 과목당 25문항, 총 100문항·110분으로 시행될 예정이에요(시·도 시행계획 공고에서 확인). 매 과목 만점의 40% 이상을 득점한 사람 중 총득점이 높은 순으로 선발예정인원의 1.5배수 범위에서 필기 합격자를 정해요(공무원임용시험령 제25조). 이 앱은 사회복지학개론 핵심 쟁점 v7 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "soc_off_sw_v7"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제영역·법령 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 사회복지직 사회복지학개론 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "사회복지직 사회복지학개론 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "지방자치단체 인사위원회(문제는 인사혁신처 위탁출제)",
+  "sourceShort": "지방직 9급 사회복지직 사회복지학개론 출제영역 기반 자체 창작 변형 v7 정예 80문항",
+  "sourceNotice": "이 앱의 문항은 지방직 9급 사회복지직 공개경쟁임용시험 사회복지학개론 출제영역과 2026-12-28 현행 법령 기준을 바탕으로 직접 작성한 자체 창작 변형 v7 정예 80문항입니다. 실제 필기 4과목 100문항 중 사회복지학개론 핵심 쟁점 80문항만 담은 범위 한정판으로 전체 출제 범위를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 지방자치단체·인사혁신처 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "사회복지직 사회복지학개론",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "공공부조와 사회서비스",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "사회복지실천과 실천기술",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "사회복지조사",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "지역사회복지와 사회복지행정",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "인간행동과 사회환경",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "분야별 사회복지와 관련 법령",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "복지국가와 사회복지정책 기초",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "사회보장기본법과 사회보험",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "사회복지의 개념·가치·윤리",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "사회복지의 역사",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

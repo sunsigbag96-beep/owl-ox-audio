@@ -1,0 +1,40 @@
+{
+ "examId": "soc_off_sw",
+ "order": 45,
+ "name": "사회복지직 사회복지학개론",
+ "builtAt": "2026-12-28T18:22:17+09:00",
+ "buildHash": "26cda00d",
+ "cacheName": "owl-frame-soc_off_sw-26cda00d",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "사회복지직 사회복지학개론",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  }
+ ],
+ "units": 10,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/soc_off_sw/main/s0.json": "bfcefe63f97df3768280d7ec9ffc1f6937568296bd7e8d21ff7ff4e68340fadc",
+  "audio_index": "9811a4a8e3dab1d369ff97ada9e6b90615a48860b4507cd22866c24733c84f3b",
+  "catalog": "d1a1eeb14fad158bdc347a7462dc8feb7db946b182992df074b2bc9bf5fc617d"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1906464,
+ "distMB": 1.82
+}
