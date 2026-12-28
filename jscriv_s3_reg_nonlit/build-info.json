@@ -2,9 +2,9 @@
  "examId": "jscriv_s3_reg_nonlit",
  "order": 26,
  "name": "법무사 1차 등기·비송 심화",
- "builtAt": "2026-12-28T19:30:42+09:00",
- "buildHash": "254a3298",
- "cacheName": "owl-frame-jscriv_s3_reg_nonlit-254a3298",
+ "builtAt": "2026-12-28T20:35:26+09:00",
+ "buildHash": "ad62b986",
+ "cacheName": "owl-frame-jscriv_s3_reg_nonlit-ad62b986",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1929392,
- "distMB": 1.84
+ "distBytes": 1934971,
+ "distMB": 1.85
 }

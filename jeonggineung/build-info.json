@@ -2,9 +2,9 @@
  "examId": "jeonggineung",
  "order": 5,
  "name": "전기기능사",
- "builtAt": "2026-12-28T19:30:38+09:00",
- "buildHash": "4a6aef77",
- "cacheName": "owl-frame-jeonggineung-4a6aef77",
+ "builtAt": "2026-12-28T20:35:25+09:00",
+ "buildHash": "84316738",
+ "cacheName": "owl-frame-jeonggineung-84316738",
  "total": 641,
  "counts": {
   "ox": 626,
@@ -71,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2903742,
+ "distBytes": 2909321,
  "distMB": 2.77
 }

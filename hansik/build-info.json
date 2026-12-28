@@ -2,9 +2,9 @@
  "examId": "hansik",
  "order": 17,
  "name": "한식조리기능사",
- "builtAt": "2026-12-28T19:30:41+09:00",
- "buildHash": "daab79f8",
- "cacheName": "owl-frame-hansik-daab79f8",
+ "builtAt": "2026-12-28T20:35:24+09:00",
+ "buildHash": "9f53494b",
+ "cacheName": "owl-frame-hansik-9f53494b",
  "total": 100,
  "counts": {
   "ox": 100,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1964794,
- "distMB": 1.87
+ "distBytes": 1970373,
+ "distMB": 1.88
 }

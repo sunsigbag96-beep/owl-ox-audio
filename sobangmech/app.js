@@ -606,6 +606,45 @@
     }
     return out;
   }
+  // ───────────────────────────────────────────────────── 🎯 마스터 모드 2트랙 — difficulty(easy/medium/hard) 연동 · 2026-12-28
+  //   · Tier 3(입문·단기·쉬운 시험) — 같은 핵심 개념을 시험 눈높이에 맞춰 '반복 회독' (난이도 승급 없음 · 기존 선택 그대로)
+  //   · Tier 1·2(중·상급 시험) — 틀린 문항의 conceptId 안에서 easy → medium → hard 회전(3문항) · 아직 안 푼 난이도 우선
+  //   · difficulty 필드가 없거나(레거시 앱) 유효값이 아니면 기존 선택 로직을 100% 그대로 탄다 (하위 호환)
+  var MASTER_TIER3_EXAMS = {
+    yoyangbohosa: 1,   // 9호 요양보호사
+    unjeonmyeonheo: 1, // 10호 운전면허(1·2종 보통)
+    fire2: 1,          // 11호 소방안전관리자 2급
+    comhwal2: 1,       // 12호 컴퓨터활용능력 2급
+    jeonggineung: 1,   // 5호 전기기능사
+    jigyecha: 1,       // 16호 지게차운전기능사
+    hansik: 1,         // 17호 한식조리기능사
+    jeongcheo_func: 1  // 20호 프로그래밍기능사
+  };
+  var MASTER_DIFF_SEQ = ['easy', 'medium', 'hard'];   // 하 → 중 → 상
+  function masterExamId() { return String((S.meta && S.meta.examId) || ''); }
+  function masterTier3Exam() { return !!MASTER_TIER3_EXAMS[masterExamId()]; }
+  function masterDiffNorm(v) {
+    var d = String(v == null ? '' : v).trim().toLowerCase();
+    return (d === 'easy' || d === 'medium' || d === 'hard') ? d : '';
+  }
+  // 틀린 난이도 다음 칸부터 회전 순서 — easy → medium → hard → easy
+  function masterDiffNextOrder(d) {
+    var k = MASTER_DIFF_SEQ.indexOf(d);
+    if (k < 0) return null;
+    return [MASTER_DIFF_SEQ[(k + 1) % 3], MASTER_DIFF_SEQ[(k + 2) % 3], MASTER_DIFF_SEQ[k]];
+  }
+  // 이번 세션에서 이미 푼(본) 같은 개념 문항의 난이도 집합 — '아직 안 푼 난이도 우선' 판정용
+  function masterSeenDiffMap(s, cid) {
+    var seen = {}, cands = masterConceptEntries(cid);
+    for (var i = 0; i < cands.length; i++) {
+      var it = cands[i].it;
+      if (s && s.seen && s.seen[it.id]) {
+        var d = masterDiffNorm(it && it.difficulty);
+        if (d) seen[d] = true;
+      }
+    }
+    return seen;
+  }
   function masterFollowupQueued(s, cid) {
     if (!s) return false;
     var pm = s.pendingMaster || [];
@@ -622,6 +661,67 @@
     if (masterFollowupQueued(s, cid)) return;
     var off = 2 + Math.floor(Math.random() * 2);   // 2~3문항 뒤
     var i, qe;
+    // 0) 🎯 2트랙 — Tier 1·2 + 문항 difficulty 가 있으면 같은 conceptId 안에서 easy → medium → hard 회전 선택
+    //    · 아직 안 푼 난이도 우선 → 다음 난이도 우선 → 세션 큐 이동(총 문항 +0) 우선
+    //    · Tier 3(쉬운 시험) · difficulty 없음 → 아래 기존 1~3) 로직 그대로 (반복 회독 fallback)
+    var wrongDiff = masterDiffNorm(e && e.it && e.it.difficulty);
+    if (wrongDiff && !masterTier3Exam()) {
+      var nextOrder = masterDiffNextOrder(wrongDiff);
+      var seenDiff = masterSeenDiffMap(s, cid);
+      var pool = [];
+      var qset0 = {};
+      for (i = 1; i < s.queue.length; i++) {
+        qe = s.queue[i];
+        if (!qe || !qe.it) continue;
+        qset0[qe.it.id] = true;
+        if (qe._isMasterFollowup || qe.it.conceptId !== cid || qe.it.id === e.it.id) continue;
+        if (s.seen && s.seen[qe.it.id]) continue;
+        if (!qtVisible(qe.it.qt || 'ox', qe.si)) continue;
+        var cdq = masterDiffNorm(qe.it.difficulty);
+        if (!cdq) continue;
+        pool.push({ cd: cdq, fromQueue: true, idx: i, entry: qe, ord: i });
+      }
+      var cands0 = masterConceptEntries(cid);
+      for (var j0 = 0; j0 < cands0.length; j0++) {
+        var c0 = cands0[j0];
+        if (!c0.it || c0.it.id === e.it.id) continue;
+        if ((s.seen && s.seen[c0.it.id]) || qset0[c0.it.id]) continue;
+        if (!qtVisible(c0.it.qt || 'ox', c0.si)) continue;
+        var cdc = masterDiffNorm(c0.it.difficulty);
+        if (!cdc) continue;
+        pool.push({ cd: cdc, fromQueue: false, entry: c0, ord: 1000000 + j0 });
+      }
+      if (pool.length) {
+        pool.sort(function (a, b) {
+          var ua = seenDiff[a.cd] ? 1 : 0, ub = seenDiff[b.cd] ? 1 : 0;      // 아직 안 푼 난이도 우선
+          if (ua !== ub) return ua - ub;
+          var sa = nextOrder.indexOf(a.cd), sb = nextOrder.indexOf(b.cd);     // 다음 난이도 우선
+          if (sa !== sb) return sa - sb;
+          if (a.fromQueue !== b.fromQueue) return a.fromQueue ? -1 : 1;       // 큐 이동 우선(세션 길이 +0)
+          return a.ord - b.ord;
+        });
+        var pk = pool[0];
+        if (pk.fromQueue) {
+          s.queue.splice(pk.idx, 1);
+          pk.entry._isMasterFollowup = true;
+          pk.entry._followupReason = cname || cid;
+          pk.entry._masterTrack = 'diff';
+          var target0 = Math.min(1 + off, s.queue.length);
+          s.queue.splice(target0, 0, pk.entry);
+          if (!s.masterQueued) s.masterQueued = {};
+          s.masterQueued[cid] = { qid: pk.entry.it.id, off: off, moved: true, diff: pk.cd, wrongDiff: wrongDiff, at: Date.now() };
+        } else {
+          if (!s.pendingMaster) s.pendingMaster = [];
+          s.pendingMaster.push({
+            entry: { it: pk.entry.it, si: pk.entry.si, ui: pk.entry.ui, _isMasterFollowup: true, _followupReason: cname || cid, _masterAdded: true, _masterTrack: 'diff' },
+            off: off
+          });
+          if (!s.masterQueued) s.masterQueued = {};
+          s.masterQueued[cid] = { qid: pk.entry.it.id, off: off, moved: false, diff: pk.cd, wrongDiff: wrongDiff, at: Date.now() };
+        }
+        return;
+      }
+    }
     // 1) 이번 세션 큐의 뒤쪽(아직 안 나온) 같은 conceptId 문항 — 2~3문항 뒤로 당긴다(중복 0 · 원래 순서에서 제거)
     for (i = 1; i < s.queue.length; i++) {
       qe = s.queue[i];
@@ -8340,7 +8440,7 @@
           (S.session.queue || []).forEach(function (e2) {
             if (e2 && e2._isMasterFollowup) {
               if (e2._masterAdded) { addM += 1; return; }
-              e2._isMasterFollowup = false; delete e2._followupReason; delete e2._masterAdded;
+              e2._isMasterFollowup = false; delete e2._followupReason; delete e2._masterAdded; delete e2._masterTrack;
             }
             qM.push(e2);
           });
@@ -8486,7 +8586,7 @@
         sL.queue = sL.queue.filter(function (e2) {
           if (e2 && e2._isMasterFollowup && e2.it && e2.it.conceptId === mLaterCid) {
             if (e2._masterAdded) { removedAdded += 1; return false; }
-            e2._isMasterFollowup = false; delete e2._followupReason; delete e2._masterAdded;
+            e2._isMasterFollowup = false; delete e2._followupReason; delete e2._masterAdded; delete e2._masterTrack;
             movedLater.push(e2);
             return false;
           }

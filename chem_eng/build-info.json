@@ -2,9 +2,9 @@
  "examId": "chem_eng",
  "order": 41,
  "name": "화공기사",
- "builtAt": "2026-12-28T19:30:38+09:00",
- "buildHash": "14fcdcc6",
- "cacheName": "owl-frame-chem_eng-14fcdcc6",
+ "builtAt": "2026-12-28T20:35:21+09:00",
+ "buildHash": "90aa6590",
+ "cacheName": "owl-frame-chem_eng-90aa6590",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -82,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1898764,
- "distMB": 1.81
+ "distBytes": 1904343,
+ "distMB": 1.82
 }

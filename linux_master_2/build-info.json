@@ -2,9 +2,9 @@
  "examId": "linux_master_2",
  "order": 48,
  "name": "리눅스마스터 2급",
- "builtAt": "2026-12-28T19:30:42+09:00",
- "buildHash": "e670de5a",
- "cacheName": "owl-frame-linux_master_2-e670de5a",
+ "builtAt": "2026-12-28T20:35:26+09:00",
+ "buildHash": "963a0c6c",
+ "cacheName": "owl-frame-linux_master_2-963a0c6c",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -71,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1888061,
- "distMB": 1.8
+ "distBytes": 1893640,
+ "distMB": 1.81
 }

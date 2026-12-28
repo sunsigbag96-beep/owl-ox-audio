@@ -2,9 +2,9 @@
  "examId": "energy_mgmt_eng",
  "order": 44,
  "name": "에너지관리기사",
- "builtAt": "2026-12-28T19:30:39+09:00",
- "buildHash": "c9ee2dda",
- "cacheName": "owl-frame-energy_mgmt_eng-c9ee2dda",
+ "builtAt": "2026-12-28T20:35:21+09:00",
+ "buildHash": "7a9c1b9c",
+ "cacheName": "owl-frame-energy_mgmt_eng-7a9c1b9c",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -82,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1919053,
- "distMB": 1.83
+ "distBytes": 1924632,
+ "distMB": 1.84
 }

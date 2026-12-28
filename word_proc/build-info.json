@@ -2,9 +2,9 @@
  "examId": "word_proc",
  "order": 50,
  "name": "워드프로세서",
- "builtAt": "2026-12-28T19:30:43+09:00",
- "buildHash": "623cd718",
- "cacheName": "owl-frame-word_proc-623cd718",
+ "builtAt": "2026-12-28T20:35:28+09:00",
+ "buildHash": "45dbb8cf",
+ "cacheName": "owl-frame-word_proc-45dbb8cf",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -71,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1889139,
- "distMB": 1.8
+ "distBytes": 1894718,
+ "distMB": 1.81
 }

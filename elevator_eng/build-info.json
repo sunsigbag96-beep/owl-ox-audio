@@ -2,9 +2,9 @@
  "examId": "elevator_eng",
  "order": 43,
  "name": "승강기기사",
- "builtAt": "2026-12-28T19:30:39+09:00",
- "buildHash": "c79c6428",
- "cacheName": "owl-frame-elevator_eng-c79c6428",
+ "builtAt": "2026-12-28T20:35:21+09:00",
+ "buildHash": "fa914299",
+ "cacheName": "owl-frame-elevator_eng-fa914299",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -82,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1900717,
- "distMB": 1.81
+ "distBytes": 1906296,
+ "distMB": 1.82
 }

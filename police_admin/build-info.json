@@ -2,9 +2,9 @@
  "examId": "police_admin",
  "order": 49,
  "name": "경찰공무원 경찰학",
- "builtAt": "2026-12-28T19:30:42+09:00",
- "buildHash": "cbc0c568",
- "cacheName": "owl-frame-police_admin-cbc0c568",
+ "builtAt": "2026-12-28T20:35:27+09:00",
+ "buildHash": "34c1570d",
+ "cacheName": "owl-frame-police_admin-34c1570d",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1903253,
+ "distBytes": 1908832,
  "distMB": 1.82
 }

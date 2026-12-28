@@ -2,9 +2,9 @@
  "examId": "jigyecha",
  "order": 16,
  "name": "지게차운전기능사",
- "builtAt": "2026-12-28T19:30:41+09:00",
- "buildHash": "0cd4c420",
- "cacheName": "owl-frame-jigyecha-0cd4c420",
+ "builtAt": "2026-12-28T20:35:25+09:00",
+ "buildHash": "35873623",
+ "cacheName": "owl-frame-jigyecha-35873623",
  "total": 100,
  "counts": {
   "ox": 100,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1950924,
- "distMB": 1.86
+ "distBytes": 1956503,
+ "distMB": 1.87
 }

@@ -2,9 +2,9 @@
  "examId": "gong_9_english",
  "order": 36,
  "name": "9급 영어",
- "builtAt": "2026-12-28T19:30:40+09:00",
- "buildHash": "917637e3",
- "cacheName": "owl-frame-gong_9_english-917637e3",
+ "builtAt": "2026-12-28T20:35:23+09:00",
+ "buildHash": "ce152884",
+ "cacheName": "owl-frame-gong_9_english-ce152884",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1884955,
+ "distBytes": 1890534,
  "distMB": 1.8
 }

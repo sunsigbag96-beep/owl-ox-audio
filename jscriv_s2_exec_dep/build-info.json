@@ -2,9 +2,9 @@
  "examId": "jscriv_s2_exec_dep",
  "order": 26,
  "name": "법무사 1차 집행·공탁 심화",
- "builtAt": "2026-12-28T19:30:42+09:00",
- "buildHash": "77c05e15",
- "cacheName": "owl-frame-jscriv_s2_exec_dep-77c05e15",
+ "builtAt": "2026-12-28T20:35:26+09:00",
+ "buildHash": "e3c883ba",
+ "cacheName": "owl-frame-jscriv_s2_exec_dep-e3c883ba",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1928230,
+ "distBytes": 1933809,
  "distMB": 1.84
 }

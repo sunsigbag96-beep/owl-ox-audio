@@ -2,9 +2,9 @@
  "examId": "police_crim_law",
  "order": 32,
  "name": "경찰공무원 형사법",
- "builtAt": "2026-12-28T19:30:42+09:00",
- "buildHash": "971dd221",
- "cacheName": "owl-frame-police_crim_law-971dd221",
+ "builtAt": "2026-12-28T20:35:27+09:00",
+ "buildHash": "af83a591",
+ "cacheName": "owl-frame-police_crim_law-af83a591",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1911084,
- "distMB": 1.82
+ "distBytes": 1916663,
+ "distMB": 1.83
 }

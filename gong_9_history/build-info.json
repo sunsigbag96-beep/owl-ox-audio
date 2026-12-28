@@ -2,9 +2,9 @@
  "examId": "gong_9_history",
  "order": 37,
  "name": "9급 한국사",
- "builtAt": "2026-12-28T19:30:40+09:00",
- "buildHash": "48ad4633",
- "cacheName": "owl-frame-gong_9_history-48ad4633",
+ "builtAt": "2026-12-28T20:35:23+09:00",
+ "buildHash": "f14b58c2",
+ "cacheName": "owl-frame-gong_9_history-f14b58c2",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1905935,
+ "distBytes": 1911514,
  "distMB": 1.82
 }
