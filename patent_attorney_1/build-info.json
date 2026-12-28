@@ -2,12 +2,12 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-28T23:20:02+09:00",
- "buildHash": "0856f350",
- "cacheName": "owl-frame-patent_attorney_1-0856f350",
- "total": 120,
+ "builtAt": "2026-12-29T07:20:16+09:00",
+ "buildHash": "f109c12f",
+ "cacheName": "owl-frame-patent_attorney_1-f109c12f",
+ "total": 1625,
  "counts": {
-  "ox": 120,
+  "ox": 1625,
   "calc": 0,
   "short": 0
  },
@@ -18,59 +18,59 @@
    "si": 0,
    "name": "산업재산권법",
    "round": "1차",
-   "total": 84,
+   "total": 669,
    "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 28
+   "units": 8
   },
   {
    "si": 1,
    "name": "민법개론",
    "round": "1차",
-   "total": 18,
+   "total": 618,
    "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 7
   },
   {
    "si": 2,
    "name": "자연과학개론",
    "round": "1차",
-   "total": 18,
+   "total": 338,
    "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 3
   }
  ],
- "units": 40,
+ "units": 18,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 120,
-  "fromSource": 120,
+  "total": 1625,
+  "fromSource": 1625,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 40,
-   "medium": 40,
-   "hard": 40
+   "easy": 460,
+   "medium": 820,
+   "hard": 345
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/patent_attorney_1/main/s0.json": "d788a1048fd4c6646e35cc35794e2061c2c0711fb860b31ef2f4e996210fd8b3",
-  "exams/patent_attorney_1/main/s1.json": "cf13b26121c1228fffc6edf8a1f7ae2393b00bb6af5eeac8912b62c84365f96b",
-  "exams/patent_attorney_1/main/s2.json": "89e7c7d141c064b3b745442a85e2df5f1284fe3311a0be0df245c7023896d869",
-  "audio_index": "035f035321e2d750480d4ef9915bee085db109f74c04c34c1fe42db76e96837c",
-  "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
+  "exams/patent_attorney_1/main/s0.json": "0f1d34ce206be263318788ccf1be67430c0c5f9b0c94b7df280d1a7cc09cf855",
+  "exams/patent_attorney_1/main/s1.json": "dee7e75bfb063a93dfdf073f6532481961469e914b7b58bb3318748758be6b55",
+  "exams/patent_attorney_1/main/s2.json": "2e97a5c04459c29914f77ff611eb3275b0b9f07d0790f5db55f17c5b69016bc5",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1945597,
- "distMB": 1.86
+ "distBytes": 5534077,
+ "distMB": 5.28
 }

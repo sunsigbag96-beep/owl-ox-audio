@@ -3,13 +3,13 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "nameLong": "세무사 1차(국가전문자격) — 제64회 2027 · 재정학·세법학개론·회계학개론·상법 120문항",
+ "nameLong": "세무사 1차(국가전문자격) — 재정학·세법학개론·회계학개론·민법·상법·행정소송법 6과목 · 기출 OX 5,770 + 자체 창작 120 = 5,890문항",
  "shortName": "세무사 1차 OX",
  "appTitle": "부엉이 세무사 1차 기출 OX 문제집",
  "appName": "부엉이 세무사 1차 기출 OX 문제집",
- "description": "세무사 1차 4과목(재정학·세법학개론·회계학개론·상법) 핵심 40개념 정예 120문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 1차 핵심 쟁점 40개념만 담은 범위 한정판이에요.",
+ "description": "세무사 1차 6과목(재정학·세법학개론·회계학개론·민법·상법·행정소송법) Q-Net 공개 기출 제59~63회(2022~2026) 5선지 무손실 OX 5,770문항 + 기존 자체 창작 120문항 = 5,890문항을 세부 개념방 110개로 매핑한 문제집. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성(자체 창작 120문항).",
  "brand": {
-  "sub": "1차 4과목 120문항 · 40개념 정예",
+  "sub": "1차 6과목 · 기출 5,770 OX · 110개념방",
   "mascotVariant": {
    "id": "steel-tax",
    "label": "딥 스틸 세무 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "세무사법 시행령 별표 1·제8조(2026-10-02 시행) · 한국산업인력공단 세무사 1차 시험과목·합격기준 확인(2026-12-28) · 2026-12-28 현행 법령 기준 · 40개념 핵심 정예 120문항 범위 한정판",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "세무사법 시행령 별표 1·제8조(2026-10-02 시행) · 한국산업인력공단 세무사 1차 시험과목·합격기준 확인(2026-12-28) · 2026-12-28 현행 법령 기준 · Q-Net 공개 기출 제59~63회(2022~2026) 무손실 OX 5,770 + 자체 창작 120 = 5,890문항 · 6과목 110개념방",
+  "builtAt": "2026-12-29",
   "allowShort": false
  },
  "rounds": [
@@ -54,13 +54,15 @@
     0,
     1,
     2,
-    3
+    3,
+    4,
+    5
    ]
   }
  ],
  "schedule": {
   "basis": "한국산업인력공단(Q-Net) 2027년도 국가전문자격시험 시행일정 사전공고(공고 제2026-192호, 2026-11-27 · 재공고 2026-12-08) — 제64회 세무사 1차 원서접수 2027-03-22~03-26 · 1차 시험 2027-04-24(토) · 합격자 발표 2027-05-26",
-  "caution": "시험일·접수기간은 사전공고 기준이며 최종 시행계획 공고 때 다시 확인해 주세요. 세무사 1차는 1교시 재정학·세법학개론(각 40문항·80분), 2교시 회계학개론·선택과목(각 40문항·80분)이고 영어는 공인영어 성적으로 대체해요. 이 앱은 4과목(선택과목은 상법 기준) 핵심 40개념 120문항만 담은 범위 한정판이에요.",
+  "caution": "시험일·접수기간은 사전공고 기준이며 최종 시행계획 공고 때 다시 확인해 주세요. 세무사 1차는 1교시 재정학·세법학개론(각 40문항·80분), 2교시 회계학개론·선택과목(각 40문항·80분)이고 영어는 공인영어 성적으로 대체해요. 이 앱은 Q-Net 공개 기출 제59~63회(2022~2026) 5선지 무손실 OX 5,770문항과 기존 자체 창작 120문항 = 5,890문항(6과목 27중단원 110개념방 · 선택과목 민법·상법·행정소송법 모두 수록)을 담았어요.",
   "sessions": {
    "1차": {
     "examDate": "2027-04-24",
@@ -77,7 +79,7 @@
   }
  },
  "passCriteria": {
-  "basis": "세무사법 시행령 제1조의4·제8조 제1항(2026-10-02 시행) · 한국산업인력공단 세무사 1차 시험과목·합격기준 확인(2026-12-28) — 영어를 제외한 나머지 과목에서 과목당 100점 만점 각 과목 40점 이상, 전 과목 평균 60점 이상 · 이 앱은 40개념 핵심 정예 120문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "세무사법 시행령 제1조의4·제8조 제1항(2026-10-02 시행) · 한국산업인력공단 세무사 1차 시험과목·합격기준 확인(2026-12-28) — 영어를 제외한 나머지 과목에서 과목당 100점 만점 각 과목 40점 이상, 전 과목 평균 60점 이상 · 이 앱은 Q-Net 공개 기출 제59~63회 무손실 OX 5,770 + 자체 창작 120 = 5,890문항(6과목 110개념방) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "1차": {
     "type": "절대평가 · 과락 40%",
@@ -85,7 +87,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "세무사 1차는 재정학·세법학개론·회계학개론·선택과목(상법·민법·행정소송법 중 1) 각 40문항 객관식 5지택일형이고 영어는 공인영어 성적으로 대체해요(세무사법 시행령 별표 1). 영어를 제외한 과목에서 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(같은 시행령 제8조 제1항). 이 앱은 4과목 핵심 40개념 120문항만 담은 범위 한정판이며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "세무사 1차는 재정학·세법학개론·회계학개론·선택과목(상법·민법·행정소송법 중 1) 각 40문항 객관식 5지택일형이고 영어는 공인영어 성적으로 대체해요(세무사법 시행령 별표 1). 영어를 제외한 과목에서 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(같은 시행령 제8조 제1항). 이 앱은 Q-Net 공개 기출 제59~63회(2022~2026) 5선지 무손실 OX 5,770문항과 기존 자체 창작 120문항 = 5,890문항(6과목 27중단원 110개념방, 선택과목 민법·상법·행정소송법 모두 수록)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -183,15 +185,15 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceShort": "062~071 final-20 · M2-clean 081 세무사 1차 추가 OX 마스터세트 기반 자체 창작 변형 120문항",
-  "sourceNotice": "이 앱의 문항은 한국산업인력공단 세무사 1차 시험과목·합격기준과 2026-12-28 현행 법령·회계기준을 바탕으로 직접 작성한 자체 창작 변형 120문항입니다. 실제 1차 시험(4과목 160문항)의 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "Q-Net 세무사 1차 공개 기출 제59~63회(2022~2026) 5선지 무손실 OX 5,770 + 자체 창작 변형 120",
+  "sourceNotice": "이 앱의 기출 OX 5,770문항은 한국산업인력공단 Q-Net에 공개된 세무사 1차 제59~63회(2022~2026) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 수식·그래픽 선지 38문항과 복수정답 문항은 제외했습니다. 기존 자체 창작 변형 120문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 120,
+ "total": 5890,
  "counts": {
-  "ox": 120,
+  "ox": 5890,
   "calc": 0,
   "short": 0
  },
@@ -202,9 +204,9 @@
    "si": 0,
    "name": "재정학",
    "round": "1차",
-   "total": 30,
+   "total": 835,
    "counts": {
-    "ox": 30,
+    "ox": 835,
     "calc": 0,
     "short": 0
    },
@@ -215,73 +217,73 @@
     "short": 0
    },
    "oxWithAudio": 30,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "순수공공재와 무임승차",
-     "total": 3,
+     "name": "시장실패와 정부의 역할",
+     "total": 254,
      "counts": {
-      "ox": 3,
+      "ox": 254,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 14,
      "audioCounts": {
-      "ox": 3,
+      "ox": 14,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 254,
+     "oxWithAudio": 14,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "외부효과와 피구세",
-     "total": 3,
+     "name": "소득분배·사회보장",
+     "total": 131,
      "counts": {
-      "ox": 3,
+      "ox": 131,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 1,
      "audioCounts": {
-      "ox": 3,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 131,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "조세전가와 탄력성",
-     "total": 3,
+     "name": "조세이론",
+     "total": 322,
      "counts": {
-      "ox": 3,
+      "ox": 322,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 322,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "램지 조세와 역탄력성 규칙",
-     "total": 3,
+     "name": "재정정책·예산·지방재정",
+     "total": 128,
      "counts": {
-      "ox": 3,
+      "ox": 128,
       "calc": 0,
       "short": 0
      },
@@ -291,121 +293,7 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "리카도 등가와 구축효과",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "조세원칙-공평과 효율",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "누진세와 소득재분배",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "공공선택과 중위투표자",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "비용편익분석과 할인",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "자동안정화장치와 재정정책",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
+     "ox": 128,
      "oxWithAudio": 3,
      "hiddenShort": 0
     }
@@ -416,9 +304,9 @@
    "si": 1,
    "name": "세법학개론",
    "round": "1차",
-   "total": 30,
+   "total": 1015,
    "counts": {
-    "ox": 30,
+    "ox": 1015,
     "calc": 0,
     "short": 0
    },
@@ -429,198 +317,122 @@
     "short": 0
    },
    "oxWithAudio": 30,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "종합소득과 분리과세",
-     "total": 3,
+     "name": "국세기본법",
+     "total": 148,
      "counts": {
-      "ox": 3,
+      "ox": 148,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 148,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "법인세 익금과 손금",
-     "total": 3,
+     "name": "국세징수법·조세범처벌법",
+     "total": 135,
      "counts": {
-      "ox": 3,
+      "ox": 135,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 135,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "부가가치세 영세율과 면세",
-     "total": 3,
+     "name": "법인세법",
+     "total": 207,
      "counts": {
-      "ox": 3,
+      "ox": 207,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 3,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 207,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "수정신고와 경정청구",
-     "total": 3,
+     "name": "소득세법",
+     "total": 253,
      "counts": {
-      "ox": 3,
+      "ox": 253,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 253,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "상속세와 증여세 기본구조",
-     "total": 3,
+     "name": "부가가치세법",
+     "total": 217,
      "counts": {
-      "ox": 3,
+      "ox": 217,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 3,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 217,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "실질과세와 신의성실",
-     "total": 3,
+     "name": "국제조세조정에 관한 법률",
+     "total": 55,
      "counts": {
-      "ox": 3,
+      "ox": 55,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "사업소득 필요경비",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "양도소득세 기본구조",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "부가가치세 매입세액공제",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "부당행위계산 부인",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 55,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     }
    ],
@@ -630,9 +442,9 @@
    "si": 2,
    "name": "회계학개론",
    "round": "1차",
-   "total": 30,
+   "total": 1030,
    "counts": {
-    "ox": 30,
+    "ox": 1030,
     "calc": 0,
     "short": 0
    },
@@ -643,198 +455,84 @@
     "short": 0
    },
    "oxWithAudio": 30,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "발생주의와 이연·발생",
-     "total": 3,
+     "name": "재무보고·재무제표",
+     "total": 64,
      "counts": {
-      "ox": 3,
+      "ox": 64,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 64,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "재고자산 원가흐름과 평가",
-     "total": 3,
+     "name": "자산",
+     "total": 349,
      "counts": {
-      "ox": 3,
+      "ox": 349,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 19,
      "audioCounts": {
-      "ox": 3,
+      "ox": 19,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 349,
+     "oxWithAudio": 19,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "유형자산 감가상각과 손상",
-     "total": 3,
+     "name": "부채·자본·수익",
+     "total": 267,
      "counts": {
-      "ox": 3,
+      "ox": 267,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 3,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 267,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "충당부채와 우발부채",
-     "total": 3,
+     "name": "원가회계",
+     "total": 350,
      "counts": {
-      "ox": 3,
+      "ox": 350,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "금융자산 분류",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "현금및현금성자산",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "매출채권과 대손충당금",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "무형자산과 개발비",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "자본잉여금과 이익잉여금",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "유동비율과 재무비율",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 350,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     }
    ],
@@ -842,11 +540,130 @@
   },
   {
    "si": 3,
+   "name": "민법",
+   "round": "1차",
+   "total": 1000,
+   "counts": {
+    "ox": 1000,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 0,
+   "audioCounts": {
+    "ox": 0,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 0,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "통칙·자연인·법인·물건",
+     "total": 355,
+     "counts": {
+      "ox": 355,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 355,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "법률행위·의사표시",
+     "total": 285,
+     "counts": {
+      "ox": 285,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 285,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "대리",
+     "total": 145,
+     "counts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 145,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "무효·취소·조건기한·기간",
+     "total": 125,
+     "counts": {
+      "ox": 125,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 125,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "소멸시효·제척기간",
+     "total": 90,
+     "counts": {
+      "ox": 90,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 90,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
    "name": "상법",
    "round": "1차",
-   "total": 30,
+   "total": 1015,
    "counts": {
-    "ox": 30,
+    "ox": 1015,
     "calc": 0,
     "short": 0
    },
@@ -857,35 +674,35 @@
     "short": 0
    },
    "oxWithAudio": 30,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "주주총회 결의",
-     "total": 3,
+     "name": "회사 총론·설립·인적회사",
+     "total": 254,
      "counts": {
-      "ox": 3,
+      "ox": 254,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 9,
      "audioCounts": {
-      "ox": 3,
+      "ox": 9,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 254,
+     "oxWithAudio": 9,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "이사회와 대표이사",
-     "total": 3,
+     "name": "주식·주주",
+     "total": 453,
      "counts": {
-      "ox": 3,
+      "ox": 453,
       "calc": 0,
       "short": 0
      },
@@ -895,160 +712,146 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
+     "ox": 453,
      "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "주식 양도와 자기주식",
-     "total": 3,
+     "name": "주식회사의 기관",
+     "total": 172,
      "counts": {
-      "ox": 3,
+      "ox": 172,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 172,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "감사의 권한과 임기",
-     "total": 3,
+     "name": "자본·자금조달·조직변경",
+     "total": 111,
      "counts": {
-      "ox": 3,
+      "ox": 111,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 111,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "합병의 효과와 반대주주",
-     "total": 3,
+     "name": "상장회사 특례",
+     "total": 25,
      "counts": {
-      "ox": 3,
+      "ox": 25,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 25,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 5,
+   "name": "행정소송법",
+   "round": "1차",
+   "total": 995,
+   "counts": {
+    "ox": 995,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 0,
+   "audioCounts": {
+    "ox": 0,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 0,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "행정소송 총론",
+     "total": 405,
+     "counts": {
+      "ox": 405,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 405,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     },
     {
-     "ui": 5,
-     "name": "익명조합",
-     "total": 3,
+     "ui": 1,
+     "name": "항고소송의 심리·판결",
+     "total": 375,
      "counts": {
-      "ox": 3,
+      "ox": 375,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 375,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     },
     {
-     "ui": 6,
-     "name": "합자회사 유한책임사원",
-     "total": 3,
+     "ui": 2,
+     "name": "각종 행정소송",
+     "total": 215,
      "counts": {
-      "ox": 3,
+      "ox": 215,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "자본금 감소",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "전환사채",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "상행위 대리와 본인 표시",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 215,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     }
    ],

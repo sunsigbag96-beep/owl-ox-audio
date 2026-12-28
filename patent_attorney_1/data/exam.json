@@ -3,13 +3,13 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "nameLong": "변리사 1차 — 제64회 2027 · 산업재산권법·민법개론·자연과학개론 120문항",
+ "nameLong": "변리사 1차 — 산업재산권법·민법개론·자연과학개론 3과목 · 기출 OX 1,505 + 자체 창작 120 = 1,625문항",
  "shortName": "변리사 1차 OX",
  "appTitle": "부엉이 변리사 1차 기출 OX 문제집",
  "appName": "부엉이 변리사 1차 기출 OX 문제집",
- "description": "변리사 1차 3과목(산업재산권법·민법개론·자연과학개론) 핵심 40개념 정예 120문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 구조, 3단 해설·오답노트·마스터 모드·아나운서 음성. 1차 핵심 쟁점 40개념만 담은 범위 한정판이에요.",
+ "description": "변리사 1차 3과목(산업재산권법·민법개론·자연과학개론) Q-Net 공개 기출 제60·61·63회(2023·2024·2026) 5선지 무손실 OX 1,505문항 + 기존 자체 창작 120문항 = 1,625문항을 세부 개념방 67개로 매핑한 문제집. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성(자체 창작 120문항).",
  "brand": {
-  "sub": "1차 3과목 120문항 · 40개념 정예",
+  "sub": "1차 3과목 · 기출 1,505 OX · 67개념방",
   "mascotVariant": {
    "id": "violet-patent",
    "label": "딥 바이올렛 특허 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "변리사법 시행령 제4조·별표 1(2025-10-01 시행) · 한국산업인력공단 2027년도 제64회 변리사 국가자격시험 시행계획 공고(공고 제2026-166호) 확인(2026-12-28) · 2026-12-28 현행 법령 기준 · 40개념 핵심 정예 120문항 범위 한정판",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "변리사법 시행령 제4조·별표 1(2025-10-01 시행) · 한국산업인력공단 2027년도 제64회 변리사 국가자격시험 시행계획 공고(공고 제2026-166호) 확인(2026-12-28) · 2026-12-28 현행 법령 기준 · Q-Net 공개 기출 제60·61·63회(2023·2024·2026) 무손실 OX 1,505 + 자체 창작 120 = 1,625문항 · 3과목 67개념방",
+  "builtAt": "2026-12-29",
   "allowShort": false
  },
  "rounds": [
@@ -59,7 +59,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 2027년도 제64회 변리사 국가자격시험 시행계획 공고(공고 제2026-166호, 2026-11-20) · 큐넷 변리사 시험일정 확인(2026-12-28) — 제64회 1차 원서접수 2027-01-11~01-15 · 1차 시험 2027-02-27(토) · 합격자 발표 2027-03-31",
-  "caution": "원서접수는 큐넷 변리사 홈페이지에서 받고, 접수 첫날 09:00부터 마지막 날 18:00까지예요. 1차 시험은 산업재산권법·민법개론·자연과학개론 각 40문항(총 120문항) 객관식 5지택일형이고 산업재산권법·민법개론 각 70분, 자연과학개론 60분이며 영어는 공인영어 성적으로 대체해요. 이 앱은 3과목 핵심 40개념 120문항만 담은 범위 한정판이에요.",
+  "caution": "원서접수는 큐넷 변리사 홈페이지에서 받고, 접수 첫날 09:00부터 마지막 날 18:00까지예요. 1차 시험은 산업재산권법·민법개론·자연과학개론 각 40문항(총 120문항) 객관식 5지택일형이고 산업재산권법·민법개론 각 70분, 자연과학개론 60분이며 영어는 공인영어 성적으로 대체해요. 이 앱은 Q-Net 공개 기출 제60·61·63회(2023·2024·2026) 5선지 무손실 OX 1,505문항과 기존 자체 창작 120문항 = 1,625문항(3과목 18중단원 67개념방)을 담았어요.",
   "sessions": {
    "1차": {
     "examDate": "2027-02-27",
@@ -76,7 +76,7 @@
   }
  },
  "passCriteria": {
-  "basis": "변리사법 시행령 제4조 제1항(2025-10-01 시행) · 지식재산처 변리사시험 합격기준 확인(2026-12-28) — 1차는 영어능력검정시험 기준점수 이상을 받고 영어를 제외한 3과목에서 과목당 100점 만점 각 과목 40점 이상, 전 과목 평균 60점 이상을 받은 사람 중 전 과목 총점이 높은 사람 순으로 합격자 결정(1차 최소합격인원의 3배수) · 이 앱은 40개념 핵심 정예 120문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "변리사법 시행령 제4조 제1항(2025-10-01 시행) · 지식재산처 변리사시험 합격기준 확인(2026-12-28) — 1차는 영어능력검정시험 기준점수 이상을 받고 영어를 제외한 3과목에서 과목당 100점 만점 각 과목 40점 이상, 전 과목 평균 60점 이상을 받은 사람 중 전 과목 총점이 높은 사람 순으로 합격자 결정(1차 최소합격인원의 3배수) · 이 앱은 Q-Net 공개 기출 제60·61·63회 무손실 OX 1,505 + 자체 창작 120 = 1,625문항(3과목 67개념방) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "1차": {
     "type": "절대평가 요건 + 고득점자순 결정 · 과락 40%",
@@ -85,7 +85,7 @@
      "영어 제외 3과목 · 과목당 100점 만점 기준 매 과목 40점 이상 · 전 과목 평균 60점 이상",
      "요건 충족자 중 전 과목 총점 고득점자순 (1차 최소합격인원의 3배수)"
     ],
-    "note": "변리사 1차는 산업재산권법·민법개론·자연과학개론 각 40문항(총 120문항) 객관식 5지택일형이고, 영어는 공인영어능력검정시험 성적으로 대체해요. 영어 기준점수 이상을 받고 영어를 제외한 3과목에서 매 과목 100점 만점 기준 40점 이상, 전 과목 평균 60점 이상을 받아야 하고, 그중 전 과목 총점이 높은 사람 순으로 1차 최소합격인원의 3배수(2027년 600명 규모)를 뽑아요. 이 앱은 3과목 핵심 40개념 120문항만 담은 범위 한정판이며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "변리사 1차는 산업재산권법·민법개론·자연과학개론 각 40문항(총 120문항) 객관식 5지택일형이고, 영어는 공인영어능력검정시험 성적으로 대체해요. 영어 기준점수 이상을 받고 영어를 제외한 3과목에서 매 과목 100점 만점 기준 40점 이상, 전 과목 평균 60점 이상을 받아야 하고, 그중 전 과목 총점이 높은 사람 순으로 1차 최소합격인원의 3배수(2027년 600명 규모)를 뽑아요. 이 앱은 Q-Net 공개 기출 제60·61·63회(2023·2024·2026) 5선지 무손실 OX 1,505문항과 기존 자체 창작 120문항 = 1,625문항(3과목 18중단원 67개념방)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -183,15 +183,15 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(Q-Net) · 특허청",
-  "sourceShort": "062~071 final-20 · M2-clean 083 변리사 1차 추가 OX 마스터세트 기반 자체 창작 변형 120문항",
-  "sourceNotice": "이 앱의 문항은 변리사법 시행령 시험과목·합격기준과 2026-12-28 현행 법령·조약을 바탕으로 직접 작성한 자체 창작 변형 120문항입니다. 실제 1차 시험(3과목 120문항)과 문항 수·과목 구성은 같지만 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국산업인력공단·특허청 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "Q-Net 변리사 1차 공개 기출 제60·61·63회(2023·2024·2026) 5선지 무손실 OX 1,505 + 자체 창작 변형 120",
+  "sourceNotice": "이 앱의 기출 OX 1,505문항은 한국산업인력공단 Q-Net에 공개된 변리사 1차 제60·61·63회(2023·2024·2026) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 제59·62회(2022·2025)는 원문 이미지 스캔으로, 자연과학개론 수식·그래픽 선지 55문항과 복수정답 문항은 제외했습니다. 기존 자체 창작 변형 120문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 한국산업인력공단·특허청 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 120,
+ "total": 1625,
  "counts": {
-  "ox": 120,
+  "ox": 1625,
   "calc": 0,
   "short": 0
  },
@@ -202,9 +202,9 @@
    "si": 0,
    "name": "산업재산권법",
    "round": "1차",
-   "total": 84,
+   "total": 669,
    "counts": {
-    "ox": 84,
+    "ox": 669,
     "calc": 0,
     "short": 0
    },
@@ -215,540 +215,160 @@
     "short": 0
    },
    "oxWithAudio": 84,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "특허요건-산업상이용가능성",
-     "total": 3,
+     "name": "특허법 총칙·절차·권리주체",
+     "total": 69,
      "counts": {
-      "ox": 3,
+      "ox": 69,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 69,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "신규성-공지·공연실시·간행물",
-     "total": 3,
+     "name": "특허요건",
+     "total": 68,
      "counts": {
-      "ox": 3,
+      "ox": 68,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 13,
      "audioCounts": {
-      "ox": 3,
+      "ox": 13,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 68,
+     "oxWithAudio": 13,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "진보성 판단기준",
-     "total": 3,
+     "name": "특허출원·심사",
+     "total": 60,
      "counts": {
-      "ox": 3,
+      "ox": 60,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 3,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 60,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "공지예외적용-12개월",
-     "total": 3,
+     "name": "특허권·실시권·침해",
+     "total": 64,
      "counts": {
-      "ox": 3,
+      "ox": 64,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 14,
      "audioCounts": {
-      "ox": 3,
+      "ox": 14,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 64,
+     "oxWithAudio": 14,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "선출원주의와 확대된 선출원",
-     "total": 3,
+     "name": "특허 심판·소송·조약",
+     "total": 90,
      "counts": {
-      "ox": 3,
+      "ox": 90,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 10,
      "audioCounts": {
-      "ox": 3,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 90,
+     "oxWithAudio": 10,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "직무발명-사용자 권리와 보상",
-     "total": 3,
+     "name": "실용신안법",
+     "total": 17,
      "counts": {
-      "ox": 3,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 2,
      "audioCounts": {
-      "ox": 3,
+      "ox": 2,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 17,
+     "oxWithAudio": 2,
      "hiddenShort": 0
     },
     {
      "ui": 6,
-     "name": "특허출원 명세서 기재요건",
-     "total": 3,
+     "name": "상표법",
+     "total": 157,
      "counts": {
-      "ox": 3,
+      "ox": 157,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 157,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 7,
-     "name": "출원공개와 보상금청구권",
-     "total": 3,
+     "name": "디자인보호법",
+     "total": 144,
      "counts": {
-      "ox": 3,
+      "ox": 144,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 9,
      "audioCounts": {
-      "ox": 3,
+      "ox": 9,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "심사청구 기간",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "보정-신규사항 추가 금지",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 10,
-     "name": "우선권주장-조약·국내",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 11,
-     "name": "특허권 존속기간과 연장",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 12,
-     "name": "전용실시권과 통상실시권",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 13,
-     "name": "법정실시권-선사용권",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 14,
-     "name": "상표 등록요건-식별력",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 15,
-     "name": "디자인 등록요건",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 16,
-     "name": "실용신안 등록요건",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 17,
-     "name": "특허청구범위와 균등론",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 18,
-     "name": "간접침해",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 19,
-     "name": "특허 무효심판",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 20,
-     "name": "권리범위확인심판",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 21,
-     "name": "정정심판",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 22,
-     "name": "상표 유사판단",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 23,
-     "name": "상표 불사용취소",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 24,
-     "name": "부분디자인",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 25,
-     "name": "디자인 유사판단",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 26,
-     "name": "PCT 국제출원",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 27,
-     "name": "마드리드 국제상표",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 144,
+     "oxWithAudio": 9,
      "hiddenShort": 0
     }
    ],
@@ -758,9 +378,9 @@
    "si": 1,
    "name": "민법개론",
    "round": "1차",
-   "total": 18,
+   "total": 618,
    "counts": {
-    "ox": 18,
+    "ox": 618,
     "calc": 0,
     "short": 0
    },
@@ -771,16 +391,16 @@
     "short": 0
    },
    "oxWithAudio": 18,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "미성년자 법률행위와 취소",
-     "total": 3,
+     "name": "민법총칙 — 통칙·자연인·법인·물건",
+     "total": 58,
      "counts": {
-      "ox": 3,
+      "ox": 58,
       "calc": 0,
       "short": 0
      },
@@ -790,35 +410,35 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
+     "ox": 58,
      "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "소멸시효 중단과 완성",
-     "total": 3,
+     "name": "민법총칙 — 법률행위·대리·무효취소·조건기한·기간",
+     "total": 91,
      "counts": {
-      "ox": 3,
+      "ox": 91,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 91,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "착오에 의한 의사표시",
-     "total": 3,
+     "name": "민법총칙 — 소멸시효",
+     "total": 18,
      "counts": {
-      "ox": 3,
+      "ox": 18,
       "calc": 0,
       "short": 0
      },
@@ -828,54 +448,54 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
+     "ox": 18,
      "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "무권대리와 추인",
-     "total": 3,
+     "name": "물권법 — 총론·점유·소유",
+     "total": 95,
      "counts": {
-      "ox": 3,
+      "ox": 95,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 95,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "채무불이행과 손해배상",
-     "total": 3,
+     "name": "물권법 — 용익·담보물권",
+     "total": 110,
      "counts": {
-      "ox": 3,
+      "ox": 110,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 110,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "불법행위 성립요건",
-     "total": 3,
+     "name": "채권총론",
+     "total": 138,
      "counts": {
-      "ox": 3,
+      "ox": 138,
       "calc": 0,
       "short": 0
      },
@@ -885,7 +505,26 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
+     "ox": 138,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "채권각론(계약·사무관리·부당이득·불법행위)",
+     "total": 108,
+     "counts": {
+      "ox": 108,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 108,
      "oxWithAudio": 3,
      "hiddenShort": 0
     }
@@ -896,9 +535,9 @@
    "si": 2,
    "name": "자연과학개론",
    "round": "1차",
-   "total": 18,
+   "total": 338,
    "counts": {
-    "ox": 18,
+    "ox": 338,
     "calc": 0,
     "short": 0
    },
@@ -909,35 +548,35 @@
     "short": 0
    },
    "oxWithAudio": 18,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "옴의 법칙과 전력",
-     "total": 3,
+     "name": "물리·화학",
+     "total": 45,
      "counts": {
-      "ox": 3,
+      "ox": 45,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 15,
      "audioCounts": {
-      "ox": 3,
+      "ox": 15,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 45,
+     "oxWithAudio": 15,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "산·염기와 pH",
-     "total": 3,
+     "name": "생물",
+     "total": 143,
      "counts": {
-      "ox": 3,
+      "ox": 143,
       "calc": 0,
       "short": 0
      },
@@ -947,84 +586,27 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
+     "ox": 143,
      "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "뉴턴 운동법칙",
-     "total": 3,
+     "name": "지구과학",
+     "total": 150,
      "counts": {
-      "ox": 3,
+      "ox": 150,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 3,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "열역학과 에너지보존",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "몰과 화학결합",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "광합성과 세포호흡",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 150,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     }
    ],

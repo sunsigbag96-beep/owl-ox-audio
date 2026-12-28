@@ -2,12 +2,12 @@
  "examId": "security_instructor",
  "order": 69,
  "name": "경비지도사",
- "builtAt": "2026-12-28T22:42:29+09:00",
- "buildHash": "5c4111ed",
- "cacheName": "owl-frame-security_instructor-5c4111ed",
- "total": 30,
+ "builtAt": "2026-12-29T07:20:17+09:00",
+ "buildHash": "20d98d5b",
+ "cacheName": "owl-frame-security_instructor-20d98d5b",
+ "total": 1310,
  "counts": {
-  "ox": 30,
+  "ox": 1310,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,50 @@
  "subjects": [
   {
    "si": 0,
-   "name": "경비지도사",
+   "name": "법학개론",
    "round": "필기",
-   "total": 30,
+   "total": 640,
+   "withAudio": 0,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7
+  },
+  {
+   "si": 1,
+   "name": "민간경비론",
+   "round": "필기",
+   "total": 670,
    "withAudio": 30,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 7
   }
  ],
- "units": 10,
+ "units": 14,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 30,
-  "fromSource": 30,
+  "total": 1310,
+  "fromSource": 1310,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 10,
-   "medium": 10,
-   "hard": 10
+   "easy": 490,
+   "medium": 774,
+   "hard": 46
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/security_instructor/main/s0.json": "09a97fef6a37316d29def6fe897da562030506dd24b06366c5f8428ef021ef5f",
-  "audio_index": "5f45773985c577a8b4bf9985f109f54ad77631f5ca88ce77797a3b1947c02232",
-  "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
+  "exams/security_instructor/main/s0.json": "6eab3b4578e7fce1700d09cad1e3fc3f6712fd1908613e702528ca9741eb94c1",
+  "exams/security_instructor/main/s1.json": "e357cb30d1f30ce0211ad9992e6ab0db527cfa50e1934bc3d740998d417a866d",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1794236,
- "distMB": 1.71
+ "files": 17,
+ "distBytes": 4581705,
+ "distMB": 4.37
 }

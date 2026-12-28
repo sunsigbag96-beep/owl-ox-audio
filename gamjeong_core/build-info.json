@@ -2,12 +2,12 @@
  "examId": "gamjeong_core",
  "order": 24,
  "name": "감정평가사 1차",
- "builtAt": "2026-12-28T22:21:21+09:00",
- "buildHash": "d3e7929e",
- "cacheName": "owl-frame-gamjeong_core-d3e7929e",
- "total": 80,
+ "builtAt": "2026-12-29T07:20:16+09:00",
+ "buildHash": "d6dc3096",
+ "cacheName": "owl-frame-gamjeong_core-d6dc3096",
+ "total": 2795,
  "counts": {
-  "ox": 80,
+  "ox": 2795,
   "calc": 0,
   "short": 0
  },
@@ -16,19 +16,19 @@
  "subjects": [
   {
    "si": 0,
-   "name": "민법(총칙·물권)",
+   "name": "민법",
    "round": "1차",
-   "total": 16,
+   "total": 616,
    "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 4
   },
   {
    "si": 1,
    "name": "경제학원론",
    "round": "1차",
-   "total": 16,
+   "total": 366,
    "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
@@ -38,61 +38,61 @@
    "si": 2,
    "name": "부동산학원론",
    "round": "1차",
-   "total": 16,
+   "total": 591,
    "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 5
   },
   {
    "si": 3,
-   "name": "감정평가관계법규",
+   "name": "감정평가 관계법규",
    "round": "1차",
-   "total": 16,
+   "total": 616,
    "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 9
   },
   {
    "si": 4,
    "name": "회계학",
    "round": "1차",
-   "total": 16,
+   "total": 606,
    "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 5
   }
  ],
- "units": 16,
+ "units": 26,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 2795,
+  "fromSource": 2795,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 17,
-   "medium": 42,
-   "hard": 21
+   "easy": 1192,
+   "medium": 1227,
+   "hard": 376
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gamjeong_core.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gamjeong_core/main/s0.json": "46abfad9db2b63efa1aa2bd90ab890bcdf3636aead7a08c04602b44fa6aa8c2a",
-  "exams/gamjeong_core/main/s1.json": "e76d79e044c5bf72fe882aa1b100f7fc3d6d8ffe78b602ffecf82221bcd9ba4e",
-  "exams/gamjeong_core/main/s2.json": "e74285f50e8cb84e7999b99dcf1ffdcd839e5c696794a6464c058ae07ea91356",
-  "exams/gamjeong_core/main/s3.json": "46a7b052f0d12dc00451f1fee24e3e9eb6f64d380f802ef971686e83d2c1d4b5",
-  "exams/gamjeong_core/main/s4.json": "0bd4c1089c39d466bb193f1ce3339b08afefa05e7994405e689757f927021df4",
-  "audio_index": "ee65d63c4d9c00abe00c2df9100866fb791701bf8828f4fffb2cef74da3bf123",
-  "catalog": "dc3b1db468d71ac3072a80128faa5e7c022c15803945c0c136e97c1c8fa333d7"
+  "exams/gamjeong_core/main/s0.json": "784439f08becf2dbdb92564b88614b9f6f59dac7105ea0e715c0db5e38bb0d9a",
+  "exams/gamjeong_core/main/s1.json": "82a42cf48e617c5ecf72e00061505e2b5dfc6fb8403e84cb55adad31ccb8981f",
+  "exams/gamjeong_core/main/s2.json": "fde0b19467731a59491cfb4f9db972a8bde83be202a2ce3bec4f4aa32cbbb90d",
+  "exams/gamjeong_core/main/s3.json": "373f1a8b15efcae9204b02efe7f75edee4bde4e7c12d00e4df37d2bd0eaf186a",
+  "exams/gamjeong_core/main/s4.json": "39cc5adc61cda562f02a114285bb613091bbe7cef0f36989a038314e3c633415",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1913534,
- "distMB": 1.82
+ "distBytes": 7993992,
+ "distMB": 7.62
 }

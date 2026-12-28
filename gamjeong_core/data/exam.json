@@ -3,13 +3,13 @@
  "examId": "gamjeong_core",
  "order": 24,
  "name": "감정평가사 1차",
- "nameLong": "감정평가사 1차 5과목 80문항(v7.1 정예) — 국토교통부·한국산업인력공단 감정평가사 시험",
+ "nameLong": "감정평가사 1차 — 민법·경제학원론·부동산학원론·감정평가 관계법규·회계학 5과목 · 기출 OX 2,715 + 자체 창작 80 = 2,795문항",
  "shortName": "감평사1차OX",
  "appTitle": "부엉이 감정평가사 1차 기출 OX 문제집",
  "appName": "부엉이 감정평가사 1차 기출 OX 문제집",
- "description": "감정평가사 1차 5과목(민법(총칙·물권)·경제학원론·부동산학원론·감정평가관계법규·회계학) v7.1 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 1차 5과목 200문항 전체를 담은 완결판은 아니에요.",
+ "description": "감정평가사 1차 5과목(민법·경제학원론·부동산학원론·감정평가 관계법규·회계학) Q-Net 공개 기출 제35~37회(2024~2026) 5선지 무손실 OX 2,715문항 + 기존 자체 창작 80문항 = 2,795문항을 세부 개념방 86개로 매핑한 문제집. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성(자체 창작 80문항).",
  "brand": {
-  "sub": "1차 5과목 80문항 · v7.1 정예",
+  "sub": "1차 5과목 · 기출 2,715 OX · 86개념방",
   "mascotVariant": {
    "id": "appraiser",
    "label": "딥 스톰 블루 감정평가 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "국토교통부·한국산업인력공단 감정평가사 1차 출제영역(2026년 시행 기준 · 민법 총칙·물권, 경제학원론, 부동산학원론, 감정평가관계법규, 회계학 K-IFRS) · 2026-12-28 현행 법령 기준 · 1차 5과목 200문항 중 80문항만 담은 v7.1 정예 범위 한정판 · 2026-12-28 확인",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "국토교통부·한국산업인력공단 감정평가사 1차 출제영역(2026년 시행 기준 · 민법 총칙·물권, 경제학원론, 부동산학원론, 감정평가관계법규, 회계학 K-IFRS) · 2026-12-28 현행 법령 기준 · Q-Net 공개 기출 제35~37회(2024~2026) 무손실 OX 2,715 + 자체 창작 80 = 2,795문항 · 5과목 86개념방 · 2026-12-28 확인",
+  "builtAt": "2026-12-29",
   "allowShort": false
  },
  "rounds": [
@@ -61,7 +61,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-28 확인) — 2027년 제38회 감정평가사 · 1차 정기접수 2027-02-01~02-05(빈자리 접수 없음) · 1차 시험 2027-04-03(토) · 1차 합격발표 2027-05-06(목) · 2차 정기접수 2027-05-17~05-21 · 2차 시험 2027-07-03(토) · 최종 합격발표 2027-10-27(수) · 최종 일정·시험지역은 자격별 시행계획 공고(감정평가 및 감정평가사에 관한 법률 시행령 제11조: 시험일 90일 전까지)에서 확정",
-  "caution": "2027년 제38회 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역은 자격별 시행계획 공고(1차 시험일 90일 전까지)에서 다시 확인해 주세요. 1차는 영어(공인어학성적 대체)를 제외한 민법(총칙·물권)·경제학원론·부동산학원론·감정평가관계법규·회계학 5과목, 과목당 40문항 총 200문항(객관식 5지 택일형)이고 1교시 120분(민법·경제학원론·부동산학원론)·2교시 80분(감정평가관계법규·회계학)이에요. 빈자리 접수는 없어요. 이 앱은 5과목 핵심 쟁점 v7.1 정예 80문항만 담은 범위 한정판이에요.",
+  "caution": "2027년 제38회 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역은 자격별 시행계획 공고(1차 시험일 90일 전까지)에서 다시 확인해 주세요. 1차는 영어(공인어학성적 대체)를 제외한 민법(총칙·물권)·경제학원론·부동산학원론·감정평가관계법규·회계학 5과목, 과목당 40문항 총 200문항(객관식 5지 택일형)이고 1교시 120분(민법·경제학원론·부동산학원론)·2교시 80분(감정평가관계법규·회계학)이에요. 빈자리 접수는 없어요. 이 앱은 Q-Net 공개 기출 제35~37회(2024~2026) 5선지 무손실 OX 2,715문항과 기존 자체 창작 80문항 = 2,795문항(5과목 26중단원 86개념방)을 담았어요.",
   "sessions": {
    "1차": {
     "examDate": "2027-04-03",
@@ -78,7 +78,7 @@
   }
  },
  "passCriteria": {
-  "basis": "감정평가 및 감정평가사에 관한 법률 시행령 제10조 · 국토교통부 2026년도 제37회 감정평가사 국가자격시험 시행계획 공고(공고 제2026-002호) · 한국산업인력공단 큐넷 감정평가사 시험과목·합격기준 확인(2026-12-28) — 1차: 영어(공인어학성적 대체)를 제외한 민법·경제학원론·부동산학원론·감정평가관계법규·회계학 5과목, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 · 과목당 40문항 총 200문항(객관식 5지 택일형) · 1교시(민법·경제학원론·부동산학원론) 120분 · 2교시(감정평가관계법규·회계학) 80분",
+  "basis": "감정평가 및 감정평가사에 관한 법률 시행령 제10조 · 국토교통부 2026년도 제37회 감정평가사 국가자격시험 시행계획 공고(공고 제2026-002호) · 한국산업인력공단 큐넷 감정평가사 시험과목·합격기준 확인(2026-12-28) — 1차: 영어(공인어학성적 대체)를 제외한 민법·경제학원론·부동산학원론·감정평가관계법규·회계학 5과목, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 · 과목당 40문항 총 200문항(객관식 5지 택일형) · 1교시(민법·경제학원론·부동산학원론) 120분 · 2교시(감정평가관계법규·회계학) 80분 · 이 앱은 Q-Net 공개 기출 제35~37회 무손실 OX 2,715 + 자체 창작 80 = 2,795문항(5과목 86개념방) — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "1차": {
     "type": "절대평가",
@@ -86,7 +86,7 @@
      "매 과목 100점 만점 · 과목당 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "감정평가사 1차는 영어(공인어학성적 대체)를 제외한 5과목(민법·경제학원론·부동산학원론·감정평가관계법규·회계학)에서 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(감정평가 및 감정평가사에 관한 법률 시행령 제10조). 실제 1차는 과목당 40문항 총 200문항이고 1교시 120분·2교시 80분이에요. 이 앱은 5과목 핵심 쟁점 v7.1 정예 80문항만 담은 범위 한정판이며, 민법은 출제범위인 총칙·물권만 담았어요."
+    "note": "감정평가사 1차는 영어(공인어학성적 대체)를 제외한 5과목(민법·경제학원론·부동산학원론·감정평가관계법규·회계학)에서 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(감정평가 및 감정평가사에 관한 법률 시행령 제10조). 실제 1차는 과목당 40문항 총 200문항이고 1교시 120분·2교시 80분이에요. 이 앱은 Q-Net 공개 기출 제35~37회(2024~2026) 5선지 무손실 OX 2,715문항과 기존 자체 창작 80문항 = 2,795문항(5과목 26중단원 86개념방)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -183,15 +183,15 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "국토교통부·한국산업인력공단(큐넷) · 감정평가사 1차 출제영역",
-  "sourceShort": "감정평가사 1차 5과목 출제영역(국토교통부·큐넷) 기반 자체 창작 변형 v7.1 정예 80문항",
-  "sourceNotice": "이 앱의 문항은 국토교통부·한국산업인력공단이 공고한 감정평가사 1차 출제영역(민법 총칙·물권, 경제학원론, 부동산학원론, 감정평가관계법규, 회계학 — 한국채택국제회계기준 K-IFRS)을 기준으로 직접 작성한 자체 창작 변형 v7.1 정예 80문항입니다. 1차 5과목 200문항 전체를 담은 완결판이 아닙니다. 기출문제의 복제가 아니며, 국토교통부·한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "Q-Net 감정평가사 1차 공개 기출 제35~37회(2024~2026) 5선지 무손실 OX 2,715 + 자체 창작 변형 80",
+  "sourceNotice": "이 앱의 기출 OX 2,715문항은 한국산업인력공단 Q-Net에 공개된 감정평가사 1차 제35~37회(2024~2026) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 제33·34회(2022·2023)는 원문 이미지 스캔으로, 경제학원론·부동산학원론 수식·그래픽 선지 50문항과 복수정답 문항은 제외했습니다. 기존 자체 창작 변형 80문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 국토교통부·한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 80,
+ "total": 2795,
  "counts": {
-  "ox": 80,
+  "ox": 2795,
   "calc": 0,
   "short": 0
  },
@@ -200,11 +200,11 @@
  "subjects": [
   {
    "si": 0,
-   "name": "민법(총칙·물권)",
+   "name": "민법",
    "round": "1차",
-   "total": 16,
+   "total": 616,
    "counts": {
-    "ox": 16,
+    "ox": 616,
     "calc": 0,
     "short": 0
    },
@@ -215,16 +215,35 @@
     "short": 0
    },
    "oxWithAudio": 16,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "용익·담보물권",
-     "total": 6,
+     "name": "민법총칙 — 통칙·권리주체·객체",
+     "total": 134,
      "counts": {
-      "ox": 6,
+      "ox": 134,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 134,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "민법총칙 — 법률행위·대리·무효취소·시효",
+     "total": 161,
+     "counts": {
+      "ox": 161,
       "calc": 0,
       "short": 0
      },
@@ -234,46 +253,46 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
+     "ox": 161,
      "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
-     "ui": 1,
-     "name": "물권 총론·점유·소유",
-     "total": 5,
+     "ui": 2,
+     "name": "물권법 — 총론·점유·소유",
+     "total": 183,
      "counts": {
-      "ox": 5,
+      "ox": 183,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 5,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 183,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
-     "ui": 2,
-     "name": "민법 총칙",
-     "total": 5,
+     "ui": 3,
+     "name": "물권법 — 용익·담보물권",
+     "total": 138,
      "counts": {
-      "ox": 5,
+      "ox": 138,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 5,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 138,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],
@@ -283,9 +302,9 @@
    "si": 1,
    "name": "경제학원론",
    "round": "1차",
-   "total": 16,
+   "total": 366,
    "counts": {
-    "ox": 16,
+    "ox": 366,
     "calc": 0,
     "short": 0
    },
@@ -296,16 +315,16 @@
     "short": 0
    },
    "oxWithAudio": 16,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "미시경제",
-     "total": 8,
+     "name": "미시경제 — 소비·생산·시장구조·시장실패",
+     "total": 163,
      "counts": {
-      "ox": 8,
+      "ox": 163,
       "calc": 0,
       "short": 0
      },
@@ -315,16 +334,16 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 8,
+     "ox": 163,
      "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "거시경제",
-     "total": 6,
+     "name": "거시경제 — 국민소득·화폐·정책·성장",
+     "total": 166,
      "counts": {
-      "ox": 6,
+      "ox": 166,
       "calc": 0,
       "short": 0
      },
@@ -334,16 +353,16 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
+     "ox": 166,
      "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "국제경제 개요",
-     "total": 2,
+     "name": "국제경제 — 무역·환율·개방경제",
+     "total": 37,
      "counts": {
-      "ox": 2,
+      "ox": 37,
       "calc": 0,
       "short": 0
      },
@@ -353,7 +372,7 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 2,
+     "ox": 37,
      "oxWithAudio": 2,
      "hiddenShort": 0
     }
@@ -364,9 +383,9 @@
    "si": 2,
    "name": "부동산학원론",
    "round": "1차",
-   "total": 16,
+   "total": 591,
    "counts": {
-    "ox": 16,
+    "ox": 591,
     "calc": 0,
     "short": 0
    },
@@ -377,54 +396,54 @@
     "short": 0
    },
    "oxWithAudio": 16,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "감정평가 기초이론 연결",
-     "total": 4,
+     "name": "부동산 총론·경제·시장",
+     "total": 158,
      "counts": {
-      "ox": 4,
+      "ox": 158,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 4,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 158,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "부동산 개발·관리·정책",
-     "total": 4,
+     "name": "부동산 정책·조세",
+     "total": 85,
      "counts": {
-      "ox": 4,
+      "ox": 85,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 0,
      "audioCounts": {
-      "ox": 4,
+      "ox": 0,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 85,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "부동산 투자·금융",
-     "total": 4,
+     "total": 154,
      "counts": {
-      "ox": 4,
+      "ox": 154,
       "calc": 0,
       "short": 0
      },
@@ -434,16 +453,16 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
+     "ox": 154,
      "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "부동산 기초·시장",
-     "total": 4,
+     "name": "부동산 개발·관리·마케팅",
+     "total": 74,
      "counts": {
-      "ox": 4,
+      "ox": 74,
       "calc": 0,
       "short": 0
      },
@@ -453,8 +472,27 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
+     "ox": 74,
      "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "감정평가 기초이론",
+     "total": 120,
+     "counts": {
+      "ox": 120,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 120,
+     "oxWithAudio": 5,
      "hiddenShort": 0
     }
    ],
@@ -462,11 +500,11 @@
   },
   {
    "si": 3,
-   "name": "감정평가관계법규",
+   "name": "감정평가 관계법규",
    "round": "1차",
-   "total": 16,
+   "total": 616,
    "counts": {
-    "ox": 16,
+    "ox": 616,
     "calc": 0,
     "short": 0
    },
@@ -477,65 +515,179 @@
     "short": 0
    },
    "oxWithAudio": 16,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "부동산등기·거래·보상 관련",
-     "total": 5,
+     "name": "국토의 계획 및 이용에 관한 법률",
+     "total": 198,
      "counts": {
-      "ox": 5,
+      "ox": 198,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 5,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 198,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "국토계획·건축·도시 관련",
-     "total": 6,
+     "name": "건축법",
+     "total": 61,
      "counts": {
-      "ox": 6,
+      "ox": 61,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 1,
      "audioCounts": {
-      "ox": 6,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
-     "oxWithAudio": 6,
+     "ox": 61,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "감정평가 및 공시 관련 법규",
-     "total": 5,
+     "name": "공간정보의 구축 및 관리 등에 관한 법률",
+     "total": 61,
      "counts": {
-      "ox": 5,
+      "ox": 61,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 1,
      "audioCounts": {
-      "ox": 5,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 61,
+     "oxWithAudio": 1,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "국유재산법",
+     "total": 60,
+     "counts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 60,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "도시 및 주거환경정비법",
+     "total": 62,
+     "counts": {
+      "ox": 62,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 62,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "부동산등기법",
+     "total": 63,
+     "counts": {
+      "ox": 63,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 63,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "감정평가 및 감정평가사에 관한 법률",
+     "total": 47,
+     "counts": {
+      "ox": 47,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 47,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "부동산 가격공시에 관한 법률",
+     "total": 49,
+     "counts": {
+      "ox": 49,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 49,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "동산·채권 등의 담보에 관한 법률",
+     "total": 15,
+     "counts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 15,
+     "oxWithAudio": 0,
      "hiddenShort": 0
     }
    ],
@@ -545,9 +697,9 @@
    "si": 4,
    "name": "회계학",
    "round": "1차",
-   "total": 16,
+   "total": 606,
    "counts": {
-    "ox": 16,
+    "ox": 606,
     "calc": 0,
     "short": 0
    },
@@ -558,54 +710,54 @@
     "short": 0
    },
    "oxWithAudio": 16,
-   "audioComplete": true,
+   "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "재무회계 기초(K-IFRS)",
-     "total": 6,
+     "name": "재무회계 — 개념체계·재무제표",
+     "total": 41,
      "counts": {
-      "ox": 6,
+      "ox": 41,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 1,
      "audioCounts": {
-      "ox": 6,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
-     "oxWithAudio": 6,
+     "ox": 41,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "재무회계 심화",
-     "total": 5,
+     "name": "재무회계 — 자산",
+     "total": 192,
      "counts": {
-      "ox": 5,
+      "ox": 192,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 5,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 192,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "원가관리회계",
-     "total": 5,
+     "name": "재무회계 — 부채·자본·수익",
+     "total": 235,
      "counts": {
-      "ox": 5,
+      "ox": 235,
       "calc": 0,
       "short": 0
      },
@@ -615,8 +767,46 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
+     "ox": 235,
      "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "원가회계",
+     "total": 97,
+     "counts": {
+      "ox": 97,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 97,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "관리회계",
+     "total": 41,
+     "counts": {
+      "ox": 41,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 1,
+     "audioCounts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 41,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     }
    ],

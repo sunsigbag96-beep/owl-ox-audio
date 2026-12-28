@@ -187,12 +187,6 @@
       { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
-    // tax_agent_1 — 딥 스틸 블루(기본) · 딥 앰버 브론즈(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
-    if (S.meta && S.meta.examId === 'tax_agent_1') return [
-      { id: 'shorts', label: '딥 스틸 블루', name: '딥 스틸 블루' },
-      { id: 'royal', label: '딥 앰버 브론즈', name: '딥 앰버 브론즈' },
-      { id: 'light', label: '라이트', name: '라이트' },
-    ];
     return [
       { id: 'shorts', label: '로열 블루', name: '로열 블루' },
       { id: 'royal', label: '세이지 그린', name: '세이지 그린' },
@@ -2839,13 +2833,6 @@
     }
     return o.noFailCut === true || ruleNoFail(o.passRule) || ruleNoFail(o);
   }
-  // 과락 없음 시험의 합격 문구 — config passCriteria.noFailNote 가 있으면 그것을, 없으면 기존 '평균 N점 이상'
-  function achNoFailNote(pc, passLine) {
-    var o = pc && typeof pc === 'object' ? pc : {};
-    var pl = (passLine !== undefined && passLine !== null) ? passLine : achPassLineFrom(o);
-    if (o.noFailNote) return String(o.noFailNote).replace(/\{passLine\}/g, String(pl));
-    return '평균 ' + pl + '점 이상';
-  }
   // 과락선(%) — 과락 없음 옵션이면 0(과락선 없음) · config passCriteria.subjectFailLine 우선, 없으면 '매 과목 N점' 문구에서, 없으면 40
   function achFailLineFrom(pc) {
     var o = pc && typeof pc === 'object' ? pc : {};
@@ -3183,7 +3170,7 @@
     var w = a.ready ? Math.max(0, Math.min(100, a.pct)) : 0;
     var noFail = !(a.failLine > 0);   // 과목별 과락 없는 시험(전기기능사 등) — 과락선·과락 주의 대신 정직한 합격 기준
     var passLineHtml = noFail
-      ? '<b>' + esc(achNoFailNote(achPcOf(), a.passLine)) + '</b> · 과목별 과락 없음'
+      ? '평균 <b>' + a.passLine + '점</b> 이상 · 과목 과락 없음'
       : '합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)';
     var low = '';
     if (a.ready && a.minSubject) {
@@ -4701,14 +4688,12 @@
   var PROP_ICONS = {
     building: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="7" height="12" rx="1" fill="currentColor"/><rect x="13" y="3" width="7" height="18" rx="1" fill="currentColor" opacity=".82"/><g fill="#fff" opacity=".9"><rect x="5.6" y="11" width="3.8" height="1.5" rx=".4"/><rect x="5.6" y="14" width="3.8" height="1.5" rx=".4"/><rect x="5.6" y="17" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="5.5" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="9" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="12.5" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="16" width="3.8" height="1.5" rx=".4"/></g></svg>',
     key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11.6 20 20.6M15.6 16.2l2.3-2.3M18.2 18.8l2.3-2.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 5 13.6h5.4L9.4 22 19 10.2h-5.7z" fill="currentColor"/></svg>',
-    ledger: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.6c2.6-.8 5.2-.8 8 0 2.8-.8 5.4-.8 8 0v13c-2.6-.8-5.2-.8-8 0-2.8-.8-5.4-.8-8 0z"/><path d="M12 5.6v13"/></g><g fill="currentColor" opacity=".85"><rect x="6" y="8.6" width="4.2" height="1.2" rx=".6"/><rect x="6" y="11.4" width="4.2" height="1.2" rx=".6"/><rect x="6" y="14.2" width="3.2" height="1.2" rx=".6"/><rect x="13.8" y="8.6" width="4.2" height="1.2" rx=".6"/><rect x="13.8" y="11.4" width="4.2" height="1.2" rx=".6"/><rect x="13.8" y="14.2" width="3.2" height="1.2" rx=".6"/></g></svg>'
+    bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 5 13.6h5.4L9.4 22 19 10.2h-5.7z" fill="currentColor"/></svg>'
   };
   var HERO_DECOS = {
     skyline: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><rect x="6" y="58" width="34" height="62" rx="3"/><rect x="44" y="32" width="40" height="88" rx="3"/><rect x="88" y="66" width="30" height="54" rx="3"/><rect x="122" y="20" width="46" height="100" rx="3"/><rect x="172" y="50" width="34" height="70" rx="3"/><rect x="210" y="76" width="26" height="44" rx="3"/><path d="M44 32l20-14 20 14zM122 20l23-14 23 14zM172 50l17-12 17 12z" fill="rgba(255,255,255,.07)"/></g><g style="stroke:var(--gold-2);stroke-opacity:.5" stroke-width="1.2"><path d="M50 44h28M50 54h28M50 64h28M50 74h28M50 84h28M50 94h28M128 32h34M128 42h34M128 52h34M128 62h34M128 72h34M128 82h34M128 92h34M12 68h22M12 78h22M12 88h22M94 76h18M94 86h18M94 96h18M178 62h22M178 72h22M178 82h22M178 92h22"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>',
     roofkey: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><path d="M12 72 64 28l52 44v48H12z"/><path d="M126 84l32-26 32 26v36h-64z"/></g><g fill="none" style="stroke:var(--gold-2);stroke-opacity:.55" stroke-width="1.6"><path d="M12 72 64 28l52 44"/><path d="M126 84l32-26 32 26"/><circle cx="64" cy="84" r="11"/><path d="M64 95v18M64 104h6M64 109h5"/><rect x="148" y="92" width="22" height="28" rx="2"/><path d="M153 92V80h12v12"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>',
-    bolt: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4"><path d="M0 28h58l22 22h48l16-16h46l20 18h30"/><path d="M0 68h40l24-20h44l18 18h58l20-20h36"/><path d="M0 102h88l22-22h62l22 22h46"/><circle cx="58" cy="28" r="3.4"/><circle cx="188" cy="34" r="3.4"/><circle cx="112" cy="68" r="3.4"/><circle cx="198" cy="102" r="3.4"/></g><path d="M170 6 132 66h27l-10 48 45-66h-29z" style="fill:var(--gold-2);fill-opacity:.55"/></svg>',
-    ledger: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><path d="M52 28c24-8 44-8 68 0 24-8 44-8 68 0v72c-24-8-44-8-68 0-24-8-44-8-68 0z"/><circle cx="196" cy="86" r="14"/><rect x="28" y="86" width="40" height="8" rx="3"/><rect x="28" y="96" width="40" height="8" rx="3"/></g><g fill="none" style="stroke:var(--gold-2);stroke-opacity:.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M52 28c24-8 44-8 68 0 24-8 44-8 68 0v72c-24-8-44-8-68 0-24-8-44-8-68 0z"/><path d="M120 28v72"/><path d="M66 44h38M66 58h38M66 72h26M136 44h38M136 58h38M136 72h26"/><path d="M196 72v28M182 86h28"/></g><g style="fill:var(--gold-2);fill-opacity:.55"><circle cx="120" cy="22" r="4.5"/><rect x="28" y="86" width="40" height="8" rx="3"/><rect x="28" y="96" width="40" height="8" rx="3"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>'
+    bolt: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4"><path d="M0 28h58l22 22h48l16-16h46l20 18h30"/><path d="M0 68h40l24-20h44l18 18h58l20-20h36"/><path d="M0 102h88l22-22h62l22 22h46"/><circle cx="58" cy="28" r="3.4"/><circle cx="188" cy="34" r="3.4"/><circle cx="112" cy="68" r="3.4"/><circle cx="198" cy="102" r="3.4"/></g><path d="M170 6 132 66h27l-10 48 45-66h-29z" style="fill:var(--gold-2);fill-opacity:.55"/></svg>'
   };
   function mascotVariant() { var b = (S.meta && S.meta.brand) || {}; return b.mascotVariant || {}; }
   function seriesInfo() { var t = (S.meta && S.meta.theme) || {}; return t.series || {}; }
@@ -4794,9 +4779,7 @@
       '<span class="dc-round">' + esc(roundName) + '</span>' +
       '<span class="dc-body">' + (has
         ? '<span class="dc-day">' + ddayText(sess.examDate) + '</span><span class="dc-date">' + dateLabel(sess.examDate) + ' (' + esc(sess.examDay || '') + ')</span>'
-        : (sess && sess.status === 'always'
-          ? '<span class="dc-day">' + esc(sess.alwaysDay || '상시 응시') + '</span><span class="dc-date">' + esc(sess.alwaysDate || '시험장 예약제') + '</span>'
-          : '<span class="dc-day">일정 확인 중</span><span class="dc-date">공식 공고 대기</span>')) +
+        : '<span class="dc-day">일정 확인 중</span><span class="dc-date">공식 공고 대기</span>') +
       '</span><span class="dc-info" aria-hidden="true">ⓘ</span></button>';
   }
 
@@ -4833,7 +4816,7 @@
     }).join('');
     return '<div class="round-block">' +
       '<div class="round-head"><span class="round-pill' + roundPillCls(round) + '">' + esc(round) + '</span><span class="round-name">' + esc(round) + ' 시험</span>' +
-      '<span class="round-date">' + (sessHasDate(d) ? dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate) : (d && d.status === 'always' ? esc(d.alwaysDay || '상시 응시') + (d.alwaysDate ? ' · ' + esc(d.alwaysDate) : '') : '일정 확인 중')) + '</span></div>' +
+      '<span class="round-date">' + (sessHasDate(d) ? dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate) : '일정 확인 중') + '</span></div>' +
       '<div class="subj-list">' + rows + '</div></div>';
   }
 
@@ -4863,12 +4846,6 @@
 
   // ───────────────────────────────────────────────────── 화면: 대문 (#/welcome · 앱 소개 + 로그인)
   // 블로그(license-ox.tistory.com)의 매력 요소를 접목: ① 와이드 부엉이 배너(히어로 맨 위) ② 깔끔한 알약 특징 칩 줄
-  // 출처 한 줄 — config legal.sourceShort — 대문·설정에 표시
-  function sourceShortText() {
-    var L = (S.meta && S.meta.legal) || {};
-    return String(L.sourceShort || '').trim();
-  }
-
   function viewWelcome() {
     var meta = S.meta || {};
     var fem = audioDisplay('female'), mal = audioDisplay('male');
@@ -4921,7 +4898,6 @@
         wcHandsCard +
       '</section>' +
       '<div class="wc-trust" id="welcomeTrust"><span class="wc-trust-ico" aria-hidden="true">🛡️</span>' + esc(trust) + '</div>' +
-      (sourceShortText() ? '<div class="wc-source" id="welcomeSource">📚 출처: ' + esc(sourceShortText()) + '</div>' : '') +
     '</div>';
   }
 
@@ -6791,7 +6767,7 @@
     }
     return '<section class="card readiness-card" id="readinessCard">' +
       head + subsHtml +
-      '<p class="rd-formula" id="readinessFormula">빈출도와 최근 학습 기록을 종합한 참고 지표예요. 실제 시험 점수를 보장하지 않아요.' + (r.noFailCut ? ' · 이 시험은 과목별 과락 없음(' + esc(achNoFailNote(achPcOf())) + ' 합격)' : ' · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험') + '</p>' +
+      '<p class="rd-formula" id="readinessFormula">빈출도와 최근 학습 기록을 종합한 참고 지표예요. 실제 시험 점수를 보장하지 않아요.' + (r.noFailCut ? ' · 이 시험은 과목 과락 없음(평균 ' + achPassLineFrom(achPcOf()) + '점 이상 합격)' : ' · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험') + '</p>' +
     '</section>';
   }
 
@@ -7611,7 +7587,6 @@
           '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setLegalBtn" data-act="go" data-href="#/legal">법적 고지 (약관·개인정보·환불) <span class="set-chev" aria-hidden="true">›</span></button></div>' +
           '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setWelcomeBtn" data-act="go" data-href="#/welcome">🏠 대문 다시 보기 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
         '</div></section>' +
-      (sourceShortText() ? '<p class="fineprint" id="setSourceRow">📚 출처: ' + esc(sourceShortText()) + '</p>' : '') +
       '<p class="fineprint">' + esc((S.meta && S.meta.appName) || S.meta.name) + ' · 설정은 이 기기에만 저장돼요.</p>' +
     '</div>';
   }
@@ -7707,7 +7682,7 @@
           '<li>홈의 <b>오늘의 망각곡선 복습</b> 카드나 내 학습의 <b>오늘 / 내일 / 장기 기억</b> 요약에서 복습 대기 문항을 확인하고, 1탭으로 복습을 시작해요. 복습 일정은 시험마다 따로 저장돼요.</li>' +
           '<li><b>합격 준비도</b> — 빈출도와 최근 학습 기록을 종합한 참고 지표예요. 실제 시험 점수를 보장하지 않아요.</li>' +
           (achNoFailCut(achPcOf())
-            ? '<li>이 시험은 <b>과목별 과락이 없어요</b> — ' + esc(achNoFailNote(achPcOf())) + '이면 합격이에요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>'
+            ? '<li>이 시험은 <b>과목별 과락이 없어요</b> — 전 과목 평균 ' + achPassLineFrom(achPcOf()) + '점 이상이면 합격이에요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>'
             : '<li>절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이면 그 과목 막대 옆에 <b>⚠ 과락 위험</b> 배지가 붙어요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>') +
         '</ul>' +
       '</section>' +
@@ -7734,14 +7709,6 @@
           '<div class="iday-reg">정기접수 ' + esc(sess.regLabel || '확인 중') + '</div>' +
           '</div>';
       }
-      if (sess && sess.status === 'always') {
-        return '<div class="' + cls + '">' +
-          '<div class="iday-round">' + esc(round) + ' 시험 · ' + esc(roundTag()) + '</div>' +
-          '<div class="iday-dday">' + esc(sess.alwaysDay || '상시 응시') + '</div>' +
-          '<div class="iday-date">' + esc(sess.alwaysDate || '시험장 예약제') + '</div>' +
-          (sess.regLabel && sess.regLabel !== sess.alwaysDate ? '<div class="iday-reg">' + esc(sess.regLabel) + '</div>' : '') +
-          '</div>';
-      }
       return '<div class="' + cls + '">' +
         '<div class="iday-round">' + esc(round) + ' 시험 · ' + esc(roundTag()) + '</div>' +
         '<div class="iday-dday tbd">일정 확인 중</div>' +
@@ -7761,7 +7728,7 @@
     function schedCell(sess, key, labelKey) {
       var s = sess || {};
       if (key === 'examDate') {
-        if (!sessHasDate(s)) return (s.status === 'always') ? '<td class="now"><b>' + esc(s.alwaysDay || '상시 응시') + '</b><span>' + esc(s.alwaysDate || '시험장 예약제') + '</span></td>' : '<td>확인 중</td>';
+        if (!sessHasDate(s)) return '<td>확인 중</td>';
         return '<td class="now"><b>' + dateLabel(s.examDate) + ' (' + esc(s.examDay || '') + ')</b><span>' + ddayText(s.examDate) + '</span></td>';
       }
       if (key === 'announce') {

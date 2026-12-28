@@ -2,12 +2,12 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2026-12-28T22:21:19+09:00",
- "buildHash": "7259acd2",
- "cacheName": "owl-frame-admin_scrivener-7259acd2",
- "total": 80,
+ "builtAt": "2026-12-29T07:20:17+09:00",
+ "buildHash": "8ba30410",
+ "cacheName": "owl-frame-admin_scrivener-8ba30410",
+ "total": 1565,
  "counts": {
-  "ox": 80,
+  "ox": 1565,
   "calc": 0,
   "short": 0
  },
@@ -18,59 +18,59 @@
    "si": 0,
    "name": "민법(총칙)",
    "round": "1차",
-   "total": 27,
+   "total": 522,
    "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 7
   },
   {
    "si": 1,
    "name": "행정법",
    "round": "1차",
-   "total": 27,
+   "total": 522,
    "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 7
   },
   {
    "si": 2,
-   "name": "행정학개론(지방자치행정 포함)",
+   "name": "행정학개론",
    "round": "1차",
-   "total": 26,
+   "total": 521,
    "withAudio": 26,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
   }
  ],
- "units": 16,
+ "units": 20,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 1565,
+  "fromSource": 1565,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 17,
-   "medium": 41,
-   "hard": 22
+   "easy": 502,
+   "medium": 886,
+   "hard": 177
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/admin_scrivener.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/admin_scrivener/main/s0.json": "d58d9d8fee2cb6e0df9208886feab2d8cb88a82a74518497147e91831ca833ea",
-  "exams/admin_scrivener/main/s1.json": "109a29e087a9470767d893ce1d21add9cbe44c968764decee2288435280f8394",
-  "exams/admin_scrivener/main/s2.json": "aa0d65995b026b05eabd9c193bae82682dd553a7466e6c26f8b1f106d0935b1b",
-  "audio_index": "7c1532809ba780ef6fbad048c2eaf038de0044a6a3a3793cf66fffca243f85cf",
-  "catalog": "866c350160226c1c4b7271072b9e4508e92c7c395d338a55509e2d9ca170b955"
+  "exams/admin_scrivener/main/s0.json": "c50cf6cd4435ae6bad2b7f9320a40fb4ab153f22225f81a6688a8d97c2cbcbab",
+  "exams/admin_scrivener/main/s1.json": "5351d2d3047616162c6823ed8d0824f71fa720a577efa595bf1263470695cfe5",
+  "exams/admin_scrivener/main/s2.json": "91d92f22e77569a309f3160933f09d1f963ba40d4b4ed4f36ef615a2e4fa9821",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1909249,
- "distMB": 1.82
+ "distBytes": 5270803,
+ "distMB": 5.03
 }
