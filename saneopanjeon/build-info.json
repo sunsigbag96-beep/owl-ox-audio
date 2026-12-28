@@ -2,83 +2,94 @@
  "examId": "saneopanjeon",
  "order": 7,
  "name": "산업안전기사",
- "builtAt": "2026-12-27T17:32:58+09:00",
- "buildHash": "605d471b",
- "cacheName": "owl-frame-saneopanjeon-605d471b",
- "total": 5275,
+ "builtAt": "2026-12-28T17:31:52+09:00",
+ "buildHash": "35d8110c",
+ "cacheName": "owl-frame-saneopanjeon-35d8110c",
+ "total": 80,
  "counts": {
-  "ox": 4475,
-  "calc": 800,
+  "ox": 80,
+  "calc": 0,
   "short": 0
  },
- "withAudio": 5275,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "산업재해 예방 및 안전보건교육",
+   "name": "1과목 산업재해 예방 및 안전보건교육",
    "round": "필기",
-   "total": 959,
-   "withAudio": 959,
+   "total": 14,
+   "withAudio": 14,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 9
+   "units": 4
   },
   {
    "si": 1,
-   "name": "인간공학 및 위험성 평가·관리",
+   "name": "2과목 인간공학 및 위험성 평가·관리",
    "round": "필기",
-   "total": 764,
-   "withAudio": 764,
+   "total": 14,
+   "withAudio": 14,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 4
   },
   {
    "si": 2,
-   "name": "기계·기구 및 설비 안전 관리",
+   "name": "3과목 기계·기구 및 설비 안전 관리",
    "round": "필기",
-   "total": 794,
-   "withAudio": 794,
+   "total": 13,
+   "withAudio": 13,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 13
+   "units": 4
   },
   {
    "si": 3,
-   "name": "전기 및 화학설비 안전관리",
+   "name": "4과목 전기설비 안전 관리",
    "round": "필기",
-   "total": 1873,
-   "withAudio": 1873,
+   "total": 13,
+   "withAudio": 13,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 22
+   "units": 4
   },
   {
    "si": 4,
-   "name": "건설공사 안전 관리",
+   "name": "5과목 화학설비 안전 관리",
    "round": "필기",
-   "total": 885,
-   "withAudio": 885,
+   "total": 13,
+   "withAudio": 13,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 13
+   "units": 4
+  },
+  {
+   "si": 5,
+   "name": "6과목 건설공사 안전 관리",
+   "round": "필기",
+   "total": 13,
+   "withAudio": 13,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
   }
  ],
- "units": 60,
+ "units": 24,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/saneopanjeon/main/s0.json": "b5d71dd9ab7a3cb521271c7f92728db51933946d4cf8e11e5022bc763b1f830d",
-  "exams/saneopanjeon/main/s1.json": "3a77ac60e3644e724425ec3978798cbe3fba33feceb806e7d167cb44a2189c8f",
-  "exams/saneopanjeon/main/s2.json": "5b5eb13a0e9c5bfe6c1180145476d9945012d995816514b064a1eb2f491a4094",
-  "exams/saneopanjeon/main/s3.json": "ede85ca6659d38797462f2c933a261ffbab2eb9b531267139117258843f768a2",
-  "exams/saneopanjeon/main/s4.json": "153dc78d60f180f7adafec5f4206ddbd4c86e76e471d9597378742804b6221c2",
-  "audio_index": "acdf4e3e04df0a73c44e9517ead134d2e6ecfb1b848484cc3ca960e1a65d99f8",
-  "catalog": "03005c66993115ee73d702c0317c9242b0e5e8b0e8cc57c7f86255e2c915d407"
+  "exams/saneopanjeon/main/s0.json": "26084d3938750d1765a8a1b0a8e66938f4ca1ae8204b47f786ed8e1c9dbbb40d",
+  "exams/saneopanjeon/main/s1.json": "d53fb441b15442788ce504dade8cdd2bd80cfe64a3fbc89d632850fba9b64fd6",
+  "exams/saneopanjeon/main/s2.json": "af89a1efe9dbd473f3a41d4582c4549ce4794ea135b833717cbb920ceb05b331",
+  "exams/saneopanjeon/main/s3.json": "d29e58355cbbcf1f9f8d98045bd1af7a8428e0eaddea2d77a0f5b12384090983",
+  "exams/saneopanjeon/main/s4.json": "4f2bc780c7f47721a86102f39de2c5b084c65f54b81188ca4ca44eb1a030a957",
+  "exams/saneopanjeon/main/s5.json": "02dd3d539ed1db7bd5c1258b707a8de1f06a3a99cf3fb22f16f34ec615a570bf",
+  "audio_index": "9bcb210da32282b961c35bc893963dd4af7385c8852abd8dc3ec706691bdd6f1",
+  "catalog": "7619878c1063b57060fb8bb62455077f7e92b1823be95e7c5ca0bc1348a1380a"
  },
  "iconMode": "copied",
- "files": 20,
- "distBytes": 14692314,
- "distMB": 14.01
+ "files": 21,
+ "distBytes": 1907314,
+ "distMB": 1.82
 }

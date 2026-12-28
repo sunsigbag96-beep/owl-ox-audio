@@ -3,13 +3,13 @@
  "examId": "saneopanjeon",
  "order": 7,
  "name": "산업안전기사",
- "nameLong": "산업안전기사(국가기술자격)",
+ "nameLong": "산업안전기사 필기 v7.2 정예 80문항 — 한국산업인력공단 큐넷 산업안전기사 시험",
  "shortName": "산업안전기사OX",
  "appTitle": "부엉이 산업안전기사 기출 OX 문제집",
  "appName": "부엉이 산업안전기사 기출 OX 문제집",
- "description": "출퇴근·자투리 시간에 누르고 답하며 익히는 산업안전기사 필기 5과목 O/X·계산. 3단 해설·오답노트·마스터 모드.",
+ "description": "산업안전기사 필기(2027년 개편 5과목 100문항·2시간 30분) 핵심 쟁점을 담은 v7.2 정예 80문항 O/X 문제집. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 80문항은 개편 전 6과목 구분(전기설비·화학설비 분리) 원고 기준이며, 100문항 전체를 담은 완결판은 아니에요.",
  "brand": {
-  "sub": "필기 5과목 · 2027 시험 대비",
+  "sub": "필기 80문항 · v7.2 정예",
   "mascotVariant": {
    "id": "olive-gold",
    "label": "딥 올리브 세이프티 부엉이",
@@ -42,8 +42,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "문항별 표시 — 산업안전보건법·산업안전보건기준에 관한 규칙·KEC·KESC 2026 기준",
-  "builtAt": "2026-12-26",
+  "lawAsOf": "한국산업인력공단 산업안전기사 출제기준(2027.1.1~2029.12.31 · 2027-01-01 시행 5과목 100문항·2시간 30분, 전기 및 화학설비 안전관리 통합) · 2026-12-28 현행 법령 기준 · 개편 전 6과목 구분 v7.2 정예 80문항 범위 한정판 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
   "allowShort": false
  },
  "rounds": [
@@ -54,30 +54,31 @@
     1,
     2,
     3,
-    4
+    4,
+    5
    ]
   }
  ],
  "schedule": {
-  "basis": "2027년 시험 일정은 아직 공식 공고 전 — 한국산업인력공단(Q-Net) 공고 확인 중",
-  "caution": "시험일·접수기간·합격발표일은 공식 시행계획 공고가 나오면 이 화면에 반영돼요. 지어낸 날짜는 넣지 않았어요.",
+  "basis": "한국산업인력공단 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27) · 큐넷 산업안전기사 시험일정 확인(2026-12-28) — 2027년 정기 기사·산업기사 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험(CBT) 2027-02-12~03-02 · 필기 합격발표 2027-03-10 · 실기 원서접수 2027-03-22~03-25 · 실기시험 2027-04-17~05-04 · 최종 합격발표 1차 2027-06-04 / 2차 2027-06-11 · 연 3회(제1~3회) · 제3회 필답형 실기 2027-11-06(토) 1부(09:30)",
+  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 2027년 1월 1일부터 산업안전기사 필기는 5과목 100문항·2시간 30분(전기 및 화학설비 안전관리 통합)으로 바뀌고, 이 앱은 개편 전 6과목 구분 핵심 쟁점 v7.2 정예 80문항만 담은 범위 한정판이에요. 회차별 시험장·변경 여부는 큐넷 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
-    "examDate": null,
-    "examDay": null,
-    "regStart": null,
-    "regEnd": null,
-    "regLabel": "확인 중",
-    "extraLabel": "확인 중",
-    "announceDate": null,
-    "announceLabel": "확인 중",
+    "examDate": "2027-02-12",
+    "examDay": "금",
+    "regStart": "2027-01-18",
+    "regEnd": "2027-01-21",
+    "regLabel": "1.18~1.21",
+    "extraLabel": "제1회",
+    "announceDate": "2027-03-10",
+    "announceLabel": "3.10",
     "announceTitle": "합격발표",
-    "status": "tbd"
+    "status": "confirmed"
    }
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격 시험 기준(2027 개편 시행) — 시행계획 공고 시 재확인",
+  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 산업안전기사 종목안내 확인(2026-12-28) — 기사 필기: 과목당 100점 만점에 매 과목 40점 이상, 전 과목 평균 60점 이상 · 2027-01-01 시행 출제기준 5과목 100문항·2시간 30분(전기 및 화학설비 안전관리 통합) · 이 앱은 개편 전 6과목 구분 v7.2 정예 80문항만 담은 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -85,7 +86,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "2027년 1월 1일부터 5과목 각 20문항(총 100문항 · 2시간 30분) 객관식 4지 택일형. 기존 전기설비 안전관리·화학설비 안전관리는 「전기 및 화학설비 안전관리」 한 과목으로 통합됩니다(Q-Net 2027~2029 출제기준). 필기 합격 후 실기(산업안전관리 실무) 응시 자격이 주어져요. 세부 일정·문항 수는 공고 확인 중이에요."
+    "note": "산업안전기사 필기는 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 2027년 1월 1일부터는 5과목 100문항·2시간 30분으로 바뀌고 2026년까지의 전기설비 안전관리·화학설비 안전관리가 「전기 및 화학설비 안전관리」 한 과목으로 통합돼요. 이 앱은 개편 전 6과목 구분(전기설비·화학설비 분리) v7.2 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -94,7 +95,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "saneopanjeon"
+   "industrial_safety_eng_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -207,210 +208,116 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceNotice": "문항은 한국산업인력공단(Q-Net)에 공개된 기출문제와 공개 복원자료를 주제·보기 단위로 대조해 자체 문장으로 재구성한 OX·계산 문제이며, 공개 기출 원문을 그대로 전재하지 않습니다. 기출 문항 4,969건(94.2%)은 복원자료를 바탕으로 한 것으로 라이선스·이용 조건을 확인 중이며, 자체 제작·자체 창작 변형 306건은 직접 작성했습니다. 문항별 출처와 라이선스 확인 상태를 데이터에 표시하며, 공공저작물을 사용한 부분은 해당 이용 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+  "sourceNotice": "이 앱의 문항은 한국산업인력공단 산업안전기사 필기 출제기준(2027.1.1~2029.12.31 · 5과목 100문항·2시간 30분 — 2026년까지의 전기설비 안전관리·화학설비 안전관리가 전기 및 화학설비 안전관리로 통합)과 2026-12-28 현행 법령·KEC·KESC 기준을 바탕으로 직접 작성한 자체 창작 변형 v7.2 정예 80문항입니다. 80문항은 개편 전 6과목 구분(전기설비·화학설비 분리) 원고 기준이며 실제 5과목 100문항 전체를 담은 완결판이 아닙니다. 기출문제의 복제가 아니며, 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다.",
+  "sourceShort": "산업안전기사 출제기준(큐넷 · 2027~2029 5과목 100문항) 기반 자체 창작 변형 v7.2 정예 80문항"
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 5275,
+ "total": 80,
  "counts": {
-  "ox": 4475,
-  "calc": 800,
+  "ox": 80,
+  "calc": 0,
   "short": 0
  },
- "withAudio": 5275,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "산업재해 예방 및 안전보건교육",
+   "name": "1과목 산업재해 예방 및 안전보건교육",
    "round": "필기",
-   "total": 959,
+   "total": 14,
    "counts": {
-    "ox": 828,
-    "calc": 131,
+    "ox": 14,
+    "calc": 0,
     "short": 0
    },
-   "withAudio": 959,
+   "withAudio": 14,
    "audioCounts": {
-    "ox": 828,
-    "calc": 131,
+    "ox": 14,
+    "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 828,
+   "oxWithAudio": 14,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "재해이론",
-     "total": 90,
+     "name": "재해 조사·분석",
+     "total": 3,
      "counts": {
-      "ox": 62,
-      "calc": 28,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 90,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 62,
-      "calc": 28,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 62,
-     "oxWithAudio": 62,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "재해통계",
-     "total": 138,
+     "name": "안전보건교육",
+     "total": 4,
      "counts": {
-      "ox": 47,
-      "calc": 91,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 138,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 47,
-      "calc": 91,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "ox": 47,
-     "oxWithAudio": 47,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "안전조직",
-     "total": 91,
+     "name": "산업재해 예방 개요",
+     "total": 4,
      "counts": {
-      "ox": 90,
-      "calc": 1,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 91,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 90,
-      "calc": 1,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "ox": 90,
-     "oxWithAudio": 90,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "안전심리",
-     "total": 220,
+     "name": "안전문화·보건관리 기초",
+     "total": 3,
      "counts": {
-      "ox": 219,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 220,
-     "audioCounts": {
-      "ox": 219,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 219,
-     "oxWithAudio": 219,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "안전교육",
-     "total": 182,
-     "counts": {
-      "ox": 179,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 182,
-     "audioCounts": {
-      "ox": 179,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 179,
-     "oxWithAudio": 179,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "무재해·점검",
-     "total": 85,
-     "counts": {
-      "ox": 82,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 85,
-     "audioCounts": {
-      "ox": 82,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 82,
-     "oxWithAudio": 82,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "보호구·표지",
-     "total": 109,
-     "counts": {
-      "ox": 105,
-      "calc": 4,
-      "short": 0
-     },
-     "withAudio": 109,
-     "audioCounts": {
-      "ox": 105,
-      "calc": 4,
-      "short": 0
-     },
-     "ox": 105,
-     "oxWithAudio": 105,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "산업안전보건법 총론",
-     "total": 20,
-     "counts": {
-      "ox": 20,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 20,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 20,
-     "oxWithAudio": 20,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "재해통계·분석도구",
-     "total": 24,
-     "counts": {
-      "ox": 24,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 24,
-     "audioCounts": {
-      "ox": 24,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 24,
-     "oxWithAudio": 24,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],
@@ -418,80 +325,99 @@
   },
   {
    "si": 1,
-   "name": "인간공학 및 위험성 평가·관리",
+   "name": "2과목 인간공학 및 위험성 평가·관리",
    "round": "필기",
-   "total": 764,
+   "total": 14,
    "counts": {
-    "ox": 640,
-    "calc": 124,
+    "ox": 14,
+    "calc": 0,
     "short": 0
    },
-   "withAudio": 764,
+   "withAudio": 14,
    "audioCounts": {
-    "ox": 640,
-    "calc": 124,
+    "ox": 14,
+    "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 640,
+   "oxWithAudio": 14,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "인간공학",
-     "total": 433,
+     "name": "인간공학 기초",
+     "total": 4,
      "counts": {
-      "ox": 380,
-      "calc": 53,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 433,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 380,
-      "calc": 53,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "ox": 380,
-     "oxWithAudio": 380,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "시스템안전",
-     "total": 268,
+     "name": "작업 안전 분석·관리",
+     "total": 3,
      "counts": {
-      "ox": 206,
-      "calc": 62,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 268,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 206,
-      "calc": 62,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 206,
-     "oxWithAudio": 206,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "인간공학 및 시스템안전공학 기타",
-     "total": 63,
+     "name": "위험성 평가",
+     "total": 4,
      "counts": {
-      "ox": 54,
-      "calc": 9,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 63,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 54,
-      "calc": 9,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "ox": 54,
-     "oxWithAudio": 54,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "시스템 안전 분석",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],
@@ -499,270 +425,99 @@
   },
   {
    "si": 2,
-   "name": "기계·기구 및 설비 안전 관리",
+   "name": "3과목 기계·기구 및 설비 안전 관리",
    "round": "필기",
-   "total": 794,
+   "total": 13,
    "counts": {
-    "ox": 653,
-    "calc": 141,
+    "ox": 13,
+    "calc": 0,
     "short": 0
    },
-   "withAudio": 794,
+   "withAudio": 13,
    "audioCounts": {
-    "ox": 653,
-    "calc": 141,
+    "ox": 13,
+    "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 653,
+   "oxWithAudio": 13,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "기계안전 원론",
-     "total": 140,
+     "name": "프레스·전단기 등 공작기계",
+     "total": 4,
      "counts": {
-      "ox": 107,
-      "calc": 33,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 140,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 107,
-      "calc": 33,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "ox": 107,
-     "oxWithAudio": 107,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "프레스·전단기",
-     "total": 80,
+     "name": "기계 안전 일반",
+     "total": 3,
      "counts": {
-      "ox": 74,
-      "calc": 6,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 80,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 74,
-      "calc": 6,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 74,
-     "oxWithAudio": 74,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "공작기계",
-     "total": 97,
+     "name": "운반·양중 기계",
+     "total": 3,
      "counts": {
-      "ox": 86,
-      "calc": 11,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 97,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 86,
-      "calc": 11,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 86,
-     "oxWithAudio": 86,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "목재가공기계",
-     "total": 30,
+     "name": "기계설비 유지·점검",
+     "total": 3,
      "counts": {
-      "ox": 22,
-      "calc": 8,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 22,
-      "calc": 8,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 22,
-     "oxWithAudio": 22,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "일반산업기계",
-     "total": 89,
-     "counts": {
-      "ox": 80,
-      "calc": 9,
-      "short": 0
-     },
-     "withAudio": 89,
-     "audioCounts": {
-      "ox": 80,
-      "calc": 9,
-      "short": 0
-     },
-     "ox": 80,
-     "oxWithAudio": 80,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "보일러·압력용기",
-     "total": 54,
-     "counts": {
-      "ox": 51,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 54,
-     "audioCounts": {
-      "ox": 51,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 51,
-     "oxWithAudio": 51,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "운반·양중기계",
-     "total": 124,
-     "counts": {
-      "ox": 77,
-      "calc": 47,
-      "short": 0
-     },
-     "withAudio": 124,
-     "audioCounts": {
-      "ox": 77,
-      "calc": 47,
-      "short": 0
-     },
-     "ox": 77,
-     "oxWithAudio": 77,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "압축기·기타",
-     "total": 15,
-     "counts": {
-      "ox": 14,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 15,
-     "audioCounts": {
-      "ox": 14,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 14,
-     "oxWithAudio": 14,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "비파괴검사",
-     "total": 30,
-     "counts": {
-      "ox": 29,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 30,
-     "audioCounts": {
-      "ox": 29,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 29,
-     "oxWithAudio": 29,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "용접·절단기",
-     "total": 39,
-     "counts": {
-      "ox": 36,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 39,
-     "audioCounts": {
-      "ox": 36,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 36,
-     "oxWithAudio": 36,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 10,
-     "name": "기계재료·설비진단",
-     "total": 69,
-     "counts": {
-      "ox": 52,
-      "calc": 17,
-      "short": 0
-     },
-     "withAudio": 69,
-     "audioCounts": {
-      "ox": 52,
-      "calc": 17,
-      "short": 0
-     },
-     "ox": 52,
-     "oxWithAudio": 52,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 11,
-     "name": "방호 일반",
-     "total": 1,
-     "counts": {
-      "ox": 0,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 1,
-     "audioCounts": {
-      "ox": 0,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 0,
-     "oxWithAudio": 0,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 12,
-     "name": "기계위험방지기술 기타",
-     "total": 26,
-     "counts": {
-      "ox": 25,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 26,
-     "audioCounts": {
-      "ox": 25,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 25,
-     "oxWithAudio": 25,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],
@@ -770,441 +525,99 @@
   },
   {
    "si": 3,
-   "name": "전기 및 화학설비 안전관리",
+   "name": "4과목 전기설비 안전 관리",
    "round": "필기",
-   "total": 1873,
+   "total": 13,
    "counts": {
-    "ox": 1585,
-    "calc": 288,
+    "ox": 13,
+    "calc": 0,
     "short": 0
    },
-   "withAudio": 1873,
+   "withAudio": 13,
    "audioCounts": {
-    "ox": 1585,
-    "calc": 288,
+    "ox": 13,
+    "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1585,
+   "oxWithAudio": 13,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "감전 방지",
-     "total": 132,
+     "name": "특수 전기설비",
+     "total": 3,
      "counts": {
-      "ox": 87,
-      "calc": 45,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 132,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 87,
-      "calc": 45,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 87,
-     "oxWithAudio": 87,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "접지 설비",
-     "total": 85,
+     "name": "전기 작업 안전",
+     "total": 3,
      "counts": {
-      "ox": 71,
-      "calc": 14,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 85,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 71,
-      "calc": 14,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 71,
-     "oxWithAudio": 71,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "누전차단기",
-     "total": 51,
+     "name": "전기 안전 일반",
+     "total": 4,
      "counts": {
-      "ox": 51,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 51,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 51,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 51,
-     "oxWithAudio": 51,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "절연 관리",
-     "total": 14,
+     "name": "전기설비 방호",
+     "total": 3,
      "counts": {
-      "ox": 8,
-      "calc": 6,
-      "short": 0
-     },
-     "withAudio": 14,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 6,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "활선·정전작업",
-     "total": 122,
-     "counts": {
-      "ox": 120,
-      "calc": 2,
-      "short": 0
-     },
-     "withAudio": 122,
-     "audioCounts": {
-      "ox": 120,
-      "calc": 2,
-      "short": 0
-     },
-     "ox": 120,
-     "oxWithAudio": 120,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "소방·비상전기",
-     "total": 5,
-     "counts": {
-      "ox": 1,
-      "calc": 4,
-      "short": 0
-     },
-     "withAudio": 5,
-     "audioCounts": {
-      "ox": 1,
-      "calc": 4,
-      "short": 0
-     },
-     "ox": 1,
-     "oxWithAudio": 1,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "전기화재",
-     "total": 42,
-     "counts": {
-      "ox": 42,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 42,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 42,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 42,
-     "oxWithAudio": 42,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "정전기",
-     "total": 109,
-     "counts": {
-      "ox": 92,
-      "calc": 17,
-      "short": 0
-     },
-     "withAudio": 109,
-     "audioCounts": {
-      "ox": 92,
-      "calc": 17,
-      "short": 0
-     },
-     "ox": 92,
-     "oxWithAudio": 92,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "방폭전기",
-     "total": 118,
-     "counts": {
-      "ox": 117,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 118,
-     "audioCounts": {
-      "ox": 117,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 117,
-     "oxWithAudio": 117,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "낙뢰·피뢰",
-     "total": 33,
-     "counts": {
-      "ox": 27,
-      "calc": 6,
-      "short": 0
-     },
-     "withAudio": 33,
-     "audioCounts": {
-      "ox": 27,
-      "calc": 6,
-      "short": 0
-     },
-     "ox": 27,
-     "oxWithAudio": 27,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 10,
-     "name": "전력기기",
-     "total": 78,
-     "counts": {
-      "ox": 71,
-      "calc": 7,
-      "short": 0
-     },
-     "withAudio": 78,
-     "audioCounts": {
-      "ox": 71,
-      "calc": 7,
-      "short": 0
-     },
-     "ox": 71,
-     "oxWithAudio": 71,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 11,
-     "name": "배선·케이블",
-     "total": 23,
-     "counts": {
-      "ox": 23,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 23,
-     "audioCounts": {
-      "ox": 23,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 23,
-     "oxWithAudio": 23,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 12,
-     "name": "계측·시험",
-     "total": 6,
-     "counts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 6,
-     "audioCounts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 6,
-     "oxWithAudio": 6,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 13,
-     "name": "전기 기초",
-     "total": 40,
-     "counts": {
-      "ox": 23,
-      "calc": 17,
-      "short": 0
-     },
-     "withAudio": 40,
-     "audioCounts": {
-      "ox": 23,
-      "calc": 17,
-      "short": 0
-     },
-     "ox": 23,
-     "oxWithAudio": 23,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 14,
-     "name": "위험물 분류",
-     "total": 119,
-     "counts": {
-      "ox": 111,
-      "calc": 8,
-      "short": 0
-     },
-     "withAudio": 119,
-     "audioCounts": {
-      "ox": 111,
-      "calc": 8,
-      "short": 0
-     },
-     "ox": 111,
-     "oxWithAudio": 111,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 15,
-     "name": "연소·폭발",
-     "total": 260,
-     "counts": {
-      "ox": 189,
-      "calc": 71,
-      "short": 0
-     },
-     "withAudio": 260,
-     "audioCounts": {
-      "ox": 189,
-      "calc": 71,
-      "short": 0
-     },
-     "ox": 189,
-     "oxWithAudio": 189,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 16,
-     "name": "소화·방재",
-     "total": 180,
-     "counts": {
-      "ox": 154,
-      "calc": 26,
-      "short": 0
-     },
-     "withAudio": 180,
-     "audioCounts": {
-      "ox": 154,
-      "calc": 26,
-      "short": 0
-     },
-     "ox": 154,
-     "oxWithAudio": 154,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 17,
-     "name": "공정 안전장치",
-     "total": 129,
-     "counts": {
-      "ox": 124,
-      "calc": 5,
-      "short": 0
-     },
-     "withAudio": 129,
-     "audioCounts": {
-      "ox": 124,
-      "calc": 5,
-      "short": 0
-     },
-     "ox": 124,
-     "oxWithAudio": 124,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 18,
-     "name": "공정안전관리",
-     "total": 26,
-     "counts": {
-      "ox": 23,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 26,
-     "audioCounts": {
-      "ox": 23,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 23,
-     "oxWithAudio": 23,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 19,
-     "name": "저장·취급",
-     "total": 114,
-     "counts": {
-      "ox": 105,
-      "calc": 9,
-      "short": 0
-     },
-     "withAudio": 114,
-     "audioCounts": {
-      "ox": 105,
-      "calc": 9,
-      "short": 0
-     },
-     "ox": 105,
-     "oxWithAudio": 105,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 20,
-     "name": "독성·보건",
-     "total": 98,
-     "counts": {
-      "ox": 79,
-      "calc": 19,
-      "short": 0
-     },
-     "withAudio": 98,
-     "audioCounts": {
-      "ox": 79,
-      "calc": 19,
-      "short": 0
-     },
-     "ox": 79,
-     "oxWithAudio": 79,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 21,
-     "name": "설비 건전성",
-     "total": 89,
-     "counts": {
-      "ox": 61,
-      "calc": 28,
-      "short": 0
-     },
-     "withAudio": 89,
-     "audioCounts": {
-      "ox": 61,
-      "calc": 28,
-      "short": 0
-     },
-     "ox": 61,
-     "oxWithAudio": 61,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],
@@ -1212,270 +625,199 @@
   },
   {
    "si": 4,
-   "name": "건설공사 안전 관리",
+   "name": "5과목 화학설비 안전 관리",
    "round": "필기",
-   "total": 885,
+   "total": 13,
    "counts": {
-    "ox": 769,
-    "calc": 116,
+    "ox": 13,
+    "calc": 0,
     "short": 0
    },
-   "withAudio": 885,
+   "withAudio": 13,
    "audioCounts": {
-    "ox": 769,
-    "calc": 116,
+    "ox": 13,
+    "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 769,
+   "oxWithAudio": 13,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "추락·낙하 방지",
-     "total": 106,
+     "name": "화재·폭발 방지",
+     "total": 4,
      "counts": {
-      "ox": 87,
-      "calc": 19,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 106,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 87,
-      "calc": 19,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "ox": 87,
-     "oxWithAudio": 87,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "가설통로",
-     "total": 19,
+     "name": "화학물질 안전 일반",
+     "total": 3,
      "counts": {
-      "ox": 18,
-      "calc": 1,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 19,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 18,
-      "calc": 1,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 18,
-     "oxWithAudio": 18,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "비계",
-     "total": 65,
+     "name": "화학설비 안전",
+     "total": 3,
      "counts": {
-      "ox": 52,
-      "calc": 13,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 65,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 52,
-      "calc": 13,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 52,
-     "oxWithAudio": 52,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "거푸집동바리",
-     "total": 43,
+     "name": "작업환경·보건",
+     "total": 3,
      "counts": {
-      "ox": 38,
-      "calc": 5,
-      "short": 0
-     },
-     "withAudio": 43,
-     "audioCounts": {
-      "ox": 38,
-      "calc": 5,
-      "short": 0
-     },
-     "ox": 38,
-     "oxWithAudio": 38,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "굴착·토공",
-     "total": 194,
-     "counts": {
-      "ox": 172,
-      "calc": 22,
-      "short": 0
-     },
-     "withAudio": 194,
-     "audioCounts": {
-      "ox": 172,
-      "calc": 22,
-      "short": 0
-     },
-     "ox": 172,
-     "oxWithAudio": 172,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "발파·터널",
-     "total": 36,
-     "counts": {
-      "ox": 36,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 36,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 36,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 36,
-     "oxWithAudio": 36,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
-    },
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 5,
+   "name": "6과목 건설공사 안전 관리",
+   "round": "필기",
+   "total": 13,
+   "counts": {
+    "ox": 13,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 13,
+   "audioCounts": {
+    "ox": 13,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 13,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
     {
-     "ui": 6,
-     "name": "특수기초",
-     "total": 18,
+     "ui": 0,
+     "name": "건설 안전 일반",
+     "total": 3,
      "counts": {
-      "ox": 18,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 18,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 18,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 18,
-     "oxWithAudio": 18,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
-     "ui": 7,
-     "name": "철골·해체",
-     "total": 52,
+     "ui": 1,
+     "name": "토공사·구조물 공사",
+     "total": 3,
      "counts": {
-      "ox": 52,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 52,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 52,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 52,
-     "oxWithAudio": 52,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
-     "ui": 8,
-     "name": "건설기계",
-     "total": 104,
+     "ui": 2,
+     "name": "가설공사 안전",
+     "total": 4,
      "counts": {
-      "ox": 95,
-      "calc": 9,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 104,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 95,
-      "calc": 9,
+      "ox": 4,
+      "calc": 0,
       "short": 0
      },
-     "ox": 95,
-     "oxWithAudio": 95,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
-     "ui": 9,
-     "name": "콘크리트",
-     "total": 58,
+     "ui": 3,
+     "name": "건설기계·작업별 안전",
+     "total": 3,
      "counts": {
-      "ox": 51,
-      "calc": 7,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 58,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 51,
-      "calc": 7,
+      "ox": 3,
+      "calc": 0,
       "short": 0
      },
-     "ox": 51,
-     "oxWithAudio": 51,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 10,
-     "name": "운반·하역",
-     "total": 35,
-     "counts": {
-      "ox": 33,
-      "calc": 2,
-      "short": 0
-     },
-     "withAudio": 35,
-     "audioCounts": {
-      "ox": 33,
-      "calc": 2,
-      "short": 0
-     },
-     "ox": 33,
-     "oxWithAudio": 33,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 11,
-     "name": "건설법규",
-     "total": 95,
-     "counts": {
-      "ox": 70,
-      "calc": 25,
-      "short": 0
-     },
-     "withAudio": 95,
-     "audioCounts": {
-      "ox": 70,
-      "calc": 25,
-      "short": 0
-     },
-     "ox": 70,
-     "oxWithAudio": 70,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 12,
-     "name": "건설안전기술 기타",
-     "total": 60,
-     "counts": {
-      "ox": 47,
-      "calc": 13,
-      "short": 0
-     },
-     "withAudio": 60,
-     "audioCounts": {
-      "ox": 47,
-      "calc": 13,
-      "short": 0
-     },
-     "ox": 47,
-     "oxWithAudio": 47,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],

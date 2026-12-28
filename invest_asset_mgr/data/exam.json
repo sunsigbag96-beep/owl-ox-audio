@@ -1,0 +1,671 @@
+{
+ "schemaVersion": 1,
+ "examId": "invest_asset_mgr",
+ "order": 38,
+ "name": "투자자산운용사",
+ "nameLong": "투자자산운용사 필기 3과목 80문항(v7 정예) — 한국금융투자협회 자격시험센터 투자자산운용사 시험",
+ "shortName": "투자운용사OX",
+ "appTitle": "부엉이 투자자산운용사 기출 OX 문제집",
+ "appName": "부엉이 투자자산운용사 기출 OX 문제집",
+ "description": "투자자산운용사 필기 3과목(금융상품 및 세제·투자운용 및 전략Ⅱ 및 투자분석·직무윤리 및 법규/투자운용 및 전략Ⅰ) v7 정예 80문항을 O/X로 익히는 문제집. 전체 70% 이상·과목별 40% 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 실제 시험 3과목 100문항과 다른, 3과목 핵심 쟁점만 담은 범위 한정판이에요.",
+ "brand": {
+  "sub": "필기 3과목 80문항 · v7 정예",
+  "mascotVariant": {
+   "id": "celadon-invest",
+   "label": "딥 청자 인베스트 부엉이",
+   "concept": "투자·자산운용 · 딥 청자 그린",
+   "prop": "candle",
+   "deco": "market"
+  }
+ },
+ "theme": {
+  "themeColor": "#1E5750",
+  "backgroundColor": "#081A17",
+  "primary": "#1E5750",
+  "primary2": "#25645C",
+  "primary3": "#2E756C",
+  "primarySoft": "#E0E7E6",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(130,225,210,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(30,87,80,.12)",
+  "series": {
+   "badge": "38호 · 투자자산운용사",
+   "concept": "투자·자산운용 · 딥 청자 그린",
+   "deco": "market",
+   "decoLabel": "청자 마켓 차트 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국금융투자협회 자격시험센터 투자자산운용사 시험개요·출제범위 확인(2026-12-28) · 2026-12-28 현행 법령·금융규제 기준 · 필기 3과목 100문항 중 80문항만 담은 v7 정예 범위 한정판",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국금융투자협회 자격시험센터 2027년도 연간시험일정 확인(2026-12-28) — 투자자산운용사 연 4회(제48~51회) · 제48회 원서접수 2027-01-25~01-29 · 시험 2027-03-07(일) · 합격발표 2027-03-18(목) · 제49회 6.20 / 제50회 9.5 / 제51회 12.19",
+  "caution": "원서접수는 금융투자협회 자격시험센터(license.kofia.or.kr)에서만 받고, 접수는 월요일부터 금요일까지 5일간이에요. 시험 당일 입실 마감은 09:40이고 시험은 120분간 치러요. 투자자산운용사는 3과목 100문항(20·30·50문항)이고, 이 앱은 3과목 핵심 쟁점 v7 정예 80문항만 담은 범위 한정판이에요. 회차별 고사장·변경 여부는 자격시험센터 공고에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-03-07",
+    "examDay": "일",
+    "regStart": "2027-01-25",
+    "regEnd": "2027-01-29",
+    "regLabel": "1.25~1.29",
+    "extraLabel": "제48회",
+    "announceDate": "2027-03-18",
+    "announceLabel": "3.18",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "한국금융투자협회 자격시험센터 투자자산운용사 시험개요·2027년도 연간시험일정 확인(2026-12-28) — 필기 3과목 100문항·120분 객관식 4지선다(1과목 금융상품 및 세제 20 · 2과목 투자운용 및 전략Ⅱ 및 투자분석 30 · 3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50) · 과목별 정답비율 40% 이상(8·12·20문항) + 전체 정답비율 70% 이상 합격 · 이 앱은 3과목 핵심 쟁점 80문항(v7 정예)만 담은 범위 한정판 — 합격선 70·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "전체 정답비율 70% 이상",
+     "과목별 정답비율 40% 이상 — 1과목 8·2과목 12·3과목 20문항 미만 과락"
+    ],
+    "note": "투자자산운용사 필기는 1과목 금융상품 및 세제 20문항 + 2과목 투자운용 및 전략Ⅱ 및 투자분석 30문항 + 3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50문항 = 100문항 · 120분 객관식 4지선다예요. 과목별 정답비율 40% 이상(1과목 8·2과목 12·3과목 20문항)이면서 전체 정답비율 70% 이상이어야 합격이에요. 이 앱은 3과목 핵심 쟁점 v7 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 70·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 70,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "invest_asset_mgr_v7"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·계산 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 투자자산운용사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "투자자산운용사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국금융투자협회 자격시험센터",
+  "sourceShort": "한국금융투자협회 투자자산운용사 시험개요·출제범위 기반 자체 창작 변형 v7 정예 80문항",
+  "sourceNotice": "이 앱의 문항은 한국금융투자협회 자격시험센터 투자자산운용사 시험개요와 과목별 출제범위(2026-12-28 확인)를 기준으로 직접 작성한 자체 창작 변형 v7 정예 80문항입니다. 실제 시험은 3과목 100문항(1과목 20 · 2과목 30 · 3과목 50)이며, 이 앱은 3과목 핵심 쟁점 80문항만 담은 범위 한정판으로 100문항 전체를 담은 완결판이 아닙니다. 기출문제의 복제가 아니며, 한국금융투자협회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 금융상품 및 세제",
+   "round": "필기",
+   "total": 16,
+   "counts": {
+    "ox": 16,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 16,
+   "audioCounts": {
+    "ox": 16,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 16,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "주식·파생결합상품",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "부동산 세제",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "부동산 투자상품",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "배당소득 및 Gross-up",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "예금·채권 금융상품",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "절세 금융상품",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "상속·증여세",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "금융소득종합과세",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "2과목 투자운용 및 전략Ⅱ 및 투자분석",
+   "round": "필기",
+   "total": 24,
+   "counts": {
+    "ox": 24,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 24,
+   "audioCounts": {
+    "ox": 24,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 24,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "재무제표 및 투자분석",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "리스크관리",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "해외투자 및 환위험",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "대안투자",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ",
+   "round": "필기",
+   "total": 40,
+   "counts": {
+    "ox": 40,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 40,
+   "audioCounts": {
+    "ox": 40,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 40,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "직무윤리 및 투자자보호",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "파생상품 투자전략",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "채권투자전략",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "거시경제 분석",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "주식투자전략",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "자본시장법규",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "운용결과 평가",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "한국금융투자협회 규정",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "분산투자 및 포트폴리오 이론",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

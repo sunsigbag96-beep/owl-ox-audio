@@ -1,0 +1,62 @@
+{
+ "examId": "invest_asset_mgr",
+ "order": 38,
+ "name": "투자자산운용사",
+ "builtAt": "2026-12-28T17:33:15+09:00",
+ "buildHash": "9a63b3fe",
+ "cacheName": "owl-frame-invest_asset_mgr-9a63b3fe",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 금융상품 및 세제",
+   "round": "필기",
+   "total": 16,
+   "withAudio": 16,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 1,
+   "name": "2과목 투자운용 및 전략Ⅱ 및 투자분석",
+   "round": "필기",
+   "total": 24,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 2,
+   "name": "3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ",
+   "round": "필기",
+   "total": 40,
+   "withAudio": 40,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 9
+  }
+ ],
+ "units": 21,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/invest_asset_mgr/main/s0.json": "b3ffbeb2602b0fe4e2f8d15830c9472e313a49bf8b049f196f52a96389bd8317",
+  "exams/invest_asset_mgr/main/s1.json": "4d1b1f6f60be7a2b6e5ceaf26a3ee5bee198abf0212164dae17c0437e2a68f20",
+  "exams/invest_asset_mgr/main/s2.json": "7315298c4bd8ab1c77d45cc2f1e15e68c833d38c7f17f36f6d6e2c573f3bdacd",
+  "audio_index": "f174d6d76628223589872002864036cf7d83a8c127e9d786e19f50a7d2fa5c39",
+  "catalog": "d2506e9d59dec8304f43ab7cd11c17ed4e98740bce920a464fe72d0952bb225e"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 1895867,
+ "distMB": 1.81
+}
