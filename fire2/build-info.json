@@ -2,12 +2,12 @@
  "examId": "fire2",
  "order": 11,
  "name": "소방안전관리자 2급",
- "builtAt": "2026-12-28T22:35:43+09:00",
- "buildHash": "732d632e",
- "cacheName": "owl-frame-fire2-732d632e",
- "total": 3452,
+ "builtAt": "2026-12-29T08:21:41+09:00",
+ "buildHash": "dcf886e1",
+ "cacheName": "owl-frame-fire2-dcf886e1",
+ "total": 3512,
  "counts": {
-  "ox": 3136,
+  "ox": 3196,
   "calc": 316,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "제1과목",
    "round": "2급",
-   "total": 3284,
+   "total": 3335,
    "withAudio": 3284,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "제2과목",
    "round": "2급",
-   "total": 168,
+   "total": 177,
    "withAudio": 168,
    "allowShort": false,
    "hiddenShort": 0,
@@ -39,27 +39,27 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 3452,
-  "fromSource": 30,
+  "total": 3512,
+  "fromSource": 90,
   "fromMap": 3422,
   "missing": 0,
   "distribution": {
-   "easy": 1379,
-   "medium": 1653,
-   "hard": 420
+   "easy": 1399,
+   "medium": 1673,
+   "hard": 440
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/fire2.json",
   "mapEntries": 3422,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/fire2/main/s0.json": "e049ffcd565166ac74b9333dfcc7f5707f9d5b48acbfc109c9a0c5d436132bd8",
-  "exams/fire2/main/s1.json": "3ae73d67b32325fdf117e0489cd4d181f0f1a0f56348db2336b77defaec3edf5",
+  "exams/fire2/main/s0.json": "c56d13f9fe235218b36b9517267016b0aa7a6fd237590070877c3cb29200bb60",
+  "exams/fire2/main/s1.json": "68041c103d31b052b4aa77e317aedce0640d15dc58a4d60bfdae38c2b37934b4",
   "audio_index": "189699429a7256908cd6d9b4f0d164d4ce2fafc68efd8db06eb5b376cc9a7846",
-  "catalog": "20de141cf59b99ec9b765addd07c9e34e67c978ede2c5261196d31adf259668e"
+  "catalog": "9e758feb2a86e10a529569b48a77980d3ad7cfb6ee039fae60dfe02205f74a79"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 12528967,
- "distMB": 11.95
+ "distBytes": 12668995,
+ "distMB": 12.08
 }

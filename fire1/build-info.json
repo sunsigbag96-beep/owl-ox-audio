@@ -2,12 +2,12 @@
  "examId": "fire1",
  "order": 13,
  "name": "소방안전관리자 1급",
- "builtAt": "2026-12-28T22:35:42+09:00",
- "buildHash": "cbdaf6be",
- "cacheName": "owl-frame-fire1-cbdaf6be",
- "total": 130,
+ "builtAt": "2026-12-29T08:21:41+09:00",
+ "buildHash": "46fe8aa7",
+ "cacheName": "owl-frame-fire1-46fe8aa7",
+ "total": 190,
  "counts": {
-  "ox": 130,
+  "ox": 190,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "제1과목 (소방안전관리 이론·법령·시설)",
    "round": "1급",
-   "total": 64,
+   "total": 106,
    "withAudio": 64,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "제2과목 (소방시설 점검·계획·훈련·서식)",
    "round": "1급",
-   "total": 66,
+   "total": 84,
    "withAudio": 66,
    "allowShort": false,
    "hiddenShort": 0,
@@ -39,27 +39,27 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 130,
-  "fromSource": 30,
+  "total": 190,
+  "fromSource": 90,
   "fromMap": 100,
   "missing": 0,
   "distribution": {
-   "easy": 18,
-   "medium": 86,
-   "hard": 26
+   "easy": 38,
+   "medium": 106,
+   "hard": 46
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/fire1.json",
   "mapEntries": 100,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/fire1/main/s0.json": "b4b1b9821c4dba4ed9c7712ec1eb3c905b223943120d8792d0c3c8327f549f91",
-  "exams/fire1/main/s1.json": "f5677dce2dc00ed5c89f5f575bece68fc1d99004de68a0943879d89985be2164",
+  "exams/fire1/main/s0.json": "243f051b9f657de76cf86d20685f6dd05d675e531453e4ca1155a0cbefdfe639",
+  "exams/fire1/main/s1.json": "1aac2d0b2b8620982a86abab7e0726799c17496134b2b10e0b21987a006e15ae",
   "audio_index": "dab07a087d939b23371c017a2eae3e2cba96e8924afc7d97f75c84b1f1f7690b",
-  "catalog": "16287e0beda8df136e2b2cf074cb50e9f6e31fabce0e2e1930c67b7c642cb157"
+  "catalog": "88c9f1cb8604e32276a73bc0dd7822186c3f76e8f8888a20f44393d7e922620b"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 2007734,
- "distMB": 1.91
+ "distBytes": 2154394,
+ "distMB": 2.05
 }
