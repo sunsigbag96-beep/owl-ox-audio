@@ -91,7 +91,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "fire2"
+   "fire2",
+   "fire2_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -185,32 +186,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 3422,
+ "total": 3452,
  "counts": {
-  "ox": 3106,
+  "ox": 3136,
   "calc": 316,
   "short": 0
  },
- "withAudio": 3422,
+ "withAudio": 3452,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "제1과목",
    "round": "2급",
-   "total": 3272,
+   "total": 3284,
    "counts": {
-    "ox": 2956,
+    "ox": 2968,
     "calc": 316,
     "short": 0
    },
-   "withAudio": 3272,
+   "withAudio": 3284,
    "audioCounts": {
-    "ox": 2956,
+    "ox": 2968,
     "calc": 316,
     "short": 0
    },
-   "oxWithAudio": 2956,
+   "oxWithAudio": 2968,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -218,39 +219,39 @@
     {
      "ui": 0,
      "name": "소방안전관리자 제도",
-     "total": 15,
+     "total": 21,
      "counts": {
-      "ox": 15,
+      "ox": 21,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 15,
+     "withAudio": 21,
      "audioCounts": {
-      "ox": 15,
+      "ox": 21,
       "calc": 0,
       "short": 0
      },
-     "ox": 15,
-     "oxWithAudio": 15,
+     "ox": 21,
+     "oxWithAudio": 21,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "소방관계법령(건축관계법령 포함)",
-     "total": 826,
+     "total": 829,
      "counts": {
-      "ox": 766,
+      "ox": 769,
       "calc": 60,
       "short": 0
      },
-     "withAudio": 826,
+     "withAudio": 829,
      "audioCounts": {
-      "ox": 766,
+      "ox": 769,
       "calc": 60,
       "short": 0
      },
-     "ox": 766,
-     "oxWithAudio": 766,
+     "ox": 769,
+     "oxWithAudio": 769,
      "hiddenShort": 0
     },
     {
@@ -313,20 +314,20 @@
     {
      "ui": 5,
      "name": "피난시설·방화구획 및 방화시설 관리",
-     "total": 89,
+     "total": 92,
      "counts": {
-      "ox": 86,
+      "ox": 89,
       "calc": 3,
       "short": 0
      },
-     "withAudio": 89,
+     "withAudio": 92,
      "audioCounts": {
-      "ox": 86,
+      "ox": 89,
       "calc": 3,
       "short": 0
      },
-     "ox": 86,
-     "oxWithAudio": 86,
+     "ox": 89,
+     "oxWithAudio": 89,
      "hiddenShort": 0
     },
     {
@@ -374,19 +375,19 @@
    "si": 1,
    "name": "제2과목",
    "round": "2급",
-   "total": 150,
+   "total": 168,
    "counts": {
-    "ox": 150,
+    "ox": 168,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 150,
+   "withAudio": 168,
    "audioCounts": {
-    "ox": 150,
+    "ox": 168,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 150,
+   "oxWithAudio": 168,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -394,44 +395,25 @@
     {
      "ui": 0,
      "name": "소방시설 점검·실습·평가",
-     "total": 33,
+     "total": 36,
      "counts": {
-      "ox": 33,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 33,
+     "withAudio": 36,
      "audioCounts": {
-      "ox": 33,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
-     "ox": 33,
-     "oxWithAudio": 33,
+     "ox": 36,
+     "oxWithAudio": 36,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "소방계획 수립",
-     "total": 16,
-     "counts": {
-      "ox": 16,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 16,
-     "audioCounts": {
-      "ox": 16,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 16,
-     "oxWithAudio": 16,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "자위소방대 및 초기대응체계",
      "total": 19,
      "counts": {
       "ox": 19,
@@ -449,22 +431,41 @@
      "hiddenShort": 0
     },
     {
+     "ui": 2,
+     "name": "자위소방대 및 초기대응체계",
+     "total": 22,
+     "counts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 22,
+     "audioCounts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 22,
+     "oxWithAudio": 22,
+     "hiddenShort": 0
+    },
+    {
      "ui": 3,
      "name": "작동기능점검표 작성",
-     "total": 14,
+     "total": 17,
      "counts": {
-      "ox": 14,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 14,
+     "withAudio": 17,
      "audioCounts": {
-      "ox": 14,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
-     "ox": 14,
-     "oxWithAudio": 14,
+     "ox": 17,
+     "oxWithAudio": 17,
      "hiddenShort": 0
     },
     {
@@ -508,6 +509,25 @@
     {
      "ui": 6,
      "name": "화재 시 초기대응 및 피난",
+     "total": 19,
+     "counts": {
+      "ox": 19,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 19,
+     "audioCounts": {
+      "ox": 19,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 19,
+     "oxWithAudio": 19,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "업무수행기록의 작성·유지",
      "total": 16,
      "counts": {
       "ox": 16,
@@ -522,25 +542,6 @@
      },
      "ox": 16,
      "oxWithAudio": 16,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "업무수행기록의 작성·유지",
-     "total": 13,
-     "counts": {
-      "ox": 13,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 13,
-     "audioCounts": {
-      "ox": 13,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 13,
-     "oxWithAudio": 13,
      "hiddenShort": 0
     }
    ],

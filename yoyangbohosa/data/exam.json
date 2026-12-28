@@ -95,7 +95,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "yoyangbohosa"
+   "yoyangbohosa",
+   "caregiver_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -189,32 +190,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 1038,
+ "total": 1068,
  "counts": {
-  "ox": 1020,
+  "ox": 1050,
   "calc": 18,
   "short": 0
  },
- "withAudio": 1038,
+ "withAudio": 1068,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "요양보호론",
    "round": "요양보호론",
-   "total": 1038,
+   "total": 1068,
    "counts": {
-    "ox": 1020,
+    "ox": 1050,
     "calc": 18,
     "short": 0
    },
-   "withAudio": 1038,
+   "withAudio": 1068,
    "audioCounts": {
-    "ox": 1020,
+    "ox": 1050,
     "calc": 18,
     "short": 0
    },
-   "oxWithAudio": 1020,
+   "oxWithAudio": 1050,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -241,39 +242,39 @@
     {
      "ui": 1,
      "name": "노인복지와 장기요양제도",
-     "total": 127,
+     "total": 133,
      "counts": {
-      "ox": 123,
+      "ox": 129,
       "calc": 4,
       "short": 0
      },
-     "withAudio": 127,
+     "withAudio": 133,
      "audioCounts": {
-      "ox": 123,
+      "ox": 129,
       "calc": 4,
       "short": 0
      },
-     "ox": 123,
-     "oxWithAudio": 123,
+     "ox": 129,
+     "oxWithAudio": 129,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "인권과 직업윤리",
-     "total": 59,
+     "total": 62,
      "counts": {
-      "ox": 59,
+      "ox": 62,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 59,
+     "withAudio": 62,
      "audioCounts": {
-      "ox": 59,
+      "ox": 62,
       "calc": 0,
       "short": 0
      },
-     "ox": 59,
-     "oxWithAudio": 59,
+     "ox": 62,
+     "oxWithAudio": 62,
      "hiddenShort": 0
     },
     {
@@ -393,20 +394,20 @@
     {
      "ui": 9,
      "name": "신체활동 지원",
-     "total": 118,
+     "total": 130,
      "counts": {
-      "ox": 115,
+      "ox": 127,
       "calc": 3,
       "short": 0
      },
-     "withAudio": 118,
+     "withAudio": 130,
      "audioCounts": {
-      "ox": 115,
+      "ox": 127,
       "calc": 3,
       "short": 0
      },
-     "ox": 115,
-     "oxWithAudio": 115,
+     "ox": 127,
+     "oxWithAudio": 127,
      "hiddenShort": 0
     },
     {
@@ -431,20 +432,20 @@
     {
      "ui": 11,
      "name": "치매 요양보호",
-     "total": 109,
+     "total": 112,
      "counts": {
-      "ox": 108,
+      "ox": 111,
       "calc": 1,
       "short": 0
      },
-     "withAudio": 109,
+     "withAudio": 112,
      "audioCounts": {
-      "ox": 108,
+      "ox": 111,
       "calc": 1,
       "short": 0
      },
-     "ox": 108,
-     "oxWithAudio": 108,
+     "ox": 111,
+     "oxWithAudio": 111,
      "hiddenShort": 0
     },
     {
@@ -469,20 +470,20 @@
     {
      "ui": 13,
      "name": "응급상황 대처 및 감염관리",
-     "total": 131,
+     "total": 137,
      "counts": {
-      "ox": 130,
+      "ox": 136,
       "calc": 1,
       "short": 0
      },
-     "withAudio": 131,
+     "withAudio": 137,
      "audioCounts": {
-      "ox": 130,
+      "ox": 136,
       "calc": 1,
       "short": 0
      },
-     "ox": 130,
-     "oxWithAudio": 130,
+     "ox": 136,
+     "oxWithAudio": 136,
      "hiddenShort": 0
     },
     {

@@ -94,7 +94,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "elec_eng_v7"
+   "elec_eng_v7",
+   "elec_eng_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -213,32 +214,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 80,
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 전기자기학",
    "round": "필기",
-   "total": 16,
+   "total": 22,
    "counts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 22,
    "audioCounts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 22,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -246,20 +247,20 @@
     {
      "ui": 0,
      "name": "전자유도·인덕턴스·전자계",
-     "total": 3,
+     "total": 9,
      "counts": {
-      "ox": 3,
+      "ox": 9,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 9,
      "audioCounts": {
-      "ox": 3,
+      "ox": 9,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 9,
+     "oxWithAudio": 9,
      "hiddenShort": 0
     },
     {
@@ -364,19 +365,19 @@
    "si": 1,
    "name": "2과목 전력공학",
    "round": "필기",
-   "total": 16,
+   "total": 22,
    "counts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 22,
    "audioCounts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 22,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -441,39 +442,39 @@
     {
      "ui": 3,
      "name": "계통보호",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "송·배전선로 전기적 특성",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     }
    ],
@@ -483,19 +484,19 @@
    "si": 2,
    "name": "3과목 전기기기",
    "round": "필기",
-   "total": 16,
+   "total": 28,
    "counts": {
-    "ox": 16,
+    "ox": 28,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 28,
    "audioCounts": {
-    "ox": 16,
+    "ox": 28,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 28,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -503,39 +504,39 @@
     {
      "ui": 0,
      "name": "동기기",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "변압기",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -560,39 +561,39 @@
     {
      "ui": 3,
      "name": "전력변환기·제어용 기기",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "유도전동기",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     }
    ],
@@ -602,19 +603,19 @@
    "si": 3,
    "name": "4과목 회로이론 및 제어공학",
    "round": "필기",
-   "total": 16,
+   "total": 22,
    "counts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 22,
    "audioCounts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 22,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -622,20 +623,20 @@
     {
      "ui": 0,
      "name": "제어공학",
-     "total": 7,
+     "total": 10,
      "counts": {
-      "ox": 7,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 7,
+     "withAudio": 10,
      "audioCounts": {
-      "ox": 7,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "ox": 7,
-     "oxWithAudio": 7,
+     "ox": 10,
+     "oxWithAudio": 10,
      "hiddenShort": 0
     },
     {
@@ -698,20 +699,20 @@
     {
      "ui": 4,
      "name": "대칭좌표법·4단자망",
-     "total": 2,
+     "total": 5,
      "counts": {
-      "ox": 2,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 2,
+     "withAudio": 5,
      "audioCounts": {
-      "ox": 2,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "ox": 2,
-     "oxWithAudio": 2,
+     "ox": 5,
+     "oxWithAudio": 5,
      "hiddenShort": 0
     }
    ],

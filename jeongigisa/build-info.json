@@ -2,24 +2,24 @@
  "examId": "jeongigisa",
  "order": 3,
  "name": "전기기사",
- "builtAt": "2026-12-28T21:28:25+09:00",
- "buildHash": "4a810799",
- "cacheName": "owl-frame-jeongigisa-4a810799",
- "total": 80,
+ "builtAt": "2026-12-28T22:35:43+09:00",
+ "buildHash": "ad20378c",
+ "cacheName": "owl-frame-jeongigisa-ad20378c",
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 전기자기학",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 22,
+   "withAudio": 22,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "2과목 전력공학",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 22,
+   "withAudio": 22,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "3과목 전기기기",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 28,
+   "withAudio": 28,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "4과목 회로이론 및 제어공학",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 22,
+   "withAudio": 22,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -69,30 +69,30 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
+  "total": 110,
+  "fromSource": 30,
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 18,
-   "medium": 57,
-   "hard": 5
+   "easy": 28,
+   "medium": 67,
+   "hard": 15
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeongigisa.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jeongigisa/main/s0.json": "23cf47f1395c492d85d6358c105cfdad20b53667fa11851ec3f1355231f94b51",
-  "exams/jeongigisa/main/s1.json": "e93f508202d5ff20cb183407ee7343724b347c11065e28664c62aa4cb74f93f2",
-  "exams/jeongigisa/main/s2.json": "4143a41820c1cfdfd608de0a95665e38cbbbedd5aa6fb7191acacc05a1bc361d",
-  "exams/jeongigisa/main/s3.json": "a391fee61a1eb74042ae6d7b81b351d4c6d4a3cf3eb8fa73f7ca0a1de5184e9f",
+  "exams/jeongigisa/main/s0.json": "71543304d07872a740031ac3c23a0d5f532224e7f88a8e0c647e0d674d6302ad",
+  "exams/jeongigisa/main/s1.json": "ceff57365581ee171111eb60fc7a5f215ed701bd0a3886ba7b96c24cf6857e88",
+  "exams/jeongigisa/main/s2.json": "3a8da120e65e5ba91a9b717473b236fc14cf90637dd1ecc7eee5081f37149870",
+  "exams/jeongigisa/main/s3.json": "68ac7d1c657daa848da70596b651071e4c31230c46b60b6e2b1107e3ae12304b",
   "exams/jeongigisa/main/s4.json": "5103322b167db2db8ea3a39708f71f72638f3bab65dfd8bbc4e6ca2aad09828f",
-  "audio_index": "2fd82bfe12a56a6f021aa34e6af687b3d378bfe72cf02216448d17aa5b43133e",
-  "catalog": "f1653692d02f8d79f00506c90814de3561f9cfc840c6b2f14a83a0af89bdf273"
+  "audio_index": "c7dcbe72e4fbf6de024492fbc09cdb3bcfdce139f0f55c6814391925afe2fa8f",
+  "catalog": "4665cd9af7e627f2dd2cc231c790711429eb2e28b7b84447e87108bed772cecf"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1887819,
- "distMB": 1.8
+ "distBytes": 1922273,
+ "distMB": 1.83
 }

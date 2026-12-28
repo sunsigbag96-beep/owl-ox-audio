@@ -93,7 +93,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "sobangelec"
+   "sobangelec",
+   "fire_elec_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -211,13 +212,13 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 4329,
+ "total": 4359,
  "counts": {
-  "ox": 3713,
+  "ox": 3743,
   "calc": 616,
   "short": 0
  },
- "withAudio": 4329,
+ "withAudio": 4359,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -500,19 +501,19 @@
    "si": 2,
    "name": "소방관계법규",
    "round": "필기",
-   "total": 897,
+   "total": 900,
    "counts": {
-    "ox": 834,
+    "ox": 837,
     "calc": 63,
     "short": 0
    },
-   "withAudio": 897,
+   "withAudio": 900,
    "audioCounts": {
-    "ox": 834,
+    "ox": 837,
     "calc": 63,
     "short": 0
    },
-   "oxWithAudio": 834,
+   "oxWithAudio": 837,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -558,20 +559,20 @@
     {
      "ui": 2,
      "name": "소방시설법",
-     "total": 273,
+     "total": 276,
      "counts": {
-      "ox": 255,
+      "ox": 258,
       "calc": 18,
       "short": 0
      },
-     "withAudio": 273,
+     "withAudio": 276,
      "audioCounts": {
-      "ox": 255,
+      "ox": 258,
       "calc": 18,
       "short": 0
      },
-     "ox": 255,
-     "oxWithAudio": 255,
+     "ox": 258,
+     "oxWithAudio": 258,
      "hiddenShort": 0
     },
     {
@@ -619,19 +620,19 @@
    "si": 3,
    "name": "소방전기시설의 구조 및 원리",
    "round": "필기",
-   "total": 705,
+   "total": 732,
    "counts": {
-    "ox": 670,
+    "ox": 697,
     "calc": 35,
     "short": 0
    },
-   "withAudio": 705,
+   "withAudio": 732,
    "audioCounts": {
-    "ox": 670,
+    "ox": 697,
     "calc": 35,
     "short": 0
    },
-   "oxWithAudio": 670,
+   "oxWithAudio": 697,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -639,20 +640,20 @@
     {
      "ui": 0,
      "name": "자동화재탐지설비",
-     "total": 260,
+     "total": 269,
      "counts": {
-      "ox": 245,
+      "ox": 254,
       "calc": 15,
       "short": 0
      },
-     "withAudio": 260,
+     "withAudio": 269,
      "audioCounts": {
-      "ox": 245,
+      "ox": 254,
       "calc": 15,
       "short": 0
      },
-     "ox": 245,
-     "oxWithAudio": 245,
+     "ox": 254,
+     "oxWithAudio": 254,
      "hiddenShort": 0
     },
     {
@@ -677,20 +678,20 @@
     {
      "ui": 2,
      "name": "비상방송설비",
-     "total": 37,
+     "total": 40,
      "counts": {
-      "ox": 37,
+      "ox": 40,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 37,
+     "withAudio": 40,
      "audioCounts": {
-      "ox": 37,
+      "ox": 40,
       "calc": 0,
       "short": 0
      },
-     "ox": 37,
-     "oxWithAudio": 37,
+     "ox": 40,
+     "oxWithAudio": 40,
      "hiddenShort": 0
     },
     {
@@ -753,20 +754,20 @@
     {
      "ui": 6,
      "name": "유도등및유도표지",
-     "total": 86,
+     "total": 89,
      "counts": {
-      "ox": 83,
+      "ox": 86,
       "calc": 3,
       "short": 0
      },
-     "withAudio": 86,
+     "withAudio": 89,
      "audioCounts": {
-      "ox": 83,
+      "ox": 86,
       "calc": 3,
       "short": 0
      },
-     "ox": 83,
-     "oxWithAudio": 83,
+     "ox": 86,
+     "oxWithAudio": 86,
      "hiddenShort": 0
     },
     {
@@ -791,20 +792,20 @@
     {
      "ui": 8,
      "name": "비상콘센트설비",
-     "total": 44,
+     "total": 47,
      "counts": {
-      "ox": 40,
+      "ox": 43,
       "calc": 4,
       "short": 0
      },
-     "withAudio": 44,
+     "withAudio": 47,
      "audioCounts": {
-      "ox": 40,
+      "ox": 43,
       "calc": 4,
       "short": 0
      },
-     "ox": 40,
-     "oxWithAudio": 40,
+     "ox": 43,
+     "oxWithAudio": 43,
      "hiddenShort": 0
     },
     {
@@ -848,20 +849,20 @@
     {
      "ui": 11,
      "name": "내화·내열배선",
-     "total": 7,
+     "total": 10,
      "counts": {
-      "ox": 7,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 7,
+     "withAudio": 10,
      "audioCounts": {
-      "ox": 7,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "ox": 7,
-     "oxWithAudio": 7,
+     "ox": 10,
+     "oxWithAudio": 10,
      "hiddenShort": 0
     },
     {
@@ -886,39 +887,39 @@
     {
      "ui": 13,
      "name": "비상전원",
-     "total": 14,
+     "total": 17,
      "counts": {
-      "ox": 12,
+      "ox": 15,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 14,
+     "withAudio": 17,
      "audioCounts": {
-      "ox": 12,
+      "ox": 15,
       "calc": 2,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 15,
+     "oxWithAudio": 15,
      "hiddenShort": 0
     },
     {
      "ui": 14,
      "name": "특수대상물기준",
-     "total": 53,
+     "total": 56,
      "counts": {
-      "ox": 51,
+      "ox": 54,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 53,
+     "withAudio": 56,
      "audioCounts": {
-      "ox": 51,
+      "ox": 54,
       "calc": 2,
       "short": 0
      },
-     "ox": 51,
-     "oxWithAudio": 51,
+     "ox": 54,
+     "oxWithAudio": 54,
      "hiddenShort": 0
     }
    ],

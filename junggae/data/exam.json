@@ -129,7 +129,10 @@
    "junggaepublic",
    "junggaegongsi",
    "junggaelaw",
-   "junggaetax"
+   "junggaetax",
+   "re_broker_act",
+   "re_broker_civil",
+   "re_broker_tax"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -247,32 +250,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 6973,
+ "total": 7063,
  "counts": {
-  "ox": 6376,
+  "ox": 6466,
   "calc": 597,
   "short": 0
  },
- "withAudio": 6973,
+ "withAudio": 7063,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "부동산학개론",
    "round": "1차",
-   "total": 981,
+   "total": 990,
    "counts": {
-    "ox": 823,
+    "ox": 832,
     "calc": 158,
     "short": 0
    },
-   "withAudio": 981,
+   "withAudio": 990,
    "audioCounts": {
-    "ox": 823,
+    "ox": 832,
     "calc": 158,
     "short": 0
    },
-   "oxWithAudio": 823,
+   "oxWithAudio": 832,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -413,20 +416,20 @@
     {
      "ui": 7,
      "name": "감정평가론",
-     "total": 77,
+     "total": 86,
      "counts": {
-      "ox": 75,
+      "ox": 84,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 77,
+     "withAudio": 86,
      "audioCounts": {
-      "ox": 75,
+      "ox": 84,
       "calc": 2,
       "short": 0
      },
-     "ox": 75,
-     "oxWithAudio": 75,
+     "ox": 84,
+     "oxWithAudio": 84,
      "hiddenShort": 0
     },
     {
@@ -541,7 +544,7 @@
       6,
       7
      ],
-     "total": 163
+     "total": 172
     },
     {
      "name": "5파트",
@@ -560,19 +563,19 @@
    "si": 1,
    "name": "민법 및 민사특별법",
    "round": "1차",
-   "total": 1142,
+   "total": 1172,
    "counts": {
-    "ox": 1110,
+    "ox": 1140,
     "calc": 32,
     "short": 0
    },
-   "withAudio": 1142,
+   "withAudio": 1172,
    "audioCounts": {
-    "ox": 1110,
+    "ox": 1140,
     "calc": 32,
     "short": 0
    },
-   "oxWithAudio": 1110,
+   "oxWithAudio": 1140,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -599,77 +602,77 @@
     {
      "ui": 1,
      "name": "법률행위·의사표시",
-     "total": 108,
+     "total": 117,
      "counts": {
-      "ox": 108,
+      "ox": 117,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 108,
+     "withAudio": 117,
      "audioCounts": {
-      "ox": 108,
+      "ox": 117,
       "calc": 0,
       "short": 0
      },
-     "ox": 108,
-     "oxWithAudio": 108,
+     "ox": 117,
+     "oxWithAudio": 117,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "대리·무효와 취소",
-     "total": 102,
+     "total": 105,
      "counts": {
-      "ox": 102,
+      "ox": 105,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 102,
+     "withAudio": 105,
      "audioCounts": {
-      "ox": 102,
+      "ox": 105,
       "calc": 0,
       "short": 0
      },
-     "ox": 102,
-     "oxWithAudio": 102,
+     "ox": 105,
+     "oxWithAudio": 105,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "조건·기한·기간·소멸시효",
-     "total": 53,
+     "total": 59,
      "counts": {
-      "ox": 51,
+      "ox": 57,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 53,
+     "withAudio": 59,
      "audioCounts": {
-      "ox": 51,
+      "ox": 57,
       "calc": 2,
       "short": 0
      },
-     "ox": 51,
-     "oxWithAudio": 51,
+     "ox": 57,
+     "oxWithAudio": 57,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "물권법",
-     "total": 459,
+     "total": 468,
      "counts": {
-      "ox": 442,
+      "ox": 451,
       "calc": 17,
       "short": 0
      },
-     "withAudio": 459,
+     "withAudio": 468,
      "audioCounts": {
-      "ox": 442,
+      "ox": 451,
       "calc": 17,
       "short": 0
      },
-     "ox": 442,
-     "oxWithAudio": 442,
+     "ox": 451,
+     "oxWithAudio": 451,
      "hiddenShort": 0
     },
     {
@@ -694,20 +697,20 @@
     {
      "ui": 6,
      "name": "계약법",
-     "total": 274,
+     "total": 277,
      "counts": {
-      "ox": 266,
+      "ox": 269,
       "calc": 8,
       "short": 0
      },
-     "withAudio": 274,
+     "withAudio": 277,
      "audioCounts": {
-      "ox": 266,
+      "ox": 269,
       "calc": 8,
       "short": 0
      },
-     "ox": 266,
-     "oxWithAudio": 266,
+     "ox": 269,
+     "oxWithAudio": 269,
      "hiddenShort": 0
     },
     {
@@ -740,7 +743,7 @@
       2,
       3
      ],
-     "total": 290
+     "total": 308
     },
     {
      "name": "2파트",
@@ -748,7 +751,7 @@
      "units": [
       4
      ],
-     "total": 459
+     "total": 468
     },
     {
      "name": "3파트",
@@ -757,7 +760,7 @@
       5,
       6
      ],
-     "total": 305
+     "total": 308
     },
     {
      "name": "4파트",
@@ -773,19 +776,19 @@
    "si": 2,
    "name": "공인중개사법령 및 중개실무",
    "round": "2차",
-   "total": 1756,
+   "total": 1786,
    "counts": {
-    "ox": 1582,
+    "ox": 1612,
     "calc": 174,
     "short": 0
    },
-   "withAudio": 1756,
+   "withAudio": 1786,
    "audioCounts": {
-    "ox": 1582,
+    "ox": 1612,
     "calc": 174,
     "short": 0
    },
-   "oxWithAudio": 1582,
+   "oxWithAudio": 1612,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -793,96 +796,96 @@
     {
      "ui": 0,
      "name": "등록·결격",
-     "total": 283,
+     "total": 289,
      "counts": {
-      "ox": 248,
+      "ox": 254,
       "calc": 35,
       "short": 0
      },
-     "withAudio": 283,
+     "withAudio": 289,
      "audioCounts": {
-      "ox": 248,
+      "ox": 254,
       "calc": 35,
       "short": 0
      },
-     "ox": 248,
-     "oxWithAudio": 248,
+     "ox": 254,
+     "oxWithAudio": 254,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "중개사무소·고용",
-     "total": 280,
+     "total": 286,
      "counts": {
-      "ox": 258,
+      "ox": 264,
       "calc": 22,
       "short": 0
      },
-     "withAudio": 280,
+     "withAudio": 286,
      "audioCounts": {
-      "ox": 258,
+      "ox": 264,
       "calc": 22,
       "short": 0
      },
-     "ox": 258,
-     "oxWithAudio": 258,
+     "ox": 264,
+     "oxWithAudio": 264,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "확인·설명·계약서·전속중개·표시광고",
-     "total": 505,
+     "total": 511,
      "counts": {
-      "ox": 473,
+      "ox": 479,
       "calc": 32,
       "short": 0
      },
-     "withAudio": 505,
+     "withAudio": 511,
      "audioCounts": {
-      "ox": 473,
+      "ox": 479,
       "calc": 32,
       "short": 0
      },
-     "ox": 473,
-     "oxWithAudio": 473,
+     "ox": 479,
+     "oxWithAudio": 479,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "중개보수·실비",
-     "total": 142,
+     "total": 145,
      "counts": {
-      "ox": 105,
+      "ox": 108,
       "calc": 37,
       "short": 0
      },
-     "withAudio": 142,
+     "withAudio": 145,
      "audioCounts": {
-      "ox": 105,
+      "ox": 108,
       "calc": 37,
       "short": 0
      },
-     "ox": 105,
-     "oxWithAudio": 105,
+     "ox": 108,
+     "oxWithAudio": 108,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "금지행위·손해배상·행정처분",
-     "total": 224,
+     "total": 233,
      "counts": {
-      "ox": 199,
+      "ox": 208,
       "calc": 25,
       "short": 0
      },
-     "withAudio": 224,
+     "withAudio": 233,
      "audioCounts": {
-      "ox": 199,
+      "ox": 208,
       "calc": 25,
       "short": 0
      },
-     "ox": 199,
-     "oxWithAudio": 199,
+     "ox": 208,
+     "oxWithAudio": 208,
      "hiddenShort": 0
     },
     {
@@ -913,7 +916,7 @@
       0,
       1
      ],
-     "total": 563
+     "total": 575
     },
     {
      "name": "2파트",
@@ -922,7 +925,7 @@
       2,
       3
      ],
-     "total": 647
+     "total": 656
     },
     {
      "name": "3파트",
@@ -931,7 +934,7 @@
       4,
       5
      ],
-     "total": 546
+     "total": 555
     }
    ]
   },
@@ -1177,19 +1180,19 @@
    "si": 5,
    "name": "부동산세법",
    "round": "2차",
-   "total": 672,
+   "total": 693,
    "counts": {
-    "ox": 553,
+    "ox": 574,
     "calc": 119,
     "short": 0
    },
-   "withAudio": 672,
+   "withAudio": 693,
    "audioCounts": {
-    "ox": 553,
+    "ox": 574,
     "calc": 119,
     "short": 0
    },
-   "oxWithAudio": 553,
+   "oxWithAudio": 574,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1197,35 +1200,16 @@
     {
      "ui": 0,
      "name": "취득세·등록면허세",
-     "total": 206,
+     "total": 212,
      "counts": {
-      "ox": 171,
+      "ox": 177,
       "calc": 35,
       "short": 0
      },
-     "withAudio": 206,
+     "withAudio": 212,
      "audioCounts": {
-      "ox": 171,
+      "ox": 177,
       "calc": 35,
-      "short": 0
-     },
-     "ox": 171,
-     "oxWithAudio": 171,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "재산세·종합부동산세",
-     "total": 213,
-     "counts": {
-      "ox": 177,
-      "calc": 36,
-      "short": 0
-     },
-     "withAudio": 213,
-     "audioCounts": {
-      "ox": 177,
-      "calc": 36,
       "short": 0
      },
      "ox": 177,
@@ -1233,41 +1217,60 @@
      "hiddenShort": 0
     },
     {
+     "ui": 1,
+     "name": "재산세·종합부동산세",
+     "total": 219,
+     "counts": {
+      "ox": 183,
+      "calc": 36,
+      "short": 0
+     },
+     "withAudio": 219,
+     "audioCounts": {
+      "ox": 183,
+      "calc": 36,
+      "short": 0
+     },
+     "ox": 183,
+     "oxWithAudio": 183,
+     "hiddenShort": 0
+    },
+    {
      "ui": 2,
      "name": "양도소득세",
-     "total": 247,
+     "total": 253,
      "counts": {
-      "ox": 199,
+      "ox": 205,
       "calc": 48,
       "short": 0
      },
-     "withAudio": 247,
+     "withAudio": 253,
      "audioCounts": {
-      "ox": 199,
+      "ox": 205,
       "calc": 48,
       "short": 0
      },
-     "ox": 199,
-     "oxWithAudio": 199,
+     "ox": 205,
+     "oxWithAudio": 205,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "조세총론·국세기본·기타 세목",
-     "total": 6,
+     "total": 9,
      "counts": {
-      "ox": 6,
+      "ox": 9,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 9,
      "audioCounts": {
-      "ox": 6,
+      "ox": 9,
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
-     "oxWithAudio": 6,
+     "ox": 9,
+     "oxWithAudio": 9,
      "hiddenShort": 0
     }
    ],
@@ -1279,7 +1282,7 @@
       0,
       1
      ],
-     "total": 419
+     "total": 431
     },
     {
      "name": "2파트",
@@ -1287,7 +1290,7 @@
      "units": [
       2
      ],
-     "total": 247
+     "total": 253
     },
     {
      "name": "3파트",
@@ -1295,7 +1298,7 @@
      "units": [
       3
      ],
-     "total": 6
+     "total": 9
     }
    ]
   }

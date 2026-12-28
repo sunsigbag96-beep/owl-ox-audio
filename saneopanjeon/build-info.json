@@ -2,24 +2,24 @@
  "examId": "saneopanjeon",
  "order": 7,
  "name": "산업안전기사",
- "builtAt": "2026-12-28T22:21:20+09:00",
- "buildHash": "471ae219",
- "cacheName": "owl-frame-saneopanjeon-471ae219",
- "total": 80,
+ "builtAt": "2026-12-28T22:35:45+09:00",
+ "buildHash": "66c37e85",
+ "cacheName": "owl-frame-saneopanjeon-66c37e85",
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 산업재해 예방 및 안전보건교육",
    "round": "필기",
-   "total": 14,
-   "withAudio": 14,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "2과목 인간공학 및 위험성 평가·관리",
    "round": "필기",
-   "total": 14,
-   "withAudio": 14,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "3과목 기계·기구 및 설비 안전 관리",
    "round": "필기",
-   "total": 13,
-   "withAudio": 13,
+   "total": 16,
+   "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "4과목 전기설비 안전 관리",
    "round": "필기",
-   "total": 13,
-   "withAudio": 13,
+   "total": 16,
+   "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -58,8 +58,8 @@
    "si": 4,
    "name": "5과목 화학설비 안전 관리",
    "round": "필기",
-   "total": 13,
-   "withAudio": 13,
+   "total": 22,
+   "withAudio": 22,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -68,8 +68,8 @@
    "si": 5,
    "name": "6과목 건설공사 안전 관리",
    "round": "필기",
-   "total": 13,
-   "withAudio": 13,
+   "total": 16,
+   "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -79,31 +79,31 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
+  "total": 110,
+  "fromSource": 30,
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 27,
-   "medium": 36,
-   "hard": 17
+   "easy": 37,
+   "medium": 46,
+   "hard": 27
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/saneopanjeon.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/saneopanjeon/main/s0.json": "4ed8ceb22964d30b0ce23046cbd5b1d54251278b2154b6cfcae446301f03da79",
-  "exams/saneopanjeon/main/s1.json": "c16a739eb7148efa13805a871dc0a415256ee7e25ae9b2a72c09e4288c30d91c",
-  "exams/saneopanjeon/main/s2.json": "568c820b8226b0d619bb23103525fad23ca787ce26dcb57b68e9e46b2a95d235",
-  "exams/saneopanjeon/main/s3.json": "aaddc11984faf61b0637d49c99674944c1adba622aea1f90c13efb637c968568",
-  "exams/saneopanjeon/main/s4.json": "43d70672b9bba7864c2cefb647e62648c17c5f25e0b4fa68e4f8a8deb1f379a1",
-  "exams/saneopanjeon/main/s5.json": "f3f52cca186a69c0844d6866676801f28fd55104c7a24d1d9e3e91261bc5ec3f",
-  "audio_index": "9bcb210da32282b961c35bc893963dd4af7385c8852abd8dc3ec706691bdd6f1",
-  "catalog": "7619878c1063b57060fb8bb62455077f7e92b1823be95e7c5ca0bc1348a1380a"
+  "exams/saneopanjeon/main/s0.json": "0cf68a8b78a6b611367036bb7876aa7014e600072da867ae279eb95db516334d",
+  "exams/saneopanjeon/main/s1.json": "53ec2b83c46da5ffee8c079dbfd9a29de481bc08c89e5d6565405f590675ef48",
+  "exams/saneopanjeon/main/s2.json": "d27d0782ba3f40e59bfdb61904199609cb4637cd194f1dbb7241f10fca95e0f8",
+  "exams/saneopanjeon/main/s3.json": "522d0ae0766cb96154dd06f3c7bd6acf7d96abacbc5c945678a2739304f61dd2",
+  "exams/saneopanjeon/main/s4.json": "84d762f99bfca525144bcefe46b3056a02494e873d03909d63f0d5622ec260ca",
+  "exams/saneopanjeon/main/s5.json": "7173034b2a6863ee1c122249319588277daf5965873b96c388817728bb9874ef",
+  "audio_index": "d60bcab52f58e6b5b05c38becc2445c191e08b8ed87727418ad125665cad4486",
+  "catalog": "63f08804392dd7354f02dd3c10b6b8717e933b3f1051404d8de6e7f7bb4f327d"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 1918399,
- "distMB": 1.83
+ "distBytes": 1957853,
+ "distMB": 1.87
 }

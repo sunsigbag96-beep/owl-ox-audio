@@ -95,7 +95,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "industrial_safety_eng_v7"
+   "industrial_safety_eng_v7",
+   "safety_eng_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -214,32 +215,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 80,
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 산업재해 예방 및 안전보건교육",
    "round": "필기",
-   "total": 14,
+   "total": 20,
    "counts": {
-    "ox": 14,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 14,
+   "withAudio": 20,
    "audioCounts": {
-    "ox": 14,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 14,
+   "oxWithAudio": 20,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -247,20 +248,20 @@
     {
      "ui": 0,
      "name": "재해 조사·분석",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
@@ -304,20 +305,20 @@
     {
      "ui": 3,
      "name": "안전문화·보건관리 기초",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     }
    ],
@@ -327,19 +328,19 @@
    "si": 1,
    "name": "2과목 인간공학 및 위험성 평가·관리",
    "round": "필기",
-   "total": 14,
+   "total": 20,
    "counts": {
-    "ox": 14,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 14,
+   "withAudio": 20,
    "audioCounts": {
-    "ox": 14,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 14,
+   "oxWithAudio": 20,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -347,20 +348,20 @@
     {
      "ui": 0,
      "name": "인간공학 기초",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -385,20 +386,20 @@
     {
      "ui": 2,
      "name": "위험성 평가",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -427,19 +428,19 @@
    "si": 2,
    "name": "3과목 기계·기구 및 설비 안전 관리",
    "round": "필기",
-   "total": 13,
+   "total": 16,
    "counts": {
-    "ox": 13,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 13,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 13,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 13,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -466,20 +467,20 @@
     {
      "ui": 1,
      "name": "기계 안전 일반",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
@@ -527,19 +528,19 @@
    "si": 3,
    "name": "4과목 전기설비 안전 관리",
    "round": "필기",
-   "total": 13,
+   "total": 16,
    "counts": {
-    "ox": 13,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 13,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 13,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 13,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -585,20 +586,20 @@
     {
      "ui": 2,
      "name": "전기 안전 일반",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -627,19 +628,19 @@
    "si": 4,
    "name": "5과목 화학설비 안전 관리",
    "round": "필기",
-   "total": 13,
+   "total": 22,
    "counts": {
-    "ox": 13,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 13,
+   "withAudio": 22,
    "audioCounts": {
-    "ox": 13,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 13,
+   "oxWithAudio": 22,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -647,39 +648,39 @@
     {
      "ui": 0,
      "name": "화재·폭발 방지",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "화학물질 안전 일반",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
@@ -704,20 +705,20 @@
     {
      "ui": 3,
      "name": "작업환경·보건",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     }
    ],
@@ -727,19 +728,19 @@
    "si": 5,
    "name": "6과목 건설공사 안전 관리",
    "round": "필기",
-   "total": 13,
+   "total": 16,
    "counts": {
-    "ox": 13,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 13,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 13,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 13,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -785,20 +786,20 @@
     {
      "ui": 2,
      "name": "가설공사 안전",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {

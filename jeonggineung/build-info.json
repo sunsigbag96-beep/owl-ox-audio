@@ -2,24 +2,24 @@
  "examId": "jeonggineung",
  "order": 5,
  "name": "전기기능사",
- "builtAt": "2026-12-28T20:57:09+09:00",
- "buildHash": "84316738",
- "cacheName": "owl-frame-jeonggineung-84316738",
- "total": 641,
+ "builtAt": "2026-12-28T22:35:43+09:00",
+ "buildHash": "8c84c7a1",
+ "cacheName": "owl-frame-jeonggineung-8c84c7a1",
+ "total": 671,
  "counts": {
-  "ox": 626,
+  "ox": 656,
   "calc": 15,
   "short": 0
  },
- "withAudio": 641,
+ "withAudio": 671,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "전기이론",
    "round": "필기",
-   "total": 180,
-   "withAudio": 180,
+   "total": 192,
+   "withAudio": 192,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "전기기기",
    "round": "필기",
-   "total": 190,
-   "withAudio": 190,
+   "total": 199,
+   "withAudio": 199,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "전기설비",
    "round": "필기",
-   "total": 271,
-   "withAudio": 271,
+   "total": 280,
+   "withAudio": 280,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -49,28 +49,28 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 641,
-  "fromSource": 0,
+  "total": 671,
+  "fromSource": 30,
   "fromMap": 641,
   "missing": 0,
   "distribution": {
-   "easy": 289,
-   "medium": 288,
-   "hard": 64
+   "easy": 299,
+   "medium": 298,
+   "hard": 74
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeonggineung.json",
   "mapEntries": 641,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jeonggineung/main/s0.json": "83c4aefe8772954ee19e6f83893c4522d18f29069124c69b3046f2ad4258d47b",
-  "exams/jeonggineung/main/s1.json": "f6437da63973353f4c1a4cf6a4189aaec1b0470f16256eb0c08c46b47ad2de77",
-  "exams/jeonggineung/main/s2.json": "77af6cdcd4d3cc5f0acf5ad1ef6ddc69982c73424f2b5f99d5d4d0471ac9d0c8",
-  "audio_index": "3f6d2e99ed558643792284fff20e32b4f18d1c280cc406c9771a65a87c521269",
-  "catalog": "71545b31e89fc76a987466909fb06b4669b74b479a5b06bbb36ac1966e76ece1"
+  "exams/jeonggineung/main/s0.json": "a199f9169be181a29ba07031e4fa51f4ffc3f28ff0a5521f02a58ab28c3cd59a",
+  "exams/jeonggineung/main/s1.json": "a4f63e2b3a5217484592cb2a05139e3543a952ba08f600a4513ec1597153909b",
+  "exams/jeonggineung/main/s2.json": "b140bfba6c1f326b239752c3dcf24979567847be0e34f70842b9d2995a647c41",
+  "audio_index": "7525ff9d3e0ceec6b613545751b0e73b05eb39d2c50ac058645a4cea5d7022b2",
+  "catalog": "c5368e00bc39a1a860e631443603c3c1ff955821da6b3938edfc1195bc5b2fca"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2923999,
- "distMB": 2.79
+ "distBytes": 2961000,
+ "distMB": 2.82
 }

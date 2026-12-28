@@ -2,16 +2,16 @@
  "examId": "jeongisan",
  "order": 4,
  "name": "전기산업기사",
- "builtAt": "2026-12-28T20:35:25+09:00",
- "buildHash": "e248fc19",
- "cacheName": "owl-frame-jeongisan-e248fc19",
- "total": 80,
+ "builtAt": "2026-12-28T22:35:43+09:00",
+ "buildHash": "d7319ed2",
+ "cacheName": "owl-frame-jeongisan-d7319ed2",
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "2과목 전력공학",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 22,
+   "withAudio": 22,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "3과목 전기기기",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 22,
+   "withAudio": 22,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -58,8 +58,8 @@
    "si": 4,
    "name": "5과목 전기설비기술기준",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 34,
+   "withAudio": 34,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -70,19 +70,19 @@
  "contentMix": {
   "past": 0,
   "selfVariant": 80,
-  "selfMade": 0,
+  "selfMade": 30,
   "other": 0
  },
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
+  "total": 110,
+  "fromSource": 30,
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 19,
-   "medium": 42,
-   "hard": 19
+   "easy": 29,
+   "medium": 52,
+   "hard": 29
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeongisan.json",
   "mapEntries": 80,
@@ -90,15 +90,15 @@
  },
  "sourceSnapshot": {
   "exams/jeongisan/main/s0.json": "92b4a0e4366ed150d71c58add469a86a9a6eaf5aa214ee93ee5656c55915fb02",
-  "exams/jeongisan/main/s1.json": "043b02b74160934dd165b40894043a8d389f12c80059c997278455550f849c8f",
-  "exams/jeongisan/main/s2.json": "e41be362cf978ff7b599cd1b81248344b9a7b8adcbcea71fcad360e71df8ebfe",
+  "exams/jeongisan/main/s1.json": "9fbfb284b6550dbfd0456dd811d5bd2b16a3f20881b4c41c3aea8527f84f9bde",
+  "exams/jeongisan/main/s2.json": "d58367060bb5e37eee8fdea163f671f23e40499674aecad295b4ffe31ee1a8e9",
   "exams/jeongisan/main/s3.json": "ff4dc4b876eda1e9e1e1b456500f8eab66a2ca79f0c46d32d400fc9155256129",
-  "exams/jeongisan/main/s4.json": "d720cb2177a9e4a690a6b4554aa7d9abcc1afe11828205729a54f08fbed22627",
-  "audio_index": "1c8debbc67424e2f5d30054c8bcd004675710b53d367cd765f38b0d3d863b1cb",
-  "catalog": "455865841c69078b035d37e7c3f725fb1e90dd3f16e38e98cd74669bd21a3ab0"
+  "exams/jeongisan/main/s4.json": "eab77649486b77b2d5fc9a648ce272e92799f706b738fe2a4597e0714f42ba2e",
+  "audio_index": "4def0f5b4eb11af939d6b10d22a7286bfb7e57a5b6fd3ae67fdbf99ab3d30929",
+  "catalog": "52e60ef8ff2b61feecba8ee33c6dde0dc45b769c13dc704a3faee9ec22b594ca"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1877409,
- "distMB": 1.79
+ "distBytes": 1910943,
+ "distMB": 1.82
 }

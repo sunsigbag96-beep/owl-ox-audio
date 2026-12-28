@@ -94,7 +94,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "hvac_eng_v7"
+   "hvac_eng_v7",
+   "hvac_eng_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -188,32 +189,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 80,
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 에너지 관리",
    "round": "필기",
-   "total": 20,
+   "total": 23,
    "counts": {
-    "ox": 20,
+    "ox": 23,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 23,
    "audioCounts": {
-    "ox": 20,
+    "ox": 23,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 23,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -221,20 +222,20 @@
     {
      "ui": 0,
      "name": "공기조화의 이론",
-     "total": 5,
+     "total": 8,
      "counts": {
-      "ox": 5,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 5,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -320,19 +321,19 @@
    "si": 1,
    "name": "2과목 공조냉동 설계",
    "round": "필기",
-   "total": 20,
+   "total": 38,
    "counts": {
-    "ox": 20,
+    "ox": 38,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 38,
    "audioCounts": {
-    "ox": 20,
+    "ox": 38,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 38,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -359,58 +360,58 @@
     {
      "ui": 1,
      "name": "냉동장치의 구조",
-     "total": 4,
+     "total": 13,
      "counts": {
-      "ox": 4,
+      "ox": 13,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 13,
      "audioCounts": {
-      "ox": 4,
+      "ox": 13,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 13,
+     "oxWithAudio": 13,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "냉동이론",
-     "total": 5,
+     "total": 11,
      "counts": {
-      "ox": 5,
+      "ox": 11,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 11,
      "audioCounts": {
-      "ox": 5,
+      "ox": 11,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 11,
+     "oxWithAudio": 11,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "열역학 법칙·사이클·응용",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -439,19 +440,19 @@
    "si": 2,
    "name": "3과목 시운전 및 안전관리",
    "round": "필기",
-   "total": 20,
+   "total": 23,
    "counts": {
-    "ox": 20,
+    "ox": 23,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 23,
    "audioCounts": {
-    "ox": 20,
+    "ox": 23,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 23,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -478,20 +479,20 @@
     {
      "ui": 1,
      "name": "시퀀스제어·제어기기 및 회로",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -558,19 +559,19 @@
    "si": 3,
    "name": "4과목 유지보수 공사관리",
    "round": "필기",
-   "total": 20,
+   "total": 26,
    "counts": {
-    "ox": 20,
+    "ox": 26,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 26,
    "audioCounts": {
-    "ox": 20,
+    "ox": 26,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 26,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -578,20 +579,20 @@
     {
      "ui": 0,
      "name": "덕트설비 유지보수공사",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -616,20 +617,20 @@
     {
      "ui": 2,
      "name": "배관관련설비",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {

@@ -93,7 +93,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "linux_master_1_v7"
+   "linux_master_1_v7",
+   "linux1_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -187,32 +188,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 80,
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 리눅스 실무의 이해",
    "round": "필기",
-   "total": 16,
+   "total": 19,
    "counts": {
-    "ox": 16,
+    "ox": 19,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 19,
    "audioCounts": {
-    "ox": 16,
+    "ox": 19,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 19,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -258,20 +259,20 @@
     {
      "ui": 2,
      "name": "Git·컨테이너 및 자동화 실무",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -300,19 +301,19 @@
    "si": 1,
    "name": "2과목 리눅스 시스템 관리",
    "round": "필기",
-   "total": 32,
+   "total": 56,
    "counts": {
-    "ox": 32,
+    "ox": 56,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 32,
+   "withAudio": 56,
    "audioCounts": {
-    "ox": 32,
+    "ox": 56,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 32,
+   "oxWithAudio": 56,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -320,58 +321,58 @@
     {
      "ui": 0,
      "name": "LVM 및 고급 스토리지",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "보안·SELinux·PAM 및 백업",
-     "total": 18,
+     "total": 24,
      "counts": {
-      "ox": 18,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 18,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 18,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 18,
-     "oxWithAudio": 18,
+     "ox": 24,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "부팅·커널 및 시스템 자원",
-     "total": 6,
+     "total": 21,
      "counts": {
-      "ox": 6,
+      "ox": 21,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 21,
      "audioCounts": {
-      "ox": 6,
+      "ox": 21,
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
-     "oxWithAudio": 6,
+     "ox": 21,
+     "oxWithAudio": 21,
      "hiddenShort": 0
     },
     {
@@ -400,19 +401,19 @@
    "si": 2,
    "name": "3과목 네트워크 및 서비스의 활용",
    "round": "필기",
-   "total": 32,
+   "total": 35,
    "counts": {
-    "ox": 32,
+    "ox": 35,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 32,
+   "withAudio": 35,
    "audioCounts": {
-    "ox": 32,
+    "ox": 35,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 32,
+   "oxWithAudio": 35,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -515,20 +516,20 @@
     {
      "ui": 5,
      "name": "TCP/IP 및 서브네팅",
-     "total": 4,
+     "total": 7,
      "counts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     }
    ],

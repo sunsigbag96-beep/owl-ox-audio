@@ -2,24 +2,24 @@
  "examId": "linux_master_1",
  "order": 47,
  "name": "리눅스마스터 1급",
- "builtAt": "2026-12-28T22:21:19+09:00",
- "buildHash": "e1871d79",
- "cacheName": "owl-frame-linux_master_1-e1871d79",
- "total": 80,
+ "builtAt": "2026-12-28T22:35:45+09:00",
+ "buildHash": "06062d87",
+ "cacheName": "owl-frame-linux_master_1-06062d87",
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 리눅스 실무의 이해",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 19,
+   "withAudio": 19,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "2과목 리눅스 시스템 관리",
    "round": "필기",
-   "total": 32,
-   "withAudio": 32,
+   "total": 56,
+   "withAudio": 56,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "3과목 네트워크 및 서비스의 활용",
    "round": "필기",
-   "total": 32,
-   "withAudio": 32,
+   "total": 35,
+   "withAudio": 35,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -49,28 +49,28 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
+  "total": 110,
+  "fromSource": 30,
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 30,
-   "medium": 27,
-   "hard": 23
+   "easy": 40,
+   "medium": 37,
+   "hard": 33
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/linux_master_1.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/linux_master_1/main/s0.json": "d276eb725bf3258966ffe44a0198a0e47a8374a9dfdc6b39ea7265845caa2bca",
-  "exams/linux_master_1/main/s1.json": "901e8305ab6562938247c905a1b4b7fb47ffcb2772fec4cf41a0c66a7798823d",
-  "exams/linux_master_1/main/s2.json": "bbaa8222450aff1f32c3c2b636510d11ff64b385508a65319b7240472f12a044",
-  "audio_index": "1e24a4bc50a2d20d556af76308d05471b36b4ebad00ba7ccc605f5087cc0fd9e",
-  "catalog": "efdaa7d7fb50e4a3c735f1c24bee688c4ea6d869eff82f8047ede357679c0ba2"
+  "exams/linux_master_1/main/s0.json": "070d37fbe8097eb14cafa6d2290fe7a37acad4429fcf08666b8f27fe1dce574c",
+  "exams/linux_master_1/main/s1.json": "59fd81c4b2e4c95cce0700fa91cbcdfe4dcf4b882dd8c9885c6ab191cf01d845",
+  "exams/linux_master_1/main/s2.json": "5790856254d2fc12c7639e658bcdd17eaec173e42b45acdb8f99cb0b91c72dcd",
+  "audio_index": "99bf2bb395a661e90beef9068ea89f398dcb75027128e9a9a0815d9927513797",
+  "catalog": "96fc5806d8605eebb4a5552bcd716df0cd01fc38625046f0fb50bac165e8db1f"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1894730,
- "distMB": 1.81
+ "distBytes": 1930531,
+ "distMB": 1.84
 }

@@ -2,16 +2,16 @@
  "examId": "sobangmech",
  "order": 8,
  "name": "소방설비기사(기계)",
- "builtAt": "2026-12-28T20:35:28+09:00",
- "buildHash": "b0dcc09a",
- "cacheName": "owl-frame-sobangmech-b0dcc09a",
- "total": 80,
+ "builtAt": "2026-12-28T22:35:46+09:00",
+ "buildHash": "a7758478",
+ "cacheName": "owl-frame-sobangmech-a7758478",
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "2과목 소방유체역학",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 23,
+   "withAudio": 23,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "4과목 소방기계시설의 구조 및 원리",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 47,
+   "withAudio": 47,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -59,14 +59,14 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
+  "total": 110,
+  "fromSource": 30,
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 16,
-   "medium": 45,
-   "hard": 19
+   "easy": 26,
+   "medium": 55,
+   "hard": 29
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/sobangmech.json",
   "mapEntries": 80,
@@ -74,14 +74,14 @@
  },
  "sourceSnapshot": {
   "exams/sobangmech/main/s0.json": "aef77676506ab960a393ad09d04c628f1234f7d21764a81811c31f2cfc6aa243",
-  "exams/sobangmech/main/s1.json": "a17d875eb0b7b2d9766142170e786269786e2f5bd918a12b560a67992e57d254",
+  "exams/sobangmech/main/s1.json": "8bad0ef840afc9a16fd2425e6d4cfd7b90a27362069ea3055e329e43ec9c31d7",
   "exams/sobangmech/main/s2.json": "e85100ec92f81b4b72d1c5b1f8cd89ba9cf3cabc76e6d6f4b9361029fadd2f89",
-  "exams/sobangmech/main/s3.json": "766802e37b9d9ca7d6196a5a5e4c9129623aa4f1346da8547345b497ccaa050e",
-  "audio_index": "93f9ac38953c4cac971b315832be3ca1cc7b06c2d74e6622bbfbb1b8f1a9699a",
-  "catalog": "1b554382836d93ef897ad824f855ad3f5e2eca39bf322b01486fe3bf70f04a89"
+  "exams/sobangmech/main/s3.json": "0e7e7ba3a3ab16a46d9986f7d0dfb0e2619c8f79715811b1e270770e295f8f73",
+  "audio_index": "4ab12763dfaa7f1ce8b1daf21480cab0541046ed1f53ad4d9cb4b713d7261f2a",
+  "catalog": "9a13b7db9cc358c85508f077da7e6e3be9c6c6e1fa3bccf6f7f38a47a186dc2d"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1916937,
- "distMB": 1.83
+ "distBytes": 1956698,
+ "distMB": 1.87
 }

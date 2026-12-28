@@ -2,24 +2,24 @@
  "examId": "unjeonmyeonheo",
  "order": 10,
  "name": "운전면허(1·2종 보통)",
- "builtAt": "2026-12-28T20:46:30+09:00",
- "buildHash": "569bdab3",
- "cacheName": "owl-frame-unjeonmyeonheo-569bdab3",
- "total": 3496,
+ "builtAt": "2026-12-28T22:35:46+09:00",
+ "buildHash": "817832d9",
+ "cacheName": "owl-frame-unjeonmyeonheo-817832d9",
+ "total": 3526,
  "counts": {
-  "ox": 3478,
+  "ox": 3508,
   "calc": 18,
   "short": 0
  },
- "withAudio": 3496,
+ "withAudio": 3526,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "운전면허 학과시험 (1·2종 보통)",
    "round": "필기",
-   "total": 3496,
-   "withAudio": 3496,
+   "total": 3526,
+   "withAudio": 3526,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -29,26 +29,26 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 3496,
-  "fromSource": 0,
+  "total": 3526,
+  "fromSource": 30,
   "fromMap": 3496,
   "missing": 0,
   "distribution": {
-   "easy": 1573,
-   "medium": 1573,
-   "hard": 350
+   "easy": 1583,
+   "medium": 1583,
+   "hard": 360
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/unjeonmyeonheo.json",
   "mapEntries": 3496,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/unjeonmyeonheo/main/s0.json": "82825dbdd81a1d00c786383e1df36635d780f2b730c17f39a02b14eb6e505bca",
-  "audio_index": "c75dc304bc6e1baaf5f69ca1adcfc01b40cb8724f0b19173a4d823cd144e10b1",
-  "catalog": "2cebe41a708adb72c5888367c824f9f06991128aaa98fd7a4e82a09b5a70eb44"
+  "exams/unjeonmyeonheo/main/s0.json": "901a9434c25c0d5ac516c1a4b2b8963a25a51a9626c1843b0779873ded3d42cc",
+  "audio_index": "a8e8741a1b32526a075b19d5c7f3c8085a9fcf7aac26a2581b1926b0dd13edc2",
+  "catalog": "4604bf92cc9f4058d605018817810eeb4701a4d5272547b5c4bca0e52e5bffc7"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 10471362,
- "distMB": 9.99
+ "distBytes": 10504666,
+ "distMB": 10.02
 }

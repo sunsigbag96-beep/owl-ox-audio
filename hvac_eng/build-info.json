@@ -2,24 +2,24 @@
  "examId": "hvac_eng",
  "order": 28,
  "name": "공조냉동기계기사",
- "builtAt": "2026-12-28T20:35:24+09:00",
- "buildHash": "6138db16",
- "cacheName": "owl-frame-hvac_eng-6138db16",
- "total": 80,
+ "builtAt": "2026-12-28T22:35:43+09:00",
+ "buildHash": "36ff245f",
+ "cacheName": "owl-frame-hvac_eng-36ff245f",
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "1과목 에너지 관리",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 23,
+   "withAudio": 23,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "2과목 공조냉동 설계",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 38,
+   "withAudio": 38,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "3과목 시운전 및 안전관리",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 23,
+   "withAudio": 23,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "4과목 유지보수 공사관리",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 26,
+   "withAudio": 26,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -59,29 +59,29 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
+  "total": 110,
+  "fromSource": 30,
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 17,
-   "medium": 34,
-   "hard": 29
+   "easy": 27,
+   "medium": 44,
+   "hard": 39
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/hvac_eng.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/hvac_eng/main/s0.json": "1abf2fa89035eb00f4c308164ccce74da9ff5a921df48fd43b8d96595545e712",
-  "exams/hvac_eng/main/s1.json": "1dc72a1a69952ebe7a2b397652ee228ae10f30871fa8eb73915f23e1a599e71e",
-  "exams/hvac_eng/main/s2.json": "9ffcb26bd8e243d1789a9767321094131282ec13a7045d0f78b75e80e449c07b",
-  "exams/hvac_eng/main/s3.json": "12872ee18e9feae3677d59beacd3a8dc5cc3fb2276af47be9b105d54231fc743",
-  "audio_index": "6619617435bda9e7d56df8cb4434d7afb5197482152c1ed4a10ee85aba821088",
-  "catalog": "9a4704466ae2fa732c3a2870586a2c8ebca591f20fb9f960a2a0a853d2387280"
+  "exams/hvac_eng/main/s0.json": "bf1665e944667d8302907c08c1b99208fe4d36664f720f6a188166d3f04823ff",
+  "exams/hvac_eng/main/s1.json": "d7f53e6aad24cc7f84c04c9ae6e96469c9d4ad72715a2d539a3cad84ffacb668",
+  "exams/hvac_eng/main/s2.json": "b2787b43f2eefd29f0b902fc188d9a159c0104395baf413ad5f415c3981406d3",
+  "exams/hvac_eng/main/s3.json": "d0fd05642767c8dbeaa98f17c7a01139a2f5cc272d45fb2d54e2452474794823",
+  "audio_index": "8d65ed62a678b8a073a02926f2acc0d92e30c93c33b4a2b78bf4d2785895577b",
+  "catalog": "c9c3c341629421db10091345e191e83b27111164e4005661bc21ced4b58a4b4d"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1907324,
- "distMB": 1.82
+ "distBytes": 1943630,
+ "distMB": 1.85
 }

@@ -2,24 +2,24 @@
  "examId": "fire2",
  "order": 11,
  "name": "소방안전관리자 2급",
- "builtAt": "2026-12-28T20:46:31+09:00",
- "buildHash": "4d4e0ba1",
- "cacheName": "owl-frame-fire2-4d4e0ba1",
- "total": 3422,
+ "builtAt": "2026-12-28T22:35:43+09:00",
+ "buildHash": "732d632e",
+ "cacheName": "owl-frame-fire2-732d632e",
+ "total": 3452,
  "counts": {
-  "ox": 3106,
+  "ox": 3136,
   "calc": 316,
   "short": 0
  },
- "withAudio": 3422,
+ "withAudio": 3452,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "제1과목",
    "round": "2급",
-   "total": 3272,
-   "withAudio": 3272,
+   "total": 3284,
+   "withAudio": 3284,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "제2과목",
    "round": "2급",
-   "total": 150,
-   "withAudio": 150,
+   "total": 168,
+   "withAudio": 168,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -39,27 +39,27 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 3422,
-  "fromSource": 0,
+  "total": 3452,
+  "fromSource": 30,
   "fromMap": 3422,
   "missing": 0,
   "distribution": {
-   "easy": 1369,
-   "medium": 1643,
-   "hard": 410
+   "easy": 1379,
+   "medium": 1653,
+   "hard": 420
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/fire2.json",
   "mapEntries": 3422,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/fire2/main/s0.json": "56ecc724d8ffd3005ff36596bcd2de56b589243539a57bb73401e2dbe2eec97f",
-  "exams/fire2/main/s1.json": "af2b1f1f2d16028e359ee0550e32fc0e276def27a9a71ac4f3597b6c2a943496",
-  "audio_index": "209eb1ff39543c4b1cc5d79520613f5bd1c4a15eb95e82f0c1f79242dd5595c4",
-  "catalog": "44e10b09656772153495a6f9c451e515f7a2b8d935662632aecc1c839e1023ad"
+  "exams/fire2/main/s0.json": "e049ffcd565166ac74b9333dfcc7f5707f9d5b48acbfc109c9a0c5d436132bd8",
+  "exams/fire2/main/s1.json": "3ae73d67b32325fdf117e0489cd4d181f0f1a0f56348db2336b77defaec3edf5",
+  "audio_index": "189699429a7256908cd6d9b4f0d164d4ce2fafc68efd8db06eb5b376cc9a7846",
+  "catalog": "20de141cf59b99ec9b765addd07c9e34e67c978ede2c5261196d31adf259668e"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 12494839,
- "distMB": 11.92
+ "distBytes": 12528967,
+ "distMB": 11.95
 }

@@ -92,7 +92,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "jeonggineung"
+   "jeonggineung",
+   "elec_func_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -210,32 +211,32 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 641,
+ "total": 671,
  "counts": {
-  "ox": 626,
+  "ox": 656,
   "calc": 15,
   "short": 0
  },
- "withAudio": 641,
+ "withAudio": 671,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "전기이론",
    "round": "필기",
-   "total": 180,
+   "total": 192,
    "counts": {
-    "ox": 177,
+    "ox": 189,
     "calc": 3,
     "short": 0
    },
-   "withAudio": 180,
+   "withAudio": 192,
    "audioCounts": {
-    "ox": 177,
+    "ox": 189,
     "calc": 3,
     "short": 0
    },
-   "oxWithAudio": 177,
+   "oxWithAudio": 189,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -300,39 +301,39 @@
     {
      "ui": 3,
      "name": "직류회로",
-     "total": 39,
+     "total": 45,
      "counts": {
-      "ox": 38,
+      "ox": 44,
       "calc": 1,
       "short": 0
      },
-     "withAudio": 39,
+     "withAudio": 45,
      "audioCounts": {
-      "ox": 38,
+      "ox": 44,
       "calc": 1,
       "short": 0
      },
-     "ox": 38,
-     "oxWithAudio": 38,
+     "ox": 44,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "교류회로",
-     "total": 41,
+     "total": 47,
      "counts": {
-      "ox": 39,
+      "ox": 45,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 41,
+     "withAudio": 47,
      "audioCounts": {
-      "ox": 39,
+      "ox": 45,
       "calc": 2,
       "short": 0
      },
-     "ox": 39,
-     "oxWithAudio": 39,
+     "ox": 45,
+     "oxWithAudio": 45,
      "hiddenShort": 0
     },
     {
@@ -361,19 +362,19 @@
    "si": 1,
    "name": "전기기기",
    "round": "필기",
-   "total": 190,
+   "total": 199,
    "counts": {
-    "ox": 187,
+    "ox": 196,
     "calc": 3,
     "short": 0
    },
-   "withAudio": 190,
+   "withAudio": 199,
    "audioCounts": {
-    "ox": 187,
+    "ox": 196,
     "calc": 3,
     "short": 0
    },
-   "oxWithAudio": 187,
+   "oxWithAudio": 196,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -381,20 +382,20 @@
     {
      "ui": 0,
      "name": "변압기",
-     "total": 44,
+     "total": 47,
      "counts": {
-      "ox": 43,
+      "ox": 46,
       "calc": 1,
       "short": 0
      },
-     "withAudio": 44,
+     "withAudio": 47,
      "audioCounts": {
-      "ox": 43,
+      "ox": 46,
       "calc": 1,
       "short": 0
      },
-     "ox": 43,
-     "oxWithAudio": 43,
+     "ox": 46,
+     "oxWithAudio": 46,
      "hiddenShort": 0
     },
     {
@@ -419,20 +420,20 @@
     {
      "ui": 2,
      "name": "유도전동기",
-     "total": 41,
+     "total": 44,
      "counts": {
-      "ox": 39,
+      "ox": 42,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 41,
+     "withAudio": 44,
      "audioCounts": {
-      "ox": 39,
+      "ox": 42,
       "calc": 2,
       "short": 0
      },
-     "ox": 39,
-     "oxWithAudio": 39,
+     "ox": 42,
+     "oxWithAudio": 42,
      "hiddenShort": 0
     },
     {
@@ -457,20 +458,20 @@
     {
      "ui": 4,
      "name": "정류기 및 제어기기",
-     "total": 28,
+     "total": 31,
      "counts": {
-      "ox": 28,
+      "ox": 31,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 28,
+     "withAudio": 31,
      "audioCounts": {
-      "ox": 28,
+      "ox": 31,
       "calc": 0,
       "short": 0
      },
-     "ox": 28,
-     "oxWithAudio": 28,
+     "ox": 31,
+     "oxWithAudio": 31,
      "hiddenShort": 0
     },
     {
@@ -499,19 +500,19 @@
    "si": 2,
    "name": "전기설비",
    "round": "필기",
-   "total": 271,
+   "total": 280,
    "counts": {
-    "ox": 262,
+    "ox": 271,
     "calc": 9,
     "short": 0
    },
-   "withAudio": 271,
+   "withAudio": 280,
    "audioCounts": {
-    "ox": 262,
+    "ox": 271,
     "calc": 9,
     "short": 0
    },
-   "oxWithAudio": 262,
+   "oxWithAudio": 271,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -557,39 +558,39 @@
     {
      "ui": 2,
      "name": "배선설비공사 및 전선허용전류 계산",
-     "total": 33,
+     "total": 36,
      "counts": {
-      "ox": 28,
+      "ox": 31,
       "calc": 5,
       "short": 0
      },
-     "withAudio": 33,
+     "withAudio": 36,
      "audioCounts": {
-      "ox": 28,
+      "ox": 31,
       "calc": 5,
       "short": 0
      },
-     "ox": 28,
-     "oxWithAudio": 28,
+     "ox": 31,
+     "oxWithAudio": 31,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "전선 및 기계기구의 보안공사",
-     "total": 69,
+     "total": 75,
      "counts": {
-      "ox": 68,
+      "ox": 74,
       "calc": 1,
       "short": 0
      },
-     "withAudio": 69,
+     "withAudio": 75,
      "audioCounts": {
-      "ox": 68,
+      "ox": 74,
       "calc": 1,
       "short": 0
      },
-     "ox": 68,
-     "oxWithAudio": 68,
+     "ox": 74,
+     "oxWithAudio": 74,
      "hiddenShort": 0
     },
     {

@@ -48,7 +48,7 @@
   "contentMix": {
    "past": 0,
    "selfVariant": 80,
-   "selfMade": 0,
+   "selfMade": 30,
    "other": 0
   }
  },
@@ -100,7 +100,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "elec_ind_eng_v7"
+   "elec_ind_eng_v7",
+   "elec_ind_master"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -219,13 +220,13 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 80,
+ "total": 110,
  "counts": {
-  "ox": 80,
+  "ox": 110,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 110,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -370,19 +371,19 @@
    "si": 1,
    "name": "2과목 전력공학",
    "round": "필기",
-   "total": 16,
+   "total": 22,
    "counts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 22,
    "audioCounts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 22,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -409,20 +410,20 @@
     {
      "ui": 1,
      "name": "송·배전방식·설비 운용",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
@@ -466,20 +467,20 @@
     {
      "ui": 4,
      "name": "옥내배선·배전반·개폐기",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     }
    ],
@@ -489,19 +490,19 @@
    "si": 2,
    "name": "3과목 전기기기",
    "round": "필기",
-   "total": 16,
+   "total": 22,
    "counts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 22,
    "audioCounts": {
-    "ox": 16,
+    "ox": 22,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 22,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -509,20 +510,20 @@
     {
      "ui": 0,
      "name": "유도전동기",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
@@ -566,20 +567,20 @@
     {
      "ui": 3,
      "name": "전력변환기·제어용 기기",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
@@ -727,19 +728,19 @@
    "si": 4,
    "name": "5과목 전기설비기술기준",
    "round": "필기",
-   "total": 16,
+   "total": 34,
    "counts": {
-    "ox": 16,
+    "ox": 34,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 34,
    "audioCounts": {
-    "ox": 16,
+    "ox": 34,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 34,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -766,20 +767,20 @@
     {
      "ui": 1,
      "name": "저압 전기설비",
-     "total": 4,
+     "total": 19,
      "counts": {
-      "ox": 4,
+      "ox": 19,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 19,
      "audioCounts": {
-      "ox": 4,
+      "ox": 19,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 19,
+     "oxWithAudio": 19,
      "hiddenShort": 0
     },
     {
@@ -823,20 +824,20 @@
     {
      "ui": 4,
      "name": "기술기준·KEC 총칙",
-     "total": 3,
+     "total": 6,
      "counts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 3,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     }
    ],
