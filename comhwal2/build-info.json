@@ -2,50 +2,50 @@
  "examId": "comhwal2",
  "order": 12,
  "name": "컴퓨터활용능력 2급",
- "builtAt": "2026-12-28T04:12:33+09:00",
- "buildHash": "727a8bcf",
- "cacheName": "owl-frame-comhwal2-727a8bcf",
- "total": 300,
+ "builtAt": "2026-12-28T13:11:56+09:00",
+ "buildHash": "609e3072",
+ "cacheName": "owl-frame-comhwal2-609e3072",
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "컴퓨터 일반",
    "round": "필기",
-   "total": 150,
-   "withAudio": 150,
+   "total": 50,
+   "withAudio": 50,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 3
   },
   {
    "si": 1,
    "name": "스프레드시트 일반",
    "round": "필기",
-   "total": 150,
-   "withAudio": 150,
+   "total": 50,
+   "withAudio": 50,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 10
   }
  ],
- "units": 8,
+ "units": 13,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/comhwal2/main/s0.json": "372e1bf6aa4f156254dc514451a82dfc3831b93a4ec08be76055d3c0cec7ee2f",
-  "exams/comhwal2/main/s1.json": "51c00965846445a8b1130543cebfe39373f892329c9aa389acfcf6a78c97abaa",
-  "audio_index": "5e79c59f65b581db5f192c563dccdb8ee158c7db3b1b9f41e3bbbfd286af9734",
-  "catalog": "c6787b7e0ac90d6373c84dd18abaf5d17182ac3933bebd43a8ecadde9f2a69f6"
+  "exams/comhwal2/main/s0.json": "d641c5477ed7935fac8d64613d163c7acd803e2291ba5f9844a26608d5790b0a",
+  "exams/comhwal2/main/s1.json": "7dd708cc7b03fbdad2791a31f86e1698a71af11f17a3c6529726532dcd0c0e89",
+  "audio_index": "fb45d2ab9c5a19de63d45904f7e713b486175461664e145e6a6b43594acf537e",
+  "catalog": "92ee71d206f1051eab9a986095768fb2b6f2b76784f6387a90c842c7d12272a4"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 2403989,
- "distMB": 2.29
+ "distBytes": 1946252,
+ "distMB": 1.86
 }

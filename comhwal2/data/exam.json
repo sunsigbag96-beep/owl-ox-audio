@@ -7,9 +7,9 @@
  "shortName": "컴활2급OX",
  "appTitle": "부엉이 컴퓨터활용능력 2급 기출 OX 문제집",
  "appName": "부엉이 컴퓨터활용능력 2급 기출 OX 문제집",
- "description": "필기 2과목(컴퓨터 일반·스프레드시트 일반)을 300문항 O/X로 익히는 컴퓨터활용능력 2급 문제집. Windows 10·Excel 2021 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "컴퓨터활용능력 2급 필기 2과목(컴퓨터 일반·스프레드시트 일반) v7.3 핵심정예 100문항을 O/X로 익히는 문제집. Windows 10·Excel 2021 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
  "brand": {
-  "sub": "필기 2과목 40문항 · 40분",
+  "sub": "필기 2과목 40문항 · 40분 · v7.3 핵심정예 100문항",
   "mascotVariant": {
    "id": "cyan-navy",
    "label": "딥 사이언 네이비 컴활 부엉이",
@@ -94,7 +94,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "comhwal2"
+   "comhwal2_v73"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,116 +182,97 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "대한상공회의소 자격평가사업단",
-  "sourceShort": "컴활 2급 필기 출제기준(대한상공회의소) 기반 자체 창작 변형 300문항",
-  "sourceNotice": "이 앱의 문항은 대한상공회의소 컴퓨터활용능력 2급 필기 출제기준(2024~2026)과 Windows 10·Excel 2021 환경을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 대한상공회의소 자격평가사업단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "컴활 2급 필기 출제기준(대한상공회의소) 기반 자체 창작 변형 v7.3 핵심정예 100문항",
+  "sourceNotice": "이 앱의 문항은 대한상공회의소 컴퓨터활용능력 2급 필기 출제기준(2024~2026)과 Windows 10·Excel 2021 환경을 기준으로 직접 작성한 자체 창작 변형 v7.3 핵심정예 100문항입니다. 기출문제의 복제가 아니며, 대한상공회의소 자격평가사업단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 300,
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "컴퓨터 일반",
    "round": "필기",
-   "total": 150,
+   "total": 50,
    "counts": {
-    "ox": 150,
+    "ox": 50,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 150,
+   "withAudio": 50,
    "audioCounts": {
-    "ox": 150,
+    "ox": 50,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 150,
+   "oxWithAudio": 50,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "운영체제 개요 및 파일 시스템",
-     "total": 38,
+     "name": "컴퓨터 시스템 활용",
+     "total": 27,
      "counts": {
-      "ox": 38,
+      "ox": 27,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 38,
+     "withAudio": 27,
      "audioCounts": {
-      "ox": 38,
+      "ox": 27,
       "calc": 0,
       "short": 0
      },
-     "ox": 38,
-     "oxWithAudio": 38,
+     "ox": 27,
+     "oxWithAudio": 27,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "중앙처리장치·기억장치·주변장치",
-     "total": 36,
+     "name": "컴퓨터 시스템 보호",
+     "total": 13,
      "counts": {
-      "ox": 36,
+      "ox": 13,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 36,
+     "withAudio": 13,
      "audioCounts": {
-      "ox": 36,
+      "ox": 13,
       "calc": 0,
       "short": 0
      },
-     "ox": 36,
-     "oxWithAudio": 36,
+     "ox": 13,
+     "oxWithAudio": 13,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "언어·유형·진법·미디어 형식",
-     "total": 38,
+     "name": "인터넷 자료 활용",
+     "total": 10,
      "counts": {
-      "ox": 38,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 38,
+     "withAudio": 10,
      "audioCounts": {
-      "ox": 38,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "ox": 38,
-     "oxWithAudio": 38,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "통신 장비·프로토콜·보안 위협",
-     "total": 38,
-     "counts": {
-      "ox": 38,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 38,
-     "audioCounts": {
-      "ox": 38,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 38,
-     "oxWithAudio": 38,
+     "ox": 10,
+     "oxWithAudio": 10,
      "hiddenShort": 0
     }
    ],
@@ -301,97 +282,211 @@
    "si": 1,
    "name": "스프레드시트 일반",
    "round": "필기",
-   "total": 150,
+   "total": 50,
    "counts": {
-    "ox": 150,
+    "ox": 50,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 150,
+   "withAudio": 50,
    "audioCounts": {
-    "ox": 150,
+    "ox": 50,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 150,
+   "oxWithAudio": 50,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "통합문서·데이터 입력·셀 참조",
-     "total": 39,
+     "name": "데이터 관리",
+     "total": 5,
      "counts": {
-      "ox": 39,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 39,
+     "withAudio": 5,
      "audioCounts": {
-      "ox": 39,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "ox": 39,
-     "oxWithAudio": 39,
+     "ox": 5,
+     "oxWithAudio": 5,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "분류별 필수 함수 및 오류값",
-     "total": 48,
+     "name": "데이터 계산(통계·논리 함수)",
+     "total": 6,
      "counts": {
-      "ox": 48,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 48,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 48,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 48,
-     "oxWithAudio": 48,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "정렬·필터·부분합·피벗·가상분석",
-     "total": 35,
+     "name": "데이터 계산(찾기·참조 함수)",
+     "total": 6,
      "counts": {
-      "ox": 35,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 35,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 35,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 35,
-     "oxWithAudio": 35,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "시각화·출력·자동화 기초",
-     "total": 28,
+     "name": "차트·출력·매크로",
+     "total": 4,
      "counts": {
-      "ox": 28,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 28,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 28,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 28,
-     "oxWithAudio": 28,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "데이터 계산(참조·오류)",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "데이터 입력과 편집",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "데이터 분석(가상분석)",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "응용 프로그램 준비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "셀 서식과 표시 형식",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "데이터 계산(문자·날짜·수학)",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     }
    ],
