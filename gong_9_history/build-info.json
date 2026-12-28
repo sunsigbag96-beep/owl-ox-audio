@@ -1,0 +1,40 @@
+{
+ "examId": "gong_9_history",
+ "order": 37,
+ "name": "9급 한국사",
+ "builtAt": "2026-12-28T17:30:34+09:00",
+ "buildHash": "48ad4633",
+ "cacheName": "owl-frame-gong_9_history-48ad4633",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "9급 공무원 한국사",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  }
+ ],
+ "units": 6,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/gong_9_history/main/s0.json": "f6f80ed30a3684b7f6b26e42b729e434e95d01d9d969e94e9360d3c0ee84bcd0",
+  "audio_index": "89e2077edd76c2caba4c591b0a8cafc34035aaa3f6fa6e873bfb4b54e55b997c",
+  "catalog": "7775c5e71bbc0046286ac99e983761235a1cb26530e812b03855e368b15551d0"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1904049,
+ "distMB": 1.82
+}

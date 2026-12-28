@@ -2,39 +2,105 @@
  "examId": "hangeom_adv",
  "order": 15,
  "name": "한국사능력검정(심화)",
- "builtAt": "2026-12-28T04:03:06+09:00",
- "buildHash": "a4587862",
- "cacheName": "owl-frame-hangeom_adv-a4587862",
- "total": 300,
+ "builtAt": "2026-12-28T17:30:37+09:00",
+ "buildHash": "3ebd07e0",
+ "cacheName": "owl-frame-hangeom_adv-3ebd07e0",
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "한국사(심화)",
+   "name": "일제강점기",
    "round": "심화",
-   "total": 300,
-   "withAudio": 300,
+   "total": 16,
+   "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 20
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "근대",
+   "round": "심화",
+   "total": 16,
+   "withAudio": 16,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 2,
+   "name": "고려",
+   "round": "심화",
+   "total": 17,
+   "withAudio": 17,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "선사·고대",
+   "round": "심화",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 4,
+   "name": "조선",
+   "round": "심화",
+   "total": 21,
+   "withAudio": 21,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 5,
+   "name": "현대",
+   "round": "심화",
+   "total": 8,
+   "withAudio": 8,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 6,
+   "name": "주제사·통합",
+   "round": "심화",
+   "total": 2,
+   "withAudio": 2,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
   }
  ],
- "units": 20,
+ "units": 29,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/hangeom_adv/main/s0.json": "4c49691ec64a64d2ec4154bef82d681c3f172f3f62c0292ff6c983bc14ec7193",
-  "audio_index": "2a615ba19077401c6ad788692081ee1c69829a9e030c192c632bf16b657fef3d",
-  "catalog": "820abccbb0857b8215f8b75b9557ca84604074098b3244f239abf93bebbcc35a"
+  "exams/hangeom_adv/main/s0.json": "5ec157704b1270de5b90fb78f168159d780496852d6acfbc5b8954efb10b116e",
+  "exams/hangeom_adv/main/s1.json": "cabc197f680a93cf3264891cd575b2d450d38bcc049a556e08c6e38696924c64",
+  "exams/hangeom_adv/main/s2.json": "076ed59feb28b749cbab32fb647183c08bd365cb40ee588d40e4f423d1dc9c35",
+  "exams/hangeom_adv/main/s3.json": "010fe3cbd94477feda30f0f87259b314062e12f6b43ad72d26cc081c6982b46e",
+  "exams/hangeom_adv/main/s4.json": "904309819c29f47e43e74ed759bf0f44e9fcdcc43153252a2bb83439814edd83",
+  "exams/hangeom_adv/main/s5.json": "6b3414916cfb0ee13c96b4cdd859ac78ffa359300610bc3cfca165648a257b91",
+  "exams/hangeom_adv/main/s6.json": "1a3b604f70d770ce2939733bdaa85db2a62e6b613a67773b411beb614f1a679b",
+  "audio_index": "043cde1329cf3a818005b0204bdbe77bb36322fd8ebae558f4349b8bc59c3942",
+  "catalog": "463df8a6bf28cca48b36a5a7869bdaaface4ac1fb17817b293f58a6e09f7f38c"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 2320567,
- "distMB": 2.21
+ "files": 22,
+ "distBytes": 1958080,
+ "distMB": 1.87
 }

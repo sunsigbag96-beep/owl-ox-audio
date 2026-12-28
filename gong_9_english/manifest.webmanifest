@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 9급 영어 기출 OX 문제집",
+  "short_name": "9급영어OX",
+  "description": "9급 영어(어휘·문맥 추론·업무 어휘·어법·독해(일반·실용 지문)·생활·업무 영어(대화·상황)·작문·표현) v7.2 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 국가직 9급 공채 영어 핵심 쟁점 80문항만 담은 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111F0A",
+  "theme_color": "#355E21",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

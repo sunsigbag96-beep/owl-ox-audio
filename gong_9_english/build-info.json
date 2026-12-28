@@ -1,0 +1,40 @@
+{
+ "examId": "gong_9_english",
+ "order": 36,
+ "name": "9급 영어",
+ "builtAt": "2026-12-28T17:30:34+09:00",
+ "buildHash": "917637e3",
+ "cacheName": "owl-frame-gong_9_english-917637e3",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "9급 영어",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 5,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/gong_9_english/main/s0.json": "3660f4b445b47b3260bb80c2d2329855b1861fd5c65c331286de8dfb8f04e745",
+  "audio_index": "245fe63f1971f7a93927ecb8fe5f05b397712cee87193d0ddbaff977299ae996",
+  "catalog": "9e5cc27e1452b495911b986ac67af5ebe15271c186e0bd84f8737860736ef3ec"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1883051,
+ "distMB": 1.8
+}
