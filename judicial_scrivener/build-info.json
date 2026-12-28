@@ -2,9 +2,9 @@
  "examId": "judicial_scrivener",
  "order": 26,
  "name": "법무사 1차 핵심",
- "builtAt": "2026-12-28T09:37:44+09:00",
- "buildHash": "be554058",
- "cacheName": "owl-frame-judicial_scrivener-be554058",
+ "builtAt": "2026-12-28T14:49:23+09:00",
+ "buildHash": "d946b08f",
+ "cacheName": "owl-frame-judicial_scrivener-d946b08f",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -16,25 +16,58 @@
  "subjects": [
   {
    "si": 0,
-   "name": "민법·민사집행법 핵심",
+   "name": "제1과목 헌법·상법",
    "round": "1차",
-   "total": 80,
-   "withAudio": 80,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 20
+   "units": 5
+  },
+  {
+   "si": 1,
+   "name": "제2과목 민법·가족관계등록법",
+   "round": "1차",
+   "total": 22,
+   "withAudio": 22,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 2,
+   "name": "제3과목 민사집행법·상업등기법 및 비송사건절차법",
+   "round": "1차",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "제4과목 부동산등기법·공탁법",
+   "round": "1차",
+   "total": 18,
+   "withAudio": 18,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
   }
  ],
- "units": 20,
+ "units": 19,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/judicial_scrivener/main/s0.json": "483c7b22e5cf0c544489731a86f485231d919359cce6ce7421bb788087d91cf2",
-  "audio_index": "932bbffbdfa1f24b14c781093a0ec91f5cdd677c73265000b6808e513ee94691",
-  "catalog": "bd025dec389c0273aad0dc5eb7651b7967ccffa3e9e95b75a0b30cffd06d1f3b"
+  "exams/judicial_scrivener/main/s0.json": "12a9fab3835439262cdcd728d38339a07d9ebac86555699c705550870f9320b0",
+  "exams/judicial_scrivener/main/s1.json": "8e9eb2b4c081106bdb5fd9e1a3e53e776ecd4bc037d316e939f2d2654ab0084c",
+  "exams/judicial_scrivener/main/s2.json": "671be55f9075bd945e9a3c7f83b479e6c5e330be7dafef13b8194c38f0b055f2",
+  "exams/judicial_scrivener/main/s3.json": "e8762a3be50c671be80346894d39dbd4eef27c3eb2330660531dfd01d026e828",
+  "audio_index": "322521beb5ae3b2553d13c80d987ba7fcc8eaff486c5842e799f3be2ed2f492e",
+  "catalog": "30450da6f565ba7de6e5dd4a8eff79f5392ada2627f47623711439913a9e8927"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1927787,
- "distMB": 1.84
+ "files": 19,
+ "distBytes": 1908993,
+ "distMB": 1.82
 }
