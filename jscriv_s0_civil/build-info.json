@@ -2,9 +2,9 @@
  "examId": "jscriv_s0_civil",
  "order": 26,
  "name": "법무사 1차 민법 심화",
- "builtAt": "2026-12-29T06:56:49+09:00",
- "buildHash": "22855440",
- "cacheName": "owl-frame-jscriv_s0_civil-22855440",
+ "builtAt": "2026-12-29T07:58:23+09:00",
+ "buildHash": "149efa37",
+ "cacheName": "owl-frame-jscriv_s0_civil-149efa37",
  "total": 1110,
  "counts": {
   "ox": 1110,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 4810344,
+ "distBytes": 4811842,
  "distMB": 4.59
 }

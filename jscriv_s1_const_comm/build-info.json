@@ -2,9 +2,9 @@
  "examId": "jscriv_s1_const_comm",
  "order": 26,
  "name": "법무사 1차 헌법·상법 심화",
- "builtAt": "2026-12-29T06:56:49+09:00",
- "buildHash": "cc4f5d4d",
- "cacheName": "owl-frame-jscriv_s1_const_comm-cc4f5d4d",
+ "builtAt": "2026-12-29T07:58:23+09:00",
+ "buildHash": "9978fe97",
+ "cacheName": "owl-frame-jscriv_s1_const_comm-9978fe97",
  "total": 1385,
  "counts": {
   "ox": 1385,
@@ -60,6 +60,6 @@
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 5550060,
+ "distBytes": 5551558,
  "distMB": 5.29
 }

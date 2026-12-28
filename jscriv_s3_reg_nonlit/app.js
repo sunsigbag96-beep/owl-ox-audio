@@ -5201,6 +5201,14 @@
     var fr = String(it.freq || ''), x = null, m;
     if ((m = fr.match(/^기출\s*(\d+)\s*회\s*확정\((.*)\)\s*$/))) {
       x = { n: Number(m[1]), years: (m[2].match(/(?:19|20)\d{2}/g) || []), kind: '확정' };
+    } else if ((m = fr.match(/^기출\s*(\d+)\s*회\s*\((.*)\)\s*$/))) {
+      // 2026-12-29 신규 기출 OX 무손실 데이터 형식(개념방 기준 출제 회차·연도)
+      //   "기출 5회(제59회·제60회·제61회·제62회·제63회, 2022·2023·2024·2025·2026)"  (Q-Net·법무사·사복1급)
+      //   "기출 6회(2020·2022·2023·2024·2025·2026)"                                  (9급·사복직)
+      var inner = m[2] || '';
+      var ys = inner.match(/(?:19|20)\d{2}/g) || [];
+      var rds = (inner.match(/제\s*\d+\s*회/g) || []).map(function (s) { return s.replace(/\s+/g, ''); });
+      x = { n: Number(m[1]), years: ys, rounds: rds, kind: ys.length ? '기출' : '회차' };
     } else if ((m = fr.match(/^추정:\s*기출\s*(\d+)\s*회/))) {
       x = { n: Number(m[1]), years: [], kind: '추정' };
     } else if ((m = fr.match(/^((?:19|20)\d{2})\s*[~\-]\s*((?:19|20)\d{2})년.*?(\d+)\s*회/))) {
@@ -5217,10 +5225,24 @@
     var ys = x.years || [];
     var ytxt = '';
     if (ys.length === 1) ytxt = ys[0];
-    else if (ys.length === 2 && x.kind === '분석') ytxt = ys[0] + '~' + ys[1];
+    else if (ys.length === 2 && (x.kind === '분석' || x.kind === '기출' || x.kind === '회차')) ytxt = ys[0] + '~' + ys[1];
+    else if ((x.kind === '기출' || x.kind === '회차') && ys.length > 2) ytxt = ys[0] + '~' + ys[ys.length - 1];
     else if (ys.length) ytxt = ys.join(', ');
     if (x.kind === '연도') return ytxt + ' 출제';
     return '기출 ' + x.n + '회' + (ytxt ? ' · ' + ytxt : '');
+  }
+  function examChipTitle(it) {
+    var x = examMetaOf(it);
+    if (!x) return '출제 횟수 · 출제년도';
+    if (x.kind === '추정') return '기출 ' + x.n + '회 추정';
+    if (x.kind === '연도') return (x.years && x.years[0]) ? (x.years[0] + ' 출제') : '출제년도';
+    if (x.kind === '기출' || x.kind === '회차') {
+      var parts = ['개념방 기출 ' + x.n + '회'];
+      if (x.rounds && x.rounds.length) parts.push(x.rounds.join('·'));
+      if (x.years && x.years.length) parts.push(x.years.join('·'));
+      return parts.join(' · ');
+    }
+    return '출제 횟수 · 출제년도';
   }
   function questionMetaChips(it) {
     // 문제 유형 배지 — 계산·단답형은 '단답형'으로 통일하고 문제 카드 표시만 '계산형 단답 / 주관식 단답 / O/X' 로 또렷하게
@@ -5229,7 +5251,7 @@
     var h = '<span class="qtype qt-' + qt + '" data-qt="' + qt + '">' + qtTxt + '</span>';
     if (it.stars) h += '<span class="badge stars" data-chip="stars" title="중요도 별표">' + esc(it.stars) + '</span>';
     var exTxt = examChipText(it);
-    if (exTxt) h += '<span class="badge exam" data-chip="examfreq" title="출제 횟수 · 출제년도">📅 ' + esc(exTxt) + '</span>';
+    if (exTxt) h += '<span class="badge exam" data-chip="examfreq" title="' + esc(examChipTitle(it)) + '">📅 ' + esc(exTxt) + '</span>';
     if (it.sl) h += '<span class="badge ' + (it.sl === '기출' ? 'gold' : 'plain') + '">' + esc(it.sl === '기출' ? '핵심 기출' : it.sl) + '</span>';
     var lawTxt = lawLabel(it.law);
     if (lawTxt) h += '<span class="meta-plain">' + esc(lawTxt) + '</span>';
