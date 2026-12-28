@@ -3,13 +3,13 @@
  "examId": "jeongcheo_func",
  "order": 20,
  "name": "프로그래밍기능사",
- "nameLong": "프로그래밍기능사(구 정보처리기능사)(한국산업인력공단 큐넷)",
+ "nameLong": "프로그래밍기능사(한국산업인력공단 큐넷)",
  "shortName": "프로그래밍OX",
  "appTitle": "부엉이 프로그래밍기능사 기출 OX 문제집",
  "appName": "부엉이 프로그래밍기능사 기출 OX 문제집",
- "description": "프로그래밍기능사(구 정보처리기능사) 필기 4과목(프로그래밍 언어·응용SW기초기술·SQL 활용·정보시스템 기초기술) 300문항을 O/X로 익히는 문제집. 60문항·60분, 100점 만점 60점 이상(과락 없음), 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "프로그래밍기능사(구 정보처리기능사) 필기 4과목(프로그래밍 언어·응용SW기초기술·SQL 활용·정보시스템 기초기술) v7 핵심정예 (범위 100% · 쓰레기 0건) 68문항을 O/X로 익히는 문제집. 2026 개편 출제기준 범위 밖 32문항은 제외했습니다. 60문항·60분, 100점 만점 60점 이상(과락 없음), 3단 해설·오답노트·마스터 모드·아나운서 음성.",
  "brand": {
-  "sub": "필기 60문항 · 60분",
+  "sub": "필기 60문항 · 60분 · v7 핵심정예 (범위 100% · 쓰레기 0건) 68문항",
   "mascotVariant": {
    "id": "amethyst",
    "label": "딥 아메시스트 프로그래밍 부엉이",
@@ -43,7 +43,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "프로그래밍기능사(구 정보처리기능사) 출제기준(2026 개편) · 한국산업인력공단 큐넷 · 2026-12-28 확인",
+  "lawAsOf": "프로그래밍기능사 출제기준(2026 개편, 구 정보처리기능사) · 한국산업인력공단 큐넷 · 2026-12-28 확인",
   "builtAt": "2026-12-28",
   "allowShort": false
  },
@@ -95,7 +95,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "jeongcheo_func"
+   "jeongcheo_func_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,98 +182,155 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단(큐넷) · 프로그래밍기능사(구 정보처리기능사) 출제기준",
-  "sourceShort": "프로그래밍기능사(구 정보처리기능사) 출제기준(큐넷) 기반 자체 창작 변형 300문항",
-  "sourceNotice": "이 앱의 문항은 한국산업인력공단 프로그래밍기능사(구 정보처리기능사) 출제기준(2026년 개편)을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단(큐넷) · 프로그래밍기능사 출제기준",
+  "sourceShort": "프로그래밍기능사 출제기준(큐넷) 기반 자체 창작 변형 v7 핵심정예 (범위 100% · 쓰레기 0건) 68문항",
+  "sourceNotice": "이 앱의 문항은 한국산업인력공단 프로그래밍기능사 출제기준(2026년 개편, 구 정보처리기능사)을 기준으로 직접 작성한 자체 창작 변형 v7 핵심정예 (범위 100% · 쓰레기 0건) 68문항입니다. 2026 개편 출제범위 밖 32문항은 제외했습니다. 기출문제의 복제가 아니며, 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 300,
+ "total": 68,
  "counts": {
-  "ox": 300,
+  "ox": 68,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 68,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "프로그래밍 언어",
    "round": "필기",
-   "total": 90,
+   "total": 24,
    "counts": {
-    "ox": 90,
+    "ox": 24,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 90,
+   "withAudio": 24,
    "audioCounts": {
-    "ox": 90,
+    "ox": 24,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 90,
+   "oxWithAudio": 24,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "변수·자료형·연산자",
-     "total": 30,
+     "name": "구조적 프로그래밍 기초",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "조건문과 반복문",
-     "total": 30,
+     "name": "제어문과 반복문",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "배열·함수·포인터·객체지향",
-     "total": 30,
+     "name": "배열·함수·객체지향",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "화면구현 및 UI 테스트",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "고급 프로그래밍 기초",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "알고리즘과 자료구조 기초",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],
@@ -283,78 +340,97 @@
    "si": 1,
    "name": "응용SW기초기술",
    "round": "필기",
-   "total": 90,
+   "total": 16,
    "counts": {
-    "ox": 90,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 90,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 90,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 90,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "CPU·기억장치·진법 변환",
-     "total": 30,
+     "name": "운영체제 및 리눅스",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "운영체제와 프로세스 관리",
-     "total": 30,
+     "name": "개발환경 구축 및 운영 지원",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "네트워크와 정보보안",
-     "total": 30,
+     "name": "네트워크 기초",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "시스템 운영 기초",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],
@@ -364,59 +440,116 @@
    "si": 2,
    "name": "SQL 활용",
    "round": "필기",
-   "total": 60,
+   "total": 20,
    "counts": {
-    "ox": 60,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 60,
+   "withAudio": 20,
    "audioCounts": {
-    "ox": 60,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 60,
+   "oxWithAudio": 20,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "관계형 DB 모델과 키",
-     "total": 30,
+     "name": "데이터베이스 기초 모델",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "DDL·DML·DCL과 조회문",
-     "total": 30,
+     "name": "DDL·DML·DCL",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "SELECT 조회와 집계",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "조인과 서브쿼리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "SQL 객체 및 집합연산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],
@@ -426,59 +559,59 @@
    "si": 3,
    "name": "정보시스템 기초기술",
    "round": "필기",
-   "total": 60,
+   "total": 8,
    "counts": {
-    "ox": 60,
+    "ox": 8,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 60,
+   "withAudio": 8,
    "audioCounts": {
-    "ox": 60,
+    "ox": 8,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 60,
+   "oxWithAudio": 8,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "SW 생명주기와 요구분석",
-     "total": 30,
+     "name": "테스트 및 디버깅",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "테스트와 형상관리·패키지",
-     "total": 30,
+     "name": "배포·DevOps·형상관리",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],

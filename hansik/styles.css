@@ -3990,3 +3990,6 @@ body[data-exam="hansik"] .study-screen .resultbanner .rtitle { overflow-wrap: an
 body[data-exam="hansik"] .wc-source { margin: 10px auto 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.84); padding: 0 14px; word-break: keep-all; }
 body[data-exam="hansik"] #setSourceRow { margin-top: 10px; color: var(--muted); }
 body[data-exam="hansik"] .brand-name { word-break: keep-all; }
+
+/* 2026-12-28 — v7 핵심정예 부제(2줄)가 홈 상단 ⚙️ 버튼에 가리지 않도록 브랜드 오른쪽 여백 확장 */
+body[data-exam="hansik"] .hero-top > .brand { padding-right: 64px; }

@@ -2,39 +2,39 @@
  "examId": "hansik",
  "order": 17,
  "name": "한식조리기능사",
- "builtAt": "2026-12-28T04:25:21+09:00",
- "buildHash": "7f19925f",
- "cacheName": "owl-frame-hansik-7f19925f",
- "total": 300,
+ "builtAt": "2026-12-28T11:17:00+09:00",
+ "buildHash": "daab79f8",
+ "cacheName": "owl-frame-hansik-daab79f8",
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "한식 재료관리, 음식조리 및 위생관리",
    "round": "필기",
-   "total": 300,
-   "withAudio": 300,
+   "total": 100,
+   "withAudio": 100,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 27
   }
  ],
- "units": 6,
+ "units": 27,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/hansik/main/s0.json": "7f84d32a331ae2847d704bcea77300006ec8af601ab7af8f067ad5fbbc4499dd",
-  "audio_index": "c9bdd23d48f6df5fc09cbf15857709a7fdae85ed14b1a11891174c591f12742b",
-  "catalog": "367269f0a0f4fd2bc0ae1f915e95de4144394600a33fbaeb6f5f65d4132d5816"
+  "exams/hansik/main/s0.json": "09da585c6bef376e6312a6fef950493d06692c4c4280b3b7a161a33d3dcde760",
+  "audio_index": "edd3dbd49bc8749d02f5234ca4bad4f09779915b6a2d0add647cab5d085c4bbb",
+  "catalog": "bceac7684716d7b260f2c11082f35e7bc6e508095145e96f7995ae56549fa506"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 2345115,
- "distMB": 2.24
+ "distBytes": 1962478,
+ "distMB": 1.87
 }

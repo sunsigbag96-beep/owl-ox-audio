@@ -7,9 +7,9 @@
  "shortName": "한식조리OX",
  "appTitle": "부엉이 한식조리기능사 기출 OX 문제집",
  "appName": "부엉이 한식조리기능사 기출 OX 문제집",
- "description": "한식조리기능사 필기(한식 재료관리, 음식조리 및 위생관리) 300문항을 O/X로 익히는 문제집. 60문항·60분, 100점 만점 60점 이상(과락 없음), 위생·법규·조리법까지 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "한식조리기능사 필기(한식 재료관리, 음식조리 및 위생관리) v7 핵심정예 (범위 100% · 쓰레기 0건) 100문항을 O/X로 익히는 문제집. 60문항·60분, 100점 만점 60점 이상(과락 없음), 위생·법규·조리법까지 3단 해설·오답노트·마스터 모드·아나운서 음성.",
  "brand": {
-  "sub": "필기 60문항 · 60분",
+  "sub": "필기 60문항 · 60분 · v7 핵심정예 (범위 100% · 쓰레기 0건) 100문항",
   "mascotVariant": {
    "id": "ginger-amber",
    "label": "딥 진저 앰버 한식조리 부엉이",
@@ -94,7 +94,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "hansik"
+   "hansik_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,154 +182,553 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(큐넷) · 한식조리기능사 출제기준",
-  "sourceShort": "한식조리기능사 출제기준(큐넷) 기반 자체 창작 변형 300문항",
-  "sourceNotice": "이 앱의 문항은 한국산업인력공단 한식조리기능사 출제기준(2026.1.1~2028.12.31)과 식품위생법·식품등의 표시·광고에 관한 법률 등 현행 법령을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "한식조리기능사 출제기준(큐넷) 기반 자체 창작 변형 v7 핵심정예 (범위 100% · 쓰레기 0건) 100문항",
+  "sourceNotice": "이 앱의 문항은 한국산업인력공단 한식조리기능사 출제기준(2026.1.1~2028.12.31)과 식품위생법·식품등의 표시·광고에 관한 법률 등 현행 법령을 기준으로 직접 작성한 자체 창작 변형 v7 핵심정예 (범위 100% · 쓰레기 0건) 100문항입니다. 기출문제의 복제가 아니며, 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 300,
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "한식 재료관리, 음식조리 및 위생관리",
    "round": "필기",
-   "total": 300,
+   "total": 100,
    "counts": {
-    "ox": 300,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 300,
+   "withAudio": 100,
    "audioCounts": {
-    "ox": 300,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 300,
+   "oxWithAudio": 100,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "위생관리와 식중독 원인·예방",
-     "total": 60,
+     "name": "폐기물·지속가능 주방관리",
+     "total": 4,
      "counts": {
-      "ox": 60,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 60,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 60,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 60,
-     "oxWithAudio": 60,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "식품위생 관련 법규",
-     "total": 45,
+     "name": "조리원리(가열·단백질·유지)",
+     "total": 3,
      "counts": {
-      "ox": 45,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 45,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "감염병 예방과 위생해충 관리",
-     "total": 45,
+     "name": "한식 찌개 조리",
+     "total": 1,
      "counts": {
-      "ox": 45,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 1,
      "audioCounts": {
-      "ox": 45,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 1,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "기초 영양소와 식품 성분",
-     "total": 45,
+     "name": "기생충 및 식품첨가물",
+     "total": 4,
      "counts": {
-      "ox": 45,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 45,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "식재료 손질과 한식 조리법",
-     "total": 60,
+     "name": "음식 재료관리(영양·성분)",
+     "total": 6,
      "counts": {
-      "ox": 60,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 60,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 60,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 60,
-     "oxWithAudio": 60,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "구매·원가·안전관리",
-     "total": 45,
+     "name": "한식 식생활 문화와 상차림",
+     "total": 4,
      "counts": {
-      "ox": 45,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 45,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "음식 구매관리",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "한식 조리 품질 및 위생 평가",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "한식 기초 조리실무",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "한식 구이 조리",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "한식 김치 조리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "식품위생 및 환경위생",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "조리 기기·설비 위생관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "한식 죽 조리",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "한식 숙채 조리",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "원가·수익성 관리 기초",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "식품위생법령",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "음식 위생관리",
+     "total": 9,
+     "counts": {
+      "ox": 9,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 9,
+     "audioCounts": {
+      "ox": 9,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 9,
+     "oxWithAudio": 9,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "음식 안전관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "음식 재료관리(저장·감별)",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "한식 생채·회 조리",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "한식 조림·초 조리",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "한식 볶음 조리",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 23,
+     "name": "한식 전·적 조리",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 24,
+     "name": "조미료 및 향신료 활용",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 25,
+     "name": "한식 밥 조리",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 26,
+     "name": "한식 국·탕 조리",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
      "hiddenShort": 0
     }
    ],
