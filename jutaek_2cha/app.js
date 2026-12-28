@@ -529,7 +529,31 @@
     var html = ui.view === 'study' ? studyHtml() : (ui.view === 'home' ? homeHtml() : (ui.view === 'list' ? listHtml() : (ui.view === 'review' ? reviewHtml() : infoHtml())));
     app.innerHTML = html;
     window.scrollTo(0, y);
+    settleStudyScroll();
   }
+
+  /* ───────────── 상단 칩 줄 잘림 방지 (2026-12-29) ─────────────
+     고정(sticky) 헤더 .study-head 아래로 메타 칩 줄(.meta-row)이 반쯤 들어가 멈추는 상태를 막는다.
+     - 메타 줄이 헤더에 조금이라도 겹친 위치(0 < scrollY < 메타 줄 하단 문서좌표)에서 스크롤이 멈추면 맨 위(0)로 되돌려 칩 줄 전체를 보여 준다.
+     - 그보다 더 내려가면(opaque 헤더 밑으로 완전히 지나가면) 평소처럼 자유롭게 읽는다. */
+  function studyTopZone() {
+    var head = document.querySelector('.study-head');
+    var meta = document.querySelector('.meta-row');
+    if (!head || !meta) return 0;
+    var mr = meta.getBoundingClientRect();
+    return mr.bottom + window.scrollY + 6;
+  }
+  function settleStudyScroll() {
+    if (ui.view !== 'study') return;
+    var y = window.scrollY;
+    if (y > 0 && y < studyTopZone()) window.scrollTo(0, 0);
+  }
+  var _settleT = null;
+  window.addEventListener('scroll', function () {
+    if (ui.view !== 'study') return;
+    clearTimeout(_settleT);
+    _settleT = setTimeout(settleStudyScroll, 140);
+  }, { passive: true });
 
   /* ───────────── 동선 ───────────── */
   function openStudy(id, fromAll) {
@@ -623,8 +647,9 @@
     } else if (act === 'back') {
       goBack();
     } else if (act === 'tab') {
+      // 탭 전환은 새 탭의 맨 위(메타 칩·탭 제목)부터 보여 준다 — 이전 탭의 스크롤을 이어받으면 상단 칩 줄이 헤더에 잘린 채 시작된다.
       ui.tab = Number(t.getAttribute('data-t'));
-      renderKeepScroll();
+      render();
     } else if (act === 'toggleKey') {
       ui.hideKey = !ui.hideKey;
       ui.revealed = {};
@@ -655,9 +680,7 @@
     if (ui.view !== 'study') return;
     if (ev.key === 'ArrowLeft') move(-1);
     else if (ev.key === 'ArrowRight') move(1);
-    else if (ev.key === '1') { ui.tab = 1; renderKeepScroll(); }
-    else if (ev.key === '2') { ui.tab = 2; renderKeepScroll(); }
-    else if (ev.key === '3') { ui.tab = 3; renderKeepScroll(); }
+    else if (ev.key === '1' || ev.key === '2' || ev.key === '3') { ui.tab = Number(ev.key); render(); }
   });
 
   /* ───────────── 시작 ───────────── */

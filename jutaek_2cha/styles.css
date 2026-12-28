@@ -26,7 +26,7 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; }
-html { background: #071430; }
+html { background: #071430; scroll-padding-top: 78px; }
 body {
   min-height: 100dvh;
   color: var(--ink);
@@ -309,9 +309,12 @@ ul, ol { list-style: none; }
 .study-head {
   position: sticky; top: 0; z-index: 30;
   padding: 10px 14px 8px;
-  background: linear-gradient(180deg, rgba(8, 23, 53, .97) 72%, rgba(8, 23, 53, .78));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  /* 2026-12-29 상단 칩 줄 잘림 수정: 반투명 페이드(.78)를 없애고 불투명 배경 + 하단 경계선으로
+     스크롤 중 콘텐츠가 헤더 밑에서 반투명하게 겹쳐 보이지 않게 한다. */
+  background: linear-gradient(180deg, #0a1d44 0%, #0a1d44 88%, #0b2149 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 10px 22px -12px rgba(3, 10, 30, .95);
+  isolation: isolate;
 }
 .study-head .sh-row { display: flex; align-items: center; gap: 9px; }
 .iconbtn {
@@ -330,7 +333,8 @@ ul, ol { list-style: none; }
 .headbar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd75e, #F6C945); }
 
 .study-body { padding: 2px 14px 14px; }
-.meta-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; scroll-margin-top: 76px; }
+.meta-row .chip { scroll-margin-top: 76px; }
 .issue-label { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 .stepper {

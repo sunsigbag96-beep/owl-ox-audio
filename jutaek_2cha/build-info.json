@@ -1,8 +1,8 @@
 {
  "examId": "jutaek_2cha",
  "name": "주택관리사보 2차 주관식 기출카드",
- "builtAt": "2026-12-29T07:40:23+09:00",
- "buildHash": "08bed520",
+ "builtAt": "2026-12-29T08:09:16+09:00",
+ "buildHash": "d556ce85",
  "count": 224,
  "stars": {
   "1": 169,
@@ -45,5 +45,5 @@
   "sw.js"
  ],
  "fileCount": 13,
- "distBytes": 2342473
+ "distBytes": 2344158
 }
