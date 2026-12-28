@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 승강기기사 기출 OX 문제집",
+  "short_name": "승강기기사OX",
+  "description": "승강기기사 필기 4과목(승강기개론·승강기설계·일반기계공학·전기제어공학) v7.1 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 실제 필기 4과목 80문항과 문항 수는 같지만 출제기준 핵심 쟁점만 담은 v7.1 정예 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1C1706",
+  "theme_color": "#62531A",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

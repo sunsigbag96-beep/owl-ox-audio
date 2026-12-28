@@ -1,0 +1,73 @@
+{
+ "examId": "elevator_eng",
+ "order": 43,
+ "name": "승강기기사",
+ "builtAt": "2026-12-28T17:56:09+09:00",
+ "buildHash": "c79c6428",
+ "cacheName": "owl-frame-elevator_eng-c79c6428",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 승강기개론",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 1,
+   "name": "2과목 승강기설계",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 2,
+   "name": "3과목 일반기계공학",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "4과목 전기제어공학",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/elevator_eng/main/s0.json": "6210b1ad5fbec89a66ca3d07213ffb39315b8ba8d86f9737f68c731bb8a6955a",
+  "exams/elevator_eng/main/s1.json": "50acf73c5292d17bb68144206698f64336e9b3395ff03d9f7ee20af82aff30d5",
+  "exams/elevator_eng/main/s2.json": "095a554041f0c27259f5afe092d3ed8779a8ec1eef3fc80f188fd8beea142b9e",
+  "exams/elevator_eng/main/s3.json": "370751a66753145e43a02c0c5924b3a1a445dcf0fd9fe479bfc7ec46b1a91fb0",
+  "audio_index": "f1672933bff8db779154c09c7c468c9a0bdbf3d2f78754945428cddf27ac8dfe",
+  "catalog": "afcc3fb7c5aa4870a4a551ed52bfa63214c2e1ac169ae296eab22c9be1170975"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 1898899,
+ "distMB": 1.81
+}

@@ -1,0 +1,73 @@
+{
+ "examId": "energy_mgmt_eng",
+ "order": 44,
+ "name": "에너지관리기사",
+ "builtAt": "2026-12-28T17:56:09+09:00",
+ "buildHash": "c9ee2dda",
+ "cacheName": "owl-frame-energy_mgmt_eng-c9ee2dda",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 열 및 에너지관리 (2027)",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "2과목 연소설비 (2027)",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 2,
+   "name": "3과목 열설비 운영관리 (2027)",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 3,
+   "name": "4과목 열설비 안전 및 관계법규 (2027)",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 16,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/energy_mgmt_eng/main/s0.json": "ef41521b4e9aaf8bbb54247503ea1e39fd7dbc18fce2973a651f3bcf0088162a",
+  "exams/energy_mgmt_eng/main/s1.json": "e4a45de6e42e97befc40c1947c60c260b91706096f771114f06028e6cdc397f3",
+  "exams/energy_mgmt_eng/main/s2.json": "60cb5de3894e3dde842ed8228b110b1f29d8fb8ab76ff0b6880aa010f48537d3",
+  "exams/energy_mgmt_eng/main/s3.json": "9b771d2624c6b3f372e7d1287b2b9075a9759abacb26ddb62bbcb21117322353",
+  "audio_index": "e2b879fd49911fe33bc74a31412aa0899c29ef2ebd80ee4c423516ba1371328b",
+  "catalog": "1c0213cdab0af9f73053141ecd0546c77886d6b15be753026f14adeacbb2bc63"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 1917207,
+ "distMB": 1.83
+}
