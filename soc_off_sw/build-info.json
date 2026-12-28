@@ -2,12 +2,12 @@
  "examId": "soc_off_sw",
  "order": 45,
  "name": "사회복지직 사회복지학개론",
- "builtAt": "2026-12-28T20:35:28+09:00",
- "buildHash": "70fde5a1",
- "cacheName": "owl-frame-soc_off_sw-70fde5a1",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:48+09:00",
+ "buildHash": "8b5b5594",
+ "cacheName": "owl-frame-soc_off_sw-8b5b5594",
+ "total": 640,
  "counts": {
-  "ox": 80,
+  "ox": 640,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,138 @@
  "subjects": [
   {
    "si": 0,
-   "name": "사회복지직 사회복지학개론",
+   "name": "사회복지의 개념·가치·윤리",
    "round": "필기",
    "total": 80,
-   "withAudio": 80,
+   "withAudio": 4,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 1
+  },
+  {
+   "si": 1,
+   "name": "사회복지의 역사",
+   "round": "필기",
+   "total": 53,
+   "withAudio": 9,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 2,
+   "name": "복지국가와 사회복지정책 기초",
+   "round": "필기",
+   "total": 89,
+   "withAudio": 9,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 3,
+   "name": "사회보장기본법과 사회보험",
+   "round": "필기",
+   "total": 61,
+   "withAudio": 13,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 4,
+   "name": "공공부조와 사회서비스",
+   "round": "필기",
+   "total": 44,
+   "withAudio": 8,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 5,
+   "name": "분야별 사회복지와 관련 법령",
+   "round": "필기",
+   "total": 89,
+   "withAudio": 5,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 6,
+   "name": "인간행동과 사회환경",
+   "round": "필기",
+   "total": 28,
+   "withAudio": 8,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 7,
+   "name": "사회복지실천과 실천기술",
+   "round": "필기",
+   "total": 111,
+   "withAudio": 11,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 8,
+   "name": "지역사회복지와 사회복지행정",
+   "round": "필기",
+   "total": 45,
+   "withAudio": 5,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 9,
+   "name": "사회복지조사",
+   "round": "필기",
+   "total": 40,
+   "withAudio": 8,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
   }
  ],
- "units": 10,
+ "units": 12,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 640,
+  "fromSource": 640,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 20,
-   "medium": 40,
-   "hard": 20
+   "easy": 184,
+   "medium": 324,
+   "hard": 132
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/soc_off_sw.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/soc_off_sw/main/s0.json": "bfcefe63f97df3768280d7ec9ffc1f6937568296bd7e8d21ff7ff4e68340fadc",
-  "audio_index": "9811a4a8e3dab1d369ff97ada9e6b90615a48860b4507cd22866c24733c84f3b",
-  "catalog": "d1a1eeb14fad158bdc347a7462dc8feb7db946b182992df074b2bc9bf5fc617d"
+  "exams/soc_off_sw/main/s0.json": "42352de559d732263341c4ca8b26e630c32d0f67862233063e514dda3cd06e7f",
+  "exams/soc_off_sw/main/s1.json": "a9b4832d7e767fb79bc10040d87078dc462b42aabb69ba201c0cd2e21757bafa",
+  "exams/soc_off_sw/main/s2.json": "c379c7c22e6f529fd6c4fd82678d868c25cdbeecad3ff065e0e0017eda5ba09c",
+  "exams/soc_off_sw/main/s3.json": "17c11c010fcc775ff93ca894d3f5110e7a836573bd55d61f74123680a63afcdd",
+  "exams/soc_off_sw/main/s4.json": "eb9b53fd633e69a25bc16d54017f924f86527ced3cb243720f513131ad0d1231",
+  "exams/soc_off_sw/main/s5.json": "61a5c73257471317f629d27a0e8aad3435bb47d10353aa74aa7b03f1007651c0",
+  "exams/soc_off_sw/main/s6.json": "4d3842c30ccfb749b097a4518564458c311b881151425d9e0500ee5d5597c453",
+  "exams/soc_off_sw/main/s7.json": "f69955487aba29dd57afde6b9941e1de720726ec8245696a4313468d21bc4fb8",
+  "exams/soc_off_sw/main/s8.json": "4cce7672546a7a0d9383c024f82bc3615d2685057f333b081a8cf0c4b094a999",
+  "exams/soc_off_sw/main/s9.json": "dda163e9cf7bad9507b5214700c65091c8846ba6eacea6fed8e3749c10865fbe",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1913883,
- "distMB": 1.83
+ "files": 25,
+ "distBytes": 3301564,
+ "distMB": 3.15
 }

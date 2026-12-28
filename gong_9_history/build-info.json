@@ -2,12 +2,12 @@
  "examId": "gong_9_history",
  "order": 37,
  "name": "9급 한국사",
- "builtAt": "2026-12-28T20:35:23+09:00",
- "buildHash": "f14b58c2",
- "cacheName": "owl-frame-gong_9_history-f14b58c2",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:48+09:00",
+ "buildHash": "9e92be71",
+ "cacheName": "owl-frame-gong_9_history-9e92be71",
+ "total": 636,
  "counts": {
-  "ox": 80,
+  "ox": 636,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,105 @@
  "subjects": [
   {
    "si": 0,
-   "name": "9급 공무원 한국사",
+   "name": "선사·고대",
    "round": "필기",
-   "total": 80,
-   "withAudio": 80,
+   "total": 155,
+   "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "고려",
+   "round": "필기",
+   "total": 84,
+   "withAudio": 8,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 2,
+   "name": "조선",
+   "round": "필기",
+   "total": 148,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 3,
+   "name": "근대(개항기)",
+   "round": "필기",
+   "total": 75,
+   "withAudio": 7,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 4,
+   "name": "일제강점기",
+   "round": "필기",
+   "total": 103,
+   "withAudio": 11,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 5,
+   "name": "현대",
+   "round": "필기",
+   "total": 38,
+   "withAudio": 2,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 6,
+   "name": "역사 유산·지역사",
+   "round": "필기",
+   "total": 33,
+   "withAudio": 1,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
   }
  ],
- "units": 6,
+ "units": 15,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 636,
+  "fromSource": 636,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 0,
-   "medium": 63,
-   "hard": 17
+   "easy": 388,
+   "medium": 163,
+   "hard": 85
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gong_9_history.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_history/main/s0.json": "f6f80ed30a3684b7f6b26e42b729e434e95d01d9d969e94e9360d3c0ee84bcd0",
-  "audio_index": "89e2077edd76c2caba4c591b0a8cafc34035aaa3f6fa6e873bfb4b54e55b997c",
-  "catalog": "7775c5e71bbc0046286ac99e983761235a1cb26530e812b03855e368b15551d0"
+  "exams/gong_9_history/main/s0.json": "c995b3866303a89e6ce4ce04442cadbb70a2625312b6d21bc7b82d75e275a6e4",
+  "exams/gong_9_history/main/s1.json": "68aae43a93bf3da3944d147f3c3aa894af4788cf5d595985996ce422eabdd59d",
+  "exams/gong_9_history/main/s2.json": "73598ea88382c3f37e081fd576c0e7133eec99635f50dcefaa6f6c250023dad3",
+  "exams/gong_9_history/main/s3.json": "2c4c76d286b0c079e6aa8e420627b145597b5bed9bad78641c946de288c44ae0",
+  "exams/gong_9_history/main/s4.json": "c40b00aa90c7cc9be65ba3adca86176cc342dcdea30072f9483d90799babc7b1",
+  "exams/gong_9_history/main/s5.json": "c5a26e9f84db2df5483cf4d25ac380112727e576a2fbcafb1a19e51b5940e7c5",
+  "exams/gong_9_history/main/s6.json": "2791f2175d04efceb557e2354bd419f1fea184987bb26bbcb3a3c19b58553838",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1911514,
- "distMB": 1.82
+ "files": 22,
+ "distBytes": 3228317,
+ "distMB": 3.08
 }

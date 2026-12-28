@@ -2,12 +2,12 @@
  "examId": "jscriv_s0_civil",
  "order": 26,
  "name": "법무사 1차 민법 심화",
- "builtAt": "2026-12-28T20:35:26+09:00",
- "buildHash": "c1cc7f55",
- "cacheName": "owl-frame-jscriv_s0_civil-c1cc7f55",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:49+09:00",
+ "buildHash": "22855440",
+ "cacheName": "owl-frame-jscriv_s0_civil-22855440",
+ "total": 1110,
  "counts": {
-  "ox": 80,
+  "ox": 1110,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,39 @@
  "subjects": [
   {
    "si": 0,
-   "name": "민법 심화(총칙·물권·채권·친족상속)",
+   "name": "민법",
    "round": "1차",
-   "total": 80,
+   "total": 1110,
    "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 20
+   "units": 4
   }
  ],
- "units": 20,
+ "units": 4,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 1110,
+  "fromSource": 1110,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 7,
-   "medium": 66,
-   "hard": 7
+   "easy": 82,
+   "medium": 921,
+   "hard": 107
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s0_civil.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s0_civil/main/s0.json": "fbfdbe611ba0fbca207e65b88a7aff0f4cf930bc7cfec9c560db6c51d04e4a53",
-  "audio_index": "c82c5446aa494daf5dd82cebc3f05fc75e40a4bfa4eb78e4a67d30da2fe3c4ba",
-  "catalog": "5168818ac40bd81fad60d357fd605fac1b85c97eba4dc5d3639763297b019b89"
+  "exams/jscriv_s0_civil/main/s0.json": "6d2b58151f36e32518974996457189964e8bba5e36bfcc2e56f33748bab21c61",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1933728,
- "distMB": 1.84
+ "distBytes": 4810344,
+ "distMB": 4.59
 }

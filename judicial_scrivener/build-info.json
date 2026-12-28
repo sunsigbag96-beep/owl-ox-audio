@@ -2,12 +2,12 @@
  "examId": "judicial_scrivener",
  "order": 26,
  "name": "법무사 1차 핵심",
- "builtAt": "2026-12-28T22:21:19+09:00",
- "buildHash": "66b38dea",
- "cacheName": "owl-frame-judicial_scrivener-66b38dea",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:49+09:00",
+ "buildHash": "724c3f6e",
+ "cacheName": "owl-frame-judicial_scrivener-724c3f6e",
+ "total": 5340,
  "counts": {
-  "ox": 80,
+  "ox": 5340,
   "calc": 0,
   "short": 0
  },
@@ -16,72 +16,116 @@
  "subjects": [
   {
    "si": 0,
-   "name": "제1과목 헌법·상법",
+   "name": "헌법",
    "round": "1차",
-   "total": 20,
-   "withAudio": 20,
+   "total": 537,
+   "withAudio": 7,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 4
   },
   {
    "si": 1,
-   "name": "제2과목 민법·가족관계등록법",
+   "name": "상법",
    "round": "1차",
-   "total": 22,
-   "withAudio": 22,
+   "total": 788,
+   "withAudio": 13,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 3
   },
   {
    "si": 2,
-   "name": "제3과목 민사집행법·상업등기법 및 비송사건절차법",
+   "name": "민법",
    "round": "1차",
-   "total": 20,
-   "withAudio": 20,
+   "total": 1048,
+   "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 4
   },
   {
    "si": 3,
-   "name": "제4과목 부동산등기법·공탁법",
+   "name": "가족관계의 등록 등에 관한 법률",
    "round": "1차",
-   "total": 18,
-   "withAudio": 18,
+   "total": 314,
+   "withAudio": 4,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 4,
+   "name": "민사집행법",
+   "round": "1차",
+   "total": 918,
+   "withAudio": 13,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 5,
+   "name": "상업등기법 및 비송사건절차법",
+   "round": "1차",
+   "total": 412,
+   "withAudio": 7,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 6,
+   "name": "부동산등기법",
+   "round": "1차",
+   "total": 785,
+   "withAudio": 10,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 7,
+   "name": "공탁법",
+   "round": "1차",
+   "total": 538,
+   "withAudio": 8,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
   }
  ],
- "units": 19,
+ "units": 30,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 5340,
+  "fromSource": 5340,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 18,
-   "medium": 36,
-   "hard": 26
+   "easy": 538,
+   "medium": 4491,
+   "hard": 311
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/judicial_scrivener.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/judicial_scrivener/main/s0.json": "12a9fab3835439262cdcd728d38339a07d9ebac86555699c705550870f9320b0",
-  "exams/judicial_scrivener/main/s1.json": "8e9eb2b4c081106bdb5fd9e1a3e53e776ecd4bc037d316e939f2d2654ab0084c",
-  "exams/judicial_scrivener/main/s2.json": "671be55f9075bd945e9a3c7f83b479e6c5e330be7dafef13b8194c38f0b055f2",
-  "exams/judicial_scrivener/main/s3.json": "5d26dec6d7bcd42f4e85369bd1b36b7cc8f9197b8e77c243dae76ea5bd89437c",
-  "audio_index": "322521beb5ae3b2553d13c80d987ba7fcc8eaff486c5842e799f3be2ed2f492e",
-  "catalog": "30450da6f565ba7de6e5dd4a8eff79f5392ada2627f47623711439913a9e8927"
+  "exams/judicial_scrivener/main/s0.json": "a4f5a3ff2e5aeb856bccbe5f036a24a0c19573fee3fbdd82cb0be8e88a8c832a",
+  "exams/judicial_scrivener/main/s1.json": "600948e6f04ad58aed406f30cf462694d706bf235fd520dd956d38fe74743f7a",
+  "exams/judicial_scrivener/main/s2.json": "dbcef7777b27abc444dfae14ae9b1b05cda5b2cda689e3a24aa236e38caeffed",
+  "exams/judicial_scrivener/main/s3.json": "eb0f7b38ea06ee643ed23f911ee3a7fda23993f7eb9fa3e18b89d33f599b0c48",
+  "exams/judicial_scrivener/main/s4.json": "9dd9bb6219e21bbbc1bec834d2eb9cfb60785fba695c65d96f0f4fa197093b62",
+  "exams/judicial_scrivener/main/s5.json": "c6037aec9c354cf0839459f42a03b1df3f9a129df9e5406ddca25110a05e210e",
+  "exams/judicial_scrivener/main/s6.json": "b9f139ed25d215190979345709b8823bcf87d2c3d2f577f0abdd4b5b6c6c371e",
+  "exams/judicial_scrivener/main/s7.json": "7ee9a9ff60c5f61d0e01eaa305222f19fcd0517a6fdc7d41a0e7e2d2152236ae",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 19,
- "distBytes": 1917028,
- "distMB": 1.83
+ "files": 23,
+ "distBytes": 16557012,
+ "distMB": 15.79
 }

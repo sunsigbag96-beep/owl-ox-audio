@@ -2,12 +2,12 @@
  "examId": "jscriv_s1_const_comm",
  "order": 26,
  "name": "법무사 1차 헌법·상법 심화",
- "builtAt": "2026-12-28T20:35:26+09:00",
- "buildHash": "df5be32b",
- "cacheName": "owl-frame-jscriv_s1_const_comm-df5be32b",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:49+09:00",
+ "buildHash": "cc4f5d4d",
+ "cacheName": "owl-frame-jscriv_s1_const_comm-cc4f5d4d",
+ "total": 1385,
  "counts": {
-  "ox": 80,
+  "ox": 1385,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,50 @@
  "subjects": [
   {
    "si": 0,
-   "name": "헌법·상법 심화",
+   "name": "헌법",
    "round": "1차",
-   "total": 80,
-   "withAudio": 80,
+   "total": 560,
+   "withAudio": 30,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 20
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "상법",
+   "round": "1차",
+   "total": 825,
+   "withAudio": 50,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
   }
  ],
- "units": 20,
+ "units": 7,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 1385,
+  "fromSource": 1385,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 5,
-   "medium": 75,
-   "hard": 0
+   "easy": 75,
+   "medium": 1265,
+   "hard": 45
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s1_const_comm.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s1_const_comm/main/s0.json": "5e753bf8b8a644d4bbc2aba95d47ca3d782f8ddbd68973330e1ff49f44bb41b2",
-  "audio_index": "7cdde1b764af704375cedc7fa04419118d48361cf87efdf86d37bfe31a66e5ed",
-  "catalog": "fde1932cb8c548ad0d95a0e3b33facff8888692e1ba6d9d9b9e28634aa13a60d"
+  "exams/jscriv_s1_const_comm/main/s0.json": "d8dc32ff15bc91d13ae230366df39b764fa44be447f316da2e0a4d1aa62e5099",
+  "exams/jscriv_s1_const_comm/main/s1.json": "8c3e96ed0db041fcfb4e7f1561207b5095a79b227f4ac2a4d080e95b7ca26b94",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1929377,
- "distMB": 1.84
+ "files": 17,
+ "distBytes": 5550060,
+ "distMB": 5.29
 }

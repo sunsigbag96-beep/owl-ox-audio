@@ -2,12 +2,12 @@
  "examId": "gong_9_english",
  "order": 36,
  "name": "9급 영어",
- "builtAt": "2026-12-28T22:21:20+09:00",
- "buildHash": "ce152884",
- "cacheName": "owl-frame-gong_9_english-ce152884",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:47+09:00",
+ "buildHash": "c417714e",
+ "cacheName": "owl-frame-gong_9_english-c417714e",
+ "total": 640,
  "counts": {
-  "ox": 80,
+  "ox": 640,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,72 @@
  "subjects": [
   {
    "si": 0,
-   "name": "9급 영어",
+   "name": "어휘",
    "round": "필기",
-   "total": 80,
-   "withAudio": 80,
+   "total": 158,
+   "withAudio": 14,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 1
+  },
+  {
+   "si": 1,
+   "name": "어법과 영작",
+   "round": "필기",
+   "total": 120,
+   "withAudio": 28,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 2,
+   "name": "독해",
+   "round": "필기",
+   "total": 287,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 3,
+   "name": "생활영어",
+   "round": "필기",
+   "total": 75,
+   "withAudio": 11,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
   }
  ],
- "units": 5,
+ "units": 7,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 640,
+  "fromSource": 640,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 3,
-   "medium": 69,
-   "hard": 8
+   "easy": 407,
+   "medium": 197,
+   "hard": 36
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gong_9_english.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_english/main/s0.json": "5ab9a8fb85afd37f25db354fdc090805ab585fffedfd475392e67eedd18e812a",
-  "audio_index": "245fe63f1971f7a93927ecb8fe5f05b397712cee87193d0ddbaff977299ae996",
-  "catalog": "9e5cc27e1452b495911b986ac67af5ebe15271c186e0bd84f8737860736ef3ec"
+  "exams/gong_9_english/main/s0.json": "df9bac9093d128f32acbfe2ed31bde289aedfa923cba4317b988ca6220bdbf32",
+  "exams/gong_9_english/main/s1.json": "7a025c7a81bd3eec82182328e5414023d56960beb7a228b67f01881a87e71056",
+  "exams/gong_9_english/main/s2.json": "c28909baf999e84cde557b030c5b77c7fbc3af8579c5d0b2e66a1549e8263a43",
+  "exams/gong_9_english/main/s3.json": "42fbe37b3d548e5f0b38ab6d56843a968ac8f34cf042713d0bef77e7b82cd257",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1895838,
- "distMB": 1.81
+ "files": 19,
+ "distBytes": 3133450,
+ "distMB": 2.99
 }

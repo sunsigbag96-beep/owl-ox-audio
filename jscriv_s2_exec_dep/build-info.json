@@ -2,12 +2,12 @@
  "examId": "jscriv_s2_exec_dep",
  "order": 26,
  "name": "법무사 1차 집행·공탁 심화",
- "builtAt": "2026-12-28T20:35:26+09:00",
- "buildHash": "e3c883ba",
- "cacheName": "owl-frame-jscriv_s2_exec_dep-e3c883ba",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:49+09:00",
+ "buildHash": "cd180c4c",
+ "cacheName": "owl-frame-jscriv_s2_exec_dep-cd180c4c",
+ "total": 1825,
  "counts": {
-  "ox": 80,
+  "ox": 1825,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,61 @@
  "subjects": [
   {
    "si": 0,
-   "name": "민사집행법·공탁법·가족관계등록법 심화",
+   "name": "가족관계의 등록 등에 관한 법률",
    "round": "1차",
-   "total": 80,
-   "withAudio": 80,
+   "total": 328,
+   "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 20
+   "units": 3
+  },
+  {
+   "si": 1,
+   "name": "민사집행법",
+   "round": "1차",
+   "total": 949,
+   "withAudio": 44,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 2,
+   "name": "공탁법",
+   "round": "1차",
+   "total": 548,
+   "withAudio": 18,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
   }
  ],
- "units": 20,
+ "units": 13,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 1825,
+  "fromSource": 1825,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 3,
-   "medium": 75,
-   "hard": 2
+   "easy": 178,
+   "medium": 1530,
+   "hard": 117
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s2_exec_dep.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s2_exec_dep/main/s0.json": "756f49e715711b426e43b2e20cb54356756a09e64bbddb4f7042e4a6e3f93bc3",
-  "audio_index": "559adcd890815ab1b521a5a926e4777bced142731a3a7c5afb055164944c4abf",
-  "catalog": "72bac1cc5117501deada2ef6049ddd28c782424065dabf2f89fe6a90816f9b3f"
+  "exams/jscriv_s2_exec_dep/main/s0.json": "ccf11051577af93d5da27870ddb06590c0eda5f04bed13a8f0f10557c620027b",
+  "exams/jscriv_s2_exec_dep/main/s1.json": "8ff4842b6eb6240b3b3b73755fcc60f1b5570b9a80eef985a8e7fe6cc936beb2",
+  "exams/jscriv_s2_exec_dep/main/s2.json": "4d852701e755ca6962fbbf637c262fc5f46ba9de4be90d0379991728a77011e1",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1933809,
- "distMB": 1.84
+ "files": 18,
+ "distBytes": 6828904,
+ "distMB": 6.51
 }

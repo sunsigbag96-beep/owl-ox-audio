@@ -2,12 +2,12 @@
  "examId": "jscriv_s3_reg_nonlit",
  "order": 26,
  "name": "법무사 1차 등기·비송 심화",
- "builtAt": "2026-12-28T20:35:26+09:00",
- "buildHash": "ad62b986",
- "cacheName": "owl-frame-jscriv_s3_reg_nonlit-ad62b986",
- "total": 80,
+ "builtAt": "2026-12-29T06:56:49+09:00",
+ "buildHash": "be24c5bf",
+ "cacheName": "owl-frame-jscriv_s3_reg_nonlit-be24c5bf",
+ "total": 1260,
  "counts": {
-  "ox": 80,
+  "ox": 1260,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,50 @@
  "subjects": [
   {
    "si": 0,
-   "name": "부동산등기법·상업등기법·비송사건절차법 심화",
+   "name": "상업등기법 및 비송사건절차법",
    "round": "1차",
-   "total": 80,
-   "withAudio": 80,
+   "total": 439,
+   "withAudio": 34,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 19
+   "units": 3
+  },
+  {
+   "si": 1,
+   "name": "부동산등기법",
+   "round": "1차",
+   "total": 821,
+   "withAudio": 46,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
   }
  ],
- "units": 19,
+ "units": 6,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 1260,
+  "fromSource": 1260,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 4,
-   "medium": 73,
-   "hard": 3
+   "easy": 204,
+   "medium": 1028,
+   "hard": 28
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s3_reg_nonlit.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s3_reg_nonlit/main/s0.json": "b0ea1a377a7fdd247a5dc0ed6e3d744fafa0e0a5a2d5b7e00e6d6a9f325f5266",
-  "audio_index": "f63f2235569bdeb9476dbfe0ec19827cc2d6fc3611e609cec1b42cb7c91d9873",
-  "catalog": "01e1799e96968e2a1f93c4bbf4cc273ceb24a298d6782c12f1ccf8b94ed654c3"
+  "exams/jscriv_s3_reg_nonlit/main/s0.json": "de3b8375d8d75e2356c7f289f81dc3ab49a768d2c4cceb4413c86b55530f6fb0",
+  "exams/jscriv_s3_reg_nonlit/main/s1.json": "ce9e75c15ff6b2a67a46447b7fbb20b9e819eb51884dd28c077930a2555876c0",
+  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1934971,
- "distMB": 1.85
+ "files": 17,
+ "distBytes": 5233998,
+ "distMB": 4.99
 }
