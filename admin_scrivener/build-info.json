@@ -2,9 +2,9 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2026-12-28T09:37:44+09:00",
- "buildHash": "c38a4b0f",
- "cacheName": "owl-frame-admin_scrivener-c38a4b0f",
+ "builtAt": "2026-12-28T14:58:46+09:00",
+ "buildHash": "6cbcdc17",
+ "cacheName": "owl-frame-admin_scrivener-6cbcdc17",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -16,25 +16,47 @@
  "subjects": [
   {
    "si": 0,
-   "name": "행정법·행정학 핵심",
+   "name": "민법(총칙)",
    "round": "1차",
-   "total": 80,
-   "withAudio": 80,
+   "total": 27,
+   "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 20
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "행정법",
+   "round": "1차",
+   "total": 27,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 2,
+   "name": "행정학개론(지방자치행정 포함)",
+   "round": "1차",
+   "total": 26,
+   "withAudio": 26,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
   }
  ],
- "units": 20,
+ "units": 16,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/admin_scrivener/main/s0.json": "6fd9b2dac92827cff289394a537b8cc8e359bcb9914cdfc801b28716cd97776f",
-  "audio_index": "eb83ecf0faf11353228afd2145005c2444df79281b84c4fed8e0a6c4126d9479",
-  "catalog": "2986363971ebe56afff13d78c1e491ea2c3026d843c33ef4071bc56db0015bc3"
+  "exams/admin_scrivener/main/s0.json": "d58d9d8fee2cb6e0df9208886feab2d8cb88a82a74518497147e91831ca833ea",
+  "exams/admin_scrivener/main/s1.json": "109a29e087a9470767d893ce1d21add9cbe44c968764decee2288435280f8394",
+  "exams/admin_scrivener/main/s2.json": "aa0d65995b026b05eabd9c193bae82682dd553a7466e6c26f8b1f106d0935b1b",
+  "audio_index": "7c1532809ba780ef6fbad048c2eaf038de0044a6a3a3793cf66fffca243f85cf",
+  "catalog": "866c350160226c1c4b7271072b9e4508e92c7c395d338a55509e2d9ca170b955"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1921064,
- "distMB": 1.83
+ "files": 18,
+ "distBytes": 1901828,
+ "distMB": 1.81
 }
