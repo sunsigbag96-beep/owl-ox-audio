@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 공인회계사 1차 기출 OX 문제집",
+  "short_name": "CPA 1차 OX",
+  "description": "공인회계사(CPA) 1차 5과목(경영학·경제원론·상법·세법개론·회계학) 핵심 40개념 정예 120문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40% 이상·전 과목 60% 이상(상대평가) 합격 구조, 3단 해설·오답노트·마스터 모드·아나운서 음성. 1차 핵심 쟁점 40개념만 담은 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0C1D",
+  "theme_color": "#2D2862",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

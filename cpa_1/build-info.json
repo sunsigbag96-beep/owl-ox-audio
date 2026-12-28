@@ -1,0 +1,98 @@
+{
+ "examId": "cpa_1",
+ "order": 56,
+ "name": "공인회계사(CPA) 1차",
+ "builtAt": "2026-12-28T23:20:02+09:00",
+ "buildHash": "a15b9201",
+ "cacheName": "owl-frame-cpa_1-a15b9201",
+ "total": 120,
+ "counts": {
+  "ox": 120,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 120,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "경영학",
+   "round": "1차",
+   "total": 24,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 1,
+   "name": "경제원론",
+   "round": "1차",
+   "total": 24,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 2,
+   "name": "상법",
+   "round": "1차",
+   "total": 24,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 3,
+   "name": "세법개론",
+   "round": "1차",
+   "total": 24,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 4,
+   "name": "회계학",
+   "round": "1차",
+   "total": 24,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  }
+ ],
+ "units": 40,
+ "dataEmpty": false,
+ "devNote": "",
+ "difficulty": {
+  "total": 120,
+  "fromSource": 120,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 40,
+   "medium": 40,
+   "hard": 40
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "exams/cpa_1/main/s0.json": "361fc028d36114a27f8e4f2fd9775af636fc193061e6776f1c7ea0065d550ca9",
+  "exams/cpa_1/main/s1.json": "e8893110e63ed79a5df82a63d61e150ce468fc4b84e99a92fe66cb63b76103fb",
+  "exams/cpa_1/main/s2.json": "52b2371f31288dd0767af52e9da19d51c98801e1bf89c373b710db38f1e11810",
+  "exams/cpa_1/main/s3.json": "2392cf6dd7da4157de67bda78b497b3246114ad0439ec62c694d7fc3f360bf51",
+  "exams/cpa_1/main/s4.json": "3e1b1a979b224500a6c6ccc8ab60f2ddc5025686acf4eab92c20b067fea2b2c8",
+  "audio_index": "035f035321e2d750480d4ef9915bee085db109f74c04c34c1fe42db76e96837c",
+  "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 1935931,
+ "distMB": 1.85
+}

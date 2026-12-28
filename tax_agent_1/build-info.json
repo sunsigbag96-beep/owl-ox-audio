@@ -1,0 +1,87 @@
+{
+ "examId": "tax_agent_1",
+ "order": 55,
+ "name": "세무사 1차",
+ "builtAt": "2026-12-28T23:20:02+09:00",
+ "buildHash": "bce91330",
+ "cacheName": "owl-frame-tax_agent_1-bce91330",
+ "total": 120,
+ "counts": {
+  "ox": 120,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 120,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재정학",
+   "round": "1차",
+   "total": 30,
+   "withAudio": 30,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  },
+  {
+   "si": 1,
+   "name": "세법학개론",
+   "round": "1차",
+   "total": 30,
+   "withAudio": 30,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  },
+  {
+   "si": 2,
+   "name": "회계학개론",
+   "round": "1차",
+   "total": 30,
+   "withAudio": 30,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  },
+  {
+   "si": 3,
+   "name": "상법",
+   "round": "1차",
+   "total": 30,
+   "withAudio": 30,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  }
+ ],
+ "units": 40,
+ "dataEmpty": false,
+ "devNote": "",
+ "difficulty": {
+  "total": 120,
+  "fromSource": 120,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 40,
+   "medium": 40,
+   "hard": 40
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "exams/tax_agent_1/main/s0.json": "516cc42cc922d784181fc2dc9a8a26a440c780f06fcd35e85da46d17f9533c96",
+  "exams/tax_agent_1/main/s1.json": "130926ae4b3fcdd8d5d7a846fd747c5f70225ad2ef5c56b1189e6169e1cc0b71",
+  "exams/tax_agent_1/main/s2.json": "0c9f0a0557c7c778572c2b26251f31c9c64d8197ad5b3948d46216630de1d50f",
+  "exams/tax_agent_1/main/s3.json": "7b594156bdfefb7a7d636b51f4ed25dc7f7ff3b03e97228c265f7bf3ecf8e809",
+  "audio_index": "035f035321e2d750480d4ef9915bee085db109f74c04c34c1fe42db76e96837c",
+  "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 1948542,
+ "distMB": 1.86
+}
