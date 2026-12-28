@@ -2,7 +2,7 @@
  "examId": "fire2",
  "order": 11,
  "name": "소방안전관리자 2급",
- "builtAt": "2026-12-28T20:35:22+09:00",
+ "builtAt": "2026-12-28T20:46:31+09:00",
  "buildHash": "4d4e0ba1",
  "cacheName": "owl-frame-fire2-4d4e0ba1",
  "total": 3422,
@@ -41,15 +41,15 @@
  "difficulty": {
   "total": 3422,
   "fromSource": 0,
-  "fromMap": 0,
-  "missing": 3422,
+  "fromMap": 3422,
+  "missing": 0,
   "distribution": {
-   "easy": 0,
-   "medium": 0,
-   "hard": 0
+   "easy": 1369,
+   "medium": 1643,
+   "hard": 410
   },
-  "mapFile": "",
-  "mapEntries": 0,
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/fire2.json",
+  "mapEntries": 3422,
   "mapUnused": 0
  },
  "sourceSnapshot": {
@@ -60,6 +60,6 @@
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 12416269,
- "distMB": 11.84
+ "distBytes": 12494839,
+ "distMB": 11.92
 }

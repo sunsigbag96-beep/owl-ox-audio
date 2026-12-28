@@ -2,7 +2,7 @@
  "examId": "yoyangbohosa",
  "order": 9,
  "name": "요양보호사",
- "builtAt": "2026-12-28T20:35:28+09:00",
+ "builtAt": "2026-12-28T20:46:30+09:00",
  "buildHash": "31f3cdcf",
  "cacheName": "owl-frame-yoyangbohosa-31f3cdcf",
  "total": 1038,
@@ -31,15 +31,15 @@
  "difficulty": {
   "total": 1038,
   "fromSource": 0,
-  "fromMap": 0,
-  "missing": 1038,
+  "fromMap": 1038,
+  "missing": 0,
   "distribution": {
-   "easy": 0,
-   "medium": 0,
-   "hard": 0
+   "easy": 467,
+   "medium": 471,
+   "hard": 100
   },
-  "mapFile": "",
-  "mapEntries": 0,
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/yoyangbohosa.json",
+  "mapEntries": 1038,
   "mapUnused": 0
  },
  "sourceSnapshot": {
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 3833586,
- "distMB": 3.66
+ "distBytes": 3857364,
+ "distMB": 3.68
 }

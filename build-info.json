@@ -2,7 +2,7 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-28T20:27:44+09:00",
+ "builtAt": "2026-12-28T20:46:27+09:00",
  "buildHash": "72dea231",
  "cacheName": "owl-frame-jutaek-72dea231",
  "total": 6923,
@@ -71,15 +71,15 @@
  "difficulty": {
   "total": 6923,
   "fromSource": 0,
-  "fromMap": 0,
-  "missing": 6923,
+  "fromMap": 6923,
+  "missing": 0,
   "distribution": {
-   "easy": 0,
-   "medium": 0,
-   "hard": 0
+   "easy": 2081,
+   "medium": 3449,
+   "hard": 1393
   },
-  "mapFile": "",
-  "mapEntries": 0,
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jutaek.json",
+  "mapEntries": 6923,
   "mapUnused": 0
  },
  "sourceSnapshot": {
@@ -93,6 +93,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 17827646,
- "distMB": 17.0
+ "distBytes": 17986850,
+ "distMB": 17.15
 }
