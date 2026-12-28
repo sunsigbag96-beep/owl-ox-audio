@@ -2,12 +2,12 @@
  "examId": "police_const_law",
  "order": 31,
  "name": "경찰공무원 헌법",
- "builtAt": "2026-12-28T20:35:27+09:00",
- "buildHash": "1ff687d2",
- "cacheName": "owl-frame-police_const_law-1ff687d2",
- "total": 80,
+ "builtAt": "2026-12-29T07:30:30+09:00",
+ "buildHash": "4522fd1b",
+ "cacheName": "owl-frame-police_const_law-4522fd1b",
+ "total": 880,
  "counts": {
-  "ox": 80,
+  "ox": 880,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,39 @@
  "subjects": [
   {
    "si": 0,
-   "name": "경찰공무원 헌법",
+   "name": "헌법",
    "round": "필기",
-   "total": 80,
+   "total": 880,
    "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 6
   }
  ],
- "units": 10,
+ "units": 6,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 880,
+  "fromSource": 880,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 30,
-   "medium": 30,
-   "hard": 20
+   "easy": 202,
+   "medium": 570,
+   "hard": 108
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/police_const_law.json",
+  "mapFile": "/workspace/work/policemil4-live-20261229/frame/config/difficulty/police_const_law.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/police_const_law/main/s0.json": "2d7eec22bcef964f9347e1eec95d61c379b975f2a2cc95379e7c5172af2a2465",
-  "audio_index": "24b0176f5d8018924f8a85e71534d4a5fe973c16ab891b36523b649c4e77d7f9",
-  "catalog": "bbb953096b98376f27210af3ce9dd0faf1756c2a5968314a68c5bd8f095269e8"
+  "exams/police_const_law/main/s0.json": "5ae3b11ee93576ef6acffc4cba8931eab174e819cb7a6a71b3f33fe242bb54ac",
+  "audio_index": "643dec3bd34ad555ec2c79b4e3e1ea2b2cfe79171ed5452f4eb7ef6eaac22d30",
+  "catalog": "bcf1e84057d5831742f752a9763de1cbab6f343d57007d140ad707cbb169ec1d"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1915344,
- "distMB": 1.83
+ "distBytes": 4152402,
+ "distMB": 3.96
 }

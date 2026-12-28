@@ -2,12 +2,12 @@
  "examId": "police_crim_law",
  "order": 32,
  "name": "경찰공무원 형사법",
- "builtAt": "2026-12-28T20:35:27+09:00",
- "buildHash": "af83a591",
- "cacheName": "owl-frame-police_crim_law-af83a591",
- "total": 80,
+ "builtAt": "2026-12-29T07:30:31+09:00",
+ "buildHash": "d70d8bbd",
+ "cacheName": "owl-frame-police_crim_law-d70d8bbd",
+ "total": 1680,
  "counts": {
-  "ox": 80,
+  "ox": 1680,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,39 @@
  "subjects": [
   {
    "si": 0,
-   "name": "경찰공무원 형사법",
+   "name": "형사법",
    "round": "필기",
-   "total": 80,
+   "total": 1680,
    "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 16
   }
  ],
- "units": 10,
+ "units": 16,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 1680,
+  "fromSource": 1680,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 30,
-   "medium": 30,
-   "hard": 20
+   "easy": 458,
+   "medium": 862,
+   "hard": 360
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/police_crim_law.json",
+  "mapFile": "/workspace/work/policemil4-live-20261229/frame/config/difficulty/police_crim_law.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/police_crim_law/main/s0.json": "1c98e49a4bc5f38dcbb748e5417e6bff93908befc9a895c7aee19d75c98db684",
-  "audio_index": "b67f3591671a59a2babd2d916aa0af406620a39821fa6d2d7551536857c9caf8",
-  "catalog": "b8750f96626da17ce8f4c28c3cd300985985f67504f5c21f50bacd4c8a2a664a"
+  "exams/police_crim_law/main/s0.json": "597eada945bad33cb03ac0cecb7e2523d883061bf0041acb21fa8b5c636c2c94",
+  "audio_index": "643dec3bd34ad555ec2c79b4e3e1ea2b2cfe79171ed5452f4eb7ef6eaac22d30",
+  "catalog": "bcf1e84057d5831742f752a9763de1cbab6f343d57007d140ad707cbb169ec1d"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1916663,
- "distMB": 1.83
+ "distBytes": 6248386,
+ "distMB": 5.96
 }

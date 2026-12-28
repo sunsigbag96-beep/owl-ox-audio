@@ -2,12 +2,12 @@
  "examId": "police_admin",
  "order": 49,
  "name": "경찰공무원 경찰학",
- "builtAt": "2026-12-28T20:35:27+09:00",
- "buildHash": "34c1570d",
- "cacheName": "owl-frame-police_admin-34c1570d",
- "total": 80,
+ "builtAt": "2026-12-29T07:30:31+09:00",
+ "buildHash": "af6baf2f",
+ "cacheName": "owl-frame-police_admin-af6baf2f",
+ "total": 1676,
  "counts": {
-  "ox": 80,
+  "ox": 1676,
   "calc": 0,
   "short": 0
  },
@@ -16,39 +16,39 @@
  "subjects": [
   {
    "si": 0,
-   "name": "경찰공무원 경찰학",
+   "name": "경찰학",
    "round": "필기",
-   "total": 80,
+   "total": 1676,
    "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 13
   }
  ],
- "units": 10,
+ "units": 13,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 1676,
+  "fromSource": 1676,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 30,
-   "medium": 30,
-   "hard": 20
+   "easy": 350,
+   "medium": 1110,
+   "hard": 216
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/police_admin.json",
+  "mapFile": "/workspace/work/policemil4-live-20261229/frame/config/difficulty/police_admin.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/police_admin/main/s0.json": "8c92a5ce24d4e88273109c16cbeeab36589aef5053b6cb42f2ff279121ceded9",
-  "audio_index": "929b026d026f5fc214af4fbfa5237c0425b199901e571a454a5c91816b4bb93f",
-  "catalog": "36da02e5c62d46ac2164767ef5f24a6d2cd0d643f85fef21d8f33c1b2a68f492"
+  "exams/police_admin/main/s0.json": "5b9af9401ec2e63a494d0237a846a7a8483290ff9956cbfbc6d58ca9613d83d8",
+  "audio_index": "643dec3bd34ad555ec2c79b4e3e1ea2b2cfe79171ed5452f4eb7ef6eaac22d30",
+  "catalog": "bcf1e84057d5831742f752a9763de1cbab6f343d57007d140ad707cbb169ec1d"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1908832,
- "distMB": 1.82
+ "distBytes": 6074098,
+ "distMB": 5.79
 }
