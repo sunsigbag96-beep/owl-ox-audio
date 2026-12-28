@@ -2,7 +2,7 @@
  "examId": "yoyangbohosa",
  "order": 9,
  "name": "요양보호사",
- "builtAt": "2026-12-28T10:47:01+09:00",
+ "builtAt": "2026-12-28T10:56:37+09:00",
  "buildHash": "da054660",
  "cacheName": "owl-frame-yoyangbohosa-da054660",
  "total": 1038,
@@ -29,12 +29,12 @@
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/yoyangbohosa/main/s0.json": "83d4eada16b9d4088e49d4bf0ce0f096e04d4c39235abe9461ecb18a15e209fc",
+  "exams/yoyangbohosa/main/s0.json": "c652f3a2a62395c9a95327aeeadfc841f9d58bffe90cc345e2e24619005a67e7",
   "audio_index": "18c903a0c4d613709d460b0e0658f1336c32403218a9ae0a0d9de52135b7e6b9",
   "catalog": "d1ad69b7d8f4fe593655419a5e63cc48fa15ceb72b147517b69c4c7328236a17"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 3827985,
+ "distBytes": 3827999,
  "distMB": 3.65
 }
