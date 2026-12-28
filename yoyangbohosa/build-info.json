@@ -2,12 +2,12 @@
  "examId": "yoyangbohosa",
  "order": 9,
  "name": "요양보호사",
- "builtAt": "2026-12-28T22:35:47+09:00",
- "buildHash": "bdda79ff",
- "cacheName": "owl-frame-yoyangbohosa-bdda79ff",
- "total": 1068,
+ "builtAt": "2026-12-29T08:34:40+09:00",
+ "buildHash": "16f93078",
+ "cacheName": "owl-frame-yoyangbohosa-16f93078",
+ "total": 1128,
  "counts": {
-  "ox": 1050,
+  "ox": 1110,
   "calc": 18,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "요양보호론",
    "round": "요양보호론",
-   "total": 1068,
+   "total": 1128,
    "withAudio": 1068,
    "allowShort": false,
    "hiddenShort": 0,
@@ -29,26 +29,26 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1068,
-  "fromSource": 30,
+  "total": 1128,
+  "fromSource": 90,
   "fromMap": 1038,
   "missing": 0,
   "distribution": {
-   "easy": 477,
-   "medium": 481,
-   "hard": 110
+   "easy": 497,
+   "medium": 501,
+   "hard": 130
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/yoyangbohosa.json",
   "mapEntries": 1038,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/yoyangbohosa/main/s0.json": "8c8ec6a75151cc8d874293aed9c96b31aeec9477f9cba8c200ac19982cdcd679",
+  "exams/yoyangbohosa/main/s0.json": "0bbbdfb4c31e63dfefc645323c083e5b8376551ba3ac2637cb46b8c35d40a8d4",
   "audio_index": "f0e2c3b2ccb5fd7471a83fdd2eaba7bf87b94df2c4c56d6eb14afcd4479e721a",
-  "catalog": "a9a3454dee3cded9b10c5ab20c987aef18f4830fe2fc6dbf726ec813656ee758"
+  "catalog": "c2b4ca21eed520dbb2e5e84e7b473514e4c431015a40057ea2d969dff49df6e3"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 3888405,
- "distMB": 3.71
+ "distBytes": 4058600,
+ "distMB": 3.87
 }
