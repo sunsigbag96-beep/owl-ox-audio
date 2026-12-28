@@ -2,61 +2,61 @@
  "examId": "comhwal1",
  "order": 22,
  "name": "컴퓨터활용능력 1급",
- "builtAt": "2026-12-28T05:28:11+09:00",
- "buildHash": "ebf3dc89",
- "cacheName": "owl-frame-comhwal1-ebf3dc89",
- "total": 300,
+ "builtAt": "2026-12-28T11:39:12+09:00",
+ "buildHash": "8196a91a",
+ "cacheName": "owl-frame-comhwal1-8196a91a",
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "컴퓨터 일반",
    "round": "필기",
-   "total": 90,
-   "withAudio": 90,
+   "total": 34,
+   "withAudio": 34,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 8
   },
   {
    "si": 1,
    "name": "스프레드시트 일반",
    "round": "필기",
-   "total": 105,
-   "withAudio": 105,
+   "total": 33,
+   "withAudio": 33,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 7
+   "units": 8
   },
   {
    "si": 2,
    "name": "데이터베이스 일반",
    "round": "필기",
-   "total": 105,
-   "withAudio": 105,
+   "total": 33,
+   "withAudio": 33,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 7
+   "units": 8
   }
  ],
- "units": 20,
+ "units": 24,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/comhwal1/main/s0.json": "920379004ccd9b4ddf60aed784d5a5d6b5fdf6d79911698d3b71e000431b7dc1",
-  "exams/comhwal1/main/s1.json": "f71dec6a37ecc7cd042a1a2faf6afb0addbfe5118508cedac7a47e9b7a089241",
-  "exams/comhwal1/main/s2.json": "ad74743d0f1e57f6562c9186023dfb32074ec884a3a6bad288f0288e34459b87",
-  "audio_index": "2fea6adac258948731fde739c01728bf3a4e5077e092b8cd51b72a6f54ee019d",
-  "catalog": "45f69ea0bd52706e31219911eb2f5e3766561deaa4c868f75acbfafba7c3efca"
+  "exams/comhwal1/main/s0.json": "237162832169f82858738901ce24a81a86f30f0e65ff5201e12a36b655426aa5",
+  "exams/comhwal1/main/s1.json": "1ede0373d694d57cf5a050d56fb5447eb7852fa1b224f319029ecb09ea8ce30a",
+  "exams/comhwal1/main/s2.json": "69e46f5e8c800ae6f21ba30ac28dcbdbfb3b57b3b653557350302eb85f117cf9",
+  "audio_index": "23d11cd16b4007589bdcd86e681ce7513c5537099a01496e02f47f8d93b25cce",
+  "catalog": "514c11e429e1c6d6f6319303b6b4f091c1ed287c4401751292556782a938a478"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2294184,
- "distMB": 2.19
+ "distBytes": 1945151,
+ "distMB": 1.86
 }
