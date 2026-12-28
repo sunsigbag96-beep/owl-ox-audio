@@ -2,7 +2,7 @@
  "examId": "gong_9_korean",
  "order": 35,
  "name": "9급 국어",
- "builtAt": "2026-12-28T20:35:23+09:00",
+ "builtAt": "2026-12-28T22:21:20+09:00",
  "buildHash": "691d70f3",
  "cacheName": "owl-frame-gong_9_korean-691d70f3",
  "total": 80,
@@ -34,8 +34,8 @@
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 0,
-   "medium": 70,
+   "easy": 5,
+   "medium": 65,
    "hard": 10
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gong_9_korean.json",
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_korean/main/s0.json": "23c41c145f799a7d2ec9bb9355171c37aea0825461c6f35ae6b5318e840a6498",
+  "exams/gong_9_korean/main/s0.json": "6591a4b72b617492e4bc6a0b39eba0afdcf54127ee40e896315dc258fbc99ff6",
   "audio_index": "1411b73a77655601b710ee8d5c0a8950986efb0de79744aecdd620588b834a44",
   "catalog": "150f8f91eeef84ba8d6241f7cb7a6d553be5c9ee9e0d6c393b915e4267e4e62e"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1903076,
- "distMB": 1.81
+ "distBytes": 1906325,
+ "distMB": 1.82
 }

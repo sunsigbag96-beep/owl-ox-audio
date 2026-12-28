@@ -2,7 +2,7 @@
  "examId": "gamjeong_core",
  "order": 24,
  "name": "감정평가사 1차",
- "builtAt": "2026-12-28T20:35:22+09:00",
+ "builtAt": "2026-12-28T22:21:21+09:00",
  "buildHash": "d3e7929e",
  "cacheName": "owl-frame-gamjeong_core-d3e7929e",
  "total": 80,
@@ -74,8 +74,8 @@
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 15,
-   "medium": 44,
+   "easy": 17,
+   "medium": 42,
    "hard": 21
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gamjeong_core.json",
@@ -83,16 +83,16 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gamjeong_core/main/s0.json": "1acb6051f54f8dd5185048c99365941546bda6888f9ed7b73500f10b5db5abcb",
-  "exams/gamjeong_core/main/s1.json": "2c47e53011430c52219461a982ab2dc3683f096baf83c44728154fb96276398b",
+  "exams/gamjeong_core/main/s0.json": "46abfad9db2b63efa1aa2bd90ab890bcdf3636aead7a08c04602b44fa6aa8c2a",
+  "exams/gamjeong_core/main/s1.json": "e76d79e044c5bf72fe882aa1b100f7fc3d6d8ffe78b602ffecf82221bcd9ba4e",
   "exams/gamjeong_core/main/s2.json": "e74285f50e8cb84e7999b99dcf1ffdcd839e5c696794a6464c058ae07ea91356",
-  "exams/gamjeong_core/main/s3.json": "12f3e93914c8dcad982555f7b9eb48ae74e04fbe50151ffdf5ea6b05ea2c15e2",
+  "exams/gamjeong_core/main/s3.json": "46a7b052f0d12dc00451f1fee24e3e9eb6f64d380f802ef971686e83d2c1d4b5",
   "exams/gamjeong_core/main/s4.json": "0bd4c1089c39d466bb193f1ce3339b08afefa05e7994405e689757f927021df4",
   "audio_index": "ee65d63c4d9c00abe00c2df9100866fb791701bf8828f4fffb2cef74da3bf123",
   "catalog": "dc3b1db468d71ac3072a80128faa5e7c022c15803945c0c136e97c1c8fa333d7"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1911337,
+ "distBytes": 1913534,
  "distMB": 1.82
 }

@@ -2,7 +2,7 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2026-12-28T20:35:20+09:00",
+ "builtAt": "2026-12-28T22:21:19+09:00",
  "buildHash": "7259acd2",
  "cacheName": "owl-frame-admin_scrivener-7259acd2",
  "total": 80,
@@ -54,8 +54,8 @@
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 16,
-   "medium": 42,
+   "easy": 17,
+   "medium": 41,
    "hard": 22
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/admin_scrivener.json",
@@ -71,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1909251,
+ "distBytes": 1909249,
  "distMB": 1.82
 }

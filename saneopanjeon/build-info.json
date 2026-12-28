@@ -2,7 +2,7 @@
  "examId": "saneopanjeon",
  "order": 7,
  "name": "산업안전기사",
- "builtAt": "2026-12-28T20:35:27+09:00",
+ "builtAt": "2026-12-28T22:21:20+09:00",
  "buildHash": "471ae219",
  "cacheName": "owl-frame-saneopanjeon-471ae219",
  "total": 80,
@@ -84,26 +84,26 @@
   "fromMap": 80,
   "missing": 0,
   "distribution": {
-   "easy": 18,
-   "medium": 44,
-   "hard": 18
+   "easy": 27,
+   "medium": 36,
+   "hard": 17
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/saneopanjeon.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/saneopanjeon/main/s0.json": "26084d3938750d1765a8a1b0a8e66938f4ca1ae8204b47f786ed8e1c9dbbb40d",
-  "exams/saneopanjeon/main/s1.json": "d53fb441b15442788ce504dade8cdd2bd80cfe64a3fbc89d632850fba9b64fd6",
-  "exams/saneopanjeon/main/s2.json": "af89a1efe9dbd473f3a41d4582c4549ce4794ea135b833717cbb920ceb05b331",
-  "exams/saneopanjeon/main/s3.json": "d29e58355cbbcf1f9f8d98045bd1af7a8428e0eaddea2d77a0f5b12384090983",
-  "exams/saneopanjeon/main/s4.json": "4f2bc780c7f47721a86102f39de2c5b084c65f54b81188ca4ca44eb1a030a957",
-  "exams/saneopanjeon/main/s5.json": "02dd3d539ed1db7bd5c1258b707a8de1f06a3a99cf3fb22f16f34ec615a570bf",
+  "exams/saneopanjeon/main/s0.json": "4ed8ceb22964d30b0ce23046cbd5b1d54251278b2154b6cfcae446301f03da79",
+  "exams/saneopanjeon/main/s1.json": "c16a739eb7148efa13805a871dc0a415256ee7e25ae9b2a72c09e4288c30d91c",
+  "exams/saneopanjeon/main/s2.json": "568c820b8226b0d619bb23103525fad23ca787ce26dcb57b68e9e46b2a95d235",
+  "exams/saneopanjeon/main/s3.json": "aaddc11984faf61b0637d49c99674944c1adba622aea1f90c13efb637c968568",
+  "exams/saneopanjeon/main/s4.json": "43d70672b9bba7864c2cefb647e62648c17c5f25e0b4fa68e4f8a8deb1f379a1",
+  "exams/saneopanjeon/main/s5.json": "f3f52cca186a69c0844d6866676801f28fd55104c7a24d1d9e3e91261bc5ec3f",
   "audio_index": "9bcb210da32282b961c35bc893963dd4af7385c8852abd8dc3ec706691bdd6f1",
   "catalog": "7619878c1063b57060fb8bb62455077f7e92b1823be95e7c5ca0bc1348a1380a"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 1914741,
+ "distBytes": 1918399,
  "distMB": 1.83
 }
