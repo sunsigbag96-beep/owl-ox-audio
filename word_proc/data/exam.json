@@ -1,0 +1,464 @@
+{
+ "schemaVersion": 1,
+ "examId": "word_proc",
+ "order": 50,
+ "name": "워드프로세서",
+ "nameLong": "워드프로세서 필기 80문항(v7.1 정예) — 대한상공회의소 자격평가사업단 워드프로세서 (단일등급 · 상시검정)",
+ "shortName": "워드프로세서OX",
+ "appTitle": "부엉이 워드프로세서 기출 OX 문제집",
+ "appName": "부엉이 워드프로세서 기출 OX 문제집",
+ "description": "워드프로세서 공식 출제 범위 3과목(워드프로세싱 용어 및 기능·PC 운영체제·PC 기본상식)의 핵심 쟁점 v7.1 정예 80문항을 O/X로 익히는 문제집. 과목당 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027~2029년 출제기준(Windows 11·자동화·협업 기능·AI 기초 활용)을 반영한 v7.1 정예 범위 한정판이에요.",
+ "brand": {
+  "sub": "3과목 80문항 · v7.1 정예",
+  "mascotVariant": {
+   "id": "papyrus-doc",
+   "label": "딥 파피루스 올리브 워드프로세서 부엉이",
+   "concept": "문서 편집·서식 · 딥 파피루스 올리브",
+   "prop": "docpage",
+   "deco": "paperstack"
+  }
+ },
+ "theme": {
+  "themeColor": "#485622",
+  "backgroundColor": "#191E0A",
+  "primary": "#485622",
+  "primary2": "#546429",
+  "primary3": "#627333",
+  "primarySoft": "#E5E7E0",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(205,229,138,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(72,86,34,.12)",
+  "series": {
+   "badge": "50호 · 워드프로세서",
+   "concept": "문서 편집·서식 · 딥 파피루스 올리브",
+   "deco": "paperstack",
+   "decoLabel": "파피루스 문서 더미 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "대한상공회의소 자격평가사업단 워드프로세서 출제기준(2027.1.1~2029.12.31 적용 · Windows 11 · 자동화·협업 기능 신설 · AI 기초 활용 신설 · 전자출판 제외) · 워드프로세서 종목안내(2026-12-28 확인) · 2026-12-28 현행 기준 · 공식 출제 범위 3과목 핵심 쟁점 v7.1 정예 80문항 범위 한정판 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "대한상공회의소 자격평가사업단 「2027년 상시 자격시험 시작일정 안내」(2026-11-25) · 「2027년 대한상공회의소 자격검정 시행일정 안내」(2026-12-01) · 워드프로세서 종목안내·시험일정 확인(2026-12-28) — 워드프로세서는 정기 회차 없이 상시검정(단일등급 · 2012-01-01 2·3급 폐지, 구 1급과 동일) · 2027년 접수 시작 1월 4일(월) · 첫 시험 1월 8일(금)(서울 및 전국상의 기준 · 지역상의별 상이) · 원서접수는 시험장 개설일부터 시험일 4일 전까지 · 필기 합격발표 시험 다음 날 오전 10시 · 실기 합격발표 매주 수요일~다음 주 화요일 응시분을 그로부터 2주 후 화요일 오전 10시 · 필기 응시료 19,000원 · 실기 응시료 22,000원(2026-12-03 종목 안내 기준) · 「2027-2029년 워드프로세서 출제기준」(2026-06-29 등록 · 2027-01-01~2029-12-31 적용): Windows 11 · 1과목 자동화·협업 기능 신설 · 전자출판 제외 · 3과목 인공지능(AI) 기초 활용 신설",
+  "caution": "워드프로세서는 정해진 정기 회차 없이 전국 상공회의소 시험장별 상시검정으로 시행해요. 원서접수는 시험장 개설일부터 시험일 4일 전까지이고, 시험장마다 여는 날짜가 달라요. 필기 합격발표는 시험 다음 날 오전 10시, 실기 합격발표는 응시 주에 따라 2주 뒤 화요일 오전 10시예요. 정확한 시험일·잔여 좌석은 대한상공회의소 자격평가사업단(license.korcham.net) 접수 화면에서 확인해 주세요. 2027년 1월 1일부터 2027~2029년 출제기준(Windows 11 · 자동화·협업 기능 · 인공지능 기초 활용)이 적용돼요. 이 앱은 워드프로세서 필기 핵심 쟁점 v7.1 정예 80문항만 담은 범위 한정판이에요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "상시 접수(시험일 4일 전 마감)",
+    "extraLabel": "—",
+    "announceDate": null,
+    "announceLabel": "시험 다음 날 10시",
+    "announceTitle": "합격발표",
+    "status": "always",
+    "alwaysDay": "상시 검정",
+    "alwaysDate": "1.4 접수 · 1.8 첫 시험"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격법 시행령 제20조 · 대한상공회의소 자격평가사업단 워드프로세서 종목안내·합격결정기준 확인(2026-12-28) — 필기: 3과목(워드프로세싱 용어 및 기능·PC 운영체제·PC 기본상식) 객관식 4지 택일형 60문항·60분 · 매 과목 100점 만점에 과목당 40점 이상·평균 60점 이상 · 실기: 문서편집 기능 컴퓨터 작업형 1문항·30분, 100점 만점 80점 이상(한글 2022 또는 MS Word 2021) · 필기 합격 후 2년 안에 실기 합격 · 이 앱은 필기 핵심 쟁점 80문항(v7.1 정예)만 담은 범위 한정판 — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "과목당 100점 만점 · 매 과목 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "워드프로세서 필기는 워드프로세싱 용어 및 기능·PC 운영체제·PC 기본상식 3과목 객관식 60문항·60분이에요. 매 과목 100점 만점에 과목당 40점 이상이면서 평균 60점 이상이어야 합격해요. 실기는 문서편집 기능 컴퓨터 작업형 1문항·30분으로 100점 만점에 80점 이상이면 합격해요(한글 2022 또는 MS Word 2021). 이 앱은 필기 핵심 쟁점 v7.1 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "word_proc_v7"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 워드프로세서 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "워드프로세서 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "대한상공회의소 자격평가사업단",
+  "sourceShort": "대한상공회의소 워드프로세서 공식 출제 범위(2027~2029년 출제기준 · Windows 11) 기반 자체 창작 변형 v7.1 정예 80문항",
+  "sourceNotice": "이 앱의 문항은 대한상공회의소 자격평가사업단 워드프로세서 출제기준(2027.1.1~2029.12.31 적용 · Windows 11 · 1과목 자동화·협업 기능 신설 · 3과목 인공지능(AI) 기초 활용 신설 · 전자출판 제외)과 2026-12-28 현행 기준을 바탕으로 직접 작성한 자체 창작 변형 v7.1 정예 80문항입니다. 실제 워드프로세서 필기 60문항의 출제 범위 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 대한상공회의소 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 워드프로세싱 용어 및 기능",
+   "round": "필기",
+   "total": 27,
+   "counts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 27,
+   "audioCounts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 27,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "입력 및 편집 기능",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "교정부호 및 인쇄·표준",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "서식·문단 및 레이아웃",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "표·개체·자동화 기능",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "2과목 PC운영체제",
+   "round": "필기",
+   "total": 27,
+   "counts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 27,
+   "audioCounts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 27,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "시스템 설정·단축키 및 유지보수",
+     "total": 15,
+     "counts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 15,
+     "audioCounts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 15,
+     "oxWithAudio": 15,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "파일시스템 및 디스크 관리",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "운영체제 원리 및 Windows 11",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "3과목 컴퓨터 및 정보 활용",
+   "round": "필기",
+   "total": 26,
+   "counts": {
+    "ox": 26,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 26,
+   "audioCounts": {
+    "ox": 26,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 26,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "정보보안·개인정보 및 AI 기초",
+     "total": 14,
+     "counts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 14,
+     "audioCounts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 14,
+     "oxWithAudio": 14,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "네트워크 및 인터넷 활용",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "하드웨어 및 데이터 표현",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

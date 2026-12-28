@@ -187,10 +187,10 @@
       { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
-    // nomusa1_intro — 딥 위스테리아(기본) · 딥 씨그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
+    // nomusa1_intro — 딥 아메시스트 퍼플(기본) · 딥 월넛 브라운(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'nomusa1_intro') return [
-      { id: 'shorts', label: '딥 위스테리아', name: '딥 위스테리아' },
-      { id: 'royal', label: '딥 씨그린', name: '딥 씨그린' },
+      { id: 'shorts', label: '딥 아메시스트 퍼플', name: '딥 아메시스트 퍼플' },
+      { id: 'royal', label: '딥 월넛 브라운', name: '딥 월넛 브라운' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

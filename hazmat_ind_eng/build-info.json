@@ -1,0 +1,62 @@
+{
+ "examId": "hazmat_ind_eng",
+ "order": 51,
+ "name": "위험물산업기사",
+ "builtAt": "2026-12-28T19:16:01+09:00",
+ "buildHash": "2f6f849f",
+ "cacheName": "owl-frame-hazmat_ind_eng-2f6f849f",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 물질의 물리·화학적 성질",
+   "round": "필기",
+   "total": 27,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "2과목 화재예방과 소화방법",
+   "round": "필기",
+   "total": 27,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 2,
+   "name": "3과목 위험물 성상 및 취급",
+   "round": "필기",
+   "total": 26,
+   "withAudio": 26,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  }
+ ],
+ "units": 14,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/hazmat_ind_eng/main/s0.json": "c88b475806aa3ea75f9e620037c999b46bb2dc9dc5305d75ad74da987f00c60d",
+  "exams/hazmat_ind_eng/main/s1.json": "efd81e1dcc4922cc91da71d7e9dd2eb2913809469e86b51aa49d15cd19682133",
+  "exams/hazmat_ind_eng/main/s2.json": "b0814bcda1ecce8842a0d737456de10a94e00e3515b1877869ddea45d826f59c",
+  "audio_index": "e704eeeaad7b29a933fb982ba3e500ecab414460a8e252b88c18a27afd029715",
+  "catalog": "aa5d87cbf615e5f941f1352cb3f47c86cc2326b0f8117e6e89e331b6562abe49"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 1915180,
+ "distMB": 1.83
+}

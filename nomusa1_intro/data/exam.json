@@ -3,47 +3,47 @@
  "examId": "nomusa1_intro",
  "order": 25,
  "name": "공인노무사 1차 입문",
- "nameLong": "공인노무사 1차 입문(한국산업인력공단 큐넷) — 노동법(1)·노동법(2)·민법 3과목",
+ "nameLong": "공인노무사 1차 입문 5과목 80문항(v7.5 정예) — 한국산업인력공단 큐넷 공인노무사 1차 시험 (노동법·민법·사회보험법·선택과목)",
  "shortName": "노무사1차OX",
  "appTitle": "부엉이 공인노무사 1차 입문 기출 OX 문제집",
  "appName": "부엉이 공인노무사 1차 입문 기출 OX 문제집",
- "description": "공인노무사 1차 입문 3과목(노동법(1)·노동법(2)·민법) 300문항을 O/X로 익히는 문제집. 각 과목 40점 이상·전 과목 평균 60점 이상 합격 기준, 사회보험법·선택과목(경제학원론·경영학개론) 미포함 안내 포함. 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "공인노무사 1차 5과목(노동법(1)·노동법(2)·선택과목(경제학원론/경영학개론)·민법(총칙·채권)·사회보험법)의 핵심 쟁점 v7.5 정예 80문항을 O/X로 익히는 문제집. 과목당 40점 이상·전 과목 평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 공인노무사 1차 핵심 쟁점 5과목 v7.5 정예 범위 한정판이에요.",
  "brand": {
-  "sub": "입문 3과목 · 사회보험법 미포함",
+  "sub": "1차 5과목 80문항 · v7.5 정예",
   "mascotVariant": {
    "id": "labor",
-   "label": "딥 위스테리아 노무 부엉이",
-   "concept": "노동법·민법 · 딥 위스테리아",
+   "label": "딥 아메시스트 노무 부엉이",
+   "concept": "노동법·민법 · 딥 아메시스트 퍼플",
    "prop": "gavel",
    "deco": "people"
   }
  },
  "theme": {
-  "themeColor": "#682C6D",
-  "backgroundColor": "#1C0B1D",
-  "primary": "#682C6D",
-  "primary2": "#773479",
-  "primary3": "#8D5496",
-  "primarySoft": "#EAE1EB",
+  "themeColor": "#432258",
+  "backgroundColor": "#170A1E",
+  "primary": "#432258",
+  "primary2": "#4E2965",
+  "primary3": "#643880",
+  "primarySoft": "#E5E0E8",
   "accent": "#F6C945",
   "accent2": "#ffdd6e",
   "accentSoft": "#fff6d6",
   "accentInk": "#3D3010",
   "heroGlow": "rgba(246,201,69,.36)",
-  "heroGlow2": "rgba(211,137,230,.32)",
+  "heroGlow2": "rgba(194,138,229,.32)",
   "bodyGlow": "rgba(246,201,69,.14)",
-  "bodyGlow2": "rgba(104,44,109,.12)",
+  "bodyGlow2": "rgba(67,34,88,.12)",
   "series": {
    "badge": "25호 · 공인노무사 1차 입문",
-   "concept": "노동법·민법 · 딥 위스테리아",
+   "concept": "노동법·민법 · 딥 아메시스트 퍼플",
    "deco": "people",
-   "decoLabel": "위스테리아 사람 데코"
+   "decoLabel": "아메시스트 법봉·사람 데코"
   }
  },
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "공인노무사법 시행령 제6조·별표 2(2026년 시행 기준 · 노동법(1)·노동법(2)·민법 3과목 입문, 사회보험법·선택과목 미포함) · 2026-12-28 확인",
+  "lawAsOf": "공인노무사법 시행령 제6조·별표 2(공인노무사 1차 시험과목: 노동법(1)·노동법(2)·민법·사회보험법·선택과목(경제학원론·경영학개론)) · 2026-12-28 현행 법령·판례 기준 · 공인노무사 1차 핵심 쟁점 5과목 80문항(v7.5 정예)만 담은 범위 한정판 · 2026-12-28 확인",
   "builtAt": "2026-12-28",
   "allowShort": false
  },
@@ -53,13 +53,15 @@
    "subjects": [
     0,
     1,
-    2
+    2,
+    3,
+    4
    ]
   }
  ],
  "schedule": {
   "basis": "한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-28 확인) — 2027년 제36회 공인노무사 · 1차 정기접수 2027-03-29~04-01(4일간) · 1차 빈자리 접수 2027-05-06~05-07 · 1차 시험 2027-05-15(토) · 1차 합격발표 2027-06-23(수) · 2·3차 정기접수 2027-07-12~07-15 동시 · 2차 시험 2027-08-28~08-29 · 3차 시험 2027-11-26 · 최종 합격발표 2027-12-08(수) · 최종 일정·시험지역은 공인노무사 시행계획 공고(공인노무사법 시행령 제10조)에서 확정",
-  "caution": "2027년 제36회 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역은 공인노무사 시행계획 공고에서 다시 확인해 주세요. 실제 1차는 영어(공인어학성적 대체)를 제외한 5과목(노동법(1)·노동법(2)·민법·사회보험법·경제학원론/경영학개론 중 1과목), 과목당 40문항 총 200문항이고 1교시 80분·2교시 120분이에요. 이 앱은 노동법(1)·노동법(2)·민법 3과목만 다루는 입문 범위이며 사회보험법과 선택과목은 담지 않았어요.",
+  "caution": "2027년 제36회 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역은 공인노무사 시행계획 공고에서 다시 확인해 주세요. 실제 1차는 영어(공인어학성적 대체)를 제외한 5과목(노동법(1)·노동법(2)·민법·사회보험법·경제학원론/경영학개론 중 1과목) 과목당 40문항 총 200문항이고 1교시 80분·2교시 120분이에요. 이 앱은 5과목 핵심 쟁점 v7.5 정예 80문항만 담은 범위 한정판이에요.",
   "sessions": {
    "1차": {
     "examDate": "2027-05-15",
@@ -76,15 +78,15 @@
   }
  },
  "passCriteria": {
-  "basis": "공인노무사법 시행령 제12조·제6조(별표 2) · 한국산업인력공단 2026년도 제35회 공인노무사 자격시험 시행계획 공고(공고 제2026-023호) · 큐넷 공인노무사 시험과목·합격기준 확인(2026-12-28) — 1차: 영어(공인어학성적 대체)를 제외한 노동법(1)·노동법(2)·민법·사회보험법·선택 1과목(경제학원론·경영학개론) 5과목, 과목당 100점 만점에 각 과목 40점 이상·전 과목 평균 60점 이상 · 과목당 40문항 총 200문항 · 1교시 80분(노동법(1)·노동법(2)) · 2교시 120분(민법·사회보험법·선택) · 이 앱은 노동법(1)·노동법(2)·민법 3과목 입문 300문항만 수록(사회보험법·선택과목 미포함) — 합격선 60·과락선 40은 이 3과목 기준",
+  "basis": "공인노무사법 시행령 제12조·제6조(별표 2) · 한국산업인력공단 2027년도 제36회 공인노무사 자격시험 시행일정 사전공고(공고 제2026-192호) · 큐넷 공인노무사 시험과목·합격기준 확인(2026-12-28) — 1차: 영어(공인어학성적 대체)를 제외한 노동법(1)·노동법(2)·민법·사회보험법·선택 1과목(경제학원론·경영학개론) 5과목, 과목당 100점 만점에 각 과목 40점 이상·전 과목 평균 60점 이상 · 과목당 40문항 총 200문항 · 1교시 80분(노동법(1)·노동법(2)) · 2교시 120분(민법·사회보험법·선택) · 이 앱은 5과목 핵심 쟁점 80문항(v7.5 정예)만 담은 범위 한정판 — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "1차": {
-    "type": "절대평가",
+    "type": "절대평가 · 과락 40%",
     "lines": [
-     "각 과목 100점 만점 · 과목당 40점 이상",
+     "과목당 100점 만점 · 각 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "공인노무사 1차는 영어(공인어학성적 대체)를 제외한 과목에서 과목당 100점 만점에 각 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(공인노무사법 시행령 제12조). 실제 1차는 노동법(1)·노동법(2)·민법·사회보험법·선택 1과목(경제학원론/경영학개론) 5과목 과목당 40문항 총 200문항(1교시 80분·2교시 120분)이에요. 이 앱은 입문 범위로 노동법(1)·노동법(2)·민법 3과목만 담았고 사회보험법과 선택과목은 포함하지 않았어요. 성취도 합격선·과락선도 이 3과목 기준으로 보여줘요."
+    "note": "공인노무사 1차는 영어(공인어학성적 대체)를 제외한 5과목(노동법(1)·노동법(2)·민법·사회보험법·선택 1과목)에서 과목당 100점 만점에 각 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(공인노무사법 시행령 제12조). 실제 1차는 과목당 40문항 총 200문항(1교시 80분·2교시 120분)이에요. 이 앱은 5과목 핵심 쟁점 v7.5 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -93,7 +95,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "nomusa1_intro"
+   "nomusa1_intro_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -120,7 +122,7 @@
   "blogUrl": "https://license-ox.tistory.com/",
   "types": [
    "문제 이해 질문",
-   "출제기준·법령 오류 제보",
+   "출제기준·법령·판례 오류 제보",
    "기타"
   ],
   "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
@@ -180,98 +182,98 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단(큐넷) · 공인노무사 1차 시험과목(공인노무사법 시행령 별표 2)",
-  "sourceShort": "공인노무사 1차 입문 3과목(노동법·민법) 출제범위 기반 자체 창작 변형 300문항 · 사회보험법·선택과목 미포함",
-  "sourceNotice": "이 앱의 문항은 공인노무사법 시행령 별표 2가 정한 공인노무사 1차 시험과목 중 노동법(1)·노동법(2)·민법 3과목의 출제범위를 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 실제 1차의 사회보험법과 선택과목(경제학원론·경영학개론)은 이 입문 묶음에 포함되어 있지 않습니다. 기출문제의 복제가 아니며, 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단(큐넷)",
+  "sourceShort": "공인노무사 1차 5과목(노동법·민법·사회보험법·선택과목) 출제범위 기반 자체 창작 변형 v7.5 정예 80문항",
+  "sourceNotice": "이 앱의 문항은 공인노무사법 시행령 별표 2가 정한 공인노무사 1차 시험과목(노동법(1)·노동법(2)·민법·사회보험법·경제학원론 또는 경영학개론)의 출제범위와 2026-12-28 현행 법령·판례를 기준으로 직접 작성한 자체 창작 변형 v7.5 정예 80문항입니다. 실제 1차는 5과목 과목당 40문항 총 200문항이며, 이 앱은 5과목 핵심 쟁점 80문항만 담은 범위 한정판으로 기출문제의 복제가 아닙니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 300,
+ "total": 80,
  "counts": {
-  "ox": 300,
+  "ox": 80,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "노동법(1)",
    "round": "1차",
-   "total": 120,
+   "total": 16,
    "counts": {
-    "ox": 120,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 120,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 120,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 120,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "근로기준법 총칙과 근로계약",
-     "total": 30,
+     "name": "근로기준법",
+     "total": 11,
      "counts": {
-      "ox": 30,
+      "ox": 11,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 11,
      "audioCounts": {
-      "ox": 30,
+      "ox": 11,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 11,
+     "oxWithAudio": 11,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "임금·근로시간·휴가·모성보호",
-     "total": 45,
+     "name": "고용평등·최저임금·기타",
+     "total": 2,
      "counts": {
-      "ox": 45,
+      "ox": 2,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 2,
      "audioCounts": {
-      "ox": 45,
+      "ox": 2,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 2,
+     "oxWithAudio": 2,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "해고·퇴직급여·체불 제재",
-     "total": 45,
+     "name": "기간제·파견 등 개별법",
+     "total": 3,
      "counts": {
-      "ox": 45,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 45,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],
@@ -281,59 +283,59 @@
    "si": 1,
    "name": "노동법(2)",
    "round": "1차",
-   "total": 90,
+   "total": 16,
    "counts": {
-    "ox": 90,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 90,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 90,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 90,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "노동조합과 단체교섭·단체협약",
-     "total": 45,
+     "name": "근로자참여·노동위원회 등",
+     "total": 6,
      "counts": {
-      "ox": 45,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 45,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "쟁의행위·부당노동행위·노동위원회",
-     "total": 45,
+     "name": "노동조합 및 노동관계조정법",
+     "total": 10,
      "counts": {
-      "ox": 45,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 10,
      "audioCounts": {
-      "ox": 45,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 10,
+     "oxWithAudio": 10,
      "hiddenShort": 0
     }
    ],
@@ -341,61 +343,261 @@
   },
   {
    "si": 2,
-   "name": "민법",
+   "name": "선택과목(경제학원론/경영학개론)",
    "round": "1차",
-   "total": 90,
+   "total": 16,
    "counts": {
-    "ox": 90,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 90,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 90,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 90,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "민법 총칙 핵심",
-     "total": 60,
+     "name": "경제학원론",
+     "total": 8,
      "counts": {
-      "ox": 60,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 60,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 60,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 60,
-     "oxWithAudio": 60,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "채권 총론과 계약 각론 기초",
-     "total": 30,
+     "name": "경영학개론",
+     "total": 8,
      "counts": {
-      "ox": 30,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 30,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "민법(총칙·채권)",
+   "round": "1차",
+   "total": 16,
+   "counts": {
+    "ox": 16,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 16,
+   "audioCounts": {
+    "ox": 16,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 16,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "민법 총칙",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "채권법",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "사회보험법",
+   "round": "1차",
+   "total": 16,
+   "counts": {
+    "ox": 16,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 16,
+   "audioCounts": {
+    "ox": 16,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 16,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "고용보험법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "산업재해보상보험법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "고용산재보험료징수법",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "국민건강보험법",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "국민연금법",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "사회보장기본법",
+     "total": 1,
+     "counts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 1,
+     "audioCounts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     }
    ],

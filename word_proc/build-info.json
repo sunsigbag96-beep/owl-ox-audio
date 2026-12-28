@@ -1,0 +1,62 @@
+{
+ "examId": "word_proc",
+ "order": 50,
+ "name": "워드프로세서",
+ "builtAt": "2026-12-28T19:16:01+09:00",
+ "buildHash": "623cd718",
+ "cacheName": "owl-frame-word_proc-623cd718",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 워드프로세싱 용어 및 기능",
+   "round": "필기",
+   "total": 27,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "2과목 PC운영체제",
+   "round": "필기",
+   "total": 27,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 2,
+   "name": "3과목 컴퓨터 및 정보 활용",
+   "round": "필기",
+   "total": 26,
+   "withAudio": 26,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  }
+ ],
+ "units": 10,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/word_proc/main/s0.json": "555830a9c3bdd239bd5b6701a53297e64d5b05d1cf93d2b4063576fc9ca88019",
+  "exams/word_proc/main/s1.json": "84807a2afcf1f3c4fe91ce18bf01d0bca48a3cfae01a66119d724bc23863ea9c",
+  "exams/word_proc/main/s2.json": "6002b06bf7a90caae3b58017d96877b1e9c85619b5f280e73241e0edb6486784",
+  "audio_index": "7201619f2c93ea4d977065e1b20cdd8e139c58bd16117bf672e1770b92db3aba",
+  "catalog": "db9fca6c185bd97be1024d3ecbb5fa2011d36fb6acb031aa8df67c9e83767c1e"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 1887323,
+ "distMB": 1.8
+}

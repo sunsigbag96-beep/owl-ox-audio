@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 워드프로세서 기출 OX 문제집",
+  "short_name": "워드프로세서OX",
+  "description": "워드프로세서 공식 출제 범위 3과목(워드프로세싱 용어 및 기능·PC 운영체제·PC 기본상식)의 핵심 쟁점 v7.1 정예 80문항을 O/X로 익히는 문제집. 과목당 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027~2029년 출제기준(Windows 11·자동화·협업 기능·AI 기초 활용)을 반영한 v7.1 정예 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#191E0A",
+  "theme_color": "#485622",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 위험물산업기사 기출 OX 문제집",
+  "short_name": "위험물산기OX",
+  "description": "위험물산업기사 공식 출제 기준 3과목(물질의 물리·화학적 성질·화재예방과 소화방법·위험물 성상 및 취급)의 핵심 쟁점 v7.3 정예 80문항을 O/X로 익히는 문제집. 과목당 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2025~2029년 출제기준 3과목으로 쓴 v7.3 정예 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#201809",
+  "theme_color": "#5E481F",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
