@@ -3,13 +3,13 @@
  "examId": "adsp",
  "order": 19,
  "name": "ADsP(데이터분석 준전문가)",
- "nameLong": "ADsP(데이터분석 준전문가)(한국데이터산업진흥원 KDATA)",
+ "nameLong": "ADsP(데이터분석 준전문가) 필기 3과목 80문항(v7.5 정예) — 한국데이터산업진흥원 KDATA ADsP 시험",
  "shortName": "ADsP OX",
  "appTitle": "부엉이 ADsP 기출 OX 문제집",
  "appName": "부엉이 ADsP 기출 OX 문제집",
- "description": "ADsP(데이터분석 준전문가) 3과목(데이터 이해·데이터분석 기획·데이터분석)을 300문항 O/X로 익히는 문제집. 50문항·90분, 총점 60점 이상·과목별 40% 이상, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "ADsP(데이터분석 준전문가) 3과목(데이터 이해·데이터분석 기획·데이터분석) v7.5 정예 80문항을 O/X로 익히는 문제집. 총점 60점 이상·과목별 40% 이상 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 실제 시험 50문항과 다른, 3과목 핵심 쟁점만 담은 범위 한정판이에요.",
  "brand": {
-  "sub": "필기 50문항 · 90분",
+  "sub": "필기 3과목 80문항 · v7.5 정예",
   "mascotVariant": {
    "id": "violet-gray",
    "label": "딥 바이올렛 그레이 ADsP 부엉이",
@@ -43,7 +43,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국데이터산업진흥원(KDATA) ADsP 출제기준(2024년 제40회 개편·2026 적용) · 2026-12-28 확인",
+  "lawAsOf": "한국데이터산업진흥원(KDATA) ADsP 출제기준(2024년 제40회 개편·2026 적용) · 2026-12-28 확인 · 3과목 80문항 v7.5 정예 범위 한정판",
   "builtAt": "2026-12-28",
   "allowShort": false
  },
@@ -59,7 +59,7 @@
  ],
  "schedule": {
   "basis": "한국데이터산업진흥원 2027년도 데이터자격검정 시행 공고(2026-11-27) · 데이터자격검정 ADsP 종목안내 확인(2026-12-28) — 2027년 제52~55회 연 4회 · 제52회 원서접수 2027-01-25~01-29 · 시험 2027-02-27(토) · 합격발표 2027-03-26 · 시험 10:00~11:30(90분)",
-  "caution": "원서접수는 데이터자격검정(dataq.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지이며 접수 후 2시간 안에 응시료를 결제해야 확정돼요. 시험은 10:00~11:30(90분)이고 09:30까지 입실해요. 회차별 고사장과 변경 여부는 데이터자격검정 공고에서 확인해 주세요.",
+  "caution": "원서접수는 데이터자격검정(dataq.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지이며 접수 후 2시간 안에 응시료를 결제해야 확정돼요. 시험은 10:00~11:30(90분)이고 09:30까지 입실해요. ADsP는 3과목 50문항이고, 이 앱은 3과목 핵심 쟁점 v7.5 정예 80문항만 담은 범위 한정판이에요. 회차별 고사장과 변경 여부는 데이터자격검정 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-02-27",
@@ -76,7 +76,7 @@
   }
  },
  "passCriteria": {
-  "basis": "한국데이터산업진흥원(KDATA) 데이터자격검정 ADsP 종목안내·2027년도 시행 공고 확인(2026-12-28) — 데이터 이해 10문항(20점) + 데이터분석 기획 10문항(20점) + 데이터분석 30문항(60점) = 50문항·90분·문항당 2점 객관식 · 과목별 40% 미만 과락(1·2과목 4문항·3과목 12문항 미만 정답) · 총점 60점 이상 합격",
+  "basis": "한국데이터산업진흥원(KDATA) 데이터자격검정 ADsP 종목안내·2027년도 시행 공고 확인(2026-12-28) — 데이터 이해 10문항(20점) + 데이터분석 기획 10문항(20점) + 데이터분석 30문항(60점) = 50문항·90분·문항당 2점 객관식 · 과목별 40% 미만 과락(1·2과목 4문항·3과목 12문항 미만 정답) · 총점 60점 이상 합격 · 이 앱은 3과목 핵심 쟁점 80문항(v7.5 정예)만 담은 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -84,7 +84,7 @@
      "총점 60점 이상(100점 만점)",
      "과목별 40% 미만 과락 — 1·2과목 4문항·3과목 12문항 미만 정답 시 과락"
     ],
-    "note": "ADsP는 데이터 이해 10문항 + 데이터분석 기획 10문항 + 데이터분석 30문항 = 50문항 · 90분 · 문항당 2점 객관식이에요. 총점 60점 이상이면서 과목별로 40% 이상(1·2과목 4문항, 3과목 12문항 이상)을 맞혀야 합격이에요. 2024년 제40회부터 단답형은 폐지되어 모두 객관식이에요."
+    "note": "ADsP는 데이터 이해 10문항 + 데이터분석 기획 10문항 + 데이터분석 30문항 = 50문항 · 90분 · 문항당 2점 객관식이에요. 총점 60점 이상이면서 과목별로 40% 이상(1·2과목 4문항, 3과목 12문항 이상)을 맞혀야 합격이에요. 2024년 제40회부터 단답형은 폐지되어 모두 객관식이에요. 이 앱은 3과목 핵심 쟁점 v7.5 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -93,7 +93,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "adsp"
+   "adsp_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -181,78 +181,97 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국데이터산업진흥원(KDATA) ADsP",
-  "sourceShort": "한국데이터산업진흥원 ADsP 출제기준 기반 자체 창작 변형 300문항",
-  "sourceNotice": "이 앱의 문항은 한국데이터산업진흥원(KDATA) ADsP 출제기준(2024년 제40회 개편·2026 적용)을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 한국데이터산업진흥원과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "한국데이터산업진흥원 ADsP 출제기준 기반 자체 창작 변형 v7.5 정예 80문항",
+  "sourceNotice": "이 앱의 문항은 한국데이터산업진흥원(KDATA) ADsP 출제기준(2024년 제40회 개편·2026 적용)을 기준으로 직접 작성한 자체 창작 변형 v7.5 정예 80문항입니다. 실제 시험은 3과목 50문항(데이터 이해 10 · 데이터분석 기획 10 · 데이터분석 30)이며, 이 앱은 3과목 핵심 쟁점 80문항만 담은 범위 한정판으로 50문항 전체를 담은 완결판이 아닙니다. 기출문제의 복제가 아니며, 한국데이터산업진흥원과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 300,
+ "total": 80,
  "counts": {
-  "ox": 300,
+  "ox": 80,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "데이터 이해",
+   "name": "1과목 데이터 이해",
    "round": "필기",
-   "total": 61,
+   "total": 16,
    "counts": {
-    "ox": 61,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 61,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 61,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 61,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "데이터 유형·DIKW·저장소",
-     "total": 32,
+     "name": "데이터의 이해",
+     "total": 6,
      "counts": {
-      "ox": 32,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 32,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 32,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 32,
-     "oxWithAudio": 32,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "빅데이터 특징·위기요인·역량",
-     "total": 29,
+     "name": "데이터의 가치와 미래",
+     "total": 6,
      "counts": {
-      "ox": 29,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 29,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 29,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 29,
-     "oxWithAudio": 29,
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "데이터 사이언스와 전략 인사이트",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],
@@ -260,61 +279,61 @@
   },
   {
    "si": 1,
-   "name": "데이터분석 기획",
+   "name": "2과목 데이터분석 기획",
    "round": "필기",
-   "total": 60,
+   "total": 16,
    "counts": {
-    "ox": 60,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 60,
+   "withAudio": 16,
    "audioCounts": {
-    "ox": 60,
+    "ox": 16,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 60,
+   "oxWithAudio": 16,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "KDD·CRISP-DM·분석 유형",
-     "total": 32,
+     "name": "데이터분석 기획의 이해",
+     "total": 8,
      "counts": {
-      "ox": 32,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 32,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 32,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 32,
-     "oxWithAudio": 32,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "우선순위·성숙도·조직 구조",
-     "total": 28,
+     "name": "분석 마스터 플랜",
+     "total": 8,
      "counts": {
-      "ox": 28,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 28,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 28,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 28,
-     "oxWithAudio": 28,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     }
    ],
@@ -322,99 +341,80 @@
   },
   {
    "si": 2,
-   "name": "데이터분석",
+   "name": "3과목 데이터분석",
    "round": "필기",
-   "total": 179,
+   "total": 48,
    "counts": {
-    "ox": 179,
+    "ox": 48,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 179,
+   "withAudio": 48,
    "audioCounts": {
-    "ox": 179,
+    "ox": 48,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 179,
+   "oxWithAudio": 48,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "R 자료구조·결측치·이상치",
-     "total": 32,
+     "name": "통계분석",
+     "total": 18,
      "counts": {
-      "ox": 32,
+      "ox": 18,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 32,
+     "withAudio": 18,
      "audioCounts": {
-      "ox": 32,
+      "ox": 18,
       "calc": 0,
       "short": 0
      },
-     "ox": 32,
-     "oxWithAudio": 32,
+     "ox": 18,
+     "oxWithAudio": 18,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "척도·표본추출·검정·분포",
-     "total": 45,
+     "name": "R기초와 데이터 마트",
+     "total": 12,
      "counts": {
-      "ox": 45,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 45,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "회귀·PCA·MDS·시계열",
-     "total": 30,
+     "name": "정형 데이터 마이닝",
+     "total": 18,
      "counts": {
-      "ox": 30,
+      "ox": 18,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 18,
      "audioCounts": {
-      "ox": 30,
+      "ox": 18,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "분류·앙상블·군집·연관·평가",
-     "total": 72,
-     "counts": {
-      "ox": 72,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 72,
-     "audioCounts": {
-      "ox": 72,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 72,
-     "oxWithAudio": 72,
+     "ox": 18,
+     "oxWithAudio": 18,
      "hiddenShort": 0
     }
    ],

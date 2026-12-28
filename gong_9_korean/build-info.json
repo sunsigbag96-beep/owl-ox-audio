@@ -1,0 +1,40 @@
+{
+ "examId": "gong_9_korean",
+ "order": 35,
+ "name": "9급 국어",
+ "builtAt": "2026-12-28T17:07:25+09:00",
+ "buildHash": "d95836f4",
+ "cacheName": "owl-frame-gong_9_korean-d95836f4",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "9급 국어",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  }
+ ],
+ "units": 6,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/gong_9_korean/main/s0.json": "23c41c145f799a7d2ec9bb9355171c37aea0825461c6f35ae6b5318e840a6498",
+  "audio_index": "1411b73a77655601b710ee8d5c0a8950986efb0de79744aecdd620588b834a44",
+  "catalog": "150f8f91eeef84ba8d6241f7cb7a6d553be5c9ee9e0d6c393b915e4267e4e62e"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1895597,
+ "distMB": 1.81
+}

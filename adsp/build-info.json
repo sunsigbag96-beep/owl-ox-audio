@@ -2,61 +2,61 @@
  "examId": "adsp",
  "order": 19,
  "name": "ADsP(데이터분석 준전문가)",
- "builtAt": "2026-12-28T04:25:21+09:00",
- "buildHash": "64cc3346",
- "cacheName": "owl-frame-adsp-64cc3346",
- "total": 300,
+ "builtAt": "2026-12-28T17:05:28+09:00",
+ "buildHash": "2b37bc26",
+ "cacheName": "owl-frame-adsp-2b37bc26",
+ "total": 80,
  "counts": {
-  "ox": 300,
+  "ox": 80,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "데이터 이해",
+   "name": "1과목 데이터 이해",
    "round": "필기",
-   "total": 61,
-   "withAudio": 61,
+   "total": 16,
+   "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 2
+   "units": 3
   },
   {
    "si": 1,
-   "name": "데이터분석 기획",
+   "name": "2과목 데이터분석 기획",
    "round": "필기",
-   "total": 60,
-   "withAudio": 60,
+   "total": 16,
+   "withAudio": 16,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
   },
   {
    "si": 2,
-   "name": "데이터분석",
+   "name": "3과목 데이터분석",
    "round": "필기",
-   "total": 179,
-   "withAudio": 179,
+   "total": 48,
+   "withAudio": 48,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 3
   }
  ],
  "units": 8,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/adsp/main/s0.json": "bf1c71164884638f5e253dd155695b199e42d760adc62c1126736070b88e442c",
-  "exams/adsp/main/s1.json": "7da85ab08acdbaf7f81952ef4d0c09aed6030eed9dd943e563f424aa0e7c8834",
-  "exams/adsp/main/s2.json": "1dc6394e38d19062370b0b2f8e20b830f314b58c0bcfe613301a37c908069401",
-  "audio_index": "68147f8c9973ac157e62eb8d2d8c8f94d943e0af3ec0b6ae11d8fa026df6c362",
-  "catalog": "e10aea86fae416777651c48265f91ae87f6800dd1a41127be503ee2c3eb9ed76"
+  "exams/adsp/main/s0.json": "f4e138a87450e3f8f7e961ca019868fc53da862e688db7c7ad6d8adc29f5161d",
+  "exams/adsp/main/s1.json": "fd63d498535d2f688c30b5b062a6af35310c6db7761a9beba54910b6e1d018e4",
+  "exams/adsp/main/s2.json": "d6a291c2a8bf8733ac5185e9619eccbdbc4a7bea8f1736a703cd632b2915cd8f",
+  "audio_index": "58a656ee07d37cf69d22888294ff4139aa28ad255eec2f470ee062b4087c4735",
+  "catalog": "db2dda83bc5755691143463c45585346edc894da04e7bbf2fbdab7eb6425f4e6"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2406086,
- "distMB": 2.29
+ "distBytes": 1894456,
+ "distMB": 1.81
 }

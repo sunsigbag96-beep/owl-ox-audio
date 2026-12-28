@@ -3,13 +3,13 @@
  "examId": "sobangmech",
  "order": 8,
  "name": "소방설비기사(기계)",
- "nameLong": "소방설비기사(기계분야)(국가기술자격)",
+ "nameLong": "소방설비기사(기계) 필기 4과목 80문항(v7.5 정예) — 한국산업인력공단 큐넷 소방설비기사(기계분야) 시험",
  "shortName": "소방설비기사기계OX",
  "appTitle": "부엉이 소방설비기사(기계) 기출 OX 문제집",
  "appName": "부엉이 소방설비기사(기계) 기출 OX 문제집",
- "description": "출퇴근·자투리 시간에 누르고 답하며 익히는 소방설비기사(기계) 필기 4과목 O/X·계산. 3단 해설·오답노트·마스터 모드.",
+ "description": "소방설비기사(기계) 필기 4과목(소방원론·소방유체역학·소방관계법규·소방기계시설의 구조 및 원리) v7.5 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 필기 4과목 80문항 전체를 담은 완결판은 아니고 핵심 쟁점 80문항만 담은 범위 한정판이에요.",
  "brand": {
-  "sub": "필기 4과목 · 2026~2027 시험 대비",
+  "sub": "필기 4과목 80문항 · v7.5 정예",
   "mascotVariant": {
    "id": "steel-gold",
    "label": "딥 스틸 그레이 소방기계 부엉이",
@@ -42,8 +42,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "문항별 표시 — NFPC·NFTC 2026-03-01 개정 · 소방법령 2026 기준",
-  "builtAt": "2026-12-26",
+  "lawAsOf": "한국산업인력공단 소방설비기사(기계) 출제기준 · NFPC·NFTC 2026-03-01 개정·소방법령 2026-12-28 현행 기준 · 필기 4과목 80문항 v7.5 정예 범위 한정판 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
   "allowShort": false
  },
  "rounds": [
@@ -59,7 +59,7 @@
  ],
  "schedule": {
   "basis": "2027년 시험 일정은 아직 공식 공고 전 — 한국산업인력공단(Q-Net) 공고 확인 중",
-  "caution": "시험일·접수기간·합격발표일은 공식 시행계획 공고가 나오면 이 화면에 반영돼요. 지어낸 날짜는 넣지 않았어요.",
+  "caution": "시험일·접수기간·합격발표일은 공식 시행계획 공고가 나오면 이 화면에 반영돼요. 지어낸 날짜는 넣지 않았어요. 소방설비기사(기계) 필기는 4과목 80문항·2시간이고, 이 앱은 4과목 핵심 쟁점 v7.5 정예 80문항만 담은 범위 한정판이에요.",
   "sessions": {
    "필기": {
     "examDate": null,
@@ -76,7 +76,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격 시험 기준(현행) — Q-Net 2026.1.1~2027.12.31 출제기준 · 시행계획 공고 시 재확인",
+  "basis": "국가기술자격 시험 기준(현행) — Q-Net 소방설비기사(기계분야) 종목안내·출제기준 확인(2026-12-28) · 기사 필기: 과목당 100점 만점에 매 과목 40점 이상, 전 과목 평균 60점 이상 · 필기 4과목(소방원론·소방유체역학·소방관계법규·소방기계시설의 구조 및 원리) 과목당 20문항 총 80문항·120분(과목당 30분) · 이 앱은 4과목 핵심 쟁점 80문항(v7.5 정예)만 담은 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -84,7 +84,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "4과목 각 20문항(과목당 30분) · 총 80문항 · 2시간 · 객관식 4지 택일형(소방원론 · 소방유체역학 · 소방관계법규 · 소방기계시설의 구조 및 원리). 필기 합격 후 실기(필답형·소방기계시설 설계 및 시공 실무) 응시 자격이 주어져요. 세부 일정·문항 수는 공고 확인 중이에요."
+    "note": "소방설비기사(기계) 필기는 4과목(소방원론·소방유체역학·소방관계법규·소방기계시설의 구조 및 원리) 각 20문항(과목당 30분) · 총 80문항 · 2시간 · 객관식 4지 택일형이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 필기 합격 후 실기(필답형·소방기계시설 설계 및 시공 실무) 응시 자격이 주어져요. 이 앱은 4과목 핵심 쟁점 v7.5 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -93,7 +93,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "sobangmech"
+   "fire_mech_eng_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -206,582 +206,55 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceNotice": "문항은 한국산업인력공단(Q-Net)에 공개된 기출문제와 공개 복원자료를 주제·보기 단위로 대조해 자체 문장으로 재구성한 OX·계산 문제이며, 공개 기출 원문을 그대로 전재하지 않습니다. 기출 문항 3,395건(85.2%)은 복원자료를 바탕으로 한 것으로 라이선스·이용 조건을 확인 중이며, 자체 제작·자체 창작 변형 592건은 직접 작성했습니다. 문항별 출처와 라이선스 확인 상태를 데이터에 표시하며, 공공저작물을 사용한 부분은 해당 이용 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+  "sourceNotice": "이 앱의 문항은 한국산업인력공단 소방설비기사(기계) 출제기준과 2026-12-28 현행 소방법령·NFPC·NFTC(2026-03-01 개정) 기준을 바탕으로 직접 작성한 자체 창작 변형 v7.5 정예 80문항입니다. 소방원론·소방유체역학·소방관계법규·소방기계시설의 구조 및 원리 4과목 핵심 쟁점 80문항만 담은 범위 한정판으로, 4과목 80문항 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다.",
+  "sourceShort": "소방설비기사(기계) 출제기준·NFPC·NFTC 2026-12-28 현행 기준 기반 자체 창작 변형 v7.5 정예 80문항"
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 3987,
+ "total": 80,
  "counts": {
-  "ox": 2870,
-  "calc": 1117,
+  "ox": 80,
+  "calc": 0,
   "short": 0
  },
- "withAudio": 3987,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "소방원론",
+   "name": "1과목 소방원론",
    "round": "필기",
-   "total": 1031,
+   "total": 20,
    "counts": {
-    "ox": 937,
-    "calc": 94,
+    "ox": 20,
+    "calc": 0,
     "short": 0
    },
-   "withAudio": 1031,
+   "withAudio": 20,
    "audioCounts": {
-    "ox": 937,
-    "calc": 94,
+    "ox": 20,
+    "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 937,
+   "oxWithAudio": 20,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "연소이론",
-     "total": 301,
-     "counts": {
-      "ox": 245,
-      "calc": 56,
-      "short": 0
-     },
-     "withAudio": 301,
-     "audioCounts": {
-      "ox": 245,
-      "calc": 56,
-      "short": 0
-     },
-     "ox": 245,
-     "oxWithAudio": 245,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "화재론",
-     "total": 116,
-     "counts": {
-      "ox": 113,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 116,
-     "audioCounts": {
-      "ox": 113,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 113,
-     "oxWithAudio": 113,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "폭발이론",
-     "total": 37,
-     "counts": {
-      "ox": 37,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 37,
-     "audioCounts": {
-      "ox": 37,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 37,
-     "oxWithAudio": 37,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "연기거동",
-     "total": 61,
-     "counts": {
-      "ox": 61,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 61,
-     "audioCounts": {
-      "ox": 61,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 61,
-     "oxWithAudio": 61,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "소화원리",
-     "total": 70,
-     "counts": {
-      "ox": 68,
-      "calc": 2,
-      "short": 0
-     },
-     "withAudio": 70,
-     "audioCounts": {
-      "ox": 68,
-      "calc": 2,
-      "short": 0
-     },
-     "ox": 68,
-     "oxWithAudio": 68,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "소화약제",
-     "total": 257,
-     "counts": {
-      "ox": 227,
-      "calc": 30,
-      "short": 0
-     },
-     "withAudio": 257,
-     "audioCounts": {
-      "ox": 227,
-      "calc": 30,
-      "short": 0
-     },
-     "ox": 227,
-     "oxWithAudio": 227,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "위험물기초",
-     "total": 118,
-     "counts": {
-      "ox": 118,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 118,
-     "audioCounts": {
-      "ox": 118,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 118,
-     "oxWithAudio": 118,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "건축방재",
-     "total": 71,
-     "counts": {
-      "ox": 68,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 71,
-     "audioCounts": {
-      "ox": 68,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 68,
-     "oxWithAudio": 68,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 1,
-   "name": "소방유체역학",
-   "round": "필기",
-   "total": 1166,
-   "counts": {
-    "ox": 365,
-    "calc": 801,
-    "short": 0
-   },
-   "withAudio": 1166,
-   "audioCounts": {
-    "ox": 365,
-    "calc": 801,
-    "short": 0
-   },
-   "oxWithAudio": 365,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "유체성질",
-     "total": 235,
-     "counts": {
-      "ox": 104,
-      "calc": 131,
-      "short": 0
-     },
-     "withAudio": 235,
-     "audioCounts": {
-      "ox": 104,
-      "calc": 131,
-      "short": 0
-     },
-     "ox": 104,
-     "oxWithAudio": 104,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "정수압·부력",
-     "total": 197,
-     "counts": {
-      "ox": 36,
-      "calc": 161,
-      "short": 0
-     },
-     "withAudio": 197,
-     "audioCounts": {
-      "ox": 36,
-      "calc": 161,
-      "short": 0
-     },
-     "ox": 36,
-     "oxWithAudio": 36,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "연속·베르누이",
-     "total": 241,
-     "counts": {
-      "ox": 74,
-      "calc": 167,
-      "short": 0
-     },
-     "withAudio": 241,
-     "audioCounts": {
-      "ox": 74,
-      "calc": 167,
-      "short": 0
-     },
-     "ox": 74,
-     "oxWithAudio": 74,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "관마찰·손실",
-     "total": 150,
-     "counts": {
-      "ox": 40,
-      "calc": 110,
-      "short": 0
-     },
-     "withAudio": 150,
-     "audioCounts": {
-      "ox": 40,
-      "calc": 110,
-      "short": 0
-     },
-     "ox": 40,
-     "oxWithAudio": 40,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "열역학기초",
-     "total": 220,
-     "counts": {
-      "ox": 56,
-      "calc": 164,
-      "short": 0
-     },
-     "withAudio": 220,
-     "audioCounts": {
-      "ox": 56,
-      "calc": 164,
-      "short": 0
-     },
-     "ox": 56,
-     "oxWithAudio": 56,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "펌프이론",
-     "total": 111,
-     "counts": {
-      "ox": 47,
-      "calc": 64,
-      "short": 0
-     },
-     "withAudio": 111,
-     "audioCounts": {
-      "ox": 47,
-      "calc": 64,
-      "short": 0
-     },
-     "ox": 47,
-     "oxWithAudio": 47,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "배관설계",
-     "total": 12,
-     "counts": {
-      "ox": 8,
-      "calc": 4,
-      "short": 0
-     },
-     "withAudio": 12,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 4,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 2,
-   "name": "소방관계법규",
-   "round": "필기",
-   "total": 927,
-   "counts": {
-    "ox": 864,
-    "calc": 63,
-    "short": 0
-   },
-   "withAudio": 927,
-   "audioCounts": {
-    "ox": 864,
-    "calc": 63,
-    "short": 0
-   },
-   "oxWithAudio": 864,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "소방기본법",
-     "total": 172,
-     "counts": {
-      "ox": 169,
-      "calc": 3,
-      "short": 0
-     },
-     "withAudio": 172,
-     "audioCounts": {
-      "ox": 169,
-      "calc": 3,
-      "short": 0
-     },
-     "ox": 169,
-     "oxWithAudio": 169,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "화재예방법",
-     "total": 113,
-     "counts": {
-      "ox": 112,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 113,
-     "audioCounts": {
-      "ox": 112,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 112,
-     "oxWithAudio": 112,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "소방시설법",
-     "total": 317,
-     "counts": {
-      "ox": 296,
-      "calc": 21,
-      "short": 0
-     },
-     "withAudio": 317,
-     "audioCounts": {
-      "ox": 296,
-      "calc": 21,
-      "short": 0
-     },
-     "ox": 296,
-     "oxWithAudio": 296,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "소방시설공사업법",
-     "total": 159,
-     "counts": {
-      "ox": 153,
-      "calc": 6,
-      "short": 0
-     },
-     "withAudio": 159,
-     "audioCounts": {
-      "ox": 153,
-      "calc": 6,
-      "short": 0
-     },
-     "ox": 153,
-     "oxWithAudio": 153,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "위험물안전관리법",
-     "total": 166,
-     "counts": {
-      "ox": 134,
-      "calc": 32,
-      "short": 0
-     },
-     "withAudio": 166,
-     "audioCounts": {
-      "ox": 134,
-      "calc": 32,
-      "short": 0
-     },
-     "ox": 134,
-     "oxWithAudio": 134,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 3,
-   "name": "소방기계시설의 구조 및 원리",
-   "round": "필기",
-   "total": 863,
-   "counts": {
-    "ox": 704,
-    "calc": 159,
-    "short": 0
-   },
-   "withAudio": 863,
-   "audioCounts": {
-    "ox": 704,
-    "calc": 159,
-    "short": 0
-   },
-   "oxWithAudio": 704,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "소화기구",
-     "total": 78,
-     "counts": {
-      "ox": 62,
-      "calc": 16,
-      "short": 0
-     },
-     "withAudio": 78,
-     "audioCounts": {
-      "ox": 62,
-      "calc": 16,
-      "short": 0
-     },
-     "ox": 62,
-     "oxWithAudio": 62,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "옥내소화전설비",
-     "total": 44,
-     "counts": {
-      "ox": 33,
-      "calc": 11,
-      "short": 0
-     },
-     "withAudio": 44,
-     "audioCounts": {
-      "ox": 33,
-      "calc": 11,
-      "short": 0
-     },
-     "ox": 33,
-     "oxWithAudio": 33,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "옥외소화전설비",
-     "total": 29,
-     "counts": {
-      "ox": 19,
-      "calc": 10,
-      "short": 0
-     },
-     "withAudio": 29,
-     "audioCounts": {
-      "ox": 19,
-      "calc": 10,
-      "short": 0
-     },
-     "ox": 19,
-     "oxWithAudio": 19,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "스프링클러설비",
-     "total": 144,
-     "counts": {
-      "ox": 122,
-      "calc": 22,
-      "short": 0
-     },
-     "withAudio": 144,
-     "audioCounts": {
-      "ox": 122,
-      "calc": 22,
-      "short": 0
-     },
-     "ox": 122,
-     "oxWithAudio": 122,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "간이스프링클러설비",
-     "total": 6,
+     "name": "화재·연소 이론",
+     "total": 5,
      "counts": {
       "ox": 5,
-      "calc": 1,
+      "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 5,
      "audioCounts": {
       "ox": 5,
-      "calc": 1,
+      "calc": 0,
       "short": 0
      },
      "ox": 5,
@@ -789,288 +262,436 @@
      "hiddenShort": 0
     },
     {
+     "ui": 1,
+     "name": "소화 이론",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "위험물·특수화재 개요",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "화재역학·건축방재 기초",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "2과목 소방유체역학",
+   "round": "필기",
+   "total": 20,
+   "counts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 20,
+   "audioCounts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 20,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "베르누이·에너지 방정식",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "관 마찰손실·배관",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "열역학·열전달 기초",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "유체의 성질·정역학",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "펌프·송풍기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "3과목 소방관계법규",
+   "round": "필기",
+   "total": 20,
+   "counts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 20,
+   "audioCounts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 20,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "소방시설 설치 및 관리에 관한 법률",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "소방기본법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "위험물안전관리법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "소방시설공사업법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "화재의 예방 및 안전관리에 관한 법률",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "4과목 소방기계시설의 구조 및 원리",
+   "round": "필기",
+   "total": 20,
+   "counts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 20,
+   "audioCounts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 20,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "포·물분무·미분무설비",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "소화활동설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "스프링클러설비",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "소화기구·옥내외소화전",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "피난구조·소화용수설비",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
      "ui": 5,
-     "name": "화재조기진압용",
-     "total": 7,
+     "name": "가스계·분말소화설비",
+     "total": 3,
      "counts": {
-      "ox": 6,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 7,
-     "audioCounts": {
-      "ox": 6,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 6,
-     "oxWithAudio": 6,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "물분무소화설비",
-     "total": 34,
-     "counts": {
-      "ox": 24,
-      "calc": 10,
-      "short": 0
-     },
-     "withAudio": 34,
-     "audioCounts": {
-      "ox": 24,
-      "calc": 10,
-      "short": 0
-     },
-     "ox": 24,
-     "oxWithAudio": 24,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "미분무소화설비",
-     "total": 9,
-     "counts": {
-      "ox": 8,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 9,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 8,
-     "name": "포소화설비",
-     "total": 52,
-     "counts": {
-      "ox": 42,
-      "calc": 10,
-      "short": 0
-     },
-     "withAudio": 52,
-     "audioCounts": {
-      "ox": 42,
-      "calc": 10,
-      "short": 0
-     },
-     "ox": 42,
-     "oxWithAudio": 42,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "이산화탄소소화설비",
-     "total": 71,
-     "counts": {
-      "ox": 51,
-      "calc": 20,
-      "short": 0
-     },
-     "withAudio": 71,
-     "audioCounts": {
-      "ox": 51,
-      "calc": 20,
-      "short": 0
-     },
-     "ox": 51,
-     "oxWithAudio": 51,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 10,
-     "name": "할론소화설비",
-     "total": 19,
-     "counts": {
-      "ox": 17,
-      "calc": 2,
-      "short": 0
-     },
-     "withAudio": 19,
-     "audioCounts": {
-      "ox": 17,
-      "calc": 2,
-      "short": 0
-     },
-     "ox": 17,
-     "oxWithAudio": 17,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 11,
-     "name": "할로겐화합물설비",
-     "total": 18,
-     "counts": {
-      "ox": 16,
-      "calc": 2,
-      "short": 0
-     },
-     "withAudio": 18,
-     "audioCounts": {
-      "ox": 16,
-      "calc": 2,
-      "short": 0
-     },
-     "ox": 16,
-     "oxWithAudio": 16,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 12,
-     "name": "분말소화설비",
-     "total": 59,
-     "counts": {
-      "ox": 45,
-      "calc": 14,
-      "short": 0
-     },
-     "withAudio": 59,
-     "audioCounts": {
-      "ox": 45,
-      "calc": 14,
-      "short": 0
-     },
-     "ox": 45,
-     "oxWithAudio": 45,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 13,
-     "name": "소화펌프·배관",
-     "total": 47,
-     "counts": {
-      "ox": 38,
-      "calc": 9,
-      "short": 0
-     },
-     "withAudio": 47,
-     "audioCounts": {
-      "ox": 38,
-      "calc": 9,
-      "short": 0
-     },
-     "ox": 38,
-     "oxWithAudio": 38,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 14,
-     "name": "제연설비",
-     "total": 40,
-     "counts": {
-      "ox": 34,
-      "calc": 6,
-      "short": 0
-     },
-     "withAudio": 40,
-     "audioCounts": {
-      "ox": 34,
-      "calc": 6,
-      "short": 0
-     },
-     "ox": 34,
-     "oxWithAudio": 34,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 15,
-     "name": "부속실제연설비",
-     "total": 12,
-     "counts": {
-      "ox": 12,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 12,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 16,
-     "name": "연결송수관설비",
-     "total": 75,
-     "counts": {
-      "ox": 63,
-      "calc": 12,
-      "short": 0
-     },
-     "withAudio": 75,
-     "audioCounts": {
-      "ox": 63,
-      "calc": 12,
-      "short": 0
-     },
-     "ox": 63,
-     "oxWithAudio": 63,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 17,
-     "name": "연결살수설비",
-     "total": 24,
-     "counts": {
-      "ox": 23,
-      "calc": 1,
-      "short": 0
-     },
-     "withAudio": 24,
-     "audioCounts": {
-      "ox": 23,
-      "calc": 1,
-      "short": 0
-     },
-     "ox": 23,
-     "oxWithAudio": 23,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 18,
-     "name": "피난기구",
-     "total": 71,
-     "counts": {
-      "ox": 66,
-      "calc": 5,
-      "short": 0
-     },
-     "withAudio": 71,
-     "audioCounts": {
-      "ox": 66,
-      "calc": 5,
-      "short": 0
-     },
-     "ox": 66,
-     "oxWithAudio": 66,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 19,
-     "name": "상수도소화용수설비",
-     "total": 24,
-     "counts": {
-      "ox": 18,
-      "calc": 6,
-      "short": 0
-     },
-     "withAudio": 24,
-     "audioCounts": {
-      "ox": 18,
-      "calc": 6,
-      "short": 0
-     },
-     "ox": 18,
-     "oxWithAudio": 18,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],

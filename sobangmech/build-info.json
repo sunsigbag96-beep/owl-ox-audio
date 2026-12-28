@@ -2,72 +2,72 @@
  "examId": "sobangmech",
  "order": 8,
  "name": "소방설비기사(기계)",
- "builtAt": "2026-12-27T17:32:58+09:00",
- "buildHash": "508f3fe4",
- "cacheName": "owl-frame-sobangmech-508f3fe4",
- "total": 3987,
+ "builtAt": "2026-12-28T17:05:28+09:00",
+ "buildHash": "57967806",
+ "cacheName": "owl-frame-sobangmech-57967806",
+ "total": 80,
  "counts": {
-  "ox": 2870,
-  "calc": 1117,
+  "ox": 80,
+  "calc": 0,
   "short": 0
  },
- "withAudio": 3987,
+ "withAudio": 80,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "소방원론",
+   "name": "1과목 소방원론",
    "round": "필기",
-   "total": 1031,
-   "withAudio": 1031,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 4
   },
   {
    "si": 1,
-   "name": "소방유체역학",
+   "name": "2과목 소방유체역학",
    "round": "필기",
-   "total": 1166,
-   "withAudio": 1166,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 7
+   "units": 5
   },
   {
    "si": 2,
-   "name": "소방관계법규",
+   "name": "3과목 소방관계법규",
    "round": "필기",
-   "total": 927,
-   "withAudio": 927,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
   },
   {
    "si": 3,
-   "name": "소방기계시설의 구조 및 원리",
+   "name": "4과목 소방기계시설의 구조 및 원리",
    "round": "필기",
-   "total": 863,
-   "withAudio": 863,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 20
+   "units": 6
   }
  ],
- "units": 40,
+ "units": 20,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/sobangmech/main/s0.json": "d642b17b6a67a9cef391df825c3a0439ad9501ad3bcee54e88a1073bda178194",
-  "exams/sobangmech/main/s1.json": "1d0ad22ef6efa492c9949a74ee2492bda200c9686477f235addf5ab7504f5adf",
-  "exams/sobangmech/main/s2.json": "55c57d325aeda5d2b214892bae533ef67c0e066357e506e796fbc32d47415950",
-  "exams/sobangmech/main/s3.json": "f8ae4dab7ffb4cdb71e140fb388cda5cc177407e5a9f292b35d29d9a39f70420",
-  "audio_index": "02eb35895da46872a5a09c5b84fe34a81a862059e6fb2f5b58b593265b4aec6c",
-  "catalog": "fab52349166f9002e36e409a5a6abf14dc81c3604efdd76d10b6c17027abcc7d"
+  "exams/sobangmech/main/s0.json": "aef77676506ab960a393ad09d04c628f1234f7d21764a81811c31f2cfc6aa243",
+  "exams/sobangmech/main/s1.json": "a17d875eb0b7b2d9766142170e786269786e2f5bd918a12b560a67992e57d254",
+  "exams/sobangmech/main/s2.json": "e85100ec92f81b4b72d1c5b1f8cd89ba9cf3cabc76e6d6f4b9361029fadd2f89",
+  "exams/sobangmech/main/s3.json": "766802e37b9d9ca7d6196a5a5e4c9129623aa4f1346da8547345b497ccaa050e",
+  "audio_index": "93f9ac38953c4cac971b315832be3ca1cc7b06c2d74e6622bbfbb1b8f1a9699a",
+  "catalog": "1b554382836d93ef897ad824f855ad3f5e2eca39bf322b01486fe3bf70f04a89"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 14238005,
- "distMB": 13.58
+ "distBytes": 1909508,
+ "distMB": 1.82
 }
