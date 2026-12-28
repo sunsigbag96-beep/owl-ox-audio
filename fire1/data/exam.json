@@ -3,13 +3,13 @@
  "examId": "fire1",
  "order": 13,
  "name": "소방안전관리자 1급",
- "nameLong": "소방안전관리자 1급(한국소방안전원)",
+ "nameLong": "소방안전관리자 1급 2과목 100문항(v7.5 정예) — 한국소방안전원 소방안전관리자 1급 시험",
  "shortName": "소방안전1급OX",
  "appTitle": "부엉이 소방안전관리자 1급 기출 OX 문제집",
  "appName": "부엉이 소방안전관리자 1급 기출 OX 문제집",
- "description": "소방안전관리자 1급 제1·제2과목 50문항·60분 시험을 위해 선임 기준·소방관계법령·점검·훈련·서식까지 짚어 주는 1급 O/X 문제집. 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "소방안전관리자 1급 제1·제2과목(소방안전관리 이론·법령·시설 49 · 소방시설 점검·계획·훈련·서식 51) v7.5 정예 100문항을 O/X로 익히는 문제집. 선임 기준·소방관계법령·소방시설 점검·소방계획서·훈련·응급처치 핵심을 3단 해설·오답노트·마스터 모드·아나운서 음성으로 익혀요. 실제 시험은 제1·제2과목 각 25문항 총 50문항·60분이며, 이 앱은 핵심 쟁점 v7.5 정예 100문항만 담은 범위 한정판이에요.",
  "brand": {
-  "sub": "제1·제2과목 50문항 · 60분",
+  "sub": "제1·제2과목 50문항 · 60분 · v7.5 정예 100문항",
   "mascotVariant": {
    "id": "oker-amber",
    "label": "딥 오커 앰버 소방안전관리 부엉이",
@@ -43,7 +43,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "화재의 예방 및 안전관리에 관한 법률 시행령·시행규칙 별표 4(개정 2025. 6. 26., 2026. 7. 1. 시행) · 한국소방안전원 1급 출제기준 2026 기준",
+  "lawAsOf": "화재의 예방 및 안전관리에 관한 법률 시행령·시행규칙 별표 4(개정 2025. 6. 26., 2026. 7. 1. 시행) · 한국소방안전원 1급 출제기준 2026 기준 · 2026-12-28 현행 법령 기준 · 1급 2과목 100문항 v7.5 정예 범위 한정판 · 2026-12-28 확인",
   "builtAt": "2026-12-28",
   "allowShort": false
  },
@@ -58,7 +58,7 @@
  ],
  "schedule": {
   "basis": "한국소방안전원(KFSI) 1급 소방안전관리자 시험은 월 1회 이상 지부별 공고·접수 — 2026-12-28 확인 기준 회차 일정은 공식 공고 확인 필요",
-  "caution": "시험일·접수기간·합격발표일은 한국소방안전원(www.kfsi.or.kr) 공식 공고와 지부 잔여석을 확인해야 해요. 지어낸 날짜는 넣지 않았어요.",
+  "caution": "시험일·접수기간·합격발표일은 한국소방안전원(www.kfsi.or.kr) 공식 공고와 지부 잔여석을 확인해야 해요. 지어낸 날짜는 넣지 않았어요. 실제 시험은 제1과목 25문항 + 제2과목 25문항 = 50문항·60분이고, 이 앱은 핵심 쟁점 v7.5 정예 100문항만 담은 범위 한정판이에요.",
   "sessions": {
    "1급": {
     "examDate": null,
@@ -75,7 +75,7 @@
   }
  },
  "passCriteria": {
-  "basis": "화재의 예방 및 안전관리에 관한 법률 시행규칙 제22조① · 같은 규칙 별표 4<개정 2025. 6. 26.> · 한국소방안전원 1급 소방안전관리자 시험 안내(Ver 24.4) 확인(2026-12-28) — 매 과목 100점 만점 기준 과목당 40점 이상, 전 과목 평균 70점 이상 · 제1과목 25 + 제2과목 25 = 50문항 · 60분 · 문항당 4점",
+  "basis": "화재의 예방 및 안전관리에 관한 법률 시행규칙 제22조① · 같은 규칙 별표 4<개정 2025. 6. 26.> · 한국소방안전원 1급 소방안전관리자 시험 안내(Ver 24.4) 확인(2026-12-28) — 매 과목 100점 만점 기준 과목당 40점 이상, 전 과목 평균 70점 이상 · 제1과목 25 + 제2과목 25 = 50문항 · 60분 · 문항당 4점 · 이 앱은 1급 2과목 100문항(v7.5 정예)만 수록 — 합격선 70·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "1급": {
     "type": "절대평가",
@@ -83,7 +83,7 @@
      "매 과목 100점 만점 기준 · 과목당 40점 이상",
      "전 과목 평균 70점 이상"
     ],
-    "note": "1급 소방안전관리자 시험은 제1과목 25문항 + 제2과목 25문항 = 50문항 · 60분 · 문항당 4점 · 객관식 4지 1선택(기입형 포함 가능)이에요. 매 과목 40점 이상이면서 전 과목 평균 70점 이상이어야 합격이에요. 시험일·장소는 한국소방안전원 공고를 확인하세요."
+    "note": "1급 소방안전관리자 시험은 제1과목 25문항 + 제2과목 25문항 = 50문항 · 60분 · 문항당 4점 · 객관식 4지 1선택(기입형 포함 가능)이에요. 매 과목 40점 이상이면서 전 과목 평균 70점 이상이어야 합격이에요. 이 앱은 제1·제2과목 핵심 쟁점 v7.5 정예 100문항만 담은 범위 한정판이며, 성취도 합격선 70·과락선 40은 이 앱 범위 기준이에요. 시험일·장소는 한국소방안전원 공고를 확인하세요."
    }
   },
   "passLine": 70,
@@ -92,7 +92,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "fire1"
+   "fire1_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -180,116 +180,287 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국소방안전원(KFSI) · 화재예방법 및 시행령·시행규칙",
-  "sourceShort": "소방안전관리자 1급 출제 범위(화재예방법 시행규칙 별표 4) 기반 자체 창작 변형 291문항",
-  "sourceNotice": "이 앱의 문항은 화재의 예방 및 안전관리에 관한 법률 시행규칙 별표 4의 1급 소방안전관리자 시험 범위를 기준으로 직접 작성한 자체 창작 변형 291문항(원고 300문항 중 사실 확인이 어려운 9문항 제외)입니다. 기출문제의 복제가 아니며, 한국소방안전원(KFSI) 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "소방안전관리자 1급 출제 범위(화재예방법 시행규칙 별표 4) 기반 자체 창작 변형 v7.5 정예 100문항",
+  "sourceNotice": "이 앱의 문항은 화재의 예방 및 안전관리에 관한 법률 시행규칙 별표 4의 1급 소방안전관리자 시험 범위를 기준으로 직접 작성한 자체 창작 변형 v7.5 정예 100문항입니다. 실제 시험 50문항·60분 범위 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 한국소방안전원(KFSI) 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 291,
+ "total": 100,
  "counts": {
-  "ox": 291,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 291,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "제1과목",
+   "name": "제1과목 (소방안전관리 이론·법령·시설)",
    "round": "1급",
-   "total": 147,
+   "total": 49,
    "counts": {
-    "ox": 147,
+    "ox": 49,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 147,
+   "withAudio": 49,
    "audioCounts": {
-    "ox": 147,
+    "ox": 49,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 147,
+   "oxWithAudio": 49,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "특급·1급·2급·3급 및 건설현장 선임 기준",
-     "total": 42,
+     "name": "소방안전관리 업무 및 벌칙",
+     "total": 3,
      "counts": {
-      "ox": 42,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 42,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 42,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 42,
-     "oxWithAudio": 42,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "소방기본법·화재예방법·위험물·전기·가스",
-     "total": 45,
+     "name": "방화구획 및 피난시설",
+     "total": 5,
      "counts": {
-      "ox": 45,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 5,
      "audioCounts": {
-      "ox": 45,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 5,
+     "oxWithAudio": 5,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "연소·소화이론 및 방화구획·피난시설",
-     "total": 30,
+     "name": "건축관계법령",
+     "total": 4,
      "counts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 30,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "소화·경보·피난구조설비 구조와 성능기준",
-     "total": 30,
+     "name": "소방시설의 종류 및 기준",
+     "total": 5,
      "counts": {
-      "ox": 30,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 5,
      "audioCounts": {
-      "ox": 30,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "연소·소화이론",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "위험물·전기·가스 안전관리",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "소방안전관리 대상물 등급 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "화기취급감독 및 공사장",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "경보설비 구조",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "선임 자격·신고·보조자",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "소방관계법령 및 위험물",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "수계 소화설비 구조",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "가스계·간이·물분무등 소화설비",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     }
    ],
@@ -297,99 +468,251 @@
   },
   {
    "si": 1,
-   "name": "제2과목",
+   "name": "제2과목 (소방시설 점검·계획·훈련·서식)",
    "round": "1급",
-   "total": 144,
+   "total": 51,
    "counts": {
-    "ox": 144,
+    "ox": 51,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 144,
+   "withAudio": 51,
    "audioCounts": {
-    "ox": 144,
+    "ox": 51,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 144,
+   "oxWithAudio": 51,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "자체점검(작동·종합) 및 설비별 점검",
-     "total": 55,
+     "name": "화재사례 및 기록관리",
+     "total": 1,
      "counts": {
-      "ox": 55,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 55,
+     "withAudio": 1,
      "audioCounts": {
-      "ox": 55,
+      "ox": 1,
       "calc": 0,
       "short": 0
      },
-     "ox": 55,
-     "oxWithAudio": 55,
+     "ox": 1,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "소방계획서 작성·피난약자·업무 기록",
-     "total": 30,
+     "name": "경보설비 점검 실습",
+     "total": 7,
      "counts": {
-      "ox": 30,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 30,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "훈련 주기·초기대응·심폐소생술",
-     "total": 44,
+     "name": "소화설비 점검 실습",
+     "total": 11,
      "counts": {
-      "ox": 44,
+      "ox": 11,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 44,
+     "withAudio": 11,
      "audioCounts": {
-      "ox": 44,
+      "ox": 11,
       "calc": 0,
       "short": 0
      },
-     "ox": 44,
-     "oxWithAudio": 44,
+     "ox": 11,
+     "oxWithAudio": 11,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "서식 기재·보관·불량 사항 조치",
-     "total": 15,
+     "name": "자위소방대 운영",
+     "total": 2,
      "counts": {
-      "ox": 15,
+      "ox": 2,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 15,
+     "withAudio": 2,
      "audioCounts": {
-      "ox": 15,
+      "ox": 2,
       "calc": 0,
       "short": 0
      },
-     "ox": 15,
-     "oxWithAudio": 15,
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "구조 및 응급처치",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "소방계획서 수립 및 기록",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "작동기능점검표 작성",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "소방안전 교육·훈련",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "자체점검 제도",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "피난·제연설비 점검 실습",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "피난약자 피난계획",
+     "total": 1,
+     "counts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 1,
+     "audioCounts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1,
+     "oxWithAudio": 1,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "초기대응 및 119 신고",
+     "total": 1,
+     "counts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 1,
+     "audioCounts": {
+      "ox": 1,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1,
+     "oxWithAudio": 1,
      "hiddenShort": 0
     }
    ],
