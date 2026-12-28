@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 군무원 행정법 기출 OX 문제집",
+  "short_name": "군무원행정법OX",
+  "description": "군무원 행정법(행정법 서론과 행정기본법·행정입법과 행정계획·행정지도·행정행위의 개념과 종류·효력과 하자·행정절차와 정보공개·행정강제와 행정벌·행정구제(행정심판·행정소송)·국가배상과 손실보상·군 행정과 행정법의 연결) v7.1 정예 80문항을 O/X로 익히는 문제집. 과목 40%·총점 60% 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 군무원 행정법 전 범위를 담은 완결판은 아니에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#092020",
+  "theme_color": "#1F5C5C",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

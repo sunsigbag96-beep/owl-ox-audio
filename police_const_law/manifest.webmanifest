@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 경찰공무원 헌법 기출 OX 문제집",
+  "short_name": "경찰헌법OX",
+  "description": "경찰공무원 헌법(헌법총론·한국 헌법의 기본질서·기본권 총론·인간의 존엄과 평등권·신체의 자유·표현의 자유·사생활·주거·통신의 자유·정치적 기본권·사회적 기본권·청구권적 기본권·통치구조 개관) v7.1 정예 80문항을 O/X로 익히는 문제집. 과목 40% 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 순경 공채 헌법 전 범위를 담은 완결판은 아니에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0920",
+  "theme_color": "#201D5D",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

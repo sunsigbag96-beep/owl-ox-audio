@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "examId": "police_crim_law",
+ "groups": [],
+ "items": {},
+ "stats": {
+  "examId": "police_crim_law",
+  "totalItems": 80,
+  "matchedItems": 0,
+  "matchedPct": 0.0,
+  "byGroup": []
+ }
+}

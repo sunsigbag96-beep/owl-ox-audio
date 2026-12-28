@@ -1,0 +1,40 @@
+{
+ "examId": "police_crim_law",
+ "order": 32,
+ "name": "경찰공무원 형사법",
+ "builtAt": "2026-12-28T17:06:02+09:00",
+ "buildHash": "971dd221",
+ "cacheName": "owl-frame-police_crim_law-971dd221",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "경찰공무원 형사법",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  }
+ ],
+ "units": 10,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/police_crim_law/main/s0.json": "1c98e49a4bc5f38dcbb748e5417e6bff93908befc9a895c7aee19d75c98db684",
+  "audio_index": "b67f3591671a59a2babd2d916aa0af406620a39821fa6d2d7551536857c9caf8",
+  "catalog": "b8750f96626da17ce8f4c28c3cd300985985f67504f5c21f50bacd4c8a2a664a"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1909264,
+ "distMB": 1.82
+}

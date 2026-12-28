@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 9급 행정학개론 기출 OX 문제집",
+  "short_name": "9급행정학OX",
+  "description": "9급 행정학개론(행정학 총론·행정 이론·정책론·조직론·인사행정·재무행정·지방행정·행정환류·전자정부) v7.1 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 국가직 9급 공채 행정학개론 전 범위를 담은 완결판은 아니에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#092015",
+  "theme_color": "#1F5C3E",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

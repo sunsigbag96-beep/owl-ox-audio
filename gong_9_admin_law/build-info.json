@@ -1,0 +1,40 @@
+{
+ "examId": "gong_9_admin_law",
+ "order": 29,
+ "name": "9급 행정법총론",
+ "builtAt": "2026-12-28T17:06:02+09:00",
+ "buildHash": "cb650091",
+ "cacheName": "owl-frame-gong_9_admin_law-cb650091",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "9급 행정법총론",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  }
+ ],
+ "units": 6,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/gong_9_admin_law/main/s0.json": "dd69a354cf45e8029bdb27b7326916f6255d1499dcc81f8877e58b1b2a3c9888",
+  "audio_index": "fca27686952763a47aa1cf02d1ec0b5e3ecd260a32972872df8de8a5fcab4d7d",
+  "catalog": "66b4196693ce14ec04ebf6b9f5667c230af95aca8e5338a4e504bc1232bb1805"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1902654,
+ "distMB": 1.81
+}
