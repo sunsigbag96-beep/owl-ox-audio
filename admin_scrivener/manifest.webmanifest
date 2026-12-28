@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 행정사 1차 핵심 기출 OX 문제집",
+  "short_name": "행정사1차OX",
+  "description": "행정사 1차 3과목 75문항 중 행정법·행정학개론(지방자치행정 포함) 핵심 80문항을 O/X로 익히는 핵심편. 모든 과목 40점 이상·평균 60점 이상 합격 기준, 민법(총칙) 미포함 안내 포함. 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0A19",
+  "theme_color": "#382867",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

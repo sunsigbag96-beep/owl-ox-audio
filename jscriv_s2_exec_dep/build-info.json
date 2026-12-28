@@ -1,0 +1,40 @@
+{
+ "examId": "jscriv_s2_exec_dep",
+ "order": 26,
+ "name": "법무사 1차 집행·공탁 심화",
+ "builtAt": "2026-12-28T09:37:44+09:00",
+ "buildHash": "77c05e15",
+ "cacheName": "owl-frame-jscriv_s2_exec_dep-77c05e15",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "민사집행법·공탁법·가족관계등록법 심화",
+   "round": "1차",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jscriv_s2_exec_dep/main/s0.json": "756f49e715711b426e43b2e20cb54356756a09e64bbddb4f7042e4a6e3f93bc3",
+  "audio_index": "559adcd890815ab1b521a5a926e4777bced142731a3a7c5afb055164944c4abf",
+  "catalog": "72bac1cc5117501deada2ef6049ddd28c782424065dabf2f89fe6a90816f9b3f"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1926320,
+ "distMB": 1.84
+}

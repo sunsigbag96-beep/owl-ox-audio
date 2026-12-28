@@ -1,0 +1,40 @@
+{
+ "examId": "judicial_scrivener",
+ "order": 26,
+ "name": "법무사 1차 핵심",
+ "builtAt": "2026-12-28T09:37:44+09:00",
+ "buildHash": "be554058",
+ "cacheName": "owl-frame-judicial_scrivener-be554058",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "민법·민사집행법 핵심",
+   "round": "1차",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/judicial_scrivener/main/s0.json": "483c7b22e5cf0c544489731a86f485231d919359cce6ce7421bb788087d91cf2",
+  "audio_index": "932bbffbdfa1f24b14c781093a0ec91f5cdd677c73265000b6808e513ee94691",
+  "catalog": "bd025dec389c0273aad0dc5eb7651b7967ccffa3e9e95b75a0b30cffd06d1f3b"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1927787,
+ "distMB": 1.84
+}

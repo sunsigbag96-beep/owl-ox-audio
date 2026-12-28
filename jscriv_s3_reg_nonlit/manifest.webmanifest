@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 법무사 1차 심화 S3 부동산등기·상업등기·비송 기출 OX 문제집",
+  "short_name": "법무사S3OX",
+  "description": "법무사 1차 제3과목 상업등기법 및 비송사건절차법과 제4과목 부동산등기법 심화 80문항을 O/X로 익히는 심화편 S3. 매 과목 40점 이상 과락 기준, 상대평가라 목표선 60%는 학습용 자체 기준. 3단 해설·오답노트·마스터 모드·아나운서 음성. 세 법률 전 범위 완결판은 아니에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1917",
+  "theme_color": "#1E4F46",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

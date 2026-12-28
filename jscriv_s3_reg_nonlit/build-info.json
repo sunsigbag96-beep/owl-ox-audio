@@ -1,0 +1,40 @@
+{
+ "examId": "jscriv_s3_reg_nonlit",
+ "order": 26,
+ "name": "법무사 1차 등기·비송 심화",
+ "builtAt": "2026-12-28T09:37:44+09:00",
+ "buildHash": "254a3298",
+ "cacheName": "owl-frame-jscriv_s3_reg_nonlit-254a3298",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "부동산등기법·상업등기법·비송사건절차법 심화",
+   "round": "1차",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 19
+  }
+ ],
+ "units": 19,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jscriv_s3_reg_nonlit/main/s0.json": "b0ea1a377a7fdd247a5dc0ed6e3d744fafa0e0a5a2d5b7e00e6d6a9f325f5266",
+  "audio_index": "f63f2235569bdeb9476dbfe0ec19827cc2d6fc3611e609cec1b42cb7c91d9873",
+  "catalog": "01e1799e96968e2a1f93c4bbf4cc273ceb24a298d6782c12f1ccf8b94ed654c3"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1927486,
+ "distMB": 1.84
+}

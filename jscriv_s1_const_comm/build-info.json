@@ -1,0 +1,40 @@
+{
+ "examId": "jscriv_s1_const_comm",
+ "order": 26,
+ "name": "법무사 1차 헌법·상법 심화",
+ "builtAt": "2026-12-28T09:37:44+09:00",
+ "buildHash": "08356be5",
+ "cacheName": "owl-frame-jscriv_s1_const_comm-08356be5",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "헌법·상법 심화",
+   "round": "1차",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jscriv_s1_const_comm/main/s0.json": "5e753bf8b8a644d4bbc2aba95d47ca3d782f8ddbd68973330e1ff49f44bb41b2",
+  "audio_index": "7cdde1b764af704375cedc7fa04419118d48361cf87efdf86d37bfe31a66e5ed",
+  "catalog": "fde1932cb8c548ad0d95a0e3b33facff8888692e1ba6d9d9b9e28634aa13a60d"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1921888,
+ "distMB": 1.83
+}

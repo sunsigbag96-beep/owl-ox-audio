@@ -1,0 +1,40 @@
+{
+ "examId": "jscriv_s0_civil",
+ "order": 26,
+ "name": "법무사 1차 민법 심화",
+ "builtAt": "2026-12-28T09:37:44+09:00",
+ "buildHash": "d1c2ae27",
+ "cacheName": "owl-frame-jscriv_s0_civil-d1c2ae27",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "민법 심화(총칙·물권·채권·친족상속)",
+   "round": "1차",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/jscriv_s0_civil/main/s0.json": "fbfdbe611ba0fbca207e65b88a7aff0f4cf930bc7cfec9c560db6c51d04e4a53",
+  "audio_index": "c82c5446aa494daf5dd82cebc3f05fc75e40a4bfa4eb78e4a67d30da2fe3c4ba",
+  "catalog": "5168818ac40bd81fad60d357fd605fac1b85c97eba4dc5d3639763297b019b89"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1926257,
+ "distMB": 1.84
+}

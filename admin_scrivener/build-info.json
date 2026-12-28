@@ -1,0 +1,40 @@
+{
+ "examId": "admin_scrivener",
+ "order": 27,
+ "name": "행정사 1차 핵심",
+ "builtAt": "2026-12-28T09:37:44+09:00",
+ "buildHash": "c38a4b0f",
+ "cacheName": "owl-frame-admin_scrivener-c38a4b0f",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "행정법·행정학 핵심",
+   "round": "1차",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/admin_scrivener/main/s0.json": "6fd9b2dac92827cff289394a537b8cc8e359bcb9914cdfc801b28716cd97776f",
+  "audio_index": "eb83ecf0faf11353228afd2145005c2444df79281b84c4fed8e0a6c4126d9479",
+  "catalog": "2986363971ebe56afff13d78c1e491ea2c3026d843c33ef4071bc56db0015bc3"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1921064,
+ "distMB": 1.83
+}
