@@ -2,7 +2,7 @@
  "examId": "jeonggineung",
  "order": 5,
  "name": "전기기능사",
- "builtAt": "2026-12-28T20:35:25+09:00",
+ "builtAt": "2026-12-28T20:57:09+09:00",
  "buildHash": "84316738",
  "cacheName": "owl-frame-jeonggineung-84316738",
  "total": 641,
@@ -51,15 +51,15 @@
  "difficulty": {
   "total": 641,
   "fromSource": 0,
-  "fromMap": 0,
-  "missing": 641,
+  "fromMap": 641,
+  "missing": 0,
   "distribution": {
-   "easy": 0,
-   "medium": 0,
-   "hard": 0
+   "easy": 289,
+   "medium": 288,
+   "hard": 64
   },
-  "mapFile": "",
-  "mapEntries": 0,
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeonggineung.json",
+  "mapEntries": 641,
   "mapUnused": 0
  },
  "sourceSnapshot": {
@@ -71,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2909321,
- "distMB": 2.77
+ "distBytes": 2923999,
+ "distMB": 2.79
 }
