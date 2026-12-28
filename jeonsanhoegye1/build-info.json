@@ -2,61 +2,61 @@
  "examId": "jeonsanhoegye1",
  "order": 14,
  "name": "전산회계 1급",
- "builtAt": "2026-12-28T04:03:06+09:00",
- "buildHash": "424e9675",
- "cacheName": "owl-frame-jeonsanhoegye1-424e9675",
- "total": 300,
+ "builtAt": "2026-12-28T18:19:55+09:00",
+ "buildHash": "07106857",
+ "cacheName": "owl-frame-jeonsanhoegye1-07106857",
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "재무회계",
+   "name": "재무회계(회계원리)",
    "round": "이론",
-   "total": 120,
-   "withAudio": 120,
+   "total": 53,
+   "withAudio": 53,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 8
   },
   {
    "si": 1,
    "name": "원가회계",
    "round": "이론",
-   "total": 90,
-   "withAudio": 90,
+   "total": 27,
+   "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 2
+   "units": 4
   },
   {
    "si": 2,
    "name": "부가가치세",
    "round": "이론",
-   "total": 90,
-   "withAudio": 90,
+   "total": 20,
+   "withAudio": 20,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 2
+   "units": 3
   }
  ],
- "units": 7,
+ "units": 15,
  "dataEmpty": false,
  "devNote": "",
  "sourceSnapshot": {
-  "exams/jeonsanhoegye1/main/s0.json": "a3139cbcf72f01947608f1584e2223b9748643413f00168d7e4401738ad44e2c",
-  "exams/jeonsanhoegye1/main/s1.json": "4af8b46475e3a35d25048b34f40a76458c56c1190d31f8eb1c7ca01f3898466e",
-  "exams/jeonsanhoegye1/main/s2.json": "2137b99c0f8869c52f8b0a40af88b4656923f221f64f94cee0e011fc2da1e78c",
-  "audio_index": "cc9e88ba19f63be8eba6674a216c750f1941d29265b5ee635fbfbb7a2990bdd2",
-  "catalog": "b8233bfdbb3e1d6f780188b97b990ca712a5f410b3f9e15a2f0a2525c0c3c67b"
+  "exams/jeonsanhoegye1/main/s0.json": "f2bc4660a6c346065c83ec41f464e7029eefa4a08ad23479d29863e372af9c92",
+  "exams/jeonsanhoegye1/main/s1.json": "3ad3e8636dddf7adb6894cd2abf0b8177f6b8fe032f146051cca04d4e4a4c9a2",
+  "exams/jeonsanhoegye1/main/s2.json": "043e5433f66ff4e63182b88b2008313e31d8a2ecd0b6247ebe9ee07b879113e7",
+  "audio_index": "0a8dbf3edfb13cdd41560522ad36db3a99df3a415a48011f092fb49640cc6a1e",
+  "catalog": "de032260cccbc03b63ee3f7e227cbd7b409f45b85b577b2c5aa86cb1009b7613"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2378149,
- "distMB": 2.27
+ "distBytes": 1944157,
+ "distMB": 1.85
 }

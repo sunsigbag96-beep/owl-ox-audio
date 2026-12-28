@@ -3,13 +3,13 @@
  "examId": "jeonsanhoegye1",
  "order": 14,
  "name": "전산회계 1급",
- "nameLong": "전산회계 1급(한국세무사회) — 이론",
+ "nameLong": "전산회계 1급 이론 100문항(v7.5 정예) — 한국세무사회 전산회계 1급 이론(재무회계·원가회계·부가가치세)",
  "shortName": "전산회계1급OX",
  "appTitle": "부엉이 전산회계 1급 기출 OX 문제집",
  "appName": "부엉이 전산회계 1급 기출 OX 문제집",
- "description": "전산회계 1급 이론(재무회계·원가회계·부가가치세) 300문항을 O/X로 익히는 문제집. 분개·결산·원가·부가가치세 핵심과 2026년 개정사항까지 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "전산회계 1급 이론(재무회계(회계원리)·원가회계·부가가치세) v7.5 정예 100문항을 O/X로 익히는 문제집. 분개·결산·원가·부가가치세 핵심과 2026년 개정사항까지 3단 해설·오답노트·마스터 모드·아나운서 음성. 이론 핵심 쟁점 100문항만 담은 범위 한정판이에요.",
  "brand": {
-  "sub": "이론 3과목 · 실무 KcLep 70% 합산",
+  "sub": "이론 100문항 · v7.5 정예",
   "mascotVariant": {
    "id": "slate-blue",
    "label": "딥 슬레이트 블루 전산회계 부엉이",
@@ -43,7 +43,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "일반기업회계기준·부가가치세법 2026년 현행 기준 · 한국세무사회 전산회계 1급 출제기준(2026-12-27)",
+  "lawAsOf": "일반기업회계기준·부가가치세법 2026년 현행 기준 · 한국세무사회 전산회계 1급 출제기준(2026-12-28) · 이론 핵심 쟁점 100문항(v7.5 정예)만 담은 범위 한정판 · 2026-12-28 확인",
   "builtAt": "2026-12-28",
   "allowShort": false
  },
@@ -58,8 +58,8 @@
   }
  ],
  "schedule": {
-  "basis": "한국세무사회 전산회계 1급 2027년 시험일정 — 제130회 접수 2027-01-01~01-08 · 시험 2027-01-30 · 합격발표 2027-02-25 (2026-12-27 확인, 한국세무사회 공고 기준) · 연 6회 시행",
-  "caution": "접수 마감은 2027년 1월 8일 18시까지예요. 시험 시간은 15:00~16:00(60분)이고 이론과 실무를 함께 치러요. 회차별 시험장·시험 시간은 한국세무사회(license.kacpta.or.kr) 공식 공고에서 다시 확인해 주세요.",
+  "basis": "한국세무사회 전산회계 1급 2027년 시험일정 — 제130회 접수 2027-01-01~01-08 · 시험 2027-01-30(토) 15:00~16:00 · 합격발표 2027-02-25(목) (2026-12-28 확인, 한국세무사회 공고 기준) · 연 6회 시행(제130~135회) · 제131회 04-03 · 제132회 06-05 · 제133회 07-31 · 제134회 10-02 · 제135회 12-04",
+  "caution": "접수 마감은 2027년 1월 8일 18시까지예요. 시험 시간은 15:00~16:00(60분)이고 이론과 실무를 함께 치러요. 이 앱은 전산회계 1급 이론 핵심 쟁점 v7.5 정예 100문항만 담은 범위 한정판이에요. 회차별 시험장·시험 시간은 한국세무사회(license.kacpta.or.kr) 공식 공고에서 다시 확인해 주세요.",
   "sessions": {
    "이론": {
     "examDate": "2027-01-30",
@@ -76,7 +76,7 @@
   }
  },
  "passCriteria": {
-  "basis": "한국세무사회 전산회계 1급 시험 안내 확인(2026-12-28) — 이론 30%(객관식 4지선다 15문항 · 회계원리 15%·원가회계 10%·세무회계(부가가치세) 5%) + 실무 70%(KcLep 프로그램 실기) 합산 100점 만점 70점 이상 · 이론·실무별 최저 점수 없음 · 시험시간 60분",
+  "basis": "한국세무사회 전산회계 1급 시험 안내 확인(2026-12-28) — 이론 30%(객관식 4지선다 15문항 · 회계원리 15%·원가회계 10%·세무회계(부가가치세) 5%) + 실무 70%(KcLep 프로그램 실기) 합산 100점 만점 70점 이상 · 이론·실무별 최저 점수 없음 · 시험시간 60분 · 이 앱은 이론 핵심 쟁점 100문항(v7.5 정예)만 담은 범위 한정판 — 성취도 합격선 70·과락 없음은 이 앱 범위 기준",
   "rounds": {
    "이론": {
     "type": "절대평가",
@@ -84,7 +84,7 @@
      "이론 30% + 실무 70% 합산 100점 만점",
      "70점 이상 합격 · 과목별 과락 없음"
     ],
-    "note": "이 앱은 전산회계 1급 이론(30%)만 다뤄요. 이론은 객관식 4지선다 15문항(문항당 2점), 실무는 KcLep(케이렙) 프로그램 실기 70점으로, 이론·실무를 합산해 100점 만점에 70점 이상이면 합격해요. 이론·실무별 최저 점수(과락)는 없어요. 이론 출제 비중은 회계원리 15%·원가회계 10%·세무회계(부가가치세) 5%예요."
+    "note": "이 앱은 전산회계 1급 이론(30%)만 다뤄요. 이론은 객관식 4지선다 15문항(문항당 2점), 실무는 KcLep(케이렙) 프로그램 실기 70점으로, 이론·실무를 합산해 100점 만점에 70점 이상이면 합격해요. 이론·실무별 최저 점수(과락)는 없어요. 이론 출제 비중은 회계원리 15%·원가회계 10%·세무회계(부가가치세) 5%예요. 이 앱은 이론 핵심 쟁점 v7.5 정예 100문항만 담은 범위 한정판이에요. 성취도 합격선 70은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 70,
@@ -94,7 +94,7 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "jeonsanhoegye1"
+   "jeonsanhoegye1_v7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,97 +182,192 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국세무사회 전산회계",
-  "sourceShort": "한국세무사회 전산회계 1급 출제기준 기반 자체 창작 변형 300문항(이론)",
-  "sourceNotice": "이 앱의 문항은 한국세무사회 전산회계 1급 출제기준과 일반기업회계기준·부가가치세법 2026년 현행 기준을 바탕으로 직접 작성한 자체 창작 변형 300문항(이론)입니다. 기출문제의 복제가 아니며, 한국세무사회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다. 실무(KcLep 실기)는 다루지 않습니다."
+  "sourceShort": "한국세무사회 전산회계 1급 출제기준 기반 자체 창작 변형 v7.5 정예 100문항(이론)",
+  "sourceNotice": "이 앱의 문항은 한국세무사회 전산회계 1급 출제기준과 일반기업회계기준·부가가치세법 2026년 현행 기준을 바탕으로 직접 작성한 자체 창작 변형 v7.5 정예 100문항(이론)입니다. 이론 핵심 쟁점 100문항만 담은 범위 한정판으로, 실제 이론 15문항 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국세무사회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다. 실무(KcLep 실기)는 다루지 않습니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 300,
+ "total": 100,
  "counts": {
-  "ox": 300,
+  "ox": 100,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 100,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "재무회계",
+   "name": "재무회계(회계원리)",
    "round": "이론",
-   "total": 120,
+   "total": 53,
    "counts": {
-    "ox": 120,
+    "ox": 53,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 120,
+   "withAudio": 53,
    "audioCounts": {
-    "ox": 120,
+    "ox": 53,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 120,
+   "oxWithAudio": 53,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "회계정보의 질적 특성·재무제표·거래의 8요소",
-     "total": 30,
+     "name": "수익과 비용",
+     "total": 5,
      "counts": {
-      "ox": 30,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 5,
      "audioCounts": {
-      "ox": 30,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 5,
+     "oxWithAudio": 5,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "당좌자산·재고자산·비유동자산 회계처리",
-     "total": 60,
+     "name": "당좌자산과 현금성자산",
+     "total": 7,
      "counts": {
-      "ox": 60,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 60,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 60,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 60,
-     "oxWithAudio": 60,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "사채·자본거래·수익인식·결산수정분개",
-     "total": 30,
+     "name": "유형자산과 감가상각",
+     "total": 8,
      "counts": {
-      "ox": 30,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 30,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 30,
-     "oxWithAudio": 30,
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "부채와 자본 기초",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "회계의 기초와 재무제표",
+     "total": 9,
+     "counts": {
+      "ox": 9,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 9,
+     "audioCounts": {
+      "ox": 9,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 9,
+     "oxWithAudio": 9,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "재고자산",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "무형자산과 투자자산",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "매출채권과 대손회계",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     }
    ],
@@ -282,59 +377,97 @@
    "si": 1,
    "name": "원가회계",
    "round": "이론",
-   "total": 90,
+   "total": 27,
    "counts": {
-    "ox": 90,
+    "ox": 27,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 90,
+   "withAudio": 27,
    "audioCounts": {
-    "ox": 90,
+    "ox": 27,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 90,
+   "oxWithAudio": 27,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "원가 요소·행태·제조원가명세서",
-     "total": 45,
+     "name": "요소별·부문별 원가계산",
+     "total": 7,
      "counts": {
-      "ox": 45,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 45,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "보조부문 배부·제조간접비·완성품환산량",
-     "total": 45,
+     "name": "원가 개념과 분류",
+     "total": 8,
      "counts": {
-      "ox": 45,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 45,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "종합원가계산(단일·공정별)",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "개별원가계산",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     }
    ],
@@ -344,59 +477,78 @@
    "si": 2,
    "name": "부가가치세",
    "round": "이론",
-   "total": 90,
+   "total": 20,
    "counts": {
-    "ox": 90,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 90,
+   "withAudio": 20,
    "audioCounts": {
-    "ox": 90,
+    "ox": 20,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 90,
+   "oxWithAudio": 20,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "납세의무자·과세기간·재화·용역 공급",
-     "total": 45,
+     "name": "부가가치세 과세거래·면세",
+     "total": 6,
      "counts": {
-      "ox": 45,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 45,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 6,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "매입세액 불공제·가산세·2026 개정사항",
-     "total": 45,
+     "name": "세금계산서와 가산세",
+     "total": 7,
      "counts": {
-      "ox": 45,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 45,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 7,
+     "oxWithAudio": 7,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "과세표준과 매입세액 공제",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     }
    ],

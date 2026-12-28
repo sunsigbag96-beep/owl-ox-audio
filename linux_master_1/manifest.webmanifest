@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 리눅스마스터 1급 기출 OX 문제집",
+  "short_name": "리눅스마스터1급OX",
+  "description": "리눅스마스터 1급 1차 필기 3과목(1과목 리눅스 실무의 이해·2과목 리눅스 시스템 관리·3과목 네트워크 및 서비스의 활용) v7.2 정예 80문항을 O/X로 익히는 문제집. 과목당 40% 미만 과락·100점 만점 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 1차 필기 핵심 쟁점 80문항만 담은 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1E0F",
+  "theme_color": "#22582E",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
