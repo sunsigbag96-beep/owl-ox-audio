@@ -1,0 +1,62 @@
+{
+ "examId": "linux_master_2",
+ "order": 48,
+ "name": "리눅스마스터 2급",
+ "builtAt": "2026-12-28T18:34:26+09:00",
+ "buildHash": "e670de5a",
+ "cacheName": "owl-frame-linux_master_2-e670de5a",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "리눅스 일반",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "리눅스 운영 및 관리",
+   "round": "필기",
+   "total": 36,
+   "withAudio": 36,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7
+  },
+  {
+   "si": 2,
+   "name": "리눅스 활용",
+   "round": "필기",
+   "total": 24,
+   "withAudio": 24,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 15,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/linux_master_2/main/s0.json": "7baf2666722c9a5f9cf96ccff3110bbcd5010cad4e6592a2ce109c2aeb86c445",
+  "exams/linux_master_2/main/s1.json": "c7f1ab18b23b36fb194cef89ef90a114098130bdb3f91ce17186db9995f18971",
+  "exams/linux_master_2/main/s2.json": "e79a800d21105e1c47022b6fa22a5186e28178d27d3c8a59c13b01d0875c74be",
+  "audio_index": "5991b9e3e5628cabaef52b78cbfaded76b6c02c63b6a8a6047eea1e2cf63be8c",
+  "catalog": "34f03e3003e81d30ca051cd808073ab2f3643724308144256fdd902deda1bc10"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 1886245,
+ "distMB": 1.8
+}

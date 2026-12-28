@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 리눅스마스터 2급 기출 OX 문제집",
+  "short_name": "리눅스마스터2급OX",
+  "description": "리눅스마스터 2급 공식 출제 범위 3과목(리눅스 일반·리눅스 운영 및 관리·리눅스 활용) v7.2 정예 80문항을 O/X로 익히는 문제집. 1차 60점·2차 60점(과목당 40% 과락) 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2급 공식 출제 범위의 핵심 쟁점만 담은 v7.2 정예 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1F0E",
+  "theme_color": "#225B2D",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

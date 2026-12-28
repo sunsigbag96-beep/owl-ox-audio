@@ -1,0 +1,557 @@
+{
+ "schemaVersion": 1,
+ "examId": "linux_master_2",
+ "order": 48,
+ "name": "리눅스마스터 2급",
+ "nameLong": "리눅스마스터 2급 필기 80문항(v7.2 정예) — 한국정보통신진흥협회(KAIT) 리눅스마스터 2급 (공식 출제 범위 3과목)",
+ "shortName": "리눅스마스터2급OX",
+ "appTitle": "부엉이 리눅스마스터 2급 기출 OX 문제집",
+ "appName": "부엉이 리눅스마스터 2급 기출 OX 문제집",
+ "description": "리눅스마스터 2급 공식 출제 범위 3과목(리눅스 일반·리눅스 운영 및 관리·리눅스 활용) v7.2 정예 80문항을 O/X로 익히는 문제집. 1차 60점·2차 60점(과목당 40% 과락) 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2급 공식 출제 범위의 핵심 쟁점만 담은 v7.2 정예 범위 한정판이에요.",
+ "brand": {
+  "sub": "2급 3과목 80문항 · v7.2 정예",
+  "mascotVariant": {
+   "id": "kernel-tux",
+   "label": "딥 커널 그린 터미널 부엉이",
+   "concept": "리눅스·커널 · 딥 커널 그린",
+   "prop": "terminal",
+   "deco": "console"
+  }
+ },
+ "theme": {
+  "themeColor": "#225B2D",
+  "backgroundColor": "#0A1F0E",
+  "primary": "#225B2D",
+  "primary2": "#296935",
+  "primary3": "#347C42",
+  "primarySoft": "#E0E8E2",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(136,231,155,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(34,91,45,.12)",
+  "series": {
+   "badge": "48호 · 리눅스마스터 2급",
+   "concept": "리눅스·커널 · 딥 커널 그린",
+   "deco": "console",
+   "decoLabel": "커널 터미널 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국정보통신진흥협회(KAIT) 리눅스마스터 2급 종목안내(2027년 정기검정 필기 출제 기준 — 커널 5.x 이상 · RHEL/Rocky Linux 9 · Ubuntu 22.04 이상, KAIT 2026-05-15 공지 · 2026-11-02 일정안내) · 2026-12-28 현행 기준 · 공식 출제 범위 3과목 핵심 쟁점 v7.2 정예 80문항 범위 한정판 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국정보통신진흥협회(KAIT) 「2027년 KAIT AI·디지털기술자격검정 일정안내」(2026-11-02) · KAIT 자격검정 시험일정(manager.ihd.or.kr/guidecert1.do · 2026-12-28 확인) — 리눅스마스터 2급은 2027년 3회(2701~2703회) 시행 · 2701회 1차(온라인 시험) 원서접수 2026-12-28(월)~2027-01-08(금) · 시험 2027-01-30(토) 14:00~15:00(60분) · 합격발표 2027-02-03(수) · 2701회 2차(필기) 원서접수 2027-02-01(월)~02-12(금) · 시험 2027-03-13(토) 14:00~15:40(100분) · 합격발표 2027-04-02(금) · 2702회 1차 04.05~04.16 · 05.01 시험 · 05.05 발표 / 2차 05.03~05.14 · 06.12 시험 · 07.02 발표 · 2703회 1차 07.05~07.16 · 07.31 시험 · 08.04 발표 / 2차 08.02~08.13 · 09.04 시험 · 10.01 발표",
+  "caution": "원서접수는 KAIT 자격검정 홈페이지(ihd.or.kr)에서 받아요. 리눅스마스터 2급은 1차(온라인 시험 · 리눅스 일반 50문항·60분)와 2차(필기 · 리눅스 운영 및 관리 60%·리눅스 활용 40% 80문항·100분)로 나뉘고, 1차 합격자는 성적공개일 기준 2년 이내 2차에 응시할 수 있어요. 2701회 1차는 2026-12-28~2027-01-08 접수(지금 접수 중)·2027-01-30 시험이고, 2차는 2027-02-01~02-12 접수·2027-03-13 시험이에요. 2027년 정기검정부터 필기 출제 기준이 커널 5.x 이상(RHEL/Rocky Linux 9 · Ubuntu 22.04 이상)으로 바뀌어요. 이 앱은 2급 공식 출제 범위 3과목 핵심 쟁점 v7.2 정예 80문항만 담은 범위 한정판이에요. 회차별 시험장·시험 시간·수수료는 KAIT 공식 공고에서 다시 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-03-13",
+    "examDay": "토",
+    "regStart": "2027-02-01",
+    "regEnd": "2027-02-12",
+    "regLabel": "2.1~2.12",
+    "extraLabel": "제2701회 2차",
+    "announceDate": "2027-04-02",
+    "announceLabel": "4.2",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "한국정보통신진흥협회(KAIT) 리눅스마스터 자격안내(kait.or.kr · 2026-12-28 확인) — 리눅스마스터 2급: 1차 온라인 시험(객관식 4지선다 50문항·60분·리눅스 일반) 100점 만점 60점 이상 · 2차 필기(객관식 4지선다 80문항·100분) 100점 만점 60점 이상, 과목당 40% 미만 과락 · 과목: 리눅스 일반 · 리눅스 운영 및 관리 · 리눅스 활용 · 이 앱은 2급 공식 출제 범위 3과목 핵심 쟁점 80문항(v7.2 정예)만 담은 범위 한정판 — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "100점 만점에 60점 이상",
+     "과목당 40% 미만 과락"
+    ],
+    "note": "리눅스마스터 2급은 1차(리눅스 일반 50문항·60분, 온라인 시험)와 2차(리눅스 운영 및 관리 60%·리눅스 활용 40%, 80문항·100분, 필기)로 나뉘어요. 1차는 100점 만점에 60점 이상, 2차는 100점 만점에 60점 이상이면서 과목당 40% 이상이어야 합격해요(2차만 과락 적용). 이 앱은 2급 공식 출제 범위 3과목 핵심 쟁점 v7.2 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "linux_master_2_v7"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 리눅스마스터 2급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "리눅스마스터 2급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국정보통신진흥협회(KAIT)",
+  "sourceShort": "리눅스마스터 2급 공식 출제 범위(KAIT · 2027 커널 5.x 기준) 기반 자체 창작 변형 v7.2 정예 80문항",
+  "sourceNotice": "이 앱의 문항은 한국정보통신진흥협회(KAIT) 리눅스마스터 2급 공식 출제 범위 3과목(리눅스 일반·리눅스 운영 및 관리·리눅스 활용)과 2027년 정기검정 필기 출제 기준(커널 5.x 이상 · RHEL/Rocky Linux 9 · Ubuntu 22.04 이상, KAIT 2026-05-15 공지), 2026-12-28 현행 기준을 바탕으로 직접 작성한 자체 창작 변형 v7.2 정예 80문항입니다. 실제 2급 시험(1차 온라인 50문항 · 2차 필기 80문항)의 출제 범위 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 한국정보통신진흥협회 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "리눅스 일반",
+   "round": "필기",
+   "total": 20,
+   "counts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 20,
+   "audioCounts": {
+    "ox": 20,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 20,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "리눅스 설치 및 파티션",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "리눅스 개요 및 역사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "사용자 환경 및 셸 기초",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "기본 명령어 및 파일 다루기",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "리눅스 운영 및 관리",
+   "round": "필기",
+   "total": 36,
+   "counts": {
+    "ox": 36,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 36,
+   "audioCounts": {
+    "ox": 36,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 36,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "사용자 및 그룹 관리",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "네트워크 기초 및 진단",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "장치·프린터 및 서비스 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "디스크·파일시스템 관리",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "파일 권한 및 소유권",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "프로세스 및 작업 스케줄링",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "패키지 및 소스컴파일 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "리눅스 활용",
+   "round": "필기",
+   "total": 24,
+   "counts": {
+    "ox": 24,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 24,
+   "audioCounts": {
+    "ox": 24,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 24,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "X윈도우 및 데스크톱",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "네트워크 서비스 및 응용",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "가상화·클라우드 및 컨테이너",
+     "total": 10,
+     "counts": {
+      "ox": 10,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 10,
+     "audioCounts": {
+      "ox": 10,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 10,
+     "oxWithAudio": 10,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "vi/vim 및 텍스트 편집기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

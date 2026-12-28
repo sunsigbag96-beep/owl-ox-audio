@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 경찰공무원 경찰학 기출 OX 문제집",
+  "short_name": "경찰학OX",
+  "description": "경찰공무원 경찰학(경찰학 기초이론·한국경찰의 역사·비교경찰·경찰행정법의 기초·경찰조직법·경찰작용법·경찰구제법·경찰행정학·분야별 경찰활동) v7.2 정예 80문항을 O/X로 익히는 문제집. 과목 40% 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 순경 공채 경찰학 핵심 쟁점 v7.2 정예 범위 한정판이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140A1E",
+  "theme_color": "#3D2258",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
