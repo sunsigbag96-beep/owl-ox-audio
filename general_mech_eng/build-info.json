@@ -1,0 +1,73 @@
+{
+ "examId": "general_mech_eng",
+ "order": 40,
+ "name": "일반기계기사",
+ "builtAt": "2026-12-28T17:53:37+09:00",
+ "buildHash": "9216573f",
+ "cacheName": "owl-frame-general_mech_eng-9216573f",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 기계 제도 및 설계",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 1,
+   "name": "2과목 기계 재료 및 제작",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 2,
+   "name": "3과목 구조 해석",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "4과목 열·유체 해석",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 20,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/general_mech_eng/main/s0.json": "07a0f203f8847bf355d477242917564a901d6477870a1fdcc2ead2fa23c8062f",
+  "exams/general_mech_eng/main/s1.json": "7e9a6d0e94e5bada8feb5afa5d1cff17290715f0014bc1bf2e0a1ec89c6a1dc3",
+  "exams/general_mech_eng/main/s2.json": "cf446ae1770074d8676de901bca8070ee404e15ce27817508f60cac43f8bc4ce",
+  "exams/general_mech_eng/main/s3.json": "411fdf2bababc12e7281210806b056d0f78a274aa78383ca46e7ddcd734c5c7b",
+  "audio_index": "e212a6b7ddee31c959d8e9a0dbd11506c84ec0bdc3a298d01cd1930ec135e260",
+  "catalog": "b147ae7678941b7d834d5826ea35cfbda74bbe0cc19a5ff0f50d68907cc3d906"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 1898680,
+ "distMB": 1.81
+}

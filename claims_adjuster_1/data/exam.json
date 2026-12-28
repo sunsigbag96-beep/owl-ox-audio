@@ -1,0 +1,500 @@
+{
+ "schemaVersion": 1,
+ "examId": "claims_adjuster_1",
+ "order": 39,
+ "name": "손해사정사 1차",
+ "nameLong": "손해사정사 1차 3과목 80문항(v7 정예) — 금융감독원·보험개발원 손해사정사 시험",
+ "shortName": "손해사정사OX",
+ "appTitle": "부엉이 손해사정사 1차 기출 OX 문제집",
+ "appName": "부엉이 손해사정사 1차 기출 OX 문제집",
+ "description": "손해사정사 1차 3과목(보험업법·보험계약법(상법 보험편)·손해사정이론) v7 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 실제 1차는 3과목 120문항(과목당 40문항)이며, 이 앱은 3과목 핵심 쟁점 80문항만 담은 범위 한정판이에요.",
+ "brand": {
+  "sub": "1차 3과목 80문항 · v7 정예",
+  "mascotVariant": {
+   "id": "admiral-indigo",
+   "label": "딥 애드미럴 인디고 손해사정사 부엉이",
+   "concept": "손해사정사 1차 · 보험법·손해사정 · 딥 애드미럴 인디고",
+   "prop": "umbrella",
+   "deco": "settlement"
+  }
+ },
+ "theme": {
+  "themeColor": "#1F2F61",
+  "backgroundColor": "#090F20",
+  "primary": "#1F2F61",
+  "primary2": "#25376F",
+  "primary3": "#32488B",
+  "primarySoft": "#E0E2E9",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(132, 158, 235,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(31,47,97,.12)",
+  "series": {
+   "badge": "39호 · 손해사정사 1차",
+   "concept": "손해사정사 1차 · 보험법·손해사정 · 딥 애드미럴 인디고",
+   "deco": "settlement",
+   "decoLabel": "애드미럴 인디고 정산 문서 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "금융감독원·보험개발원 손해사정사 시험안내·2026년 제49회 시행계획 공고 확인(2026-12-28) · 2026-12-28 현행 법령 기준 · 1차 3과목 120문항 중 80문항만 담은 v7 정예 범위 한정판 · 2026-12-28 확인",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "1차",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "보험개발원 보험전문인시험(금융감독원 시행) 손해사정사 시험안내 확인(2026-12-28) — 2027년 제50회 시행계획은 2026-12-28 현재 미공고 (2026년 제49회 1차 원서접수 2026-02-24~27 · 1차 시험 2026-04-12(일) · 1차 합격발표 2026-05-29 · 2차 접수 2026-06-09~12 · 2차 시험 2026-07-26(일) · 최종 발표 2026-09-18) · 시험 일시·장소·과목·응시자격은 시험 실시 3개월 전까지 공고(보험업법 시행규칙 제49조)",
+  "caution": "2027년 제50회 손해사정사 시험 일정은 아직 공고되지 않았어요. 금융감독원·보험개발원 보험전문인시험 홈페이지(certi.kidi.or.kr)의 시행계획 공고에서 원서접수·시험일을 확인해 주세요. 1차는 보험업법·보험계약법(상법 보험편)·손해사정이론 3과목 120문항(과목당 40문항)·120분 객관식이고(재물은 영어를 공인영어시험으로 대체), 이 앱은 3과목 핵심 쟁점 v7 정예 80문항만 담은 범위 한정판이에요.",
+  "sessions": {
+   "1차": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "확인 중",
+    "extraLabel": "확인 중",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "tbd"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "보험업법 시행규칙 제53조의2① · 보험개발원 보험전문인시험 손해사정사 시험안내 확인(2026-12-28) — 1차: 영어 과목을 제외한 3과목(보험업법·보험계약법(상법 보험편)·손해사정이론) 매 과목 100점 만점에 매 과목 40점 이상, 전 과목 평균 60점 이상 합격 · 1차 3과목 120문항(과목당 40문항)·120분 객관식 4지 선택형 · 이 앱은 3과목 핵심 쟁점 80문항(v7 정예)만 담은 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "1차": {
+    "type": "절대평가",
+    "lines": [
+     "매 과목 100점 만점 · 과목당 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "손해사정사 1차는 보험업법 40문항 + 보험계약법(상법 보험편) 40문항 + 손해사정이론 40문항 = 3과목 120문항·120분 객관식 4지 선택형이에요. 영어 과목을 제외한 나머지 과목에 대하여 매 과목 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(보험업법 시행규칙 제53조의2①). 재물손해사정사의 영어는 공인영어시험 성적으로 대체돼요. 이 앱은 3과목 핵심 쟁점 v7 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "claims_adjuster_1_v7"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·해설 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 손해사정사 1차 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "손해사정사 1차 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "금융감독원 · 보험개발원 보험전문인시험 · 손해사정사",
+  "sourceShort": "금융감독원·보험개발원 손해사정사 시험 출제범위 기반 자체 창작 변형 v7 정예 80문항",
+  "sourceNotice": "이 앱의 문항은 금융감독원·보험개발원 손해사정사 시험 안내와 출제범위(2026-12-28 확인)를 기준으로 직접 작성한 자체 창작 변형 v7 정예 80문항입니다. 실제 1차 시험은 3과목 120문항(과목당 40문항)이며, 이 앱은 3과목 핵심 쟁점 80문항만 담은 범위 한정판으로 120문항 전체를 담은 완결판이 아닙니다. 기출문제의 복제가 아니며, 금융감독원·보험개발원과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 보험업법",
+   "round": "1차",
+   "total": 27,
+   "counts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 27,
+   "audioCounts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 27,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "보험계리 및 손해사정",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "보험모집 규정",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "자산운용 및 재무건전성",
+     "total": 5,
+     "counts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 5,
+     "audioCounts": {
+      "ox": 5,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 5,
+     "oxWithAudio": 5,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "감독·해산 및 벌칙",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "보험업법 총칙 및 허가",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "2과목 보험계약법(상법 보험편)",
+   "round": "1차",
+   "total": 27,
+   "counts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 27,
+   "audioCounts": {
+    "ox": 27,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 27,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "책임보험·인보험 법리",
+     "total": 13,
+     "counts": {
+      "ox": 13,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 13,
+     "audioCounts": {
+      "ox": 13,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 13,
+     "oxWithAudio": 13,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "계약의 성립과 효력",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "손해보험 법리",
+     "total": 7,
+     "counts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 7,
+     "audioCounts": {
+      "ox": 7,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 7,
+     "oxWithAudio": 7,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "3과목 손해사정이론",
+   "round": "1차",
+   "total": 26,
+   "counts": {
+    "ox": 26,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 26,
+   "audioCounts": {
+    "ox": 26,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 26,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "손해사정 제도 및 자동차·신체",
+     "total": 10,
+     "counts": {
+      "ox": 10,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 10,
+     "audioCounts": {
+      "ox": 10,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 10,
+     "oxWithAudio": 10,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "위험과 보험의 원리",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "손해사정 절차 및 산정",
+     "total": 6,
+     "counts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 6,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "보험계약 심사 및 재보험",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

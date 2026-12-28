@@ -1,0 +1,73 @@
+{
+ "examId": "chem_eng",
+ "order": 41,
+ "name": "화공기사",
+ "builtAt": "2026-12-28T17:53:37+09:00",
+ "buildHash": "14fcdcc6",
+ "cacheName": "owl-frame-chem_eng-14fcdcc6",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 공업합성",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "2과목 반응운전",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 2,
+   "name": "3과목 단위공정관리",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "4과목 화공계측제어",
+   "round": "필기",
+   "total": 20,
+   "withAudio": 20,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 19,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/chem_eng/main/s0.json": "41bbb642b62ae6d947590c99f55e83439e37ff8140632ec2172940679720262e",
+  "exams/chem_eng/main/s1.json": "5f99123545b2c1605dfa8faae67e12075a63db3a1c9c6d7368725c4178e567e1",
+  "exams/chem_eng/main/s2.json": "8e64188528eddd9eb5c4843fb89f0353797641bf63499bd9cd129ad6822ae826",
+  "exams/chem_eng/main/s3.json": "f847e1c7d6da5f580d5d3fc52307de16cda13fa8e0ec3b42139d9bdff68f7fa3",
+  "audio_index": "f03af97f148c6868bbf5cdd6da02f4ccb4c459817b9c22563ab3811efce73789",
+  "catalog": "fe92ec6de88554dd0f6bdd7558b66a2080c3c43f8822a2614450ecaf47a9162f"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 1896940,
+ "distMB": 1.81
+}

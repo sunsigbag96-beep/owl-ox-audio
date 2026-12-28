@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "examId": "claims_adjuster_1",
+ "groups": [],
+ "items": {},
+ "stats": {
+  "examId": "claims_adjuster_1",
+  "totalItems": 80,
+  "matchedItems": 0,
+  "matchedPct": 0.0,
+  "byGroup": []
+ }
+}

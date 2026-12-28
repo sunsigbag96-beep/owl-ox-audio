@@ -1,0 +1,62 @@
+{
+ "examId": "claims_adjuster_1",
+ "order": 39,
+ "name": "손해사정사 1차",
+ "builtAt": "2026-12-28T17:53:37+09:00",
+ "buildHash": "a935836b",
+ "cacheName": "owl-frame-claims_adjuster_1-a935836b",
+ "total": 80,
+ "counts": {
+  "ox": 80,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 80,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "1과목 보험업법",
+   "round": "1차",
+   "total": 27,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 1,
+   "name": "2과목 보험계약법(상법 보험편)",
+   "round": "1차",
+   "total": 27,
+   "withAudio": 27,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 2,
+   "name": "3과목 손해사정이론",
+   "round": "1차",
+   "total": 26,
+   "withAudio": 26,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 12,
+ "dataEmpty": false,
+ "devNote": "",
+ "sourceSnapshot": {
+  "exams/claims_adjuster_1/main/s0.json": "ab0aa1eb31cc78336c445fee42fe7afed590ed3b521ca3b0bd7866389a8eb6bc",
+  "exams/claims_adjuster_1/main/s1.json": "2fdce3a4fe89dd11d52634f44dad363f3abd05e8f80158424ab289bec8a023ea",
+  "exams/claims_adjuster_1/main/s2.json": "5ecf34b59e62a82e5e888f39d4f8fedcde92f590055ab8806cec2fda927ea2ab",
+  "audio_index": "8091b0c263f6d7c45b3fc7d323478a534853b074948a930aef0e05785980cf6a",
+  "catalog": "615add872604cbb722b07c3a35431dbaa35601c656e793d39dd421eb7624140e"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 1891161,
+ "distMB": 1.8
+}
