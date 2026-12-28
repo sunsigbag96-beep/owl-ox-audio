@@ -1,0 +1,412 @@
+{
+ "schemaVersion": 1,
+ "examId": "info_comm_eng",
+ "order": 60,
+ "name": "정보통신기사",
+ "nameLong": "정보통신기사 필기 30문항(핵심 10개념 정예) — 한국방송통신전파진흥원(KCA) · 국가기술자격",
+ "shortName": "정보통신기사 OX",
+ "appTitle": "부엉이 정보통신기사 기출 OX 문제집",
+ "appName": "부엉이 정보통신기사 기출 OX 문제집",
+ "description": "정보통신기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 5과목 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+ "brand": {
+  "sub": "필기 10개념 30문항 · 정예",
+  "mascotVariant": {
+   "id": "pine-comm",
+   "label": "딥 파인 통신 부엉이",
+   "concept": "정보통신 · 딥 파인 그린",
+   "prop": "antenna",
+   "deco": "signal"
+  }
+ },
+ "theme": {
+  "themeColor": "#235729",
+  "backgroundColor": "#0A1A0C",
+  "primary": "#235729",
+  "primary2": "#235729",
+  "primary3": "#39683E",
+  "primarySoft": "#E0E7E1",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(114,147,118,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(35,87,41,.12)",
+  "series": {
+   "badge": "60호 · 정보통신기사",
+   "concept": "정보통신 · 딥 파인 그린",
+   "deco": "signal",
+   "decoLabel": "딥 파인 신호 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국방송통신전파진흥원(KCA) 정보통신기사 출제기준(2026.1.1~2028.12.31 · 필기 5과목 100문항·150분) 확인(2026-12-28) · 10개념 핵심 정예 30문항 범위 한정판",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국방송통신전파진흥원(KCA) 2027년도 국가기술자격검정 시행계획 · 고용노동부 공고 제2026-518호(2026-11-23) · KCA 자격검정(cq.or.kr) 확인(2026-12-28) — 2027년 제1회 전파·정보통신 분야 필기 원서접수 2027-01-25~01-28 · 필기시험(CBT) 2027-02-10~03-05 · 필기 합격예정자 발표 2027-03-12 · 실기 접수 2027-03-15~03-18 · 실기 2027-04-10~04-25 · 최종 발표 2027-05-07",
+  "caution": "정보통신기사는 한국방송통신전파진흥원(KCA)이 시행하고, 원서접수·수험표·합격자 발표는 KCA 자격검정 홈페이지(cq.or.kr)에서 해요. 2027년에는 1회·2회·4회 세 번 시행돼요. 필기시험은 2.10~3.5 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 필기는 5과목 100문항·150분이고, 이 앱은 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-02-10",
+    "examDay": "수",
+    "regStart": "2027-01-25",
+    "regEnd": "2027-01-28",
+    "regLabel": "1.25~1.28",
+    "extraLabel": "제1회",
+    "announceDate": "2027-03-12",
+    "announceLabel": "3.12",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격법 시행령 제20조② · 한국방송통신전파진흥원(KCA) 정보통신기사 시험과목·시험방법(5과목 100문항·2시간 30분·과목당 20문항) 확인(2026-12-28) — 필기: 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기: 정보통신 실무 필답형 2시간 30분 100점 만점 60점 이상 · 이 앱은 핵심 10개념 30문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "과목당 100점 만점 기준 · 매 과목 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "정보통신기사 필기는 정보전송일반·정보통신기기·정보통신네트워크·정보시스템운용·컴퓨터 일반 및 정보설비 기준 5과목, 과목당 20문항 총 100문항·150분 객관식 4지선다형이고 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요. 실기는 정보통신 실무 필답형 2시간 30분 100점 만점 60점 이상이에요. 이 앱은 5과목 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "info_comm_eng_final20"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·통신 이론 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 정보통신기사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "정보통신기사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국방송통신전파진흥원(KCA)",
+  "sourceShort": "062~071 final-20 정보통신기사 OX 마스터세트 기반 자체 창작 변형 30문항",
+  "sourceNotice": "이 앱의 문항은 한국방송통신전파진흥원 정보통신기사 출제기준(2026.1.1~2028.12.31)을 바탕으로 직접 작성한 자체 창작 변형 30문항입니다. 실제 필기 5과목 100문항의 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국방송통신전파진흥원 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 30,
+ "counts": {
+  "ox": 30,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 30,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "정보통신기사 필기",
+   "round": "필기",
+   "total": 30,
+   "counts": {
+    "ox": 30,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 30,
+   "audioCounts": {
+    "ox": 30,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 30,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "OSI와 TCP/IP 계층 모델",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "TCP와 UDP의 특성",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "IP 주소와 서브넷 계산",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "라우팅 프로토콜의 동작",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "디지털 변조 방식",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "PCM과 표본화 정리",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "다중화 방식의 구분",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "광섬유 전송 특성",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "안테나와 전파 전파",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "암호 방식과 해시 함수",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

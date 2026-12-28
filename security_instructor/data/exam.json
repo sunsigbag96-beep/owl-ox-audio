@@ -1,0 +1,412 @@
+{
+ "schemaVersion": 1,
+ "examId": "security_instructor",
+ "order": 69,
+ "name": "경비지도사",
+ "nameLong": "경비지도사 1·2차 핵심 30문항(10개념 정예) — 한국산업인력공단(Q-Net) · 국가전문자격",
+ "shortName": "경비지도사 OX",
+ "appTitle": "부엉이 경비지도사 기출 OX 문제집",
+ "appName": "부엉이 경비지도사 기출 OX 문제집",
+ "description": "경비지도사 1·2차 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 경비업법·경호·소방·범죄학 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+ "brand": {
+  "sub": "1·2차 10개념 30문항 · 정예",
+  "mascotVariant": {
+   "id": "orchid-security",
+   "label": "딥 오키드 경비 부엉이",
+   "concept": "경비·경호 · 딥 오키드",
+   "prop": "badge",
+   "deco": "shield"
+  }
+ },
+ "theme": {
+  "themeColor": "#452753",
+  "backgroundColor": "#150C19",
+  "primary": "#452753",
+  "primary2": "#452753",
+  "primary3": "#583D64",
+  "primarySoft": "#E5E1E7",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(136,117,145,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(69,39,83,.12)",
+  "series": {
+   "badge": "69호 · 경비지도사",
+   "concept": "경비·경호 · 딥 오키드",
+   "deco": "shield",
+   "decoLabel": "딥 오키드 보안 배지 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "경비업법 시행령 제12조·제14조·별표 2(2026-01-08 시행) · 한국산업인력공단 큐넷 경비지도사 시험과목·합격기준 확인(2026-12-28) · 10개념 핵심 정예 30문항 범위 한정판",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단(Q-Net) 2027년도 국가전문자격시험 시행일정 사전공고(공고 제2026-192호, 2026-11-27 · 재공고 2026-12-08) — 제29회 경비지도사 1·2차 동시 접수·시행·발표 · 정기 원서접수 2027-09-06~09-10 · 빈자리 접수 2027-11-11~11-12 · 시험 2027-11-20(토) · 합격자 발표 2027-12-29",
+  "caution": "시험일·접수기간은 사전공고 기준이며 최종 시행계획 공고 때 다시 확인해 주세요. 경비지도사는 1차(법학개론·민간경비론)와 2차(경비업법+선택과목)를 같은 날 치르고, 1차 불합격자는 2차가 무효가 돼요. 이 앱은 1·2차 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-11-20",
+    "examDay": "토",
+    "regStart": "2027-09-06",
+    "regEnd": "2027-09-10",
+    "regLabel": "9.6~9.10",
+    "extraLabel": "제29회",
+    "announceDate": "2027-12-29",
+    "announceLabel": "12.29",
+    "announceTitle": "합격발표",
+    "status": "preannounce"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "경비업법 시행령 제14조①(2026-01-08 시행) · 한국산업인력공단 큐넷 경비지도사 합격자 결정기준 확인(2026-12-28) — 1차: 매 과목 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 2차: 선발예정인원 범위 안에서 60점 이상 득점자 중 고득점 순 · 이 앱은 10개념 핵심 정예 30문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가 · 과락 40% (1차) / 상대평가 (2차)",
+    "lines": [
+     "1차 · 매 과목 100점 만점 기준 매 과목 40점 이상, 전 과목 평균 60점 이상",
+     "2차 · 선발예정인원 범위 안에서 60점 이상 득점자 중 고득점 순"
+    ],
+    "note": "경비지도사 1차는 법학개론·민간경비론 각 40문항(총 80문항·80분)이고 매 과목 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요. 2차는 경비업법(청원경찰법 포함) 필수 + 선택과목(일반: 소방학·범죄학·경호학 중 1) 각 40문항(총 80문항·80분)이고 선발예정인원 범위 안에서 60점 이상 득점자 중 고득점 순으로 결정해요(경비업법 시행령 제14조). 1차 불합격자는 2차가 무효예요. 이 앱은 1·2차 핵심 쟁점 10개념 30문항만 담은 범위 한정판이며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "security_instructor_final20"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "경비업법·시험 안내 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 경비지도사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "경비지도사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(Q-Net) · 경찰청",
+  "sourceShort": "062~071 final-20 경비지도사·사회복지사 1급 OX 마스터세트 중 경비지도사 30문항 기반 자체 창작 변형",
+  "sourceNotice": "이 앱의 문항은 경비업법·경비업법 시행령과 2026-12-28 현행 법령을 바탕으로 직접 작성한 자체 창작 변형 30문항입니다. 실제 경비지도사 1·2차 시험 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국산업인력공단·경찰청 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 30,
+ "counts": {
+  "ox": 30,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 30,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "경비지도사",
+   "round": "필기",
+   "total": 30,
+   "counts": {
+    "ox": 30,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 30,
+   "audioCounts": {
+    "ox": 30,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 30,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "경비업 허가·업무",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "경비원 결격사유",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "경비지도사 배치기준",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "경비지도사 직무",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "특수경비원 직무·무기사용",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "경비원 교육",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "민간경비와 공경비",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "경호 원칙",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "소방·연소",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "범죄학 이론",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 3,
+     "audioCounts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 3,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "examId": "ind_hygiene_eng",
+ "order": 66,
+ "name": "산업위생관리기사",
+ "builtAt": "2026-12-28T22:42:29+09:00",
+ "buildHash": "773db2c2",
+ "cacheName": "owl-frame-ind_hygiene_eng-773db2c2",
+ "total": 30,
+ "counts": {
+  "ox": 30,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 30,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "산업위생관리기사 필기",
+   "round": "필기",
+   "total": 30,
+   "withAudio": 30,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  }
+ ],
+ "units": 10,
+ "dataEmpty": false,
+ "devNote": "",
+ "difficulty": {
+  "total": 30,
+  "fromSource": 30,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 10,
+   "medium": 10,
+   "hard": 10
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "exams/ind_hygiene_eng/main/s0.json": "a0551fef495726e3393b02cb70c4d509e399b7a90a1e0bc60d8b79ee0345b42e",
+  "audio_index": "5f45773985c577a8b4bf9985f109f54ad77631f5ca88ce77797a3b1947c02232",
+  "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1806251,
+ "distMB": 1.72
+}

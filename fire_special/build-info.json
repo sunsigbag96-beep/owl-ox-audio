@@ -1,0 +1,54 @@
+{
+ "examId": "fire_special",
+ "order": 68,
+ "name": "소방안전관리자 특급",
+ "builtAt": "2026-12-28T22:42:29+09:00",
+ "buildHash": "7648a08a",
+ "cacheName": "owl-frame-fire_special-7648a08a",
+ "total": 30,
+ "counts": {
+  "ox": 30,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 30,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "소방안전관리자 특급",
+   "round": "특급",
+   "total": 30,
+   "withAudio": 30,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10
+  }
+ ],
+ "units": 10,
+ "dataEmpty": false,
+ "devNote": "",
+ "difficulty": {
+  "total": 30,
+  "fromSource": 30,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 10,
+   "medium": 10,
+   "hard": 10
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "exams/fire_special/main/s0.json": "4948fe1e1777d5699b22f8e75183e07f43da20b8531b527097fced3dc4dad5fd",
+  "audio_index": "5f45773985c577a8b4bf9985f109f54ad77631f5ca88ce77797a3b1947c02232",
+  "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
+ },
+ "iconMode": "copied",
+ "files": 16,
+ "distBytes": 1803477,
+ "distMB": 1.72
+}
