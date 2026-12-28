@@ -2,7 +2,7 @@
  "examId": "junggae",
  "order": 2,
  "name": "공인중개사",
- "builtAt": "2026-12-28T10:47:02+09:00",
+ "builtAt": "2026-12-28T11:46:02+09:00",
  "buildHash": "be13046b",
  "cacheName": "owl-frame-junggae-be13046b",
  "total": 6973,
@@ -85,7 +85,7 @@
   "exams/junggae/merged/s3.json": "82d90336ba1360bea050b3374e52a2911328ae4cce1f268e0072e56ebf0c9abf",
   "exams/junggae/merged/s4.json": "fb4a03d626f581fd3b4c8bf07c045c82fe4c96af020857baa139f0cfba06e359",
   "exams/junggae/merged/s5.json": "9739a316669ea4e0c545a8ff69577edefeca150401e382d1a9f3856622ace670",
-  "audio_index": "9638aa066387a19429be5f647de09b964b27ca560814de94a9af465c06347569",
+  "audio_index": "d34f0411315cee7d24d33474d7f21325035059365fb5bb0c52987fa9739eef1a",
   "catalog": "d047cdda5e0cf6843c51b3b6a4a288e1cda4d5436f2d877dae38277477ecccba"
  },
  "iconMode": "copied",
