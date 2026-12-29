@@ -2,12 +2,12 @@
  "examId": "jscriv_s3_reg_nonlit",
  "order": 26,
  "name": "법무사 1차 등기·비송 심화",
- "builtAt": "2026-12-29T19:11:22+09:00",
- "buildHash": "158c3620",
- "cacheName": "owl-frame-jscriv_s3_reg_nonlit-158c3620",
- "total": 1140,
+ "builtAt": "2026-12-29T20:32:50+09:00",
+ "buildHash": "90061daf",
+ "cacheName": "owl-frame-jscriv_s3_reg_nonlit-90061daf",
+ "total": 3415,
  "counts": {
-  "ox": 1140,
+  "ox": 3415,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "상업등기법 및 비송사건절차법",
    "round": "1차",
-   "total": 403,
+   "total": 1273,
    "withAudio": 34,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "부동산등기법",
    "round": "1차",
-   "total": 737,
+   "total": 2142,
    "withAudio": 46,
    "allowShort": false,
    "hiddenShort": 0,
@@ -39,13 +39,13 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1140,
-  "fromSource": 1140,
+  "total": 3415,
+  "fromSource": 3415,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 161,
-   "medium": 976,
+   "easy": 486,
+   "medium": 2926,
    "hard": 3
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s3_reg_nonlit.json",
@@ -53,13 +53,13 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s3_reg_nonlit/main/s0.json": "0886d7854953c14e52f63b1c48478b2f189e9d92999e0264e33fa436eedcefd9",
-  "exams/jscriv_s3_reg_nonlit/main/s1.json": "b2fcc26e3609ad39d37b0cc60b0e23d8cf618f9e5d6fe434af7d2f7a6f3d6b40",
+  "exams/jscriv_s3_reg_nonlit/main/s0.json": "5575f0fb120dd71a3f8b98dd8136862ccad9e6f0581f3198c0760b6014a3a9ff",
+  "exams/jscriv_s3_reg_nonlit/main/s1.json": "82a51f56c75be3088d21b59793bfa4494583154737185af8c8706142b4170a86",
   "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 4960265,
- "distMB": 4.73
+ "distBytes": 11939804,
+ "distMB": 11.39
 }
