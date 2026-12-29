@@ -2,9 +2,9 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-29T17:56:16+09:00",
+ "builtAt": "2026-12-29T18:25:27+09:00",
  "buildHash": "f1def2d0",
- "cacheName": "owl-frame-jutaek-myox3",
+ "cacheName": "owl-frame-jutaek-myox4",
  "total": 13140,
  "counts": {
   "ox": 12002,
@@ -83,16 +83,16 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jutaek/merged/s0.json": "a6e1ea350b2e3a034feb698a3c1f7487b768b7b11439645719bb7c6ba23b62d7",
-  "exams/jutaek/merged/s1.json": "6548057ea2d9128899b08bc680f220c6208e1b4a7e39df35bd7d733ec7f8214c",
-  "exams/jutaek/merged/s2.json": "f0e49d27492cc3c78f1d5953a89a1920488137744b851092bdea4b508379fa4c",
-  "exams/jutaek/merged/s3.json": "406014a651d9016a4013aea10b3ee2c6c4cbe9738f2536dbb6f8b7f4964de204",
-  "exams/jutaek/merged/s4.json": "a5089dc4b267c1af72c4c9c68d3830cfe2712305033615231cbc5338a884a85b",
+  "exams/jutaek/merged/s0.json": "269fea693b3e7b77890db979ae6cdc8a14b9c1317ee95529c330c33de52d75ac",
+  "exams/jutaek/merged/s1.json": "9157eec8686a4bc2eb0223815c6c8e9684d9f1c004d78b83ed48d9a5bdb2595d",
+  "exams/jutaek/merged/s2.json": "66139e210cd02d4ea2d750152db92322e2da52ed6348a8a83f776895fbd3e042",
+  "exams/jutaek/merged/s3.json": "5469ee6f466b2ffa4a340315613bfdfa8c451ff0d094e75d2f804c1f12aa5063",
+  "exams/jutaek/merged/s4.json": "fb8e10301de9248fd758b0376060b622a3566c498df3bb691b6a87583620e8c0",
   "audio_index": "d5b7352c42ff3d2b265ce5f68beff91402d3696611f02bf935dc1a3f31388ead",
   "catalog": "12b10180b2846e156cde762965ca050d571558efa6985f75b8401475d7d22df4"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 36529493,
- "distMB": 34.84
+ "distBytes": 36524521,
+ "distMB": 34.83
 }
