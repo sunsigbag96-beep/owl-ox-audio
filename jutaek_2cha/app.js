@@ -207,9 +207,16 @@
     }
   }
 
-  /* ───────────── 🎧 음성 재생 (4단계 명품 음성 · 여/남 448 m4a · 온디맨드 스트리밍) ───────────── */
+  /* ───────────── 🎧 음성 재생 (4단계 명품 음성 · 제20~29회 320장 × 여/남 640 m4a · 온디맨드 스트리밍) ───────────── */
   function audioInfo(id) { return (AUDIO && AUDIO.items && AUDIO.items[id]) || null; }
   function hasAudio(id) { return !!audioInfo(id); }
+  function audioPackLabel() {
+    var n = (AUDIO && AUDIO.count) || 0, f = (AUDIO && AUDIO.files) || 0;
+    var ts = (AUDIO && AUDIO.totalSec) || {};
+    var tot = (Number(ts.female) || 0) + (Number(ts.male) || 0);
+    var hh = Math.floor(tot / 3600), mm = Math.floor((tot % 3600) / 60);
+    return '카드 ' + n + '장 · 여/남 ' + f + '개 음성' + (tot ? ' (' + hh + '시간 ' + mm + '분)' : '') + ' · 제20~29회';
+  }
   function audioDur(id, gender) {
     var it = audioInfo(id);
     if (!it) return 0;
@@ -781,9 +788,10 @@
 
   function audioHtml(c) {
     if (!hasAudio(c.id)) {
+      // 320장 전부 음성 보유(data/audio.json) — 여기 오는 경우는 음성 목록을 불러오지 못했을 때뿐이다
       return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
         '<span class="ab-na-ico">🔇</span>' +
-        '<span class="ab-na"><b>음성 준비 중</b><small>제20~22회 96문항은 다음 업데이트에 음성이 추가됩니다</small></span>' +
+        '<span class="ab-na"><b>음성 목록을 불러오지 못했습니다</b><small>인터넷에 연결한 뒤 새로고침하면 음성이 나타납니다</small></span>' +
         '</div>';
     }
     var g = P.audio.gender === 'male' ? 'male' : 'female';
@@ -837,7 +845,7 @@
         '<div class="set-body">' +
           '<section class="set-sec"><div class="set-label">앱 테마<small>탭 한 번으로 앱 전체 색이 바뀌고 자동 저장됩니다</small></div>' +
             '<div class="theme-opts" role="group" aria-label="앱 테마">' + themeOpts + '</div></section>' +
-          '<section class="set-sec"><div class="set-label">음성 기본 설정<small>카드 224장 · 여/남 448개 음성 (9시간 40분) · 제23~29회</small></div>' +
+          '<section class="set-sec"><div class="set-label">음성 기본 설정<small>' + audioPackLabel() + '</small></div>' +
             '<div class="set-row"><b>기본 목소리</b><div class="seg" role="group" aria-label="기본 목소리"><button class="' + (g === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female" aria-pressed="' + (g === 'female' ? 'true' : 'false') + '">여</button><button class="' + (g === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male" aria-pressed="' + (g === 'male' ? 'true' : 'false') + '">남</button></div></div>' +
             '<div class="set-row"><b>기본 배속</b><div class="seg" role="group" aria-label="기본 배속">' + rateBtns + '</div></div>' +
             '<button class="switchrow' + (P.audio.autoNext ? ' on' : '') + '" data-act="toggle-autonext" aria-pressed="' + (P.audio.autoNext ? 'true' : 'false') + '"><span class="sw-t"><b>다음 카드 자동재생</b><span>음성이 끝나면 다음 카드로 넘어가 저절로 이어서 재생합니다</span></span><span class="sw"><i></i></span></button>' +
