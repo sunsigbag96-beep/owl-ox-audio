@@ -2,12 +2,12 @@
  "examId": "mil_admin_law",
  "order": 33,
  "name": "군무원 행정법",
- "builtAt": "2026-12-29T19:11:22+09:00",
- "buildHash": "2fbbfff1",
- "cacheName": "owl-frame-mil_admin_law-2fbbfff1",
- "total": 268,
+ "builtAt": "2026-12-29T20:50:19+09:00",
+ "buildHash": "a2f65dfe",
+ "cacheName": "owl-frame-mil_admin_law-a2f65dfe",
+ "total": 468,
  "counts": {
-  "ox": 268,
+  "ox": 468,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "행정법",
    "round": "필기",
-   "total": 268,
+   "total": 468,
    "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
@@ -29,26 +29,26 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 268,
-  "fromSource": 268,
+  "total": 468,
+  "fromSource": 468,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 52,
-   "medium": 196,
+   "easy": 76,
+   "medium": 372,
    "hard": 20
   },
-  "mapFile": "/workspace/work/policemil4-live-20261229/frame/config/difficulty/mil_admin_law.json",
-  "mapEntries": 80,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/mil_admin_law/main/s0.json": "7c2c52286eb43a3082d546277733f43201af99756220b0e9422d87ac792c48c1",
-  "audio_index": "643dec3bd34ad555ec2c79b4e3e1ea2b2cfe79171ed5452f4eb7ef6eaac22d30",
-  "catalog": "bcf1e84057d5831742f752a9763de1cbab6f343d57007d140ad707cbb169ec1d"
+  "exams/mil_admin_law/main/s0.json": "110add9b7d4b05436de11b4ba4fe5434fa0a10eb3bd6f2a270ba7534a86f928b",
+  "audio_index": "1b0a8b9e4f6ba6e72f026662b579cdc100605c59c95af1a05ab8257fcb1fe9c4",
+  "catalog": "c21d78fe13c1a54f0775b31dba6fc50638c28477d52c3d6fdbb0d3a4b155a94b"
  },
  "iconMode": "copied",
- "files": 17,
- "distBytes": 2449986,
- "distMB": 2.34
+ "files": 16,
+ "distBytes": 3052882,
+ "distMB": 2.91
 }
