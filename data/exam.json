@@ -255,9 +255,9 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 13140,
+ "total": 17095,
  "counts": {
-  "ox": 12002,
+  "ox": 15957,
   "calc": 621,
   "short": 517
  },
@@ -268,9 +268,9 @@
    "si": 0,
    "name": "회계원리",
    "round": "1차",
-   "total": 1375,
+   "total": 3147,
    "counts": {
-    "ox": 1108,
+    "ox": 2880,
     "calc": 267,
     "short": 0
    },
@@ -288,9 +288,9 @@
     {
      "ui": 0,
      "name": "분개·회계순환",
-     "total": 100,
+     "total": 130,
      "counts": {
-      "ox": 90,
+      "ox": 120,
       "calc": 10,
       "short": 0
      },
@@ -300,16 +300,16 @@
       "calc": 10,
       "short": 0
      },
-     "ox": 90,
+     "ox": 120,
      "oxWithAudio": 36,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "결산·수정분개",
-     "total": 83,
+     "total": 157,
      "counts": {
-      "ox": 70,
+      "ox": 144,
       "calc": 13,
       "short": 0
      },
@@ -319,16 +319,16 @@
       "calc": 13,
       "short": 0
      },
-     "ox": 70,
+     "ox": 144,
      "oxWithAudio": 36,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "자산",
-     "total": 173,
+     "total": 548,
      "counts": {
-      "ox": 133,
+      "ox": 508,
       "calc": 40,
       "short": 0
      },
@@ -338,16 +338,16 @@
       "calc": 40,
       "short": 0
      },
-     "ox": 133,
+     "ox": 508,
      "oxWithAudio": 67,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "부채",
-     "total": 70,
+     "total": 201,
      "counts": {
-      "ox": 52,
+      "ox": 183,
       "calc": 18,
       "short": 0
      },
@@ -357,16 +357,16 @@
       "calc": 18,
       "short": 0
      },
-     "ox": 52,
+     "ox": 183,
      "oxWithAudio": 37,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "자본",
-     "total": 66,
+     "total": 143,
      "counts": {
-      "ox": 53,
+      "ox": 130,
       "calc": 13,
       "short": 0
      },
@@ -376,16 +376,16 @@
       "calc": 13,
       "short": 0
      },
-     "ox": 53,
+     "ox": 130,
      "oxWithAudio": 30,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "수익·비용",
-     "total": 47,
+     "total": 109,
      "counts": {
-      "ox": 28,
+      "ox": 90,
       "calc": 19,
       "short": 0
      },
@@ -395,16 +395,16 @@
       "calc": 19,
       "short": 0
      },
-     "ox": 28,
+     "ox": 90,
      "oxWithAudio": 23,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "현금흐름·재무비율",
-     "total": 76,
+     "total": 214,
      "counts": {
-      "ox": 53,
+      "ox": 191,
       "calc": 23,
       "short": 0
      },
@@ -414,16 +414,16 @@
       "calc": 23,
       "short": 0
      },
-     "ox": 53,
+     "ox": 191,
      "oxWithAudio": 38,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "재무제표",
-     "total": 224,
+     "total": 324,
      "counts": {
-      "ox": 214,
+      "ox": 314,
       "calc": 10,
       "short": 0
      },
@@ -433,16 +433,16 @@
       "calc": 10,
       "short": 0
      },
-     "ox": 214,
+     "ox": 314,
      "oxWithAudio": 87,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "특수거래·리스·충당",
-     "total": 80,
+     "total": 103,
      "counts": {
-      "ox": 74,
+      "ox": 97,
       "calc": 6,
       "short": 0
      },
@@ -452,16 +452,16 @@
       "calc": 6,
       "short": 0
      },
-     "ox": 74,
+     "ox": 97,
      "oxWithAudio": 39,
      "hiddenShort": 0
     },
     {
      "ui": 9,
      "name": "금융자산·손상",
-     "total": 82,
+     "total": 194,
      "counts": {
-      "ox": 63,
+      "ox": 175,
       "calc": 19,
       "short": 0
      },
@@ -471,16 +471,16 @@
       "calc": 19,
       "short": 0
      },
-     "ox": 63,
+     "ox": 175,
      "oxWithAudio": 38,
      "hiddenShort": 0
     },
     {
      "ui": 10,
      "name": "자산평가·처분",
-     "total": 90,
+     "total": 232,
      "counts": {
-      "ox": 75,
+      "ox": 217,
       "calc": 15,
       "short": 0
      },
@@ -490,16 +490,16 @@
       "calc": 15,
       "short": 0
      },
-     "ox": 75,
+     "ox": 217,
      "oxWithAudio": 48,
      "hiddenShort": 0
     },
     {
      "ui": 11,
      "name": "자본조달·주당이익",
-     "total": 40,
+     "total": 85,
      "counts": {
-      "ox": 34,
+      "ox": 79,
       "calc": 6,
       "short": 0
      },
@@ -509,16 +509,16 @@
       "calc": 6,
       "short": 0
      },
-     "ox": 34,
+     "ox": 79,
      "oxWithAudio": 33,
      "hiddenShort": 0
     },
     {
      "ui": 12,
      "name": "원가회계",
-     "total": 115,
+     "total": 451,
      "counts": {
-      "ox": 68,
+      "ox": 404,
       "calc": 47,
       "short": 0
      },
@@ -528,16 +528,16 @@
       "calc": 47,
       "short": 0
      },
-     "ox": 68,
+     "ox": 404,
      "oxWithAudio": 33,
      "hiddenShort": 0
     },
     {
      "ui": 13,
      "name": "수익계약·원가",
-     "total": 80,
+     "total": 198,
      "counts": {
-      "ox": 52,
+      "ox": 170,
       "calc": 28,
       "short": 0
      },
@@ -547,16 +547,16 @@
       "calc": 28,
       "short": 0
      },
-     "ox": 52,
+     "ox": 170,
      "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
      "ui": 14,
      "name": "핵심 정리",
-     "total": 49,
+     "total": 58,
      "counts": {
-      "ox": 49,
+      "ox": 58,
       "calc": 0,
       "short": 0
      },
@@ -566,7 +566,7 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 49,
+     "ox": 58,
      "oxWithAudio": 40,
      "hiddenShort": 0
     }
@@ -581,7 +581,7 @@
       2,
       3
      ],
-     "total": 426
+     "total": 1036
     },
     {
      "name": "2파트",
@@ -592,7 +592,7 @@
       6,
       7
      ],
-     "total": 413
+     "total": 790
     },
     {
      "name": "3파트",
@@ -603,7 +603,7 @@
       10,
       11
      ],
-     "total": 292
+     "total": 614
     },
     {
      "name": "4파트",
@@ -613,7 +613,7 @@
       13,
       14
      ],
-     "total": 244
+     "total": 707
     }
    ]
   },
@@ -621,9 +621,9 @@
    "si": 1,
    "name": "공동주택시설개론",
    "round": "1차",
-   "total": 2852,
+   "total": 3698,
    "counts": {
-    "ox": 2740,
+    "ox": 3586,
     "calc": 112,
     "short": 0
    },
@@ -641,9 +641,9 @@
     {
      "ui": 0,
      "name": "건축계획·환경",
-     "total": 124,
+     "total": 169,
      "counts": {
-      "ox": 117,
+      "ox": 162,
       "calc": 7,
       "short": 0
      },
@@ -653,16 +653,16 @@
       "calc": 7,
       "short": 0
      },
-     "ox": 117,
+     "ox": 162,
      "oxWithAudio": 58,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "건축재료",
-     "total": 125,
+     "total": 190,
      "counts": {
-      "ox": 121,
+      "ox": 186,
       "calc": 4,
       "short": 0
      },
@@ -672,16 +672,16 @@
       "calc": 4,
       "short": 0
      },
-     "ox": 121,
+     "ox": 186,
      "oxWithAudio": 49,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "지반·기초",
-     "total": 103,
+     "total": 151,
      "counts": {
-      "ox": 99,
+      "ox": 147,
       "calc": 4,
       "short": 0
      },
@@ -691,16 +691,16 @@
       "calc": 4,
       "short": 0
      },
-     "ox": 99,
+     "ox": 147,
      "oxWithAudio": 48,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "철근콘크리트",
-     "total": 245,
+     "total": 289,
      "counts": {
-      "ox": 240,
+      "ox": 284,
       "calc": 5,
       "short": 0
      },
@@ -710,16 +710,16 @@
       "calc": 5,
       "short": 0
      },
-     "ox": 240,
+     "ox": 284,
      "oxWithAudio": 80,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "조적·철골·지붕·방수",
-     "total": 337,
+     "total": 421,
      "counts": {
-      "ox": 334,
+      "ox": 418,
       "calc": 3,
       "short": 0
      },
@@ -729,16 +729,16 @@
       "calc": 3,
       "short": 0
      },
-     "ox": 334,
+     "ox": 418,
      "oxWithAudio": 126,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "구조역학·하중",
-     "total": 113,
+     "total": 138,
      "counts": {
-      "ox": 108,
+      "ox": 133,
       "calc": 5,
       "short": 0
      },
@@ -748,16 +748,16 @@
       "calc": 5,
       "short": 0
      },
-     "ox": 108,
+     "ox": 133,
      "oxWithAudio": 50,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "내진·구조시스템",
-     "total": 65,
+     "total": 74,
      "counts": {
-      "ox": 60,
+      "ox": 69,
       "calc": 5,
       "short": 0
      },
@@ -767,16 +767,16 @@
       "calc": 5,
       "short": 0
      },
-     "ox": 60,
+     "ox": 69,
      "oxWithAudio": 42,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "건축시공·품질",
-     "total": 351,
+     "total": 426,
      "counts": {
-      "ox": 343,
+      "ox": 418,
       "calc": 8,
       "short": 0
      },
@@ -786,16 +786,16 @@
       "calc": 8,
       "short": 0
      },
-     "ox": 343,
+     "ox": 418,
      "oxWithAudio": 146,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "건축적산·재료 할증률",
-     "total": 68,
+     "total": 139,
      "counts": {
-      "ox": 55,
+      "ox": 126,
       "calc": 13,
       "short": 0
      },
@@ -805,16 +805,16 @@
       "calc": 13,
       "short": 0
      },
-     "ox": 55,
+     "ox": 126,
      "oxWithAudio": 29,
      "hiddenShort": 0
     },
     {
      "ui": 9,
      "name": "급수·급탕",
-     "total": 283,
+     "total": 328,
      "counts": {
-      "ox": 274,
+      "ox": 319,
       "calc": 9,
       "short": 0
      },
@@ -824,16 +824,16 @@
       "calc": 9,
       "short": 0
      },
-     "ox": 274,
+     "ox": 319,
      "oxWithAudio": 87,
      "hiddenShort": 0
     },
     {
      "ui": 10,
      "name": "배수·통기설비",
-     "total": 183,
+     "total": 249,
      "counts": {
-      "ox": 179,
+      "ox": 245,
       "calc": 4,
       "short": 0
      },
@@ -843,16 +843,16 @@
       "calc": 4,
       "short": 0
      },
-     "ox": 179,
+     "ox": 245,
      "oxWithAudio": 74,
      "hiddenShort": 0
     },
     {
      "ui": 11,
      "name": "난방·공기조화설비",
-     "total": 234,
+     "total": 295,
      "counts": {
-      "ox": 225,
+      "ox": 286,
       "calc": 9,
       "short": 0
      },
@@ -862,16 +862,16 @@
       "calc": 9,
       "short": 0
      },
-     "ox": 225,
+     "ox": 286,
      "oxWithAudio": 86,
      "hiddenShort": 0
     },
     {
      "ui": 12,
      "name": "소방설비",
-     "total": 112,
+     "total": 152,
      "counts": {
-      "ox": 106,
+      "ox": 146,
       "calc": 6,
       "short": 0
      },
@@ -881,16 +881,16 @@
       "calc": 6,
       "short": 0
      },
-     "ox": 106,
+     "ox": 146,
      "oxWithAudio": 49,
      "hiddenShort": 0
     },
     {
      "ui": 13,
      "name": "승강기·홈네트워크",
-     "total": 133,
+     "total": 169,
      "counts": {
-      "ox": 130,
+      "ox": 166,
       "calc": 3,
       "short": 0
      },
@@ -900,16 +900,16 @@
       "calc": 3,
       "short": 0
      },
-     "ox": 130,
+     "ox": 166,
      "oxWithAudio": 61,
      "hiddenShort": 0
     },
     {
      "ui": 14,
      "name": "전기설비",
-     "total": 117,
+     "total": 177,
      "counts": {
-      "ox": 112,
+      "ox": 172,
       "calc": 5,
       "short": 0
      },
@@ -919,16 +919,16 @@
       "calc": 5,
       "short": 0
      },
-     "ox": 112,
+     "ox": 172,
      "oxWithAudio": 47,
      "hiddenShort": 0
     },
     {
      "ui": 15,
      "name": "설비유지·에너지",
-     "total": 108,
+     "total": 127,
      "counts": {
-      "ox": 99,
+      "ox": 118,
       "calc": 9,
       "short": 0
      },
@@ -938,16 +938,16 @@
       "calc": 9,
       "short": 0
      },
-     "ox": 99,
+     "ox": 118,
      "oxWithAudio": 53,
      "hiddenShort": 0
     },
     {
      "ui": 16,
      "name": "설비수치·적산",
-     "total": 111,
+     "total": 164,
      "counts": {
-      "ox": 98,
+      "ox": 151,
       "calc": 13,
       "short": 0
      },
@@ -957,7 +957,7 @@
       "calc": 13,
       "short": 0
      },
-     "ox": 98,
+     "ox": 151,
      "oxWithAudio": 44,
      "hiddenShort": 0
     },
@@ -992,7 +992,7 @@
       3,
       4
      ],
-     "total": 934
+     "total": 1220
     },
     {
      "name": "2파트",
@@ -1004,7 +1004,7 @@
       8,
       9
      ],
-     "total": 880
+     "total": 1105
     },
     {
      "name": "3파트",
@@ -1016,7 +1016,7 @@
       13,
       14
      ],
-     "total": 779
+     "total": 1042
     },
     {
      "name": "4파트",
@@ -1026,7 +1026,7 @@
       16,
       17
      ],
-     "total": 259
+     "total": 331
     }
    ]
   },
@@ -1034,9 +1034,9 @@
    "si": 2,
    "name": "민법",
    "round": "1차",
-   "total": 4850,
+   "total": 5112,
    "counts": {
-    "ox": 4771,
+    "ox": 5033,
     "calc": 79,
     "short": 0
    },
@@ -1054,9 +1054,9 @@
     {
      "ui": 0,
      "name": "총칙·권리주체와 법인",
-     "total": 1190,
+     "total": 1241,
      "counts": {
-      "ox": 1181,
+      "ox": 1232,
       "calc": 9,
       "short": 0
      },
@@ -1066,16 +1066,16 @@
       "calc": 9,
       "short": 0
      },
-     "ox": 1181,
+     "ox": 1232,
      "oxWithAudio": 585,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "법률행위·의사표시",
-     "total": 549,
+     "total": 612,
      "counts": {
-      "ox": 547,
+      "ox": 610,
       "calc": 2,
       "short": 0
      },
@@ -1085,16 +1085,16 @@
       "calc": 2,
       "short": 0
      },
-     "ox": 547,
+     "ox": 610,
      "oxWithAudio": 323,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "대리·무효와 취소",
-     "total": 422,
+     "total": 446,
      "counts": {
-      "ox": 420,
+      "ox": 444,
       "calc": 2,
       "short": 0
      },
@@ -1104,16 +1104,16 @@
       "calc": 2,
       "short": 0
      },
-     "ox": 420,
+     "ox": 444,
      "oxWithAudio": 251,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "조건·기한·기간·소멸시효",
-     "total": 429,
+     "total": 443,
      "counts": {
-      "ox": 407,
+      "ox": 421,
       "calc": 22,
       "short": 0
      },
@@ -1123,16 +1123,16 @@
       "calc": 22,
       "short": 0
      },
-     "ox": 407,
+     "ox": 421,
      "oxWithAudio": 230,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "물권",
-     "total": 991,
+     "total": 1048,
      "counts": {
-      "ox": 984,
+      "ox": 1041,
       "calc": 7,
       "short": 0
      },
@@ -1142,16 +1142,16 @@
       "calc": 7,
       "short": 0
      },
-     "ox": 984,
+     "ox": 1041,
      "oxWithAudio": 488,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "채권총칙",
-     "total": 315,
+     "total": 320,
      "counts": {
-      "ox": 307,
+      "ox": 312,
       "calc": 8,
       "short": 0
      },
@@ -1161,16 +1161,16 @@
       "calc": 8,
       "short": 0
      },
-     "ox": 307,
+     "ox": 312,
      "oxWithAudio": 166,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "계약·불법행위",
-     "total": 859,
+     "total": 905,
      "counts": {
-      "ox": 838,
+      "ox": 884,
       "calc": 21,
       "short": 0
      },
@@ -1180,16 +1180,16 @@
       "calc": 21,
       "short": 0
      },
-     "ox": 838,
+     "ox": 884,
      "oxWithAudio": 459,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "친족·상속",
-     "total": 60,
+     "total": 61,
      "counts": {
-      "ox": 55,
+      "ox": 56,
       "calc": 5,
       "short": 0
      },
@@ -1199,16 +1199,16 @@
       "calc": 5,
       "short": 0
      },
-     "ox": 55,
+     "ox": 56,
      "oxWithAudio": 33,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "민사특별법·임대차",
-     "total": 35,
+     "total": 36,
      "counts": {
-      "ox": 32,
+      "ox": 33,
       "calc": 3,
       "short": 0
      },
@@ -1218,7 +1218,7 @@
       "calc": 3,
       "short": 0
      },
-     "ox": 32,
+     "ox": 33,
      "oxWithAudio": 19,
      "hiddenShort": 0
     }
@@ -1232,7 +1232,7 @@
       1,
       2
      ],
-     "total": 2161
+     "total": 2299
     },
     {
      "name": "2파트",
@@ -1242,7 +1242,7 @@
       4,
       5
      ],
-     "total": 1735
+     "total": 1811
     },
     {
      "name": "3파트",
@@ -1252,7 +1252,7 @@
       7,
       8
      ],
-     "total": 954
+     "total": 1002
     }
    ]
   },
@@ -1260,9 +1260,9 @@
    "si": 3,
    "name": "주택관리관계법규",
    "round": "2차",
-   "total": 1947,
+   "total": 2505,
    "counts": {
-    "ox": 1653,
+    "ox": 2211,
     "calc": 71,
     "short": 223
    },
@@ -1280,9 +1280,9 @@
     {
      "ui": 0,
      "name": "공동주택관리법",
-     "total": 231,
+     "total": 280,
      "counts": {
-      "ox": 203,
+      "ox": 252,
       "calc": 5,
       "short": 23
      },
@@ -1292,16 +1292,16 @@
       "calc": 5,
       "short": 23
      },
-     "ox": 203,
+     "ox": 252,
      "oxWithAudio": 91,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "관리주체·감독",
-     "total": 84,
+     "total": 112,
      "counts": {
-      "ox": 66,
+      "ox": 94,
       "calc": 6,
       "short": 12
      },
@@ -1311,16 +1311,16 @@
       "calc": 6,
       "short": 12
      },
-     "ox": 66,
+     "ox": 94,
      "oxWithAudio": 40,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "공동주택관리법 보충",
-     "total": 112,
+     "total": 128,
      "counts": {
-      "ox": 91,
+      "ox": 107,
       "calc": 6,
       "short": 15
      },
@@ -1330,16 +1330,16 @@
       "calc": 6,
       "short": 15
      },
-     "ox": 91,
+     "ox": 107,
      "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "주택법",
-     "total": 234,
+     "total": 346,
      "counts": {
-      "ox": 206,
+      "ox": 318,
       "calc": 7,
       "short": 21
      },
@@ -1349,16 +1349,16 @@
       "calc": 7,
       "short": 21
      },
-     "ox": 206,
+     "ox": 318,
      "oxWithAudio": 65,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "주택공급·분양",
-     "total": 118,
+     "total": 128,
      "counts": {
-      "ox": 98,
+      "ox": 108,
       "calc": 5,
       "short": 15
      },
@@ -1368,16 +1368,16 @@
       "calc": 5,
       "short": 15
      },
-     "ox": 98,
+     "ox": 108,
      "oxWithAudio": 39,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "민간임대주택·공공주택",
-     "total": 155,
+     "total": 174,
      "counts": {
-      "ox": 125,
+      "ox": 144,
       "calc": 7,
       "short": 23
      },
@@ -1387,16 +1387,16 @@
       "calc": 7,
       "short": 23
      },
-     "ox": 125,
+     "ox": 144,
      "oxWithAudio": 55,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "건축법",
-     "total": 218,
+     "total": 320,
      "counts": {
-      "ox": 189,
+      "ox": 291,
       "calc": 8,
       "short": 21
      },
@@ -1406,16 +1406,16 @@
       "calc": 8,
       "short": 21
      },
-     "ox": 189,
+     "ox": 291,
      "oxWithAudio": 72,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "건축·도시계획",
-     "total": 91,
+     "total": 111,
      "counts": {
-      "ox": 61,
+      "ox": 81,
       "calc": 5,
       "short": 25
      },
@@ -1425,16 +1425,16 @@
       "calc": 5,
       "short": 25
      },
-     "ox": 61,
+     "ox": 81,
      "oxWithAudio": 37,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "도시정비·집합건물법",
-     "total": 173,
+     "total": 238,
      "counts": {
-      "ox": 150,
+      "ox": 215,
       "calc": 6,
       "short": 17
      },
@@ -1444,16 +1444,16 @@
       "calc": 6,
       "short": 17
      },
-     "ox": 150,
+     "ox": 215,
      "oxWithAudio": 50,
      "hiddenShort": 0
     },
     {
      "ui": 9,
      "name": "정비사업·기타법령",
-     "total": 55,
+     "total": 72,
      "counts": {
-      "ox": 37,
+      "ox": 54,
       "calc": 5,
       "short": 13
      },
@@ -1463,16 +1463,16 @@
       "calc": 5,
       "short": 13
      },
-     "ox": 37,
+     "ox": 54,
      "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 10,
      "name": "소방·승강기·전기·시설물안전",
-     "total": 383,
+     "total": 498,
      "counts": {
-      "ox": 354,
+      "ox": 469,
       "calc": 3,
       "short": 26
      },
@@ -1482,16 +1482,16 @@
       "calc": 3,
       "short": 26
      },
-     "ox": 354,
+     "ox": 469,
      "oxWithAudio": 122,
      "hiddenShort": 0
     },
     {
      "ui": 11,
      "name": "관계법규 수치",
-     "total": 50,
+     "total": 55,
      "counts": {
-      "ox": 30,
+      "ox": 35,
       "calc": 8,
       "short": 12
      },
@@ -1501,7 +1501,7 @@
       "calc": 8,
       "short": 12
      },
-     "ox": 30,
+     "ox": 35,
      "oxWithAudio": 24,
      "hiddenShort": 0
     },
@@ -1535,7 +1535,7 @@
       2,
       3
      ],
-     "total": 661
+     "total": 866
     },
     {
      "name": "2파트",
@@ -1546,7 +1546,7 @@
       6,
       7
      ],
-     "total": 582
+     "total": 733
     },
     {
      "name": "3파트",
@@ -1557,7 +1557,7 @@
       10,
       11
      ],
-     "total": 661
+     "total": 863
     },
     {
      "name": "4파트",
@@ -1573,9 +1573,9 @@
    "si": 4,
    "name": "공동주택관리실무",
    "round": "2차",
-   "total": 2116,
+   "total": 2633,
    "counts": {
-    "ox": 1730,
+    "ox": 2247,
     "calc": 92,
     "short": 294
    },
@@ -1593,9 +1593,9 @@
     {
      "ui": 0,
      "name": "관리비·회계",
-     "total": 92,
+     "total": 117,
      "counts": {
-      "ox": 72,
+      "ox": 97,
       "calc": 5,
       "short": 15
      },
@@ -1605,16 +1605,16 @@
       "calc": 5,
       "short": 15
      },
-     "ox": 72,
+     "ox": 97,
      "oxWithAudio": 35,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "장기수선",
-     "total": 59,
+     "total": 84,
      "counts": {
-      "ox": 44,
+      "ox": 69,
       "calc": 5,
       "short": 10
      },
@@ -1624,16 +1624,16 @@
       "calc": 5,
       "short": 10
      },
-     "ox": 44,
+     "ox": 69,
      "oxWithAudio": 34,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "하자관리",
-     "total": 92,
+     "total": 129,
      "counts": {
-      "ox": 75,
+      "ox": 112,
       "calc": 5,
       "short": 12
      },
@@ -1643,16 +1643,16 @@
       "calc": 5,
       "short": 12
      },
-     "ox": 75,
+     "ox": 112,
      "oxWithAudio": 41,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "인사·노무",
-     "total": 220,
+     "total": 260,
      "counts": {
-      "ox": 194,
+      "ox": 234,
       "calc": 8,
       "short": 18
      },
@@ -1662,16 +1662,16 @@
       "calc": 8,
       "short": 18
      },
-     "ox": 194,
+     "ox": 234,
      "oxWithAudio": 62,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "입주자대표·선거",
-     "total": 119,
+     "total": 132,
      "counts": {
-      "ox": 101,
+      "ox": 114,
       "calc": 5,
       "short": 13
      },
@@ -1681,16 +1681,16 @@
       "calc": 5,
       "short": 13
      },
-     "ox": 101,
+     "ox": 114,
      "oxWithAudio": 54,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "안전·방재",
-     "total": 132,
+     "total": 158,
      "counts": {
-      "ox": 103,
+      "ox": 129,
       "calc": 4,
       "short": 25
      },
@@ -1700,16 +1700,16 @@
       "calc": 4,
       "short": 25
      },
-     "ox": 103,
+     "ox": 129,
      "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "환경·시설관리",
-     "total": 308,
+     "total": 427,
      "counts": {
-      "ox": 256,
+      "ox": 375,
       "calc": 12,
       "short": 40
      },
@@ -1719,16 +1719,16 @@
       "calc": 12,
       "short": 40
      },
-     "ox": 256,
+     "ox": 375,
      "oxWithAudio": 94,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "시설안전·민원",
-     "total": 244,
+     "total": 320,
      "counts": {
-      "ox": 188,
+      "ox": 264,
       "calc": 7,
       "short": 49
      },
@@ -1738,16 +1738,16 @@
       "calc": 7,
       "short": 49
      },
-     "ox": 188,
+     "ox": 264,
      "oxWithAudio": 95,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "사무·대외업무",
-     "total": 139,
+     "total": 190,
      "counts": {
-      "ox": 112,
+      "ox": 163,
       "calc": 10,
       "short": 17
      },
@@ -1757,16 +1757,16 @@
       "calc": 10,
       "short": 17
      },
-     "ox": 112,
+     "ox": 163,
      "oxWithAudio": 59,
      "hiddenShort": 0
     },
     {
      "ui": 9,
      "name": "관리실무사례",
-     "total": 134,
+     "total": 158,
      "counts": {
-      "ox": 105,
+      "ox": 129,
       "calc": 7,
       "short": 22
      },
@@ -1776,16 +1776,16 @@
       "calc": 7,
       "short": 22
      },
-     "ox": 105,
+     "ox": 129,
      "oxWithAudio": 51,
      "hiddenShort": 0
     },
     {
      "ui": 10,
      "name": "회계감사·계약",
-     "total": 62,
+     "total": 69,
      "counts": {
-      "ox": 44,
+      "ox": 51,
       "calc": 5,
       "short": 13
      },
@@ -1795,16 +1795,16 @@
       "calc": 5,
       "short": 13
      },
-     "ox": 44,
+     "ox": 51,
      "oxWithAudio": 27,
      "hiddenShort": 0
     },
     {
      "ui": 11,
      "name": "관리비부과·징수",
-     "total": 123,
+     "total": 139,
      "counts": {
-      "ox": 96,
+      "ox": 112,
       "calc": 11,
       "short": 16
      },
@@ -1814,16 +1814,16 @@
       "calc": 11,
       "short": 16
      },
-     "ox": 96,
+     "ox": 112,
      "oxWithAudio": 39,
      "hiddenShort": 0
     },
     {
      "ui": 12,
      "name": "장기수선공사·감독",
-     "total": 68,
+     "total": 83,
      "counts": {
-      "ox": 48,
+      "ox": 63,
       "calc": 5,
       "short": 15
      },
@@ -1833,7 +1833,7 @@
       "calc": 5,
       "short": 15
      },
-     "ox": 48,
+     "ox": 63,
      "oxWithAudio": 29,
      "hiddenShort": 0
     },
@@ -1859,9 +1859,9 @@
     {
      "ui": 14,
      "name": "인사·노무·시설안전",
-     "total": 232,
+     "total": 275,
      "counts": {
-      "ox": 207,
+      "ox": 250,
       "calc": 3,
       "short": 22
      },
@@ -1871,7 +1871,7 @@
       "calc": 3,
       "short": 22
      },
-     "ox": 207,
+     "ox": 250,
      "oxWithAudio": 109,
      "hiddenShort": 0
     }
@@ -1886,7 +1886,7 @@
       2,
       3
      ],
-     "total": 463
+     "total": 590
     },
     {
      "name": "2파트",
@@ -1897,7 +1897,7 @@
       6,
       7
      ],
-     "total": 803
+     "total": 1037
     },
     {
      "name": "3파트",
@@ -1908,7 +1908,7 @@
       10,
       11
      ],
-     "total": 458
+     "total": 556
     },
     {
      "name": "4파트",
@@ -1918,7 +1918,7 @@
       13,
       14
      ],
-     "total": 392
+     "total": 450
     }
    ]
   }
