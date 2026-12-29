@@ -135,6 +135,11 @@
     checkout: null,
     fbUi: { stars: 0, cat: '', text: '', submitted: false },
     essence: { ready: false, loading: null, failed: false, total: 0, unitsTotal: 0, unitsCovered: 0, minPerUnit: 0, bySubject: {}, byId: {} },
+    myox: [],          // ✏️ 나만의 OX (직접 쓴 O/X 문제) — localStorage owl_my_ox_v1 (examId 로 구분)
+    hidden: {},        // 👁 숨긴 문항 ID 맵 — localStorage owl_hidden_ids_v1
+    hiddenOpen: false, // ⚙️ 설정 › 숨긴 문제 보기 펼침 상태
+    myoxPlay: null,    // ✏️ 나만의 OX 풀기 화면 상태
+    lastHidden: null,  // 👁 숨기기 되돌리기용 직전 항목
   };
 
   function feats() { return (S.meta && S.meta.features) || {}; }
@@ -528,6 +533,89 @@
     try { localStorage.setItem(LS.mastery, JSON.stringify(S.mastery)); } catch (e) { noteStoreFail(); }
   }
 
+  // ───────────────────────────────────────────────────── ✏️ 나만의 OX (직접 쓰기) · 👁 문항 숨기기/복원  [MYOX-BEGIN]
+  //   · 서버비 0원 — 이 기기 localStorage 전용. 기존 문제 DB·진도 키(owl_frame_*)는 1바이트도 건드리지 않는다.
+  //   · owl_my_ox_v1      = 내가 쓴 O/X 문제 배열 [{ id, examId, si, subject, q, a, e, createdAt, updatedAt, tries, ok }]
+  //   · owl_hidden_ids_v1 = 숨긴 문항 맵 { "<문항ID>": { id, si, ui, qt, q, subject, unit, at } }
+  var MYOX_KEY = 'owl_my_ox_v1';
+  var HIDDEN_KEY = 'owl_hidden_ids_v1';
+
+  function loadMyoxStore() {
+    var a = loadStore(MYOX_KEY, []);
+    return Array.isArray(a) ? a.filter(function (x) { return x && x.id && x.q; }) : [];
+  }
+  function loadHiddenStore() {
+    var o = loadStore(HIDDEN_KEY, {});
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  }
+  function saveMyox() { try { localStorage.setItem(MYOX_KEY, JSON.stringify(S.myox || [])); } catch (e) { noteStoreFail(); } }
+  function saveHiddenStore() { try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(S.hidden || {})); } catch (e) { noteStoreFail(); } }
+
+  function myoxExamId() { return String((S.meta && S.meta.examId) || ''); }
+  function myoxExamItems() {
+    var ex = myoxExamId();
+    return (S.myox || []).filter(function (x) { return x && x.examId === ex; });
+  }
+  function myoxById(id) {
+    var ex = myoxExamId();
+    for (var i = 0; i < (S.myox || []).length; i++) if (S.myox[i] && S.myox[i].id === id && S.myox[i].examId === ex) return S.myox[i];
+    return null;
+  }
+  function myoxSubjectName(si) {
+    if (si == null || si === '') return '';
+    var su = S.meta && S.meta.subjects && S.meta.subjects[si];
+    return su ? su.name : '';
+  }
+  function myoxNewId() { return 'myox-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+
+  function isHiddenId(id) { return !!(id && S.hidden && Object.prototype.hasOwnProperty.call(S.hidden, id)); }
+  function hiddenCount() { return Object.keys(S.hidden || {}).length; }
+  function hiddenCountIn(si, ui) {
+    var n = 0;
+    for (var id in (S.hidden || {})) {
+      if (!Object.prototype.hasOwnProperty.call(S.hidden, id)) continue;
+      var h = S.hidden[id] || {};
+      if (Number(h.si) !== Number(si)) continue;
+      if (ui != null && Number(h.ui) !== Number(ui)) continue;
+      n += 1;
+    }
+    return n;
+  }
+  function hiddenAddFromEntry(it, e) {
+    if (!it || !it.id) return null;
+    var su = (e && e.si != null && S.meta.subjects[e.si]) ? S.meta.subjects[e.si] : null;
+    var un = (su && e && e.ui != null && su.units[e.ui]) ? su.units[e.ui] : null;
+    var rec = {
+      id: it.id, si: e ? e.si : null, ui: e ? e.ui : null, qt: it.qt || 'ox',
+      q: String(it.q || '').slice(0, 180),
+      subject: su ? su.name : '', unit: un ? un.name : '',
+      at: Date.now(),
+    };
+    S.hidden[it.id] = rec;
+    saveHiddenStore();
+    return rec;
+  }
+  function hiddenRemove(id) {
+    if (!isHiddenId(id)) return false;
+    delete S.hidden[id];
+    saveHiddenStore();
+    return true;
+  }
+  function hiddenClearAll() { S.hidden = {}; saveHiddenStore(); }
+  function hiddenRestoreScope(si, ui) {
+    var n = 0;
+    for (var id in (S.hidden || {})) {
+      if (!Object.prototype.hasOwnProperty.call(S.hidden, id)) continue;
+      var h = S.hidden[id] || {};
+      if (Number(h.si) !== Number(si)) continue;
+      if (ui != null && Number(h.ui) !== Number(ui)) continue;
+      delete S.hidden[id]; n += 1;
+    }
+    if (n) saveHiddenStore();
+    return n;
+  }
+  // [MYOX-END]
+
   // ───────────────────────────────────────────────────── 🎯 마스터 모드 (개념 단위 정복 · conceptId)
   //   · 문항에 conceptId·conceptName 이 있을 때만 동작한다(없는 과목·시험은 기존 동작 100% 그대로 — 하위 호환).
   //   · S.mastery[conceptId] = { streak: 0|1|2, status: 'learning'|'mastered', nextDueAt, wrongCount, lastQid }
@@ -556,7 +644,7 @@
       for (var ui = 0; ui < pay.units.length; ui++) {
         var items = (pay.units[ui] && pay.units[ui].items) || [];
         for (var k = 0; k < items.length; k++) {
-          if (items[k] && items[k].conceptId === cid) out.push({ it: items[k], si: si, ui: ui });
+          if (items[k] && items[k].conceptId === cid && !isHiddenId(items[k].id)) out.push({ it: items[k], si: si, ui: ui });
         }
       }
     }
@@ -915,7 +1003,7 @@
     for (var id in S.progress.counts) { var c = S.progress.counts[id] || 0; if (c > 0 && c < goal) n++; }
     return n;
   }
-  function wrongCount() { return Object.keys(S.progress.wrong || {}).length; }
+  function wrongCount() { return Object.keys(S.progress.wrong || {}).filter(function (id) { return !isHiddenId(id); }).length; }
   function todayCount() { return S.progress.daily[todayKST()] || 0; }
   function passedInUnit(si, ui) {
     var goal = passStreakGoal(), n = 0;
@@ -1005,6 +1093,14 @@
         if (parts[1] === 'weak') return mkRoute('listen', { weak: true }, '#/listen/weak');
         return mkRoute('listen', {}, '#/listen');
       case 'my': return mkRoute('my', {}, '#/my');
+      case 'myox': {
+        if (parts[1] === 'play' && parts[2]) {
+          var mpid = String(parts[2] || '');
+          try { mpid = decodeURIComponent(mpid); } catch (eMp) {}
+          if (mpid) return mkRoute('myoxPlay', { pid: mpid }, '#/myox/play/' + encodeURIComponent(mpid));
+        }
+        return mkRoute('myox', {}, '#/myox');
+      }
       case 'settings': return mkRoute('settings', {}, '#/settings');
       case 'plans': return mkRoute('plans', {}, '#/plans');
       case 'guide': return mkRoute('guide', {}, '#/guide');
@@ -1063,6 +1159,8 @@
       case 'wrong': return '#/';
       case 'listen': return '#/';
       case 'my': return '#/';
+      case 'myox': return '#/';
+      case 'myoxPlay': return '#/myox';
       case 'settings': return '#/';
       case 'plans': return '#/my';
       case 'guide': return '#/my';
@@ -1122,6 +1220,7 @@
     autoReadState.blocked = false;
     if (parsed.name !== 'welcome') markWelcomeSeen();
     if (parsed.name !== 'study') S.session = null;
+    if (parsed.name !== 'myoxPlay') S.myoxPlay = null;
     if (parsed.name === 'subject') {
       var r = subjectRoundOf(parsed.params.si);
       if (r) S.subjectsRound = r;
@@ -1165,13 +1264,14 @@
     var out = [];
     var u = pay.units[ui];
     if (!u) return out;
-    u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
+    // 👁 숨긴 문항은 학습 큐에서 자동 제외 (원본 데이터는 그대로)
+    u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si) && !isHiddenId(it.id)) out.push({ it: it, si: si, ui: ui }); });
     return out;
   }
   function subjectEntries(pay, si) {
     var out = [];
     pay.units.forEach(function (u, ui) {
-      u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
+      u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si) && !isHiddenId(it.id)) out.push({ it: it, si: si, ui: ui }); });
     });
     return out;
   }
@@ -2431,6 +2531,7 @@
     var all = srsAll();
     for (var id in all) {
       var m = all[id];
+      if (isHiddenId(id)) continue;   // 👁 숨긴 문항은 망각곡선 복습에서도 제외
       if (m && m.dueDate && m.dueDate <= day) out.push({ id: id, m: m });
     }
     out.sort(function (a, b) {
@@ -2635,6 +2736,7 @@
         pay.units.forEach(function (u, ui) {
           u.items.forEach(function (it) {
             if (!qtVisible(it.qt || 'ox', si)) return; // 현재 꺼 둔 유형은 맛보기에서도 빠진다
+            if (isHiddenId(it.id)) return;               // 👁 숨긴 문항은 맛보기에서도 빠진다
             var e = { it: it, si: si, ui: ui, subject: su.name, unit: u.name };
             if (it.qt === 'ox') { if (audioInfo(it)) pools.oxAudio.push(e); else pools.ox.push(e); }
             else if (it.qt === 'calc') pools.calc.push(e);
@@ -3311,7 +3413,7 @@
     for (var ui = 0; ui < units.length; ui++) {
       var items = (units[ui] && units[ui].items) || [];
       for (var k = 0; k < items.length; k++) {
-        if (items[k] && items[k].conceptId === c) out.push({ it: items[k], si: Number(si) || 0, ui: ui });
+        if (items[k] && items[k].conceptId === c && !isHiddenId(items[k].id)) out.push({ it: items[k], si: Number(si) || 0, ui: ui });
       }
     }
     return out;
@@ -3898,6 +4000,14 @@
             queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'unit',
           });
         }
+        var hidU = hiddenCountIn(si, ui);
+        if (!entries.length && !allEntries.length && hidU > 0) {
+          // 👁 이 단원 문항을 전부 숨김 — '숨긴 문제만 남았어요 → 복원하기' 안내
+          return newSession({
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round,
+            queue: [], total: 0, hiddenEmpty: true, hiddenEmptyKind: 'unit', hiddenN: hidU,
+          });
+        }
         if (ess && !entries.length) {
           // 0문항 단원 폴백 — 이 단원에는 엑기스 핵심 문항이 없다
           return newSession({
@@ -3929,6 +4039,14 @@
           return newSession({
             key: key, mode: 'subject', si: si2, ui: null, title: su.name, sub: su.round,
             queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'subject',
+          });
+        }
+        var hidS = hiddenCountIn(si2, null);
+        if (!entries2.length && !allEntries2.length && hidS > 0) {
+          // 👁 이 과목 문항을 전부 숨김 — '숨긴 문제만 남았어요 → 복원하기' 안내
+          return newSession({
+            key: key, mode: 'subject', si: si2, ui: null, title: su.name, sub: su.round,
+            queue: [], total: 0, hiddenEmpty: true, hiddenEmptyKind: 'subject', hiddenN: hidS,
           });
         }
         if (ess2 && !entries2.length) {
@@ -4070,6 +4188,7 @@
       var mdue = masteryDueList(Date.now());
       var sisR = [];
       due.forEach(function (x) {
+        if (isHiddenId(x.id)) return;
         var w = S.progress.where[x.id];
         if (w && sisR.indexOf(w[0]) < 0) sisR.push(w[0]);
       });
@@ -4080,6 +4199,7 @@
         var entries = [];
         var usedIds = {};
         due.forEach(function (x) {
+          if (isHiddenId(x.id)) return;
           var w = S.progress.where[x.id];
           if (!w) return;
           var pay = S.subjects[w[0]];
@@ -4099,7 +4219,7 @@
         mdue.forEach(function (x) {
           var cands = masterConceptEntries(x.cid);
           function pickable(c) {
-            if (!c || !c.it || usedIds[c.it.id]) return false;
+            if (!c || !c.it || usedIds[c.it.id] || isHiddenId(c.it.id)) return false;
             if (!qtVisible(c.it.qt || 'ox', c.si)) return false;
             if (rvT !== 'all' && (c.it.qt || 'ox') !== rvT) return false;
             return true;
@@ -4149,6 +4269,7 @@
       var wrongs = Object.keys(S.progress.wrong).map(function (id) { return S.progress.wrong[id]; });
       var wt = wrongTypeSel();
       var filtered = wrongs.filter(function (w) {
+        if (isHiddenId(w.id)) return false;
         if (p.si == null) return true;
         return w.si === p.si && (p.ui == null || w.ui === p.ui);
       });
@@ -4996,6 +5117,12 @@
         '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? '🔥 엑기스 ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
         '<button type="button" class="section-link" data-act="go" data-href="#/subjects">전체 보기 ›</button></div>' +
         '<div class="rounds-grid">' + roundNames().map(homeRoundBlock).join('') + '</div>' +
+        '<button type="button" class="myox-entry" id="homeMyoxBtn" data-act="myox-new" aria-label="나만의 OX 쓰기">' +
+          '<span class="myox-entry-ico" aria-hidden="true">✏️</span>' +
+          '<span class="myox-entry-body"><b>＋ 나만의 OX</b><small>' + (myoxExamItems().length ? '내가 쓴 문제 ' + myoxExamItems().length + '개 · 이어서 쓰기' : '직접 쓴 O/X 문제로 공부하기 · 이 기기에만 저장') + '</small></span>' +
+          '<span class="myox-entry-arrow" aria-hidden="true">›</span>' +
+        '</button>' +
+        '<button type="button" class="myox-home-link" id="homeMyoxListBtn" data-act="go" data-href="#/myox">내가 쓴 나만의 OX 보기 (' + fmt(myoxExamItems().length) + '개) ›</button>' +
       '</section>' +
       '<section class="section">' +
         '<button type="button" class="subj-cta" data-act="go" data-href="#/exam-info"><b>📅 시험 정보 · 합격 기준</b><span>' + esc(roundNames().map(function (r) { var p = (meta.passCriteria.rounds || {})[r]; return r + (p ? ' ' + p.type : ''); }).join(' · ')) + '</span><span class="chev" aria-hidden="true">›</span></button>' +
@@ -6096,6 +6223,29 @@
     '</div>';
   }
 
+  // 👁 숨긴 문제만 남았을 때 — '숨긴 문제만 남았어요 → 복원하기' 안내 (과목·단원 전체가 0문항으로 보이지 않게)
+  function viewHiddenEmpty(s) {
+    var isSubj = (s && s.hiddenEmptyKind === 'subject') || (s && s.ui == null);
+    var su = (s && s.si != null && S.meta.subjects[s.si]) ? S.meta.subjects[s.si] : null;
+    var n = (s && s.hiddenN) || 0;
+    var backHref = isSubj ? '#/subjects' : '#/subject/' + (s && s.si != null ? s.si : 0);
+    var scopeSi = (s && s.si != null) ? s.si : '';
+    var scopeUi = (!isSubj && s && s.ui != null) ? s.ui : '';
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: (s && s.title) || '문제 풀이', sub: '숨긴 문제 안내' }) +
+      '<section class="card empty hidden-empty" id="hiddenEmpty">' +
+        '<div class="empty-ico">👁️</div>' +
+        '<b>숨긴 문제만 남았어요</b>' +
+        '<p>' + (isSubj ? '이 과목' : '이 단원') + '의 문항 ' + fmt(n) + '개를 모두 숨겨 두었어요.<br>숨긴 문제는 설정 › 숨긴 문제 보기에서 언제든 되살릴 수 있어요.</p>' +
+        '<div class="cta-row">' +
+          '<button type="button" class="btn gold wide" id="hiddenEmptyRestore" data-act="hidden-restore-scope" data-si="' + esc(scopeSi) + '" data-ui="' + esc(scopeUi) + '">숨긴 문제 ' + fmt(n) + '개 복원하기</button>' +
+          '<button type="button" class="btn line wide" id="hiddenEmptySettings" data-act="go" data-href="#/settings">⚙️ 설정 › 숨긴 문제 보기</button>' +
+          '<button type="button" class="btn line wide" data-act="go" data-href="' + backHref + '">' + (isSubj ? '과목 보러 가기' : '단원 목록으로') + '</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
   function studyGearHTML() {
     return '<button type="button" class="gear-btn study-gear" id="studyGearBtn" data-act="open-study-settings" aria-label="음성·화면 설정" title="음성·화면 설정"><span aria-hidden="true">⚙️</span></button>';
   }
@@ -6199,6 +6349,7 @@
     if (s && s.typeEmpty) return viewTypeEmpty(s);
     if (s && s.conceptEmpty) return viewConceptEmpty(s);
     if (s && s.essenceEmpty) return viewEssenceEmpty(s);
+    if (s && s.hiddenEmpty) return viewHiddenEmpty(s);
     if (!s || s.finished || !s.queue.length) {
       if (s && s.mode === 'trial') return s.trialItems && s.trialItems.length ? viewTrialFinish(s) : viewTrialEmpty();
       return viewFinish(s || { title: '학습', sub: '', mode: 'unit', si: 0, stats: { correct: 0, wrong: 0 } });
@@ -6225,6 +6376,8 @@
     var essShow = essenceOn() && (s.mode === 'unit' || s.mode === 'subject' || s.mode === 'quick' || s.mode === 'resume');
     var theme = studyTheme();
     var askBtn = s.answered ? '' : '<button type="button" class="askbtn" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문·오류제보</button>';
+    // 👁 숨기기 — 이 문제를 내 화면에서만 빼고 다음 문제로 (설정 › 숨긴 문제 보기에서 복원)
+    var hideBtn = (s.mode === 'trial') ? '' : '<button type="button" class="hidebtn" id="studyHideBtn" data-act="hide-current" title="이 문제를 내 화면에서 숨기기 — 설정에서 복원할 수 있어요" aria-label="이 문제 숨기기">👁 숨기기</button>';
     var qTxtClean = cleanUI(it.q);
     var qCls = qTxtClean.length > 100 ? ' q-xl' : qTxtClean.length > 58 ? ' q-lg' : '';
     // 🧠 마스터 기억 유지 복습 — nextDueAt 도래 개념 자동 출제 문항 상단 칩
@@ -6251,7 +6404,7 @@
           '<section class="qcard" id="qcard">' +
             masteryReviewBar +
             masterBar +
-            '<div class="qmeta">' + questionMetaChips(it) + askBtn + '</div>' +
+            '<div class="qmeta">' + questionMetaChips(it) + '<span class="qmeta-acts">' + askBtn + hideBtn + '</span></div>' +
             given +
             '<p class="qtext' + qCls + '">' + esc(qTxtClean) + '</p>' +
           '</section>' +
@@ -6369,6 +6522,7 @@
     var out = [];
     Object.keys((S.progress && S.progress.wrong) || {}).forEach(function (id) {
       var w = S.progress.wrong[id]; if (!w) return;
+      if (isHiddenId(id)) return;   // 👁 숨긴 문항은 약점 코치·약점 10문제에서도 제외
       var pay = S.subjects[w.si]; if (!pay || !pay.units) return;
       var u = pay.units[w.ui]; if (!u) return;
       var it = null;
@@ -6393,7 +6547,7 @@
     var sel = wrongTypeSel();
     var picked = [], used = {};
     function add(en) {
-      if (!en || !en.it || used[en.it.id] || picked.length >= lim) return false;
+      if (!en || !en.it || isHiddenId(en.it.id) || used[en.it.id] || picked.length >= lim) return false;
       used[en.it.id] = true;
       picked.push({ it: en.it, si: en.si, ui: en.ui });
       return true;
@@ -6476,7 +6630,7 @@
   }
 
   function viewWrong(token) {
-    var ids = Object.keys(S.progress.wrong || {});
+    var ids = Object.keys(S.progress.wrong || {}).filter(function (id) { return !isHiddenId(id); });
     var sis = [];
     ids.forEach(function (id) { var w = S.progress.wrong[id]; if (w && sis.indexOf(w.si) < 0) sis.push(w.si); });
     return Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
@@ -7503,6 +7657,129 @@
     } catch (e) {}
     return true;
   }
+  // ───────────────────────────────────────────────────── 화면: ✏️ 나만의 OX (직접 쓴 O/X 문제)
+  function viewMyox() {
+    var items = myoxExamItems().slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    var n = items.length;
+    var cards = items.map(function (x) {
+      var subjTxt = x.subject || '공통';
+      var tries = Number(x.tries) || 0, okN = Number(x.ok) || 0;
+      return '<article class="card myox-card" data-id="' + esc(x.id) + '">' +
+        '<div class="myox-card-top"><span class="badge navy myox-subj">' + esc(subjTxt) + '</span>' +
+          '<span class="myox-ans-badge ' + (x.a === 'X' ? 'x' : 'o') + '" title="정답">정답 ' + esc(x.a) + '</span>' +
+          (tries ? '<span class="myox-stat">푼 ' + tries + '번 · 맞힘 ' + okN + '</span>' : '<span class="myox-stat">아직 안 풀었어요</span>') +
+        '</div>' +
+        '<p class="myox-card-q">' + esc(x.q) + '</p>' +
+        (x.e ? '<p class="myox-card-e">💡 ' + esc(x.e) + '</p>' : '') +
+        '<div class="myox-card-actions">' +
+          '<button type="button" class="btn navy sm myox-play-btn" data-act="myox-play" data-id="' + esc(x.id) + '">▶ 풀기</button>' +
+          '<button type="button" class="btn line sm" data-act="myox-edit" data-id="' + esc(x.id) + '">✏️ 수정</button>' +
+          '<button type="button" class="btn soft sm" data-act="myox-delete" data-id="' + esc(x.id) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    var hero = '<section class="card myox-hero" id="myoxHero">' +
+      '<div class="myox-hero-top"><div><div class="myox-hero-num">' + fmt(n) + '</div><div class="myox-hero-lbl">내가 쓴 OX 문제</div></div>' +
+        '<button type="button" class="btn gold myox-new-btn" id="myoxNewBtn" data-act="myox-new">＋ 새 OX 쓰기</button></div>' +
+      '<p class="myox-hero-note">직접 쓴 문제는 이 기기에만 저장되고 내 화면에서만 보여요. 언제든 수정·삭제할 수 있어요.</p>' +
+      (n ? '<button type="button" class="btn line wide myox-playall-btn" id="myoxPlayAllBtn" data-act="myox-play" data-id="all">전체 ' + fmt(n) + '문제 한 번에 풀기 →</button>' : '') +
+    '</section>';
+    var body;
+    if (n) body = '<div class="myox-list" id="myoxList">' + cards + '</div>';
+    else body = '<section class="card empty myox-empty" id="myoxEmpty"><div class="empty-ico">✏️</div><b>아직 쓴 문제가 없어요</b>' +
+      '<p>헷갈리는 법 조문이나 내가 자주 틀리는 함정을<br>O/X 문장 하나로 적어 두면 바로 풀어 볼 수 있어요.</p>' +
+      '<div class="cta-row"><button type="button" class="btn gold wide" id="myoxEmptyNewBtn" data-act="myox-new">＋ 첫 OX 쓰기</button></div></section>';
+    return '<div class="screen narrow myox-screen">' +
+      topbar({ title: '나만의 OX', sub: n ? '내가 직접 쓴 문제 ' + fmt(n) + '개' : '직접 쓴 O/X 문제로 공부해요', gear: false }) +
+      hero + body +
+    '</div>';
+  }
+
+  // ✏️ 나만의 OX 풀기 — #/myox/play/{id} 또는 #/myox/play/all (전체)
+  function viewMyoxPlay(pid) {
+    var allItems = myoxExamItems();
+    var key = 'myoxplay:' + String(pid || '');
+    var wantIds;
+    if (pid === 'all') {
+      wantIds = allItems.slice().sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); }).map(function (x) { return x.id; });
+    } else {
+      var one = myoxById(pid);
+      wantIds = one ? [one.id] : [];
+    }
+    if (!S.myoxPlay || S.myoxPlay.key !== key) {
+      S.myoxPlay = { key: key, pid: pid, ids: wantIds.slice(), idx: 0, answered: false, picked: null, ok: null, correct: 0, wrong: 0 };
+    } else {
+      var alive = {};
+      allItems.forEach(function (x) { alive[x.id] = true; });
+      S.myoxPlay.ids = S.myoxPlay.ids.filter(function (id) { return alive[id]; });
+    }
+    var mp = S.myoxPlay;
+    if (!mp.ids.length) {
+      return '<div class="screen narrow myox-screen">' + topbar({ title: '나만의 OX', sub: '풀 문제', gear: false }) +
+        '<section class="card empty myox-empty" id="myoxPlayEmpty"><div class="empty-ico">✏️</div><b>풀 수 있는 문제가 없어요</b>' +
+        '<p>삭제되었거나 아직 쓰지 않은 문제예요.</p>' +
+        '<div class="cta-row"><button type="button" class="btn gold wide" data-act="go" data-href="#/myox">나만의 OX로</button></div></section></div>';
+    }
+    if (mp.idx >= mp.ids.length) {
+      var tried = mp.correct + mp.wrong;
+      var pct = tried ? Math.round(mp.correct / tried * 100) : 0;
+      return '<div class="screen narrow myox-screen">' + topbar({ title: '나만의 OX', sub: '풀이 완료', gear: false }) +
+        '<section class="card finish myox-finish" id="myoxFinish">' +
+          '<div class="finish-badge">🎉</div>' +
+          '<h2>나만의 OX 완료!</h2>' +
+          '<p>내가 쓴 문제 ' + fmt(tried) + '개를 모두 풀었어요.</p>' +
+          '<div class="finish-stats"><div class="stat-tile"><b>' + fmt(tried) + '</b><span>푼 문제</span></div>' +
+            '<div class="stat-tile emerald"><b>' + fmt(mp.correct) + '</b><span>정답</span></div>' +
+            '<div class="stat-tile coral"><b>' + fmt(mp.wrong) + '</b><span>오답</span></div></div>' +
+          '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + pct + '%"></i></div><span class="pct">정답률 ' + pct + '%</span></div>' +
+          '<div class="finish-actions">' +
+            '<button type="button" class="btn navy wide" id="myoxAgainBtn" data-act="myox-again">한 번 더 풀기</button>' +
+            '<button type="button" class="btn line wide" data-act="go" data-href="#/myox">나만의 OX 목록으로</button>' +
+            '<button type="button" class="btn line wide" data-act="go" data-href="#/">홈으로</button>' +
+          '</div>' +
+        '</section></div>';
+    }
+    var it = myoxById(mp.ids[mp.idx]);
+    if (!it) { mp.idx += 1; return viewMyoxPlay(pid); }
+    var total = mp.ids.length, curNo = mp.idx + 1;
+    var pctBar = Math.round(mp.idx / total * 100);
+    var subjTxt = it.subject || '공통';
+    var oCls = '', xCls = '';
+    if (mp.answered) {
+      if (it.a === 'O') oCls = ' is-correct'; else xCls = ' is-correct';
+      if (!mp.ok) { if (it.a !== 'O') oCls = ' is-wrong'; if (it.a !== 'X') xCls = ' is-wrong'; }
+    }
+    var dis = mp.answered ? ' disabled' : '';
+    var answerArea;
+    if (mp.answered) {
+      answerArea = '<div class="myox-result ' + (mp.ok ? 'ok' : 'no') + '" id="myoxResult">' +
+        '<b>' + (mp.ok ? '✅ 정답이에요!' : '❌ 아쉬워요 — 정답은 ' + esc(it.a)) + '</b>' +
+        (mp.ok ? '' : '<span>내 답 ' + esc(mp.picked || '') + ' · 정답 ' + esc(it.a) + '</span>') +
+      '</div>' +
+      (it.e ? '<div class="myox-explain" id="myoxExplain"><b>💡 해설</b><p>' + esc(it.e) + '</p></div>' : '') +
+      '<div class="myox-play-actions">' +
+        '<button type="button" class="btn navy wide" id="myoxNextBtn" data-act="myox-next">' + (curNo < total ? '다음 문제 →' : '결과 보기 →') + '</button>' +
+        '<button type="button" class="btn line wide" data-act="go" data-href="#/myox">그만 풀기</button>' +
+      '</div>';
+    } else {
+      answerArea = '<div class="ox-row myox-oxrow">' +
+        '<button type="button" class="oxbtn ox-o" id="myoxOxO" data-act="myox-answer" data-v="O"><span class="oxmark">✓</span><span class="oxletter">O</span><span class="oxcap">맞다</span></button>' +
+        '<button type="button" class="oxbtn ox-x" id="myoxOxX" data-act="myox-answer" data-v="X"><span class="oxmark">✓</span><span class="oxletter">X</span><span class="oxcap">틀리다</span></button>' +
+      '</div>' +
+      '<div class="myox-play-actions"><button type="button" class="btn line wide" data-act="go" data-href="#/myox">그만 풀기</button></div>';
+    }
+    return '<div class="screen narrow myox-screen myox-play-screen" id="myoxPlayScreen">' +
+      topbar({ title: '나만의 OX 풀기', sub: '직접 쓴 문제 · ' + subjTxt, gear: false }) +
+      '<div class="myox-play-head"><span class="stepcount" id="myoxStep">' + curNo + ' / ' + total + '</span>' +
+        '<div class="myox-play-bar"><i style="width:' + pctBar + '%"></i></div></div>' +
+      '<section class="card myox-play-card" id="myoxPlayCard">' +
+        '<div class="myox-card-top"><span class="badge navy myox-subj">' + esc(subjTxt) + '</span><span class="badge gold">나만의 OX</span></div>' +
+        '<p class="myox-play-q">' + esc(it.q) + '</p>' +
+      '</section>' +
+      answerArea +
+    '</div>';
+  }
+
   function viewSettings() {
     var st = S.settings;
     var fem = audioDisplay('female'), mal = audioDisplay('male');
@@ -7598,6 +7875,33 @@
           '<div class="seg set-display-seg set-order-seg" id="studyOrderSeg" role="group" aria-label="출제 순서">' + setOrderBtns + '</div>' +
         '</div></div>' +
       '</section>';
+    // ⑤ 숨긴 문제 — 내 화면에서만 제외한 문항 목록 · 개별 복원 / 전체 복원
+    var hMapS = S.hidden || {};
+    var hIdsS = Object.keys(hMapS);
+    var hOpenS = !!S.hiddenOpen;
+    var hRowsS = '';
+    if (hIdsS.length) {
+      hRowsS = hIdsS.map(function (id) { return hMapS[id] || { id: id }; }).sort(function (a, b) { return (Number(b.at) || 0) - (Number(a.at) || 0); }).map(function (h) {
+        var bits = [];
+        if (h.subject) bits.push(h.subject);
+        if (h.unit) bits.push(h.unit);
+        bits.push(h.qt === 'calc' ? '계산형' : h.qt === 'short' ? '주관식' : 'O/X');
+        return '<div class="hidden-row" data-id="' + esc(h.id) + '">' +
+          '<div class="hidden-row-main"><span class="hidden-row-meta">' + esc(bits.join(' · ')) + '</span>' +
+            '<span class="hidden-row-q">' + esc(h.q || '(문장 미리보기 없음)') + '</span></div>' +
+          '<button type="button" class="btn navy sm hidden-restore-btn" data-act="hidden-restore" data-id="' + esc(h.id) + '">복원</button>' +
+        '</div>';
+      }).join('');
+    }
+    var hiddenHtml = '<section class="section" id="setHidden"><div class="section-head"><h2 class="section-title">숨긴 문제 <small>내 화면에서만 제외</small></h2>' +
+        (hIdsS.length ? '<button type="button" class="section-link" id="hiddenRestoreAllBtn" data-act="hidden-restore-all">전체 복원</button>' : '') + '</div>' +
+      '<div class="card set-card hidden-card" id="hiddenCard">' +
+        '<button type="button" class="set-link hidden-toggle" id="hiddenToggleBtn" data-act="hidden-toggle" aria-expanded="' + (hOpenS ? 'true' : 'false') + '">' +
+          '<span class="hidden-toggle-main"><b>👁 숨긴 문제 보기 (' + fmt(hIdsS.length) + '개)</b>' +
+            '<small>' + (hIdsS.length ? (hOpenS ? '눌러서 접기' : '눌러서 목록 보기 · 개별 복원') : '아직 숨긴 문제가 없어요') + '</small></span>' +
+          '<span class="set-chev" aria-hidden="true">' + (hOpenS ? '⌄' : '›') + '</span></button>' +
+        (hOpenS && hIdsS.length ? '<div class="hidden-list" id="hiddenList">' + hRowsS + '</div>' : '') +
+      '</div></section>';
     return '<div class="screen narrow settings-screen" id="settingsScreen">' +
       topbar({ title: '설정', sub: '결제 · 알람 · 학습 환경', gear: false }) +
       '<section class="section" id="setPlan"><div class="section-head"><h2 class="section-title">결제 · 이용권</h2></div>' +
@@ -7609,6 +7913,7 @@
       displayHtml +
       '<section class="section" id="setStudy"><div class="section-head"><h2 class="section-title">학습 환경</h2></div>' +
         '<div class="card set-card" id="studyCard">' + studyHtml + '</div></section>' +
+      hiddenHtml +
       '<section class="section" id="setAccount"><div class="section-head"><h2 class="section-title">계정 · 법적 고지</h2></div>' +
         '<div class="card set-card">' +
           '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setAccountBtn" data-act="go" data-href="#/auth">계정 · 로그인/회원가입 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
@@ -8141,6 +8446,39 @@
           '<button type="button" class="ask-boardlink" id="askBlogBtn" data-act="ask-blog">블로그 질문 게시판 ›</button>' +
         '</div>' +
         '<p class="ask-note">질문 내용은 이 기기에도 저장돼 <b>내 학습 › 내가 남긴 질문</b>에서 확인할 수 있어요. <b>비공개로만 답변받기</b>는 질문·답변을 공개하지 않고, <b>공개 FAQ 허용(익명)</b>을 고른 질문만 이름 없이 블로그 공개 FAQ에 소개될 수 있어요.</p>';
+    } else if (k === 'myox-edit') {
+      var mEd = S.sheet.data || { si: null, q: '', a: 'O', e: '' };
+      var mEid = S.sheet.editingId || '';
+      var subOpts = '<option value=""' + (mEd.si == null ? ' selected' : '') + '>과목 선택 안 함(공통)</option>' +
+        (S.meta.subjects || []).map(function (su) {
+          return '<option value="' + su.si + '"' + (mEd.si != null && Number(mEd.si) === Number(su.si) ? ' selected' : '') + '>' + esc(su.round + ' · ' + su.name) + '</option>';
+        }).join('');
+      inner = '<div class="sheet-grip"></div>' +
+        '<h3>✏️ ' + (mEid ? '나만의 OX 수정' : '나만의 OX 쓰기') + '</h3>' +
+        '<p class="sheet-sub">내가 직접 쓴 O/X 문제는 이 기기에만 저장돼요. 언제든 수정·삭제할 수 있어요.</p>' +
+        '<div class="ask-field-label">과목 선택 <span class="myox-opt">(선택)</span></div>' +
+        '<select id="myoxSubject" class="af-input myox-select" data-allow-select aria-label="과목 선택">' + subOpts + '</select>' +
+        '<div class="ask-field-label">문제 문장 <span class="myox-req">(필수)</span></div>' +
+        '<textarea id="myoxQ" data-allow-select class="ask-textarea myox-textarea" rows="3" maxlength="400" placeholder="예: 입주자대표회의 의결은 구성원 과반수의 찬성으로 한다." aria-label="문제 문장">' + esc(mEd.q || '') + '</textarea>' +
+        '<div class="ask-field-label">정답</div>' +
+        '<div class="myox-ansrow" role="group" aria-label="정답 선택">' +
+          '<button type="button" class="myox-ansbtn o' + (mEd.a !== 'X' ? ' on' : '') + '" id="myoxAnsO" data-act="myox-ans" data-v="O" aria-pressed="' + (mEd.a !== 'X' ? 'true' : 'false') + '"><b>O</b><span>맞다</span></button>' +
+          '<button type="button" class="myox-ansbtn x' + (mEd.a === 'X' ? ' on' : '') + '" id="myoxAnsX" data-act="myox-ans" data-v="X" aria-pressed="' + (mEd.a === 'X' ? 'true' : 'false') + '"><b>X</b><span>틀리다</span></button>' +
+        '</div>' +
+        '<div class="ask-field-label">한 줄 해설 <span class="myox-opt">(선택)</span></div>' +
+        '<textarea id="myoxE" data-allow-select class="ask-textarea myox-textarea" rows="2" maxlength="300" placeholder="예: 의결정족수는 구성원 과반수 출석과 출석 구성원 과반수 찬성이에요." aria-label="한 줄 해설">' + esc(mEd.e || '') + '</textarea>' +
+        '<div class="sheet-actions">' +
+          '<button type="button" class="btn soft grow" data-act="close-sheet">취소</button>' +
+          '<button type="button" class="btn navy grow" id="myoxSaveBtn" data-act="myox-save">' + (mEid ? '수정 저장' : '저장') + '</button>' +
+        '</div>';
+    } else if (k === 'myox-del') {
+      inner = '<div class="sheet-grip"></div><h3>나만의 OX 삭제</h3>' +
+        '<p class="sheet-sub">이 문제를 삭제할까요? 되돌릴 수 없어요.</p>' +
+        '<div class="myox-del-q">' + esc((S.sheet && S.sheet.q) || '') + '</div>' +
+        '<div class="sheet-actions">' +
+          '<button type="button" class="btn soft grow" data-act="close-sheet">취소</button>' +
+          '<button type="button" class="btn coral grow" id="myoxDelConfirmBtn" data-act="myox-delete-confirm">삭제</button>' +
+        '</div>';
     } else if (k === 'achdiag') {
       // 🩺 성취도 2단계 부족 진단 시트 — 1단계(차수/전체 과목별) ↔ 2단계(과목 쪽집게: 소단원 › 개념 TOP 5 · 소단원 TOP 5)
       inner = S.sheet.level === 'subject' ? achDiagSubjectSheetHTML(S.sheet.si, S.sheet.fromRound) : achDiagRoundSheetHTML(S.sheet.round);
@@ -8158,10 +8496,20 @@
   function toast(msg) {
     var el = document.getElementById('toast');
     if (!el) return;
+    el.classList.remove('has-act');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+  // 버튼이 붙는 토스트(예: 👁 숨기기 → [되돌리기]) — 잠깐 떠 있다가 사라진다
+  function toastUndo(msgHtml, actHtml, ms) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.innerHTML = '<span class="toast-msg">' + esc(msgHtml) + '</span>' + (actHtml || '');
+    el.classList.add('show', 'has-act');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show', 'has-act'); el.innerHTML = ''; }, ms || 3200);
   }
 
   // ───────────────────────────────────────────────────── 렌더
@@ -8182,6 +8530,8 @@
     else if (rt.name === 'wrong') chain = viewWrong(token);
     else if (rt.name === 'listen') chain = viewListen(token);
     else if (rt.name === 'my') chain = Promise.resolve(viewMy());
+    else if (rt.name === 'myox') chain = Promise.resolve(viewMyox());
+    else if (rt.name === 'myoxPlay') chain = Promise.resolve(viewMyoxPlay(rt.params.pid));
     else if (rt.name === 'settings') chain = Promise.resolve(viewSettings());
     else if (rt.name === 'plans') chain = Promise.resolve(viewPlans());
     else if (rt.name === 'guide') chain = Promise.resolve(viewGuide());
@@ -8580,6 +8930,197 @@
         if (s && !s.answered) { s.hints[el.getAttribute('data-v')] = !s.hints[el.getAttribute('data-v')]; render(); }
         break;
       case 'next': nextQuestion(); break;
+      // ── 👁 문항 숨기기 / 복원 ─────────────────────────────
+      case 'hide-current': {
+        var sH = S.session;
+        if (!sH || !sH.queue.length) break;
+        if (sH.mode === 'trial') { toast('맛보기 체험 문제는 숨길 수 없어요.'); break; }
+        var eH = sH.queue[0], itH = eH.it;
+        var wasAnsH = !!sH.answered;
+        hiddenAddFromEntry(itH, eH);
+        if (sH.pendingRequeue && sH.pendingRequeue.entry && sH.pendingRequeue.entry.it && sH.pendingRequeue.entry.it.id === itH.id) sH.pendingRequeue = null;
+        if (Array.isArray(sH.pendingMaster)) sH.pendingMaster = sH.pendingMaster.filter(function (pm) { return !(pm.entry && pm.entry.it && pm.entry.it.id === itH.id); });
+        sH.queue.shift();
+        sH.total = Math.max(0, (sH.total || 1) - 1);
+        sH.answered = false; sH.ok = null; sH.msg = ''; sH.given = ''; sH.draft = ''; sH.hints = {};
+        clearAutoNext(); stopAudio(); stopVoice(); resetExplainState();
+        S.playingKind = null; S.voiceMsg = '';
+        if (!sH.queue.length) sH.finished = true; else saveLastFromSession(sH);
+        S.lastHidden = { id: itH.id, session: sH, entry: eH, wasAnswered: wasAnsH, at: Date.now() };
+        window.scrollTo(0, 0);
+        render();
+        toastUndo('👁 이 문제를 숨겼어요', '<button type="button" class="toast-undo" id="toastUndoHide" data-act="unhide-id" data-id="' + esc(itH.id) + '">되돌리기</button>', 3200);
+        break;
+      }
+      case 'unhide-id': {
+        var uhId = el.getAttribute('data-id');
+        if (!uhId) break;
+        var rmOk = hiddenRemove(uhId);
+        var lh = S.lastHidden;
+        if (rmOk && lh && lh.id === uhId && lh.session && lh.session === S.session && !lh.wasAnswered) {
+          if (!lh.session.queue.some(function (x) { return x && x.it && x.it.id === uhId; })) {
+            lh.session.queue.unshift(lh.entry);
+            lh.session.total = (lh.session.total || 0) + 1;
+            lh.session.finished = false;
+            saveLastFromSession(lh.session);
+          }
+        }
+        if (lh && lh.id === uhId) S.lastHidden = null;
+        var tElU = document.getElementById('toast');
+        if (tElU) { tElU.classList.remove('show', 'has-act'); tElU.textContent = ''; }
+        toast(rmOk ? '되돌렸어요 — 문제를 다시 보여 드려요.' : '이미 복원된 문제예요.');
+        render();
+        break;
+      }
+      case 'hidden-toggle':
+        S.hiddenOpen = !S.hiddenOpen;
+        render();
+        break;
+      case 'hidden-restore': {
+        var hrId = el.getAttribute('data-id');
+        if (hiddenRemove(hrId)) toast('문제를 다시 보이게 했어요.');
+        if (!hiddenCount()) S.hiddenOpen = false;
+        render();
+        break;
+      }
+      case 'hidden-restore-all': {
+        var hnAll = hiddenCount();
+        if (!hnAll) break;
+        hiddenClearAll();
+        S.hiddenOpen = false;
+        toast('숨긴 문제 ' + hnAll + '개를 모두 복원했어요.');
+        render();
+        break;
+      }
+      case 'hidden-restore-scope': {
+        var hsSi = parseInt(el.getAttribute('data-si'), 10);
+        var hsUiRaw = el.getAttribute('data-ui');
+        var hsUi = (hsUiRaw === '' || hsUiRaw == null) ? null : parseInt(hsUiRaw, 10);
+        if (!isFinite(hsSi)) break;
+        var hsN = hiddenRestoreScope(hsSi, hsUi);
+        if (!hiddenCount()) S.hiddenOpen = false;
+        S.session = null;
+        toast(hsN ? '숨긴 문제 ' + hsN + '개를 복원했어요.' : '복원할 숨긴 문제가 없어요.');
+        render();
+        break;
+      }
+      // ── ✏️ 나만의 OX (직접 쓰기) ──────────────────────────
+      case 'myox-new': {
+        S.sheet = { kind: 'myox-edit', editingId: null, data: { si: null, q: '', a: 'O', e: '' } };
+        renderSheet();
+        setTimeout(function () { var qa = document.getElementById('myoxQ'); if (qa) { try { qa.focus(); } catch (e) {} } }, 80);
+        break;
+      }
+      case 'myox-edit': {
+        var meId = el.getAttribute('data-id');
+        var meIt = myoxById(meId);
+        if (!meIt) { toast('수정할 문제를 찾지 못했어요.'); break; }
+        S.sheet = { kind: 'myox-edit', editingId: meId, data: { si: (meIt.si == null ? null : meIt.si), q: meIt.q, a: meIt.a === 'X' ? 'X' : 'O', e: meIt.e || '' } };
+        renderSheet();
+        setTimeout(function () { var qa = document.getElementById('myoxQ'); if (qa) { try { qa.focus(); } catch (e) {} } }, 80);
+        break;
+      }
+      case 'myox-ans': {
+        if (!S.sheet || S.sheet.kind !== 'myox-edit') break;
+        var mq0 = document.getElementById('myoxQ'); if (mq0) S.sheet.data.q = mq0.value;
+        var me0 = document.getElementById('myoxE'); if (me0) S.sheet.data.e = me0.value;
+        var ms0 = document.getElementById('myoxSubject'); if (ms0) S.sheet.data.si = (ms0.value === '' ? null : parseInt(ms0.value, 10));
+        S.sheet.data.a = el.getAttribute('data-v') === 'X' ? 'X' : 'O';
+        renderSheet();
+        break;
+      }
+      case 'myox-save': {
+        if (!S.sheet || S.sheet.kind !== 'myox-edit') break;
+        var qElM = document.getElementById('myoxQ');
+        var eElM = document.getElementById('myoxE');
+        var subElM = document.getElementById('myoxSubject');
+        if (qElM) S.sheet.data.q = qElM.value;
+        if (eElM) S.sheet.data.e = eElM.value;
+        if (subElM) S.sheet.data.si = (subElM.value === '' ? null : parseInt(subElM.value, 10));
+        var mqTxt = String(S.sheet.data.q || '').replace(/\s+/g, ' ').trim();
+        if (!mqTxt) { toast('문제 문장을 먼저 적어 주세요.'); if (qElM) qElM.focus(); break; }
+        if (mqTxt.length > 400) { toast('문제 문장은 400자 이내로 적어 주세요.'); if (qElM) qElM.focus(); break; }
+        var meTxt = String(S.sheet.data.e || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+        var mA = S.sheet.data.a === 'X' ? 'X' : 'O';
+        var mSi = S.sheet.data.si;
+        var mSubj = myoxSubjectName(mSi);
+        var nowMs = Date.now();
+        if (S.sheet.editingId) {
+          var exIt = myoxById(S.sheet.editingId);
+          if (!exIt) { closeSheet(); toast('수정할 문제를 찾지 못했어요.'); render(); break; }
+          exIt.q = mqTxt; exIt.a = mA; exIt.e = meTxt; exIt.si = mSi; exIt.subject = mSubj; exIt.updatedAt = nowMs;
+          saveMyox();
+          closeSheet();
+          toast('나만의 OX를 수정했어요.');
+          render();
+        } else {
+          var nIt = { id: myoxNewId(), examId: myoxExamId(), si: mSi, subject: mSubj, q: mqTxt, a: mA, e: meTxt, createdAt: nowMs, updatedAt: nowMs, tries: 0, ok: 0 };
+          S.myox.push(nIt);
+          saveMyox();
+          closeSheet();
+          toast('나만의 OX에 저장했어요 — 카드에서 바로 풀어 볼 수 있어요.');
+          if (S.route.name === 'myox') render(); else navigate('#/myox');
+        }
+        break;
+      }
+      case 'myox-delete': {
+        var mdId = el.getAttribute('data-id');
+        var mdIt = myoxById(mdId);
+        if (!mdIt) break;
+        S.sheet = { kind: 'myox-del', id: mdId, q: String(mdIt.q || '').slice(0, 120) };
+        renderSheet();
+        break;
+      }
+      case 'myox-delete-confirm': {
+        if (!S.sheet || S.sheet.kind !== 'myox-del') break;
+        var dcId = S.sheet.id;
+        var beforeN = (S.myox || []).length;
+        S.myox = (S.myox || []).filter(function (x) { return !(x && x.id === dcId); });
+        if (S.myox.length !== beforeN) saveMyox();
+        closeSheet();
+        toast('나만의 OX를 삭제했어요.');
+        render();
+        break;
+      }
+      case 'myox-play': {
+        var mpId = el.getAttribute('data-id') || 'all';
+        navigate('#/myox/play/' + encodeURIComponent(mpId));
+        break;
+      }
+      case 'myox-answer': {
+        var mps = S.myoxPlay;
+        if (!mps || mps.answered) break;
+        var mCur = myoxById(mps.ids[mps.idx]);
+        if (!mCur) break;
+        var mPick = el.getAttribute('data-v') === 'X' ? 'X' : 'O';
+        mps.picked = mPick;
+        mps.ok = (mPick === mCur.a);
+        mps.answered = true;
+        if (mps.ok) mps.correct = (Number(mps.correct) || 0) + 1; else mps.wrong = (Number(mps.wrong) || 0) + 1;
+        mCur.tries = (Number(mCur.tries) || 0) + 1;
+        if (mps.ok) mCur.ok = (Number(mCur.ok) || 0) + 1;
+        mCur.lastAt = Date.now();
+        saveMyox();
+        render();
+        break;
+      }
+      case 'myox-next': {
+        var mpn = S.myoxPlay;
+        if (!mpn) break;
+        mpn.idx = Math.min(mpn.ids.length, (Number(mpn.idx) || 0) + 1);
+        mpn.answered = false; mpn.picked = null; mpn.ok = null;
+        window.scrollTo(0, 0);
+        render();
+        break;
+      }
+      case 'myox-again': {
+        if (S.myoxPlay) {
+          S.myoxPlay.idx = 0; S.myoxPlay.answered = false; S.myoxPlay.picked = null; S.myoxPlay.ok = null;
+          S.myoxPlay.correct = 0; S.myoxPlay.wrong = 0;
+        }
+        render();
+        break;
+      }
       case 'play': studyPlay(el.getAttribute('data-v') || 'q'); break;
       case 'explain-toggle': explainToggleAct(); break;
       case 'explain-again': explainAgainAct(); break;
@@ -8995,6 +9536,11 @@
       var gpv = document.getElementById('goalPreview');
       if (gpv) gpv.textContent = goalPaceText(t.value);
     }
+    if (S.sheet && S.sheet.kind === 'myox-edit' && S.sheet.data) {
+      if (t.id === 'myoxQ') S.sheet.data.q = t.value;
+      if (t.id === 'myoxE') S.sheet.data.e = t.value;
+      if (t.id === 'myoxSubject') S.sheet.data.si = (t.value === '' ? null : parseInt(t.value, 10));
+    }
     if (t.id === 'withdrawConfirm' && S.sheet && S.sheet.kind === 'withdraw') {
       S.sheet.wdText = t.value;
       S.sheet.wdOk = t.value.trim() === '탈퇴';
@@ -9096,6 +9642,8 @@
       if (!S.ach || typeof S.ach !== 'object' || Array.isArray(S.ach)) S.ach = defaultAch();
       if (!S.ach.c || typeof S.ach.c !== 'object' || Array.isArray(S.ach.c)) S.ach.c = {};
       achSeedFromMastery();
+      S.myox = loadMyoxStore();
+      S.hidden = loadHiddenStore();
       if (!Array.isArray(S.questions)) S.questions = [];
       if (!S.progress.counts) S.progress.counts = {};
       if (!S.progress.where) S.progress.where = {};
@@ -9247,6 +9795,10 @@
     },
     essenceIds: function (si) { return S.essence.byId[si] ? Object.keys(S.essence.byId[si]) : []; },
     subjectPay: function (si) { return S.subjects[si] || null; },
+    myox: function () { return { items: myoxExamItems(), all: S.myox || [], play: S.myoxPlay }; },
+    hidden: function () { return S.hidden || {}; },
+    hiddenIds: function () { return Object.keys(S.hidden || {}); },
+    myoxKeys: function () { return { myox: MYOX_KEY, hidden: HIDDEN_KEY }; },
     shortAllowed: function (si) { return subjectAllowsShort(si); },
     types: function () {
       var t = typePrefs();
