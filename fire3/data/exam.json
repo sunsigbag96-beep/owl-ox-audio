@@ -1,0 +1,507 @@
+{
+ "schemaVersion": 1,
+ "examId": "fire3",
+ "order": 67,
+ "name": "소방안전관리자 3급",
+ "nameLong": "소방안전관리자 3급 필기 45문항(핵심 15개념 · Tier3 반복 회독) — 한국소방안전원",
+ "shortName": "소방안전 3급 OX",
+ "appTitle": "부엉이 소방안전관리자 3급 기출 OX 문제집",
+ "appName": "부엉이 소방안전관리자 3급 기출 OX 문제집",
+ "description": "소방안전관리자 3급 시험 핵심 15개념 45문항(자체 창작 변형 + 2026-12-29 현행 소방 법령 원문 기반 신규 OX 15문항)을 O/X로 반복 회독하는 문제집. 과목별 40점 이상·평균 70점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성(신규 법령 15문항은 무음). 3급 핵심 엑기스 15개념만 담은 범위 한정판이에요.",
+ "brand": {
+  "sub": "3급 15개념 45문항 · 반복 회독",
+  "mascotVariant": {
+   "id": "plum-fire3",
+   "label": "딥 플럼 소방3급 부엉이",
+   "concept": "소방안전 3급 · 딥 플럼",
+   "prop": "extinguisher",
+   "deco": "flame"
+  }
+ },
+ "theme": {
+  "themeColor": "#402654",
+  "backgroundColor": "#130B19",
+  "primary": "#402654",
+  "primary2": "#402654",
+  "primary3": "#533C65",
+  "primarySoft": "#E4E1E7",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(133,116,146,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(64,38,84,.12)",
+  "series": {
+   "badge": "67호 · 소방안전관리자 3급",
+   "concept": "소방안전 3급 · 딥 플럼",
+   "deco": "flame",
+   "decoLabel": "딥 플럼 소방 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "화재의 예방 및 안전관리에 관한 법률 시행규칙 별표 4(2025-06-26 개정) · 한국소방안전원 3급 소방안전관리자 시험 안내 확인(2026-12-28) · 15개념 핵심 45문항 범위 한정판 · 2026-12-29 law.go.kr 현행 소방 법령(화재예방법·소방시설법 본문·별표, NFTC 101·103A·203·303, 승강기 안전운행 운영규정) 원문 기반 신규 OX 15문항 포함",
+  "builtAt": "2026-12-28",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "3급",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국소방안전원(KFSI) 3급 소방안전관리자 시험은 월별·지부별 공고·접수 — 2026-12-28 확인 기준 2027년 1월 시험 3급 접수 2026-12-17~ · 지부별 시험일 2027-01-07~01-30 · 2027년 2월 시험 접수 2027-01-14 · 3월 시험 접수 2027-02-18 · 회차별 일정은 공식 공고 확인 필요",
+  "caution": "시험일·접수기간·합격발표일은 한국소방안전원(www.kfsi.or.kr) 공식 공고와 지부별 잔여석을 확인해야 해요. 지어낸 날짜는 넣지 않았어요. 실제 3급 시험은 제1과목 25문항 + 제2과목 25문항 = 50문항·60분이고, 이 앱은 핵심 엑기스 15개념 45문항(법령 신규 OX 15문항 포함)을 담은 범위 한정판이에요.",
+  "sessions": {
+   "3급": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "확인 중",
+    "extraLabel": "확인 중",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "tbd"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "화재의 예방 및 안전관리에 관한 법률 시행규칙 제22조①·별표 4(2025-06-26 개정) · 한국소방안전원 3급 소방안전관리자 시험 안내(Ver 24.4) 확인(2026-12-28) — 매 과목 100점 만점 기준 과목당 40점 이상, 전 과목 평균 70점 이상 · 제1과목 25 + 제2과목 25 = 50문항 · 60분 · 문항당 4점",
+  "rounds": {
+   "3급": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "매 과목 100점 만점 기준 · 과목당 40점 이상",
+     "전 과목 평균 70점 이상"
+    ],
+    "note": "3급 소방안전관리자 시험은 제1과목 25문항 + 제2과목 25문항 = 50문항 · 60분 · 문항당 4점 객관식 4지 1선택(기입형 포함 가능)이에요. 매 과목 40점 이상이면서 전 과목 평균 70점 이상이어야 합격이에요. 시험일·장소는 한국소방안전원 공고를 확인하세요. 이 앱은 3급 핵심 엑기스 15개념 45문항(법령 신규 OX 15문항 포함)만 담은 범위 한정판이에요. 성취도 합격선 70·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 70,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "fire3_final20"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "소방 관계 법령·시험 안내 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 소방안전관리자 3급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "소방안전관리자 3급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국소방안전원(KFSI)",
+  "sourceShort": "062~071 final-20 소방안전관리자 3급·특급 OX 마스터세트 중 3급 자체 창작 변형 + 2026-12-29 law.go.kr 현행 소방 법령 원문 기반 신규 OX 15문항",
+  "sourceNotice": "이 앱의 문항은 화재의 예방 및 안전관리에 관한 법률 시행규칙 별표 4와 2026-12-28 현행 소방 관계 법령을 바탕으로 직접 작성한 자체 창작 변형과 2026-12-29 law.go.kr에서 조회한 현행 소방 법령(화재예방법·소방시설법의 조문과 별표, 화재안전기술기준 NFTC 101·103A·203·303, 승강기 안전운행 및 관리에 관한 운영규정) 원문의 사실을 바탕으로 처음부터 새로 작성한 OX 15문항(아직 아나운서 음성 없음)을 합친 45문항입니다. 실제 3급 시험 50문항의 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국소방안전원 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 45,
+ "counts": {
+  "ox": 45,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 30,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "소방안전관리자 3급",
+   "round": "3급",
+   "total": 45,
+   "counts": {
+    "ox": 45,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 30,
+   "audioCounts": {
+    "ox": 30,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 30,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "3급 대상물 기준",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "소방안전관리자 업무",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "소방계획서",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "자위소방대 편성",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "소방훈련과 교육",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "업무수행 기록",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "피난시설과 방화구획 관리",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "소화기 종류와 사용",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "자동화재탐지설비 감지기",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "간이스프링클러설비",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "피난유도등과 피난기구",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "화기 취급 감독",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "화재 초기대응",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "선임 자격과 실무교육",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "소방시설 자체점검",
+     "total": 3,
+     "counts": {
+      "ox": 3,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 3,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

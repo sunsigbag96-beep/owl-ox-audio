@@ -2,16 +2,16 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2026-12-29T09:44:51+09:00",
- "buildHash": "d835ea73",
- "cacheName": "owl-frame-tax_agent_1-d835ea73",
+ "builtAt": "2026-12-29T15:14:02+09:00",
+ "buildHash": "2157e97b",
+ "cacheName": "owl-frame-tax_agent_1-2157e97b",
  "total": 5890,
  "counts": {
   "ox": 5890,
   "calc": 0,
   "short": 0
  },
- "withAudio": 120,
+ "withAudio": 119,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -39,7 +39,7 @@
    "name": "회계학개론",
    "round": "1차",
    "total": 1030,
-   "withAudio": 30,
+   "withAudio": 29,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -95,7 +95,7 @@
  "sourceSnapshot": {
   "exams/tax_agent_1/main/s0.json": "d7574d102b84f6cf5d2f6604c99d912025c649884d0a758f87fbb10d2f7aef99",
   "exams/tax_agent_1/main/s1.json": "7dac8e8a2760fac2a6d1e46fdbf19145aa038fa3b730bf970a6f3054ac3cc3ac",
-  "exams/tax_agent_1/main/s2.json": "98e8c45c66a95ee3261aaae78982e9c706d0c998971f3f23271986f3ec8f1412",
+  "exams/tax_agent_1/main/s2.json": "b0958a6e0f7f8af6ba67a821601eb6fd22a6dee53b47044e555972b3f4fca400",
   "exams/tax_agent_1/main/s3.json": "802fb61acfdb37488525047ab49ad2e2f57ef8a27dd75af5299e00634edb3a39",
   "exams/tax_agent_1/main/s4.json": "511b39b653061baae667104b18f4b229f6093dc7a5c41c09913702a1843a8c77",
   "exams/tax_agent_1/main/s5.json": "502468b95f09ee51515b104d8f5df0c7adebfa52c80fefdcb8fa58aff30d20cd",
@@ -104,6 +104,6 @@
  },
  "iconMode": "copied",
  "files": 22,
- "distBytes": 15021069,
+ "distBytes": 15021716,
  "distMB": 14.33
 }
