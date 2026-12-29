@@ -1501,10 +1501,16 @@
   //   (실제 단답 0 · 계산 1,269 인 시험에서 '단답형 1,269' 라고 잘못 보이던 표기 수정 · 2026-12-26)
   function shortModeLabel() {
     var c = examCounts();
-    return ((Number(c.short) || 0) === 0 && (Number(c.calc) || 0) > 0) ? '계산형' : '단답형';
+    var nCalc = Number(c.calc) || 0, nShort = Number(c.short) || 0;
+    if (nShort === 0 && nCalc > 0) return '계산형';
+    if (nCalc > 0 && nShort > 0) return '계산·단답';
+    return '단답형';
   }
   function shortModeToast() {
-    return shortModeLabel() === '계산형' ? '계산형 모드 — 계산형 단답만 골라요.' : '단답형 모드 — 계산형·주관식 단답만 골라요.';
+    var smLabel = shortModeLabel();
+    return smLabel === '계산형' ? '계산형 모드 — 계산형 단답만 골라요.'
+      : smLabel === '계산·단답' ? '계산·단답 모드 — 계산형 단답과 주관식 단답만 골라요.'
+      : '단답형 모드 — 주관식 단답만 골라요.';
   }
   // 🎛️ 홈 문제 유형 모드 3버튼 — [O/X·출퇴근] · [단답형/계산형] · [섞기] 균등 1줄 그리드 (전체 범위: 홈·과목 목록)
   function homeModeHTML() {
