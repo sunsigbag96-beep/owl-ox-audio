@@ -18,7 +18,9 @@
     revealed: {},
     listLimit: 60,
     examSetup: true,
-    achMoreIssues: false
+    achMoreIssues: false,
+    settingsOpen: false,
+    resetStep: 0
   };
   var P = {
     done: {},
@@ -29,8 +31,18 @@
     wrong: {},          // id -> { n, lastAt }
     exam: null,         // 진행/완료 시험 세션
     history: [],        // 최근 모의고사 결과
-    examCfg: { subject: 'all', size: 10, priority: false }
+    examCfg: { subject: 'all', size: 10, priority: false },
+    theme: '1',         // 1 딥 아주르 · 2 딥 펀 그린 · 3 흑백 미니멀
+    audio: { gender: 'female', rate: 1, autoNext: false }
   };
+  var AUDIO = null;     // data/audio.json — { items: { cardId: { female: sec, male: sec } } }
+  var audio = { el: null, playing: false, cardId: null, gender: null, resumeAt: 0, autoResume: false, err: false, failToasted: false };
+  var THEMES = [
+    { id: '1', name: '1번 · 딥 아주르', desc: '로열 블루 딥 톤', meta: '#1D4695' },
+    { id: '2', name: '2번 · 딥 펀 그린', desc: '세이지 그린 딥 톤', meta: '#2D5624' },
+    { id: '3', name: '3번 · 흑백 미니멀', desc: '흰 바탕 · 진회색 글씨', meta: '#F7F8FA' }
+  ];
+  var RATES = [0.8, 1, 1.25, 1.5];
   var micState = { listening: false, rec: null, label: null };
 
   /* ───────────── 저장 ───────────── */
@@ -57,6 +69,13 @@
         ['subject', 'size', 'priority'].forEach(function (k) {
           if (o.examCfg[k] != null) P.examCfg[k] = o.examCfg[k];
         });
+      }
+      if (o && (o.theme === '1' || o.theme === '2' || o.theme === '3')) P.theme = o.theme;
+      if (o && o.audio && typeof o.audio === 'object') {
+        if (o.audio.gender === 'female' || o.audio.gender === 'male') P.audio.gender = o.audio.gender;
+        var rr = Number(o.audio.rate);
+        if (RATES.indexOf(rr) >= 0) P.audio.rate = rr;
+        if (typeof o.audio.autoNext === 'boolean') P.audio.autoNext = o.audio.autoNext;
       }
     } catch (e) { /* ignore */ }
   }
@@ -178,12 +197,215 @@
       '<div class="fg"><div class="fg-label">학습 상태</div>' + pills('status', statusOpts) + '</div>';
   }
 
+  /* ───────────── 🎨 테마 3종 (1 딥 아주르 · 2 딥 펀 그린 · 3 흑백 미니멀) ───────────── */
+  function applyTheme() {
+    var th = (P.theme === '2' || P.theme === '3') ? P.theme : '1';
+    document.documentElement.setAttribute('data-app-theme', th);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) {
+      for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === th) m.setAttribute('content', THEMES[i].meta);
+    }
+  }
+
+  /* ───────────── 🎧 음성 재생 (4단계 명품 음성 · 여/남 448 m4a · 온디맨드 스트리밍) ───────────── */
+  function audioInfo(id) { return (AUDIO && AUDIO.items && AUDIO.items[id]) || null; }
+  function hasAudio(id) { return !!audioInfo(id); }
+  function audioDur(id, gender) {
+    var it = audioInfo(id);
+    if (!it) return 0;
+    return Number(it[gender] || it.female || 0) || 0;
+  }
+  function audioUrl(id, gender) { return 'audio/' + gender + '/' + id + '.m4a'; }
+  function fmtAudioTime(sec) {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function rateLabel(r) { r = Number(r); return (r === 1 ? '1.0' : String(r)) + 'x'; }
+
+  function ensureAudioEl() {
+    if (audio.el) return audio.el;
+    var el = new Audio();
+    el.preload = 'none';
+    el.addEventListener('timeupdate', function () { syncAudioUI(); });
+    el.addEventListener('loadedmetadata', onAudioMeta);
+    el.addEventListener('ended', onAudioEnded);
+    el.addEventListener('error', onAudioError);
+    el.addEventListener('play', function () { audio.playing = true; syncAudioUI(); });
+    el.addEventListener('pause', function () { if (!el.ended) { audio.playing = false; syncAudioUI(); } });
+    audio.el = el;
+    return el;
+  }
+  function onAudioMeta() {
+    var el = audio.el;
+    if (!el) return;
+    var r = Number(P.audio.rate) || 1;
+    try { el.defaultPlaybackRate = r; el.playbackRate = r; } catch (e) { /* ignore */ }
+    if (audio.resumeAt > 0) {
+      var d = isFinite(el.duration) && el.duration > 0 ? el.duration : 0;
+      var t = d > 0.6 ? Math.min(audio.resumeAt, d - 0.3) : 0;
+      try { if (t > 0) el.currentTime = t; } catch (e) { /* ignore */ }
+    }
+    audio.resumeAt = 0;
+    if (audio.autoResume) {
+      audio.autoResume = false;
+      audio.playing = true;
+      try { var pr = el.play(); if (pr && pr.catch) pr.catch(function () { audio.playing = false; syncAudioUI(); }); } catch (e) { /* ignore */ }
+    }
+    syncAudioUI();
+  }
+  function onAudioEnded() {
+    audio.playing = false;
+    if (P.audio.autoNext && ui.view === 'study' && ui.idx < queue.length - 1) {
+      move(1);
+      var nc = currentCard();
+      if (nc && hasAudio(nc.id)) { playCurrentAudio(); return; }
+    }
+    syncAudioUI();
+  }
+  function onAudioError() {
+    if (!audio.cardId || !audio.el || !audio.el.getAttribute('src')) return;
+    audio.playing = false; audio.err = true;
+    syncAudioUI();
+    if (!audio.failToasted) { audio.failToasted = true; toast('음성을 불러오지 못했습니다 — 연결을 확인해 주세요'); }
+  }
+  function playCurrentAudio() {
+    var c = currentCard();
+    if (!c || !hasAudio(c.id)) return;
+    var g = P.audio.gender === 'male' ? 'male' : 'female';
+    var el = ensureAudioEl();
+    var needNew = (audio.cardId !== c.id || audio.gender !== g || !el.getAttribute('src'));
+    if (needNew) {
+      audio.cardId = c.id; audio.gender = g; audio.err = false; audio.resumeAt = 0; audio.autoResume = false; audio.failToasted = false;
+      el.src = audioUrl(c.id, g);
+      try { el.load(); } catch (e) { /* ignore */ }
+    }
+    var r = Number(P.audio.rate) || 1;
+    try { el.defaultPlaybackRate = r; el.playbackRate = r; } catch (e) { /* ignore */ }
+    audio.playing = true;
+    var p = null;
+    try { p = el.play(); } catch (e) { p = null; }
+    if (p && p.then) {
+      p.then(function () {
+        if (audio.cardId === c.id) { audio.playing = true; syncAudioUI(); }
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        audio.playing = false; syncAudioUI();
+        if (err && err.name === 'NotAllowedError') toast('재생 버튼을 한 번 더 눌러 주세요');
+        else if (!audio.failToasted) { audio.failToasted = true; toast('음성을 재생할 수 없습니다 — 연결을 확인해 주세요'); }
+      });
+    }
+    syncAudioUI();
+  }
+  function pauseAudio() {
+    if (audio.el) { try { audio.el.pause(); } catch (e) { /* ignore */ } }
+    audio.playing = false;
+    syncAudioUI();
+  }
+  function stopAudioSrc() {
+    var el = audio.el;
+    if (el) {
+      try { el.pause(); } catch (e) { /* ignore */ }
+      try { el.removeAttribute('src'); el.load(); } catch (e) { /* ignore */ }
+    }
+    audio.playing = false; audio.cardId = null; audio.gender = null; audio.resumeAt = 0; audio.autoResume = false; audio.err = false;
+  }
+  function setAudioGender(g, rerender) {
+    if (g !== 'female' && g !== 'male') return;
+    var prev = P.audio.gender;
+    P.audio.gender = g;
+    saveState();
+    var c = currentCard();
+    if (prev !== g && audio.cardId && c && audio.cardId === c.id && audio.el && audio.el.getAttribute('src')) {
+      var wasPlaying = audio.playing;
+      var pos = audio.el.currentTime || 0;
+      audio.gender = g; audio.resumeAt = pos; audio.autoResume = wasPlaying; audio.err = false;
+      audio.playing = wasPlaying;
+      try { audio.el.src = audioUrl(audio.cardId, g); audio.el.load(); } catch (e) { /* ignore */ }
+    }
+    if (rerender) renderKeepScroll(); else syncAudioUI();
+  }
+  function setAudioRate(v) {
+    v = Number(v);
+    if (RATES.indexOf(v) < 0) return;
+    P.audio.rate = v;
+    saveState();
+    if (audio.el) { try { audio.el.defaultPlaybackRate = v; audio.el.playbackRate = v; } catch (e) { /* ignore */ } }
+    if (ui.settingsOpen) renderKeepScroll(); else syncAudioUI();
+  }
+  function toggleAutoNext() {
+    P.audio.autoNext = !P.audio.autoNext;
+    saveState();
+    if (ui.settingsOpen) renderKeepScroll(); else syncAudioUI();
+  }
+  function syncAudioUI() {
+    var bar = document.getElementById('audiobar');
+    if (!bar || bar.classList.contains('disabled')) return;
+    var c = currentCard();
+    if (!c || !hasAudio(c.id)) return;
+    var g = P.audio.gender === 'male' ? 'male' : 'female';
+    var total = audioDur(c.id, g);
+    var cur = 0, dur = total;
+    if (audio.el && audio.cardId === c.id && audio.gender === g && audio.el.getAttribute('src')) {
+      if (isFinite(audio.el.duration) && audio.el.duration > 0) dur = audio.el.duration;
+      cur = audio.el.currentTime || 0;
+    }
+    var pct = dur > 0 ? Math.max(0, Math.min(100, cur / dur * 100)) : 0;
+    var playingNow = audio.playing && audio.cardId === c.id;
+    bar.classList.toggle('playing', playingNow);
+    bar.setAttribute('data-state', playingNow ? 'playing' : ((audio.cardId === c.id && audio.el && audio.el.getAttribute('src')) ? 'paused' : 'idle'));
+    bar.setAttribute('data-card', c.id);
+    bar.setAttribute('data-gender', g);
+    bar.setAttribute('data-cur', cur.toFixed(2));
+    bar.setAttribute('data-dur', dur.toFixed(2));
+    bar.setAttribute('data-rate', String((audio.el && audio.el.playbackRate) || P.audio.rate));
+    var pb = bar.querySelector('[data-act="audio-toggle"]');
+    if (pb) {
+      pb.classList.toggle('playing', playingNow);
+      pb.innerHTML = playingNow ? '⏸ <span>일시정지</span>' : '▶ <span>듣기</span>';
+      pb.setAttribute('aria-label', playingNow ? '음성 일시정지' : '음성 듣기');
+    }
+    var fill = bar.querySelector('.ab-fill'); if (fill) fill.style.width = pct.toFixed(1) + '%';
+    var tm = bar.querySelector('.ab-time'); if (tm) tm.textContent = dur > 0 ? '-' + fmtAudioTime(Math.max(0, dur - cur)) : '--:--';
+    var els = bar.querySelector('.ab-elapsed'); if (els) els.textContent = fmtAudioTime(cur) + ' / ' + fmtAudioTime(dur);
+    var wrap = bar.querySelector('.ab-progwrap'); if (wrap) wrap.setAttribute('aria-valuenow', String(Math.round(cur)));
+    var gs = bar.querySelectorAll('[data-act="audio-gender"]');
+    for (var i = 0; i < gs.length; i++) { var gon = gs[i].getAttribute('data-v') === g; gs[i].classList.toggle('on', gon); gs[i].setAttribute('aria-pressed', gon ? 'true' : 'false'); }
+    var rs = bar.querySelectorAll('[data-act="audio-rate"]');
+    for (var j = 0; j < rs.length; j++) { var ron = Number(rs[j].getAttribute('data-v')) === Number(P.audio.rate); rs[j].classList.toggle('on', ron); rs[j].setAttribute('aria-pressed', ron ? 'true' : 'false'); }
+    var ab = bar.querySelector('[data-act="audio-autonext"]');
+    if (ab) {
+      ab.classList.toggle('on', !!P.audio.autoNext);
+      ab.setAttribute('aria-pressed', P.audio.autoNext ? 'true' : 'false');
+      var st = ab.querySelector('.ab-auto-state'); if (st) st.textContent = P.audio.autoNext ? 'ON' : 'OFF';
+    }
+  }
+  function syncAudioOnRender() {
+    if (ui.view !== 'study') {
+      if (audio.cardId || audio.playing) stopAudioSrc();
+      return;
+    }
+    var c = currentCard();
+    if (!c) return;
+    if (audio.cardId && audio.cardId !== c.id) {
+      var wasPlaying = audio.playing;
+      stopAudioSrc();
+      if (wasPlaying && hasAudio(c.id)) { playCurrentAudio(); return; }
+    } else if (audio.cardId && audio.gender && audio.gender !== P.audio.gender && hasAudio(c.id)) {
+      var wasP2 = audio.playing, pos2 = audio.el ? (audio.el.currentTime || 0) : 0;
+      audio.gender = P.audio.gender; audio.resumeAt = pos2; audio.autoResume = wasP2; audio.playing = wasP2;
+      try { audio.el.src = audioUrl(audio.cardId, P.audio.gender); audio.el.load(); } catch (e) { /* ignore */ }
+    }
+    syncAudioUI();
+  }
+
   /* ───────────── 공통 상단/하단 ───────────── */
   function appbarHtml() {
     return '<header class="appbar">' +
       '<div class="brand"><img src="icons/icon-192.png" alt="부엉이 에듀">' +
       '<div><b>주택관리사보 2차 주관식</b><span>부엉이 에듀 · 기출카드 ' + D.meta.count + '</span></div></div>' +
-      '<span class="ver">v2 · ' + esc(D.meta.buildHash || '') + '</span>' +
+      '<div class="appbar-right"><span class="ver">v2 · ' + esc(D.meta.buildHash || '') + '</span>' +
+        '<button class="setbtn" data-act="settings-open" aria-label="설정 열기">⚙️ 설정</button></div>' +
       '</header>';
   }
   function tabFor() {
@@ -557,6 +779,75 @@
       '<ul class="pts traps">' + traps + '</ul>';
   }
 
+  function audioHtml(c) {
+    if (!hasAudio(c.id)) {
+      return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
+        '<span class="ab-na-ico">🔇</span>' +
+        '<span class="ab-na"><b>음성 준비 중</b><small>제20~22회 96문항은 다음 업데이트에 음성이 추가됩니다</small></span>' +
+        '</div>';
+    }
+    var g = P.audio.gender === 'male' ? 'male' : 'female';
+    var rate = Number(P.audio.rate) || 1;
+    var dur = audioDur(c.id, g);
+    var playing = audio.playing && audio.cardId === c.id;
+    var autoOn = !!P.audio.autoNext;
+    var ratesHtml = RATES.map(function (r) {
+      return '<button class="' + (r === rate ? 'on' : '') + '" data-act="audio-rate" data-v="' + r + '" aria-pressed="' + (r === rate ? 'true' : 'false') + '">' + rateLabel(r) + '</button>';
+    }).join('');
+    return '<div class="audiobar' + (playing ? ' playing' : '') + '" id="audiobar" data-audio-id="' + esc(c.id) + '" data-state="' + (playing ? 'playing' : 'idle') + '">' +
+      '<div class="ab-main">' +
+        '<button class="ab-play' + (playing ? ' playing' : '') + '" data-act="audio-toggle" aria-label="' + (playing ? '음성 일시정지' : '음성 듣기') + '">' + (playing ? '⏸ <span>일시정지</span>' : '▶ <span>듣기</span>') + '</button>' +
+        '<div class="ab-mid">' +
+          '<div class="ab-line"><b class="ab-title">🎧 4단계 명품 음성</b><span class="ab-time">-' + fmtAudioTime(dur) + '</span></div>' +
+          '<div class="ab-progwrap" data-act="audio-seek" role="slider" aria-label="음성 진행 위치" aria-valuemin="0" aria-valuemax="' + Math.round(dur) + '" aria-valuenow="0">' +
+            '<div class="ab-prog"><i class="ab-fill"></i></div>' +
+          '</div>' +
+          '<div class="ab-elapsed">0:00 / ' + fmtAudioTime(dur) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ab-opts">' +
+        '<div class="seg" role="group" aria-label="목소리"><button class="' + (g === 'female' ? 'on' : '') + '" data-act="audio-gender" data-v="female" aria-pressed="' + (g === 'female' ? 'true' : 'false') + '">여</button><button class="' + (g === 'male' ? 'on' : '') + '" data-act="audio-gender" data-v="male" aria-pressed="' + (g === 'male' ? 'true' : 'false') + '">남</button></div>' +
+        '<div class="seg" role="group" aria-label="배속">' + ratesHtml + '</div>' +
+        '<button class="ab-auto' + (autoOn ? ' on' : '') + '" data-act="audio-autonext" aria-pressed="' + (autoOn ? 'true' : 'false') + '" aria-label="다음 카드 자동 이동">↻ 자동 이동 <span class="ab-auto-state">' + (autoOn ? 'ON' : 'OFF') + '</span></button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function settingsHtml() {
+    var th = (P.theme === '2' || P.theme === '3') ? P.theme : '1';
+    var g = P.audio.gender === 'male' ? 'male' : 'female';
+    var rate = Number(P.audio.rate) || 1;
+    var nDone = Object.keys(P.done).length, nRev = Object.keys(P.review).length, nWrong = Object.keys(P.wrong).length, nHist = (P.history || []).length;
+    var themeOpts = THEMES.map(function (t) {
+      return '<button class="theme-opt' + (th === t.id ? ' on' : '') + '" data-act="set-theme" data-v="' + t.id + '" aria-pressed="' + (th === t.id ? 'true' : 'false') + '">' +
+        '<span class="tp-swatch tp' + t.id + '"><i></i><i></i><i></i></span>' +
+        '<span class="tp-t"><b>' + t.name + '</b><small>' + t.desc + '</small></span>' +
+        '<span class="tp-check">✓</span></button>';
+    }).join('');
+    var rateBtns = RATES.map(function (r) {
+      return '<button class="' + (r === rate ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '" aria-pressed="' + (r === rate ? 'true' : 'false') + '">' + rateLabel(r) + '</button>';
+    }).join('');
+    var resetBlock = ui.resetStep === 1
+      ? '<div class="reset-confirm"><p>정말 학습 진도를 모두 지울까요? 암기 완료 ' + nDone + '장 · 다시 볼 것 ' + nRev + '장 · 시험 기록 ' + nHist + '회 · 오답노트 ' + nWrong + '장이 지워지고 되돌릴 수 없습니다.</p>' +
+        '<div class="two-btn"><button class="btn-danger solid" data-act="reset-confirm">모두 지우기</button><button class="btn2" data-act="reset-cancel">취소</button></div></div>'
+      : '<button class="btn-danger" data-act="reset-step1">학습 진도 초기화</button>';
+    return '<div class="settings-backdrop" data-act="settings-close"></div>' +
+      '<aside class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">' +
+        '<div class="set-head"><h2 id="setTitle">⚙️ 설정</h2><button class="iconbtn" data-act="settings-close" aria-label="설정 닫기">✕</button></div>' +
+        '<div class="set-body">' +
+          '<section class="set-sec"><div class="set-label">앱 테마<small>탭 한 번으로 앱 전체 색이 바뀌고 자동 저장됩니다</small></div>' +
+            '<div class="theme-opts" role="group" aria-label="앱 테마">' + themeOpts + '</div></section>' +
+          '<section class="set-sec"><div class="set-label">음성 기본 설정<small>카드 224장 · 여/남 448개 음성 (9시간 40분) · 제23~29회</small></div>' +
+            '<div class="set-row"><b>기본 목소리</b><div class="seg" role="group" aria-label="기본 목소리"><button class="' + (g === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female" aria-pressed="' + (g === 'female' ? 'true' : 'false') + '">여</button><button class="' + (g === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male" aria-pressed="' + (g === 'male' ? 'true' : 'false') + '">남</button></div></div>' +
+            '<div class="set-row"><b>기본 배속</b><div class="seg" role="group" aria-label="기본 배속">' + rateBtns + '</div></div>' +
+            '<button class="switchrow' + (P.audio.autoNext ? ' on' : '') + '" data-act="toggle-autonext" aria-pressed="' + (P.audio.autoNext ? 'true' : 'false') + '"><span class="sw-t"><b>다음 카드 자동재생</b><span>음성이 끝나면 다음 카드로 넘어가 저절로 이어서 재생합니다</span></span><span class="sw"><i></i></span></button>' +
+          '</section>' +
+          '<section class="set-sec"><div class="set-label">학습 진도 초기화<small>암기 완료 · 다시 볼 것 · 시험 기록 · 오답노트가 모두 지워집니다 (테마·음성 설정은 유지)</small></div>' + resetBlock + '</section>' +
+          '<p class="set-foot">학습 기록은 이 기기에만 저장됩니다 · v2 · ' + esc(D && D.meta ? D.meta.buildHash || '' : '') + '</p>' +
+        '</div>' +
+      '</aside>';
+  }
+
   function studyHtml() {
     var c = currentCard();
     if (!c) return '';
@@ -576,6 +867,7 @@
             '<span class="chip ' + subjCls(c.subject) + '">' + esc(c.subject) + '</span>' +
           '</div>' +
           '<div class="sh-count"><b>' + pos + '</b> / ' + n + '</div>' +
+          '<button class="iconbtn gear" data-act="settings-open" aria-label="설정 열기">⚙️</button>' +
         '</div>' +
         '<div class="headbar"><i style="width:' + pct + '%"></i></div>' +
       '</div>' +
@@ -588,6 +880,7 @@
         '</div>' +
         '<div class="issue-label">' + esc(c.titleKey) + '</div>' +
         '<div class="stepper" role="tablist">' + tabBtn(1, '문제') + tabBtn(2, '쟁점·조문') + tabBtn(3, '답안') + '</div>' +
+        audioHtml(c) +
         '<section class="panel" role="tabpanel">' + body + '</section>' +
       '</div>' +
       '<div class="actionbar">' +
@@ -917,6 +1210,7 @@
             '<span class="chip">제' + c.round + '회 ' + c.qno + '번</span>' +
           '</div>' +
           '<div class="sh-count"><b>' + pos + '</b> / ' + n + '</div>' +
+          '<button class="iconbtn gear" data-act="settings-open" aria-label="설정 열기">⚙️</button>' +
         '</div>' +
         '<div class="headbar"><i style="width:' + pct + '%"></i></div>' +
       '</div>' +
@@ -1227,19 +1521,28 @@
     if (ui.view === 'review') return reviewHtml();
     return infoHtml();
   }
+  function pageHtml() {
+    return viewHtml() + (ui.settingsOpen ? settingsHtml() : '');
+  }
   function render() {
     if (!D) return;
     app.classList.remove('study-mode', 'exam-mode');
     if (ui.view === 'study') app.classList.add('study-mode');
     else if (isExamRun()) app.classList.add('exam-mode');
-    app.innerHTML = viewHtml();
+    app.innerHTML = pageHtml();
     window.scrollTo(0, 0);
+    syncAudioOnRender();
   }
   function renderKeepScroll() {
     var y = window.scrollY;
-    app.innerHTML = viewHtml();
+    var shEl = app.querySelector('.settings-sheet');
+    var shTop = shEl ? shEl.scrollTop : 0;
+    app.innerHTML = pageHtml();
     window.scrollTo(0, y);
+    var sh2 = app.querySelector('.settings-sheet');
+    if (sh2) sh2.scrollTop = shTop;
     settleStudyScroll();
+    syncAudioOnRender();
   }
 
   /* ───────────── 상단 칩 줄 잘림 방지 (2026-12-29, d556ce85 유지) ─────────────
@@ -1391,6 +1694,7 @@
     if (act === 'nav') {
       var v = t.getAttribute('data-v');
       if (v === 'exam') ui.examSetup = !(P.exam && !P.exam.finished);
+      ui.settingsOpen = false; ui.resetStep = 0;
       ui.view = v;
       render();
     } else if (act === 'filter') {
@@ -1530,9 +1834,62 @@
         saveState(); render(); toast('시험 기록을 초기화했습니다');
       }
     }
+
+    /* ── ⚙️ 설정 · 🎨 테마 · 🎧 음성 ── */
+    else if (act === 'settings-open') {
+      ui.settingsOpen = true; ui.resetStep = 0;
+      renderKeepScroll();
+    } else if (act === 'settings-close') {
+      ui.settingsOpen = false; ui.resetStep = 0;
+      renderKeepScroll();
+    } else if (act === 'set-theme') {
+      var thv = t.getAttribute('data-v');
+      if (thv === '1' || thv === '2' || thv === '3') {
+        P.theme = thv; applyTheme(); saveState(); renderKeepScroll();
+      }
+    } else if (act === 'set-gender') {
+      setAudioGender(t.getAttribute('data-v'), true);
+    } else if (act === 'set-rate') {
+      setAudioRate(t.getAttribute('data-v'));
+    } else if (act === 'toggle-autonext') {
+      toggleAutoNext();
+    } else if (act === 'reset-step1') {
+      ui.resetStep = 1; renderKeepScroll();
+    } else if (act === 'reset-cancel') {
+      ui.resetStep = 0; renderKeepScroll();
+    } else if (act === 'reset-confirm') {
+      P.done = {}; P.review = {}; P.wrong = {}; P.stats = {}; P.history = []; P.exam = null; P.lastId = null;
+      saveState();
+      ui.resetStep = 0; ui.settingsOpen = false;
+      toast('학습 진도를 초기화했습니다');
+      render();
+    } else if (act === 'audio-toggle') {
+      var ca = currentCard();
+      if (!ca || !hasAudio(ca.id)) return;
+      if (audio.playing && audio.cardId === ca.id) pauseAudio(); else playCurrentAudio();
+    } else if (act === 'audio-gender') {
+      setAudioGender(t.getAttribute('data-v'), false);
+    } else if (act === 'audio-rate') {
+      setAudioRate(t.getAttribute('data-v'));
+    } else if (act === 'audio-autonext') {
+      toggleAutoNext();
+    } else if (act === 'audio-seek') {
+      var cs = currentCard();
+      if (!cs || !hasAudio(cs.id)) return;
+      var el0 = audio.el;
+      if (!el0 || audio.cardId !== cs.id || !el0.getAttribute('src')) return;
+      var rect0 = t.getBoundingClientRect();
+      var ratio0 = Math.max(0, Math.min(1, (ev.clientX - rect0.left) / (rect0.width || 1)));
+      var dmax = isFinite(el0.duration) && el0.duration > 0 ? el0.duration : audioDur(cs.id, P.audio.gender);
+      if (dmax > 0) { try { el0.currentTime = Math.min(Math.max(0, dmax - 0.05), ratio0 * dmax); } catch (e) { /* ignore */ } syncAudioUI(); }
+    }
   });
 
   document.addEventListener('keydown', function (ev) {
+    if (ui.settingsOpen) {
+      if (ev.key === 'Escape') { ui.settingsOpen = false; ui.resetStep = 0; renderKeepScroll(); }
+      return;
+    }
     if (ui.view === 'study') {
       if (ev.key === 'ArrowLeft') move(-1);
       else if (ev.key === 'ArrowRight') move(1);
@@ -1548,12 +1905,17 @@
 
   /* ───────────── 시작 ───────────── */
   function boot() {
-    fetch('data/cards.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) {
+    Promise.all([
+      fetch('data/cards.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      fetch('data/audio.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ])
+      .then(function (arr) {
+        var d = arr[0];
+        AUDIO = (arr[1] && arr[1].items) ? arr[1] : null;
         D = d;
         D.cards.forEach(function (c) { byId[c.id] = c; });
         loadState();
+        applyTheme();
         render();
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.register('sw.js').catch(function () {});
