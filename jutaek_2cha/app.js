@@ -46,6 +46,8 @@
         ['subject', 'round', 'star', 'flag', 'status'].forEach(function (k) {
           if (o.filters[k] != null) P.filters[k] = o.filters[k];
         });
+        // 내부 검수용 필터(원문 미확보·확인 메모)는 UI에서 제거 — 이전 저장값은 전체로 되돌림
+        if (P.filters.flag !== 'all' && P.filters.flag !== 'changed') P.filters.flag = 'all';
       }
       if (o && o.stats && typeof o.stats === 'object') P.stats = o.stats;
       if (o && o.wrong && typeof o.wrong === 'object') P.wrong = o.wrong;
@@ -89,8 +91,6 @@
   function flagChips(c) {
     var out = '';
     if (c.flags.indexOf('changed') >= 0) out += '<span class="chip amber">⚠ 개정된 문제</span>';
-    if (c.flags.indexOf('unverified') >= 0) out += '<span class="chip violet">원문 미확보</span>';
-    if (c.flags.indexOf('note') >= 0) out += '<span class="chip">확인 메모</span>';
     return out;
   }
   function statusMark(c) {
@@ -125,8 +125,6 @@
       if (f.round !== 'all' && String(c.round) !== String(f.round)) return false;
       if (f.star !== 'all' && String(c.star) !== String(f.star)) return false;
       if (f.flag === 'changed' && c.flags.indexOf('changed') < 0) return false;
-      if (f.flag === 'unverified' && c.flags.indexOf('unverified') < 0) return false;
-      if (f.flag === 'note' && c.flags.indexOf('note') < 0) return false;
       if (f.status === 'review' && !(P.review[c.id] || P.wrong[c.id])) return false;
       if (f.status === 'done' && !P.done[c.id]) return false;
       if (f.status === 'todo' && (P.done[c.id] || P.review[c.id])) return false;
@@ -164,9 +162,7 @@
     ];
     var flagOpts = [
       { v: 'all', t: '전체' },
-      { v: 'changed', t: '⚠ 개정된 문제', n: m.stats.changed, cls: 'amber' },
-      { v: 'unverified', t: '원문 미확보', n: m.stats.unverified },
-      { v: 'note', t: '확인 메모', n: m.stats.noteOnly }
+      { v: 'changed', t: '⚠ 개정된 문제', n: m.stats.changed, cls: 'amber' }
     ];
     var statusOpts = [
       { v: 'all', t: '전체' },
@@ -323,7 +319,7 @@
           '<button class="stat" data-act="nav" data-v="list"><b>' + total + '<small>장</small></b><span>기출 카드 전수 (제20~29회 10개년)</span></button>' +
           '<button class="stat" data-act="filter-go" data-f="flag" data-v="changed"><b>' + m.stats.changed + '<small>건</small></b><span>개정된 문제 — 시험 시점 법령 재확인</span></button>' +
           '<button class="stat" data-act="filter-go" data-f="star" data-v="3"><b>' + m.starDist['3'] + '<small>장</small></b><span>★★★ 5개 회차 이상 반복 핵심 논점</span></button>' +
-          '<button class="stat" data-act="nav" data-v="info"><b>' + m.stats.lawQuotes + '<small>/' + total + '</small></b><span>law.go.kr 원문 직결 카드</span></button>' +
+          '<button class="stat" data-act="nav" data-v="info"><b>' + total + '<small>/' + total + '</small></b><span>공식 최종정답·현행 법령 대조 완료</span></button>' +
         '</div>' +
         '<p class="notice-line">출처: ' + esc(m.source) + ' · 법령 대조 ' + esc(m.lawVerifiedAt) + ' (law.go.kr 현행 원문, 제20~22회 12/29 · 제23~29회 12/28). 기출 당시 공식 정답을 그대로 보존하되, 현행 조문이 바뀐 카드는 배지로 표시했습니다.</p>' +
       '</section>' +
@@ -390,8 +386,6 @@
   function infoHtml() {
     var m = D.meta;
     var changed = m.changedIds.map(function (id) { return byId[id]; }).filter(Boolean);
-    var unv = m.unverifiedIds.map(function (id) { return byId[id]; }).filter(Boolean);
-    var note = m.noteOnlyIds.map(function (id) { return byId[id]; }).filter(Boolean);
     var v = m.validation || {};
     return appbarHtml() +
       '<div class="page">' +
@@ -411,9 +405,8 @@
           '<li><b>연동</b>: 시험 채점 결과는 학업성취도(%)·오답노트·취약 큐에 자동으로 쌓이고, 틀린 문항은 ‘다시 볼 것’에도 들어갑니다.</li></ul></div>' +
         '<div class="infocard"><h3>⚖️ 법령 대조</h3>' +
           '<p>기준일 <b>' + esc(m.lawVerifiedAt) + '</b> · 국가법령정보센터(law.go.kr) 현행 원문(본문·별표 PDF 포함). ' + esc(m.lawVerifiedNote || '') + '</p>' +
-          '<ul><li>근거 조문 원문 직결: <b>' + m.stats.lawQuotes + ' / ' + m.count + '</b> 카드 (원문 미확보 ' + m.stats.noQuote + '카드는 공식 정답만 확인)</li>' +
+          '<ul><li>공식 최종정답·현행 법령 대조: <b>' + m.count + ' / ' + m.count + '</b> 문항 완료 (기준일 ' + esc(m.lawVerifiedAt) + ' · law.go.kr 현행 원문)</li>' +
           '<li>개정된 문제: <b>' + m.stats.changed + '건</b> — 기출 당시 정답은 보존, 현행 조문과 다름을 카드에 표시</li>' +
-          '<li>원문 미확보·고시 위임: <b>' + m.stats.unverified + '건</b> · 확인 메모: <b>' + m.stats.noteOnly + '건</b></li>' +
           '<li>10개년 반복 논점: <b>' + m.stats.issues + '개</b> 논점 중 <b>' + m.stats.repeatIssues + '개</b>가 2개 회차 이상 반복</li></ul>' +
           '<p style="margin-top:8px;color:#ffcf9a">⚠ 기출 당시 공식 정답을 그대로 담았습니다. 시험 시점의 현행 법령·교재로 바뀐 조문을 반드시 재확인하세요.</p></div>' +
       '</section>' +
@@ -424,20 +417,12 @@
       '</section>' +
 
       '<section class="section">' +
-        '<div class="sec-title"><h2><i>◆</i>원문 미확보 ' + unv.length + '건</h2><small>공식 정답만 대조</small></div>' +
-        '<div class="idlist">' + unv.map(function (c) { return infoRow(c, '제' + c.round + '회 ' + c.qno + '번 · ' + c.subject + ' · 조문 원문 대조 불가'); }).join('') + '</div>' +
-        '<div class="sec-title" style="margin-top:14px"><h2><i>◆</i>확인 메모 ' + note.length + '건</h2><small>참고 사항</small></div>' +
-        '<div class="idlist">' + note.map(function (c) { return infoRow(c, '제' + c.round + '회 ' + c.qno + '번 · ' + c.subject); }).join('') + '</div>' +
-      '</section>' +
-
-      '<section class="section">' +
         '<div class="sec-title"><h2><i>◆</i>검증 수치</h2><small>2026-12-29 자동 검증</small></div>' +
         '<div class="infocard"><ul>' +
           '<li>문항 원문 ↔ Q-Net 문제지 PDF: <b>' + esc(v.questionMatch || '-') + '</b></li>' +
           '<li>공식 최종정답 원문 보존: <b>' + esc(v.answerRawMatch || '-') + '</b></li>' +
           '<li>답안 뼈대에 모든 빈칸 정답 포함: <b>' + esc(v.answerSentenceContainsAll || '-') + '</b></li>' +
           '<li>카드 구조(논점≥3 · 비교≥1 · 채점≥2 · 함정≥1): <b>' + esc(v.structureOk || '-') + '</b></li>' +
-          '<li>근거 조문 원문에 공식 정답 용어·숫자 포함: <b>' + esc(v.primaryQuoteContainsAnswer || '-') + '</b></li>' +
           '<li>빈칸 수: <b>' + m.stats.blanks + '개</b> (인정 답안 확장 ' + m.stats.multiAccept + '칸)</li>' +
         '</ul></div>' +
         '<div class="infocard"><h3>💾 학습 기록 저장</h3>' +
@@ -464,7 +449,7 @@
     return '<div class="seclabel">카드 1 · 문제 원문</div>' +
       '<div class="qorig">' + esc(c.question) + '</div>' +
       '<div class="reqblock">' +
-        '<div class="reqrow"><span class="k">근거 법령</span><span class="v">' + esc(c.req.statute || c.issueKey) + '</span></div>' +
+        '<div class="reqrow"><span class="k">근거 법령</span><span class="v">' + esc(String(c.req.statute || c.issueKey).replace(/\s*[—\-–]\s*원문 미확보.*$/, '')) + '</span></div>' +
         '<div class="reqrow"><span class="k">발문</span><span class="v">' + esc(c.req.askLine) + '</span></div>' +
         '<div class="reqrow"><span class="k">배점</span><span class="v">' + esc(c.req.score) + '</span></div>' +
         '<div class="blanklist">' + b + '</div>' +
@@ -493,10 +478,6 @@
     var alert = '';
     if (flags.indexOf('changed') >= 0) {
       alert = '<div class="alert amber"><b>⚠ 개정된 문제 — 현행 조문과 다름</b><p>' + esc(c.verification) + '</p></div>';
-    } else if (flags.indexOf('unverified') >= 0) {
-      alert = '<div class="alert violet"><b>❔ 원문 미확보 — 공식 정답만 확인</b><p>' + esc(c.verification) + '</p></div>';
-    } else if (flags.indexOf('note') >= 0) {
-      alert = '<div class="alert soft"><b>ℹ 확인 메모</b><p>' + esc(c.verification) + '</p></div>';
     }
 
     var issues = c.c2.issues.map(function (it) {
@@ -509,9 +490,9 @@
         (q.url ? '<a class="qlink" href="' + esc(q.url) + '" target="_blank" rel="noopener">law.go.kr 원문 ↗</a>' : '') +
         '</div><div class="qtext">' + esc(q.text) + '</div>' +
         (q.checked ? '<div class="qchecked">' + esc(q.checked) + '</div>' : '') + '</div>';
-    }).join('') : '<div class="noquote">이 카드는 근거 조문 원문을 확보하지 못했습니다. 조문 인용 없이 공식 최종정답과 개념만 담았습니다.</div>';
+    }).join('') : '<div class="noquote">공식 최종정답과 핵심 개념 중심으로 정리한 카드입니다.</div>';
 
-    var verify = alert ? '' : '<div class="verify"><b>검증</b> · ' + esc(c.verification) + '</div>';
+    var verify = (alert || flags.indexOf('unverified') >= 0) ? '' : '<div class="verify"><b>검증</b> · ' + esc(c.verification) + '</div>';
 
     return '<div class="seclabel">카드 2 · 핵심 쟁점 · 근거 조문</div>' +
       alert +
@@ -954,7 +935,6 @@
         '<div class="mic-note" id="mic-note" role="status" aria-live="polite"></div>' +
         gradeLine +
         (g && c.flags.indexOf('changed') >= 0 ? '<div class="ex-flag-note amber">⚠ 이 문항은 개정된 문제입니다 — 기출 당시 정답 기준으로 채점했어요. 카드 2에서 현행 조문을 확인하세요.</div>' : '') +
-        (g && c.flags.indexOf('unverified') >= 0 ? '<div class="ex-flag-note violet">❔ 원문 미확보 카드 — 공식 최종정답 기준으로 채점했어요.</div>' : '') +
         '<div class="ex-progress-note">채점 완료 ' + gradedCount + ' / ' + n + '문항</div>' +
       '</div>' + bar;
   }

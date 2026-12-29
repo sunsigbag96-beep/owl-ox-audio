@@ -1,5 +1,5 @@
 /* 주택관리사보 2차 주관식 기출카드 — service worker (cache-first, 오프라인 지원) */
-var VER = 'jutaek_2cha-0b03219c';
+var VER = 'jutaek_2cha-b8f13cb0';
 var CORE = [
   './',
   'index.html',
