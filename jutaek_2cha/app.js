@@ -1,5 +1,5 @@
 /* 주택관리사보 2차 주관식 기출카드 (jutaek_2cha) — 바닐라 JS 단일 파일 앱
-   v2: 제20~29회 10개년 320문항 + 시험 모드(랜덤·글쓰기·마이크 STT) + 학업성취도·오답노트·마스터 취약 큐 */
+   v2: 제17~29회 13개년 408문항 + 시험 모드(랜덤·글쓰기·마이크 STT) + 학업성취도·오답노트·마스터 취약 큐 */
 (function () {
   'use strict';
   var LS_KEY = 'jutaek2cha.state.v1';
@@ -193,8 +193,8 @@
     ];
     return '' +
       '<div class="fg"><div class="fg-label">과목</div>' + pills('subject', subj) + '</div>' +
-      '<div class="fg"><div class="fg-label">회차 (제20~29회 · 2017~2026 · 10개년)</div>' + pills('round', rounds) + '</div>' +
-      '<div class="fg"><div class="fg-label">기출 빈출도 (10개년 반복 출제 회차)</div>' + pills('star', starOpts) + '</div>' +
+      '<div class="fg"><div class="fg-label">회차 (제' + m.rounds[0] + '~' + m.rounds[m.rounds.length - 1] + '회 · ' + m.roundYears[String(m.rounds[0])] + '~' + m.roundYears[String(m.rounds[m.rounds.length - 1])] + ' · ' + m.rounds.length + '개년)</div>' + pills('round', rounds) + '</div>' +
+      '<div class="fg"><div class="fg-label">기출 빈출도 (' + m.rounds.length + '개년 반복 출제 회차)</div>' + pills('star', starOpts) + '</div>' +
       (withFlag === false ? '' : '<div class="fg"><div class="fg-label">문제 표시</div>' + pills('flag', flagOpts) + '</div>') +
       '<div class="fg"><div class="fg-label">학습 상태</div>' + pills('status', statusOpts) + '</div>';
   }
@@ -209,7 +209,7 @@
     }
   }
 
-  /* ───────────── 🎧 음성 재생 (4단계 명품 음성 · 제20~29회 320장 × 여/남 640 m4a · 온디맨드 스트리밍) ───────────── */
+  /* ───────────── 🎧 음성 재생 (4단계 명품 음성 · 제20~29회 320장 × 여/남 640 m4a · 온디맨드 스트리밍 — 제17~19회 88장은 미녹음) ───────────── */
   function audioInfo(id) { return (AUDIO && AUDIO.items && AUDIO.items[id]) || null; }
   function hasAudio(id) { return !!audioInfo(id); }
   function audioPackLabel() {
@@ -549,7 +549,7 @@
     ];
     return '' +
       '<div class="fg"><div class="fg-label">회차 (' + esc(j2RangeLabel()) + ' · ' + m.roundYears[String(m.rounds[0])] + '~' + m.roundYears[String(m.rounds[m.rounds.length - 1])] + ')</div>' + subjPills('round', rounds) + '</div>' +
-      '<div class="fg"><div class="fg-label">기출 빈출도 (10개년 반복 출제 회차)</div>' + subjPills('star', starOpts) + '</div>' +
+      '<div class="fg"><div class="fg-label">기출 빈출도 (' + m.rounds.length + '개년 반복 출제 회차)</div>' + subjPills('star', starOpts) + '</div>' +
       '<div class="fg"><div class="fg-label">학습 상태</div>' + subjPills('status', statusOpts) + '</div>';
   }
   function subjectViewHtml() {
@@ -693,12 +693,12 @@
       '<section class="section">' +
         '<div class="sec-title"><h2><i>◆</i>한눈에 보기</h2><small>Q-Net 공개 기출 · law.go.kr 대조</small></div>' +
         '<div class="statgrid">' +
-          '<button class="stat" data-act="nav" data-v="list"><b>' + total + '<small>장</small></b><span>기출 카드 전수 (제20~29회 10개년)</span></button>' +
+          '<button class="stat" data-act="nav" data-v="list"><b>' + total + '<small>장</small></b><span>기출 카드 전수 (제' + m.rounds[0] + '~' + m.rounds[m.rounds.length - 1] + '회 ' + m.rounds.length + '개년)</span></button>' +
           '<button class="stat" data-act="filter-go" data-f="flag" data-v="changed"><b>' + m.stats.changed + '<small>건</small></b><span>개정된 문제 — 시험 시점 법령 재확인</span></button>' +
           '<button class="stat" data-act="filter-go" data-f="star" data-v="3"><b>' + m.starDist['3'] + '<small>장</small></b><span>★★★ 5개 회차 이상 반복 핵심 논점</span></button>' +
           '<button class="stat" data-act="nav" data-v="info"><b>' + total + '<small>/' + total + '</small></b><span>공식 최종정답·현행 법령 대조 완료</span></button>' +
         '</div>' +
-        '<p class="notice-line">출처: ' + esc(m.source) + ' · 법령 대조 ' + esc(m.lawVerifiedAt) + ' (law.go.kr 현행 원문, 제20~22회 12/29 · 제23~29회 12/28). 기출 당시 공식 정답을 그대로 보존하되, 현행 조문이 바뀐 카드는 배지로 표시했습니다.</p>' +
+        '<p class="notice-line">출처: ' + esc(m.source) + ' · 법령 대조 ' + esc(m.lawVerifiedAt) + ' (law.go.kr 현행 원문, 제17~22회 12/29 · 제23~29회 12/28). 기출 당시 공식 정답을 그대로 보존하되, 현행 조문이 바뀐 카드는 배지로 표시했습니다.</p>' +
       '</section>' +
       '</div>' + tabbarHtml();
   }
@@ -770,9 +770,9 @@
         '<div class="sec-title"><h2><i>◆</i>출처와 사용법</h2><small>v2 · ' + esc(m.buildHash || '') + '</small></div>' +
         '<div class="infocard"><h3>📚 기출 출처</h3>' +
           '<p>' + esc(m.source) + '</p>' +
-          '<p style="margin-top:6px">제20~29회(2017~2026) 주관식 <b>320문항 전수</b> — 과목별 160 · 160, 회차별 32문항(제20회 2017 ~ 제29회 2026).</p></div>' +
+          '<p style="margin-top:6px">제17~29회(2014~2026) 주관식 <b>408문항 전수</b> — 과목별 204 · 204, 회차별 제17회 24문항 · 제18~29회 32문항(제17회 2014 ~ 제29회 2026). 🎧 음성은 제20~29회 320장(여/남 640개) 수록, 제17~19회 88문항은 미녹음.</p></div>' +
         '<div class="infocard"><h3>🃏 학습 모드 — 카드 3종 구성</h3>' +
-          '<ul><li><b>카드 1</b> 문제 원문 · 회차 · 과목 · 배점 · 기출 빈출도(★~★★★) · 10개년 반복 출제 이력</li>' +
+          '<ul><li><b>카드 1</b> 문제 원문 · 회차 · 과목 · 배점 · 기출 빈출도(★~★★★) · 13개년 반복 출제 이력</li>' +
           '<li><b>카드 2</b> 핵심 쟁점 · 비교 포인트 · 근거 조문 law.go.kr 원문 직결 · 개정된 문제 배지</li>' +
           '<li><b>카드 3</b> 모범 답안 뼈대(핵심 키워드 가리기/보기) · 채점 체크포인트 · 함정</li></ul></div>' +
         '<div class="infocard"><h3>🎯 시험 모드 — 랜덤 출제 · 글쓰기/마이크 채점</h3>' +
@@ -784,7 +784,7 @@
           '<p>기준일 <b>' + esc(m.lawVerifiedAt) + '</b> · 국가법령정보센터(law.go.kr) 현행 원문(본문·별표 PDF 포함). ' + esc(m.lawVerifiedNote || '') + '</p>' +
           '<ul><li>공식 최종정답·현행 법령 대조: <b>' + m.count + ' / ' + m.count + '</b> 문항 완료 (기준일 ' + esc(m.lawVerifiedAt) + ' · law.go.kr 현행 원문)</li>' +
           '<li>개정된 문제: <b>' + m.stats.changed + '건</b> — 기출 당시 정답은 보존, 현행 조문과 다름을 카드에 표시</li>' +
-          '<li>10개년 반복 논점: <b>' + m.stats.issues + '개</b> 논점 중 <b>' + m.stats.repeatIssues + '개</b>가 2개 회차 이상 반복</li></ul>' +
+          '<li>13개년 반복 논점: <b>' + m.stats.issues + '개</b> 논점 중 <b>' + m.stats.repeatIssues + '개</b>가 2개 회차 이상 반복</li></ul>' +
           '<p style="margin-top:8px;color:#ffcf9a">⚠ 기출 당시 공식 정답을 그대로 담았습니다. 시험 시점의 현행 법령·교재로 바뀐 조문을 반드시 재확인하세요.</p></div>' +
       '</section>' +
 
@@ -832,7 +832,7 @@
         '<div class="blanklist">' + b + '</div>' +
       '</div>' +
       '<div class="repeatbox">' +
-        '<div class="rb-t">기출 빈출도 <b>' + esc(starText(c)) + '</b> · <b>' + c.repeatItems + '문항</b> 출제 <span class="rb-10y">10개년 제20~29회</span></div>' +
+        '<div class="rb-t">기출 빈출도 <b>' + esc(starText(c)) + '</b> · <b>' + c.repeatItems + '문항</b> 출제 <span class="rb-10y">13개년 제17~29회</span></div>' +
         '<ul class="rep">' + rh + '</ul>' +
       '</div>';
   }
@@ -936,7 +936,13 @@
 
   function audioHtml(c) {
     if (!hasAudio(c.id)) {
-      // 320장 전부 음성 보유(data/audio.json) — 여기 오는 경우는 음성 목록을 불러오지 못했을 때뿐이다
+      // audio.json 은 정상 로드됐지만 이 카드만 아직 녹음 전(제17~19회 88장) — 네트워크 오류 문구와 구분한다
+      if (AUDIO && AUDIO.items) {
+        return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
+          '<span class="ab-na-ico">🎧</span>' +
+          '<span class="ab-na"><b>아직 음성이 없습니다</b><small>제17~19회 88문항은 녹음 전입니다 — 카드 3종으로 학습해 주세요</small></span>' +
+          '</div>';
+      }
       return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
         '<span class="ab-na-ico">🔇</span>' +
         '<span class="ab-na"><b>음성 목록을 불러오지 못했습니다</b><small>인터넷에 연결한 뒤 새로고침하면 음성이 나타납니다</small></span>' +
@@ -1239,7 +1245,7 @@
       '<section class="ex-hero">' +
         '<div class="ex-kicker">🎯 시험 모드 · 랜덤 출제</div>' +
         '<h1>묻고, 글로 쓰거나<br>말로 답한다</h1>' +
-        '<div class="sub">10개년 ' + D.meta.count + '문항에서 무작위로 뽑아 실전처럼 테스트합니다. 빈칸마다 직접 입력하거나 🎤 마이크로 말하면 자동으로 채점합니다.</div>' +
+        '<div class="sub">13개년 ' + D.meta.count + '문항에서 무작위로 뽑아 실전처럼 테스트합니다. 빈칸마다 직접 입력하거나 🎤 마이크로 말하면 자동으로 채점합니다.</div>' +
         '<div class="chips">' +
           '<span class="chip gold">문항 ' + D.meta.count + '</span>' +
           '<span class="chip">빈칸 ' + D.meta.stats.blanks + '</span>' +
@@ -1615,7 +1621,7 @@
       '</section>' +
 
       '<section class="section">' +
-        '<div class="sec-title"><h2><i>◆</i>회차별 (제20~29회 · 2017~2026)</h2><small>10개년</small></div>' +
+        '<div class="sec-title"><h2><i>◆</i>회차별 (제17~29회 · 2014~2026)</h2><small>13개년</small></div>' +
         '<div class="ach-list">' + byRound.map(function (x) {
           return barRow('제' + x.r + '회', D.meta.roundYears[String(x.r)] + '년 · ' + x.g.n + '문항',
             x.g.mastery, '숙달 <b>' + x.g.mastery + '%</b> · 정답률 <b>' + x.g.acc + '%</b>',
@@ -1624,7 +1630,7 @@
       '</section>' +
 
       '<section class="section">' +
-        '<div class="sec-title"><h2><i>◆</i>핵심 논점별 (' + rep.length + '개 반복 논점)</h2><small>10개년 2회차 이상</small></div>' +
+        '<div class="sec-title"><h2><i>◆</i>핵심 논점별 (' + rep.length + '개 반복 논점)</h2><small>13개년 2회차 이상</small></div>' +
         '<div class="ach-list">' + issueRows + '</div>' +
         (singles.length ? (
           '<button class="linkbtn wide" data-act="ach-toggle-issues">' + (ui.achMoreIssues ? '단독 논점 접기 ▲' : '단독 논점 ' + singles.length + '개 더 보기 ▼') + '</button>' +
