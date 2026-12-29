@@ -88,7 +88,7 @@
   }
   function flagChips(c) {
     var out = '';
-    if (c.flags.indexOf('changed') >= 0) out += '<span class="chip amber">⚠ 개정·삭제 주의</span>';
+    if (c.flags.indexOf('changed') >= 0) out += '<span class="chip amber">⚠ 개정된 문제</span>';
     if (c.flags.indexOf('unverified') >= 0) out += '<span class="chip violet">원문 미확보</span>';
     if (c.flags.indexOf('note') >= 0) out += '<span class="chip">확인 메모</span>';
     return out;
@@ -141,7 +141,7 @@
     return '이 범위 <b>' + n + '</b> / ' + D.meta.count + '문항';
   }
 
-  function filterHtml() {
+  function filterHtml(withFlag) {
     var f = P.filters, m = D.meta;
     function pills(key, opts) {
       return '<div class="pills">' + opts.map(function (o) {
@@ -164,7 +164,7 @@
     ];
     var flagOpts = [
       { v: 'all', t: '전체' },
-      { v: 'changed', t: '⚠ 개정·삭제', n: m.stats.changed, cls: 'amber' },
+      { v: 'changed', t: '⚠ 개정된 문제', n: m.stats.changed, cls: 'amber' },
       { v: 'unverified', t: '원문 미확보', n: m.stats.unverified },
       { v: 'note', t: '확인 메모', n: m.stats.noteOnly }
     ];
@@ -178,7 +178,7 @@
       '<div class="fg"><div class="fg-label">과목</div>' + pills('subject', subj) + '</div>' +
       '<div class="fg"><div class="fg-label">회차 (제20~29회 · 2017~2026 · 10개년)</div>' + pills('round', rounds) + '</div>' +
       '<div class="fg"><div class="fg-label">기출 빈출도 (10개년 반복 출제 회차)</div>' + pills('star', starOpts) + '</div>' +
-      '<div class="fg"><div class="fg-label">주의 카드</div>' + pills('flag', flagOpts) + '</div>' +
+      (withFlag === false ? '' : '<div class="fg"><div class="fg-label">문제 표시</div>' + pills('flag', flagOpts) + '</div>') +
       '<div class="fg"><div class="fg-label">학습 상태</div>' + pills('status', statusOpts) + '</div>';
   }
 
@@ -275,7 +275,7 @@
           '<span class="chip gold">카드 ' + total + ' / ' + total + '</span>' +
           '<span class="chip">제20~29회 · 10개년</span>' +
           '<span class="chip">2과목 · 각 ' + m.subjectDist['주택관리관계법규'] + '문항</span>' +
-          '<span class="chip ' + (m.stats.changed ? 'amber' : '') + '">개정·삭제 ' + m.stats.changed + '건</span>' +
+          '<span class="chip ' + (m.stats.changed ? 'amber' : '') + '">개정된 문제 ' + m.stats.changed + '건</span>' +
           '<span class="chip">법령 ' + esc(m.lawVerifiedAt) + ' 기준</span>' +
         '</div>' +
         '<div class="progress-box">' +
@@ -309,7 +309,7 @@
 
       '<section class="section">' +
         '<div class="sec-title"><h2><i>◆</i>학습 범위 고르기</h2><small>' + filterCountText() + '</small></div>' +
-        filterHtml() +
+        filterHtml(false) +
         '<button class="cta" style="margin-top:14px" data-act="start-filtered">' +
           '<span class="play">▶</span>' +
           '<span class="cta-t"><b>이 범위로 학습 시작</b><span>' + fN + '문항 · 카드 3장씩 넘기며 암기</span></span>' +
@@ -321,7 +321,7 @@
         '<div class="sec-title"><h2><i>◆</i>한눈에 보기</h2><small>Q-Net 공개 기출 · law.go.kr 대조</small></div>' +
         '<div class="statgrid">' +
           '<button class="stat" data-act="nav" data-v="list"><b>' + total + '<small>장</small></b><span>기출 카드 전수 (제20~29회 10개년)</span></button>' +
-          '<button class="stat" data-act="filter-go" data-f="flag" data-v="changed"><b>' + m.stats.changed + '<small>건</small></b><span>개정·삭제 주의 — 시험 시점 법령 재확인</span></button>' +
+          '<button class="stat" data-act="filter-go" data-f="flag" data-v="changed"><b>' + m.stats.changed + '<small>건</small></b><span>개정된 문제 — 시험 시점 법령 재확인</span></button>' +
           '<button class="stat" data-act="filter-go" data-f="star" data-v="3"><b>' + m.starDist['3'] + '<small>장</small></b><span>★★★ 5개 회차 이상 반복 핵심 논점</span></button>' +
           '<button class="stat" data-act="nav" data-v="info"><b>' + m.stats.lawQuotes + '<small>/' + total + '</small></b><span>law.go.kr 원문 직결 카드</span></button>' +
         '</div>' +
@@ -402,7 +402,7 @@
           '<p style="margin-top:6px">제20~29회(2017~2026) 주관식 <b>320문항 전수</b> — 과목별 160 · 160, 회차별 32문항(제20회 2017 ~ 제29회 2026).</p></div>' +
         '<div class="infocard"><h3>🃏 학습 모드 — 카드 3종 구성</h3>' +
           '<ul><li><b>카드 1</b> 문제 원문 · 회차 · 과목 · 배점 · 기출 빈출도(★~★★★) · 10개년 반복 출제 이력</li>' +
-          '<li><b>카드 2</b> 핵심 쟁점 · 비교 포인트 · 근거 조문 law.go.kr 원문 직결 · 개정/삭제 주의 배지</li>' +
+          '<li><b>카드 2</b> 핵심 쟁점 · 비교 포인트 · 근거 조문 law.go.kr 원문 직결 · 개정된 문제 배지</li>' +
           '<li><b>카드 3</b> 모범 답안 뼈대(핵심 키워드 가리기/보기) · 채점 체크포인트 · 함정</li></ul></div>' +
         '<div class="infocard"><h3>🎯 시험 모드 — 랜덤 출제 · 글쓰기/마이크 채점</h3>' +
           '<ul><li><b>랜덤 출제</b>: 10문항 · 20문항 · 전체, 과목(전체/관계법규/실무) 선택. <b>오답·미암기 우선(마스터 모드)</b>를 켜면 틀렸거나 아직 익히지 않은 문항부터 냅니다.</li>' +
@@ -412,14 +412,14 @@
         '<div class="infocard"><h3>⚖️ 법령 대조</h3>' +
           '<p>기준일 <b>' + esc(m.lawVerifiedAt) + '</b> · 국가법령정보센터(law.go.kr) 현행 원문(본문·별표 PDF 포함). ' + esc(m.lawVerifiedNote || '') + '</p>' +
           '<ul><li>근거 조문 원문 직결: <b>' + m.stats.lawQuotes + ' / ' + m.count + '</b> 카드 (원문 미확보 ' + m.stats.noQuote + '카드는 공식 정답만 확인)</li>' +
-          '<li>개정·삭제·이동 주의: <b>' + m.stats.changed + '건</b> — 기출 당시 정답은 보존, 현행 조문과 다름을 카드에 표시</li>' +
+          '<li>개정된 문제: <b>' + m.stats.changed + '건</b> — 기출 당시 정답은 보존, 현행 조문과 다름을 카드에 표시</li>' +
           '<li>원문 미확보·고시 위임: <b>' + m.stats.unverified + '건</b> · 확인 메모: <b>' + m.stats.noteOnly + '건</b></li>' +
           '<li>10개년 반복 논점: <b>' + m.stats.issues + '개</b> 논점 중 <b>' + m.stats.repeatIssues + '개</b>가 2개 회차 이상 반복</li></ul>' +
           '<p style="margin-top:8px;color:#ffcf9a">⚠ 기출 당시 공식 정답을 그대로 담았습니다. 시험 시점의 현행 법령·교재로 바뀐 조문을 반드시 재확인하세요.</p></div>' +
       '</section>' +
 
       '<section class="section">' +
-        '<div class="sec-title"><h2><i>◆</i>⚠ 개정·삭제 주의 ' + changed.length + '건</h2><small>누르면 카드로 이동</small></div>' +
+        '<div class="sec-title"><h2><i>◆</i>⚠ 개정된 문제 ' + changed.length + '건</h2><small>누르면 카드로 이동</small></div>' +
         '<div class="idlist">' + changed.map(function (c) { return infoRow(c, '제' + c.round + '회 ' + c.qno + '번 · ' + c.subject); }).join('') + '</div>' +
       '</section>' +
 
@@ -492,7 +492,7 @@
     var flags = c.flags || [];
     var alert = '';
     if (flags.indexOf('changed') >= 0) {
-      alert = '<div class="alert amber"><b>⚠ 개정·삭제 주의 — 현행 조문과 다름</b><p>' + esc(c.verification) + '</p></div>';
+      alert = '<div class="alert amber"><b>⚠ 개정된 문제 — 현행 조문과 다름</b><p>' + esc(c.verification) + '</p></div>';
     } else if (flags.indexOf('unverified') >= 0) {
       alert = '<div class="alert violet"><b>❔ 원문 미확보 — 공식 정답만 확인</b><p>' + esc(c.verification) + '</p></div>';
     } else if (flags.indexOf('note') >= 0) {
@@ -953,7 +953,7 @@
         '<div class="ex-blanks">' + blanksHtml + '</div>' +
         '<div class="mic-note" id="mic-note" role="status" aria-live="polite"></div>' +
         gradeLine +
-        (g && c.flags.indexOf('changed') >= 0 ? '<div class="ex-flag-note amber">⚠ 이 문항은 개정·삭제 주의 카드입니다 — 기출 당시 정답 기준으로 채점했어요. 카드 2에서 현행 조문을 확인하세요.</div>' : '') +
+        (g && c.flags.indexOf('changed') >= 0 ? '<div class="ex-flag-note amber">⚠ 이 문항은 개정된 문제입니다 — 기출 당시 정답 기준으로 채점했어요. 카드 2에서 현행 조문을 확인하세요.</div>' : '') +
         (g && c.flags.indexOf('unverified') >= 0 ? '<div class="ex-flag-note violet">❔ 원문 미확보 카드 — 공식 최종정답 기준으로 채점했어요.</div>' : '') +
         '<div class="ex-progress-note">채점 완료 ' + gradedCount + ' / ' + n + '문항</div>' +
       '</div>' + bar;
