@@ -2,16 +2,16 @@
  "examId": "fire3",
  "order": 67,
  "name": "소방안전관리자 3급",
- "builtAt": "2026-12-29T16:22:48+09:00",
- "buildHash": "1b970ea9",
- "cacheName": "owl-frame-fire3-1b970ea9",
+ "builtAt": "2026-12-29T18:07:18+09:00",
+ "buildHash": "ec6963a0",
+ "cacheName": "owl-frame-fire3-ec6963a0",
  "total": 198,
  "counts": {
   "ox": 198,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 198,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "소방안전관리자 3급",
    "round": "3급",
    "total": 198,
-   "withAudio": 30,
+   "withAudio": 198,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 33
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/fire3/main/s0.json": "190c7a95740fdc24a910ada06f713d994b3fbb405c01030d35d23e8b873ecb37",
-  "audio_index": "54c669e9ff95ce7150e6cb30007249cf9510db0e51b463de85883676113aae71",
+  "exams/fire3/main/s0.json": "185fad70762c5b3a3355dd03bb5ad032263327dc24a8ec779ec604babd4afd3e",
+  "audio_index": "79b4bc00c1c5f6363e82d61fc5a976a9d62705ee6b70f2aa03bf09f05066c525",
   "catalog": "611e5fddfcd4fd311fc71837c956dc4d54ae0815ffb1a519f05fca09c4bb1911"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 2196190,
- "distMB": 2.09
+ "distBytes": 2257970,
+ "distMB": 2.15
 }
