@@ -1,6 +1,6 @@
 /* 세무사 2차 핵심 쟁점 기출카드 — service worker (cache-first, 오프라인 지원)
    음성(오디오)은 아직 없음 — data/cards.json 까지만 precache 한다. */
-var VER = 'semusa_2cha-bc35e1f3';
+var VER = 'semusa_2cha-58098152';
 var CORE = [
   './',
   'index.html',

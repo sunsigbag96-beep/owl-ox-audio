@@ -1,6 +1,6 @@
 /* 변리사 2차 필수 3과목 핵심 쟁점 기출카드 — service worker (cache-first, 오프라인 지원)
    음성(오디오)은 아직 없음 — data/cards.json 까지만 precache 한다. */
-var VER = 'byeonri_2cha-ded72698';
+var VER = 'byeonri_2cha-c96cd781';
 var CORE = [
   './',
   'index.html',
