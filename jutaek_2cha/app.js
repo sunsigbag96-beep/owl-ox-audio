@@ -647,7 +647,7 @@
       '<div class="page home-bigcard">' +
       '<section class="hero hero-compact">' +
         '<div class="hero-top"><div class="hero-owl"><img src="icons/icon-192.png" alt="부엉이"></div>' +
-          '<div><div class="hero-kicker">부엉이 에듀 · 주택관리사보 2차</div><div class="hero-title">주관식·논술 기출 학습 카드</div></div></div>' +
+          '<div><div class="hero-kicker">부엉이 에듀 · 주택관리사보 2차</div><div class="hero-title">단답형 주관식 기출 학습 카드</div></div></div>' +
         '<h1>문제 → 쟁점·조문 → 답안 뼈대 <small>전수 ' + total + '장</small></h1>' +
         '<div class="chips">' +
           '<span class="chip gold">전수 ' + total + '장</span>' +
