@@ -189,8 +189,8 @@
     ];
     // hvac_eng — 딥 글레이셔 블루(기본) · 딥 샌드 브라운(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'hvac_eng') return [
-      { id: 'shorts', label: '딥 글레이셔 블루', name: '딥 글레이셔 블루' },
-      { id: 'royal', label: '딥 샌드 브라운', name: '딥 샌드 브라운' },
+      { id: 'shorts', label: '스틸 슬레이트', name: '스틸 슬레이트' },
+      { id: 'royal', label: '딥 허니 머스타드', name: '딥 허니 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -187,6 +187,12 @@
       { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
+    // 2026-12-29 테마 팔레트 개편 — ① 로열 인디고(기본) · ② 로열 머스타드(이종 딥 톤) · ③ 밝은 블루 그대로
+    if (S.meta && S.meta.examId === 'gong_9_admin_law') return [
+      { id: 'shorts', label: '로열 인디고', name: '로열 인디고' },
+      { id: 'royal', label: '로열 머스타드', name: '로열 머스타드' },
+      { id: 'light', label: '밝은 블루', name: '밝은 블루' },
+    ];
     return [
       { id: 'shorts', label: '로열 블루', name: '로열 블루' },
       { id: 'royal', label: '세이지 그린', name: '세이지 그린' },

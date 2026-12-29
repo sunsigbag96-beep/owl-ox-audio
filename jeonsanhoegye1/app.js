@@ -189,8 +189,8 @@
     ];
     // jeonsanhoegye1 — 딥 슬레이트 블루(기본) · 딥 올리브 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'jeonsanhoegye1') return [
-      { id: 'shorts', label: '딥 슬레이트 블루', name: '딥 슬레이트 블루' },
-      { id: 'royal', label: '딥 올리브 그린', name: '딥 올리브 그린' },
+      { id: 'shorts', label: '스틸 블루', name: '스틸 블루' },
+      { id: 'royal', label: '앤티크 머스타드', name: '앤티크 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -189,8 +189,8 @@
     ];
     // const_safety_eng — 딥 모스 올리브(기본) · 딥 스틸 네이비(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'const_safety_eng') return [
-      { id: 'shorts', label: '딥 모스 올리브', name: '딥 모스 올리브' },
-      { id: 'royal', label: '딥 스틸 네이비', name: '딥 스틸 네이비' },
+      { id: 'shorts', label: '딥 올리브 그린', name: '딥 올리브 그린' },
+      { id: 'royal', label: '사파이어 인디고', name: '사파이어 인디고' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

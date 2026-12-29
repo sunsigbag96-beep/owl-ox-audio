@@ -188,8 +188,8 @@
       { id: 'light', label: '밝은 블루', name: '밝은 블루' },
     ];
     if (S.meta && S.meta.examId === 'jeongisan') return [
-      { id: 'shorts', label: '딥 틸 블루', name: '딥 틸 블루' },
-      { id: 'royal', label: '딥 앰버', name: '딥 앰버' },
+      { id: 'shorts', label: '딥 페트롤 틸', name: '딥 페트롤 틸' },
+      { id: 'royal', label: '딥 카카오 브라운', name: '딥 카카오 브라운' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

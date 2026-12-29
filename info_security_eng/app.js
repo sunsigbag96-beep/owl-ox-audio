@@ -190,7 +190,7 @@
     // info_security_eng — 딥 씨 그린(기본) · 딥 슬레이트 인디고(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'info_security_eng') return [
       { id: 'shorts', label: '딥 씨 그린', name: '딥 씨 그린' },
-      { id: 'royal', label: '딥 슬레이트 인디고', name: '딥 슬레이트 인디고' },
+      { id: 'royal', label: '딥 아이리스', name: '딥 아이리스' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

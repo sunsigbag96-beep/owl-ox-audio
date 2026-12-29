@@ -187,6 +187,12 @@
       { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
+    // 2026-12-29 테마 팔레트 개편 — ① 딥 버터 머스타드(기본) · ② 미드나이트 인디고(이종 딥 톤) · ③ 밝은 블루 그대로
+    if (S.meta && S.meta.examId === 'gong_9_history') return [
+      { id: 'shorts', label: '딥 버터 머스타드', name: '딥 버터 머스타드' },
+      { id: 'royal', label: '미드나이트 인디고', name: '미드나이트 인디고' },
+      { id: 'light', label: '밝은 블루', name: '밝은 블루' },
+    ];
     return [
       { id: 'shorts', label: '로열 블루', name: '로열 블루' },
       { id: 'royal', label: '세이지 그린', name: '세이지 그린' },

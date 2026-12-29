@@ -189,8 +189,8 @@
     ];
     // jeongcheogi — 딥 멀베리(기본) · 딥 웜 스톤 그레이(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'jeongcheogi') return [
-      { id: 'shorts', label: '딥 멀베리', name: '딥 멀베리' },
-      { id: 'royal', label: '딥 웜 스톤 그레이', name: '딥 웜 스톤 그레이' },
+      { id: 'shorts', label: '딥 플럼 퍼플', name: '딥 플럼 퍼플' },
+      { id: 'royal', label: '딥 라군 틸', name: '딥 라군 틸' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

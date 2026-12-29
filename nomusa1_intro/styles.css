@@ -3825,3 +3825,140 @@ body.app-theme-dark .achdiag-bar { background: var(--app-track, rgba(255, 255, 2
 .concept-focus-bar .cfb-ico { flex: 0 0 auto; font-size: 14px; line-height: 1.3; }
 .concept-focus-bar .cfb-txt { flex: 1 1 auto; min-width: 0; }
 .study-screen.theme-dark .concept-focus-bar { border-color: rgba(246, 196, 83, .55); background: rgba(246, 196, 83, .16); color: #FFE08A; }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   2026-12-29 🎨 25호 공인노무사 1차 입문 — 테마 3종 팔레트 개편 (1·2번 대비 · 3번 기존 흑백 그대로)
+   · ① 딥 로열 퍼플 (딥 퍼플 계열) · ② 딥 파인 (딥 포레스트 계열)
+   · 색상각 차 132.6° · WCAG 최소 대비 4.87:1 · 골드 #F6C945 패밀리룩
+   · app-theme-shorts(①) = theme-shorts · app-theme-royal(②) = theme-royal · app-theme-light(③) = 기존 그대로(무변경)
+   ════════════════════════════════════════════════════════════════════════════ */
+/* ── ① 딥 로열 퍼플 — 딥 퍼플 계열 ── */
+body[data-exam="nomusa1_intro"].app-theme-shorts:not([data-screen="listen"]) {
+  color-scheme: dark;
+  --bg: #2A1435; --card: #5C2B73;
+  --ink: #F6F4F6; --ink-2: #EAE5ED; --muted: #D3C7D9; --faint: #CABED1;
+  --line: rgba(255, 255, 255, .13); --line-2: rgba(170, 137, 186, .55);
+  --navy: #F6F4F6; --navy-2: #EAE5ED; --navy-3: #D3C7D9; --navy-soft: rgba(255, 255, 255, .10);
+  --gold: #F6C945; --gold-2: #FADA7A; --gold-soft: rgba(246, 201, 69, .16); --gold-ink: #FFE08A;
+  --emerald-soft: rgba(74, 222, 160, .15); --coral-soft: rgba(239, 68, 68, .20);
+  --shadow: 0 12px 34px rgba(42, 20, 53, .50); --shadow-sm: 0 4px 14px rgba(42, 20, 53, .34); --shadow-cta: 0 12px 26px rgba(42, 20, 53, .44);
+  --app-card-2: #502665; --app-card-border: rgba(170, 137, 186, .42); --app-card-hi: rgba(255, 255, 255, .08);
+  --app-surface-2: #7E419B; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
+  --app-gold: #F6C945; --app-gold-2: #FADA7A; --app-gold-ink: #1E1A08;
+  --app-em: #34D399; --app-em-ink: #7EE8CF; --app-coral-ink: #FFB4B4;
+  color: var(--ink);
+}
+body[data-exam="nomusa1_intro"].app-theme-shorts:not([data-screen="study"]):not([data-screen="listen"]) {
+  background-color: #2A1435;
+  background-image:
+    radial-gradient(900px 420px at 50% -140px, rgba(246, 201, 69, .16), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(700px 380px at 100% 0%, rgba(199, 168, 215, 0.13), rgba(199, 168, 215, 0) 70%),
+    linear-gradient(180deg, #6C3089 0%, #2A1435 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body[data-exam="nomusa1_intro"].app-theme-shorts .hero,
+body[data-exam="nomusa1_intro"].app-theme-shorts .wc-hero {
+  background:
+    radial-gradient(360px 220px at 100% -20%, rgba(246, 201, 69, .34), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(320px 240px at -10% 120%, rgba(199, 168, 215, 0.13), rgba(199, 168, 215, 0) 70%),
+    linear-gradient(140deg, #5D2D75 0%, #71358E 55%, #873EAB 100%);
+  border: 1px solid rgba(255, 255, 255, .17);
+  box-shadow: 0 22px 50px rgba(42, 20, 53, .42);
+}
+body[data-exam="nomusa1_intro"].app-theme-shorts .tabbar { background: linear-gradient(180deg, #4B255E 0%, #2A1435 100%); border-color: rgba(255, 255, 255, .22); }
+body[data-exam="nomusa1_intro"].app-theme-shorts .tab { color: #EAE5ED; }
+body[data-exam="nomusa1_intro"].app-theme-shorts .tab.on { color: #2A1435; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
+body[data-exam="nomusa1_intro"].app-theme-shorts .tab .tabdot { box-shadow: 0 0 0 2px #2A1435; }
+
+/* 학습 화면 — ① 딥 로열 퍼플 */
+body[data-exam="nomusa1_intro"] .study-screen.theme-shorts {
+  --sk-bg1: #6C3089; --sk-bg2: #2A1435;
+  --sk-gold: #F6C945;
+  --sk-text: #F6F4F6; --sk-sub: #EAE5ED; --sk-muted: #D3C7D9;
+  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(199, 168, 215, 0.13);
+  --sk-card: rgba(255, 255, 255, .07); --sk-card-line: rgba(246, 201, 69, .48);
+  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(42, 20, 53, .42);
+  --sk-surface: rgba(255, 255, 255, .09); --sk-surface-strong: rgba(255, 255, 255, .18);
+  --sk-card-border: rgba(255, 255, 255, .17); --sk-ecard-line: rgba(246, 201, 69, .54);
+  --sk-sheet-bg: #5C2B73; --sk-sheet-border: rgba(246, 201, 69, .52);
+  --sk-fade0: rgba(42, 20, 53, .00); --sk-fade1: rgba(42, 20, 53, .94);
+}
+body[data-exam="nomusa1_intro"][data-screen="study"][data-study-theme="shorts"] {
+  background-color: #2A1435;
+  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(199, 168, 215, 0.13), transparent 44%), linear-gradient(180deg, #6C3089 0%, #2A1435 100%);
+  background-attachment: fixed;
+}
+body[data-exam="nomusa1_intro"] .study-screen.theme-shorts .ex-kw.kw-num,
+body[data-exam="nomusa1_intro"] .study-screen.theme-shorts mark.num-hi { color: #FFE066; background: rgba(22, 16, 0, .48); }
+body[data-exam="nomusa1_intro"] .study-screen.theme-shorts .ex-kw.kw-pos { color: #8CF3D8; background: rgba(4, 44, 38, .60); }
+body[data-exam="nomusa1_intro"] .study-screen.theme-shorts .ex-kw.kw-neg { color: #FFB9C4; background: rgba(62, 10, 26, .54); }
+/* ── ② 딥 파인 — 딥 포레스트 계열 ── */
+body[data-exam="nomusa1_intro"].app-theme-royal:not([data-screen="listen"]) {
+  color-scheme: dark;
+  --bg: #0C2216; --card: #19492F;
+  --ink: #F3F5F4; --ink-2: #E1E9E5; --muted: #BBD1C5; --faint: #AFC8BB;
+  --line: rgba(255, 255, 255, .13); --line-2: rgba(93, 163, 125, .55);
+  --navy: #F3F5F4; --navy-2: #E1E9E5; --navy-3: #BBD1C5; --navy-soft: rgba(255, 255, 255, .10);
+  --gold: #F6C945; --gold-2: #FADA7A; --gold-soft: rgba(246, 201, 69, .16); --gold-ink: #FFE08A;
+  --emerald-soft: rgba(74, 222, 160, .15); --coral-soft: rgba(239, 68, 68, .20);
+  --shadow: 0 12px 34px rgba(12, 34, 22, .50); --shadow-sm: 0 4px 14px rgba(12, 34, 22, .34); --shadow-cta: 0 12px 26px rgba(12, 34, 22, .44);
+  --app-card-2: #163F29; --app-card-border: rgba(93, 163, 125, .42); --app-card-hi: rgba(255, 255, 255, .08);
+  --app-surface-2: #286645; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
+  --app-gold: #F6C945; --app-gold-2: #FADA7A; --app-gold-ink: #1E1A08;
+  --app-em: #34D399; --app-em-ink: #7EE8CF; --app-coral-ink: #FFB4B4;
+  color: var(--ink);
+}
+body[data-exam="nomusa1_intro"].app-theme-royal:not([data-screen="study"]):not([data-screen="listen"]) {
+  background-color: #0C2216;
+  background-image:
+    radial-gradient(900px 420px at 50% -140px, rgba(246, 201, 69, .16), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(700px 380px at 100% 0%, rgba(117, 195, 153, 0.13), rgba(117, 195, 153, 0) 70%),
+    linear-gradient(180deg, #1C5436 0%, #0C2216 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body[data-exam="nomusa1_intro"].app-theme-royal .hero,
+body[data-exam="nomusa1_intro"].app-theme-royal .wc-hero {
+  background:
+    radial-gradient(360px 220px at 100% -20%, rgba(246, 201, 69, .34), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(320px 240px at -10% 120%, rgba(117, 195, 153, 0.13), rgba(117, 195, 153, 0) 70%),
+    linear-gradient(140deg, #1C4B31 0%, #205A3B 55%, #256B45 100%);
+  border: 1px solid rgba(255, 255, 255, .17);
+  box-shadow: 0 22px 50px rgba(12, 34, 22, .42);
+}
+body[data-exam="nomusa1_intro"].app-theme-royal .tabbar { background: linear-gradient(180deg, #163D28 0%, #0C2216 100%); border-color: rgba(255, 255, 255, .22); }
+body[data-exam="nomusa1_intro"].app-theme-royal .tab { color: #E1E9E5; }
+body[data-exam="nomusa1_intro"].app-theme-royal .tab.on { color: #0C2216; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
+body[data-exam="nomusa1_intro"].app-theme-royal .tab .tabdot { box-shadow: 0 0 0 2px #0C2216; }
+
+/* 학습 화면 — ② 딥 파인 */
+body[data-exam="nomusa1_intro"] .study-screen.theme-royal {
+  --sk-bg1: #1C5436; --sk-bg2: #0C2216;
+  --sk-gold: #F6C945;
+  --sk-text: #F3F5F4; --sk-sub: #E1E9E5; --sk-muted: #BBD1C5;
+  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(117, 195, 153, 0.13);
+  --sk-card: rgba(255, 255, 255, .07); --sk-card-line: rgba(246, 201, 69, .48);
+  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(12, 34, 22, .42);
+  --sk-surface: rgba(255, 255, 255, .09); --sk-surface-strong: rgba(255, 255, 255, .18);
+  --sk-card-border: rgba(255, 255, 255, .17); --sk-ecard-line: rgba(246, 201, 69, .54);
+  --sk-sheet-bg: #19492F; --sk-sheet-border: rgba(246, 201, 69, .52);
+  --sk-fade0: rgba(12, 34, 22, .00); --sk-fade1: rgba(12, 34, 22, .94);
+}
+body[data-exam="nomusa1_intro"][data-screen="study"][data-study-theme="royal"] {
+  background-color: #0C2216;
+  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(117, 195, 153, 0.13), transparent 44%), linear-gradient(180deg, #1C5436 0%, #0C2216 100%);
+  background-attachment: fixed;
+}
+body[data-exam="nomusa1_intro"] .study-screen.theme-royal .ex-kw.kw-num,
+body[data-exam="nomusa1_intro"] .study-screen.theme-royal mark.num-hi { color: #FFE066; background: rgba(22, 16, 0, .48); }
+body[data-exam="nomusa1_intro"] .study-screen.theme-royal .ex-kw.kw-pos { color: #8CF3D8; background: rgba(4, 44, 38, .60); }
+body[data-exam="nomusa1_intro"] .study-screen.theme-royal .ex-kw.kw-neg { color: #FFB9C4; background: rgba(62, 10, 26, .54); }
+
+/* 패밀리룩 CTA — 골드 유지 · cta-play 원은 ① 카드색 */
+body[data-exam="nomusa1_intro"] .cta { background: linear-gradient(135deg, #FADA7A 0%, #F6C945 72%); color: #1E1A08; }
+body[data-exam="nomusa1_intro"] .cta-sub { color: rgba(30, 26, 8, .72); }
+body[data-exam="nomusa1_intro"] .cta-play { background: #5C2B73; color: #F6C945; }
+body[data-exam="nomusa1_intro"].app-theme-royal .cta { background: linear-gradient(135deg, #FADA7A 0%, #F6C945 72%); }
+

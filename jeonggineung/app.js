@@ -190,8 +190,8 @@
     ];
     // 5호 전기기능사 — 로열 퍼플(기본) · 딥 포레스트 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'jeonggineung') return [
-      { id: 'shorts', label: '로열 퍼플', name: '로열 퍼플' },
-      { id: 'royal', label: '딥 포레스트 그린', name: '딥 포레스트 그린' },
+      { id: 'shorts', label: '딥 바이올렛', name: '딥 바이올렛' },
+      { id: 'royal', label: '딥 제이드', name: '딥 제이드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

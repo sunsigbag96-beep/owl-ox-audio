@@ -189,8 +189,8 @@
     ];
     // jeongcheo_func — 딥 아메시스트(기본) · 딥 그라파이트(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'jeongcheo_func') return [
-      { id: 'shorts', label: '딥 아메시스트', name: '딥 아메시스트' },
-      { id: 'royal', label: '딥 그라파이트', name: '딥 그라파이트' },
+      { id: 'shorts', label: '로열 바이올렛', name: '로열 바이올렛' },
+      { id: 'royal', label: '딥 제이드 그린', name: '딥 제이드 그린' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

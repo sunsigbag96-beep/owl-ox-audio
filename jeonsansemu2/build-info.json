@@ -2,9 +2,9 @@
  "examId": "jeonsansemu2",
  "order": 21,
  "name": "전산세무 2급",
- "builtAt": "2026-12-28T20:35:25+09:00",
- "buildHash": "85c7d83a",
- "cacheName": "owl-frame-jeonsansemu2-85c7d83a",
+ "builtAt": "2026-12-29T09:45:52+09:00",
+ "buildHash": "7b3d81d7",
+ "cacheName": "owl-frame-jeonsansemu2-7b3d81d7",
  "total": 97,
  "counts": {
   "ox": 97,
@@ -82,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1938923,
+ "distBytes": 1938916,
  "distMB": 1.85
 }

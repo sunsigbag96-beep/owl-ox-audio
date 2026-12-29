@@ -189,8 +189,8 @@
     ];
     // air_env_eng — 딥 세이지 라임(기본) · 딥 코발트 인디고(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'air_env_eng') return [
-      { id: 'shorts', label: '딥 세이지 라임', name: '딥 세이지 라임' },
-      { id: 'royal', label: '딥 코발트 인디고', name: '딥 코발트 인디고' },
+      { id: 'shorts', label: '딥 카키', name: '딥 카키' },
+      { id: 'royal', label: '딥 스타리 네이비', name: '딥 스타리 네이비' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

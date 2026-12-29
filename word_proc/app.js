@@ -189,8 +189,8 @@
     ];
     // word_proc — 딥 파피루스 올리브(기본) · 딥 펜슬 슬레이트(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'word_proc') return [
-      { id: 'shorts', label: '딥 파피루스 올리브', name: '딥 파피루스 올리브' },
-      { id: 'royal', label: '딥 펜슬 슬레이트', name: '딥 펜슬 슬레이트' },
+      { id: 'shorts', label: '올리브 그린', name: '올리브 그린' },
+      { id: 'royal', label: '딥 사파이어 블루', name: '딥 사파이어 블루' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

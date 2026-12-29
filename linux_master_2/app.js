@@ -189,8 +189,8 @@
     ];
     // linux_master_2 — 딥 커널 그린(기본) · 딥 코코아 브라운(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'linux_master_2') return [
-      { id: 'shorts', label: '딥 커널 그린', name: '딥 커널 그린' },
-      { id: 'royal', label: '딥 코코아 브라운', name: '딥 코코아 브라운' },
+      { id: 'shorts', label: '딥 포레스트 그린', name: '딥 포레스트 그린' },
+      { id: 'royal', label: '딥 인디고 퍼플', name: '딥 인디고 퍼플' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

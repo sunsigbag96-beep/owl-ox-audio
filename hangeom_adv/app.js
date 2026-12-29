@@ -189,8 +189,8 @@
     ];
     // hangeom_adv — 웜 코코아 브라운(기본) · 딥 제이드 티얼(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'hangeom_adv') return [
-      { id: 'shorts', label: '웜 코코아 브라운', name: '웜 코코아 브라운' },
-      { id: 'royal', label: '딥 제이드 티얼', name: '딥 제이드 티얼' },
+      { id: 'shorts', label: '딥 앤티크 브론즈', name: '딥 앤티크 브론즈' },
+      { id: 'royal', label: '딥 틸 네이비', name: '딥 틸 네이비' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

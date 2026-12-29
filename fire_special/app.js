@@ -189,8 +189,8 @@
     ];
     // fire_special — 딥 뮬베리(기본) · 딥 포레스트 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'fire_special') return [
-      { id: 'shorts', label: '딥 뮬베리', name: '딥 뮬베리' },
-      { id: 'royal', label: '딥 포레스트 그린', name: '딥 포레스트 그린' },
+      { id: 'shorts', label: '딥 팬지 바이올렛', name: '딥 팬지 바이올렛' },
+      { id: 'royal', label: '딥 비리디안', name: '딥 비리디안' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -189,8 +189,8 @@
     ];
     // linux_master_1 — 딥 펀 그린(기본) · 딥 아이리스 퍼플(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'linux_master_1') return [
-      { id: 'shorts', label: '딥 펀 그린', name: '딥 펀 그린' },
-      { id: 'royal', label: '딥 아이리스 퍼플', name: '딥 아이리스 퍼플' },
+      { id: 'shorts', label: '딥 포레스트', name: '딥 포레스트' },
+      { id: 'royal', label: '딥 오키드 플럼', name: '딥 오키드 플럼' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

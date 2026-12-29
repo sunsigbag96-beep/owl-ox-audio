@@ -2,9 +2,9 @@
  "examId": "jeongcheogi",
  "order": 23,
  "name": "정보처리기사",
- "builtAt": "2026-12-28T22:35:43+09:00",
- "buildHash": "0af35426",
- "cacheName": "owl-frame-jeongcheogi-0af35426",
+ "builtAt": "2026-12-29T09:45:52+09:00",
+ "buildHash": "a6cf4bbf",
+ "cacheName": "owl-frame-jeongcheogi-a6cf4bbf",
  "total": 110,
  "counts": {
   "ox": 110,
@@ -82,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1963737,
+ "distBytes": 1963723,
  "distMB": 1.87
 }

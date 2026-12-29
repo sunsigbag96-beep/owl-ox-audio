@@ -189,8 +189,8 @@
     ];
     // 9호 요양보호사 — 딥 세이지 연두(기본) · 로열 네이비(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'yoyangbohosa') return [
-      { id: 'shorts', label: '딥 세이지 연두', name: '딥 세이지 연두' },
-      { id: 'royal', label: '로열 네이비', name: '로열 네이비' },
+      { id: 'shorts', label: '딥 세이지', name: '딥 세이지' },
+      { id: 'royal', label: '미드나이트 블루', name: '미드나이트 블루' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

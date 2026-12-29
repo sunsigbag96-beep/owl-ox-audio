@@ -190,7 +190,7 @@
     // fire1 — 딥 오커 앰버(기본) · 딥 스틸 티얼(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'fire1') return [
       { id: 'shorts', label: '딥 오커 앰버', name: '딥 오커 앰버' },
-      { id: 'royal', label: '딥 스틸 티얼', name: '딥 스틸 티얼' },
+      { id: 'royal', label: '슬레이트 네이비', name: '슬레이트 네이비' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -190,7 +190,7 @@
     // jeonsansemu2 — 딥 플럼(기본) · 딥 앤티크 브론즈(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'jeonsansemu2') return [
       { id: 'shorts', label: '딥 플럼', name: '딥 플럼' },
-      { id: 'royal', label: '딥 앤티크 브론즈', name: '딥 앤티크 브론즈' },
+      { id: 'royal', label: '딥 우드 그린', name: '딥 우드 그린' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -189,8 +189,8 @@
     ];
     // big_data_analyst — 딥 라군 틸(기본) · 딥 오키드 플럼(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'big_data_analyst') return [
-      { id: 'shorts', label: '딥 라군 틸', name: '딥 라군 틸' },
-      { id: 'royal', label: '딥 오키드 플럼', name: '딥 오키드 플럼' },
+      { id: 'shorts', label: '딥 제이드 틸', name: '딥 제이드 틸' },
+      { id: 'royal', label: '딥 플럼 그레이', name: '딥 플럼 그레이' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -189,8 +189,8 @@
     ];
     // jigyecha — 딥 워크웨어 그린(기본) · 딥 코발트 네이비(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'jigyecha') return [
-      { id: 'shorts', label: '딥 워크웨어 그린', name: '딥 워크웨어 그린' },
-      { id: 'royal', label: '딥 코발트 네이비', name: '딥 코발트 네이비' },
+      { id: 'shorts', label: '로열 에메랄드', name: '로열 에메랄드' },
+      { id: 'royal', label: '딥 바이올렛 그레이', name: '딥 바이올렛 그레이' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

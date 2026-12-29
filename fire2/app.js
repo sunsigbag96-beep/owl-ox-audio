@@ -189,8 +189,8 @@
     ];
     // 11호 소방안전관리자 2급 — 딥 버터 머스타드(기본) · 딥 플럼(② 이종 딥 톤 — 자주·보라) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'fire2') return [
-      { id: 'shorts', label: '딥 버터 머스타드', name: '딥 버터 머스타드' },
-      { id: 'royal', label: '딥 플럼', name: '딥 플럼' },
+      { id: 'shorts', label: '딥 머스타드', name: '딥 머스타드' },
+      { id: 'royal', label: '딥 인디고 네이비', name: '딥 인디고 네이비' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -193,8 +193,8 @@
       { id: 'light', label: '밝은 슬레이트', name: '밝은 슬레이트' },
     ];
     if (S.meta && S.meta.examId === 'sobangmech') return [
-      { id: 'shorts', label: '딥 스틸 그레이', name: '딥 스틸 그레이' },
-      { id: 'royal', label: '세이지 그린', name: '세이지 그린' },
+      { id: 'shorts', label: '슬레이트 블루', name: '슬레이트 블루' },
+      { id: 'royal', label: '딥 코냑 앰버', name: '딥 코냑 앰버' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

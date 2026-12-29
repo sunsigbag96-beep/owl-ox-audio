@@ -189,8 +189,8 @@
     ];
     // general_mech_eng — 딥 브래스 올리브(기본) · 딥 크리스털 바이올렛(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'general_mech_eng') return [
-      { id: 'shorts', label: '딥 브래스 올리브', name: '딥 브래스 올리브' },
-      { id: 'royal', label: '딥 크리스털 바이올렛', name: '딥 크리스털 바이올렛' },
+      { id: 'shorts', label: '딥 올리브', name: '딥 올리브' },
+      { id: 'royal', label: '로열 사파이어', name: '로열 사파이어' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

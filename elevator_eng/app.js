@@ -189,8 +189,8 @@
     ];
     // elevator_eng — 딥 브라스 골드(기본) · 딥 파인 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'elevator_eng') return [
-      { id: 'shorts', label: '딥 브라스 골드', name: '딥 브라스 골드' },
-      { id: 'royal', label: '딥 파인 그린', name: '딥 파인 그린' },
+      { id: 'shorts', label: '머스타드 골드', name: '머스타드 골드' },
+      { id: 'royal', label: '딥 인디고 그레이', name: '딥 인디고 그레이' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

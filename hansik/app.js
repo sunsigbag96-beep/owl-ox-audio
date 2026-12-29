@@ -190,7 +190,7 @@
     // hansik — 딥 진저 앰버(기본) · 딥 피콕 틸(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'hansik') return [
       { id: 'shorts', label: '딥 진저 앰버', name: '딥 진저 앰버' },
-      { id: 'royal', label: '딥 피콕 틸', name: '딥 피콕 틸' },
+      { id: 'royal', label: '페트롤 청록', name: '페트롤 청록' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

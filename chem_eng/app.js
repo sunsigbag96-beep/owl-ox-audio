@@ -189,8 +189,8 @@
     ];
     // chem_eng — 딥 유칼립투스 그린(기본) · 딥 팬지 바이올렛(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'chem_eng') return [
-      { id: 'shorts', label: '딥 유칼립투스 그린', name: '딥 유칼립투스 그린' },
-      { id: 'royal', label: '딥 팬지 바이올렛', name: '딥 팬지 바이올렛' },
+      { id: 'shorts', label: '딥 세이지 그린', name: '딥 세이지 그린' },
+      { id: 'royal', label: '로열 아주르', name: '로열 아주르' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

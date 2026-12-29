@@ -3835,25 +3835,25 @@ body.app-theme-dark .achdiag-bar { background: var(--app-track, rgba(255, 255, 2
 /* ── ① 딥 버터 머스타드 — 딥 버터 머스타드(머스타드·골드 올리브) ── */
 body[data-exam="fire2"].app-theme-shorts:not([data-screen="listen"]) {
   color-scheme: dark;
-  --bg: #4F3F12; --card: #5A4814;
-  --ink: #FBF7E8; --ink-2: #F5F0DC; --muted: #EFE7C8; --faint: #DCD0A2;
-  --line: rgba(255, 255, 255, .13); --line-2: rgba(214, 190, 124, .55);
-  --navy: #FBF7E8; --navy-2: #F5F0DC; --navy-3: #EFE7C8; --navy-soft: rgba(255, 255, 255, .10);
+  --bg: #221D08; --card: #4A4011;
+  --ink: #F5F4F1; --ink-2: #EAE8DD; --muted: #D2CCB3; --faint: #C8C3A6;
+  --line: rgba(255, 255, 255, .13); --line-2: rgba(164, 150, 77, .55);
+  --navy: #F5F4F1; --navy-2: #EAE8DD; --navy-3: #D2CCB3; --navy-soft: rgba(255, 255, 255, .10);
   --gold: #F6C945; --gold-2: #FADA7A; --gold-soft: rgba(246, 201, 69, .16); --gold-ink: #FFE08A;
   --emerald-soft: rgba(74, 222, 160, .15); --coral-soft: rgba(239, 68, 68, .20);
-  --shadow: 0 12px 34px rgba(79, 63, 18, .50); --shadow-sm: 0 4px 14px rgba(79, 63, 18, .34); --shadow-cta: 0 12px 26px rgba(79, 63, 18, .44);
-  --app-card-2: #4E3E12; --app-card-border: rgba(214, 190, 124, .42); --app-card-hi: rgba(255, 255, 255, .08);
-  --app-surface-2: #93792D; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
+  --shadow: 0 12px 34px rgba(34, 29, 8, .50); --shadow-sm: 0 4px 14px rgba(34, 29, 8, .34); --shadow-cta: 0 12px 26px rgba(34, 29, 8, .44);
+  --app-card-2: #40380E; --app-card-border: rgba(164, 150, 77, .42); --app-card-hi: rgba(255, 255, 255, .08);
+  --app-surface-2: #685B1D; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
   --app-gold: #F6C945; --app-gold-2: #FADA7A; --app-gold-ink: #1E1A08;
   --app-em: #34D399; --app-em-ink: #7EE8CF; --app-coral-ink: #FFB4B4;
   color: var(--ink);
 }
 body[data-exam="fire2"].app-theme-shorts:not([data-screen="study"]):not([data-screen="listen"]) {
-  background-color: #4F3F12;
+  background-color: #221D08;
   background-image:
     radial-gradient(900px 420px at 50% -140px, rgba(246, 201, 69, .16), rgba(246, 201, 69, 0) 70%),
-    radial-gradient(700px 380px at 100% 0%, rgba(235, 200, 120, 0.14), rgba(235, 200, 120, 0) 70%),
-    linear-gradient(180deg, #7A6220 0%, #4F3F12 100%);
+    radial-gradient(700px 380px at 100% 0%, rgba(199, 180, 81, 0.13), rgba(199, 180, 81, 0) 70%),
+    linear-gradient(180deg, #574B12 0%, #221D08 100%);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -3861,32 +3861,32 @@ body[data-exam="fire2"].app-theme-shorts .hero,
 body[data-exam="fire2"].app-theme-shorts .wc-hero {
   background:
     radial-gradient(360px 220px at 100% -20%, rgba(246, 201, 69, .34), rgba(246, 201, 69, 0) 70%),
-    radial-gradient(320px 240px at -10% 120%, rgba(235, 200, 120, 0.14), rgba(235, 200, 120, 0) 70%),
-    linear-gradient(140deg, #6E591C 0%, #7A6220 55%, #846A24 100%);
+    radial-gradient(320px 240px at -10% 120%, rgba(199, 180, 81, 0.13), rgba(199, 180, 81, 0) 70%),
+    linear-gradient(140deg, #4D4313 0%, #5C5015 55%, #6E6018 100%);
   border: 1px solid rgba(255, 255, 255, .17);
-  box-shadow: 0 22px 50px rgba(79, 63, 18, .42);
+  box-shadow: 0 22px 50px rgba(34, 29, 8, .42);
 }
-body[data-exam="fire2"].app-theme-shorts .tabbar { background: linear-gradient(180deg, #6B571C 0%, #4F3F12 100%); border-color: rgba(255, 255, 255, .22); }
-body[data-exam="fire2"].app-theme-shorts .tab { color: #F5F0DC; }
-body[data-exam="fire2"].app-theme-shorts .tab.on { color: #4F3F12; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
-body[data-exam="fire2"].app-theme-shorts .tab .tabdot { box-shadow: 0 0 0 2px #4F3F12; }
+body[data-exam="fire2"].app-theme-shorts .tabbar { background: linear-gradient(180deg, #3D360F 0%, #221D08 100%); border-color: rgba(255, 255, 255, .22); }
+body[data-exam="fire2"].app-theme-shorts .tab { color: #EAE8DD; }
+body[data-exam="fire2"].app-theme-shorts .tab.on { color: #221D08; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
+body[data-exam="fire2"].app-theme-shorts .tab .tabdot { box-shadow: 0 0 0 2px #221D08; }
 
 /* 학습 화면 — ① 딥 버터 머스타드 */
 body[data-exam="fire2"] .study-screen.theme-shorts {
-  --sk-bg1: #7A6220; --sk-bg2: #4F3F12;
+  --sk-bg1: #574B12; --sk-bg2: #221D08;
   --sk-gold: #F6C945;
-  --sk-text: #FBF7E8; --sk-sub: #F5F0DC; --sk-muted: #EFE7C8;
-  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(235, 200, 120, 0.14);
+  --sk-text: #F5F4F1; --sk-sub: #EAE8DD; --sk-muted: #D2CCB3;
+  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(199, 180, 81, 0.13);
   --sk-card: rgba(255, 255, 255, .07); --sk-card-line: rgba(246, 201, 69, .48);
-  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(79, 63, 18, .42);
+  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(34, 29, 8, .42);
   --sk-surface: rgba(255, 255, 255, .09); --sk-surface-strong: rgba(255, 255, 255, .18);
   --sk-card-border: rgba(255, 255, 255, .17); --sk-ecard-line: rgba(246, 201, 69, .54);
-  --sk-sheet-bg: #5A4814; --sk-sheet-border: rgba(246, 201, 69, .52);
-  --sk-fade0: rgba(79, 63, 18, .00); --sk-fade1: rgba(79, 63, 18, .94);
+  --sk-sheet-bg: #4A4011; --sk-sheet-border: rgba(246, 201, 69, .52);
+  --sk-fade0: rgba(34, 29, 8, .00); --sk-fade1: rgba(34, 29, 8, .94);
 }
 body[data-exam="fire2"][data-screen="study"][data-study-theme="shorts"] {
-  background-color: #4F3F12;
-  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(235, 200, 120, 0.14), transparent 44%), linear-gradient(180deg, #7A6220 0%, #4F3F12 100%);
+  background-color: #221D08;
+  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(199, 180, 81, 0.13), transparent 44%), linear-gradient(180deg, #574B12 0%, #221D08 100%);
   background-attachment: fixed;
 }
 body[data-exam="fire2"] .study-screen.theme-shorts .ex-kw.kw-num,
@@ -3896,25 +3896,25 @@ body[data-exam="fire2"] .study-screen.theme-shorts .ex-kw.kw-neg { color: #FFB9C
 /* ── ② 딥 플럼 — 딥 플럼(자주·보라) ── */
 body[data-exam="fire2"].app-theme-royal:not([data-screen="listen"]) {
   color-scheme: dark;
-  --bg: #1A0E22; --card: #432550;
-  --ink: #FAF4FC; --ink-2: #EFE0F5; --muted: #D6C0E0; --faint: #C4AAD0;
-  --line: rgba(255, 255, 255, .13); --line-2: rgba(176, 139, 196, .55);
-  --navy: #FAF4FC; --navy-2: #EFE0F5; --navy-3: #D6C0E0; --navy-soft: rgba(255, 255, 255, .10);
+  --bg: #1A1742; --card: #37318D;
+  --ink: #F5F5F7; --ink-2: #E7E7EE; --muted: #CBC9DB; --faint: #C2C0D4;
+  --line: rgba(255, 255, 255, .13); --line-2: rgba(147, 144, 192, .55);
+  --navy: #F5F5F7; --navy-2: #E7E7EE; --navy-3: #CBC9DB; --navy-soft: rgba(255, 255, 255, .10);
   --gold: #F6C945; --gold-2: #FADA7A; --gold-soft: rgba(246, 201, 69, .16); --gold-ink: #FFE08A;
   --emerald-soft: rgba(74, 222, 160, .15); --coral-soft: rgba(239, 68, 68, .20);
-  --shadow: 0 12px 34px rgba(26, 14, 34, .50); --shadow-sm: 0 4px 14px rgba(26, 14, 34, .34); --shadow-cta: 0 12px 26px rgba(26, 14, 34, .44);
-  --app-card-2: #3A1F46; --app-card-border: rgba(176, 139, 196, .42); --app-card-hi: rgba(255, 255, 255, .08);
-  --app-surface-2: #684078; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
+  --shadow: 0 12px 34px rgba(26, 23, 66, .50); --shadow-sm: 0 4px 14px rgba(26, 23, 66, .34); --shadow-cta: 0 12px 26px rgba(26, 23, 66, .44);
+  --app-card-2: #2F2B7A; --app-card-border: rgba(147, 144, 192, .42); --app-card-hi: rgba(255, 255, 255, .08);
+  --app-surface-2: #504AB7; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
   --app-gold: #F6C945; --app-gold-2: #FADA7A; --app-gold-ink: #1E1A08;
   --app-em: #34D399; --app-em-ink: #7EE8CF; --app-coral-ink: #FFB4B4;
   color: var(--ink);
 }
 body[data-exam="fire2"].app-theme-royal:not([data-screen="study"]):not([data-screen="listen"]) {
-  background-color: #1A0E22;
+  background-color: #1A1742;
   background-image:
     radial-gradient(900px 420px at 50% -140px, rgba(246, 201, 69, .16), rgba(246, 201, 69, 0) 70%),
-    radial-gradient(700px 380px at 100% 0%, rgba(210, 160, 235, 0.14), rgba(210, 160, 235, 0) 70%),
-    linear-gradient(180deg, #4E2C5C 0%, #1A0E22 100%);
+    radial-gradient(700px 380px at 100% 0%, rgba(177, 175, 220, 0.13), rgba(177, 175, 220, 0) 70%),
+    linear-gradient(180deg, #3F39A9 0%, #1A1742 100%);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -3922,32 +3922,32 @@ body[data-exam="fire2"].app-theme-royal .hero,
 body[data-exam="fire2"].app-theme-royal .wc-hero {
   background:
     radial-gradient(360px 220px at 100% -20%, rgba(246, 201, 69, .34), rgba(246, 201, 69, 0) 70%),
-    radial-gradient(320px 240px at -10% 120%, rgba(210, 160, 235, 0.14), rgba(210, 160, 235, 0) 70%),
-    linear-gradient(140deg, #42254F 0%, #533063 55%, #6E4580 100%);
+    radial-gradient(320px 240px at -10% 120%, rgba(177, 175, 220, 0.13), rgba(177, 175, 220, 0) 70%),
+    linear-gradient(140deg, #3A348D 0%, #443EAD 55%, #544DC2 100%);
   border: 1px solid rgba(255, 255, 255, .17);
-  box-shadow: 0 22px 50px rgba(26, 14, 34, .42);
+  box-shadow: 0 22px 50px rgba(26, 23, 66, .42);
 }
-body[data-exam="fire2"].app-theme-royal .tabbar { background: linear-gradient(180deg, #462855 0%, #1A0E22 100%); border-color: rgba(255, 255, 255, .22); }
-body[data-exam="fire2"].app-theme-royal .tab { color: #EFE0F5; }
-body[data-exam="fire2"].app-theme-royal .tab.on { color: #1A0E22; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
-body[data-exam="fire2"].app-theme-royal .tab .tabdot { box-shadow: 0 0 0 2px #1A0E22; }
+body[data-exam="fire2"].app-theme-royal .tabbar { background: linear-gradient(180deg, #302B74 0%, #1A1742 100%); border-color: rgba(255, 255, 255, .22); }
+body[data-exam="fire2"].app-theme-royal .tab { color: #E7E7EE; }
+body[data-exam="fire2"].app-theme-royal .tab.on { color: #1A1742; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
+body[data-exam="fire2"].app-theme-royal .tab .tabdot { box-shadow: 0 0 0 2px #1A1742; }
 
 /* 학습 화면 — ② 딥 플럼 */
 body[data-exam="fire2"] .study-screen.theme-royal {
-  --sk-bg1: #4E2C5C; --sk-bg2: #1A0E22;
+  --sk-bg1: #3F39A9; --sk-bg2: #1A1742;
   --sk-gold: #F6C945;
-  --sk-text: #FAF4FC; --sk-sub: #EFE0F5; --sk-muted: #D6C0E0;
-  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(210, 160, 235, 0.14);
+  --sk-text: #F5F5F7; --sk-sub: #E7E7EE; --sk-muted: #CBC9DB;
+  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(177, 175, 220, 0.13);
   --sk-card: rgba(255, 255, 255, .07); --sk-card-line: rgba(246, 201, 69, .48);
-  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(26, 14, 34, .42);
+  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(26, 23, 66, .42);
   --sk-surface: rgba(255, 255, 255, .09); --sk-surface-strong: rgba(255, 255, 255, .18);
   --sk-card-border: rgba(255, 255, 255, .17); --sk-ecard-line: rgba(246, 201, 69, .54);
-  --sk-sheet-bg: #432550; --sk-sheet-border: rgba(246, 201, 69, .52);
-  --sk-fade0: rgba(26, 14, 34, .00); --sk-fade1: rgba(26, 14, 34, .94);
+  --sk-sheet-bg: #37318D; --sk-sheet-border: rgba(246, 201, 69, .52);
+  --sk-fade0: rgba(26, 23, 66, .00); --sk-fade1: rgba(26, 23, 66, .94);
 }
 body[data-exam="fire2"][data-screen="study"][data-study-theme="royal"] {
-  background-color: #1A0E22;
-  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(210, 160, 235, 0.14), transparent 44%), linear-gradient(180deg, #4E2C5C 0%, #1A0E22 100%);
+  background-color: #1A1742;
+  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(177, 175, 220, 0.13), transparent 44%), linear-gradient(180deg, #3F39A9 0%, #1A1742 100%);
   background-attachment: fixed;
 }
 body[data-exam="fire2"] .study-screen.theme-royal .ex-kw.kw-num,
@@ -3958,7 +3958,7 @@ body[data-exam="fire2"] .study-screen.theme-royal .ex-kw.kw-neg { color: #FFB9C4
 /* 11호 — 패밀리룩 공통 포인트: CTA·다음 문제 버튼 골드 #F6C945 (진한 원색·검정 버튼 0%) */
 body[data-exam="fire2"] .cta { background: linear-gradient(135deg, #FADA7A 0%, #F6C945 72%); color: #1E1A08; }
 body[data-exam="fire2"] .cta-sub { color: rgba(30, 26, 8, .72); }
-body[data-exam="fire2"] .cta-play { background: #5A4814; color: #F6C945; }
+body[data-exam="fire2"] .cta-play { background: #4A4011; color: #F6C945; }
 body[data-exam="fire2"].app-theme-royal .cta { background: linear-gradient(135deg, #FADA7A 0%, #F6C945 72%); }
 body[data-exam="fire2"] .study-screen.theme-dark .actbar .nextbtn { background: linear-gradient(180deg, #FADA7A, #F6C945); color: #1E1A08; box-shadow: 0 4px 12px rgba(246, 201, 69, .35); }
 body[data-exam="fire2"] .study-screen.theme-dark .actbar .hintbox { background: rgba(246, 201, 69, .16); color: #FFE9A8; }

@@ -187,6 +187,12 @@
       { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
+    // 2026-12-29 테마 팔레트 개편 — ① 앤티크 올리브(기본) · ② 딥 코발트 그레이(이종 딥 톤) · ③ 밝은 블루 그대로
+    if (S.meta && S.meta.examId === 'jscriv_s3_reg_nonlit') return [
+      { id: 'shorts', label: '앤티크 올리브', name: '앤티크 올리브' },
+      { id: 'royal', label: '딥 코발트 그레이', name: '딥 코발트 그레이' },
+      { id: 'light', label: '밝은 블루', name: '밝은 블루' },
+    ];
     return [
       { id: 'shorts', label: '로열 블루', name: '로열 블루' },
       { id: 'royal', label: '세이지 그린', name: '세이지 그린' },

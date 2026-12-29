@@ -187,6 +187,12 @@
       { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
+    // 2026-12-29 테마 팔레트 개편 — ① 딥 로열 퍼플(기본) · ② 딥 파인(이종 딥 톤) · ③ 밝은 블루 그대로
+    if (S.meta && S.meta.examId === 'nomusa1_intro') return [
+      { id: 'shorts', label: '딥 로열 퍼플', name: '딥 로열 퍼플' },
+      { id: 'royal', label: '딥 파인', name: '딥 파인' },
+      { id: 'light', label: '밝은 블루', name: '밝은 블루' },
+    ];
     return [
       { id: 'shorts', label: '로열 블루', name: '로열 블루' },
       { id: 'royal', label: '세이지 그린', name: '세이지 그린' },

@@ -189,8 +189,8 @@
     ];
     // claims_adjuster_1 — 딥 애드미럴 인디고(기본) · 딥 시더 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'claims_adjuster_1') return [
-      { id: 'shorts', label: '딥 애드미럴 인디고', name: '딥 애드미럴 인디고' },
-      { id: 'royal', label: '딥 시더 그린', name: '딥 시더 그린' },
+      { id: 'shorts', label: '코발트 블루', name: '코발트 블루' },
+      { id: 'royal', label: '딥 올리브 앰버', name: '딥 올리브 앰버' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

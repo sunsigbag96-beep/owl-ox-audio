@@ -3825,3 +3825,140 @@ body.app-theme-dark .achdiag-bar { background: var(--app-track, rgba(255, 255, 2
 .concept-focus-bar .cfb-ico { flex: 0 0 auto; font-size: 14px; line-height: 1.3; }
 .concept-focus-bar .cfb-txt { flex: 1 1 auto; min-width: 0; }
 .study-screen.theme-dark .concept-focus-bar { border-color: rgba(246, 196, 83, .55); background: rgba(246, 196, 83, .16); color: #FFE08A; }
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   2026-12-29 🎨 32호 경찰공무원 형사법 — 테마 3종 팔레트 개편 (1·2번 대비 · 3번 기존 흑백 그대로)
+   · ① 딥 네이비 (딥 사파이어 계열) · ② 딥 앤티크 올리브 (딥 올리브 계열)
+   · 색상각 차 146.4° · WCAG 최소 대비 4.93:1 · 골드 #F6C945 패밀리룩
+   · app-theme-shorts(①) = theme-shorts · app-theme-royal(②) = theme-royal · app-theme-light(③) = 기존 그대로(무변경)
+   ════════════════════════════════════════════════════════════════════════════ */
+/* ── ① 딥 네이비 — 딥 사파이어 계열 ── */
+body[data-exam="police_crim_law"].app-theme-shorts:not([data-screen="listen"]) {
+  color-scheme: dark;
+  --bg: #0F1C3C; --card: #1F3B7F;
+  --ink: #F4F4F7; --ink-2: #E5E8EE; --muted: #C5CCDB; --faint: #BBC2D4;
+  --line: rgba(255, 255, 255, .13); --line-2: rgba(130, 148, 194, .55);
+  --navy: #F4F4F7; --navy-2: #E5E8EE; --navy-3: #C5CCDB; --navy-soft: rgba(255, 255, 255, .10);
+  --gold: #F6C945; --gold-2: #FADA7A; --gold-soft: rgba(246, 201, 69, .16); --gold-ink: #FFE08A;
+  --emerald-soft: rgba(74, 222, 160, .15); --coral-soft: rgba(239, 68, 68, .20);
+  --shadow: 0 12px 34px rgba(15, 28, 60, .50); --shadow-sm: 0 4px 14px rgba(15, 28, 60, .34); --shadow-cta: 0 12px 26px rgba(15, 28, 60, .44);
+  --app-card-2: #1B336F; --app-card-border: rgba(130, 148, 194, .42); --app-card-hi: rgba(255, 255, 255, .08);
+  --app-surface-2: #3255A9; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
+  --app-gold: #F6C945; --app-gold-2: #FADA7A; --app-gold-ink: #1E1A08;
+  --app-em: #34D399; --app-em-ink: #7EE8CF; --app-coral-ink: #FFB4B4;
+  color: var(--ink);
+}
+body[data-exam="police_crim_law"].app-theme-shorts:not([data-screen="study"]):not([data-screen="listen"]) {
+  background-color: #0F1C3C;
+  background-image:
+    radial-gradient(900px 420px at 50% -140px, rgba(246, 201, 69, .16), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(700px 380px at 100% 0%, rgba(160, 179, 223, 0.13), rgba(160, 179, 223, 0) 70%),
+    linear-gradient(180deg, #224498 0%, #0F1C3C 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body[data-exam="police_crim_law"].app-theme-shorts .hero,
+body[data-exam="police_crim_law"].app-theme-shorts .wc-hero {
+  background:
+    radial-gradient(360px 220px at 100% -20%, rgba(246, 201, 69, .34), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(320px 240px at -10% 120%, rgba(160, 179, 223, 0.13), rgba(160, 179, 223, 0) 70%),
+    linear-gradient(140deg, #223D81 0%, #27499D 55%, #2D57BF 100%);
+  border: 1px solid rgba(255, 255, 255, .17);
+  box-shadow: 0 22px 50px rgba(15, 28, 60, .42);
+}
+body[data-exam="police_crim_law"].app-theme-shorts .tabbar { background: linear-gradient(180deg, #1C336A 0%, #0F1C3C 100%); border-color: rgba(255, 255, 255, .22); }
+body[data-exam="police_crim_law"].app-theme-shorts .tab { color: #E5E8EE; }
+body[data-exam="police_crim_law"].app-theme-shorts .tab.on { color: #0F1C3C; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
+body[data-exam="police_crim_law"].app-theme-shorts .tab .tabdot { box-shadow: 0 0 0 2px #0F1C3C; }
+
+/* 학습 화면 — ① 딥 네이비 */
+body[data-exam="police_crim_law"] .study-screen.theme-shorts {
+  --sk-bg1: #224498; --sk-bg2: #0F1C3C;
+  --sk-gold: #F6C945;
+  --sk-text: #F4F4F7; --sk-sub: #E5E8EE; --sk-muted: #C5CCDB;
+  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(160, 179, 223, 0.13);
+  --sk-card: rgba(255, 255, 255, .07); --sk-card-line: rgba(246, 201, 69, .48);
+  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(15, 28, 60, .42);
+  --sk-surface: rgba(255, 255, 255, .09); --sk-surface-strong: rgba(255, 255, 255, .18);
+  --sk-card-border: rgba(255, 255, 255, .17); --sk-ecard-line: rgba(246, 201, 69, .54);
+  --sk-sheet-bg: #1F3B7F; --sk-sheet-border: rgba(246, 201, 69, .52);
+  --sk-fade0: rgba(15, 28, 60, .00); --sk-fade1: rgba(15, 28, 60, .94);
+}
+body[data-exam="police_crim_law"][data-screen="study"][data-study-theme="shorts"] {
+  background-color: #0F1C3C;
+  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(160, 179, 223, 0.13), transparent 44%), linear-gradient(180deg, #224498 0%, #0F1C3C 100%);
+  background-attachment: fixed;
+}
+body[data-exam="police_crim_law"] .study-screen.theme-shorts .ex-kw.kw-num,
+body[data-exam="police_crim_law"] .study-screen.theme-shorts mark.num-hi { color: #FFE066; background: rgba(22, 16, 0, .48); }
+body[data-exam="police_crim_law"] .study-screen.theme-shorts .ex-kw.kw-pos { color: #8CF3D8; background: rgba(4, 44, 38, .60); }
+body[data-exam="police_crim_law"] .study-screen.theme-shorts .ex-kw.kw-neg { color: #FFB9C4; background: rgba(62, 10, 26, .54); }
+/* ── ② 딥 앤티크 올리브 — 딥 올리브 계열 ── */
+body[data-exam="police_crim_law"].app-theme-royal:not([data-screen="listen"]) {
+  color-scheme: dark;
+  --bg: #1B200D; --card: #39441B;
+  --ink: #F4F5F3; --ink-2: #E6E8E1; --muted: #C9CDBA; --faint: #BFC4AE;
+  --line: rgba(255, 255, 255, .13); --line-2: rgba(140, 155, 95, .55);
+  --navy: #F4F5F3; --navy-2: #E6E8E1; --navy-3: #C9CDBA; --navy-soft: rgba(255, 255, 255, .10);
+  --gold: #F6C945; --gold-2: #FADA7A; --gold-soft: rgba(246, 201, 69, .16); --gold-ink: #FFE08A;
+  --emerald-soft: rgba(74, 222, 160, .15); --coral-soft: rgba(239, 68, 68, .20);
+  --shadow: 0 12px 34px rgba(27, 32, 13, .50); --shadow-sm: 0 4px 14px rgba(27, 32, 13, .34); --shadow-cta: 0 12px 26px rgba(27, 32, 13, .44);
+  --app-card-2: #323A18; --app-card-border: rgba(140, 155, 95, .42); --app-card-hi: rgba(255, 255, 255, .08);
+  --app-surface-2: #525F2B; --app-surface-3: rgba(255, 255, 255, .08); --app-track: rgba(255, 255, 255, .14);
+  --app-gold: #F6C945; --app-gold-2: #FADA7A; --app-gold-ink: #1E1A08;
+  --app-em: #34D399; --app-em-ink: #7EE8CF; --app-coral-ink: #FFB4B4;
+  color: var(--ink);
+}
+body[data-exam="police_crim_law"].app-theme-royal:not([data-screen="study"]):not([data-screen="listen"]) {
+  background-color: #1B200D;
+  background-image:
+    radial-gradient(900px 420px at 50% -140px, rgba(246, 201, 69, .16), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(700px 380px at 100% 0%, rgba(169, 186, 115, 0.13), rgba(169, 186, 115, 0) 70%),
+    linear-gradient(180deg, #434F1F 0%, #1B200D 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body[data-exam="police_crim_law"].app-theme-royal .hero,
+body[data-exam="police_crim_law"].app-theme-royal .wc-hero {
+  background:
+    radial-gradient(360px 220px at 100% -20%, rgba(246, 201, 69, .34), rgba(246, 201, 69, 0) 70%),
+    radial-gradient(320px 240px at -10% 120%, rgba(169, 186, 115, 0.13), rgba(169, 186, 115, 0) 70%),
+    linear-gradient(140deg, #3B451D 0%, #485423 55%, #556528 100%);
+  border: 1px solid rgba(255, 255, 255, .17);
+  box-shadow: 0 22px 50px rgba(27, 32, 13, .42);
+}
+body[data-exam="police_crim_law"].app-theme-royal .tabbar { background: linear-gradient(180deg, #303818 0%, #1B200D 100%); border-color: rgba(255, 255, 255, .22); }
+body[data-exam="police_crim_law"].app-theme-royal .tab { color: #E6E8E1; }
+body[data-exam="police_crim_law"].app-theme-royal .tab.on { color: #1B200D; background: linear-gradient(180deg, #FADA7A 0%, #F6C945 100%); }
+body[data-exam="police_crim_law"].app-theme-royal .tab .tabdot { box-shadow: 0 0 0 2px #1B200D; }
+
+/* 학습 화면 — ② 딥 앤티크 올리브 */
+body[data-exam="police_crim_law"] .study-screen.theme-royal {
+  --sk-bg1: #434F1F; --sk-bg2: #1B200D;
+  --sk-gold: #F6C945;
+  --sk-text: #F4F5F3; --sk-sub: #E6E8E1; --sk-muted: #C9CDBA;
+  --sk-glow-a: rgba(246, 201, 69, .16); --sk-glow-b: rgba(169, 186, 115, 0.13);
+  --sk-card: rgba(255, 255, 255, .07); --sk-card-line: rgba(246, 201, 69, .48);
+  --sk-hero-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 28px rgba(27, 32, 13, .42);
+  --sk-surface: rgba(255, 255, 255, .09); --sk-surface-strong: rgba(255, 255, 255, .18);
+  --sk-card-border: rgba(255, 255, 255, .17); --sk-ecard-line: rgba(246, 201, 69, .54);
+  --sk-sheet-bg: #39441B; --sk-sheet-border: rgba(246, 201, 69, .52);
+  --sk-fade0: rgba(27, 32, 13, .00); --sk-fade1: rgba(27, 32, 13, .94);
+}
+body[data-exam="police_crim_law"][data-screen="study"][data-study-theme="royal"] {
+  background-color: #1B200D;
+  background-image: radial-gradient(circle at 80% 12%, rgba(246, 201, 69, .16), transparent 40%), radial-gradient(circle at 18% 82%, rgba(169, 186, 115, 0.13), transparent 44%), linear-gradient(180deg, #434F1F 0%, #1B200D 100%);
+  background-attachment: fixed;
+}
+body[data-exam="police_crim_law"] .study-screen.theme-royal .ex-kw.kw-num,
+body[data-exam="police_crim_law"] .study-screen.theme-royal mark.num-hi { color: #FFE066; background: rgba(22, 16, 0, .48); }
+body[data-exam="police_crim_law"] .study-screen.theme-royal .ex-kw.kw-pos { color: #8CF3D8; background: rgba(4, 44, 38, .60); }
+body[data-exam="police_crim_law"] .study-screen.theme-royal .ex-kw.kw-neg { color: #FFB9C4; background: rgba(62, 10, 26, .54); }
+
+/* 패밀리룩 CTA — 골드 유지 · cta-play 원은 ① 카드색 */
+body[data-exam="police_crim_law"] .cta { background: linear-gradient(135deg, #FADA7A 0%, #F6C945 72%); color: #1E1A08; }
+body[data-exam="police_crim_law"] .cta-sub { color: rgba(30, 26, 8, .72); }
+body[data-exam="police_crim_law"] .cta-play { background: #1F3B7F; color: #F6C945; }
+body[data-exam="police_crim_law"].app-theme-royal .cta { background: linear-gradient(135deg, #FADA7A 0%, #F6C945 72%); }
+

@@ -189,8 +189,8 @@
     ];
     // water_env_eng — 딥 에메랄드 그린(기본) · 딥 로열 바이올렛(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'water_env_eng') return [
-      { id: 'shorts', label: '딥 에메랄드 그린', name: '딥 에메랄드 그린' },
-      { id: 'royal', label: '딥 로열 바이올렛', name: '딥 로열 바이올렛' },
+      { id: 'shorts', label: '딥 스프루스 그린', name: '딥 스프루스 그린' },
+      { id: 'royal', label: '딥 퍼플 그레이', name: '딥 퍼플 그레이' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

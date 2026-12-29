@@ -2,9 +2,9 @@
  "examId": "judicial_scrivener",
  "order": 26,
  "name": "법무사 1차 핵심",
- "builtAt": "2026-12-29T07:58:23+09:00",
- "buildHash": "c754aaa3",
- "cacheName": "owl-frame-judicial_scrivener-c754aaa3",
+ "builtAt": "2026-12-29T09:44:50+09:00",
+ "buildHash": "24289e2e",
+ "cacheName": "owl-frame-judicial_scrivener-24289e2e",
  "total": 5340,
  "counts": {
   "ox": 5340,
@@ -125,7 +125,7 @@
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 23,
- "distBytes": 16558510,
- "distMB": 15.79
+ "files": 24,
+ "distBytes": 16572218,
+ "distMB": 15.8
 }

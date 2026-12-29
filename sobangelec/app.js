@@ -187,8 +187,8 @@
       { id: 'light', label: '밝은 라벤더', name: '밝은 라벤더' },
     ];
     if (S.meta && S.meta.examId === 'sobangelec') return [
-      { id: 'shorts', label: '딥 테라코타', name: '딥 테라코타' },
-      { id: 'royal', label: '로열 네이비', name: '로열 네이비' },
+      { id: 'shorts', label: '딥 브론즈', name: '딥 브론즈' },
+      { id: 'royal', label: '청록 네이비', name: '청록 네이비' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

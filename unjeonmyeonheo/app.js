@@ -189,8 +189,8 @@
     ];
     // 10호 운전면허 — 딥 더스티 로즈(기본) · 딥 유칼립투스(② 이종 딥 톤 — 청록 그린) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'unjeonmyeonheo') return [
-      { id: 'shorts', label: '딥 더스티 로즈', name: '딥 더스티 로즈' },
-      { id: 'royal', label: '딥 유칼립투스', name: '딥 유칼립투스' },
+      { id: 'shorts', label: '딥 앰버', name: '딥 앰버' },
+      { id: 'royal', label: '딥 슬레이트 블루', name: '딥 슬레이트 블루' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

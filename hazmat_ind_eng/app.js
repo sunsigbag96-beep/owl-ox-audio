@@ -189,8 +189,8 @@
     ];
     // hazmat_ind_eng — 딥 오커 앰버(기본) · 딥 스프루스 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'hazmat_ind_eng') return [
-      { id: 'shorts', label: '딥 오커 앰버', name: '딥 오커 앰버' },
-      { id: 'royal', label: '딥 스프루스 그린', name: '딥 스프루스 그린' },
+      { id: 'shorts', label: '딥 앰버 브라운', name: '딥 앰버 브라운' },
+      { id: 'royal', label: '딥 로얄 플럼', name: '딥 로얄 플럼' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

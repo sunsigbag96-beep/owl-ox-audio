@@ -2,9 +2,9 @@
  "examId": "gong_9_admin_sci",
  "order": 30,
  "name": "9급 행정학개론",
- "builtAt": "2026-12-29T07:58:23+09:00",
- "buildHash": "f51a3d74",
- "cacheName": "owl-frame-gong_9_admin_sci-f51a3d74",
+ "builtAt": "2026-12-29T09:44:51+09:00",
+ "buildHash": "f900c059",
+ "cacheName": "owl-frame-gong_9_admin_sci-f900c059",
  "total": 640,
  "counts": {
   "ox": 640,
@@ -103,7 +103,7 @@
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 21,
- "distBytes": 3308832,
- "distMB": 3.16
+ "files": 22,
+ "distBytes": 3321911,
+ "distMB": 3.17
 }

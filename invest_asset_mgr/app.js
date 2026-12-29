@@ -189,8 +189,8 @@
     ];
     // invest_asset_mgr — 딥 청자 그린(기본) · 딥 코냑 앰버(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'invest_asset_mgr') return [
-      { id: 'shorts', label: '딥 청자 그린', name: '딥 청자 그린' },
-      { id: 'royal', label: '딥 코냑 앰버', name: '딥 코냑 앰버' },
+      { id: 'shorts', label: '딥 틸 블루', name: '딥 틸 블루' },
+      { id: 'royal', label: '딥 캐러멜 앰버', name: '딥 캐러멜 앰버' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

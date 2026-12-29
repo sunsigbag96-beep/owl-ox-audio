@@ -189,8 +189,8 @@
     ];
     // comhwal1 — 딥 오키드(기본) · 딥 아보카도 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'comhwal1') return [
-      { id: 'shorts', label: '딥 오키드', name: '딥 오키드' },
-      { id: 'royal', label: '딥 아보카도 그린', name: '딥 아보카도 그린' },
+      { id: 'shorts', label: '딥 플럼 바이올렛', name: '딥 플럼 바이올렛' },
+      { id: 'royal', label: '오션 틸', name: '오션 틸' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -189,8 +189,8 @@
     ];
     // erp_info_acct_1 — 딥 로열 인디고(기본) · 딥 시트러스 올리브(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'erp_info_acct_1') return [
-      { id: 'shorts', label: '딥 로열 인디고', name: '딥 로열 인디고' },
-      { id: 'royal', label: '딥 시트러스 올리브', name: '딥 시트러스 올리브' },
+      { id: 'shorts', label: '어드미럴 인디고', name: '어드미럴 인디고' },
+      { id: 'royal', label: '딥 오커 머스타드', name: '딥 오커 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

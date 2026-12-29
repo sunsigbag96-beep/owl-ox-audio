@@ -189,8 +189,8 @@
     ];
     // comhwal2 — 딥 사이언 네이비(기본) · 딥 세이지 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'comhwal2') return [
-      { id: 'shorts', label: '딥 사이언 네이비', name: '딥 사이언 네이비' },
-      { id: 'royal', label: '딥 세이지 그린', name: '딥 세이지 그린' },
+      { id: 'shorts', label: '딥 슬레이트', name: '딥 슬레이트' },
+      { id: 'royal', label: '딥 토피 앰버', name: '딥 토피 앰버' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

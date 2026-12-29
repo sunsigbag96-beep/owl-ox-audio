@@ -189,8 +189,8 @@
     ];
     // arch_eng — 딥 앤티크 브론즈(기본) · 딥 페트롤 틸(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'arch_eng') return [
-      { id: 'shorts', label: '딥 앤티크 브론즈', name: '딥 앤티크 브론즈' },
-      { id: 'royal', label: '딥 페트롤 틸', name: '딥 페트롤 틸' },
+      { id: 'shorts', label: '딥 머스타드 골드', name: '딥 머스타드 골드' },
+      { id: 'royal', label: '블루 그레이', name: '블루 그레이' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

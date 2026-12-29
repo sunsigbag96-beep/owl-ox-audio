@@ -190,7 +190,7 @@
     // info_comm_eng — 딥 파인 그린(기본) · 딥 바이올렛 플럼(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'info_comm_eng') return [
       { id: 'shorts', label: '딥 파인 그린', name: '딥 파인 그린' },
-      { id: 'royal', label: '딥 바이올렛 플럼', name: '딥 바이올렛 플럼' },
+      { id: 'royal', label: '딥 그레이프', name: '딥 그레이프' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

@@ -189,8 +189,8 @@
     ];
     // energy_mgmt_eng — 딥 슬레이트 틸(기본) · 딥 히스 바이올렛(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'energy_mgmt_eng') return [
-      { id: 'shorts', label: '딥 슬레이트 틸', name: '딥 슬레이트 틸' },
-      { id: 'royal', label: '딥 히스 바이올렛', name: '딥 히스 바이올렛' },
+      { id: 'shorts', label: '딥 페트롤', name: '딥 페트롤' },
+      { id: 'royal', label: '로열 앰버', name: '로열 앰버' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

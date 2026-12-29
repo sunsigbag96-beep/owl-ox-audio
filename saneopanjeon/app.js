@@ -191,7 +191,7 @@
     // 7호 산업안전기사 — 딥 브론즈 올리브(기본) · 로열 네이비(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'saneopanjeon') return [
       { id: 'shorts', label: '딥 브론즈 올리브', name: '딥 브론즈 올리브' },
-      { id: 'royal', label: '로열 네이비', name: '로열 네이비' },
+      { id: 'royal', label: '딥 코발트 블루', name: '딥 코발트 블루' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

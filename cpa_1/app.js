@@ -189,8 +189,8 @@
     ];
     // cpa_1 — 딥 인디고 네이비(기본) · 딥 로열 에메랄드(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'cpa_1') return [
-      { id: 'shorts', label: '딥 인디고 네이비', name: '딥 인디고 네이비' },
-      { id: 'royal', label: '딥 로열 에메랄드', name: '딥 로열 에메랄드' },
+      { id: 'shorts', label: '인디고 블루', name: '인디고 블루' },
+      { id: 'royal', label: '딥 골드 머스타드', name: '딥 골드 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

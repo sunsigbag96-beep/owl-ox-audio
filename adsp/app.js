@@ -189,8 +189,8 @@
     ];
     // adsp — 딥 바이올렛 그레이(기본) · 딥 모스 그린(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'adsp') return [
-      { id: 'shorts', label: '딥 바이올렛 그레이', name: '딥 바이올렛 그레이' },
-      { id: 'royal', label: '딥 모스 그린', name: '딥 모스 그린' },
+      { id: 'shorts', label: '딥 인디고', name: '딥 인디고' },
+      { id: 'royal', label: '딥 올리브 앤티크', name: '딥 올리브 앤티크' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

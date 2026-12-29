@@ -2,9 +2,9 @@
  "examId": "big_data_analyst",
  "order": 58,
  "name": "빅데이터분석기사",
- "builtAt": "2026-12-28T22:42:28+09:00",
- "buildHash": "93554a9b",
- "cacheName": "owl-frame-big_data_analyst-93554a9b",
+ "builtAt": "2026-12-29T09:45:54+09:00",
+ "buildHash": "6a066ccd",
+ "cacheName": "owl-frame-big_data_analyst-6a066ccd",
  "total": 30,
  "counts": {
   "ox": 30,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1801958,
+ "distBytes": 1801962,
  "distMB": 1.72
 }

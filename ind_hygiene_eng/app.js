@@ -189,8 +189,8 @@
     ];
     // ind_hygiene_eng — 딥 세이지 포레스트(기본) · 딥 사파이어 네이비(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'ind_hygiene_eng') return [
-      { id: 'shorts', label: '딥 세이지 포레스트', name: '딥 세이지 포레스트' },
-      { id: 'royal', label: '딥 사파이어 네이비', name: '딥 사파이어 네이비' },
+      { id: 'shorts', label: '딥 세이지 연두', name: '딥 세이지 연두' },
+      { id: 'royal', label: '딥 블루 사파이어', name: '딥 블루 사파이어' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

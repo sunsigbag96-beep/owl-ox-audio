@@ -187,6 +187,12 @@
       { id: 'royal', label: '딥 머스타드', name: '딥 머스타드' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
+    // 2026-12-29 테마 팔레트 개편 — ① 딥 코코아 브라운(기본) · ② 딥 플럼 스톤(이종 딥 톤) · ③ 밝은 블루 그대로
+    if (S.meta && S.meta.examId === 'security_instructor') return [
+      { id: 'shorts', label: '딥 코코아 브라운', name: '딥 코코아 브라운' },
+      { id: 'royal', label: '딥 플럼 스톤', name: '딥 플럼 스톤' },
+      { id: 'light', label: '밝은 블루', name: '밝은 블루' },
+    ];
     return [
       { id: 'shorts', label: '로열 블루', name: '로열 블루' },
       { id: 'royal', label: '세이지 그린', name: '세이지 그린' },

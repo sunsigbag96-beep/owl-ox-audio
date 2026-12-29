@@ -2,9 +2,9 @@
  "examId": "sqld",
  "order": 18,
  "name": "SQLD(SQL 개발자)",
- "builtAt": "2026-12-28T20:35:28+09:00",
- "buildHash": "3474d509",
- "cacheName": "owl-frame-sqld-3474d509",
+ "builtAt": "2026-12-29T09:45:52+09:00",
+ "buildHash": "504a9316",
+ "cacheName": "owl-frame-sqld-504a9316",
  "total": 300,
  "counts": {
   "ox": 300,
@@ -60,6 +60,6 @@
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 2400011,
+ "distBytes": 2400009,
  "distMB": 2.29
 }

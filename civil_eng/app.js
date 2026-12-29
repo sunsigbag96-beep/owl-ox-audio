@@ -189,8 +189,8 @@
     ];
     // civil_eng — 딥 펀 그린(기본) · 딥 플럼 바이올렛(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'civil_eng') return [
-      { id: 'shorts', label: '딥 펀 그린', name: '딥 펀 그린' },
-      { id: 'royal', label: '딥 플럼 바이올렛', name: '딥 플럼 바이올렛' },
+      { id: 'shorts', label: '딥 세이지 라임', name: '딥 세이지 라임' },
+      { id: 'royal', label: '딥 잉크 블루', name: '딥 잉크 블루' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [

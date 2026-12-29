@@ -189,8 +189,8 @@
     ];
     // sqld — 딥 인디고 블루(기본) · 딥 샌드 올리브(② 이종 딥 톤) · 라이트 (2026-12-27 공유 core 동기화)
     if (S.meta && S.meta.examId === 'sqld') return [
-      { id: 'shorts', label: '딥 인디고 블루', name: '딥 인디고 블루' },
-      { id: 'royal', label: '딥 샌드 올리브', name: '딥 샌드 올리브' },
+      { id: 'shorts', label: '사파이어 블루', name: '사파이어 블루' },
+      { id: 'royal', label: '딥 카키 그레이', name: '딥 카키 그레이' },
       { id: 'light', label: '라이트', name: '라이트' },
     ];
     return [
