@@ -2,16 +2,16 @@
  "examId": "fire1",
  "order": 13,
  "name": "소방안전관리자 1급",
- "builtAt": "2026-12-29T09:45:52+09:00",
- "buildHash": "c5a2f992",
- "cacheName": "owl-frame-fire1-c5a2f992",
+ "builtAt": "2026-12-29T11:07:53+09:00",
+ "buildHash": "112d2377",
+ "cacheName": "owl-frame-fire1-112d2377",
  "total": 190,
  "counts": {
   "ox": 190,
   "calc": 0,
   "short": 0
  },
- "withAudio": 130,
+ "withAudio": 190,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "제1과목 (소방안전관리 이론·법령·시설)",
    "round": "1급",
    "total": 106,
-   "withAudio": 64,
+   "withAudio": 106,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 13
@@ -29,7 +29,7 @@
    "name": "제2과목 (소방시설 점검·계획·훈련·서식)",
    "round": "1급",
    "total": 84,
-   "withAudio": 66,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 12
@@ -53,13 +53,13 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/fire1/main/s0.json": "243f051b9f657de76cf86d20685f6dd05d675e531453e4ca1155a0cbefdfe639",
-  "exams/fire1/main/s1.json": "1aac2d0b2b8620982a86abab7e0726799c17496134b2b10e0b21987a006e15ae",
-  "audio_index": "dab07a087d939b23371c017a2eae3e2cba96e8924afc7d97f75c84b1f1f7690b",
+  "exams/fire1/main/s0.json": "394d2a66ef669b8e34942b6c4369ec3d9b464138a20e0fc10a41b1771ce149a4",
+  "exams/fire1/main/s1.json": "04a2572e18fbcaccdfc745992e77227f44fa4e2397067d8d6b4218bfff6db7f6",
+  "audio_index": "0e0c2204912c4d2abad58274b9e3a0010199904ab56b0a6b2d27a70860c51045",
   "catalog": "88c9f1cb8604e32276a73bc0dd7822186c3f76e8f8888a20f44393d7e922620b"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 2154413,
- "distMB": 2.05
+ "distBytes": 2204529,
+ "distMB": 2.1
 }

@@ -2,16 +2,16 @@
  "examId": "yoyangbohosa",
  "order": 9,
  "name": "요양보호사",
- "builtAt": "2026-12-29T09:45:50+09:00",
- "buildHash": "2103fec5",
- "cacheName": "owl-frame-yoyangbohosa-2103fec5",
+ "builtAt": "2026-12-29T11:07:53+09:00",
+ "buildHash": "e068b5aa",
+ "cacheName": "owl-frame-yoyangbohosa-e068b5aa",
  "total": 1128,
  "counts": {
   "ox": 1110,
   "calc": 18,
   "short": 0
  },
- "withAudio": 1068,
+ "withAudio": 1128,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "요양보호론",
    "round": "요양보호론",
    "total": 1128,
-   "withAudio": 1068,
+   "withAudio": 1128,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 15
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/yoyangbohosa/main/s0.json": "0bbbdfb4c31e63dfefc645323c083e5b8376551ba3ac2637cb46b8c35d40a8d4",
-  "audio_index": "f0e2c3b2ccb5fd7471a83fdd2eaba7bf87b94df2c4c56d6eb14afcd4479e721a",
+  "exams/yoyangbohosa/main/s0.json": "1dca0cbc51f57b4caeddc7d50ad2fa196f6dede3261208d5bdd09a20a074c5ba",
+  "audio_index": "15df026407dbdd5b117e51f20672a8f3ed1c3fafd01b9b6d1e75ed3864747f67",
   "catalog": "c2b4ca21eed520dbb2e5e84e7b473514e4c431015a40057ea2d969dff49df6e3"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 4058612,
- "distMB": 3.87
+ "distBytes": 4082232,
+ "distMB": 3.89
 }

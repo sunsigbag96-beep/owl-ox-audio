@@ -7,7 +7,7 @@
  "shortName": "요양보호사OX",
  "appTitle": "부엉이 요양보호사 기출 OX 문제집",
  "appName": "부엉이 요양보호사 기출 OX 문제집",
- "description": "고령 수험생 눈높이의 핵심 엑기스 O/X. 요양보호론 4영역 15단원 1,128문항(2026-12-29 현행 법령 신규 OX 60 포함)을 시원한 3줄 해설과 큰 글씨·큰 버튼으로 익혀요. 필기 35문항·실기 45문항 각각 60% 합격, 상시 CBT 대비.",
+ "description": "고령 수험생 눈높이의 핵심 엑기스 O/X. 요양보호론 4영역 15단원 1,128문항(2026-12-29 현행 법령 신규 OX 60 포함)을 시원한 3줄 해설과 큰 글씨·큰 버튼으로 익혀요. 필기 35문항·실기 45문항 각각 60% 합격, 상시 CBT 대비. 2026-12-29 현행 법령 신규 60문항도 아나운서 음성으로 들을 수 있어요.",
  "brand": {
   "sub": "요양보호론 필기 35 + 실기 45 · 상시 CBT · 각 60% 합격 · 1,128문항",
   "mascotVariant": {
@@ -96,7 +96,8 @@
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
    "yoyangbohosa",
-   "caregiver_master"
+   "caregiver_master",
+   "lawox_yoyang_20261229"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -185,7 +186,7 @@
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국보건의료인국가시험원(국시원) · 보건복지부 · law.go.kr 현행 법령 원문(2026-12-29)",
   "sourceShort": "자체제작·창작변형 1,068문항 (국시원 원문 복제 없음) + 2026-12-29 law.go.kr 현행 법령 원문 신규 OX 60문항 — 요양보호사 출제기준·현행 법령·2026 개정 표준교재·2025 CPR 가이드라인 기반",
-  "sourceNotice": "이 앱의 문항은 요양보호사 국가시험 출제기준과 현행 법령(노인복지법·노인장기요양보험법 등), 2026 개정 요양보호사 표준교재, 2025 한국 심폐소생술 가이드라인을 바탕으로 자체 제작하거나 창작 변형한 학습용 OX 문제(자체제작·창작변형, 국시원 원문 복제 없음)입니다. 한국보건의료인국가시험원(국시원)의 기출문제 원문을 복제하지 않았으며, 국시원·보건복지부와 제휴·보증 관계가 없는 독자 학습 서비스이자 공식 기관의 앱이 아닙니다. 문항별 출처와 근거는 각 문항의 출처 표시에 담았습니다. 2026-12-29에 추가한 60문항은 law.go.kr에서 조회한 2026-12-29 현행 법령(노인장기요양보험법·노인장기요양보험법 시행령·시행규칙, 노인복지법·노인복지법 시행령·시행규칙의 조문과 별표) 원문의 사실을 바탕으로 처음부터 새로 작성한 OX 문항이며, 비공개 기출문제의 문장·선지를 복제하거나 변형한 것이 아닙니다. 새 60문항은 아직 아나운서 음성이 없어 화면 학습으로 제공됩니다."
+  "sourceNotice": "이 앱의 문항은 요양보호사 국가시험 출제기준과 현행 법령(노인복지법·노인장기요양보험법 등), 2026 개정 요양보호사 표준교재, 2025 한국 심폐소생술 가이드라인을 바탕으로 자체 제작하거나 창작 변형한 학습용 OX 문제(자체제작·창작변형, 국시원 원문 복제 없음)입니다. 한국보건의료인국가시험원(국시원)의 기출문제 원문을 복제하지 않았으며, 국시원·보건복지부와 제휴·보증 관계가 없는 독자 학습 서비스이자 공식 기관의 앱이 아닙니다. 문항별 출처와 근거는 각 문항의 출처 표시에 담았습니다. 2026-12-29에 추가한 60문항은 law.go.kr에서 조회한 2026-12-29 현행 법령(노인장기요양보험법·노인장기요양보험법 시행령·시행규칙, 노인복지법·노인복지법 시행령·시행규칙의 조문과 별표) 원문의 사실을 바탕으로 처음부터 새로 작성한 OX 문항이며, 비공개 기출문제의 문장·선지를 복제하거나 변형한 것이 아닙니다. 새 60문항은 여성 선희(−5Hz)·남성 현수(−2Hz) 아나운서 음성(문제·해설)으로도 들을 수 있습니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
@@ -196,7 +197,7 @@
   "calc": 18,
   "short": 0
  },
- "withAudio": 1068,
+ "withAudio": 1128,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -209,14 +210,14 @@
     "calc": 18,
     "short": 0
    },
-   "withAudio": 1068,
+   "withAudio": 1128,
    "audioCounts": {
-    "ox": 1050,
+    "ox": 1110,
     "calc": 18,
     "short": 0
    },
-   "oxWithAudio": 1050,
-   "audioComplete": false,
+   "oxWithAudio": 1110,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -248,14 +249,14 @@
       "calc": 4,
       "short": 0
      },
-     "withAudio": 133,
+     "withAudio": 160,
      "audioCounts": {
-      "ox": 129,
+      "ox": 156,
       "calc": 4,
       "short": 0
      },
      "ox": 156,
-     "oxWithAudio": 129,
+     "oxWithAudio": 156,
      "hiddenShort": 0
     },
     {
@@ -267,14 +268,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 62,
+     "withAudio": 77,
      "audioCounts": {
-      "ox": 62,
+      "ox": 77,
       "calc": 0,
       "short": 0
      },
      "ox": 77,
-     "oxWithAudio": 62,
+     "oxWithAudio": 77,
      "hiddenShort": 0
     },
     {
@@ -286,14 +287,14 @@
       "calc": 3,
       "short": 0
      },
-     "withAudio": 59,
+     "withAudio": 71,
      "audioCounts": {
-      "ox": 56,
+      "ox": 68,
       "calc": 3,
       "short": 0
      },
      "ox": 68,
-     "oxWithAudio": 56,
+     "oxWithAudio": 68,
      "hiddenShort": 0
     },
     {
@@ -381,14 +382,14 @@
       "calc": 4,
       "short": 0
      },
-     "withAudio": 44,
+     "withAudio": 47,
      "audioCounts": {
-      "ox": 40,
+      "ox": 43,
       "calc": 4,
       "short": 0
      },
      "ox": 43,
-     "oxWithAudio": 40,
+     "oxWithAudio": 43,
      "hiddenShort": 0
     },
     {
@@ -400,14 +401,14 @@
       "calc": 3,
       "short": 0
      },
-     "withAudio": 130,
+     "withAudio": 133,
      "audioCounts": {
-      "ox": 127,
+      "ox": 130,
       "calc": 3,
       "short": 0
      },
      "ox": 130,
-     "oxWithAudio": 127,
+     "oxWithAudio": 130,
      "hiddenShort": 0
     },
     {

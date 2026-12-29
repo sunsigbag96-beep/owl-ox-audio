@@ -2,16 +2,16 @@
  "examId": "fire2",
  "order": 11,
  "name": "소방안전관리자 2급",
- "builtAt": "2026-12-29T09:45:51+09:00",
- "buildHash": "1e1a7457",
- "cacheName": "owl-frame-fire2-1e1a7457",
+ "builtAt": "2026-12-29T11:07:53+09:00",
+ "buildHash": "e973af55",
+ "cacheName": "owl-frame-fire2-e973af55",
  "total": 3512,
  "counts": {
   "ox": 3196,
   "calc": 316,
   "short": 0
  },
- "withAudio": 3452,
+ "withAudio": 3512,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "제1과목",
    "round": "2급",
    "total": 3335,
-   "withAudio": 3284,
+   "withAudio": 3335,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -29,7 +29,7 @@
    "name": "제2과목",
    "round": "2급",
    "total": 177,
-   "withAudio": 168,
+   "withAudio": 177,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -53,13 +53,13 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/fire2/main/s0.json": "c56d13f9fe235218b36b9517267016b0aa7a6fd237590070877c3cb29200bb60",
-  "exams/fire2/main/s1.json": "68041c103d31b052b4aa77e317aedce0640d15dc58a4d60bfdae38c2b37934b4",
-  "audio_index": "189699429a7256908cd6d9b4f0d164d4ce2fafc68efd8db06eb5b376cc9a7846",
+  "exams/fire2/main/s0.json": "c1e26fe45a3eb01f8eb79716937a6af94c7706f0a6b3cfee7610421b272b3fb5",
+  "exams/fire2/main/s1.json": "c5bd9786369bc5672420fcf69bdb6f1afceb39f44b04f90095c4bf20d96e49e3",
+  "audio_index": "dd24bd106f1deab216e7cac43d322f0d6494caa6a7083025575b3e6e7a9b8136",
   "catalog": "9e758feb2a86e10a529569b48a77980d3ad7cfb6ee039fae60dfe02205f74a79"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 12668992,
- "distMB": 12.08
+ "distBytes": 12719267,
+ "distMB": 12.13
 }

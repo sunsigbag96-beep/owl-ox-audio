@@ -7,7 +7,7 @@
  "shortName": "소방안전1급OX",
  "appTitle": "부엉이 소방안전관리자 1급 기출 OX 문제집",
  "appName": "부엉이 소방안전관리자 1급 기출 OX 문제집",
- "description": "소방안전관리자 1급 제1·제2과목(소방안전관리 이론·법령·시설 · 소방시설 점검·계획·훈련·서식) 190문항을 O/X로 익히는 문제집. v7.5 정예 100문항 + FINAL-600 마스터 30문항 + 2026-12-29 law.go.kr 현행 법령 원문 기반 신규 OX 60문항(등급 기준·선임·자체점검·벌칙 등)을 3단 해설·오답노트·마스터 모드로 익히고, 기존 130문항은 아나운서 음성으로도 들어요. 실제 시험은 제1·제2과목 각 25문항 총 50문항·60분이며, 이 앱은 그중 핵심 쟁점과 현행 법령을 추린 190문항 학습 범위예요.",
+ "description": "소방안전관리자 1급 제1·제2과목(소방안전관리 이론·법령·시설 · 소방시설 점검·계획·훈련·서식) 190문항을 O/X로 익히는 문제집. v7.5 정예 100문항 + FINAL-600 마스터 30문항 + 2026-12-29 law.go.kr 현행 법령 원문 기반 신규 OX 60문항(등급 기준·선임·자체점검·벌칙 등)을 3단 해설·오답노트·마스터 모드로 익히고, 190문항 모두 아나운서 음성으로도 들어요(현행 법령 신규 60문항 포함). 실제 시험은 제1·제2과목 각 25문항 총 50문항·60분이며, 이 앱은 그중 핵심 쟁점과 현행 법령을 추린 190문항 학습 범위예요.",
  "brand": {
   "sub": "제1·제2과목 50문항 · 60분 · 190문항(법령 신규 60 포함)",
   "mascotVariant": {
@@ -93,7 +93,8 @@
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
    "fire1_v7",
-   "fire1_master"
+   "fire1_master",
+   "lawox_fire12_20261229"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,7 +183,7 @@
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국소방안전원(KFSI) · 화재예방법 및 시행령·시행규칙 · law.go.kr 현행 법령 원문(2026-12-29)",
   "sourceShort": "소방안전관리자 1급 출제 범위(화재예방법 시행규칙 별표 4) 기반 자체 창작 변형 v7.5 정예 100 + 마스터 30 + 2026-12-29 law.go.kr 현행 법령 원문 신규 OX 60",
-  "sourceNotice": "이 앱의 문항은 화재의 예방 및 안전관리에 관한 법률 시행규칙 별표 4의 1급 소방안전관리자 시험 범위를 기준으로 직접 작성한 자체 창작 변형 v7.5 정예 100문항입니다. 실제 시험 50문항·60분 범위 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 한국소방안전원(KFSI) 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다. 2026-12-29에 추가한 60문항은 law.go.kr에서 조회한 2026-12-29 현행 법령(소방시설 설치 및 관리에 관한 법률·화재의 예방 및 안전관리에 관한 법률·소방기본법의 조문과 별표) 원문의 사실을 바탕으로 처음부터 새로 작성한 OX 문항이며, 비공개 기출문제의 문장·선지를 복제하거나 변형한 것이 아닙니다. 새 60문항은 아직 아나운서 음성이 없어 화면 학습으로 제공됩니다."
+  "sourceNotice": "이 앱의 문항은 화재의 예방 및 안전관리에 관한 법률 시행규칙 별표 4의 1급 소방안전관리자 시험 범위를 기준으로 직접 작성한 자체 창작 변형 v7.5 정예 100문항입니다. 실제 시험 50문항·60분 범위 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 한국소방안전원(KFSI) 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다. 2026-12-29에 추가한 60문항은 law.go.kr에서 조회한 2026-12-29 현행 법령(소방시설 설치 및 관리에 관한 법률·화재의 예방 및 안전관리에 관한 법률·소방기본법의 조문과 별표) 원문의 사실을 바탕으로 처음부터 새로 작성한 OX 문항이며, 비공개 기출문제의 문장·선지를 복제하거나 변형한 것이 아닙니다. 새 60문항은 여성 선희(−5Hz)·남성 현수(−2Hz) 아나운서 음성(문제·해설)으로도 들을 수 있습니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
@@ -193,7 +194,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 130,
+ "withAudio": 190,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -206,14 +207,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 64,
+   "withAudio": 106,
    "audioCounts": {
-    "ox": 64,
+    "ox": 106,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 64,
-   "audioComplete": false,
+   "oxWithAudio": 106,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -226,14 +227,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
      "ox": 12,
-     "oxWithAudio": 3,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -264,14 +265,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
      "ox": 7,
-     "oxWithAudio": 4,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -340,14 +341,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 7,
+     "withAudio": 19,
      "audioCounts": {
-      "ox": 7,
+      "ox": 19,
       "calc": 0,
       "short": 0
      },
      "ox": 19,
-     "oxWithAudio": 7,
+     "oxWithAudio": 19,
      "hiddenShort": 0
     },
     {
@@ -397,14 +398,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 11,
+     "withAudio": 23,
      "audioCounts": {
-      "ox": 11,
+      "ox": 23,
       "calc": 0,
       "short": 0
      },
      "ox": 23,
-     "oxWithAudio": 11,
+     "oxWithAudio": 23,
      "hiddenShort": 0
     },
     {
@@ -416,14 +417,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 10,
      "audioCounts": {
-      "ox": 4,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
      "ox": 10,
-     "oxWithAudio": 4,
+     "oxWithAudio": 10,
      "hiddenShort": 0
     },
     {
@@ -477,14 +478,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 66,
+   "withAudio": 84,
    "audioCounts": {
-    "ox": 66,
+    "ox": 84,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 66,
-   "audioComplete": false,
+   "oxWithAudio": 84,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -554,14 +555,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 2,
+     "withAudio": 5,
      "audioCounts": {
-      "ox": 2,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
      "ox": 5,
-     "oxWithAudio": 2,
+     "oxWithAudio": 5,
      "hiddenShort": 0
     },
     {
@@ -630,14 +631,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 5,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
      "ox": 8,
-     "oxWithAudio": 5,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -649,14 +650,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 11,
+     "withAudio": 23,
      "audioCounts": {
-      "ox": 11,
+      "ox": 23,
       "calc": 0,
       "short": 0
      },
      "ox": 23,
-     "oxWithAudio": 11,
+     "oxWithAudio": 23,
      "hiddenShort": 0
     },
     {
