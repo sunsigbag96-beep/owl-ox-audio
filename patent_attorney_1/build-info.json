@@ -2,12 +2,12 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-29T09:44:51+09:00",
- "buildHash": "64722bdc",
- "cacheName": "owl-frame-patent_attorney_1-64722bdc",
- "total": 1625,
+ "builtAt": "2026-12-29T18:45:08+09:00",
+ "buildHash": "233386d6",
+ "cacheName": "owl-frame-patent_attorney_1-233386d6",
+ "total": 1242,
  "counts": {
-  "ox": 1625,
+  "ox": 1242,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "산업재산권법",
    "round": "1차",
-   "total": 669,
+   "total": 591,
    "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "민법개론",
    "round": "1차",
-   "total": 618,
+   "total": 449,
    "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
@@ -38,7 +38,7 @@
    "si": 2,
    "name": "자연과학개론",
    "round": "1차",
-   "total": 338,
+   "total": 202,
    "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
@@ -49,28 +49,28 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1625,
-  "fromSource": 1625,
+  "total": 1242,
+  "fromSource": 1242,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 460,
-   "medium": 820,
-   "hard": 345
+   "easy": 375,
+   "medium": 690,
+   "hard": 177
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/patent_attorney_1/main/s0.json": "0f1d34ce206be263318788ccf1be67430c0c5f9b0c94b7df280d1a7cc09cf855",
-  "exams/patent_attorney_1/main/s1.json": "dee7e75bfb063a93dfdf073f6532481961469e914b7b58bb3318748758be6b55",
-  "exams/patent_attorney_1/main/s2.json": "2e97a5c04459c29914f77ff611eb3275b0b9f07d0790f5db55f17c5b69016bc5",
+  "exams/patent_attorney_1/main/s0.json": "e0d8f111123ebba67a01f6735fe7f0a26c04f97a4ebb19b2dd4f33933dc527c4",
+  "exams/patent_attorney_1/main/s1.json": "0a966c9b45c04b672d8f82515a7b410eafc04c629e868fdbfa46f9a2dd3c103d",
+  "exams/patent_attorney_1/main/s2.json": "593e87bf657ce5015a4eef502b17ab6edc83db0bcb8c4e69b7e18d1e130efb1b",
   "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 5547749,
- "distMB": 5.29
+ "distBytes": 4829862,
+ "distMB": 4.61
 }

@@ -2,12 +2,12 @@
  "examId": "security_instructor",
  "order": 69,
  "name": "경비지도사",
- "builtAt": "2026-12-29T09:44:51+09:00",
- "buildHash": "5084635e",
- "cacheName": "owl-frame-security_instructor-5084635e",
- "total": 1310,
+ "builtAt": "2026-12-29T18:45:07+09:00",
+ "buildHash": "e5b4df43",
+ "cacheName": "owl-frame-security_instructor-e5b4df43",
+ "total": 810,
  "counts": {
-  "ox": 1310,
+  "ox": 810,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "법학개론",
    "round": "필기",
-   "total": 640,
+   "total": 359,
    "withAudio": 0,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "민간경비론",
    "round": "필기",
-   "total": 670,
+   "total": 451,
    "withAudio": 30,
    "allowShort": false,
    "hiddenShort": 0,
@@ -39,27 +39,27 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1310,
-  "fromSource": 1310,
+  "total": 810,
+  "fromSource": 810,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 490,
-   "medium": 774,
-   "hard": 46
+   "easy": 346,
+   "medium": 442,
+   "hard": 22
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/security_instructor/main/s0.json": "6eab3b4578e7fce1700d09cad1e3fc3f6712fd1908613e702528ca9741eb94c1",
-  "exams/security_instructor/main/s1.json": "e357cb30d1f30ce0211ad9992e6ab0db527cfa50e1934bc3d740998d417a866d",
+  "exams/security_instructor/main/s0.json": "36e3b0b7591cc17118dac1c4250f4041c11f5e4c241e0e529c9960e4c348de26",
+  "exams/security_instructor/main/s1.json": "041d83b2a8ed5dd975c4edfbca8f9ff5d8d452a8fb69591570ba2fb9048fa42d",
   "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 4595129,
- "distMB": 4.38
+ "distBytes": 3706468,
+ "distMB": 3.53
 }
