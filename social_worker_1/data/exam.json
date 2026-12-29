@@ -7,7 +7,7 @@
  "shortName": "사회복지사 1급 OX",
  "appTitle": "부엉이 사회복지사 1급 기출 OX 문제집",
  "appName": "부엉이 사회복지사 1급 기출 OX 문제집",
- "description": "사회복지사 1급 8과목(인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지실천기술론·지역사회복지론·사회복지정책론·사회복지행정론·사회복지법제론) Q-Net 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30)을 세부 개념방 153개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 986문항.",
+ "description": "사회복지사 1급 8과목(인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지실천기술론·지역사회복지론·사회복지정책론·사회복지행정론·사회복지법제론) Q-Net 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30)을 세부 개념방 153개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 1346문항.",
  "brand": {
   "sub": "8과목 · 1:1 OX 8,782 · 153개념방",
   "mascotVariant": {
@@ -104,7 +104,8 @@
    "sw1_core600_b3_20261229",
    "sw1_core600_b4_20261229",
    "sw1_core600_b5_20261229",
-   "sw1_core600_b7_20261229"
+   "sw1_core600_b7_20261229",
+   "master_sw1_20261230"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -204,7 +205,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 986,
+ "withAudio": 1346,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -217,13 +218,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 134,
+   "withAudio": 179,
    "audioCounts": {
-    "ox": 134,
+    "ox": 179,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 134,
+   "oxWithAudio": 179,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -237,14 +238,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 21,
+     "withAudio": 27,
      "audioCounts": {
-      "ox": 21,
+      "ox": 27,
       "calc": 0,
       "short": 0
      },
      "ox": 135,
-     "oxWithAudio": 21,
+     "oxWithAudio": 27,
      "hiddenShort": 0
     },
     {
@@ -256,14 +257,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 35,
      "audioCounts": {
-      "ox": 30,
+      "ox": 35,
       "calc": 0,
       "short": 0
      },
      "ox": 189,
-     "oxWithAudio": 30,
+     "oxWithAudio": 35,
      "hiddenShort": 0
     },
     {
@@ -275,14 +276,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 14,
      "audioCounts": {
-      "ox": 8,
+      "ox": 14,
       "calc": 0,
       "short": 0
      },
      "ox": 103,
-     "oxWithAudio": 8,
+     "oxWithAudio": 14,
      "hiddenShort": 0
     },
     {
@@ -294,14 +295,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 18,
+     "withAudio": 26,
      "audioCounts": {
-      "ox": 18,
+      "ox": 26,
       "calc": 0,
       "short": 0
      },
      "ox": 199,
-     "oxWithAudio": 18,
+     "oxWithAudio": 26,
      "hiddenShort": 0
     },
     {
@@ -313,14 +314,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 33,
+     "withAudio": 39,
      "audioCounts": {
-      "ox": 33,
+      "ox": 39,
       "calc": 0,
       "short": 0
      },
      "ox": 241,
-     "oxWithAudio": 33,
+     "oxWithAudio": 39,
      "hiddenShort": 0
     },
     {
@@ -332,14 +333,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 24,
+     "withAudio": 38,
      "audioCounts": {
-      "ox": 24,
+      "ox": 38,
       "calc": 0,
       "short": 0
      },
      "ox": 398,
-     "oxWithAudio": 24,
+     "oxWithAudio": 38,
      "hiddenShort": 0
     }
    ],
@@ -352,6 +353,282 @@
    "total": 1052,
    "counts": {
     "ox": 1052,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 202,
+   "audioCounts": {
+    "ox": 202,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 202,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "과학과 조사",
+     "total": 317,
+     "counts": {
+      "ox": 317,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 52,
+     "audioCounts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 317,
+     "oxWithAudio": 52,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "측정과 척도",
+     "total": 181,
+     "counts": {
+      "ox": 181,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 50,
+     "audioCounts": {
+      "ox": 50,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 181,
+     "oxWithAudio": 50,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "조사설계",
+     "total": 138,
+     "counts": {
+      "ox": 138,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 33,
+     "audioCounts": {
+      "ox": 33,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 138,
+     "oxWithAudio": 33,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "표집방법",
+     "total": 142,
+     "counts": {
+      "ox": 142,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 31,
+     "audioCounts": {
+      "ox": 31,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 142,
+     "oxWithAudio": 31,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "자료수집·욕구",
+     "total": 175,
+     "counts": {
+      "ox": 175,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 21,
+     "audioCounts": {
+      "ox": 21,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 175,
+     "oxWithAudio": 21,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "질적연구방법",
+     "total": 99,
+     "counts": {
+      "ox": 99,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 15,
+     "audioCounts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 99,
+     "oxWithAudio": 15,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "사회복지실천론",
+   "round": "필기",
+   "total": 985,
+   "counts": {
+    "ox": 985,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 111,
+   "audioCounts": {
+    "ox": 111,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 111,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "개념과 역사",
+     "total": 209,
+     "counts": {
+      "ox": 209,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 17,
+     "audioCounts": {
+      "ox": 17,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 209,
+     "oxWithAudio": 17,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "가치와 윤리",
+     "total": 92,
+     "counts": {
+      "ox": 92,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 6,
+     "audioCounts": {
+      "ox": 6,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 92,
+     "oxWithAudio": 6,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "통합적 접근",
+     "total": 179,
+     "counts": {
+      "ox": 179,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 179,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "관계론·면접",
+     "total": 293,
+     "counts": {
+      "ox": 293,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 47,
+     "audioCounts": {
+      "ox": 47,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 293,
+     "oxWithAudio": 47,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "실천과정",
+     "total": 144,
+     "counts": {
+      "ox": 144,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 144,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "사례관리",
+     "total": 68,
+     "counts": {
+      "ox": 68,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 9,
+     "audioCounts": {
+      "ox": 9,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 68,
+     "oxWithAudio": 9,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "사회복지실천기술론",
+   "round": "필기",
+   "total": 1065,
+   "counts": {
+    "ox": 1065,
     "calc": 0,
     "short": 0
    },
@@ -368,282 +645,6 @@
    "units": [
     {
      "ui": 0,
-     "name": "과학과 조사",
-     "total": 317,
-     "counts": {
-      "ox": 317,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 44,
-     "audioCounts": {
-      "ox": 44,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 317,
-     "oxWithAudio": 44,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "측정과 척도",
-     "total": 181,
-     "counts": {
-      "ox": 181,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 42,
-     "audioCounts": {
-      "ox": 42,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 181,
-     "oxWithAudio": 42,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "조사설계",
-     "total": 138,
-     "counts": {
-      "ox": 138,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 23,
-     "audioCounts": {
-      "ox": 23,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 138,
-     "oxWithAudio": 23,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "표집방법",
-     "total": 142,
-     "counts": {
-      "ox": 142,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 25,
-     "audioCounts": {
-      "ox": 25,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 142,
-     "oxWithAudio": 25,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "자료수집·욕구",
-     "total": 175,
-     "counts": {
-      "ox": 175,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 13,
-     "audioCounts": {
-      "ox": 13,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 175,
-     "oxWithAudio": 13,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "질적연구방법",
-     "total": 99,
-     "counts": {
-      "ox": 99,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 10,
-     "audioCounts": {
-      "ox": 10,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 99,
-     "oxWithAudio": 10,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 2,
-   "name": "사회복지실천론",
-   "round": "필기",
-   "total": 985,
-   "counts": {
-    "ox": 985,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 66,
-   "audioCounts": {
-    "ox": 66,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 66,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "개념과 역사",
-     "total": 209,
-     "counts": {
-      "ox": 209,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 8,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 209,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "가치와 윤리",
-     "total": 92,
-     "counts": {
-      "ox": 92,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 0,
-     "audioCounts": {
-      "ox": 0,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 92,
-     "oxWithAudio": 0,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "통합적 접근",
-     "total": 179,
-     "counts": {
-      "ox": 179,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 7,
-     "audioCounts": {
-      "ox": 7,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 179,
-     "oxWithAudio": 7,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "관계론·면접",
-     "total": 293,
-     "counts": {
-      "ox": 293,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 38,
-     "audioCounts": {
-      "ox": 38,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 293,
-     "oxWithAudio": 38,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "실천과정",
-     "total": 144,
-     "counts": {
-      "ox": 144,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 10,
-     "audioCounts": {
-      "ox": 10,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 144,
-     "oxWithAudio": 10,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "사례관리",
-     "total": 68,
-     "counts": {
-      "ox": 68,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 68,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 3,
-   "name": "사회복지실천기술론",
-   "round": "필기",
-   "total": 1065,
-   "counts": {
-    "ox": 1065,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 112,
-   "audioCounts": {
-    "ox": 112,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 112,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
      "name": "주요 개입모델",
      "total": 385,
      "counts": {
@@ -651,14 +652,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 34,
+     "withAudio": 53,
      "audioCounts": {
-      "ox": 34,
+      "ox": 53,
       "calc": 0,
       "short": 0
      },
      "ox": 385,
-     "oxWithAudio": 34,
+     "oxWithAudio": 53,
      "hiddenShort": 0
     },
     {
@@ -670,14 +671,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 7,
      "audioCounts": {
-      "ox": 4,
+      "ox": 7,
       "calc": 0,
       "short": 0
      },
      "ox": 62,
-     "oxWithAudio": 4,
+     "oxWithAudio": 7,
      "hiddenShort": 0
     },
     {
@@ -689,14 +690,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 46,
+     "withAudio": 55,
      "audioCounts": {
-      "ox": 46,
+      "ox": 55,
       "calc": 0,
       "short": 0
      },
      "ox": 255,
-     "oxWithAudio": 46,
+     "oxWithAudio": 55,
      "hiddenShort": 0
     },
     {
@@ -708,14 +709,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 21,
+     "withAudio": 30,
      "audioCounts": {
-      "ox": 21,
+      "ox": 30,
       "calc": 0,
       "short": 0
      },
      "ox": 288,
-     "oxWithAudio": 21,
+     "oxWithAudio": 30,
      "hiddenShort": 0
     },
     {
@@ -727,14 +728,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 7,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 7,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
      "ox": 75,
-     "oxWithAudio": 7,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     }
    ],
@@ -750,13 +751,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 56,
+   "withAudio": 101,
    "audioCounts": {
-    "ox": 56,
+    "ox": 101,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 56,
+   "oxWithAudio": 101,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -770,14 +771,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 14,
+     "withAudio": 22,
      "audioCounts": {
-      "ox": 14,
+      "ox": 22,
       "calc": 0,
       "short": 0
      },
      "ox": 274,
-     "oxWithAudio": 14,
+     "oxWithAudio": 22,
      "hiddenShort": 0
     },
     {
@@ -789,14 +790,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 17,
      "audioCounts": {
-      "ox": 8,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
      "ox": 219,
-     "oxWithAudio": 8,
+     "oxWithAudio": 17,
      "hiddenShort": 0
     },
     {
@@ -808,14 +809,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 15,
      "audioCounts": {
-      "ox": 5,
+      "ox": 15,
       "calc": 0,
       "short": 0
      },
      "ox": 207,
-     "oxWithAudio": 5,
+     "oxWithAudio": 15,
      "hiddenShort": 0
     },
     {
@@ -827,14 +828,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 21,
+     "withAudio": 30,
      "audioCounts": {
-      "ox": 21,
+      "ox": 30,
       "calc": 0,
       "short": 0
      },
      "ox": 155,
-     "oxWithAudio": 21,
+     "oxWithAudio": 30,
      "hiddenShort": 0
     },
     {
@@ -846,14 +847,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 17,
      "audioCounts": {
-      "ox": 8,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
      "ox": 167,
-     "oxWithAudio": 8,
+     "oxWithAudio": 17,
      "hiddenShort": 0
     }
    ],
@@ -869,13 +870,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 140,
+   "withAudio": 185,
    "audioCounts": {
-    "ox": 140,
+    "ox": 185,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 140,
+   "oxWithAudio": 185,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -889,14 +890,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 33,
+     "withAudio": 41,
      "audioCounts": {
-      "ox": 33,
+      "ox": 41,
       "calc": 0,
       "short": 0
      },
      "ox": 293,
-     "oxWithAudio": 33,
+     "oxWithAudio": 41,
      "hiddenShort": 0
     },
     {
@@ -908,14 +909,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 20,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
      "ox": 204,
-     "oxWithAudio": 20,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
@@ -927,14 +928,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 1,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 1,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
      "ox": 63,
-     "oxWithAudio": 1,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     },
     {
@@ -946,14 +947,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 36,
+     "withAudio": 45,
      "audioCounts": {
-      "ox": 36,
+      "ox": 45,
       "calc": 0,
       "short": 0
      },
      "ox": 255,
-     "oxWithAudio": 36,
+     "oxWithAudio": 45,
      "hiddenShort": 0
     },
     {
@@ -965,14 +966,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 50,
+     "withAudio": 65,
      "audioCounts": {
-      "ox": 50,
+      "ox": 65,
       "calc": 0,
       "short": 0
      },
      "ox": 282,
-     "oxWithAudio": 50,
+     "oxWithAudio": 65,
      "hiddenShort": 0
     }
    ],
@@ -988,13 +989,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 92,
+   "withAudio": 137,
    "audioCounts": {
-    "ox": 92,
+    "ox": 137,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 92,
+   "oxWithAudio": 137,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1008,14 +1009,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 17,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 17,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
      "ox": 277,
-     "oxWithAudio": 17,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
@@ -1027,14 +1028,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 32,
+     "withAudio": 40,
      "audioCounts": {
-      "ox": 32,
+      "ox": 40,
       "calc": 0,
       "short": 0
      },
      "ox": 262,
-     "oxWithAudio": 32,
+     "oxWithAudio": 40,
      "hiddenShort": 0
     },
     {
@@ -1046,14 +1047,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 29,
      "audioCounts": {
-      "ox": 20,
+      "ox": 29,
       "calc": 0,
       "short": 0
      },
      "ox": 205,
-     "oxWithAudio": 20,
+     "oxWithAudio": 29,
      "hiddenShort": 0
     },
     {
@@ -1065,14 +1066,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 18,
+     "withAudio": 27,
      "audioCounts": {
-      "ox": 18,
+      "ox": 27,
       "calc": 0,
       "short": 0
      },
      "ox": 232,
-     "oxWithAudio": 18,
+     "oxWithAudio": 27,
      "hiddenShort": 0
     },
     {
@@ -1084,14 +1085,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 13,
      "audioCounts": {
-      "ox": 5,
+      "ox": 13,
       "calc": 0,
       "short": 0
      },
      "ox": 172,
-     "oxWithAudio": 5,
+     "oxWithAudio": 13,
      "hiddenShort": 0
     }
    ],
@@ -1107,13 +1108,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 229,
+   "withAudio": 274,
    "audioCounts": {
-    "ox": 229,
+    "ox": 274,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 229,
+   "oxWithAudio": 274,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1127,14 +1128,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 15,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 15,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
      "ox": 173,
-     "oxWithAudio": 15,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
@@ -1146,14 +1147,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 88,
+     "withAudio": 96,
      "audioCounts": {
-      "ox": 88,
+      "ox": 96,
       "calc": 0,
       "short": 0
      },
      "ox": 372,
-     "oxWithAudio": 88,
+     "oxWithAudio": 96,
      "hiddenShort": 0
     },
     {
@@ -1165,14 +1166,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 42,
+     "withAudio": 54,
      "audioCounts": {
-      "ox": 42,
+      "ox": 54,
       "calc": 0,
       "short": 0
      },
      "ox": 199,
-     "oxWithAudio": 42,
+     "oxWithAudio": 54,
      "hiddenShort": 0
     },
     {
@@ -1184,14 +1185,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 31,
+     "withAudio": 39,
      "audioCounts": {
-      "ox": 31,
+      "ox": 39,
       "calc": 0,
       "short": 0
      },
      "ox": 175,
-     "oxWithAudio": 31,
+     "oxWithAudio": 39,
      "hiddenShort": 0
     },
     {
@@ -1203,14 +1204,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 53,
+     "withAudio": 65,
      "audioCounts": {
-      "ox": 53,
+      "ox": 65,
       "calc": 0,
       "short": 0
      },
      "ox": 229,
-     "oxWithAudio": 53,
+     "oxWithAudio": 65,
      "hiddenShort": 0
     }
    ],

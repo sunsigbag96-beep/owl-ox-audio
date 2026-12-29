@@ -7,7 +7,7 @@
  "shortName": "9급행정법OX",
  "appTitle": "부엉이 9급 행정법총론 기출 OX 문제집",
  "appName": "부엉이 9급 행정법총론 기출 OX 문제집",
- "description": "9급 행정법총론(행정법 통칙·일반원칙, 행정입법·행정계획, 행정행위, 행정절차·정보공개, 행정의 실효성 확보수단, 행정구제법) 6과목 문제집. 인사혁신처가 공개한 2007~2026년 국가직·지방직 9급 행정법총론 기출문제(4지선다·4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 옮긴 4선지 1:1 OX 2,594문항(기출 2,514 + 기존 자체 창작 80문항)을 12중단원 34개념방으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문. 매 과목 40점 이상 과락 기준, 기출 본선 우선·자체 창작(아나운서 음성 80문항) 보존, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도.",
+ "description": "9급 행정법총론(행정법 통칙·일반원칙, 행정입법·행정계획, 행정행위, 행정절차·정보공개, 행정의 실효성 확보수단, 행정구제법) 6과목 문제집. 인사혁신처가 공개한 2007~2026년 국가직·지방직 9급 행정법총론 기출문제(4지선다·4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 옮긴 4선지 1:1 OX 2,594문항(기출 2,514 + 기존 자체 창작 80문항)을 12중단원 34개념방으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문. 매 과목 40점 이상 과락 기준, 기출 본선 우선·자체 창작(아나운서 음성 200문항) 보존, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도.",
  "brand": {
   "sub": "6과목 · 1:1 OX 2,594 · 34개념방",
   "mascotVariant": {
@@ -96,7 +96,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "gong_9_admin_law_v7"
+   "gong_9_admin_law_v7",
+   "master_gong9_adminlaw_20261230"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -196,7 +197,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 200,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -209,13 +210,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 22,
+   "withAudio": 40,
    "audioCounts": {
-    "ox": 22,
+    "ox": 40,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 22,
+   "oxWithAudio": 40,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -229,14 +230,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 21,
+     "withAudio": 34,
      "audioCounts": {
-      "ox": 21,
+      "ox": 34,
       "calc": 0,
       "short": 0
      },
      "ox": 351,
-     "oxWithAudio": 21,
+     "oxWithAudio": 34,
      "hiddenShort": 0
     },
     {
@@ -248,14 +249,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 1,
+     "withAudio": 6,
      "audioCounts": {
-      "ox": 1,
+      "ox": 6,
       "calc": 0,
       "short": 0
      },
      "ox": 125,
-     "oxWithAudio": 1,
+     "oxWithAudio": 6,
      "hiddenShort": 0
     }
    ],
@@ -271,13 +272,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 4,
+   "withAudio": 15,
    "audioCounts": {
-    "ox": 4,
+    "ox": 15,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 4,
+   "oxWithAudio": 15,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -291,14 +292,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 10,
      "audioCounts": {
-      "ox": 3,
+      "ox": 10,
       "calc": 0,
       "short": 0
      },
      "ox": 93,
-     "oxWithAudio": 3,
+     "oxWithAudio": 10,
      "hiddenShort": 0
     },
     {
@@ -310,14 +311,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 1,
+     "withAudio": 5,
      "audioCounts": {
-      "ox": 1,
+      "ox": 5,
       "calc": 0,
       "short": 0
      },
      "ox": 70,
-     "oxWithAudio": 1,
+     "oxWithAudio": 5,
      "hiddenShort": 0
     }
    ],
@@ -333,13 +334,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 8,
+   "withAudio": 40,
    "audioCounts": {
-    "ox": 8,
+    "ox": 40,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 8,
+   "oxWithAudio": 40,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -353,14 +354,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 19,
      "audioCounts": {
-      "ox": 4,
+      "ox": 19,
       "calc": 0,
       "short": 0
      },
      "ox": 265,
-     "oxWithAudio": 4,
+     "oxWithAudio": 19,
      "hiddenShort": 0
     },
     {
@@ -372,14 +373,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 21,
      "audioCounts": {
-      "ox": 4,
+      "ox": 21,
       "calc": 0,
       "short": 0
      },
      "ox": 294,
-     "oxWithAudio": 4,
+     "oxWithAudio": 21,
      "hiddenShort": 0
     }
    ],
@@ -395,13 +396,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 18,
+   "withAudio": 33,
    "audioCounts": {
-    "ox": 18,
+    "ox": 33,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 18,
+   "oxWithAudio": 33,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -415,14 +416,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 10,
+     "withAudio": 17,
      "audioCounts": {
-      "ox": 10,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
      "ox": 152,
-     "oxWithAudio": 10,
+     "oxWithAudio": 17,
      "hiddenShort": 0
     },
     {
@@ -434,14 +435,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 8,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
      "ox": 180,
-     "oxWithAudio": 8,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     }
    ],
@@ -454,68 +455,6 @@
    "total": 316,
    "counts": {
     "ox": 316,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 6,
-   "audioCounts": {
-    "ox": 6,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 6,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "행정상 강제집행",
-     "total": 227,
-     "counts": {
-      "ox": 227,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 227,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "행정벌·제재",
-     "total": 89,
-     "counts": {
-      "ox": 89,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 2,
-     "audioCounts": {
-      "ox": 2,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 89,
-     "oxWithAudio": 2,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 5,
-   "name": "행정구제법",
-   "round": "필기",
-   "total": 748,
-   "counts": {
-    "ox": 748,
     "calc": 0,
     "short": 0
    },
@@ -532,6 +471,68 @@
    "units": [
     {
      "ui": 0,
+     "name": "행정상 강제집행",
+     "total": 227,
+     "counts": {
+      "ox": 227,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 14,
+     "audioCounts": {
+      "ox": 14,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 227,
+     "oxWithAudio": 14,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "행정벌·제재",
+     "total": 89,
+     "counts": {
+      "ox": 89,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 89,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 5,
+   "name": "행정구제법",
+   "round": "필기",
+   "total": 748,
+   "counts": {
+    "ox": 748,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 50,
+   "audioCounts": {
+    "ox": 50,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 50,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
      "name": "손해배상·손실보상",
      "total": 256,
      "counts": {
@@ -539,14 +540,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 7,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 7,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
      "ox": 256,
-     "oxWithAudio": 7,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
@@ -558,14 +559,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 15,
+     "withAudio": 30,
      "audioCounts": {
-      "ox": 15,
+      "ox": 30,
       "calc": 0,
       "short": 0
      },
      "ox": 492,
-     "oxWithAudio": 15,
+     "oxWithAudio": 30,
      "hiddenShort": 0
     }
    ],

@@ -2,16 +2,16 @@
  "examId": "gong_9_korean",
  "order": 35,
  "name": "9급 국어",
- "builtAt": "2026-12-29T20:16:53+09:00",
- "buildHash": "b5a5c89e",
- "cacheName": "owl-frame-gong_9_korean-b5a5c89e",
+ "builtAt": "2026-12-30T08:13:28+09:00",
+ "buildHash": "f5c08959",
+ "cacheName": "owl-frame-gong_9_korean-f5c08959",
  "total": 198,
  "counts": {
   "ox": 198,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 195,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "어문 규범과 어법",
    "round": "필기",
    "total": 72,
-   "withAudio": 21,
+   "withAudio": 72,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -29,7 +29,7 @@
    "name": "어휘와 한자",
    "round": "필기",
    "total": 57,
-   "withAudio": 11,
+   "withAudio": 57,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -39,7 +39,7 @@
    "name": "비문학 독해",
    "round": "필기",
    "total": 41,
-   "withAudio": 33,
+   "withAudio": 38,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -59,7 +59,7 @@
    "name": "화법과 작문",
    "round": "필기",
    "total": 22,
-   "withAudio": 9,
+   "withAudio": 22,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -83,16 +83,16 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_korean/main/s0.json": "824ce00082c90c44eca79769a512e45553e84eb66a67e5c3011bc358f58bf98b",
-  "exams/gong_9_korean/main/s1.json": "3f272cea8cdbb2a7d32b7473d2c45d2ea7952bcea23b46f431ac9ecd615b2aa0",
-  "exams/gong_9_korean/main/s2.json": "a9111e52f4a55d1e213e3bb403c16d31a0c6ba53820d330fdad0fa0d5f54dbaa",
+  "exams/gong_9_korean/main/s0.json": "df6db1a2c0a86bf1ce6874072d5702de5724867f10a577f072315461e3565bf7",
+  "exams/gong_9_korean/main/s1.json": "98f92f3fe1d1bbf60870442e0930e873f08ebee441f5c3072062944bee026b99",
+  "exams/gong_9_korean/main/s2.json": "229665750a54f5d2ffcff5f6894e855dc230c7cd4c6727eb7efd2101c98ae466",
   "exams/gong_9_korean/main/s3.json": "e79216ec64451d34cbfc56f5b8376888984d5b55b147b09e5c59d2fef2ee135b",
-  "exams/gong_9_korean/main/s4.json": "5cd897ed2ddd759a27b07e97f3b737f9c420cdc3f12bd3a5c90d5587d333b1e2",
-  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "exams/gong_9_korean/main/s4.json": "6a5add19564eaaa57378bb136342721dc5c01d62555cef7e8563a4a32483537c",
+  "audio_index": "1f469ded642d4665c76bc67858bc64f1e203803a12165f4a960b5ff0ebdd2d3a",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 21,
- "distBytes": 2320425,
- "distMB": 2.21
+ "files": 20,
+ "distBytes": 2394203,
+ "distMB": 2.28
 }

@@ -2,16 +2,16 @@
  "examId": "gong_9_admin_sci",
  "order": 30,
  "name": "9급 행정학개론",
- "builtAt": "2026-12-29T20:16:53+09:00",
- "buildHash": "3440103a",
- "cacheName": "owl-frame-gong_9_admin_sci-3440103a",
+ "builtAt": "2026-12-30T08:13:28+09:00",
+ "buildHash": "cc54b7c3",
+ "cacheName": "owl-frame-gong_9_admin_sci-cc54b7c3",
  "total": 2060,
  "counts": {
   "ox": 2060,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 200,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "행정학 총론·행정이론",
    "round": "필기",
    "total": 333,
-   "withAudio": 14,
+   "withAudio": 34,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -29,7 +29,7 @@
    "name": "정책학",
    "round": "필기",
    "total": 309,
-   "withAudio": 15,
+   "withAudio": 35,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -39,7 +39,7 @@
    "name": "조직론",
    "round": "필기",
    "total": 391,
-   "withAudio": 17,
+   "withAudio": 37,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -49,7 +49,7 @@
    "name": "인사행정",
    "round": "필기",
    "total": 294,
-   "withAudio": 13,
+   "withAudio": 33,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -59,7 +59,7 @@
    "name": "재무행정",
    "round": "필기",
    "total": 308,
-   "withAudio": 13,
+   "withAudio": 33,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -69,7 +69,7 @@
    "name": "지방행정·행정환류·전자정부",
    "round": "필기",
    "total": 425,
-   "withAudio": 8,
+   "withAudio": 28,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_admin_sci/main/s0.json": "f7b1ec8d56e065b28817c50759cffa1de15825f8aa3f5bc4cab4caf3f49d2f85",
-  "exams/gong_9_admin_sci/main/s1.json": "eb273dbe057930a0e2d5866caf2330a1478196b883ea722e7a7024b968c1a2a9",
-  "exams/gong_9_admin_sci/main/s2.json": "74447a3531f8640e6fe63f928c6cf76ddb6a1880a7f3a2800d8f279ef65f373b",
-  "exams/gong_9_admin_sci/main/s3.json": "ad0f6a959d16c9379330f2a1ebd69f42bddbe3e49ad3f7cf1180af96ed77f7ba",
-  "exams/gong_9_admin_sci/main/s4.json": "90344e8f3b1add565ddf938024299f3f0e2c6512cba323ec64f83c6e611dbe79",
-  "exams/gong_9_admin_sci/main/s5.json": "8604f986892b0824b546b73b4c1fd7bdb63dbefd6eaa628e716bf77901386556",
-  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "exams/gong_9_admin_sci/main/s0.json": "1409b35165674284454fbead2efcbcd56dad14c07494bac11a72c1e7fed1cef5",
+  "exams/gong_9_admin_sci/main/s1.json": "1f6736633d3aaaa324a42f3874bab58a9cb2dd5a7cd52f44a5a97856e93ef2e8",
+  "exams/gong_9_admin_sci/main/s2.json": "1b4eb9b5c2d814c1a30a7374f56d589d2026bb5fc964de83aa77ce93efc0365f",
+  "exams/gong_9_admin_sci/main/s3.json": "c6e951be84516b05641844f4052edfe2426131c0fa274c8e3621bb8e0959b1e0",
+  "exams/gong_9_admin_sci/main/s4.json": "d734137703429e0b70124f251d249c75fccd309f7267c9007924cd45e9be7ffe",
+  "exams/gong_9_admin_sci/main/s5.json": "23a53521651338629a1d5d400a5c12e73fc6ee98934c9fa2c4b393a08b2f8eda",
+  "audio_index": "8d006c166bc1722c4c710a486e1b7cd2c776fd10d60d0ccefb083b53d82e7d1f",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 22,
- "distBytes": 8931836,
- "distMB": 8.52
+ "files": 21,
+ "distBytes": 9013607,
+ "distMB": 8.6
 }
