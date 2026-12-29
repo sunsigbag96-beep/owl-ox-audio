@@ -2,12 +2,12 @@
  "examId": "jscriv_s0_civil",
  "order": 26,
  "name": "법무사 1차 민법 심화",
- "builtAt": "2026-12-29T09:44:50+09:00",
- "buildHash": "d63aa380",
- "cacheName": "owl-frame-jscriv_s0_civil-d63aa380",
- "total": 1110,
+ "builtAt": "2026-12-29T19:11:21+09:00",
+ "buildHash": "69844582",
+ "cacheName": "owl-frame-jscriv_s0_civil-69844582",
+ "total": 1076,
  "counts": {
-  "ox": 1110,
+  "ox": 1076,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "민법",
    "round": "1차",
-   "total": 1110,
+   "total": 1076,
    "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
@@ -29,26 +29,26 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1110,
-  "fromSource": 1110,
+  "total": 1076,
+  "fromSource": 1076,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 82,
-   "medium": 921,
-   "hard": 107
+   "easy": 72,
+   "medium": 909,
+   "hard": 95
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s0_civil.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s0_civil/main/s0.json": "6d2b58151f36e32518974996457189964e8bba5e36bfcc2e56f33748bab21c61",
+  "exams/jscriv_s0_civil/main/s0.json": "3bf290f4864e7053cdeca9e253e44f68403d21900ab12fd1f2f5f3d78c9def43",
   "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 4823447,
- "distMB": 4.6
+ "distBytes": 4835946,
+ "distMB": 4.61
 }

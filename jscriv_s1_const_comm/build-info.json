@@ -2,12 +2,12 @@
  "examId": "jscriv_s1_const_comm",
  "order": 26,
  "name": "법무사 1차 헌법·상법 심화",
- "builtAt": "2026-12-29T09:44:50+09:00",
- "buildHash": "1d151a5c",
- "cacheName": "owl-frame-jscriv_s1_const_comm-1d151a5c",
- "total": 1385,
+ "builtAt": "2026-12-29T19:11:21+09:00",
+ "buildHash": "b0216d02",
+ "cacheName": "owl-frame-jscriv_s1_const_comm-b0216d02",
+ "total": 1343,
  "counts": {
-  "ox": 1385,
+  "ox": 1343,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "헌법",
    "round": "1차",
-   "total": 560,
+   "total": 545,
    "withAudio": 30,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "상법",
    "round": "1차",
-   "total": 825,
+   "total": 798,
    "withAudio": 50,
    "allowShort": false,
    "hiddenShort": 0,
@@ -39,27 +39,27 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1385,
-  "fromSource": 1385,
+  "total": 1343,
+  "fromSource": 1343,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
    "easy": 75,
-   "medium": 1265,
-   "hard": 45
+   "medium": 1246,
+   "hard": 22
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s1_const_comm.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s1_const_comm/main/s0.json": "d8dc32ff15bc91d13ae230366df39b764fa44be447f316da2e0a4d1aa62e5099",
-  "exams/jscriv_s1_const_comm/main/s1.json": "8c3e96ed0db041fcfb4e7f1561207b5095a79b227f4ac2a4d080e95b7ca26b94",
+  "exams/jscriv_s1_const_comm/main/s0.json": "dd0ab6eed88af9c898c6535510768f445f9cbed08b3fb1303526bd94e9eca87d",
+  "exams/jscriv_s1_const_comm/main/s1.json": "39fa828a30284444335c8bdfa0ee7ab62598eaceeec0e39bf4532d9f4be4c9bd",
   "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 5563668,
- "distMB": 5.31
+ "distBytes": 5495267,
+ "distMB": 5.24
 }

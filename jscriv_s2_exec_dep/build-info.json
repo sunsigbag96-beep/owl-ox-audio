@@ -2,12 +2,12 @@
  "examId": "jscriv_s2_exec_dep",
  "order": 26,
  "name": "법무사 1차 집행·공탁 심화",
- "builtAt": "2026-12-29T09:44:50+09:00",
- "buildHash": "bddd1f2a",
- "cacheName": "owl-frame-jscriv_s2_exec_dep-bddd1f2a",
- "total": 1825,
+ "builtAt": "2026-12-29T19:11:22+09:00",
+ "buildHash": "74c7ab51",
+ "cacheName": "owl-frame-jscriv_s2_exec_dep-74c7ab51",
+ "total": 1629,
  "counts": {
-  "ox": 1825,
+  "ox": 1629,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "가족관계의 등록 등에 관한 법률",
    "round": "1차",
-   "total": 328,
+   "total": 215,
    "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "민사집행법",
    "round": "1차",
-   "total": 949,
+   "total": 935,
    "withAudio": 44,
    "allowShort": false,
    "hiddenShort": 0,
@@ -38,7 +38,7 @@
    "si": 2,
    "name": "공탁법",
    "round": "1차",
-   "total": 548,
+   "total": 479,
    "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
@@ -49,28 +49,28 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1825,
-  "fromSource": 1825,
+  "total": 1629,
+  "fromSource": 1629,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 178,
-   "medium": 1530,
-   "hard": 117
+   "easy": 127,
+   "medium": 1492,
+   "hard": 10
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jscriv_s2_exec_dep.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s2_exec_dep/main/s0.json": "ccf11051577af93d5da27870ddb06590c0eda5f04bed13a8f0f10557c620027b",
-  "exams/jscriv_s2_exec_dep/main/s1.json": "8ff4842b6eb6240b3b3b73755fcc60f1b5570b9a80eef985a8e7fe6cc936beb2",
-  "exams/jscriv_s2_exec_dep/main/s2.json": "4d852701e755ca6962fbbf637c262fc5f46ba9de4be90d0379991728a77011e1",
+  "exams/jscriv_s2_exec_dep/main/s0.json": "265eb8f68830e31889f00c184221b9aa32008ff2413b6fd21b2ebba8761c4899",
+  "exams/jscriv_s2_exec_dep/main/s1.json": "caa8a81c5ef45222bcd95d977bf44b6b8c6c7ab87deadd8aa5a34eabd356066b",
+  "exams/jscriv_s2_exec_dep/main/s2.json": "99018d1c2bd993fa4f24a3bdf5024df045b377f7572a0d3e01d60b48cb78307f",
   "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 6842735,
- "distMB": 6.53
+ "distBytes": 6387770,
+ "distMB": 6.09
 }
