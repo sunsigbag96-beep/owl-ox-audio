@@ -2,12 +2,12 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2026-12-29T18:45:07+09:00",
- "buildHash": "e89fa1ff",
- "cacheName": "owl-frame-admin_scrivener-e89fa1ff",
- "total": 1187,
+ "builtAt": "2026-12-29T20:52:57+09:00",
+ "buildHash": "1e4b77e3",
+ "cacheName": "owl-frame-admin_scrivener-1e4b77e3",
+ "total": 2737,
  "counts": {
-  "ox": 1187,
+  "ox": 2737,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "민법(총칙)",
    "round": "1차",
-   "total": 382,
+   "total": 922,
    "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "행정법",
    "round": "1차",
-   "total": 404,
+   "total": 954,
    "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
@@ -38,7 +38,7 @@
    "si": 2,
    "name": "행정학개론",
    "round": "1차",
-   "total": 401,
+   "total": 861,
    "withAudio": 26,
    "allowShort": false,
    "hiddenShort": 0,
@@ -49,28 +49,28 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 1187,
-  "fromSource": 1187,
+  "total": 2737,
+  "fromSource": 2737,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 437,
-   "medium": 691,
-   "hard": 59
+   "easy": 975,
+   "medium": 1599,
+   "hard": 163
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/admin_scrivener.json",
   "mapEntries": 80,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/admin_scrivener/main/s0.json": "fa0a0706d865e11953db78888cfa22dab2a6e7addd9d41d63a89f34fffc5a2c2",
-  "exams/admin_scrivener/main/s1.json": "cd548540d89ae4e6ee49de76641350f9dbd2a954294098d628fc593ce870576f",
-  "exams/admin_scrivener/main/s2.json": "34364f68130f934547838d0eaf1215496827fb3afb93243cc443da2c7ec1caac",
+  "exams/admin_scrivener/main/s0.json": "51f6b04cd9a4cefb385b6a28f97a3bb2d36e8cfa0b0d7063edce14735f4e8daf",
+  "exams/admin_scrivener/main/s1.json": "1700651ebcfda4a129bf3d437a7abf04528f564d6c17b3a22ced7fe66744fbbd",
+  "exams/admin_scrivener/main/s2.json": "a0110089605cc87e62cb33815011a0fc3f161fb98e638a8c52b7a214dfa80e9c",
   "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 4574987,
- "distMB": 4.36
+ "distBytes": 10074165,
+ "distMB": 9.61
 }
