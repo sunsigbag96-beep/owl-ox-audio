@@ -1,0 +1,63 @@
+{
+ "examId": "semusa_2cha",
+ "name": "세무사 2차 핵심 쟁점 기출카드",
+ "builtAt": "2026-12-29T12:05:16+09:00",
+ "buildHash": "bc35e1f3",
+ "count": 50,
+ "stars": {
+  "1": 9,
+  "2": 5,
+  "3": 36
+ },
+ "stats": {
+  "lawQuotes": 47,
+  "noQuote": 3,
+  "lawQuoteCount": 141,
+  "changed": 10,
+  "unverified": 0,
+  "noteOnly": 0,
+  "issues": 33,
+  "repeatIssues": 27
+ },
+ "rounds": {
+  "49": 1,
+  "50": 1,
+  "53": 1,
+  "54": 5,
+  "58": 5,
+  "59": 3,
+  "60": 5,
+  "61": 6,
+  "62": 11,
+  "63": 12
+ },
+ "subjects": {
+  "세법학 1부": 21,
+  "세법학 2부": 17,
+  "회계학 2부": 9,
+  "회계학 1부": 3
+ },
+ "audio": {
+  "cards": 0,
+  "files": 0,
+  "note": "음성 준비 중 — 아직 녹음 전"
+ },
+ "files": [
+  "app.js",
+  "data/cards.json",
+  "data/meta.json",
+  "icons/favicon-64.png",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/welcome-banner.webp",
+  "index.html",
+  "manifest.webmanifest",
+  "styles.css",
+  "sw.js"
+ ],
+ "fileCount": 13,
+ "distBytes": 1801315,
+ "source": "gichul-2cha/2cha-cards-semusa-byeonri100/semusa2_cards_50.json"
+}

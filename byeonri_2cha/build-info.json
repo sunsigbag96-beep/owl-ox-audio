@@ -1,0 +1,65 @@
+{
+ "examId": "byeonri_2cha",
+ "name": "변리사 2차 필수 3과목 핵심 쟁점 기출카드",
+ "builtAt": "2026-12-29T12:05:16+09:00",
+ "buildHash": "ded72698",
+ "count": 50,
+ "stars": {
+  "1": 8,
+  "2": 9,
+  "3": 33
+ },
+ "stats": {
+  "lawQuotes": 50,
+  "noQuote": 0,
+  "lawQuoteCount": 110,
+  "changed": 13,
+  "unverified": 0,
+  "noteOnly": 0,
+  "issues": 27,
+  "repeatIssues": 23
+ },
+ "rounds": {
+  "47": 1,
+  "48": 2,
+  "51": 2,
+  "52": 3,
+  "53": 3,
+  "54": 3,
+  "55": 3,
+  "58": 4,
+  "59": 5,
+  "60": 4,
+  "61": 6,
+  "62": 6,
+  "63": 8
+ },
+ "subjects": {
+  "특허법": 17,
+  "상표법": 17,
+  "민사소송법": 16
+ },
+ "audio": {
+  "cards": 0,
+  "files": 0,
+  "note": "음성 준비 중 — 아직 녹음 전"
+ },
+ "files": [
+  "app.js",
+  "data/cards.json",
+  "data/meta.json",
+  "icons/favicon-64.png",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/welcome-banner.webp",
+  "index.html",
+  "manifest.webmanifest",
+  "styles.css",
+  "sw.js"
+ ],
+ "fileCount": 13,
+ "distBytes": 1465918,
+ "source": "gichul-2cha/2cha-cards-semusa-byeonri100/byeonri2_cards_50.json"
+}
