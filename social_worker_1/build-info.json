@@ -2,24 +2,24 @@
  "examId": "social_worker_1",
  "order": 70,
  "name": "사회복지사 1급",
- "builtAt": "2026-12-29T16:02:24+09:00",
- "buildHash": "0077cb17",
- "cacheName": "owl-frame-social_worker_1-0077cb17",
- "total": 5025,
+ "builtAt": "2026-12-29T17:29:17+09:00",
+ "buildHash": "d457380b",
+ "cacheName": "owl-frame-social_worker_1-d457380b",
+ "total": 4843,
  "counts": {
-  "ox": 5025,
+  "ox": 4843,
   "calc": 0,
   "short": 0
  },
- "withAudio": 3630,
+ "withAudio": 1711,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "인간행동과 사회환경",
    "round": "필기",
-   "total": 628,
-   "withAudio": 453,
+   "total": 607,
+   "withAudio": 285,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "사회복지조사론",
    "round": "필기",
-   "total": 628,
-   "withAudio": 453,
+   "total": 609,
+   "withAudio": 260,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "사회복지실천론",
    "round": "필기",
-   "total": 631,
-   "withAudio": 456,
+   "total": 606,
+   "withAudio": 140,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "사회복지실천기술론",
    "round": "필기",
-   "total": 625,
-   "withAudio": 450,
+   "total": 598,
+   "withAudio": 188,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -58,8 +58,8 @@
    "si": 4,
    "name": "지역사회복지론",
    "round": "필기",
-   "total": 628,
-   "withAudio": 453,
+   "total": 604,
+   "withAudio": 127,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -68,8 +68,8 @@
    "si": 5,
    "name": "사회복지정책론",
    "round": "필기",
-   "total": 629,
-   "withAudio": 459,
+   "total": 605,
+   "withAudio": 234,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -78,8 +78,8 @@
    "si": 6,
    "name": "사회복지행정론",
    "round": "필기",
-   "total": 625,
-   "withAudio": 450,
+   "total": 608,
+   "withAudio": 212,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -88,8 +88,8 @@
    "si": 7,
    "name": "사회복지법제론",
    "round": "필기",
-   "total": 631,
-   "withAudio": 456,
+   "total": 606,
+   "withAudio": 265,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -99,33 +99,33 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 5025,
-  "fromSource": 5025,
+  "total": 4843,
+  "fromSource": 4843,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
    "easy": 1935,
    "medium": 2040,
-   "hard": 1050
+   "hard": 868
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/social_worker_1/main/s0.json": "cae13e8d1751220e0a6810126c2cdd42189d1faf9237419e663aa780cb3745e9",
-  "exams/social_worker_1/main/s1.json": "a0e25819b6209e683d8314908ee6e9995a3051d05fc9cdb811f9f65e59d31146",
-  "exams/social_worker_1/main/s2.json": "25a2bd744961cdca9e892dbb1face9908b7d45570a33aa59286058bd329fb40c",
-  "exams/social_worker_1/main/s3.json": "c2a4faff488a4a0946f2435d081c97ef48a8091c741d391499e4637f85e626fe",
-  "exams/social_worker_1/main/s4.json": "f0e635eb299b9f426afa42017e7615a7346f716565b5529bc09b076b46dca4f3",
-  "exams/social_worker_1/main/s5.json": "18fa05e9bf30aa0bacfc9bbb383dd072629abe52bce0e4185731c24033745373",
-  "exams/social_worker_1/main/s6.json": "d8c33f94f1970d70530038280f7443a68fe55e007f39e2a3ad23428b5feae1ef",
-  "exams/social_worker_1/main/s7.json": "a20a20d416f969b179e4b2b542f185e1deee5649b3f8425886bc3c4cd20917aa",
+  "exams/social_worker_1/main/s0.json": "a8bcc8addc515dda9b02f6bf26481d41b21dd46102b7db7551e14ea88e17ba05",
+  "exams/social_worker_1/main/s1.json": "9aafe842a55df42aa02d991d61172d80839d92aa78abf5d5886860004832870c",
+  "exams/social_worker_1/main/s2.json": "f06ac57ebeeb02f2c92d84d7c352e9748f657a0c29852f98d76687e2d9b370fa",
+  "exams/social_worker_1/main/s3.json": "5da7ce25963a38d1d7805d8747fb551f72234671188468426153ca4fc8b26a40",
+  "exams/social_worker_1/main/s4.json": "3c6eae668896fed32743ccb96152aa9f19c4ca6f33cc4a1ebe7237504ee87983",
+  "exams/social_worker_1/main/s5.json": "dbc104ef5988cb27679af7926ec0e360ea8e8f76eebbcec834674cfed71f4a66",
+  "exams/social_worker_1/main/s6.json": "4b24d2d6dd3d5271740ad96b222140d714c3b4b709fdb566ec93451eaaf06d2f",
+  "exams/social_worker_1/main/s7.json": "934988c627c0d8ca6bfc376465bfe8d53853e0d52696569e56cbfc9c56b781bf",
   "audio_index": "8b63614287a64ca53a6a14bfe016cc6838ea58889fd05c1da7b749e77c28b9f1",
-  "catalog": "85d9f9a767d2937af22bae905a550545b28ee76fbd57558c1e7ff59b35bf7aa1"
+  "catalog": "7329f3f3f062e07fe46cf0ba6d0d2e9259534c46c0c6a14b2483258349503841"
  },
  "iconMode": "copied",
  "files": 23,
- "distBytes": 18219416,
- "distMB": 17.38
+ "distBytes": 18814909,
+ "distMB": 17.94
 }
