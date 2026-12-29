@@ -2,16 +2,16 @@
  "examId": "social_worker_1",
  "order": 70,
  "name": "사회복지사 1급",
- "builtAt": "2026-12-29T17:29:17+09:00",
- "buildHash": "d457380b",
- "cacheName": "owl-frame-social_worker_1-d457380b",
+ "builtAt": "2026-12-29T17:56:18+09:00",
+ "buildHash": "833641bf",
+ "cacheName": "owl-frame-social_worker_1-833641bf",
  "total": 4843,
  "counts": {
   "ox": 4843,
   "calc": 0,
   "short": 0
  },
- "withAudio": 1711,
+ "withAudio": 1181,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "인간행동과 사회환경",
    "round": "필기",
    "total": 607,
-   "withAudio": 285,
+   "withAudio": 190,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -29,7 +29,7 @@
    "name": "사회복지조사론",
    "round": "필기",
    "total": 609,
-   "withAudio": 260,
+   "withAudio": 176,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -39,7 +39,7 @@
    "name": "사회복지실천론",
    "round": "필기",
    "total": 606,
-   "withAudio": 140,
+   "withAudio": 83,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -49,7 +49,7 @@
    "name": "사회복지실천기술론",
    "round": "필기",
    "total": 598,
-   "withAudio": 188,
+   "withAudio": 130,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -59,7 +59,7 @@
    "name": "지역사회복지론",
    "round": "필기",
    "total": 604,
-   "withAudio": 127,
+   "withAudio": 66,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -69,7 +69,7 @@
    "name": "사회복지정책론",
    "round": "필기",
    "total": 605,
-   "withAudio": 234,
+   "withAudio": 180,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -79,7 +79,7 @@
    "name": "사회복지행정론",
    "round": "필기",
    "total": 608,
-   "withAudio": 212,
+   "withAudio": 116,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -89,7 +89,7 @@
    "name": "사회복지법제론",
    "round": "필기",
    "total": 606,
-   "withAudio": 265,
+   "withAudio": 240,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -113,19 +113,19 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/social_worker_1/main/s0.json": "a8bcc8addc515dda9b02f6bf26481d41b21dd46102b7db7551e14ea88e17ba05",
-  "exams/social_worker_1/main/s1.json": "9aafe842a55df42aa02d991d61172d80839d92aa78abf5d5886860004832870c",
-  "exams/social_worker_1/main/s2.json": "f06ac57ebeeb02f2c92d84d7c352e9748f657a0c29852f98d76687e2d9b370fa",
-  "exams/social_worker_1/main/s3.json": "5da7ce25963a38d1d7805d8747fb551f72234671188468426153ca4fc8b26a40",
-  "exams/social_worker_1/main/s4.json": "3c6eae668896fed32743ccb96152aa9f19c4ca6f33cc4a1ebe7237504ee87983",
-  "exams/social_worker_1/main/s5.json": "dbc104ef5988cb27679af7926ec0e360ea8e8f76eebbcec834674cfed71f4a66",
-  "exams/social_worker_1/main/s6.json": "4b24d2d6dd3d5271740ad96b222140d714c3b4b709fdb566ec93451eaaf06d2f",
-  "exams/social_worker_1/main/s7.json": "934988c627c0d8ca6bfc376465bfe8d53853e0d52696569e56cbfc9c56b781bf",
+  "exams/social_worker_1/main/s0.json": "d1f0896d0d2bebe4eeccafc7392d26bd2305d759dcb52e9e64031a027c5edb7a",
+  "exams/social_worker_1/main/s1.json": "9cec2ac9773b3fc189e3b237d7f59150f255433c41344a409622d10d8367a9f0",
+  "exams/social_worker_1/main/s2.json": "b900cab0bc696706c8ceb542c150a8677623d3036d6666fe34770f675719b001",
+  "exams/social_worker_1/main/s3.json": "2be38e58a845353f95aa18a140130a99be169bc57603e5a35d7de54338a90936",
+  "exams/social_worker_1/main/s4.json": "d87d845a9b4523032c15df0d4febe9d952b494e4a7bab79a6541f9a520c897f5",
+  "exams/social_worker_1/main/s5.json": "3ac99b65cb1cce8a3343dcb21e6922f01bd741a01c2447d20b3f6fe3c14f54de",
+  "exams/social_worker_1/main/s6.json": "89b6107fb63e47f254a5c8ec20b24a3e4614173dacd608b99318ccbf270c2c81",
+  "exams/social_worker_1/main/s7.json": "aa42b4f02e637f02db82c63a773c5614d7cf30c7d83109c091c32757945f1309",
   "audio_index": "8b63614287a64ca53a6a14bfe016cc6838ea58889fd05c1da7b749e77c28b9f1",
   "catalog": "7329f3f3f062e07fe46cf0ba6d0d2e9259534c46c0c6a14b2483258349503841"
  },
  "iconMode": "copied",
  "files": 23,
- "distBytes": 18814909,
- "distMB": 17.94
+ "distBytes": 19580116,
+ "distMB": 18.67
 }
