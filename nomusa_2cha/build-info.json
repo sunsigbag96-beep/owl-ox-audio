@@ -1,0 +1,78 @@
+{
+ "examId": "nomusa_2cha",
+ "name": "공인노무사 2차 핵심 쟁점 기출카드",
+ "builtAt": "2026-12-29T13:50:09+09:00",
+ "buildHash": "2a26b7a7",
+ "count": 344,
+ "counts": {
+  "refined": 35,
+  "full": 309
+ },
+ "stars": {
+  "0": 62,
+  "1": 91,
+  "2": 108,
+  "3": 83
+ },
+ "stats": {
+  "lawQuotes": 26,
+  "noQuote": 318,
+  "lawQuoteCount": 70,
+  "changed": 5,
+  "unverified": 0,
+  "noteOnly": 0,
+  "issues": 97,
+  "repeatIssues": 67
+ },
+ "rounds": {
+  "19": 23,
+  "20": 23,
+  "21": 26,
+  "22": 27,
+  "23": 28,
+  "27": 3,
+  "28": 31,
+  "29": 33,
+  "31": 32,
+  "32": 32,
+  "33": 11,
+  "34": 37,
+  "35": 38
+ },
+ "subjects": {
+  "노동법": 62,
+  "행정쟁송법": 44,
+  "인사노무관리론": 42,
+  "경영조직론": 61,
+  "노동경제학": 90,
+  "민사소송법": 45
+ },
+ "expandedCoverage": {
+  "leaves": 344,
+  "inApp": 344,
+  "missing": 0
+ },
+ "audio": {
+  "cards": 0,
+  "files": 0,
+  "note": "음성 준비 중 — 아직 녹음 전"
+ },
+ "files": [
+  "app.js",
+  "data/cards.json",
+  "data/meta.json",
+  "icons/favicon-64.png",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/welcome-banner.webp",
+  "index.html",
+  "manifest.webmanifest",
+  "styles.css",
+  "sw.js"
+ ],
+ "fileCount": 13,
+ "distBytes": 2366783,
+ "source": "work/gichul-2cha/qnet2cha-expanded/all_cards.json + 2cha-cards-3exams-100/*_cards_*.json"
+}

@@ -1,0 +1,78 @@
+{
+ "examId": "haengjeongsa_2cha",
+ "name": "행정사 2차 핵심 쟁점 기출카드",
+ "builtAt": "2026-12-29T13:50:09+09:00",
+ "buildHash": "25831ade",
+ "count": 355,
+ "counts": {
+  "refined": 30,
+  "full": 325
+ },
+ "stars": {
+  "0": 19,
+  "1": 93,
+  "2": 66,
+  "3": 177
+ },
+ "stats": {
+  "lawQuotes": 30,
+  "noQuote": 325,
+  "lawQuoteCount": 89,
+  "changed": 2,
+  "unverified": 0,
+  "noteOnly": 0,
+  "issues": 94,
+  "repeatIssues": 77
+ },
+ "rounds": {
+  "1": 20,
+  "2": 21,
+  "3": 22,
+  "4": 24,
+  "5": 24,
+  "6": 25,
+  "7": 25,
+  "8": 26,
+  "9": 26,
+  "10": 32,
+  "11": 26,
+  "12": 29,
+  "13": 27,
+  "14": 28
+ },
+ "subjects": {
+  "민법": 71,
+  "행정절차론": 68,
+  "사무관리론": 68,
+  "행정사실무법": 69,
+  "해사실무법": 79
+ },
+ "expandedCoverage": {
+  "leaves": 355,
+  "inApp": 355,
+  "missing": 0
+ },
+ "audio": {
+  "cards": 0,
+  "files": 0,
+  "note": "음성 준비 중 — 아직 녹음 전"
+ },
+ "files": [
+  "app.js",
+  "data/cards.json",
+  "data/meta.json",
+  "icons/favicon-64.png",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/welcome-banner.webp",
+  "index.html",
+  "manifest.webmanifest",
+  "styles.css",
+  "sw.js"
+ ],
+ "fileCount": 13,
+ "distBytes": 2276765,
+ "source": "work/gichul-2cha/qnet2cha-expanded/all_cards.json + 2cha-cards-3exams-100/*_cards_*.json"
+}

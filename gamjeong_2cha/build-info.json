@@ -1,0 +1,77 @@
+{
+ "examId": "gamjeong_2cha",
+ "name": "감정평가사 2차 핵심 쟁점 기출카드",
+ "builtAt": "2026-12-29T13:50:09+09:00",
+ "buildHash": "9be0d8dc",
+ "count": 305,
+ "counts": {
+  "refined": 35,
+  "full": 270
+ },
+ "stars": {
+  "0": 59,
+  "1": 40,
+  "2": 75,
+  "3": 131
+ },
+ "stats": {
+  "lawQuotes": 35,
+  "noQuote": 270,
+  "lawQuoteCount": 126,
+  "changed": 3,
+  "unverified": 0,
+  "noteOnly": 0,
+  "issues": 56,
+  "repeatIssues": 46
+ },
+ "rounds": {
+  "21": 15,
+  "22": 14,
+  "23": 20,
+  "24": 18,
+  "25": 18,
+  "26": 16,
+  "27": 16,
+  "28": 9,
+  "29": 18,
+  "30": 22,
+  "31": 22,
+  "33": 28,
+  "34": 27,
+  "36": 28,
+  "37": 34
+ },
+ "subjects": {
+  "감정평가실무": 147,
+  "감정평가이론": 81,
+  "감정평가 및 보상법규": 77
+ },
+ "expandedCoverage": {
+  "leaves": 293,
+  "inApp": 293,
+  "missing": 0
+ },
+ "audio": {
+  "cards": 0,
+  "files": 0,
+  "note": "음성 준비 중 — 아직 녹음 전"
+ },
+ "files": [
+  "app.js",
+  "data/cards.json",
+  "data/meta.json",
+  "icons/favicon-64.png",
+  "icons/icon-180.png",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/welcome-banner.webp",
+  "index.html",
+  "manifest.webmanifest",
+  "styles.css",
+  "sw.js"
+ ],
+ "fileCount": 13,
+ "distBytes": 2758659,
+ "source": "work/gichul-2cha/qnet2cha-expanded/all_cards.json + 2cha-cards-3exams-100/*_cards_*.json"
+}
