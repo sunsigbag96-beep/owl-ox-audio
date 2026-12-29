@@ -1,4 +1,5 @@
-/* 주택관리사보 2차 주관식 기출카드 (jutaek_2cha) — 바닐라 JS 단일 파일 앱 */
+/* 주택관리사보 2차 주관식 기출카드 (jutaek_2cha) — 바닐라 JS 단일 파일 앱
+   v2: 제20~29회 10개년 320문항 + 시험 모드(랜덤·글쓰기·마이크 STT) + 학업성취도·오답노트·마스터 취약 큐 */
 (function () {
   'use strict';
   var LS_KEY = 'jutaek2cha.state.v1';
@@ -9,20 +10,28 @@
   var byId = {};
   var queue = [];        // 현재 학습 동선 (카드 id 배열)
   var ui = {
-    view: 'home',        // home | list | review | info | study
+    view: 'home',        // home | list | review | info | study | exam | ach
     prevView: 'home',
     idx: 0,
     tab: 1,
     hideKey: true,
     revealed: {},
-    listLimit: 60
+    listLimit: 60,
+    examSetup: true,
+    achMoreIssues: false
   };
   var P = {
     done: {},
     review: {},
     lastId: null,
-    filters: { subject: 'all', round: 'all', star: 'all', flag: 'all', status: 'all' }
+    filters: { subject: 'all', round: 'all', star: 'all', flag: 'all', status: 'all' },
+    stats: {},          // id -> { n, cb, tb, lastOk, lastAcc, lastAt }
+    wrong: {},          // id -> { n, lastAt }
+    exam: null,         // 진행/완료 시험 세션
+    history: [],        // 최근 모의고사 결과
+    examCfg: { subject: 'all', size: 10, priority: false }
   };
+  var micState = { listening: false, rec: null, label: null };
 
   /* ───────────── 저장 ───────────── */
   function loadState() {
@@ -36,6 +45,15 @@
       if (o && o.filters) {
         ['subject', 'round', 'star', 'flag', 'status'].forEach(function (k) {
           if (o.filters[k] != null) P.filters[k] = o.filters[k];
+        });
+      }
+      if (o && o.stats && typeof o.stats === 'object') P.stats = o.stats;
+      if (o && o.wrong && typeof o.wrong === 'object') P.wrong = o.wrong;
+      if (o && o.exam && typeof o.exam === 'object') P.exam = o.exam;
+      if (o && Array.isArray(o.history)) P.history = o.history;
+      if (o && o.examCfg && typeof o.examCfg === 'object') {
+        ['subject', 'size', 'priority'].forEach(function (k) {
+          if (o.examCfg[k] != null) P.examCfg[k] = o.examCfg[k];
         });
       }
     } catch (e) { /* ignore */ }
@@ -57,6 +75,7 @@
     return c.repeatRounds > 1 ? '★ ' + c.repeatRounds + '개 회차' : '★ 단독 출제';
   }
   function subjCls(s) { return s === '주택관리관계법규' ? 'blue' : 'teal'; }
+  function subjShort(s) { return s === '주택관리관계법규' ? '관계법규' : '관리실무'; }
   function scoreOf(c) {
     var m = /([\d.]+)\s*점/.exec((c.req && c.req.score) || '');
     return m ? m[1] + '점' : '';
@@ -65,7 +84,7 @@
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
   }
   function flagChips(c) {
     var out = '';
@@ -76,8 +95,26 @@
   }
   function statusMark(c) {
     if (P.done[c.id]) return '<span class="mark done" title="암기 완료">✓</span>';
-    if (P.review[c.id]) return '<span class="mark review" title="다시 볼 것">!</span>';
+    if (P.review[c.id] || P.wrong[c.id]) return '<span class="mark review" title="다시 볼 것·오답">!</span>';
     return '<span class="mark">·</span>';
+  }
+  function fmtDate(ms) {
+    var d = new Date(ms || Date.now());
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function fmtDuration(ms) {
+    var s = Math.max(0, Math.round((ms || 0) / 1000));
+    var m = Math.floor(s / 60);
+    return m ? (m + '분 ' + (s % 60) + '초') : (s + '초');
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
   }
 
   /* ───────────── 필터 ───────────── */
@@ -90,11 +127,14 @@
       if (f.flag === 'changed' && c.flags.indexOf('changed') < 0) return false;
       if (f.flag === 'unverified' && c.flags.indexOf('unverified') < 0) return false;
       if (f.flag === 'note' && c.flags.indexOf('note') < 0) return false;
-      if (f.status === 'review' && !P.review[c.id]) return false;
+      if (f.status === 'review' && !(P.review[c.id] || P.wrong[c.id])) return false;
       if (f.status === 'done' && !P.done[c.id]) return false;
       if (f.status === 'todo' && (P.done[c.id] || P.review[c.id])) return false;
       return true;
     });
+  }
+  function reviewUnion() {
+    return D.cards.filter(function (c) { return P.review[c.id] || P.wrong[c.id]; });
   }
   function filterCountText() {
     var n = filtered().length;
@@ -131,13 +171,13 @@
     var statusOpts = [
       { v: 'all', t: '전체' },
       { v: 'todo', t: '안 본 카드' },
-      { v: 'review', t: '다시 볼 것', n: Object.keys(P.review).length },
+      { v: 'review', t: '다시 볼 것·오답', n: reviewUnion().length },
       { v: 'done', t: '암기 완료', n: Object.keys(P.done).length, cls: 'mint' }
     ];
     return '' +
       '<div class="fg"><div class="fg-label">과목</div>' + pills('subject', subj) + '</div>' +
-      '<div class="fg"><div class="fg-label">회차 (제23~29회 · 2020~2026)</div>' + pills('round', rounds) + '</div>' +
-      '<div class="fg"><div class="fg-label">기출 빈출도 (반복 출제 회차)</div>' + pills('star', starOpts) + '</div>' +
+      '<div class="fg"><div class="fg-label">회차 (제20~29회 · 2017~2026 · 10개년)</div>' + pills('round', rounds) + '</div>' +
+      '<div class="fg"><div class="fg-label">기출 빈출도 (10개년 반복 출제 회차)</div>' + pills('star', starOpts) + '</div>' +
       '<div class="fg"><div class="fg-label">주의 카드</div>' + pills('flag', flagOpts) + '</div>' +
       '<div class="fg"><div class="fg-label">학습 상태</div>' + pills('status', statusOpts) + '</div>';
   }
@@ -146,12 +186,20 @@
   function appbarHtml() {
     return '<header class="appbar">' +
       '<div class="brand"><img src="icons/icon-192.png" alt="부엉이 에듀">' +
-      '<div><b>주택관리사보 2차 주관식</b><span>부엉이 에듀 · 기출카드 224</span></div></div>' +
-      '<span class="ver">v1 · ' + esc(D.meta.buildHash || '') + '</span>' +
+      '<div><b>주택관리사보 2차 주관식</b><span>부엉이 에듀 · 기출카드 ' + D.meta.count + '</span></div></div>' +
+      '<span class="ver">v2 · ' + esc(D.meta.buildHash || '') + '</span>' +
       '</header>';
   }
+  function tabFor() {
+    if (ui.view === 'list') return 'list';
+    if (ui.view === 'exam') return 'exam';
+    if (ui.view === 'ach' || ui.view === 'review') return 'ach';
+    if (ui.view === 'info') return 'info';
+    if (ui.view === 'study' && ui.prevView === 'exam') return 'exam';
+    return 'home';
+  }
   function tabbarHtml() {
-    var active = ui.view === 'list' ? 'list' : (ui.view === 'review' ? 'review' : (ui.view === 'info' ? 'info' : 'home'));
+    var active = tabFor();
     var rc = Object.keys(P.review).length;
     function tb(k, label, svg, badge) {
       return '<button class="' + (active === k ? 'on' : '') + '" data-act="nav" data-v="' + k + '" aria-label="' + label + '">' +
@@ -159,14 +207,48 @@
     }
     var icHome = '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg>';
     var icCards = '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="15" rx="2.5"/><path d="M7 3h11a2.5 2.5 0 0 1 2.5 2.5V18"/><path d="M6.5 11h7M6.5 14.5h7M6.5 18h4"/></svg>';
-    var icReview = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M12 8v4.5l3 1.8"/></svg>';
+    var icExam = '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 12.5l2.3 2.3 4.2-4.5"/><path d="M8.5 18h7"/></svg>';
+    var icAch = '<svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20v-7"/><path d="M12 20V6"/><path d="M17 20v-10"/></svg>';
     var icInfo = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg>';
     return '<nav class="tabbar" aria-label="주요 메뉴">' +
       tb('home', '홈', icHome) +
-      tb('list', '카드목록', icCards) +
-      tb('review', '다시 볼 것', icReview, rc ? rc : 0) +
+      tb('list', '카드', icCards) +
+      tb('exam', '시험', icExam) +
+      tb('ach', '성취도', icAch, rc ? rc : 0) +
       tb('info', '안내', icInfo) +
       '</nav>';
+  }
+
+  /* ───────────── 학업성취도 집계 ───────────── */
+  function cardMastery(c) {
+    var s = P.stats[c.id];
+    if (!s || !s.n) return 0;
+    if (s.lastOk) return 100;
+    return Math.max(0, Math.min(100, Math.round((s.lastAcc || 0) * 100)));
+  }
+  function groupAgg(cards) {
+    var n = cards.length, msum = 0, cb = 0, tb = 0, att = 0, mas = 0, wr = 0;
+    cards.forEach(function (c) {
+      msum += cardMastery(c);
+      var s = P.stats[c.id];
+      if (s && s.n) { att++; cb += s.cb || 0; tb += s.tb || 0; }
+      if (s && s.lastOk) mas++;
+      if (P.wrong[c.id]) wr++;
+    });
+    return {
+      n: n, mastery: n ? Math.round(msum / n) : 0,
+      acc: tb ? Math.round(cb / tb * 100) : 0,
+      attempted: att, mastered: mas, wrong: wr, cb: cb, tb: tb
+    };
+  }
+  function overallAgg() { return groupAgg(D.cards); }
+  function wrongList() {
+    return D.cards.filter(function (c) { return !!P.wrong[c.id]; })
+      .sort(function (a, b) {
+        var wa = (P.wrong[a.id] && P.wrong[a.id].n) || 0, wb = (P.wrong[b.id] && P.wrong[b.id].n) || 0;
+        if (wb !== wa) return wb - wa;
+        return (a.round - b.round) || (a.qno - b.qno);
+      });
   }
 
   /* ───────────── 홈 ───────────── */
@@ -176,24 +258,23 @@
     var reviewN = Object.keys(P.review).length;
     var pct = Math.round(doneN / total * 100);
     var fN = filtered().length;
-
+    var ag = overallAgg();
     var last = P.lastId && byId[P.lastId] ? byId[P.lastId] : null;
     var startLabel = last ? '이어서 학습' : '학습 시작';
     var startSub = last
       ? ('지난 카드 · 제' + last.round + '회 ' + last.qno + '번')
-      : '제23회 49번부터 · 카드 3장씩 암기';
-
+      : '제20회 49번부터 · 카드 3장씩 암기';
     return appbarHtml() +
       '<div class="page">' +
       '<section class="hero">' +
         '<div class="hero-top"><div class="hero-owl"><img src="icons/icon-192.png" alt="부엉이"></div>' +
           '<div><div class="hero-kicker">부엉이 에듀 · 주택관리사보 2차</div><div class="hero-title">주관식·논술 기출 학습 카드</div></div></div>' +
         '<h1>문제 → 쟁점·조문 →<br>답안 뼈대 3종 카드</h1>' +
-        '<div class="sub">제23~29회 주관식 기출 <b>' + total + '문항 전수</b>를 카드 3장으로 정리했습니다. 빈칸 키워드를 가리고 직접 답을 써 본 뒤 펼쳐 보세요.</div>' +
+        '<div class="sub">제20~29회(2017~2026) 주관식 기출 <b>' + total + '문항 전수</b>를 카드 3장으로 정리했습니다. 빈칸 키워드를 가리고 직접 답을 써 본 뒤 펼쳐 보세요.</div>' +
         '<div class="chips">' +
           '<span class="chip gold">카드 ' + total + ' / ' + total + '</span>' +
-          '<span class="chip">제23~29회 · 7회차</span>' +
-          '<span class="chip">2과목 · 각 112문항</span>' +
+          '<span class="chip">제20~29회 · 10개년</span>' +
+          '<span class="chip">2과목 · 각 ' + m.subjectDist['주택관리관계법규'] + '문항</span>' +
           '<span class="chip ' + (m.stats.changed ? 'amber' : '') + '">개정·삭제 ' + m.stats.changed + '건</span>' +
           '<span class="chip">법령 ' + esc(m.lawVerifiedAt) + ' 기준</span>' +
         '</div>' +
@@ -202,13 +283,27 @@
           '<div class="progress-info">' +
             '<div class="t"><span>암기 완료</span><span><b>' + doneN + '</b> / ' + total + '</span></div>' +
             '<div class="pbar"><i style="width:' + pct + '%"></i></div>' +
-            '<div class="s"><span>다시 볼 것 <b>' + reviewN + '</b></span><span>남은 카드 <b>' + (total - doneN) + '</b></span></div>' +
+            '<div class="s"><span>다시 볼 것 <b>' + reviewN + '</b></span><span>남은 카드 <b>' + (total - doneN) + '</b></span><span>학업성취도 <b>' + ag.mastery + '%</b></span></div>' +
           '</div>' +
         '</div>' +
         '<button class="cta" data-act="start">' +
           '<span class="play">▶</span>' +
           '<span class="cta-t"><b>' + startLabel + '</b><span>' + esc(startSub) + '</span></span>' +
           '<span class="arr">→</span>' +
+        '</button>' +
+        '<button class="cta alt" data-act="nav" data-v="exam">' +
+          '<span class="play">🎯</span>' +
+          '<span class="cta-t"><b>시험 모드 — 랜덤 실전 테스트</b><span>랜덤 10·20·전체 · 글/마이크 채점</span></span>' +
+          '<span class="arr">→</span>' +
+        '</button>' +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>학업성취도 · 오답노트</h2><small>시험 모드 결과 자동 반영</small></div>' +
+        '<button class="ach-mini" data-act="nav" data-v="ach">' +
+          '<div class="am-top"><b>학업성취도</b><span class="am-pct">' + ag.mastery + '<small>%</small></span></div>' +
+          '<div class="pbar"><i style="width:' + ag.mastery + '%"></i></div>' +
+          '<div class="am-sub"><span>푼 문항 <b>' + ag.attempted + '</b>/' + total + '</span><span>정답률 <b>' + ag.acc + '%</b></span><span>마스터 <b>' + ag.mastered + '</b></span><span>오답노트 <b>' + ag.wrong + '</b></span></div>' +
         '</button>' +
       '</section>' +
 
@@ -225,12 +320,12 @@
       '<section class="section">' +
         '<div class="sec-title"><h2><i>◆</i>한눈에 보기</h2><small>Q-Net 공개 기출 · law.go.kr 대조</small></div>' +
         '<div class="statgrid">' +
-          '<button class="stat" data-act="nav" data-v="list"><b>' + total + '<small>장</small></b><span>기출 카드 전수 (제23~29회)</span></button>' +
+          '<button class="stat" data-act="nav" data-v="list"><b>' + total + '<small>장</small></b><span>기출 카드 전수 (제20~29회 10개년)</span></button>' +
           '<button class="stat" data-act="filter-go" data-f="flag" data-v="changed"><b>' + m.stats.changed + '<small>건</small></b><span>개정·삭제 주의 — 시험 시점 법령 재확인</span></button>' +
-          '<button class="stat" data-act="filter-go" data-f="star" data-v="3"><b>' + m.starDist['3'] + '<small>장</small></b><span>★★★ 5개 회차 반복 핵심 논점</span></button>' +
-          '<button class="stat" data-act="nav" data-v="info"><b>' + m.stats.lawQuotes + '<small>/224</small></b><span>law.go.kr 원문 직결 카드</span></button>' +
+          '<button class="stat" data-act="filter-go" data-f="star" data-v="3"><b>' + m.starDist['3'] + '<small>장</small></b><span>★★★ 5개 회차 이상 반복 핵심 논점</span></button>' +
+          '<button class="stat" data-act="nav" data-v="info"><b>' + m.stats.lawQuotes + '<small>/' + total + '</small></b><span>law.go.kr 원문 직결 카드</span></button>' +
         '</div>' +
-        '<p class="notice-line">출처: ' + esc(m.source) + ' · 법령 대조일 ' + esc(m.lawVerifiedAt) + ' (law.go.kr 현행 원문). 기출 당시 공식 정답을 그대로 보존하되, 현행 조문이 바뀐 카드는 배지로 표시했습니다.</p>' +
+        '<p class="notice-line">출처: ' + esc(m.source) + ' · 법령 대조 ' + esc(m.lawVerifiedAt) + ' (law.go.kr 현행 원문, 제20~22회 12/29 · 제23~29회 12/28). 기출 당시 공식 정답을 그대로 보존하되, 현행 조문이 바뀐 카드는 배지로 표시했습니다.</p>' +
       '</section>' +
       '</div>' + tabbarHtml();
   }
@@ -243,7 +338,7 @@
         '<div class="row-meta">' +
           '<span class="chip">' + c.round + '회 ' + c.qno + '번</span>' +
           '<span class="chip ' + subjCls(c.subject) + '">' + sub + '</span>' +
-          '<span class="chip gold">' + stars(c.star) + '</span>' +
+          '<span class="chip gold">' + stars(c.star) + ' ' + c.repeatRounds + '회차</span>' +
           flagChips(c) +
         '</div>' +
         '<div class="rt">' + esc(c.title) + '</div>' +
@@ -273,7 +368,7 @@
 
   /* ───────────── 다시 볼 것 ───────────── */
   function reviewHtml() {
-    var list = D.cards.filter(function (c) { return P.review[c.id]; });
+    var list = D.cards.filter(function (c) { return P.review[c.id] || P.wrong[c.id]; });
     var body = list.map(rowHtml).join('');
     return appbarHtml() +
       '<div class="page">' +
@@ -281,7 +376,7 @@
         (list.length ? '<button class="pill" data-act="start-review">다시 볼 것 전체 학습 ▶</button>' : '') + '</div>' +
       (list.length ? body :
         '<div class="empty"><div class="e-ico">🔁</div><b>다시 볼 것으로 표시한 카드가 없습니다</b>' +
-        '<p>학습 화면 아래 <b>다시 볼 것</b> 버튼을 누르면 여기에 모입니다.<br>기록은 이 기기에만 저장됩니다.</p>' +
+        '<p>학습 화면 아래 <b>다시 볼 것</b> 버튼을 누르거나, 시험 모드에서 틀리면 여기에 모입니다.<br>기록은 이 기기에만 저장됩니다.</p>' +
         '<button class="cta" data-act="nav" data-v="home"><span class="cta-t"><b>홈으로 가기</b></span></button></div>') +
       '</div>' + tabbarHtml();
   }
@@ -301,19 +396,25 @@
     return appbarHtml() +
       '<div class="page">' +
       '<section class="section" style="margin-top:6px">' +
-        '<div class="sec-title"><h2><i>◆</i>출처와 사용법</h2><small>v1 · ' + esc(m.buildHash || '') + '</small></div>' +
+        '<div class="sec-title"><h2><i>◆</i>출처와 사용법</h2><small>v2 · ' + esc(m.buildHash || '') + '</small></div>' +
         '<div class="infocard"><h3>📚 기출 출처</h3>' +
           '<p>' + esc(m.source) + '</p>' +
-          '<p style="margin-top:6px">제23~29회(2020~2026) 주관식 <b>224문항 전수</b> — 주택관리관계법규 112 · 공동주택관리실무 112.</p></div>' +
-        '<div class="infocard"><h3>🃏 카드 3종 구성</h3>' +
-          '<ul><li><b>카드 1</b> 문제 원문 · 회차 · 과목 · 배점 · 기출 빈출도(★~★★★) · 반복 출제 이력</li>' +
+          '<p style="margin-top:6px">제20~29회(2017~2026) 주관식 <b>320문항 전수</b> — 과목별 160 · 160, 회차별 32문항(제20회 2017 ~ 제29회 2026).</p></div>' +
+        '<div class="infocard"><h3>🃏 학습 모드 — 카드 3종 구성</h3>' +
+          '<ul><li><b>카드 1</b> 문제 원문 · 회차 · 과목 · 배점 · 기출 빈출도(★~★★★) · 10개년 반복 출제 이력</li>' +
           '<li><b>카드 2</b> 핵심 쟁점 · 비교 포인트 · 근거 조문 law.go.kr 원문 직결 · 개정/삭제 주의 배지</li>' +
           '<li><b>카드 3</b> 모범 답안 뼈대(핵심 키워드 가리기/보기) · 채점 체크포인트 · 함정</li></ul></div>' +
+        '<div class="infocard"><h3>🎯 시험 모드 — 랜덤 출제 · 글쓰기/마이크 채점</h3>' +
+          '<ul><li><b>랜덤 출제</b>: 10문항 · 20문항 · 전체, 과목(전체/관계법규/실무) 선택. <b>오답·미암기 우선(마스터 모드)</b>를 켜면 틀렸거나 아직 익히지 않은 문항부터 냅니다.</li>' +
+          '<li><b>글로 쓰기</b>: 빈칸마다 입력 → 자동 채점. 띄어쓰기·쉼표·단위(cm/센티미터, ㎡/제곱미터, %/퍼센트 등)·한글 수사(육십=60)·인정 답안을 반영하고, 틀린 칸만 빨갛게 표시하며 정답을 비교해 줍니다.</li>' +
+          '<li><b>말로 답하기</b>: 각 빈칸의 🎤 버튼 → 한국어 음성인식(Web Speech API) 결과가 입력창에 들어가고, 확인·수정한 뒤 채점합니다. 음성인식을 지원하지 않거나 마이크 권한이 거부되면 글로 입력하라는 안내가 나옵니다.</li>' +
+          '<li><b>연동</b>: 시험 채점 결과는 학업성취도(%)·오답노트·취약 큐에 자동으로 쌓이고, 틀린 문항은 ‘다시 볼 것’에도 들어갑니다.</li></ul></div>' +
         '<div class="infocard"><h3>⚖️ 법령 대조</h3>' +
-          '<p>기준일 <b>' + esc(m.lawVerifiedAt) + '</b> · 국가법령정보센터(law.go.kr) 현행 원문(본문·별표 PDF 포함).</p>' +
+          '<p>기준일 <b>' + esc(m.lawVerifiedAt) + '</b> · 국가법령정보센터(law.go.kr) 현행 원문(본문·별표 PDF 포함). ' + esc(m.lawVerifiedNote || '') + '</p>' +
           '<ul><li>근거 조문 원문 직결: <b>' + m.stats.lawQuotes + ' / ' + m.count + '</b> 카드 (원문 미확보 ' + m.stats.noQuote + '카드는 공식 정답만 확인)</li>' +
           '<li>개정·삭제·이동 주의: <b>' + m.stats.changed + '건</b> — 기출 당시 정답은 보존, 현행 조문과 다름을 카드에 표시</li>' +
-          '<li>원문 미확보·고시 위임: <b>' + m.stats.unverified + '건</b> · 확인 메모: <b>' + m.stats.noteOnly + '건</b></li></ul>' +
+          '<li>원문 미확보·고시 위임: <b>' + m.stats.unverified + '건</b> · 확인 메모: <b>' + m.stats.noteOnly + '건</b></li>' +
+          '<li>10개년 반복 논점: <b>' + m.stats.issues + '개</b> 논점 중 <b>' + m.stats.repeatIssues + '개</b>가 2개 회차 이상 반복</li></ul>' +
           '<p style="margin-top:8px;color:#ffcf9a">⚠ 기출 당시 공식 정답을 그대로 담았습니다. 시험 시점의 현행 법령·교재로 바뀐 조문을 반드시 재확인하세요.</p></div>' +
       '</section>' +
 
@@ -330,18 +431,19 @@
       '</section>' +
 
       '<section class="section">' +
-        '<div class="sec-title"><h2><i>◆</i>검증 수치</h2><small>2026-12-28 자동 검증</small></div>' +
+        '<div class="sec-title"><h2><i>◆</i>검증 수치</h2><small>2026-12-29 자동 검증</small></div>' +
         '<div class="infocard"><ul>' +
-          '<li>문제 원문 ↔ Q-Net 문제지 PDF: <b>' + esc(v.questionMatch || '-') + '</b> (표 4문항은 구조에 맞춰 수동 정리, 숫자·문구 동일)</li>' +
+          '<li>문항 원문 ↔ Q-Net 문제지 PDF: <b>' + esc(v.questionMatch || '-') + '</b></li>' +
           '<li>공식 최종정답 원문 보존: <b>' + esc(v.answerRawMatch || '-') + '</b></li>' +
           '<li>답안 뼈대에 모든 빈칸 정답 포함: <b>' + esc(v.answerSentenceContainsAll || '-') + '</b></li>' +
           '<li>카드 구조(논점≥3 · 비교≥1 · 채점≥2 · 함정≥1): <b>' + esc(v.structureOk || '-') + '</b></li>' +
           '<li>근거 조문 원문에 공식 정답 용어·숫자 포함: <b>' + esc(v.primaryQuoteContainsAnswer || '-') + '</b></li>' +
+          '<li>빈칸 수: <b>' + m.stats.blanks + '개</b> (인정 답안 확장 ' + m.stats.multiAccept + '칸)</li>' +
         '</ul></div>' +
         '<div class="infocard"><h3>💾 학습 기록 저장</h3>' +
-          '<p><b>암기 완료</b>·<b>다시 볼 것</b>과 마지막으로 본 카드가 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않으며, 브라우저 저장소를 지우면 함께 지워집니다.</p></div>' +
+          '<p><b>암기 완료</b>·<b>다시 볼 것</b>·마지막으로 본 카드와 <b>시험 기록·학업성취도·오답노트</b>가 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않으며, 브라우저 저장소를 지우면 함께 지워집니다.</p></div>' +
         '<div class="infocard"><h3>🦉 부엉이 에듀</h3>' +
-          '<p>주택관리사보 1차 OX 문제집과 같은 계열의 로열 블루 테마입니다. 이 앱은 2차 주관식 전용 학습 카드로, 인터넷 연결이 없어도 한 번 연 뒤에는 오프라인으로도 열립니다.</p></div>' +
+          '<p>주택관리사보 1차 OX 문제집과 같은 계열의 로열 블루 테마입니다. 이 앱은 2차 주관식 전용 학습 카드 + 시험 모드로, 인터넷 연결이 없어도 한 번 연 뒤에는 오프라인으로도 열립니다(음성인식은 브라우저 서비스 사용).</p></div>' +
       '</section>' +
       '</div>' + tabbarHtml();
   }
@@ -357,7 +459,7 @@
     var rh = c.repeatHistory.map(function (h) {
       var cur = (h.round === c.round && h.qno === c.qno);
       return '<li class="' + (cur ? 'cur' : '') + '"><span class="rr">' + h.round + '회 ' + h.qno + '번</span>' +
-        '<span class="ra">' + esc(h.answer) + '</span><span class="rs">' + (cur ? '이 카드' : esc((h.subject || '').replace('주택관리관계법규', '관계법규').replace('공동주택관리실무', '실무'))) + '</span></li>';
+        '<span class="ra">' + esc(h.answer) + '</span><span class="rs">' + (cur ? '이 카드' : esc(subjShort(h.subject || ''))) + '</span></li>';
     }).join('');
     return '<div class="seclabel">카드 1 · 문제 원문</div>' +
       '<div class="qorig">' + esc(c.question) + '</div>' +
@@ -368,7 +470,7 @@
         '<div class="blanklist">' + b + '</div>' +
       '</div>' +
       '<div class="repeatbox">' +
-        '<div class="rb-t">기출 빈출도 <b>' + esc(starText(c)) + '</b> · <b>' + c.repeatItems + '문항</b> 출제</div>' +
+        '<div class="rb-t">기출 빈출도 <b>' + esc(starText(c)) + '</b> · <b>' + c.repeatItems + '문항</b> 출제 <span class="rb-10y">10개년 제20~29회</span></div>' +
         '<ul class="rep">' + rh + '</ul>' +
       '</div>';
   }
@@ -458,10 +560,16 @@
     var traps = c.c3.traps.map(function (s) {
       return '<li><span class="b">!</span><p>' + esc(s) + '</p></li>';
     }).join('');
+    var st = P.stats[c.id];
+    var statLine = (st && st.n)
+      ? '<div class="study-stat">시험 기록 <b>' + st.n + '회</b> · 최근 ' + (st.lastOk ? '완전 정답' : '정답률 ' + Math.round((st.lastAcc || 0) * 100) + '%')
+        + (P.wrong[c.id] ? ' · <span class="ws-wrong">오답노트 ' + P.wrong[c.id].n + '회</span>' : '') + '</div>'
+      : '';
 
     return '<div class="seclabel">카드 3 · 모범 답안 뼈대 · 채점 포인트</div>' +
       head + keyBlock +
       '<div class="ansbox"><div class="ansline">' + sentenceHtml(c) + '</div>' + raw + '</div>' +
+      statLine +
       '<h4 class="h4 mint">✓ 채점 체크포인트 <small>' + c.c3.scoring.length + '개</small></h4>' +
       '<ul class="pts scoring">' + scoring + '</ul>' +
       '<h4 class="h4 amber">! 함정 주의 <small>' + c.c3.traps.length + '개</small></h4>' +
@@ -473,7 +581,7 @@
     if (!c) return '';
     var n = queue.length, pos = ui.idx + 1;
     var pct = Math.round(pos / n * 100);
-    var isDone = !!P.done[c.id], isRev = !!P.review[c.id];
+    var isDone = !!P.done[c.id], isRev = !!(P.review[c.id] || P.wrong[c.id]);
     var sc = scoreOf(c);
     var body = ui.tab === 1 ? card1Html(c) : (ui.tab === 2 ? card2Html(c) : card3Html(c));
     var tabBtn = function (t, label) {
@@ -509,30 +617,652 @@
       '</div>';
   }
 
+  /* ═════════════ 시험 모드 ═════════════ */
+  function examCfg() {
+    if (!P.examCfg) P.examCfg = { subject: 'all', size: 10, priority: false };
+    return P.examCfg;
+  }
+  function poolFor(subject) {
+    return D.cards.filter(function (c) { return subject === 'all' || c.subject === subject; });
+  }
+  function isMastered(c) {
+    var s = P.stats[c.id];
+    return (s && s.lastOk) || P.done[c.id];
+  }
+  function buildExamIds(size, subject, priorityOn) {
+    var pool = poolFor(subject);
+    var bySize = size === 'all' || size === '전체' ? pool.length : Math.min(Number(size) || 10, pool.length);
+    if (priorityOn) {
+      var t0 = [], t1 = [], t2 = [];
+      pool.forEach(function (c) {
+        if (P.wrong[c.id]) t0.push(c);
+        else if (!isMastered(c)) t1.push(c);
+        else t2.push(c);
+      });
+      return shuffle(t0).concat(shuffle(t1), shuffle(t2)).slice(0, bySize).map(function (c) { return c.id; });
+    }
+    return shuffle(pool).slice(0, bySize).map(function (c) { return c.id; });
+  }
+  function startExam(opts) {
+    var cfg = examCfg();
+    var subject = opts && opts.subject != null ? opts.subject : cfg.subject;
+    var size = opts && opts.size != null ? opts.size : cfg.size;
+    var priority = opts && opts.priority != null ? opts.priority : cfg.priority;
+    var ids = (opts && opts.ids) ? opts.ids.slice() : buildExamIds(size, subject, priority);
+    if (!ids.length) { toast('출제할 문항이 없습니다'); return; }
+    var label = (opts && opts.label) ? opts.label
+      : ((subject === 'all' ? '전체' : (subject === '주택관리관계법규' ? '관계법규' : '관리실무')) +
+         ' · ' + (size === 'all' || size === '전체' ? '전체 ' + ids.length + '문항' : ids.length + '문항') +
+         (priority ? ' · 오답·미암기 우선' : ' · 랜덤'));
+    P.exam = {
+      ids: ids, idx: 0, subject: subject, size: size, priority: !!priority, label: label,
+      answers: {}, graded: {}, startedAt: Date.now(), finished: false, summary: null
+    };
+    ui.view = 'exam'; ui.examSetup = false;
+    saveState();
+    render();
+  }
+
+  /* ── 채점 정규화 ── */
+  var UNIT_WORDS = '센티미터|밀리미터|킬로미터|제곱미터|세제곱미터|평방미터|입방미터|퍼센트|프로센트|섭씨|화씨|데시벨|헥토파스칼|킬로파스칼|메가파스칼|킬로와트시|킬로와트|메가와트|암페어|볼트|와트|암페아|룩스|톤|개월|시간|세대|년|월|일|분|초|층|개|명|원|점|회|배|cm|mm|km|kg|mg|㎡|㎥|m2|m3|m²|m³|㎜|㎞|㎏|ℓ|hz|kw|kwh|mw|kpa|mpa|pa|ppm|lx|db|cm|mm|km|v|a|w|l|t|h|s|%|℃|°c';
+  var UNIT_RE = new RegExp('(\\d)\\s*(?:' + UNIT_WORDS + ')(?![가-힣a-z])', 'gi');
+  var KO_DIGIT = { '영': 0, '공': 0, '일': 1, '이': 2, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9 };
+  var KO_UNIT = { '십': 10, '백': 100, '천': 1000, '만': 10000, '억': 100000000 };
+
+  function normForCompare(s) {
+    if (s == null) return '';
+    var t = String(s);
+    try { t = t.normalize('NFKC'); } catch (e) { /* ignore */ }
+    t = t.toLowerCase();
+    t = t.replace(UNIT_RE, '$1');
+    t = t.replace(/\/\s*(?:h|hr|hour|시간)\b/g, '');
+    t = t.replace(/[\s,.'"“”‘’`()\[\]{}]/g, '');
+    t = t.replace(/[·ㆍ∙]/g, '');
+    t = t.replace(/[+]+$/, '');
+    return t;
+  }
+  function koNumVal(s) {
+    if (!s || !/^[영공일이삼사오육칠팔구십백천만억]+$/.test(s)) return null;
+    var total = 0, section = 0, digit = 0;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (KO_DIGIT[ch] != null) { digit = KO_DIGIT[ch]; }
+      else if (KO_UNIT[ch] != null) {
+        var u = KO_UNIT[ch];
+        if (u >= 10000) { section = (section + digit) * u; total += section; section = 0; digit = 0; }
+        else { section += (digit || 1) * u; digit = 0; }
+      } else { return null; }
+    }
+    return total + section + digit;
+  }
+  function numberValue(str) {
+    var s = normForCompare(str);
+    if (!s) return null;
+    if (/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+    var mixed = /^(-?[\d.]+)?([영공일이삼사오육칠팔구십백천만억]+)$/.exec(s);
+    if (mixed) {
+      var lead = mixed[1] ? parseFloat(mixed[1]) : 1;
+      var kv = koNumVal(mixed[2]);
+      if (kv != null) return lead * kv;
+    }
+    var k2 = koNumVal(s);
+    if (k2 != null) return k2;
+    return null;
+  }
+  function blankCorrect(input, accept) {
+    var inp = normForCompare(input);
+    if (!inp) return false;
+    var arr = (accept && accept.length) ? accept : [];
+    for (var i = 0; i < arr.length; i++) {
+      if (normForCompare(arr[i]) === inp) return true;
+    }
+    var iv = numberValue(inp);
+    if (iv != null) {
+      for (var j = 0; j < arr.length; j++) {
+        var av = numberValue(arr[j]);
+        if (av != null && Math.abs(iv - av) < 1e-9) return true;
+      }
+    }
+    return false;
+  }
+  function gradeCard(c, answerMap) {
+    var detail = {}, correct = 0, total = 0;
+    (c.req.blanks || []).forEach(function (b) {
+      total++;
+      var v = (answerMap && answerMap[b.blank]) || '';
+      var ok = blankCorrect(v, b.accept || [b.answer]);
+      detail[b.blank] = ok;
+      if (ok) correct++;
+    });
+    return { ok: total > 0 && correct === total, correct: correct, total: total, detail: detail };
+  }
+  function recordAttempt(c, res) {
+    var s = P.stats[c.id] || { n: 0, cb: 0, tb: 0, lastOk: false, lastAcc: 0, lastAt: 0 };
+    s.n++; s.cb += res.correct; s.tb += res.total;
+    s.lastOk = res.ok; s.lastAcc = res.total ? res.correct / res.total : 0; s.lastAt = Date.now();
+    P.stats[c.id] = s;
+    if (res.ok) {
+      delete P.wrong[c.id];
+      if (P.review[c.id]) delete P.review[c.id];
+    } else {
+      P.wrong[c.id] = { n: ((P.wrong[c.id] && P.wrong[c.id].n) || 0) + 1, lastAt: Date.now() };
+      P.review[c.id] = true;
+    }
+  }
+  function finishExam() {
+    var ex = P.exam;
+    ex.finished = true;
+    var ok = 0, partial = 0, cb = 0, tb = 0;
+    ex.ids.forEach(function (id) {
+      var g = ex.graded[id];
+      if (!g) return;
+      if (g.ok) ok++; else if (g.correct > 0) partial++;
+      cb += g.correct; tb += g.total;
+    });
+    ex.summary = { ok: ok, partial: partial, cb: cb, tb: tb, secs: Math.round((Date.now() - ex.startedAt) / 1000) };
+    P.history = (P.history || []).concat([{
+      at: Date.now(), size: ex.ids.length, subject: ex.subject, label: ex.label,
+      priority: !!ex.priority, ok: ok, partial: partial, cb: cb, tb: tb
+    }]);
+    if (P.history.length > 20) P.history = P.history.slice(-20);
+    saveState();
+  }
+  function summaryOf(ex) {
+    if (ex.summary) return ex.summary;
+    var ok = 0, partial = 0, cb = 0, tb = 0;
+    ex.ids.forEach(function (id) {
+      var g = ex.graded[id];
+      if (!g) return;
+      if (g.ok) ok++; else if (g.correct > 0) partial++;
+      cb += g.correct; tb += g.total;
+    });
+    return { ok: ok, partial: partial, cb: cb, tb: tb, secs: 0 };
+  }
+
+  function examSetupHtml() {
+    var cfg = examCfg();
+    var scopeN = poolFor(cfg.subject).length;
+    var ag = overallAgg();
+    var ex = P.exam;
+    var sizes = [
+      { v: '10', t: '10문항' }, { v: '20', t: '20문항' }, { v: 'all', t: '전체 (' + scopeN + ')' }
+    ];
+    function pills(k, opts) {
+      return '<div class="pills">' + opts.map(function (o) {
+        return '<button class="pill ' + (String(cfg[k]) === String(o.v) ? 'on' : '') + '" data-act="ex-cfg" data-k="' + k + '" data-v="' + esc(o.v) + '">' + o.t + '</button>';
+      }).join('') + '</div>';
+    }
+    var subjOpts = [
+      { v: 'all', t: '전체', n: D.meta.count },
+      { v: '주택관리관계법규', t: '주택관리관계법규', n: D.meta.subjectDist['주택관리관계법규'] },
+      { v: '공동주택관리실무', t: '공동주택관리실무', n: D.meta.subjectDist['공동주택관리실무'] }
+    ];
+    var subjHtml = '<div class="pills">' + subjOpts.map(function (o) {
+      return '<button class="pill ' + (String(cfg.subject) === String(o.v) ? 'on' : '') + '" data-act="ex-cfg" data-k="subject" data-v="' + esc(o.v) + '">' + o.t + ' <em>' + o.n + '</em></button>';
+    }).join('') + '</div>';
+    var wantN = (cfg.size === 'all' ? scopeN : Math.min(Number(cfg.size) || 10, scopeN));
+    var wrongN = Object.keys(P.wrong).length;
+    var hist = (P.history || []).slice(-3).reverse();
+
+    return appbarHtml() +
+      '<div class="page">' +
+      '<section class="ex-hero">' +
+        '<div class="ex-kicker">🎯 시험 모드 · 랜덤 출제</div>' +
+        '<h1>묻고, 글로 쓰거나<br>말로 답한다</h1>' +
+        '<div class="sub">10개년 ' + D.meta.count + '문항에서 무작위로 뽑아 실전처럼 테스트합니다. 빈칸마다 직접 입력하거나 🎤 마이크로 말하면 자동으로 채점합니다.</div>' +
+        '<div class="chips">' +
+          '<span class="chip gold">문항 ' + D.meta.count + '</span>' +
+          '<span class="chip">빈칸 ' + D.meta.stats.blanks + '</span>' +
+          '<span class="chip">오답노트 ' + wrongN + '</span>' +
+          '<span class="chip">학업성취도 ' + ag.mastery + '%</span>' +
+        '</div>' +
+      '</section>' +
+
+      (ex ? (
+        '<section class="section">' +
+          '<div class="ex-resume-card">' +
+            '<b>' + (ex.finished ? '방금 본 시험 결과' : '진행 중인 시험이 있어요') + '</b>' +
+            '<span>' + esc(ex.label) + ' · ' + (ex.finished ? '결과 보기' : (Math.min(ex.idx + 1, ex.ids.length)) + ' / ' + ex.ids.length + ' 문항') + '</span>' +
+            '<div class="ex-resume-btns">' +
+              '<button class="cta alt" data-act="ex-resume"><span class="play">▶</span><span class="cta-t"><b>' + (ex.finished ? '결과 다시 보기' : '이어서 풀기') + '</b><span>' + esc(ex.label) + '</span></span><span class="arr">→</span></button>' +
+            '</div>' +
+            (!ex.finished ? '<button class="linkbtn" data-act="ex-abandon">이 시험 버리고 새로 시작</button>' : '') +
+          '</div>' +
+        '</section>'
+      ) : '') +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>출제 설정</h2><small>시험마다 새로 섞습니다</small></div>' +
+        '<div class="fg"><div class="fg-label">과목</div>' + subjHtml + '</div>' +
+        '<div class="fg"><div class="fg-label">문항 수 (랜덤)</div>' + pills('size', sizes) + '</div>' +
+        '<div class="fg"><div class="fg-label">마스터 모드</div>' +
+          '<button class="switchrow ' + (cfg.priority ? 'on' : '') + '" data-act="ex-toggle-priority" aria-pressed="' + (cfg.priority ? 'true' : 'false') + '">' +
+            '<span class="sw-t"><b>오답·미암기 우선</b><span>틀렸거나 아직 익히지 않은 문항부터 출제 · 현재 오답노트 ' + wrongN + '장</span></span>' +
+            '<span class="sw"><i></i></span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="ex-summary">이번 시험: <b>' + esc(cfg.subject === 'all' ? '전체 ' + D.meta.count + '문항' : (cfg.subject === '주택관리관계법규' ? '주택관리관계법규' : '공동주택관리실무') + ' ' + scopeN + '문항') + '</b> 중 <b>' + wantN + '문항</b> 랜덤 · 오답·미암기 우선 <b>' + (cfg.priority ? '켬' : '끔') + '</b></div>' +
+        '<button class="cta" data-act="ex-start">' +
+          '<span class="play">▶</span>' +
+          '<span class="cta-t"><b>시험 시작</b><span>' + wantN + '문항 랜덤 출제 · 글쓰기/마이크 자동 채점</span></span>' +
+          '<span class="arr">→</span>' +
+        '</button>' +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>어떻게 채점하나요?</h2><small>빈칸별 자동 채점</small></div>' +
+        '<div class="infocard"><ul>' +
+          '<li><b>글로 쓰기</b> — 빈칸에 입력. 띄어쓰기·쉼표·단위(<code>60cm</code>=<code>60센티미터</code>=<code>60</code>, <code>50%</code>=<code>50퍼센트</code>)·한글 수사(<code>육십</code>=<code>60</code>)를 맞춰 채점.</li>' +
+          '<li><b>말로 답하기</b> — 빈칸의 <b>🎤</b> 버튼을 누르고 말하면 인식된 글자가 입력창에 들어옵니다. 확인·수정 후 <b>채점하기</b>.</li>' +
+          '<li>틀린 칸은 빨갛게 표시되고 <b>정답·인정 답안</b>을 나란히 보여 줍니다. 맞힌 칸은 초록색.</li>' +
+          '<li>음성 인식을 지원하지 않는 브라우저이거나 마이크 권한이 거부되면 <b>글로 입력하라는 안내</b>가 나옵니다.</li>' +
+        '</ul></div>' +
+      '</section>' +
+
+      (hist.length ? (
+        '<section class="section">' +
+          '<div class="sec-title"><h2><i>◆</i>최근 모의고사</h2><small>최근 ' + hist.length + '회</small></div>' +
+          '<div class="hist-list">' + hist.map(function (h) {
+            var pct = h.tb ? Math.round(h.cb / h.tb * 100) : 0;
+            return '<div class="hist-row"><span class="hr-d">' + fmtDate(h.at) + '</span><span class="hr-l">' + esc(h.label) + '</span><span class="hr-s">' + h.ok + '/' + h.size + ' 완전정답 · ' + pct + '%</span></div>';
+          }).join('') + '</div>' +
+        '</section>'
+      ) : '') +
+      '</div>' + tabbarHtml();
+  }
+
+  function examRunHtml() {
+    var ex = P.exam;
+    var c = byId[ex.ids[ex.idx]];
+    if (!c) return examResultHtml();
+    var g = ex.graded[c.id] || null;
+    var ansMap = ex.answers[c.id] || {};
+    var n = ex.ids.length, pos = ex.idx + 1;
+    var pct = Math.round(pos / n * 100);
+    var sc = scoreOf(c);
+    var gradedCount = Object.keys(ex.graded).length;
+
+    var blanksHtml = (c.req.blanks || []).map(function (b, i) {
+      var label = b.blank === '단답' ? '답' : b.blank;
+      var val = ansMap[b.blank] || '';
+      var ok = g ? !!g.detail[b.blank] : null;
+      var alts = (b.accept || []).slice(1);
+      var fb = '';
+      if (g) {
+        if (ok) {
+          fb = '<div class="ex-fb ok"><b>✓ 정답</b>' + (val ? ' <span class="mine">내 답: ' + esc(val) + '</span>' : '') + '</div>';
+        } else {
+          fb = '<div class="ex-fb bad"><b>✗ 오답</b> · 정답: <b class="ans">' + esc(b.answer) + '</b>' +
+            (alts.length ? ' <span class="alts">인정 답안: ' + esc(alts.join(', ')) + '</span>' : '') +
+            ' <span class="mine">내 답: ' + esc(val || '(비움)') + '</span></div>';
+        }
+      }
+      return '<div class="ex-b ' + (g ? (ok ? 'ok' : 'bad') : '') + '" data-exb="' + esc(b.blank) + '">' +
+        '<div class="ex-b-head"><span class="bk">' + esc(label) + '</span><span class="ask">' + esc(b.ask || '') + '</span>' +
+        '<span class="ex-b-note">' + esc(b.note || '') + '</span></div>' +
+        '<div class="ex-b-row">' +
+          '<input class="ex-input" type="text" data-act="ex-in" data-b="' + esc(b.blank) + '" value="' + esc(val) + '"' +
+            ' placeholder="' + (b.ask === '숫자' || b.ask === '금액' ? '숫자로 입력' : '답을 입력하세요') + '"' +
+            (b.ask === '숫자' || b.ask === '금액' ? ' inputmode="decimal"' : '') +
+            ' autocomplete="off" autocapitalize="off" spellcheck="false" ' + (g ? 'disabled ' : '') + '>' +
+          '<button class="micbtn" data-act="mic" data-b="' + esc(b.blank) + '"' + (g ? ' disabled' : '') + ' aria-label="' + esc(label) + ' 칸 마이크로 답하기" title="마이크로 말하기">🎤</button>' +
+        '</div>' +
+        fb +
+      '</div>';
+    }).join('');
+
+    var gradeLine = '';
+    if (g) {
+      var cls = g.ok ? 'ok' : (g.correct > 0 ? 'part' : 'bad');
+      var word = g.ok ? '완전 정답! 🎉' : (g.correct > 0 ? '부분 정답' : '오답');
+      gradeLine = '<div class="ex-grade-line ' + cls + '">이 문항: <b>' + g.total + '칸 중 ' + g.correct + '칸 정답</b> — ' + word + '</div>';
+    }
+
+    var bar = g
+      ? '<div class="actionbar ex-bar two">' +
+          '<button class="act" data-act="ex-card">해설 카드</button>' +
+          '<button class="act next" data-act="ex-next">' + (ex.idx >= n - 1 ? '결과 보기 →' : '다음 문항 →') + '</button>' +
+        '</div>'
+      : '<div class="actionbar ex-bar one">' +
+          '<button class="act submit" data-act="ex-submit">채점하기</button>' +
+        '</div>';
+
+    return '<div class="study-head ex-head">' +
+        '<div class="sh-row">' +
+          '<button class="iconbtn" data-act="ex-exit" aria-label="시험 나가기">←</button>' +
+          '<div class="sh-title">' +
+            '<span class="chip gold">시험 모드</span>' +
+            '<span class="chip ' + subjCls(c.subject) + '">' + esc(subjShort(c.subject)) + '</span>' +
+            '<span class="chip">제' + c.round + '회 ' + c.qno + '번</span>' +
+          '</div>' +
+          '<div class="sh-count"><b>' + pos + '</b> / ' + n + '</div>' +
+        '</div>' +
+        '<div class="headbar"><i style="width:' + pct + '%"></i></div>' +
+      '</div>' +
+      '<div class="study-body ex-body">' +
+        '<div class="meta-row">' +
+          '<span class="chip">제' + c.round + '회 · ' + c.year + '</span>' +
+          '<span class="chip">' + c.qno + '번</span>' +
+          (sc ? '<span class="chip">배점 ' + sc + '</span>' : '') +
+          '<span class="chip gold">' + stars(c.star) + ' ' + c.repeatRounds + '회차</span>' +
+          flagChips(c) +
+        '</div>' +
+        '<div class="issue-label">' + esc(c.titleKey) + '</div>' +
+        '<div class="qorig ex-qorig">' + esc(c.question) + '</div>' +
+        '<div class="ex-answer-title">✍️ 빈칸 답 입력 <small>라벨(ㄱ·ㄴ·ㄷ) 순서대로 · 🎤 마이크로 말해도 됩니다</small></div>' +
+        '<div class="ex-blanks">' + blanksHtml + '</div>' +
+        '<div class="mic-note" id="mic-note" role="status" aria-live="polite"></div>' +
+        gradeLine +
+        (g && c.flags.indexOf('changed') >= 0 ? '<div class="ex-flag-note amber">⚠ 이 문항은 개정·삭제 주의 카드입니다 — 기출 당시 정답 기준으로 채점했어요. 카드 2에서 현행 조문을 확인하세요.</div>' : '') +
+        (g && c.flags.indexOf('unverified') >= 0 ? '<div class="ex-flag-note violet">❔ 원문 미확보 카드 — 공식 최종정답 기준으로 채점했어요.</div>' : '') +
+        '<div class="ex-progress-note">채점 완료 ' + gradedCount + ' / ' + n + '문항</div>' +
+      '</div>' + bar;
+  }
+
+  function examResultHtml() {
+    var ex = P.exam;
+    if (!ex) return examSetupHtml();
+    var s = ex.summary || summaryOf(ex);
+    var n = ex.ids.length;
+    var pct = s.tb ? Math.round(s.cb / s.tb * 100) : 0;
+    var accPct = n ? Math.round(s.ok / n * 100) : 0;
+    var rows = ex.ids.map(function (id) {
+      var c = byId[id]; if (!c) return '';
+      var g = ex.graded[id];
+      var cls = !g ? 'none' : (g.ok ? 'ok' : (g.correct > 0 ? 'part' : 'bad'));
+      var word = !g ? '미응시' : (g.ok ? '완전 정답' : (g.correct > 0 ? '부분 ' + g.correct + '/' + g.total : '오답'));
+      var mine = (ex.answers[id] || {});
+      var mineTxt = (c.req.blanks || []).map(function (b) {
+        var v = mine[b.blank] || '';
+        if (!g) return '';
+        return (b.blank === '단답' ? '' : b.blank + ' ') + '[' + (v || '비움') + ']' + (g.detail[b.blank] ? '✓' : '✗');
+      }).filter(Boolean).join(' ');
+      var ansTxt = (c.req.blanks || []).map(function (b) { return (b.blank === '단답' ? '' : b.blank + ' ') + b.answer; }).join(' / ');
+      return '<button class="ex-res-row ' + cls + '" data-act="open-all" data-id="' + esc(c.id) + '">' +
+        '<div class="err-top"><span class="chip">제' + c.round + '회 ' + c.qno + '번</span>' +
+          '<span class="chip ' + subjCls(c.subject) + '">' + esc(subjShort(c.subject)) + '</span>' +
+          '<span class="ex-res-tag ' + cls + '">' + word + '</span></div>' +
+        '<div class="err-title">' + esc(c.title) + '</div>' +
+        (g ? '<div class="err-ans">정답: <b>' + esc(ansTxt) + '</b>' + (mineTxt ? ' · 내 답: ' + esc(mineTxt) : '') + '</div>' : '') +
+      '</button>';
+    }).join('');
+    var wrongN = ex.ids.filter(function (id) { return ex.graded[id] && !ex.graded[id].ok; }).length;
+
+    return appbarHtml() +
+      '<div class="page">' +
+      '<section class="ex-res-hero ' + (s.ok === n ? 'perfect' : '') + '">' +
+        '<div class="ex-res-kicker">모의고사 결과 · ' + esc(ex.label) + '</div>' +
+        '<div class="ex-score"><b>' + s.ok + '</b><span>/ ' + n + '문항 완전정답</span></div>' +
+        '<div class="pbar"><i style="width:' + accPct + '%"></i></div>' +
+        '<div class="ex-res-sub">맞힌 빈칸 <b>' + s.cb + ' / ' + s.tb + '</b> · 정답률 <b>' + pct + '%</b>' + (s.partial ? ' · 부분 정답 <b>' + s.partial + '</b>문항' : '') + ' · ' + fmtDuration(s.secs * 1000) + '</div>' +
+        '<div class="chips">' +
+          '<span class="chip ' + (s.ok === n ? 'mint' : 'gold') + '">' + (s.ok === n ? '전 문항 만점! 🎉' : '틀린 문항 ' + wrongN + '개') + '</span>' +
+          '<span class="chip">오답은 오답노트·취약 큐에 자동 적재</span>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>문항별 결과</h2><small>누르면 학습 카드로 이동</small></div>' +
+        '<div class="ex-res-list">' + rows + '</div>' +
+      '</section>' +
+
+      '<section class="section ex-res-actions">' +
+        (wrongN ? '<button class="cta" data-act="ex-wrong-study"><span class="play">▶</span><span class="cta-t"><b>틀린 문항 다시 학습</b><span>' + wrongN + '문항 · 카드 3종으로 복습</span></span><span class="arr">→</span></button>' : '') +
+        '<button class="cta alt" data-act="ex-wrong-exam" ' + (wrongN ? '' : 'disabled') + '><span class="play">🔁</span><span class="cta-t"><b>틀린 문항으로 한 번 더 시험</b><span>취약 큐 — 같은 문항 재도전</span></span><span class="arr">→</span></button>' +
+        '<div class="two-btn">' +
+          '<button class="btn2" data-act="ex-new">새 시험 보기</button>' +
+          '<button class="btn2" data-act="nav" data-v="ach">학업성취도 보기</button>' +
+        '</div>' +
+      '</section>' +
+      '</div>' + tabbarHtml();
+  }
+
+  /* ── 마이크 (Web Speech API) ── */
+  function srCtor() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+  function micNote(html, cls) {
+    var el = document.getElementById('mic-note');
+    if (!el) return;
+    el.className = 'mic-note' + (cls ? ' ' + cls : '');
+    el.innerHTML = html;
+  }
+  function errmapMic(code) {
+    if (code === 'not-allowed' || code === 'service-not-allowed') return '마이크 권한이 거부됐어요. 브라우저 주소창의 마이크 권한을 허용하거나 <b>글로 입력</b>해 주세요.';
+    if (code === 'no-speech') return '목소리가 들리지 않았어요. 🎤 버튼을 다시 누르고 말씀해 주세요.';
+    if (code === 'audio-capture') return '마이크를 찾을 수 없어요. 마이크 연결을 확인하거나 <b>글로 입력</b>해 주세요.';
+    if (code === 'network') return '음성 인식 서비스에 연결하지 못했어요. <b>글로 입력</b>해 주세요.';
+    if (code === 'language-not-supported') return '이 브라우저는 한국어 음성 인식을 지원하지 않아요. <b>글로 입력</b>해 주세요.';
+    if (code === 'aborted') return '';
+    return '음성 인식에 문제가 생겼어요(' + esc(code) + '). <b>글로 입력</b>해 주세요.';
+  }
+  function stopMicUI() {
+    var on = document.querySelectorAll('.micbtn.on');
+    for (var i = 0; i < on.length; i++) on[i].classList.remove('on');
+    micState.listening = false;
+  }
+  function startMic(btn, label) {
+    var ex = P.exam;
+    if (!ex || ex.finished) return;
+    var c = byId[ex.ids[ex.idx]];
+    if (!c || ex.graded[c.id]) return;
+    if (micState.listening && micState.rec) {
+      try { micState.rec.stop(); } catch (e) { /* ignore */ }
+    }
+    var SR = srCtor();
+    if (!SR) {
+      micNote('이 브라우저는 음성 인식을 지원하지 않아요. <b>글로 입력</b>해 주세요. (Chrome·삼성인터넷 최신 버전에서 사용 가능)', 'warn');
+      toast('음성 인식 미지원 — 글로 입력해 주세요');
+      return;
+    }
+    var rec;
+    try { rec = new SR(); } catch (e) {
+      micNote('음성 인식을 시작하지 못했어요. <b>글로 입력</b>해 주세요.', 'warn');
+      return;
+    }
+    rec.lang = 'ko-KR';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    micState.rec = rec;
+    micState.listening = true;
+    micState.label = label;
+    var box = btn.closest ? btn.closest('.ex-b') : null;
+    var input = box ? box.querySelector('.ex-input') : null;
+    var gotFinal = false;
+
+    rec.onstart = function () {
+      btn.classList.add('on');
+      micNote('🎙️ 듣는 중… <b>' + esc(label === '단답' ? '답' : label) + '</b> 칸의 답을 말씀하세요.', 'live');
+    };
+    rec.onresult = function (ev) {
+      var txt = '', isFinal = false;
+      try {
+        for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          txt += r[0] ? r[0].transcript : '';
+          if (r.isFinal) isFinal = true;
+        }
+      } catch (e) { /* ignore */ }
+      txt = String(txt || '').trim();
+      if (input && txt) {
+        input.value = txt;
+        if (!P.exam.answers[c.id]) P.exam.answers[c.id] = {};
+        P.exam.answers[c.id][label] = txt;
+        saveState();
+      }
+      if (isFinal && txt) {
+        gotFinal = true;
+        micNote('인식된 글자: <b>“' + esc(txt) + '”</b> — 확인·수정한 뒤 <b>채점하기</b>를 누르세요.', 'ok');
+      } else if (txt) {
+        micNote('🎙️ 듣는 중… “' + esc(txt) + '”', 'live');
+      }
+    };
+    rec.onerror = function (ev) {
+      var msg = errmapMic(ev && ev.error);
+      if (msg) micNote(msg, 'warn');
+    };
+    rec.onend = function () {
+      btn.classList.remove('on');
+      micState.listening = false;
+      micState.rec = null;
+      if (gotFinal && input) { try { input.focus(); } catch (e) { /* ignore */ } }
+    };
+    try {
+      rec.start();
+      btn.classList.add('on');
+      micNote('🎙️ 마이크를 준비하는 중…', 'live');
+    } catch (e) {
+      micState.listening = false;
+      micNote('음성 인식을 시작하지 못했어요. <b>글로 입력</b>해 주세요.', 'warn');
+    }
+  }
+
+  /* ───────────── 학업성취도 화면 ───────────── */
+  function barRow(title, sub, pct, right, extra, cls) {
+    pct = Math.max(0, Math.min(100, pct || 0));
+    return '<div class="ach-row ' + (cls || '') + '">' +
+      '<div class="ar-top"><b>' + esc(title) + '</b><span>' + esc(sub || '') + '</span></div>' +
+      '<div class="ach-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="ar-sub"><span>' + (right || '') + '</span>' + (extra ? '<span>' + extra + '</span>' : '') + '</div>' +
+    '</div>';
+  }
+  function achHtml() {
+    var ag = overallAgg();
+    var wrongCards = wrongList();
+    var reviewN = Object.keys(P.review).length;
+    var doneN = Object.keys(P.done).length;
+    var bySubject = D.meta.subjects.map(function (s) {
+      var cards = D.cards.filter(function (c) { return c.subject === s; });
+      return { s: s, g: groupAgg(cards) };
+    });
+    var byRound = D.meta.rounds.map(function (r) {
+      var cards = D.cards.filter(function (c) { return c.round === r; });
+      return { r: r, g: groupAgg(cards) };
+    });
+    var issueCards = {};
+    D.cards.forEach(function (c) {
+      (issueCards[c.issueKey] = issueCards[c.issueKey] || []).push(c);
+    });
+    var rep = D.meta.repeatIssues || [];
+    var singles = (D.meta.issues || []).filter(function (i) { return i.nRounds < 2; });
+    var issueRows = rep.map(function (i) {
+      var g = groupAgg(issueCards[i.key] || []);
+      return barRow(i.label, i.nRounds + '개 회차 · ' + i.count + '문항',
+        g.mastery, '숙달 <b>' + g.mastery + '%</b> · 정답률 <b>' + g.acc + '%</b>',
+        '푼 ' + g.attempted + '/' + g.n + ' · 마스터 ' + g.mastered + (g.wrong ? ' · <span class="ws-wrong">오답 ' + g.wrong + '</span>' : ''), g.wrong ? 'has-wrong' : '');
+    }).join('');
+    var singleRows = singles.map(function (i) {
+      var g = groupAgg(issueCards[i.key] || []);
+      return barRow(i.label, i.nRounds + '개 회차 · ' + i.count + '문항',
+        g.mastery, '숙달 <b>' + g.mastery + '%</b> · 정답률 <b>' + g.acc + '%</b>',
+        '푼 ' + g.attempted + '/' + g.n, g.wrong ? 'has-wrong' : '');
+    }).join('');
+    var wrongRows = wrongCards.map(rowHtml).join('');
+    var reviewOnly = D.cards.filter(function (c) { return P.review[c.id] && !P.wrong[c.id]; });
+    var reviewOnlyRows = reviewOnly.map(rowHtml).join('');
+
+    return appbarHtml() +
+      '<div class="page">' +
+      '<section class="ach-hero">' +
+        '<div class="ach-kicker">📊 학업성취도 · 오답노트 · 마스터 모드</div>' +
+        '<div class="progress-box">' +
+          '<div class="ring" style="--p:' + ag.mastery + '"><b>' + ag.mastery + '<small>%</small></b><span>숙달도</span></div>' +
+          '<div class="progress-info">' +
+            '<div class="t"><span>전체 ' + D.meta.count + '문항 숙달도</span><span><b>' + ag.mastery + '</b>%</span></div>' +
+            '<div class="pbar"><i style="width:' + ag.mastery + '%"></i></div>' +
+            '<div class="s"><span>푼 문항 <b>' + ag.attempted + '</b>/' + D.meta.count + '</span><span>정답률 <b>' + ag.acc + '%</b></span><span>마스터 <b>' + ag.mastered + '</b></span><span>오답 <b>' + ag.wrong + '</b></span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ach-note">시험 모드 채점이 이 기기에 자동으로 쌓입니다. 숙달도는 문항별 최근 정답 상태, 정답률은 지금까지 푼 빈칸 기준입니다. 암기 완료(학습 모드) ' + doneN + '/' + D.meta.count + ' · 다시 볼 것 ' + reviewN + '장.</div>' +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>과목별</h2><small>숙달도 · 정답률</small></div>' +
+        bySubject.map(function (x) {
+          return barRow(x.s === '주택관리관계법규' ? '주택관리관계법규' : '공동주택관리실무', x.g.n + '문항',
+            x.g.mastery, '숙달 <b>' + x.g.mastery + '%</b> · 정답률 <b>' + x.g.acc + '%</b>',
+            '푼 ' + x.g.attempted + '/' + x.g.n + ' · 마스터 ' + x.g.mastered + (x.g.wrong ? ' · <span class="ws-wrong">오답 ' + x.g.wrong + '</span>' : ''), x.g.wrong ? 'has-wrong' : '');
+        }).join('') +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>회차별 (제20~29회 · 2017~2026)</h2><small>10개년</small></div>' +
+        '<div class="ach-list">' + byRound.map(function (x) {
+          return barRow('제' + x.r + '회', D.meta.roundYears[String(x.r)] + '년 · ' + x.g.n + '문항',
+            x.g.mastery, '숙달 <b>' + x.g.mastery + '%</b> · 정답률 <b>' + x.g.acc + '%</b>',
+            '푼 ' + x.g.attempted + '/' + x.g.n + ' · 마스터 ' + x.g.mastered + (x.g.wrong ? ' · <span class="ws-wrong">오답 ' + x.g.wrong + '</span>' : ''), x.g.wrong ? 'has-wrong' : '');
+        }).join('') + '</div>' +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>핵심 논점별 (' + rep.length + '개 반복 논점)</h2><small>10개년 2회차 이상</small></div>' +
+        '<div class="ach-list">' + issueRows + '</div>' +
+        (singles.length ? (
+          '<button class="linkbtn wide" data-act="ach-toggle-issues">' + (ui.achMoreIssues ? '단독 논점 접기 ▲' : '단독 논점 ' + singles.length + '개 더 보기 ▼') + '</button>' +
+          (ui.achMoreIssues ? '<div class="ach-list" style="margin-top:10px">' + singleRows + '</div>' : '')
+        ) : '') +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>오답노트 · 마스터 취약 큐</h2><small>틀린 문항 자동 적재 · ' + wrongCards.length + '장</small></div>' +
+        '<div class="ach-actions">' +
+          '<button class="btn2" data-act="ach-wrong-study" ' + (wrongCards.length ? '' : 'disabled') + '>오답노트 학습 ▶</button>' +
+          '<button class="btn2" data-act="ach-weak-exam" ' + (wrongCards.length ? '' : 'disabled') + '>취약 큐로 시험 ▶</button>' +
+        '</div>' +
+        (wrongCards.length ? '<div class="wrong-list">' + wrongRows + '</div>' :
+          '<div class="empty small"><div class="e-ico">🎯</div><b>아직 오답이 없습니다</b><p>시험 모드에서 틀린 문항이 여기에 자동으로 쌓이고,<br>학습 모드의 <b>다시 볼 것</b>과도 연동됩니다.</p>' +
+          '<button class="cta alt" data-act="nav" data-v="exam"><span class="cta-t"><b>시험 모드로 가기</b></span></button></div>') +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>다시 볼 것 (학습 모드 표시)</h2><small>' + reviewOnly.length + '장 · 시험 오답 자동 포함</small></div>' +
+        (reviewOnly.length ? '<div class="ach-actions"><button class="btn2" data-act="ach-review-study">다시 볼 것 전체 학습 ▶</button></div><div class="wrong-list">' + reviewOnlyRows + '</div>'
+          : '<div class="infocard"><p>학습 모드에서 <b>다시 볼 것</b>을 누르거나 시험에서 틀리면 여기에 모입니다. 지금은 다시 볼 것·오답이 ' + (reviewUnion().length) + '장(오답노트 포함)입니다.</p>' +
+            (reviewUnion().length ? '<button class="btn2" style="margin-top:8px" data-act="ach-review-study">다시 볼 것·오답 전체 학습 ▶</button>' : '') + '</div>') +
+      '</section>' +
+
+      '<section class="section">' +
+        '<div class="sec-title"><h2><i>◆</i>최근 모의고사</h2><small>' + (P.history || []).length + '회 기록</small></div>' +
+        ((P.history || []).length ? '<div class="hist-list">' + P.history.slice(-8).reverse().map(function (h) {
+          var pct = h.tb ? Math.round(h.cb / h.tb * 100) : 0;
+          return '<div class="hist-row"><span class="hr-d">' + fmtDate(h.at) + '</span><span class="hr-l">' + esc(h.label) + '</span><span class="hr-s">' + h.ok + '/' + h.size + ' 완전정답 · ' + pct + '%</span></div>';
+        }).join('') + '</div>' : '<div class="infocard"><p>아직 시험 기록이 없습니다. 시험 모드에서 10문항부터 가볍게 시작해 보세요.</p></div>') +
+        '<button class="linkbtn" data-act="ach-reset">시험 기록·학업성취도 초기화</button>' +
+      '</section>' +
+      '</div>' + tabbarHtml();
+  }
+
   /* ───────────── 렌더 ───────────── */
+  function isExamRun() {
+    return ui.view === 'exam' && !ui.examSetup && P.exam && !P.exam.finished;
+  }
+  function viewHtml() {
+    if (ui.view === 'study') return studyHtml();
+    if (ui.view === 'exam') {
+      if (ui.examSetup || !P.exam) return examSetupHtml();
+      return P.exam.finished ? examResultHtml() : examRunHtml();
+    }
+    if (ui.view === 'ach') return achHtml();
+    if (ui.view === 'home') return homeHtml();
+    if (ui.view === 'list') return listHtml();
+    if (ui.view === 'review') return reviewHtml();
+    return infoHtml();
+  }
   function render() {
     if (!D) return;
-    var html;
-    if (ui.view === 'study') { app.classList.add('study-mode'); html = studyHtml(); }
-    else {
-      app.classList.remove('study-mode');
-      if (ui.view === 'home') html = homeHtml();
-      else if (ui.view === 'list') html = listHtml();
-      else if (ui.view === 'review') html = reviewHtml();
-      else html = infoHtml();
-    }
-    app.innerHTML = html;
+    app.classList.remove('study-mode', 'exam-mode');
+    if (ui.view === 'study') app.classList.add('study-mode');
+    else if (isExamRun()) app.classList.add('exam-mode');
+    app.innerHTML = viewHtml();
     window.scrollTo(0, 0);
   }
   function renderKeepScroll() {
     var y = window.scrollY;
-    var html = ui.view === 'study' ? studyHtml() : (ui.view === 'home' ? homeHtml() : (ui.view === 'list' ? listHtml() : (ui.view === 'review' ? reviewHtml() : infoHtml())));
-    app.innerHTML = html;
+    app.innerHTML = viewHtml();
     window.scrollTo(0, y);
     settleStudyScroll();
   }
 
-  /* ───────────── 상단 칩 줄 잘림 방지 (2026-12-29) ─────────────
+  /* ───────────── 상단 칩 줄 잘림 방지 (2026-12-29, d556ce85 유지) ─────────────
      고정(sticky) 헤더 .study-head 아래로 메타 칩 줄(.meta-row)이 반쯤 들어가 멈추는 상태를 막는다.
      - 메타 줄이 헤더에 조금이라도 겹친 위치(0 < scrollY < 메타 줄 하단 문서좌표)에서 스크롤이 멈추면 맨 위(0)로 되돌려 칩 줄 전체를 보여 준다.
      - 그보다 더 내려가면(opaque 헤더 밑으로 완전히 지나가면) 평소처럼 자유롭게 읽는다. */
@@ -544,13 +1274,13 @@
     return mr.bottom + window.scrollY + 6;
   }
   function settleStudyScroll() {
-    if (ui.view !== 'study') return;
+    if (ui.view !== 'study' && !isExamRun()) return;
     var y = window.scrollY;
     if (y > 0 && y < studyTopZone()) window.scrollTo(0, 0);
   }
   var _settleT = null;
   window.addEventListener('scroll', function () {
-    if (ui.view !== 'study') return;
+    if (ui.view !== 'study' && !isExamRun()) return;
     clearTimeout(_settleT);
     _settleT = setTimeout(settleStudyScroll, 140);
   }, { passive: true });
@@ -570,6 +1300,16 @@
     ui.hideKey = true;
     ui.revealed = {};
     P.lastId = id;
+    saveState();
+    render();
+  }
+  function openStudyIds(ids, fromView) {
+    if (!ids.length) { toast('학습할 문항이 없습니다'); return; }
+    queue = ids.slice();
+    ui.idx = 0; ui.tab = 1; ui.hideKey = true; ui.revealed = {};
+    ui.prevView = fromView || ui.view;
+    ui.view = 'study';
+    P.lastId = queue[0];
     saveState();
     render();
   }
@@ -597,18 +1337,86 @@
     render();
   }
 
+  function examCardRef() {
+    var ex = P.exam;
+    if (!ex) return null;
+    return byId[ex.ids[ex.idx]] || null;
+  }
+  function examSubmit() {
+    var ex = P.exam;
+    if (!ex || ex.finished) return;
+    var c = examCardRef();
+    if (!c) return;
+    if (ex.graded[c.id]) return;
+    // DOM 입력값을 상태에 반영 (붙여넣기·자동완성 대비)
+    var inputs = document.querySelectorAll('.ex-input');
+    var map = {};
+    for (var i = 0; i < inputs.length; i++) {
+      var b = inputs[i].getAttribute('data-b');
+      map[b] = inputs[i].value || '';
+    }
+    ex.answers[c.id] = map;
+    var res = gradeCard(c, map);
+    ex.graded[c.id] = res;
+    recordAttempt(c, res);
+    if (ex.idx >= ex.ids.length - 1) {
+      finishExam();
+      saveState();
+      render();
+      return;
+    }
+    saveState();
+    renderKeepScroll();
+    scrollToExamFeedback();
+  }
+  function scrollToExamFeedback() {
+    // 채점 직후에는 방금 푼 빈칸과 채점 표시가 바로 보이도록 그 자리로 스크롤한다(질문 맨 위로 튀지 않게).
+    var el = document.querySelector('.ex-b') || document.querySelector('.ex-grade-line');
+    if (!el) return;
+    var head = document.querySelector('.study-head');
+    var hh = head ? head.getBoundingClientRect().height : 70;
+    var top = el.getBoundingClientRect().top + window.scrollY - hh - 10;
+    window.scrollTo(0, Math.max(0, top));
+  }
+  function examNext() {
+    var ex = P.exam;
+    if (!ex) return;
+    if (ex.finished) { render(); return; }
+    if (ex.idx < ex.ids.length - 1) {
+      ex.idx++;
+      saveState();
+      render();
+    }
+  }
+
   /* ───────────── 이벤트 ───────────── */
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (!t || !t.classList || !t.classList.contains('ex-input')) return;
+    var ex = P.exam;
+    if (!ex || ex.finished) return;
+    var c = examCardRef();
+    if (!c) return;
+    if (!ex.answers[c.id]) ex.answers[c.id] = {};
+    ex.answers[c.id][t.getAttribute('data-b')] = t.value;
+    saveState();
+  });
+
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest ? ev.target.closest('[data-act]') : null;
     if (!t) return;
     var act = t.getAttribute('data-act');
+    if (act === 'ex-in') return;
+
     if (act === 'nav') {
-      ui.view = t.getAttribute('data-v');
+      var v = t.getAttribute('data-v');
+      if (v === 'exam') ui.examSetup = !(P.exam && !P.exam.finished);
+      ui.view = v;
       render();
     } else if (act === 'filter') {
-      var f = t.getAttribute('data-f'), v = t.getAttribute('data-v');
-      if (f === 'subject' || f === 'round') P.filters[f] = v === 'all' ? 'all' : (f === 'round' ? Number(v) : v);
-      else P.filters[f] = v;
+      var f = t.getAttribute('data-f'), v2 = t.getAttribute('data-v');
+      if (f === 'subject' || f === 'round') P.filters[f] = v2 === 'all' ? 'all' : (f === 'round' ? Number(v2) : v2);
+      else P.filters[f] = v2;
       ui.listLimit = 60;
       saveState();
       renderKeepScroll();
@@ -632,11 +1440,9 @@
     } else if (act === 'start-filtered') {
       startFiltered();
     } else if (act === 'start-review') {
-      var rl = D.cards.filter(function (c) { return P.review[c.id]; });
+      var rl = D.cards.filter(function (c) { return P.review[c.id] || P.wrong[c.id]; });
       if (!rl.length) return;
-      queue = rl.map(function (c) { return c.id; });
-      ui.idx = 0; ui.tab = 1; ui.prevView = 'review'; ui.view = 'study'; ui.hideKey = true; ui.revealed = {};
-      P.lastId = queue[0]; saveState(); render();
+      openStudyIds(rl.map(function (c) { return c.id; }), 'review');
     } else if (act === 'open') {
       openStudy(t.getAttribute('data-id'));
     } else if (act === 'open-all') {
@@ -674,13 +1480,90 @@
       saveState();
       renderKeepScroll();
     }
+
+    /* ── 시험 모드 ── */
+    else if (act === 'ex-cfg') {
+      var k = t.getAttribute('data-k'), v3 = t.getAttribute('data-v');
+      var cfg = examCfg();
+      if (k === 'size') cfg.size = v3 === 'all' ? 'all' : Number(v3);
+      else if (k === 'priority') cfg.priority = v3 === 'true';
+      else cfg[k] = v3;
+      saveState();
+      render();
+    } else if (act === 'ex-toggle-priority') {
+      var cfg2 = examCfg();
+      cfg2.priority = !cfg2.priority;
+      saveState();
+      render();
+    } else if (act === 'ex-start') {
+      startExam();
+    } else if (act === 'ex-resume') {
+      if (P.exam) { ui.examSetup = false; ui.view = 'exam'; render(); }
+    } else if (act === 'ex-abandon') {
+      P.exam = null; ui.examSetup = true; saveState(); render(); toast('시험을 버리고 새로 시작합니다');
+    } else if (act === 'ex-exit') {
+      ui.examSetup = true; saveState(); render();
+      toast('시험은 저장돼 있어요 — 이어서 풀 수 있어요');
+    } else if (act === 'ex-submit') {
+      examSubmit();
+    } else if (act === 'ex-next') {
+      examNext();
+    } else if (act === 'ex-card') {
+      var cex = examCardRef(); if (!cex) return;
+      openStudy(cex.id, true);
+    } else if (act === 'ex-new') {
+      P.exam = null; ui.examSetup = true; ui.view = 'exam'; saveState(); render();
+    } else if (act === 'ex-wrong-study') {
+      var ex = P.exam; if (!ex) return;
+      var idsW = ex.ids.filter(function (id) { return ex.graded[id] && !ex.graded[id].ok; });
+      if (!idsW.length) { toast('틀린 문항이 없어요 🎉'); return; }
+      openStudyIds(idsW, 'exam');
+    } else if (act === 'ex-wrong-exam') {
+      var ex2 = P.exam; if (!ex2) return;
+      var idsW2 = ex2.ids.filter(function (id) { return ex2.graded[id] && !ex2.graded[id].ok; });
+      if (!idsW2.length) { toast('틀린 문항이 없어요 🎉'); return; }
+      startExam({ ids: shuffle(idsW2), subject: ex2.subject, size: idsW2.length, priority: true, label: '틀린 문항 ' + idsW2.length + '개 재도전' });
+    } else if (act === 'mic') {
+      startMic(t, t.getAttribute('data-b'));
+    }
+
+    /* ── 학업성취도 ── */
+    else if (act === 'ach-toggle-issues') {
+      ui.achMoreIssues = !ui.achMoreIssues;
+      render();
+    } else if (act === 'ach-wrong-study') {
+      var wl = wrongList();
+      if (!wl.length) { toast('오답노트가 비어 있어요'); return; }
+      openStudyIds(shuffle(wl.map(function (c) { return c.id; })), 'ach');
+    } else if (act === 'ach-weak-exam') {
+      var wl2 = wrongList();
+      if (!wl2.length) { toast('오답노트가 비어 있어요'); return; }
+      startExam({ ids: shuffle(wl2.map(function (c) { return c.id; })), subject: 'all', size: wl2.length, priority: true, label: '취약 큐 ' + wl2.length + '문항' });
+    } else if (act === 'ach-review-study') {
+      var rl3 = reviewUnion();
+      if (!rl3.length) { toast('다시 볼 것이 없어요'); return; }
+      openStudyIds(rl3.map(function (c) { return c.id; }), 'ach');
+    } else if (act === 'ach-reset') {
+      if (window.confirm('시험 기록·학업성취도·오답노트를 지울까요? (암기 완료는 유지)')) {
+        P.stats = {}; P.wrong = {}; P.history = []; P.exam = null;
+        Object.keys(P.review).forEach(function (id) { delete P.review[id]; });
+        saveState(); render(); toast('시험 기록을 초기화했습니다');
+      }
+    }
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (ui.view !== 'study') return;
-    if (ev.key === 'ArrowLeft') move(-1);
-    else if (ev.key === 'ArrowRight') move(1);
-    else if (ev.key === '1' || ev.key === '2' || ev.key === '3') { ui.tab = Number(ev.key); render(); }
+    if (ui.view === 'study') {
+      if (ev.key === 'ArrowLeft') move(-1);
+      else if (ev.key === 'ArrowRight') move(1);
+      else if (ev.key === '1' || ev.key === '2' || ev.key === '3') { ui.tab = Number(ev.key); render(); }
+    } else if (isExamRun() && ev.key === 'Enter') {
+      var tag = ev.target && ev.target.tagName;
+      if (tag === 'BUTTON') return;
+      var ex = P.exam; var c = examCardRef();
+      if (!ex || !c) return;
+      if (ex.graded[c.id]) examNext(); else examSubmit();
+    }
   });
 
   /* ───────────── 시작 ───────────── */
