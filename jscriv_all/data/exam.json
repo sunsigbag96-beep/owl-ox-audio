@@ -1,0 +1,983 @@
+{
+ "schemaVersion": 1,
+ "examId": "jscriv_all",
+ "order": 26,
+ "name": "법무사 1차",
+ "nameLong": "법무사 1차 — 8과목(헌법·상법·민법·가족관계의 등록 등에 관한 법률·민사집행법·상업등기법 및 비송사건절차법·부동산등기법·공탁법) · 대법원 법원행정처 공개 기출 제16~32회(2010~2026) 1:1 OX 15,675문항(기출 15,275 + 자체 창작 400) · 335개념방",
+ "shortName": "법무사1차OX",
+ "appTitle": "부엉이 법무사 1차 기출 OX 문제집",
+ "appName": "부엉이 법무사 1차 기출 OX 문제집",
+ "description": "법무사 1차 8과목(4과목 8법률: 헌법·상법·민법·가족관계의 등록 등에 관한 법률·민사집행법·상업등기법 및 비송사건절차법·부동산등기법·공탁법) 완전체 문제집. 대법원 법원행정처 시험자료실 공개 기출 제16~32회(2010~2026, 17개년) 5선지 기출을 공식 확정정답과 대조해 선지 원문 그대로 O/X로 옮긴 5선지 1:1 OX 15,675문항(기출 15,275 + 자체 창작 400문항)을 8과목 30중단원 335개념방으로 매핑했어요. 기존 법무사 1차 핵심 앱(judicial_scrivener)과 분할 심화 앱 S0~S3을 합친 통합본(jscriv_1)이 같은 기출을 각자 담고 있던 중복 15,220문항을 한 문항으로 합치고, 어느 한쪽에만 있던 455문항을 더한 단일 완전체앱이며, 1회 결제(₩9,900) 한 번으로 8과목 전 과목이 열려요. 모든 문항이 발문 없는 1:1 OX 평서문. 매 과목 40점 이상 과락·상대평가(목표선 60%는 학습용 자체 기준), 명품 해설 720문항·아나운서 음성 12,518문항, 3단 해설·오답노트·🔥 엑기스·🎓 마스터·난이도 필터·빈출도 별표(★~★★★)·과목별 성취도.",
+ "brand": {
+  "sub": "8과목 · 1:1 OX 15,675 · 335개념방",
+  "mascotVariant": {
+   "id": "scrivener_unified",
+   "label": "딥 올리브 브론즈 법무 부엉이",
+   "concept": "법무사 1차 · 딥 올리브 브론즈",
+   "prop": "seal",
+   "deco": "courthouse"
+  }
+ },
+ "theme": {
+  "themeColor": "#15475B",
+  "backgroundColor": "#07161C",
+  "primary": "#15475B",
+  "primary2": "#184A5E",
+  "primary3": "#275D72",
+  "primarySoft": "#E3E9EB",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(124,202,233,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(21,71,91,.12)",
+  "series": {
+   "badge": "26호 · 법무사 1차 완전체",
+   "concept": "법무사 1차 · 딥 올리브 브론즈",
+   "deco": "courthouse",
+   "decoLabel": "브론즈 법원 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "법무사규칙 별표 1·2(2026년 시행 기준 · 제1과목 헌법·상법, 제2과목 민법·가족관계의 등록 등에 관한 법률, 제3과목 민사집행법·상업등기법 및 비송사건절차법, 제4과목 부동산등기법·공탁법) · 2026-12-28 현행 법령 기준 · 대법원 법원행정처 공개 기출 제16~32회(2010~2026) 5선지 1:1 OX 15,675문항(기출 15,275 + 자체 창작 400) · 8과목 30중단원 335개념방 · 완전체 통합(jscriv_all · judicial_scrivener + jscriv_1 중복 15,220건 병합) · 2026-12-31 확인",
+  "builtAt": "2026-12-31",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "1차",
+   "subjects": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "대한민국 법원 시험정보(exam.scourt.go.kr) 주요 시험일정 확인(2026-12-28) — 2026년 제32회 법무사 1차 원서접수 2026-05-11~05-15 · 1차 시험 2026-08-29(토) · 1차 합격자 발표 2026-09-23(수) · 2차 원서접수 2026-09-23~10-01 · 2차 시험 2026-10-30~10-31 · 2차(최종) 합격자 발표 2027-02-03(수). 2027년 제33회 시행계획은 2026-12-28 현재 공고 전(법무사규칙 제7조 — 시험기일 30일 전까지 공고)",
+  "caution": "2027년 제33회 법무사 시험일정은 2026-12-28 현재 아직 공고되지 않았어요(법원행정처). 2026년 제32회는 5월 중순 원서접수·8월 29일 1차 시험이었지만, 다음 회차 날짜는 확정된 것이 아니라 예상일 뿐이에요. 공고가 나오면 법원행정처 시험정보 사이트에서 확인해 주세요. 법무사 1차는 4과목 200문항, 매 과목 40점 이상 + 전과목 총득점 고득점자순(상대평가)이고, 이 앱은 대법원 법원행정처 공개 기출 제16~32회(2010~2026) 5선지 1:1 OX 15,675문항(8과목 30중단원 335개념방 · 기출 15,275 + 자체 창작 400)을 담은 법무사 1차 완전체 통합 앱이에요.",
+  "sessions": {
+   "1차": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "공고 대기",
+    "extraLabel": "공고 대기",
+    "announceDate": null,
+    "announceLabel": "공고 대기",
+    "announceTitle": "합격발표",
+    "status": "tbd"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "법무사규칙 제13조 제1항(제1차 시험 합격자 결정) · 제4조 및 별표 1(제1차 시험과목·배점비율) · 대한민국 법원 시험정보(exam.scourt.go.kr) 법무사시험 안내(2026-12-28 확인) — 1차는 제1과목 헌법(40)·상법(60), 제2과목 민법(80)·가족관계의 등록 등에 관한 법률(20), 제3과목 민사집행법(70)·상업등기법 및 비송사건절차법(30), 제4과목 부동산등기법(60)·공탁법(40) 배점비율 4과목(과목당 50문항·100점, 총 200문항 — 문항 수·시험시간은 회차별 시행계획 공고) · 1교시(제1·2과목) 120분 · 2교시(제3·4과목) 120분 · 매 과목 100점 만점에 매 과목 40점 이상을 득점한 사람 중 전과목 총득점 고득점자순으로 합격자를 결정(상대평가 — 고정 합격선 없음) · 이 앱은 1:1 OX 15,675문항(기출 15,275 + 자체 창작 400 · 8과목 30중단원 335개념방) — 성취도 목표선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "1차": {
+    "type": "상대평가",
+    "lines": [
+     "매 과목 100점 만점 · 과목당 40점 이상(과락)",
+     "합격자는 전과목 총득점 고득점자순 — 고정 합격선 없음"
+    ],
+    "note": "법무사 1차는 매 과목 100점 만점에 매 과목 40점 이상을 득점한 사람을 대상으로 전과목 총득점 고득점자순으로 합격자를 정하는 상대평가예요(법무사규칙 제13조 제1항). 그래서 공식 합격선 점수가 따로 없고, 과목당 40점(과락)만 공식 기준이에요. 이 앱이 보여 주는 목표선 60%는 학습용 자체 기준이며 공식 합격선이 아니에요. 1차는 4과목 200문항(과목당 50문항·100점, 1교시 120분·2교시 120분)이고, 이 앱은 대법원 법원행정처 공개 기출 제16~32회(2010~2026) 5선지 1:1 OX 15,675문항(8과목 30중단원 335개념방 · 기출 15,275 + 자체 창작 400)을 담은 법무사 1차 완전체 통합 앱이에요. 성취도 목표선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "passLabel": "목표선",
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "judicial_scrivener_v7",
+   "master_jscriv1_20261230",
+   "master_jscriv1_20261230_w2",
+   "qonly_jscriv1_20261230_w3",
+   "qonly_jscriv1_20261230_w4",
+   "qonly_jscriv1_20261230_w5",
+   "qonly_jscriv1_20261230_w6",
+   "qonly_jscriv1_20261230_w7",
+   "jscriv_s1_const_comm",
+   "master_jscriv_s1_constcomm_20261230_w2",
+   "jscriv_s0_civil",
+   "master_jscriv_s0_civil_20261230_w2",
+   "jscriv_s2_exec_dep",
+   "master_jscriv_s2_execdep_20261230_w2",
+   "jscriv_s3_reg_nonlit",
+   "master_jscriv_s3_regnonlit_20261230_w2"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 법무사 1차 완전체 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "법무사 1차 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 법무사 1차 전 과목(8과목 15,675문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "대법원 법원행정처(시험자료실) · 법무사 1차 공개 기출 제16~32회(2010~2026)",
+  "sourceShort": "대법원 법원행정처 공개 기출 제16~32회(2010~2026) 법무사 1차 5선지 1:1 OX 15,675문항(기출 15,275 + 자체 창작 400) · 8과목 완전체 통합(335개념방)",
+  "sourceNotice": "이 앱의 기출 1:1 OX 15,275문항은 대법원 법원행정처 시험자료실에 공개된 법무사 1차 제16~32회(2010~2026, 17개년) 기출문제(5지선다) 중 헌법·상법·민법·가족관계의 등록 등에 관한 법률·민사집행법·상업등기법 및 비송사건절차법·부동산등기법·공탁법 8법률 부분을 공식 확정정답과 대조해 선지 원문 그대로 O/X 형식으로 재구성한 것입니다. 법원 저작권보호정책(저작권법 제24조의2 공공저작물 자유이용·출처 표시)에 따라 출처를 표시합니다. 제16~27회(2010~2021) 기출은 해당 연도 시행 법령 기준의 원문 선지이며, 이후 개정 내용은 반영되지 않았을 수 있습니다. 원문 중 공식 '정답 없음' 1문항(상법, 제28~32회)과 복수정답 11문항(제28~32회 2문항 — 부동산등기법, 제16~27회 9문항 — 헌법 2·상법 1·민법 2·민사집행법 2·부동산등기법 2)은 제외했습니다. 이 앱은 기존 법무사 1차 핵심 앱(judicial_scrivener, 15,327문항)과 분할 심화 앱 S0~S3 통합본(jscriv_1, 15,568문항)이 같은 공개 기출을 각자 담고 있던 중복 15,220문항을 한 문항으로 합치고(같은 회차·번호·선지·문장·정답), 어느 한쪽에만 있던 455문항(핵심만: 기출 27 + 자체 창작 80 / 심화만: 기출 28 + 자체 창작 320)을 더해 만든 완전체 통합본(8과목 30중단원 335개념방 · 기출 15,275 + 자체 창작 400 = 15,675문항)입니다. 해설은 공식 확정정답·원문 선지 위치에 근거한 3단 자동 해설(핵심·보충·함정)이며, 그중 720문항은 요건·갈림길을 짚는 명품 해설입니다. 아나운서 음성은 12,518문항(기출 낭독 Q_ONLY + 명품 해설 MASTER 포함)에 녹음되어 있습니다. 법원행정처 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 15675,
+ "counts": {
+  "ox": 15675,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 12518,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "헌법",
+   "round": "1차",
+   "total": 1612,
+   "counts": {
+    "ox": 1612,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1364,
+   "audioCounts": {
+    "ox": 1364,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1364,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "헌법총론과 헌법의 기본원리",
+     "total": 238,
+     "counts": {
+      "ox": 238,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 204,
+     "audioCounts": {
+      "ox": 204,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 238,
+     "oxWithAudio": 204,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "기본권 총론",
+     "total": 390,
+     "counts": {
+      "ox": 390,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 327,
+     "audioCounts": {
+      "ox": 327,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 390,
+     "oxWithAudio": 327,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "개별 기본권",
+     "total": 461,
+     "counts": {
+      "ox": 461,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 369,
+     "audioCounts": {
+      "ox": 369,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 461,
+     "oxWithAudio": 369,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "통치구조",
+     "total": 523,
+     "counts": {
+      "ox": 523,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 464,
+     "audioCounts": {
+      "ox": 464,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 523,
+     "oxWithAudio": 464,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "상법",
+   "round": "1차",
+   "total": 2401,
+   "counts": {
+    "ox": 2401,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1880,
+   "audioCounts": {
+    "ox": 1880,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1880,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "상법총칙·상행위·어음수표",
+     "total": 985,
+     "counts": {
+      "ox": 985,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 753,
+     "audioCounts": {
+      "ox": 753,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 985,
+     "oxWithAudio": 753,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "회사법",
+     "total": 1112,
+     "counts": {
+      "ox": 1112,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 882,
+     "audioCounts": {
+      "ox": 882,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1112,
+     "oxWithAudio": 882,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "보험법",
+     "total": 304,
+     "counts": {
+      "ox": 304,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 245,
+     "audioCounts": {
+      "ox": 245,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 304,
+     "oxWithAudio": 245,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "민법",
+   "round": "1차",
+   "total": 3284,
+   "counts": {
+    "ox": 3284,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 2626,
+   "audioCounts": {
+    "ox": 2626,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 2626,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "민법총칙",
+     "total": 710,
+     "counts": {
+      "ox": 710,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 593,
+     "audioCounts": {
+      "ox": 593,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 710,
+     "oxWithAudio": 593,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "물권법",
+     "total": 805,
+     "counts": {
+      "ox": 805,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 614,
+     "audioCounts": {
+      "ox": 614,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 805,
+     "oxWithAudio": 614,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "채권법",
+     "total": 1362,
+     "counts": {
+      "ox": 1362,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 1071,
+     "audioCounts": {
+      "ox": 1071,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1362,
+     "oxWithAudio": 1071,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "친족·상속법",
+     "total": 407,
+     "counts": {
+      "ox": 407,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 348,
+     "audioCounts": {
+      "ox": 348,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 407,
+     "oxWithAudio": 348,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "가족관계의 등록 등에 관한 법률",
+   "round": "1차",
+   "total": 714,
+   "counts": {
+    "ox": 714,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 578,
+   "audioCounts": {
+    "ox": 578,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 578,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "총칙·등록부·증명서",
+     "total": 254,
+     "counts": {
+      "ox": 254,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 189,
+     "audioCounts": {
+      "ox": 189,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 254,
+     "oxWithAudio": 189,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "가족관계등록 신고",
+     "total": 403,
+     "counts": {
+      "ox": 403,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 332,
+     "audioCounts": {
+      "ox": 332,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 403,
+     "oxWithAudio": 332,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "비송사건·불복·과태료",
+     "total": 57,
+     "counts": {
+      "ox": 57,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 57,
+     "audioCounts": {
+      "ox": 57,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 57,
+     "oxWithAudio": 57,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "민사집행법",
+   "round": "1차",
+   "total": 2828,
+   "counts": {
+    "ox": 2828,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 2191,
+   "audioCounts": {
+    "ox": 2191,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 2191,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "강제집행 총칙",
+     "total": 613,
+     "counts": {
+      "ox": 613,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 502,
+     "audioCounts": {
+      "ox": 502,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 613,
+     "oxWithAudio": 502,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "금전채권 집행",
+     "total": 377,
+     "counts": {
+      "ox": 377,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 280,
+     "audioCounts": {
+      "ox": 280,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 377,
+     "oxWithAudio": 280,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "유체동산·비금전 집행",
+     "total": 205,
+     "counts": {
+      "ox": 205,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 175,
+     "audioCounts": {
+      "ox": 175,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 205,
+     "oxWithAudio": 175,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "부동산 강제경매·배당",
+     "total": 1202,
+     "counts": {
+      "ox": 1202,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 905,
+     "audioCounts": {
+      "ox": 905,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1202,
+     "oxWithAudio": 905,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "보전처분(가압류·가처분)",
+     "total": 349,
+     "counts": {
+      "ox": 349,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 267,
+     "audioCounts": {
+      "ox": 267,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 349,
+     "oxWithAudio": 267,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "이의의 소",
+     "total": 82,
+     "counts": {
+      "ox": 82,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 62,
+     "audioCounts": {
+      "ox": 62,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 82,
+     "oxWithAudio": 62,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 5,
+   "name": "상업등기법 및 비송사건절차법",
+   "round": "1차",
+   "total": 1280,
+   "counts": {
+    "ox": 1280,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 984,
+   "audioCounts": {
+    "ox": 984,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 984,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "상업등기 총론·신청절차",
+     "total": 377,
+     "counts": {
+      "ox": 377,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 287,
+     "audioCounts": {
+      "ox": 287,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 377,
+     "oxWithAudio": 287,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "회사·법인 등기",
+     "total": 630,
+     "counts": {
+      "ox": 630,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 492,
+     "audioCounts": {
+      "ox": 492,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 630,
+     "oxWithAudio": 492,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "비송사건절차법",
+     "total": 273,
+     "counts": {
+      "ox": 273,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 205,
+     "audioCounts": {
+      "ox": 205,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 273,
+     "oxWithAudio": 205,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 6,
+   "name": "부동산등기법",
+   "round": "1차",
+   "total": 2154,
+   "counts": {
+    "ox": 2154,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1774,
+   "audioCounts": {
+    "ox": 1774,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1774,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "등기 총론·신청절차",
+     "total": 647,
+     "counts": {
+      "ox": 647,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 554,
+     "audioCounts": {
+      "ox": 554,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 647,
+     "oxWithAudio": 554,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "등기 각론",
+     "total": 1281,
+     "counts": {
+      "ox": 1281,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 1034,
+     "audioCounts": {
+      "ox": 1034,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 1281,
+     "oxWithAudio": 1034,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "특별법 등기·특례",
+     "total": 226,
+     "counts": {
+      "ox": 226,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 186,
+     "audioCounts": {
+      "ox": 186,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 226,
+     "oxWithAudio": 186,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 7,
+   "name": "공탁법",
+   "round": "1차",
+   "total": 1402,
+   "counts": {
+    "ox": 1402,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1121,
+   "audioCounts": {
+    "ox": 1121,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1121,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "공탁 총칙·공탁절차",
+     "total": 473,
+     "counts": {
+      "ox": 473,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 371,
+     "audioCounts": {
+      "ox": 371,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 473,
+     "oxWithAudio": 371,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "변제공탁·출급·회수",
+     "total": 468,
+     "counts": {
+      "ox": 468,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 398,
+     "audioCounts": {
+      "ox": 398,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 468,
+     "oxWithAudio": 398,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "집행공탁·가압류해방공탁",
+     "total": 270,
+     "counts": {
+      "ox": 270,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 213,
+     "audioCounts": {
+      "ox": 213,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 270,
+     "oxWithAudio": 213,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "담보공탁·수용보상금·특례",
+     "total": 191,
+     "counts": {
+      "ox": 191,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 139,
+     "audioCounts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 191,
+     "oxWithAudio": 139,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
