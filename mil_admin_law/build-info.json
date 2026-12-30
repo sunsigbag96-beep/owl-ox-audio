@@ -2,9 +2,9 @@
  "examId": "mil_admin_law",
  "order": 33,
  "name": "군무원 행정법",
- "builtAt": "2026-12-31T06:11:15+09:00",
- "buildHash": "8254a575",
- "cacheName": "owl-frame-mil_admin_law-8254a575",
+ "builtAt": "2026-12-31T07:51:21+09:00",
+ "buildHash": "d347bc3e",
+ "cacheName": "owl-frame-mil_admin_law-d347bc3e",
  "total": 468,
  "counts": {
   "ox": 468,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 3428600,
- "distMB": 3.27
+ "distBytes": 3503987,
+ "distMB": 3.34
 }

@@ -115,6 +115,7 @@
     subjectsRound: null,
     session: null,
     listen: null,
+    lecture: null,
     sheet: null,
     playingKind: null,
     explainPanelOpen: false,   // 채점 후 컴팩트 오디오 미니 바의 '⚙ 상세' 펼침 상태 (다음 문제로 넘어가면 자동 접힘)
@@ -134,7 +135,8 @@
     authUi: { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null },
     checkout: null,
     fbUi: { stars: 0, cat: '', text: '', submitted: false },
-    essence: { ready: false, loading: null, failed: false, total: 0, unitsTotal: 0, unitsCovered: 0, minPerUnit: 0, bySubject: {}, byId: {} },
+    essence: { ready: false, loading: null, failed: false, total: 0, unitsTotal: 0, unitsCovered: 0, minPerUnit: 0, bySubject: {}, byId: {},
+      byMode: { essence: { bySubject: {}, byId: {} }, master: { bySubject: {}, byId: {} } } },
   };
 
   function feats() { return (S.meta && S.meta.features) || {}; }
@@ -321,6 +323,52 @@
     return { ox: !t || t.ox !== false, calc: !t || t.calc !== false, short: !t || t.short !== false };
   }
   function typeOn(qt) { return typePrefs()[qt || 'ox'] !== false; }
+  // 🎚️ 난이도 필터 — 설정 › 난이도 [전체(골고루) | 하 | 중 | 상] (2026-12-31 사장님 확정)
+  //   · 문항 difficulty 실측값을 그대로 읽는다: easy = 하 · medium = 중 · hard = 상 (데이터 변경 0)
+  //   · 기본 'all' = 전체(골고루) — 하·중·상 섞어 출제 · 하나를 고르면 일반 풀이·[🎬 강의] 풀 모두 그 난이도만 출제
+  //   · 설정 창(설정 › 학습 화면 · 학습 ⚙️ 시트)의 1줄로만 고른다 — 플레이 화면에 버튼 추가 0
+  var DIFF_KEYS = ['all', 'easy', 'medium', 'hard'];
+  var DIFF_LABEL = { all: '전체(골고루)', easy: '하', medium: '중', hard: '상' };
+  function diffKeyOf(v) { var d = String(v == null ? '' : v).trim().toLowerCase(); return (d === 'easy' || d === 'medium' || d === 'hard') ? d : ''; }
+  function diffMode() { var d = S.settings && S.settings.difficulty; return DIFF_KEYS.indexOf(d) >= 0 ? d : 'all'; }
+  function diffOn() { return diffMode() !== 'all'; }
+  function diffVisible(it) { var m = diffMode(); return m === 'all' || diffKeyOf(it && it.difficulty) === m; }
+  function diffLabel(k) { return DIFF_LABEL[k] || DIFF_LABEL.all; }
+  function diffToastText(k) {
+    return k === 'all' ? '난이도: 전체(골고루) — 하·중·상 골고루 섞어 출제해요.'
+      : '난이도: ' + DIFF_LABEL[k] + ' — ' + DIFF_LABEL[k] + ' 난이도 문항만 출제해요.';
+  }
+  function diffSegHtml() {
+    var cur = diffMode();
+    return DIFF_KEYS.map(function (k) {
+      var on = cur === k;
+      var lbl = k === 'all' ? '전체(골고루)' : DIFF_LABEL[k];
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-difficulty" data-v="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + lbl + '</button>';
+    }).join('');
+  }
+  function essenceInvalidate() {
+    S.essence.byMode = { essence: { bySubject: {}, byId: {} }, master: { bySubject: {}, byId: {} } };
+    S.essence.ready = false; S.essence.loading = null; S.essence.failed = false;
+    try { if (LS.essence) localStorage.removeItem(LS.essence); } catch (e) {}
+  }
+  function setDifficultyMode(next, opts) {
+    opts = opts || {};
+    var k = DIFF_KEYS.indexOf(next) >= 0 ? next : 'all';
+    if (diffMode() === k) return diffMode();
+    if (studyLectureOnState()) studyLectureOff({ silent: true });   // 강의모드 중 변경 → 먼저 종료·설정 복원
+    S.settings.difficulty = k;
+    saveSettings();
+    essenceInvalidate();
+    if (S.route.name === 'study') {
+      stopAudio(); stopVoice(); resetExplainState();
+      S.playingKind = null; S.voiceMsg = '';
+      S.session = null;      // 다음 render → prepareStudy 가 새 난이도로 세션을 다시 만든다
+    }
+    if (essenceOn()) ensureEssenceReady();
+    if (!opts.silent) toast(diffToastText(k));
+    render();
+    return diffMode();
+  }
   // 홈 문제 유형 모드 3버튼 — 원터치 프리셋 [O/X·출퇴근] · [단답형] · [섞기]
   //   ox   = O/X만 (적는 문제 0건 · 출퇴근 귀로 풀기)
   //   short= 계산형 단답 + 주관식 단답 통합 (문제 화면 배지에서 🧮 계산형 / ✏️ 주관식으로 구분 표시)
@@ -478,7 +526,7 @@
   function defaultSettings() {
     return {
       gender: 'female', rate: featInt('defaultRate', 1.0), goal: featInt('goalDefault', 20),
-      voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free',
+      voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free', lectureExplain: true, difficulty: 'all',
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
       essenceMode: false,
       masterMode: true,
@@ -562,7 +610,7 @@
       for (var ui = 0; ui < pay.units.length; ui++) {
         var items = (pay.units[ui] && pay.units[ui].items) || [];
         for (var k = 0; k < items.length; k++) {
-          if (items[k] && items[k].conceptId === cid) out.push({ it: items[k], si: si, ui: ui });
+          if (items[k] && items[k].conceptId === cid && diffVisible(items[k])) out.push({ it: items[k], si: si, ui: ui });
         }
       }
     }
@@ -1010,6 +1058,7 @@
       case 'listen':
         if (parts[1] === 'weak') return mkRoute('listen', { weak: true }, '#/listen/weak');
         return mkRoute('listen', {}, '#/listen');
+      case 'lecture': return mkRoute('lecture', {}, '#/lecture');
       case 'my': return mkRoute('my', {}, '#/my');
       case 'settings': return mkRoute('settings', {}, '#/settings');
       case 'plans': return mkRoute('plans', {}, '#/plans');
@@ -1068,6 +1117,7 @@
       case 'subject': return '#/subjects';
       case 'wrong': return '#/';
       case 'listen': return '#/';
+      case 'lecture': return '#/';
       case 'my': return '#/';
       case 'settings': return '#/';
       case 'plans': return '#/my';
@@ -1123,7 +1173,10 @@
       if (S.nav.stack.length && S.nav.stack[S.nav.stack.length - 1] === parsed.hash) S.nav.stack.pop();
       S.nav.internalHash = null;
     }
+    var prevRouteName = (S.route && S.route.name) || '';
+    var prevRouteHash = (S.route && S.route.hash) || '';
     S.route = parsed;
+    if (studyLectureOnState() && parsed.hash !== prevRouteHash) studyLectureOff({ silent: true });   // 다른 화면·다른 범위로 이동 → 강의모드 종료·설정 복원
     autoReadState.key = null;
     autoReadState.blocked = false;
     if (parsed.name !== 'welcome') markWelcomeSeen();
@@ -1133,6 +1186,7 @@
       if (r) S.subjectsRound = r;
     }
     if (S.listen) S.listen.token += 1;
+    if (prevRouteName === 'lecture' && parsed.name !== 'lecture') lectureLeave();
     resetExplainState();
     stopAudio();
     stopVoice();
@@ -1171,13 +1225,13 @@
     var out = [];
     var u = pay.units[ui];
     if (!u) return out;
-    u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
+    u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si) && diffVisible(it)) out.push({ it: it, si: si, ui: ui }); });
     return out;
   }
   function subjectEntries(pay, si) {
     var out = [];
     pay.units.forEach(function (u, ui) {
-      u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si)) out.push({ it: it, si: si, ui: ui }); });
+      u.items.forEach(function (it) { if (qtVisible(it.qt || 'ox', si) && diffVisible(it)) out.push({ it: it, si: si, ui: ui }); });
     });
     return out;
   }
@@ -1196,10 +1250,29 @@
   //   나머지는 ★★★ 이상 후보를 점수(별점 → 최근성 → 해설 깊이) 순으로 뽑는다.
   // · 후보가 최소 커버(3문항, 작은 단원은 단원 크기만큼)보다 적거나 0개면
   //   그 단원에서 점수 순으로 보강해 모든 단원이 최소 1~3문항은 반드시 포함되게 한다(커버리지 100%).
-  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 3 };
+  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 4 };
   var ESSENCE_CURRENT_YEAR = 2026; // 최근성 가중 기준 연도(최신 회차 2026)
 
-  function essenceOn() { return !!(S.settings && S.settings.essenceMode); }
+  // ── 🎯 3단 학습 모드 (2026-12-30 사장님 확정) ────────────────────────────────
+  //   all     = 전체 100% (기존 그대로)
+  //   essence = 🔥 엑기스 — 개념방(conceptId)당 최상 1문항: 기출 우선 → 난이도 hard(상) → medium(중) → easy(하),
+  //             같은 난이도 안에서는 ★★★ → 기출 회차 수 → 최신 회차(yr) → 명품해설(expLevel) → 완결 문장 · Q-length 적절
+  //   master  = 🎓 마스터 — 개념방당 기출 우선 · hard·medium·easy 각 난이도 최상 대표 1문항씩(최대 3문항):
+  //             각 난이도 안에서는 ★★★ → 기출 회차 수 → 최신 회차(yr) → 명품해설 → 음성 보유(aud) → 완결 문장 · Q-length 적절
+  //   · 기출이 아예 0개인 보충 전용 방은 자체 창작 보충(reserve_2nd_team)에서 최상 1문항 선정.
+  //   · 단순 랜덤 금지 — 모든 순위는 결정적이며 완전 동점이면 데이터 원래 순서를 지킨다.
+  //   · 기존 저장값(settings.essenceMode 불리언)과 100% 호환: studyMode 가 없으면 essenceMode 로 판정한다.
+  var STUDY_MODES = { all: 1, essence: 1, master: 1 };
+  var STUDY_DIFF_ORDER = ['hard', 'medium', 'easy'];
+  function studyMode() {
+    var sm = S.settings && S.settings.studyMode;
+    if (sm && STUDY_MODES[sm]) return sm;
+    return (S.settings && S.settings.essenceMode) ? 'essence' : 'all';
+  }
+  function essenceModeKey() { return studyMode() === 'master' ? 'master' : 'essence'; }
+  function studyModeTag() { return studyMode() === 'master' ? '🎓 마스터' : '🔥 엑기스'; }
+  function studyModeTagShort() { return studyMode() === 'master' ? '마스터' : '엑기스'; }
+  function essenceOn() { return studyMode() !== 'all'; }   // 압축 모드(엑기스 · 마스터) 켜짐
   function essenceRatio() { var v = Number(feats().essenceRatio); return (isFinite(v) && v > 0 && v <= 1) ? v : ESSENCE_DEFAULTS.ratio; }
   function essenceMinStars() { var v = Number(feats().essenceMinStars); return (isFinite(v) && v >= 1) ? Math.floor(v) : ESSENCE_DEFAULTS.minStars; }
   function essenceMinCover() { var v = Number(feats().essenceMinCover); return (isFinite(v) && v >= 1) ? Math.floor(v) : ESSENCE_DEFAULTS.minCover; }
@@ -1307,62 +1380,169 @@
     if (ya !== yb) return yb - ya;                                  // ④ 최근 출제 우선
     return a.i - b.i;                                               // ⑤ 원래 순서(결정적)
   }
-  // 단원 하나의 엑기스 선정 — 반환: [items...] (원래 데이터 순서 유지)
-  function essencePickUnit(items) {
-    items = items || [];
-    var n = items.length;
-    if (!n) return [];
-    var ratio = essenceRatio(), minStars = essenceMinStars(), minCover = essenceMinCover();
-    var cap = Math.max(1, Math.ceil(n * ratio));
-    var minN = Math.min(Math.max(1, minCover), n);
-    var target = Math.max(cap, minN);
-    var rev = [], cands = [], rest = [];
-    for (var i = 0; i < n; i++) {
-      var it = items[i];
-      if (essenceRevised(it)) rev.push({ it: it, i: i });             // ① 개정·신설 문항 최우선
-      else if (essenceStarCount(it) >= minStars) cands.push({ it: it, i: i });
-      else rest.push({ it: it, i: i });
-    }
-    rev.sort(essenceCmp); cands.sort(essenceCmp); rest.sort(essenceCmp);
-    var picked;
-    if (rev.length >= target) {
-      picked = rev.slice(0, target);                                 // 개정 문항만으로 상위 30%를 채움
-    } else {
-      picked = rev.slice();                                          // 개정 문항은 전부 우선 포함
-      var remain = target - picked.length;
-      var hi = [], mid = [];
-      cands.forEach(function (x) { (essenceStarCount(x.it) >= 4 ? hi : mid).push(x); });
-      var fill = hi.concat(mid);                                     // ★★★★ 이상 먼저 → ★★★ (최근성·깊이 점수순)
-      picked = picked.concat(fill.slice(0, remain));
-      if (picked.length < minN) {
-        picked = picked.concat(rest.slice(0, minN - picked.length)); // 부족분 보강(점수순 → 최소 커버 확보)
-      }
-    }
-    picked.sort(function (a, b) { return a.i - b.i; });
-    return picked.map(function (x) { return x.it; });
+  // ── 🎯 3단 학습 모드 선정 (2026-12-30 사장님 확정) ─────────────────────────────
+  //   · 난이도 서열: hard(상) > medium(중) > easy(하)
+  //   · 문항 비교 순위(앞이 우선 · 높을수록 좋음) — 기출 우선이 최우선 1차 키:
+  //       엑기스: 기출(isGichul) → 난이도(hard→medium→easy) → ★개수 → 기출 회차 수 → 최신 출제연도(yr) → 최신 회차번호 → 명품해설 → 완결 문장 → Q-length 적절
+  //       마스터: 기출(isGichul) → (상·중·하 각 난이도별) → ★개수 → 기출 회차 수 → 최신 출제연도(yr) → 최신 회차번호 → 명품해설 → 음성 보유(aud) → 완결 문장 → Q-length 적절
+  //   · 기출 = role === 'gichul_main' 또는 reserve_2nd_team 이 아닌 문항(1) · 자체 창작 보충 reserve_2nd_team = 0
+  //   · 기출이 아예 0개인 보충 전용 방(c06.t01 등)은 자동으로 자체 창작 보충에서 최상 1문항 선정.
+  //   · 완전 동점이면 데이터 원래 순서를 지킨다(결정적 · 랜덤 금지).
+  function pickStarN(it) {
+    var m = String((it && it.stars) || '').match(/★/g);
+    if (m) return m.length;
+    var s = Number(it && it.star);
+    return isFinite(s) ? s : 0;
   }
+  function pickRoundN(it) {
+    var x = examMetaOf(it);
+    var n = (x && isFinite(Number(x.n))) ? Number(x.n) : 0;
+    if (!n && it && isFinite(Number(it.conceptRoundCount))) n = Number(it.conceptRoundCount);
+    return n;
+  }
+  // 문항 자체의 출제연도(최신 회차) — freq 는 개념방 공통 회차 목록이라 쓰지 않고 문항 yr·roundName 에서 읽는다
+  function pickLatestYear(it) {
+    if (!it) return 0;
+    var m = String(it.yr == null ? '' : it.yr).match(/(?:19|20)\d{2}/);
+    if (m) return parseInt(m[0], 10);
+    var m2 = String(it.roundName || '').match(/(?:19|20)\d{2}/);
+    return m2 ? parseInt(m2[0], 10) : 0;
+  }
+  function pickRoundNo(it) {
+    if (!it) return 0;
+    var r = Number(it.round);
+    if (isFinite(r) && r > 0) return r;
+    var m = String(it.roundName || '').match(/제\s*(\d+)\s*차/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function pickPremium(it) { return /명품/.test(String((it && it.expLevel) || '')) ? 1 : 0; }
+  function pickHasAudio(it) { return (it && it.aud) ? 1 : 0; }
+  // 완결 문장 — 발문·선지 잔재(?, ①②…) 없이 문장 종결 어미/마침표로 끝나는 1:1 OX 평서문인가
+  function pickComplete(it) {
+    var q = String((it && it.q) || '').trim();
+    if (q.length < 8) return 0;
+    if (/[?？]/.test(q) || /[①②③④⑤]/.test(q)) return 0;
+    if (/[…·,]\s*(\([^)]*\))?$/.test(q)) return 0;
+    if (!/(다|요|함|음|됨|임|이다|한다|아니다|[.)])\s*(\([^)]*\))?$/.test(q)) return 0;
+    return 1;
+  }
+  // Q-length 적절 — 한 화면에 또렷하게 들어오는 12~140자를 최상, 141~200자 보통, 200자 초과·12자 미만 감점
+  function pickLenFit(it) {
+    var n = String((it && it.q) || '').length;
+    if (n < 12) return 0;
+    if (n <= 140) return 2;
+    if (n <= 200) return 1;
+    return 0;
+  }
+  // 기출 OX 중심 — role === 'gichul_main' 또는 reserve_2nd_team 이 아닌 기출 문항 = 1, 자체 창작 보충(reserve_2nd_team) = 0
+  function pickIsGichul(it) { return (it && it.role === 'reserve_2nd_team') ? 0 : 1; }
+  function pickRankVec(it, forMaster) {
+    return [pickIsGichul(it), pickStarN(it), pickRoundN(it), pickLatestYear(it), pickRoundNo(it), pickPremium(it),
+      forMaster ? pickHasAudio(it) : 0, pickComplete(it), pickLenFit(it)];
+  }
+  // a 가 b 보다 나은가 — true/false, 완전 동점이면 null(원래 순서 유지)
+  function pickBetterThan(a, b, forMaster) {
+    var ra = pickRankVec(a, forMaster), rb = pickRankVec(b, forMaster);
+    for (var k = 0; k < ra.length; k++) if (ra[k] !== rb[k]) return ra[k] > rb[k];
+    return null;
+  }
+  function pickBestInDiff(room, diff, forMaster) {
+    var best = null;
+    for (var i = 0; i < room.length; i++) {
+      var it = room[i].it;
+      if (!it || String(it.difficulty || '').toLowerCase() !== diff) continue;
+      if (best == null) { best = room[i]; continue; }
+      if (pickBetterThan(it, best.it, forMaster) === true) best = room[i];
+    }
+    return best;
+  }
+  function pickBestOverall(room, forMaster) {
+    var best = null;
+    for (var i = 0; i < room.length; i++) {
+      var it = room[i].it;
+      if (!it) continue;
+      if (best == null) { best = room[i]; continue; }
+      if (pickBetterThan(it, best.it, forMaster) === true) best = room[i];
+    }
+    return best;
+  }
+  // 방 안 기출(gichul_main) 문항만 — 기출이 0개인 보충 전용 방이면 빈 배열
+  function pickGichulOnly(room) {
+    var out = [];
+    for (var i = 0; i < room.length; i++) { if (room[i].it && pickIsGichul(room[i].it)) out.push(room[i]); }
+    return out;
+  }
+  // 🔥 엑기스 — 개념방당 딱 1문항: 기출 우선 → 방에 있는 가장 높은 난이도(hard → medium → easy) 안에서 최상 1문항
+  function pickRoomEssence(room) {
+    if (!room || !room.length) return [];
+    var g = pickGichulOnly(room);
+    var cand = g.length ? g : room;                  // 기출이 아예 0개인 보충 전용 방만 자체 창작 보충에서 선정
+    for (var d = 0; d < STUDY_DIFF_ORDER.length; d++) {
+      var p = pickBestInDiff(cand, STUDY_DIFF_ORDER[d], false);
+      if (p) return [p];
+    }
+    var fb = pickBestOverall(cand, false);           // 난이도 값이 없는 레거시 문항만 있는 방
+    return fb ? [fb] : [];
+  }
+  // 🎓 마스터 — 기출 우선 · 개념방당 hard·medium·easy 각 난이도 최상 대표 1문항씩(있는 난이도만 · 최대 3문항)
+  //   · 기출이 아예 0개인 보충 전용 방은 자체 창작 보충에서 최상 1문항
+  function pickRoomMaster(room) {
+    if (!room || !room.length) return [];
+    var g = pickGichulOnly(room);
+    if (!g.length) { var fb0 = pickBestOverall(room, true); return fb0 ? [fb0] : []; }
+    var out = [];
+    for (var d = 0; d < STUDY_DIFF_ORDER.length; d++) {
+      var p = pickBestInDiff(g, STUDY_DIFF_ORDER[d], true);
+      if (p) out.push(p);
+    }
+    if (!out.length) { var fb = pickBestOverall(g, true); if (fb) out.push(fb); }
+    return out;
+  }
+  function essenceRoomKey(it, ui, idx) { return (it && it.conceptId) ? String(it.conceptId) : ('__room_' + ui + '_' + idx); }
+  // 과목 하나 — 개념방(conceptId)마다 엑기스(1문항) · 마스터(최대 3문항)를 한 번에 선정해 두 모드 세트를 모두 저장한다.
   function buildSubjectEssence(si, pay) {
     if (!pay || !pay.units) return null;
-    var byId = {}, units = {}, total = 0, all = 0, ox = 0, calc = 0, short = 0;
+    var rooms = {}, roomIds = [];
     pay.units.forEach(function (u, ui) {
-      var items = u.items || [];
-      var picked = essencePickUnit(items);
-      var um = { total: picked.length, all: items.length, ox: 0, calc: 0, short: 0 };
-      picked.forEach(function (it) {
-        if (it && it.id != null) byId[it.id] = 1;
-        if (it && it.qt === 'ox') um.ox += 1; else if (it && it.qt === 'calc') um.calc += 1; else if (it && it.qt === 'short') um.short += 1;
+      (u.items || []).forEach(function (it, idx) {
+        if (!it || !diffVisible(it)) return;
+        var cid = essenceRoomKey(it, ui, idx);
+        if (!rooms[cid]) { rooms[cid] = []; roomIds.push(cid); }
+        rooms[cid].push({ it: it, ui: ui, i: idx });
       });
-      units[ui] = um;
-      total += um.total; all += um.all; ox += um.ox; calc += um.calc; short += um.short;
     });
-    var info = { total: total, all: all, ox: ox, calc: calc, short: short, units: units };
-    S.essence.bySubject[si] = info;
-    S.essence.byId[si] = byId;
-    return info;
+    var sel = { essence: {}, master: {} };     // mode → { 문항 id: 단원 ui }
+    roomIds.forEach(function (cid) {
+      var room = rooms[cid];
+      pickRoomEssence(room).forEach(function (x) { sel.essence[x.it.id] = x.ui; });
+      pickRoomMaster(room).forEach(function (x) { sel.master[x.it.id] = x.ui; });
+    });
+    if (!S.essence.byMode) S.essence.byMode = { essence: { bySubject: {}, byId: {} }, master: { bySubject: {}, byId: {} } };
+    ['essence', 'master'].forEach(function (mk) {
+      var picked = sel[mk];
+      var byId = {}, units = {}, total = 0, all = 0, ox = 0, calc = 0, short = 0;
+      pay.units.forEach(function (u, ui) {
+        var items = u.items || [];
+        var um = { total: 0, all: items.length, ox: 0, calc: 0, short: 0 };
+        items.forEach(function (it) {
+          if (!it || picked[it.id] !== ui) return;
+          byId[it.id] = 1;
+          um.total += 1;
+          if (it.qt === 'calc') um.calc += 1; else if (it.qt === 'short') um.short += 1; else um.ox += 1;
+        });
+        units[ui] = um;
+        total += um.total; all += um.all; ox += um.ox; calc += um.calc; short += um.short;
+      });
+      var bm = S.essence.byMode[mk];
+      if (!bm) { bm = S.essence.byMode[mk] = { bySubject: {}, byId: {} }; }
+      bm.bySubject[si] = { total: total, all: all, ox: ox, calc: calc, short: short, units: units };
+      bm.byId[si] = byId;
+    });
+    return S.essence.byMode.essence.bySubject[si];
   }
   function essenceSignature() {
     var meta = S.meta || {};
-    var sig = ['v' + ESSENCE_DEFAULTS.version, String(essenceRatio()), String(essenceMinStars()), String(essenceMinCover()), meta.examId || '', String(meta.total || 0)];
+    var sig = ['v' + ESSENCE_DEFAULTS.version + 'm3d', String(essenceRatio()), String(essenceMinStars()), String(essenceMinCover()), String(diffMode()), meta.examId || '', String(meta.total || 0)];
     (meta.subjects || []).forEach(function (su) {
       sig.push(su.si + ':' + (su.total || 0) + (su.allowShort ? 'S' : '-') + '[' + (su.units || []).map(function (u) { return u.total || 0; }).join(',') + ']');
     });
@@ -1374,14 +1554,27 @@
       var raw = localStorage.getItem(LS.essence);
       if (!raw) return false;
       var c = JSON.parse(raw);
-      if (!c || c.sig !== essenceSignature() || !c.bySubject) return false;
-      S.essence.ready = true;
-      S.essence.total = Number(c.total) || 0;
-      S.essence.bySubject = c.bySubject;
-      var covered = 0, unitsN = 0, minPer = null;
+      if (!c || c.sig !== essenceSignature() || !c.modes || !c.modes.essence || !c.modes.master) return false;
+      S.essence.byMode = c.modes;
+      finalizeEssenceSummary();
+      return true;
+    } catch (e) { return false; }
+  }
+  function saveEssenceCache() {
+    try {
+      if (!LS.essence || !S.essence.ready) return;
+      localStorage.setItem(LS.essence, JSON.stringify({ sig: essenceSignature(), modes: S.essence.byMode }));
+    } catch (e) { noteStoreFail(); }
+  }
+  function finalizeEssenceSummary() {
+    ['essence', 'master'].forEach(function (mk) {
+      var bm = S.essence.byMode[mk];
+      if (!bm) return;
+      var total = 0, covered = 0, unitsN = 0, minPer = null;
       (S.meta.subjects || []).forEach(function (su) {
-        var bs = S.essence.bySubject[su.si];
+        var bs = bm.bySubject[su.si];
         if (!bs) return;
+        total += bs.total;
         (su.units || []).forEach(function (u) {
           var um = bs.units && bs.units[u.ui];
           var cnt = um ? (Number(um.total) || 0) : 0;
@@ -1390,36 +1583,19 @@
           minPer = (minPer == null) ? cnt : Math.min(minPer, cnt);
         });
       });
-      S.essence.unitsTotal = unitsN;
-      S.essence.unitsCovered = covered;
-      S.essence.minPerUnit = (minPer == null) ? 0 : minPer;
-      return true;
-    } catch (e) { return false; }
-  }
-  function saveEssenceCache() {
-    try {
-      if (!LS.essence || !S.essence.ready) return;
-      localStorage.setItem(LS.essence, JSON.stringify({ sig: essenceSignature(), total: S.essence.total, bySubject: S.essence.bySubject }));
-    } catch (e) { noteStoreFail(); }
-  }
-  function finalizeEssenceSummary() {
-    var total = 0, covered = 0, unitsN = 0, minPer = null;
-    (S.meta.subjects || []).forEach(function (su) {
-      var bs = S.essence.bySubject[su.si];
-      if (!bs) return;
-      total += bs.total;
-      (su.units || []).forEach(function (u) {
-        var um = bs.units && bs.units[u.ui];
-        var cnt = um ? (Number(um.total) || 0) : 0;
-        unitsN += 1;
-        if (cnt >= 1) covered += 1;
-        minPer = (minPer == null) ? cnt : Math.min(minPer, cnt);
-      });
+      bm.total = total;
+      bm.unitsTotal = unitsN;
+      bm.unitsCovered = covered;
+      bm.minPerUnit = (minPer == null) ? 0 : minPer;
     });
-    S.essence.total = total;
-    S.essence.unitsTotal = unitsN;
-    S.essence.unitsCovered = covered;
-    S.essence.minPerUnit = (minPer == null) ? 0 : minPer;
+    // 기존 필드 호환 — 현재 모드(엑기스/마스터)를 S.essence 최상위에도 비춘다
+    var act = S.essence.byMode[essenceModeKey()];
+    if (act) {
+      S.essence.total = act.total || 0;
+      S.essence.unitsTotal = act.unitsTotal || 0;
+      S.essence.unitsCovered = act.unitsCovered || 0;
+      S.essence.minPerUnit = act.minPerUnit != null ? act.minPerUnit : 0;
+    }
     S.essence.ready = true;
   }
   function ensureEssenceReady() {
@@ -1431,7 +1607,11 @@
       return Promise.resolve(S.essence);
     }
     S.essence.loading = Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
-      sis.forEach(function (si) { if (S.subjects[si] && !S.essence.bySubject[si]) buildSubjectEssence(si, S.subjects[si]); });
+      sis.forEach(function (si) {
+        if (!S.subjects[si]) return;
+        var bm = S.essence.byMode;
+        if (!bm || !bm.essence.bySubject[si] || !bm.master.bySubject[si]) buildSubjectEssence(si, S.subjects[si]);
+      });
       finalizeEssenceSummary();
       S.essence.loading = null;
       saveEssenceCache();
@@ -1444,36 +1624,56 @@
     });
     return S.essence.loading;
   }
-  // 유형 필터(OX·계산·단답) 반영 — 엑기스 선정은 그대로 두고, 화면에 세는 문항 수만 현재 켜 둔 유형으로 센다.
+  // 유형 필터(OX·계산·단답) 반영 — 선정은 그대로 두고, 화면에 세는 문항 수만 현재 켜 둔 유형으로 센다.
   function essenceCountsVisible(b) {
     if (!b) return 0;
     var t = typePrefs();
     return (t.ox ? (Number(b.ox) || 0) : 0) + (t.calc ? (Number(b.calc) || 0) : 0) + (t.short ? (Number(b.short) || 0) : 0);
   }
+  function essenceModeBucket(mk) {
+    return (S.essence && S.essence.byMode && S.essence.byMode[mk]) || null;
+  }
   function essenceSubjectCount(si) {
-    if (!S.essence || !S.essence.bySubject) return null;
-    var b = S.essence.bySubject[si];
+    var bm = essenceModeBucket(essenceModeKey());
+    if (!bm || !bm.bySubject) return null;
+    var b = bm.bySubject[si];
     return b ? essenceCountsVisible(b) : null;
   }
   function essenceVisibleTotal() {
     if (!S.essence || !S.essence.ready) return null;
+    var bm = essenceModeBucket(essenceModeKey());
+    if (!bm || !bm.bySubject) return null;
     var n = 0;
-    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var v = essenceSubjectCount(su.si); if (v != null) n += v; });
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var b = bm.bySubject[su.si]; if (b) n += essenceCountsVisible(b); });
+    return n;
+  }
+  function essenceModeTotal(mk) {
+    if (!S.essence || !S.essence.ready) return null;
+    var bm = essenceModeBucket(mk);
+    if (!bm || !bm.bySubject) return null;
+    var n = 0;
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var b = bm.bySubject[su.si]; if (b) n += essenceCountsVisible(b); });
     return n;
   }
   function essenceUnitInfo(si, ui) {
-    var b = (S.essence && S.essence.bySubject) ? S.essence.bySubject[si] : null;
+    var bm = essenceModeBucket(essenceModeKey());
+    var b = (bm && bm.bySubject) ? bm.bySubject[si] : null;
     if (!b || !b.units) return null;
     return b.units[ui] || null;
   }
   function essenceUnitCount(si, ui) { var um = essenceUnitInfo(si, ui); return um ? essenceCountsVisible(um) : null; }
-  function isEssenceItem(si, it) { return !!(it && S.essence.byId[si] && S.essence.byId[si][it.id]); }
+  function isEssenceItem(si, it) {
+    var bm = essenceModeBucket(essenceModeKey());
+    return !!(it && bm && bm.byId && bm.byId[si] && bm.byId[si][it.id]);
+  }
   function filterEssenceEntries(entries) {
     return (entries || []).filter(function (e) { return isEssenceItem(e.si, e.it) && qtVisible(e.it.qt || 'ox', e.si); });
   }
   function essenceNumValue(kind, si, ui) {
     if (kind === 'all') return visibleTotal();
     if (kind === 'total') return S.essence.ready ? essenceVisibleTotal() : null;
+    if (kind === 'essTotal') return essenceModeTotal('essence');
+    if (kind === 'masterTotal') return essenceModeTotal('master');
     if (kind === 'subj') return essenceSubjectCount(si);
     if (kind === 'unit') return essenceUnitCount(si, ui);
     return null;
@@ -1493,13 +1693,15 @@
     });
   }
   function essenceToggleHTML(compact) {
-    var on = essenceOn();
-    return '<section class="essence-box' + (on ? ' on' : '') + (compact ? ' compact' : '') + '" id="essenceBox" aria-label="출제 범위 모드">' +
-      '<div class="essence-toggle" role="group" aria-label="전체 문항 또는 엑기스 핵심 모드 고르기">' +
-        '<button type="button" class="ess-btn all' + (on ? '' : ' on') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (on ? 'false' : 'true') + '">전체 ' + essenceNumHTML('all') + '문항</button>' +
-        '<button type="button" class="ess-btn core' + (on ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (on ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('total') + '문항</button>' +
+    var mode = studyMode();
+    var on = mode !== 'all';
+    return '<section class="essence-box' + (on ? ' on' : '') + (mode === 'master' ? ' master' : '') + (compact ? ' compact' : '') + '" id="essenceBox" aria-label="출제 범위 모드">' +
+      '<div class="essence-toggle three" role="group" aria-label="전체 · 엑기스 · 마스터 3단 학습 모드 고르기">' +
+        '<button type="button" class="ess-btn all' + (mode === 'all' ? ' on' : '') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (mode === 'all' ? 'true' : 'false') + '">전체 ' + essenceNumHTML('all') + '</button>' +
+        '<button type="button" class="ess-btn core' + (mode === 'essence' ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (mode === 'essence' ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('essTotal') + '</button>' +
+        '<button type="button" class="ess-btn master' + (mode === 'master' ? ' on' : '') + '" id="essToggleMaster" data-act="essence-mode" data-v="master" aria-pressed="' + (mode === 'master' ? 'true' : 'false') + '">🎓 마스터 ' + essenceNumHTML('masterTotal') + '</button>' +
       '</div>' +
-      '<p class="essence-note" id="essenceNote">🔥 엑기스 핵심 = 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 · 단원별 상위 30%</p>' +
+      '<p class="essence-note" id="essenceNote">🔥 엑기스 = 기출 우선 · 개념방당 최상 1문항(상→중→하 · ★★★ · 최신 회차 · 명품 해설) · 🎓 마스터 = 기출 우선 · 개념방당 상·중·하 최상 대표 3문항 · 전체 = 100%</p>' +
     '</section>';
   }
 
@@ -1714,6 +1916,7 @@
   // 렌더 뒤 문제 화면이면 자동 낭독 시도 — 같은 문제는 한 번만, 브라우저가 막으면(blocked) 안내만 남긴다
   function maybeAutoRead() {
     if (S.route.name !== 'study') return;
+    if (studyLectureOnState()) return;   // 🎬 플레이 화면 강의모드가 자동 진행을 맡는다 (이중 재생 0)
     var s = S.session;
     if (!s || s.finished || !s.queue.length || s.answered) return;
     if (!S.settings.autoRead) return;
@@ -2841,6 +3044,13 @@
     }
     return o.noFailCut === true || ruleNoFail(o.passRule) || ruleNoFail(o);
   }
+  // 과락 없음 시험의 합격 문구 — config passCriteria.noFailNote 가 있으면 그것을, 없으면 기존 '평균 N점 이상'
+  function achNoFailNote(pc, passLine) {
+    var o = pc && typeof pc === 'object' ? pc : {};
+    var pl = (passLine !== undefined && passLine !== null) ? passLine : achPassLineFrom(o);
+    if (o.noFailNote) return String(o.noFailNote).replace(/\{passLine\}/g, String(pl));
+    return '평균 ' + pl + '점 이상';
+  }
   // 과락선(%) — 과락 없음 옵션이면 0(과락선 없음) · config passCriteria.subjectFailLine 우선, 없으면 '매 과목 N점' 문구에서, 없으면 40
   function achFailLineFrom(pc) {
     var o = pc && typeof pc === 'object' ? pc : {};
@@ -3178,7 +3388,7 @@
     var w = a.ready ? Math.max(0, Math.min(100, a.pct)) : 0;
     var noFail = !(a.failLine > 0);   // 과목별 과락 없는 시험(전기기능사 등) — 과락선·과락 주의 대신 정직한 합격 기준
     var passLineHtml = noFail
-      ? '평균 <b>' + a.passLine + '점</b> 이상 · 과목 과락 없음'
+      ? '<b>' + esc(achNoFailNote(achPcOf(), a.passLine)) + '</b> · 과목별 과락 없음'
       : '합격선 <b>' + a.passLine + '%</b> · 과락선 <b>' + a.failLine + '%</b>(매 과목)';
     var low = '';
     if (a.ready && a.minSubject) {
@@ -3900,10 +4110,25 @@
             queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'unit',
           });
         }
+        var unitRawN = 0;
+        (pay.units[ui].items || []).forEach(function (it0) { if (qtVisible(it0.qt || 'ox', si)) unitRawN += 1; });
+        if (ess && !entries.length && diffOn() && unitRawN > 0) {
+          // 🎚️ 난이도 필터로 이 단원 문항이 0건 — 안내 + [전체(골고루)로 보기]
+          return newSession({
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round + ' · 난이도 ' + diffLabel(diffMode()),
+            queue: [], total: unitRawN, diffEmpty: true, diffEmptyKind: 'unit',
+          });
+        }
+        if (!ess && !entries.length && diffOn() && unitRawN > 0) {
+          return newSession({
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round + ' · 난이도 ' + diffLabel(diffMode()),
+            queue: [], total: unitRawN, diffEmpty: true, diffEmptyKind: 'unit',
+          });
+        }
         if (ess && !entries.length) {
           // 0문항 단원 폴백 — 이 단원에는 엑기스 핵심 문항이 없다
           return newSession({
-            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round + ' · 🔥 엑기스 핵심',
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round + ' · ' + studyModeTag() + ' 핵심',
             queue: [], total: allEntries.length, essenceEmpty: true,
           });
         }
@@ -3911,7 +4136,7 @@
         if (startId) {
           for (var i = 0; i < entries.length; i++) if (entries[i].it.id === startId) { startIdx = i; break; }
         }
-        var subTxt = su.name + ' · ' + su.round + (ess ? ' · 🔥 엑기스 ' + entries.length + '문제' : '');
+        var subTxt = su.name + ' · ' + su.round + (ess ? ' · ' + studyModeTag() + ' ' + entries.length + '문제' : '');
         var sess = newSession({
           key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: subTxt,
           queue: entries.slice(startIdx), total: entries.length,
@@ -3933,9 +4158,18 @@
             queue: [], total: 0, typeEmpty: true, typeEmptyKind: 'subject',
           });
         }
+        var subjRawN = 0;
+        (pay.units || []).forEach(function (u0) { (u0.items || []).forEach(function (it0) { if (qtVisible(it0.qt || 'ox', si2)) subjRawN += 1; }); });
+        if (!entries2.length && diffOn() && subjRawN > 0) {
+          // 🎚️ 난이도 필터로 이 과목 문항이 0건 — 안내 + [전체(골고루)로 보기]
+          return newSession({
+            key: key, mode: 'subject', si: si2, ui: null, title: su.name, sub: su.round + ' · 난이도 ' + diffLabel(diffMode()),
+            queue: [], total: subjRawN, diffEmpty: true, diffEmptyKind: 'subject',
+          });
+        }
         if (ess2 && !entries2.length) {
           return newSession({
-            key: key, mode: 'subject', si: si2, ui: null, title: su.name + ' 엑기스 핵심', sub: su.round + ' · 🔥 엑기스 핵심',
+            key: key, mode: 'subject', si: si2, ui: null, title: su.name + ' ' + studyModeTagShort() + ' 핵심', sub: su.round + ' · ' + studyModeTag() + ' 핵심',
             queue: [], total: allEntries2.length, essenceEmpty: true, essenceEmptySubject: true,
           });
         }
@@ -3952,8 +4186,8 @@
         if (rotIdx > 0) entries2 = entries2.slice(rotIdx).concat(entries2.slice(0, rotIdx));
         return newSession({
           key: key, mode: 'subject', si: si2, ui: null,
-          title: su.name + (ess2 ? ' 엑기스 핵심' : ' 전체'),
-          sub: su.round + (ess2 ? ' · 🔥 엑기스 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
+          title: su.name + (ess2 ? ' ' + studyModeTagShort() + ' 핵심' : ' 전체'),
+          sub: su.round + (ess2 ? ' · ' + studyModeTag() + ' 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
           queue: entries2, total: entries2.length,
           stats: { done: rotIdx, correct: 0, wrong: 0 },
         });
@@ -3987,7 +4221,7 @@
           }
         }
         if (anyUi != null && suC.units && suC.units[anyUi]) unitNameC = String(suC.units[anyUi].name || '');
-        var entriesC = allC.filter(function (en) { return qtVisible(en.it.qt || 'ox', en.si); });
+        var entriesC = allC.filter(function (en) { return qtVisible(en.it.qt || 'ox', en.si) && diffVisible(en.it); });
         if (!entriesC.length) {
           return newSession({
             key: key, mode: 'concept', si: siC, ui: anyUi, cid: cidC, title: cnameC || '개념 집중', unitName: unitNameC, focusN: 0,
@@ -4026,8 +4260,9 @@
           return newSession({
             key: key, mode: 'quick', si: null, ui: null,
             title: '자투리 ' + featInt('quickMinutes', 5) + '분',
-            sub: (essenceOn() ? '🔥 엑기스 · ' : '') + '전 과목 랜덤 ' + picked.length + '문제',
+            sub: (essenceOn() ? studyModeTag() + ' · ' : '') + '전 과목 랜덤 ' + picked.length + '문제',
             queue: picked, total: picked.length, typeEmpty: !picked.length && typeHiddenIn(examCounts()), typeEmptyKind: 'quick',
+            diffEmpty: !picked.length && diffOn(), diffEmptyKind: 'quick',
           });
         });
       })();
@@ -4200,6 +4435,7 @@
   function gradeCurrent(ok, opts) {
     var s = S.session;
     if (!s || s.answered || !s.queue.length) return;
+    if (studyLectureOnState()) return;   // 🎬 강의모드 — 순수 듣기 전용: 채점·진행·오답노트·학업성취도·SRS 기록 금지
     if (paywallBlocked() && s.mode !== 'trial') { toast('매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 풀 수 있어요.'); render(); return; }
     var e = s.queue[0];
     if (A.cur) stopAudio();
@@ -4232,6 +4468,7 @@
   function answerOX(v) {
     var s = S.session;
     if (!s || s.answered || !s.queue.length) return;
+    if (studyLectureOnState()) return;
     if (s.queue[0].it.qt !== 'ox') return;
     gradeCurrent(v === s.queue[0].it.a);
     afterAnswer(s);
@@ -4304,6 +4541,7 @@
   function nextQuestion() {
     var s = S.session;
     if (!s) return;
+    if (SLEC.on) { SLEC.token++; studyLectureClearTimer(); SLEC.phase = 'idle'; }
     S.explainPanelOpen = false;
     S.studySheetOpen = false;
     resetExplainState();
@@ -4332,7 +4570,7 @@
     }
     s.answered = false; s.ok = null; s.msg = ''; s.given = ''; s.draft = ''; s.hints = {};
     if (!s.queue.length) s.finished = true;
-    else saveLastFromSession(s);
+    else if (!SLEC.on) saveLastFromSession(s);   // 🎬 강의모드 — '이어 풀기' 위치·진행 localStorage 기록 금지(순수 듣기)
     window.scrollTo(0, 0);
     render();
   }
@@ -4678,6 +4916,607 @@
     });
   }
 
+  // ───────────────────────────────────────────────────── 🎬 강의모드 (자동 재생 · 해설 ON/OFF · 2026-12-30 사장님 확정)
+  //   · 버튼은 ▶ 시작/⏸ 일시정지 · ⏭ 다음 · 해설 ON/OFF 토글 하나만 — 쓸데없는 옵션 없음.
+  //   · 흐름: 문제 낭독(q) → 2초 침묵 → 정답 표시·안내 → 해설 낭독(e, 해설 ON일 때만) → 다음 문제 자동
+  //       - 해설 ON  = 강의모드     : 문제 → 2초 침묵 → 정답 → 해설 → 다음 문제
+  //       - 해설 OFF = 벼락치기모드 : 문제 → 2초 침묵 → 정답 → 다음 문제
+  //   · 추가 녹음 0번 — 기존 _q / _a(앱에서는 audioInfo(it).q / .e) 슬롯만 그대로 재생한다.
+  //   · 정답 안내 소리:
+  //       ① 해설 e 를 재생할 때는 e 앞머리("정답은 O입니다…" — 12-30 MASTER 음성)가 정답 안내를 겸한다 → 따로 읽지 않음(중복 0)
+  //       ② e 를 재생하지 않을 때(해설 OFF · e 가 없는 Q_ONLY 문항) → 공통 정답 아나운서 음원 common/common_answer_{o|x}_{f|m}.m4a 실재생
+  //          (2026-12-30 업로드 · 여 선희 −5Hz _f · 남 현수 −2Hz _m · Web Speech 기계음 0% — 음원을 못 읽을 때만 정답 배지만 유지하고 다음)
+  //   · 문제 풀 = 현재 3단 학습모드(전체 / 🔥 엑기스 / 🎓 마스터) 기준 · 전 과목 O/X · 문제 낭독 음성이 있는 문항 · 랜덤 순서
+  var LECTURE_SILENCE_MS = 2000;        // 문제를 읽은 뒤 생각할 시간 (사장님 확정 2초)
+  var LECTURE_ANSWER_HOLD_MS = 1400;    // 정답 안내 비트 (공통 정답 음원을 못 읽었을 때만 쓰는 정답 배지 유지 시간)
+  var LECTURE_ANSWER_PRE_E_MS = 800;    // 해설 e 재생 직전 정답 배지 보여 주는 시간 (e 앞머리가 정답을 말하므로 중복 낭독 없음)
+
+  function lectureBlank() {
+    return { items: [], idx: 0, phase: 'idle', playing: false, paused: false, blocked: false, loading: false,
+      mode: '', token: 0, timer: null, timerDueAt: 0, waitFn: null, say: '', sayVia: '', explainNote: '' };
+  }
+  function lectureExplainOn() { return S.settings.lectureExplain !== false; }
+  function lectureModeTag() { var m = studyMode(); return m === 'master' ? '🎓 마스터' : m === 'essence' ? '🔥 엑기스' : '전체'; }
+  function lectureCur() { var L = S.lecture; return (L && L.items.length && L.idx >= 0 && L.idx < L.items.length) ? L.items[L.idx] : null; }
+
+  function lectureLoadPool() {
+    var sis = ((S.meta && S.meta.subjects) || []).filter(function (su) { return su.total > 0; }).map(function (su) { return su.si; });
+    return Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
+      var entries = [];
+      sis.forEach(function (si) {
+        var pay = S.subjects[si];
+        if (!pay) return;
+        var ents = [];
+        (pay.units || []).forEach(function (u, ui) {
+          (u.items || []).forEach(function (it) {
+            if (!it || (it.qt || 'ox') !== 'ox') return;      // 강의모드는 O/X 문항만 — 정답이 O/X 로 안내된다
+            if (!diffVisible(it)) return;                      // 🎚️ 난이도 필터 — 지금 고른 난이도 문항만
+            if (S.hidden && S.hidden[it.id]) return;
+            if (!audioInfo(it)) return;                        // 문제 낭독 음성이 있는 문항만
+            ents.push({ it: it, si: si, ui: ui });
+          });
+        });
+        if (essenceOn()) ents = filterEssenceEntries(ents);
+        entries = entries.concat(ents);
+      });
+      return shuffle(entries);
+    });
+  }
+
+  function lectureStop() {
+    var L = S.lecture;
+    if (!L) return;
+    L.token++;
+    if (L.timer) { clearTimeout(L.timer); L.timer = null; }
+    L.waitFn = null; L.timerDueAt = 0;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    stopAudio();
+    L.playing = false;
+  }
+
+  function lectureWait(L, ms, fn) {
+    if (L.timer) { clearTimeout(L.timer); L.timer = null; }
+    L.waitFn = fn;
+    L.timerDueAt = Date.now() + ms;
+    L.timer = setTimeout(function () {
+      L.timer = null; L.timerDueAt = 0; L.waitFn = null;
+      fn();
+    }, ms);
+  }
+
+  function lectureLeave() {
+    var L = S.lecture;
+    if (!L) return;
+    lectureStop();
+    L.playing = false; L.paused = false;
+    L.waitFn = null; L.timerDueAt = 0;
+    if (L.phase !== 'done') L.phase = 'idle';
+  }
+
+  function lectureBegin() {
+    var L = S.lecture || (S.lecture = lectureBlank());
+    if (L.loading) return;
+    lectureStop();
+    L.loading = true; L.phase = 'loading'; L.playing = false; L.paused = false; L.blocked = false;
+    render();
+    lectureLoadPool().then(function (items) {
+      L.loading = false;
+      L.items = items; L.idx = 0; L.mode = studyMode();
+      if (!items.length) {
+        L.phase = 'idle'; render();
+        toast('강의모드로 들을 O/X 문항이 없어요 — 문제 낭독 음성이 있는 문항이 있어야 해요.');
+        return;
+      }
+      lectureStart(0);
+    }).catch(function () {
+      L.loading = false; L.phase = 'idle'; render();
+      toast('강의모드 문제를 불러오지 못했어요.');
+    });
+  }
+
+  function lectureStart(idx) {
+    var L = S.lecture;
+    if (!L || !L.items.length) return;
+    if (idx < 0) idx = 0;
+    if (idx >= L.items.length) { lectureFinish(); return; }
+    lectureStop();
+    L.idx = idx; L.phase = 'q'; L.playing = true; L.paused = false; L.blocked = false;
+    L.say = ''; L.sayVia = ''; L.explainNote = '';
+    var my = ++L.token;
+    render();
+    playSegment(L.items[idx].it, 'q').then(function (res) {
+      if (S.lecture !== L || my !== L.token || S.route.name !== 'lecture') return;
+      if (res === 'blocked') { L.playing = false; L.blocked = true; L.phase = 'idle'; render(); toast('브라우저가 재생을 막았어요 — ▶ 를 한 번 눌러 주세요.'); return; }
+      if (res !== 'done') { L.playing = false; L.phase = 'idle'; render(); return; }
+      L.phase = 'silence'; L.playing = true; L.paused = false;
+      render();
+      lectureWait(L, LECTURE_SILENCE_MS, function () {
+        if (S.lecture !== L || my !== L.token || S.route.name !== 'lecture') return;
+        lectureAnswer(L, my);
+      });
+    });
+  }
+
+  // 🎧 공통 정답 안내 아나운서 음원 (2026-12-30 · 전 앱 공용 · Web Speech 기계음 0%)
+  //   · owl-ox-audio main `common/common_answer_{o|x}_{f|m}.m4a` — "정답은 오입니다." / "정답은 엑스입니다."
+  //   · 지금 설정된 성우(gender) 그대로 — 여성 선희 −5Hz = _f · 남성 현수 −2Hz = _m
+  function lectureCommonAnswerUrl(it) {
+    var g = S.settings.gender === 'male' ? 'm' : 'f';
+    var v = (it && it.a === 'X') ? 'x' : 'o';
+    return S.audioBase + 'common/common_answer_' + v + '_' + g + '.m4a';
+  }
+  // 공통 정답 음원 1개를 끝까지 재생 — Promise<'done'|'blocked'|'error'|'stopped'> (playSegment 와 같은 Audio 엘리먼트 A.el)
+  function playCommonAnswer(it) {
+    initAudio();
+    stopVoice();
+    var url = lectureCommonAnswerUrl(it);
+    var myToken = ++A.token;
+    try { A.el.pause(); } catch (e) {}
+    if (A.resolve) { var old = A.resolve; A.cur = null; A.resolve = null; old('stopped'); }
+    return new Promise(function (resolve) {
+      A.cur = { start: 0, end: 3600, kind: 'answer', url: url };
+      A.paused = false;
+      A.resolve = resolve;
+      var ensure = Promise.resolve();
+      if (A.el.dataset.src !== url) {
+        ensure = new Promise(function (res) {
+          var done = false;
+          function fin() { if (done) return; done = true; res(); }
+          function onMeta() {
+            A.el.removeEventListener('loadedmetadata', onMeta);
+            if (A.cur && A.cur.url === url) { var d = Number(A.el.duration); if (isFinite(d) && d > 0.1) A.cur.end = d; }
+            fin();
+          }
+          A.el.addEventListener('loadedmetadata', onMeta);
+          A.el.dataset.src = url;
+          A.el.src = url;
+          try { A.el.load(); } catch (e) {}
+          setTimeout(fin, 8000);
+        });
+      } else {
+        var d0 = Number(A.el.duration);
+        if (isFinite(d0) && d0 > 0.1) A.cur.end = d0;
+      }
+      ensure.then(function () {
+        if (myToken !== A.token) return;
+        try { A.el.currentTime = 0; } catch (e) {}
+        try { A.el.playbackRate = Number(S.settings.rate) || 1; } catch (e) {}
+        syncAudioProgress();
+        var p = null;
+        try { p = A.el.play(); } catch (e) { finishAudio('error'); return; }
+        if (p && p.then) p.then(function () { if (myToken === A.token && A.cur) armEndTimer(); }).catch(function () {});
+        if (p && p.catch) {
+          p.catch(function (err) {
+            if (myToken !== A.token) return;
+            var name = err && err.name;
+            finishAudio(name === 'NotAllowedError' ? 'blocked' : 'error');
+          });
+        }
+        armEndTimer();
+      });
+    });
+  }
+
+  function lectureAnswer(L, my) {
+    if (S.lecture !== L || my !== L.token) return;
+    var e = L.items[L.idx]; if (!e) return;
+    var it = e.it;
+    var info = audioInfo(it);
+    var hasE = !!(info && info.e);
+    var exOn = lectureExplainOn();
+    L.phase = 'answer'; L.playing = true; L.paused = false;
+    L.say = it.a === 'O' ? '정답은 O입니다' : '정답은 X입니다';
+    L.explainNote = '';
+    if (exOn && hasE) {
+      // 해설 e 앞머리가 "정답은 O/X입니다" — 정답 배지를 잠깐 보여 준 뒤 바로 해설을 재생한다(중복 낭독 0)
+      L.sayVia = 'hi-e';
+      render();
+      lectureWait(L, LECTURE_ANSWER_PRE_E_MS, function () {
+        if (S.lecture !== L || my !== L.token) return;
+        lectureExplain(L, my);
+      });
+      return;
+    }
+    if (!exOn) L.explainNote = hasE ? '벼락치기모드 — 해설을 건너뛰고 다음 문제로 넘어가요.' : '벼락치기모드 — 다음 문제로 넘어가요.';
+    else L.explainNote = '해설 음성 준비 중 — 정답만 안내해요';
+    L.sayVia = 'common';
+    render();
+    playCommonAnswer(it).then(function (res) {
+      if (S.lecture !== L || my !== L.token) return;
+      if (res === 'blocked') { L.playing = false; L.blocked = true; L.phase = 'idle'; render(); toast('브라우저가 재생을 막았어요 — ▶ 를 한 번 눌러 주세요.'); return; }
+      if (res === 'stopped') return;
+      if (res === 'done') {
+        if (lectureExplainOn() && audioInfo(it).e) { lectureExplain(L, my); return; }   // 정답 비트 도중 해설 ON 으로 바뀌면 해설로
+        lectureNext(L);
+        return;
+      }
+      // 공통 정답 음원을 못 읽은 경우 — 정답 배지만 잠깐 보여 주고 다음 문제로
+      lectureWait(L, LECTURE_ANSWER_HOLD_MS, function () {
+        if (S.lecture !== L || my !== L.token) return;
+        if (lectureExplainOn() && audioInfo(it).e) { lectureExplain(L, my); return; }
+        lectureNext(L);
+      });
+    });
+  }
+
+  function lectureExplain(L, my) {
+    if (S.lecture !== L || my !== L.token) return;
+    if (!lectureExplainOn()) { lectureNext(L); return; }
+    var e = L.items[L.idx]; if (!e) return;
+    var it = e.it; var info = audioInfo(it);
+    if (!info || !info.e) { lectureNext(L); return; }
+    L.phase = 'e'; L.playing = true; L.paused = false; L.sayVia = 'hi-e'; L.explainNote = '';
+    render();
+    playSegment(it, 'e').then(function (res) {
+      if (S.lecture !== L || my !== L.token || S.route.name !== 'lecture') return;
+      if (res === 'blocked') { L.playing = false; L.blocked = true; L.phase = 'idle'; render(); toast('브라우저가 재생을 막았어요 — ▶ 를 한 번 눌러 주세요.'); return; }
+      lectureNext(L);
+    });
+  }
+
+  function lectureNext(L) {
+    if (L == null) L = S.lecture;
+    if (!L || !L.items.length) return;
+    if (L.idx + 1 >= L.items.length) { lectureFinish(); return; }
+    lectureStart(L.idx + 1);
+  }
+
+  function lectureFinish() {
+    var L = S.lecture; if (!L) return;
+    lectureStop();
+    L.phase = 'done'; L.playing = false; L.paused = false; L.sayVia = ''; L.waitFn = null; L.timerDueAt = 0;
+    render();
+    toast('강의모드를 끝까지 들었어요! 🎉');
+  }
+
+  function lecturePause() {
+    var L = S.lecture; if (!L || !L.playing) return;
+    L.playing = false; L.paused = true;
+    if (L.timer) { clearTimeout(L.timer); L.timer = null; }   // 남은 시간(timerDueAt)과 waitFn 은 그대로 → 계속할 때 이어서
+    try { if (window.speechSynthesis) window.speechSynthesis.pause(); } catch (e) {}
+    if (L.phase === 'q' || L.phase === 'e') { if (A.el && !A.el.paused) { try { A.el.pause(); } catch (e) {} } }
+    render();
+  }
+
+  function lectureResume() {
+    var L = S.lecture; if (!L) return;
+    L.paused = false; L.playing = true;
+    if (L.phase === 'q' || L.phase === 'e') {
+      if (A.el && A.cur) {
+        try { if (window.speechSynthesis) window.speechSynthesis.resume(); } catch (e) {}
+        try { var pp = A.el.play(); if (pp && pp.then) pp.then(function () { armEndTimer(); }).catch(function () {}); else armEndTimer(); } catch (e) {}
+        render();
+        return;
+      }
+      if (L.phase === 'e') { lectureExplain(L, L.token); return; }
+      lectureStart(L.idx); return;
+    }
+    if ((L.phase === 'silence' || L.phase === 'answer') && L.waitFn) {
+      var fn = L.waitFn;
+      var remain = Math.max(0, (L.timerDueAt || Date.now()) - Date.now());
+      if (L.timer) { clearTimeout(L.timer); L.timer = null; }
+      L.timer = setTimeout(function () { L.timer = null; L.timerDueAt = 0; L.waitFn = null; fn(); }, remain);
+      render();
+      return;
+    }
+    if (L.phase === 'done') { lectureBegin(); return; }
+    if (L.items.length) { lectureStart(L.idx); return; }
+    lectureBegin();
+  }
+
+  function lectureToggle() {
+    var L = S.lecture || (S.lecture = lectureBlank());
+    if (L.loading) return;
+    if (L.playing) { lecturePause(); return; }
+    if (!L.items.length) { lectureBegin(); return; }
+    lectureResume();
+  }
+
+  function lectureSetExplain(on) {
+    on = !!on;
+    S.settings.lectureExplain = on;
+    saveSettings();
+    var L = S.lecture;
+    if (L && L.playing && L.phase === 'e' && !on) {
+      // 해설을 듣는 도중 해설 OFF → 해설을 멈추고 바로 다음 문제로(벼락치기)
+      lectureStop();
+      L.playing = true; L.paused = false;
+      if (L.idx + 1 >= L.items.length) lectureFinish(); else lectureStart(L.idx + 1);
+      toast('해설 OFF — 벼락치기모드(문제 → 침묵 → 정답 → 다음 문제)');
+      return;
+    }
+    toast(on ? '해설 ON — 강의모드(문제 → 침묵 → 정답 → 해설 → 다음 문제)' : '해설 OFF — 벼락치기모드(문제 → 침묵 → 정답 → 다음 문제)');
+    render();
+  }
+
+  function lecturePhaseLabel(L) {
+    if (L.loading || L.phase === 'loading') return '문제를 고르는 중…';
+    if (L.phase === 'q') return L.paused ? '⏸ 일시정지 — 문제를 읽다가 멈췄어요' : '🔊 문제를 읽는 중…';
+    if (L.phase === 'silence') return L.paused ? '⏸ 일시정지 — 생각할 시간' : '🤔 생각할 시간 (2초)';
+    if (L.phase === 'answer') return L.paused ? '⏸ 일시정지 — 정답' : '✅ 정답';
+    if (L.phase === 'e') return L.paused ? '⏸ 일시정지 — 해설' : '📖 해설을 읽는 중…';
+    if (L.phase === 'done') return '🎉 강의 끝 — ▶ 를 누르면 새로 시작해요';
+    if (L.items.length) return '⏸ 멈춤 — ▶ 를 누르면 이어 들어요';
+    return '▶ 를 누르면 시작해요';
+  }
+
+  function viewLecture(token) {
+    var L = S.lecture || (S.lecture = lectureBlank());
+    if (L.items.length && !L.loading && L.mode !== studyMode()) {
+      // 홈에서 3단 학습모드를 바꾼 뒤 다시 들어오면 그 모드 기준으로 새 풀
+      lectureStop(); S.lecture = L = lectureBlank();
+    }
+    return Promise.resolve(renderLectureHTML());
+  }
+
+  function renderLectureHTML() {
+    var L = S.lecture || (S.lecture = lectureBlank());
+    var cur = lectureCur();
+    var phase = L.phase || 'idle';
+    var total = L.items.length;
+    var exOn = lectureExplainOn();
+    var pct = total ? Math.round(((L.idx + (phase === 'done' ? 1 : 0)) / total) * 100) : 0;
+    if (pct > 100) pct = 100;
+    var qHtml = '', ansHtml = '', noteHtml = '';
+    if (cur) {
+      var it = cur.it;
+      var su = S.meta.subjects[cur.si], un = (su && su.units) ? su.units[cur.ui] : null;
+      qHtml = '<div class="qtext lec-q" id="lecQ"><span class="qdim">' + esc((su ? su.name : '') + (un ? ' · ' + un.name : '') + (it.yr && it.yr !== '미확인' ? ' · ' + String(it.yr) + ' 출제' : '')) + '</span>' + esc(cleanUI(it.q)) + '</div>';
+      if (phase === 'answer' || phase === 'e') {
+        var isO = it.a === 'O';
+        ansHtml = '<div class="lec-answer ' + (isO ? 'o' : 'x') + '" id="lecAnswer" role="status" aria-live="polite">' +
+          '<span class="lec-ans-kicker">정답</span><b class="lec-ans-big">' + esc(it.a) + '</b>' +
+          '<span class="lec-ans-say">' + esc(it.a === 'O' ? '정답은 O입니다' : '정답은 X입니다') + '</span></div>';
+        var eText = Array.isArray(it.e) ? String(it.e[0] || '') : String(it.e || it.exp || '');
+        if (eText) ansHtml += '<div class="lec-explain-preview" id="lecExplainPreview">' + esc(cleanUI(eText)) + '</div>';
+      }
+      var bits = [];
+      if (L.sayVia === 'hi-e' && phase === 'answer') bits.push('정답 안내는 해설 음성 앞머리가 그대로 읽어요');
+      if (L.sayVia === 'common' && phase === 'answer') bits.push('공통 정답 아나운서 음성으로 정답을 읽어요');
+      if (L.sayVia === 'visual' && phase === 'answer') bits.push('정답을 화면으로 보여 줘요');
+      if (L.explainNote) bits.push(L.explainNote);
+      if (L.blocked) bits.push('브라우저가 자동 재생을 막았어요 — ▶ 를 한 번 눌러 주세요');
+      if (bits.length) noteHtml = '<p class="lec-note" id="lecNote">' + esc(bits.join(' · ')) + '</p>';
+    } else if (!L.loading && phase !== 'loading') {
+      noteHtml = '<p class="lec-note" id="lecNote">' + esc('현재 3단 학습모드(' + lectureModeTag() + ')에서 문제 낭독 음성이 있는 O/X 문항을 모아 랜덤으로 자동 재생해요. 해설 ON = 강의모드 · 해설 OFF = 벼락치기.') + '</p>';
+    }
+    var mainTxt = L.loading ? '불러오는 중…' : L.playing ? '⏸ 일시정지' : phase === 'done' ? '▶ 다시 시작' : L.paused ? '▶ 계속' : '▶ 시작';
+    var phaseTxt = lecturePhaseLabel(L);
+    return '<div class="lecture-screen" data-phase="' + esc(phase) + '" data-explain="' + (exOn ? 'on' : 'off') + '" data-paused="' + (L.paused ? '1' : '0') + '">' +
+      topbar({ title: '🎬 강의모드', sub: exOn ? '해설 ON · 문제 → 침묵 → 정답 → 해설' : '해설 OFF · 벼락치기(문제 → 침묵 → 정답)' }) +
+      '<main class="lecture-main">' +
+        '<div class="lec-meta"><span class="lec-count" id="lecCount">' + (total ? ('문제 ' + (Math.min(L.idx + 1, total)) + ' / ' + total) : '문제 0') + '</span>' +
+          '<span class="lec-chip" id="lecMode">' + esc(lectureModeTag()) + '</span></div>' +
+        '<div class="lec-prog"><i id="lecProg" style="width:' + pct + '%"></i></div>' +
+        '<div class="lec-phase" id="lecPhase" data-phase="' + esc(phase) + '"><span class="ls-dot"></span>' + esc(phaseTxt) + '</div>' +
+        (qHtml ? '<section class="lec-card" id="lecCard">' + qHtml + '</section>' : '') +
+        ansHtml +
+        noteHtml +
+      '</main>' +
+      '<footer class="lecture-controls">' +
+        '<button type="button" class="lec-explain-toggle ' + (exOn ? 'on' : 'off') + '" id="lecExplainBtn" data-act="lec-explain" aria-pressed="' + (exOn ? 'true' : 'false') + '">' +
+          '<span class="let-label">해설</span><span class="let-state">' + (exOn ? 'ON' : 'OFF') + '</span><span class="let-sub">' + (exOn ? '강의모드' : '벼락치기') + '</span><span class="let-sw" aria-hidden="true"><i></i></span></button>' +
+        '<div class="lec-btns">' +
+          '<button type="button" class="lec-main-btn" id="lecMainBtn" data-act="lec-toggle"' + (L.loading ? ' disabled' : '') + '>' + mainTxt + '</button>' +
+          '<button type="button" class="lec-next-btn" id="lecNextBtn" data-act="lec-next"' + (total ? '' : ' disabled') + '>⏭ 다음</button>' +
+        '</div>' +
+      '</footer>' +
+    '</div>';
+  }
+
+  // (2026-12-30 사장님 확정) 홈 화면 큰 🎬 강의모드 카드 제거 — 입구는 플레이 화면 [🔥 엑기스] 오른쪽 [🎬 강의] 버튼 1곳만
+
+
+  // ───────────────────────────────────────────────────── 🎬 플레이 화면 인라인 강의모드 (샘플 1호 · 2026-12-30 22:00~22:02 사장님 확정)
+  //   · 위치: 학습(플레이) 화면 상단 [🔥 엑기스] 배지 바로 오른쪽 [🎬 강의] 버튼 하나 — 탭하면 ON/OFF 토글
+  //   · 풀: 지금 보고 있던 그 세션(과목 · 개념방 · 3단 학습모드 선택)의 큐 그대로 — 새로 고르지 않는다
+  //   · 흐름: 문제 낭독(q) → 2초 침묵 → 정답 공개 → 해설(e) → 다음 문제 자동 (전광판 강의모드와 같은 박자)
+  //   · 해설 옵션은 기존 설정 3종을 그대로 따른다 (중복 스위치 없음):
+  //       '전체 해설'(always) → 해설 재생 · '틀린 것만'(wrong) → 자동 진행이라 맞고 틀림이 없으므로 '전체 해설'로 동작
+  //       '해설 끄기'(skip · 패스) → 문제 → 2초 침묵 → 정답만 안내 → 다음 문제
+  //   · 순수 듣기 전용 보호 (22:02 사장님 확정):
+  //       ① [🎬 강의] 켜지면 마스터 모드 자동 OFF (settings.masterMode=false · 3단 학습모드가 🎓 마스터면 🔥 엑기스로 전환)
+  //       ② 오답노트 기록/편입 OFF · ③ 학업성취도 기록 OFF — 진행·SRS·마스터·학업성취도 그 어떤 학습 기록도 쓰지 않는다
+  //       ④ 끄거나 화면을 떠나면 켜기 전 설정(3단 모드 · 마스터 모드)을 그대로 복원
+  var SLEC = { on: false, phase: 'off', token: 0, timer: null, timerDueAt: 0, waitFn: null, blocked: false, say: '', sayVia: '', prev: null };
+  function studyLectureOnState() { return !!SLEC.on; }
+  function studyLectureEffectiveExplain() { return explainReadMode() === 'skip' ? 'skip' : 'always'; }   // 'wrong'(틀린 것만) → 'always' 로 동작
+  function studyLectureClearTimer() {
+    if (SLEC.timer) { clearTimeout(SLEC.timer); SLEC.timer = null; }
+    SLEC.waitFn = null; SLEC.timerDueAt = 0;
+  }
+  function studyLectureWait(ms, fn) {
+    studyLectureClearTimer();
+    var my = SLEC.token;
+    SLEC.waitFn = fn;
+    SLEC.timerDueAt = Date.now() + ms;
+    SLEC.timer = setTimeout(function () {
+      SLEC.timer = null; SLEC.timerDueAt = 0;
+      var f = SLEC.waitFn; SLEC.waitFn = null;
+      if (!SLEC.on || my !== SLEC.token || !f) return;
+      f();
+    }, ms);
+  }
+  function studyLectureScopeLabel(s) {
+    if (!s) return '이 범위';
+    if (s.mode === 'unit' || s.mode === 'resume') return (s.title ? s.title + ' 단원' : '이 단원') + (s.total ? ' ' + s.total + '문항' : '');
+    if (s.mode === 'concept') return (s.title || '이 개념') + (s.total ? ' ' + s.total + '문항' : '');
+    if (s.mode === 'subject') return ((S.meta && S.meta.subjects && S.meta.subjects[s.si]) ? S.meta.subjects[s.si].name : '이 과목') + (s.total ? ' ' + s.total + '문항' : '');
+    return (s.title || '이 범위') + (s.total ? ' ' + s.total + '문항' : '');
+  }
+  function studyLectureSet(on) {
+    if (on) {
+      var s = S.session;
+      if (SLEC.on) {
+        // 이미 켜짐 — 자동 재생이 막혀 멈춘 상태면 같은 버튼으로 다시 시작
+        if (SLEC.phase === 'blocked' || SLEC.phase === 'stalled') { SLEC.phase = 'idle'; SLEC.blocked = false; render(); return; }
+        return;
+      }
+      if (S.route.name !== 'study' || !s || s.finished || !s.queue || !s.queue.length) {
+        toast('지금은 강의모드로 들을 문항이 없어요.');
+        return;
+      }
+      // ① 마스터 모드 자동 OFF — 켜기 전 설정은 기억해 두었다가 끄면 그대로 복원
+      SLEC.prev = { studyMode: studyMode(), essenceMode: !!S.settings.essenceMode, masterMode: (S.settings.masterMode !== false) };
+      if (studyMode() === 'master') { S.settings.studyMode = 'essence'; S.settings.essenceMode = true; }
+      S.settings.masterMode = false;
+      saveSettings();
+      resetExplainState();
+      SLEC.on = true; SLEC.phase = 'idle'; SLEC.blocked = false; SLEC.say = ''; SLEC.sayVia = ''; SLEC.token++;
+      autoReadState.key = null;
+      toast('🎬 강의모드 ON — ' + studyLectureScopeLabel(s) + ' 그대로 자동으로 들려드려요 (오답노트·학업성취도 기록 안 함)');
+      render();
+      return;
+    }
+    studyLectureOff({});
+  }
+  function studyLectureToggle() { studyLectureSet(!SLEC.on); }
+  function studyLectureOff(opts) {
+    opts = opts || {};
+    if (!SLEC.on && !SLEC.prev) return;
+    var was = SLEC.on;
+    SLEC.token++; studyLectureClearTimer();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    stopAudio(); stopVoice();
+    if (S.playingKind === 'q' || S.playingKind === 'e') S.playingKind = null;
+    SLEC.on = false; SLEC.phase = 'off'; SLEC.blocked = false; SLEC.say = ''; SLEC.sayVia = '';
+    if (SLEC.prev) {
+      S.settings.studyMode = SLEC.prev.studyMode;
+      S.settings.essenceMode = SLEC.prev.essenceMode;
+      S.settings.masterMode = SLEC.prev.masterMode;
+      SLEC.prev = null;
+      saveSettings();
+    }
+    if (!opts.silent && was && S.route.name === 'study') {
+      toast('🎬 강의모드 OFF — 학습 기록이 다시 켜져요.');
+      render();
+    }
+  }
+  // 강의 끝(큐 소진) — 설정 복원 + 마무리 안내. 완료 화면(viewFinish)은 이미 렌더되어 있다.
+  function studyLectureFinish(s) {
+    SLEC.token++; studyLectureClearTimer();
+    SLEC.on = false; SLEC.phase = 'off'; SLEC.blocked = false;
+    if (S.playingKind === 'q' || S.playingKind === 'e') S.playingKind = null;
+    if (SLEC.prev) {
+      S.settings.studyMode = SLEC.prev.studyMode;
+      S.settings.essenceMode = SLEC.prev.essenceMode;
+      S.settings.masterMode = SLEC.prev.masterMode;
+      SLEC.prev = null;
+      saveSettings();
+    }
+    toast('🎬 강의모드 — 이 범위를 끝까지 들었어요! (학습 기록에는 담지 않았어요)');
+  }
+
+  // render() 뒤에 호출 — 강의모드가 켜져 있으면 현재 문제부터 자동 흐름을 시작한다
+  function maybeStudyLecture() {
+    if (S.route.name !== 'study' || !SLEC.on) return;
+    var s = S.session;
+    if (!s) return;
+    if (s.finished || !s.queue.length) { studyLectureFinish(s); return; }
+    if (SLEC.phase !== 'idle') return;
+    if (SLEC.timer) return;
+    studyLectureStartQuestion(s);
+  }
+
+  function studyLectureStartQuestion(s) {
+    var e = s.queue[0];
+    if (!e) return;
+    var it = e.it;
+    var my = ++SLEC.token;
+    SLEC.blocked = false; SLEC.say = ''; SLEC.sayVia = '';
+    if (s.answered) { studyLectureAfterReveal(s, my); return; }   // 이미 정답을 펼쳐 둔 상태면 해설(또는 정답 안내)부터 이어간다
+    if (!audioInfo(it)) {
+      // 문제 낭독 음성이 없는 문항 — 화면으로 잠깐 보여 주고 정답 공개
+      SLEC.phase = 'silence'; SLEC.timerDueAt = Date.now() + 800;
+      render();
+      studyLectureWait(800, function () { studyLectureReveal(s, my); });
+      return;
+    }
+    SLEC.phase = 'q';
+    S.playingKind = 'q';
+    render();
+    playSegment(it, 'q').then(function (res) {
+      if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+      if (S.playingKind === 'q') S.playingKind = null;
+      if (res === 'blocked') { SLEC.phase = 'blocked'; SLEC.blocked = true; render(); toast('브라우저가 자동 재생을 막았어요 — [🎬 강의]를 한 번 더 눌러 다시 시작해 주세요.'); return; }
+      if (res !== 'done') { SLEC.phase = 'stalled'; render(); return; }
+      SLEC.phase = 'silence'; SLEC.timerDueAt = Date.now() + LECTURE_SILENCE_MS;
+      render();
+      studyLectureWait(LECTURE_SILENCE_MS, function () { studyLectureReveal(s, my); });
+    });
+  }
+
+  // 정답 공개 — 순수 듣기: recordAnswer 를 부르지 않는다 (오답노트·학업성취도·SRS·진행·마스터 어느 것도 쓰지 않음)
+  function studyLectureReveal(s, my) {
+    if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+    if (!s.queue.length) return;
+    var e = s.queue[0], it = e.it;
+    if (!s.answered) {
+      s.answered = true;
+      s.ok = true;                       // 정답을 공개하는 화면 — 맞음/틀림 채점 아님
+      s.stats.done += 1;
+      s.stats.correct += 1;              // 화면 표시용(세션 메모리 · 저장 안 함)
+      s.msg = '🎬 강의모드 — 학습 기록에 저장하지 않았어요';
+      s._lectureCount = (Number(s._lectureCount) || 0) + 1;
+    }
+    SLEC.phase = 'answer';
+    SLEC.say = it.a === 'O' ? '정답은 O입니다' : '정답은 X입니다';
+    render();
+    studyLectureAfterReveal(s, my);
+  }
+
+  function studyLectureAfterReveal(s, my) {
+    if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+    var e = s.queue[0]; if (!e) return;
+    var it = e.it; var info = audioInfo(it);
+    var eff = studyLectureEffectiveExplain();
+    if (eff === 'always' && info && info.e) {
+      SLEC.phase = 'e'; SLEC.sayVia = 'answer-in-e';
+      S.playingKind = 'e';
+      render();
+      playSegment(it, 'e').then(function (res) {
+        if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+        if (S.playingKind === 'e') S.playingKind = null;
+        if (res === 'blocked') { SLEC.phase = 'blocked'; SLEC.blocked = true; render(); toast('브라우저가 자동 재생을 막았어요 — [🎬 강의]를 한 번 더 눌러 다시 시작해 주세요.'); return; }
+        studyLectureNext(s);
+      });
+      return;
+    }
+    // '패스'(해설 끄기) 또는 해설 음성이 없는 문항 — 공통 정답 아나운서 음원(common_answer_{o|x}_{f|m}.m4a)만 재생하고 다음 문제로
+    //   (Web Speech 기계음 0% · 지금 설정된 성우 선희/현수 그대로 · 음원을 못 읽으면 정답 배지 1.4초 유지 후 다음 문제)
+    SLEC.phase = 'hold'; SLEC.sayVia = 'common';
+    render();
+    playCommonAnswer(it).then(function (res) {
+      if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+      if (res === 'blocked') { SLEC.phase = 'blocked'; SLEC.blocked = true; render(); toast('브라우저가 자동 재생을 막았어요 — [🎬 강의]를 한 번 더 눌러 다시 시작해 주세요.'); return; }
+      if (res === 'stopped') return;
+      if (res === 'done') { studyLectureNext(s); return; }
+      SLEC.sayVia = 'visual';
+      SLEC.timerDueAt = Date.now() + LECTURE_ANSWER_HOLD_MS;
+      render();
+      studyLectureWait(LECTURE_ANSWER_HOLD_MS, function () {
+        if (!SLEC.on || my !== SLEC.token || S.session !== s) return;
+        studyLectureNext(s);
+      });
+    });
+  }
+
+  function studyLectureNext(s) {
+    if (!SLEC.on || S.session !== s) return;
+    SLEC.token++; studyLectureClearTimer();
+    SLEC.phase = 'idle';
+    nextQuestion();
+  }
+
+  // 🎬 강의모드 — 해설 음성(e)이 없는 문항(Q_ONLY) 한 줄 안내 (설정 고장처럼 보이지 않게)
+  function lectureNoEHTML(it) {
+    if (!studyLectureOnState()) return '';
+    if (studyLectureEffectiveExplain() === 'skip') return '';
+    var inf = audioInfo(it);
+    if (inf && inf.e) return '';
+    return '<div class="lecture-no-e" id="lectureNoENote" role="status"><span aria-hidden="true">🎧</span><span>해설 음성 준비 중 — 정답만 안내해요</span></div>';
+  }
+
   // ───────────────────────────────────────────────────── Wake Lock
   var wakeSentinel = null;
   function requestWake() {
@@ -4702,12 +5541,14 @@
   var PROP_ICONS = {
     building: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="7" height="12" rx="1" fill="currentColor"/><rect x="13" y="3" width="7" height="18" rx="1" fill="currentColor" opacity=".82"/><g fill="#fff" opacity=".9"><rect x="5.6" y="11" width="3.8" height="1.5" rx=".4"/><rect x="5.6" y="14" width="3.8" height="1.5" rx=".4"/><rect x="5.6" y="17" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="5.5" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="9" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="12.5" width="3.8" height="1.5" rx=".4"/><rect x="14.6" y="16" width="3.8" height="1.5" rx=".4"/></g></svg>',
     key: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11.6 20 20.6M15.6 16.2l2.3-2.3M18.2 18.8l2.3-2.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 5 13.6h5.4L9.4 22 19 10.2h-5.7z" fill="currentColor"/></svg>'
+    bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 2 5 13.6h5.4L9.4 22 19 10.2h-5.7z" fill="currentColor"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6S4.2 15.8 4.2 10.3A4.5 4.5 0 0 1 12 7.5a4.5 4.5 0 0 1 7.8 2.8c0 5.5-7.8 10.3-7.8 10.3z" fill="currentColor" opacity=".85"/><path d="M8.4 10.6c.3-1 1.1-1.5 2-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
   };
   var HERO_DECOS = {
     skyline: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><rect x="6" y="58" width="34" height="62" rx="3"/><rect x="44" y="32" width="40" height="88" rx="3"/><rect x="88" y="66" width="30" height="54" rx="3"/><rect x="122" y="20" width="46" height="100" rx="3"/><rect x="172" y="50" width="34" height="70" rx="3"/><rect x="210" y="76" width="26" height="44" rx="3"/><path d="M44 32l20-14 20 14zM122 20l23-14 23 14zM172 50l17-12 17 12z" fill="rgba(255,255,255,.07)"/></g><g style="stroke:var(--gold-2);stroke-opacity:.5" stroke-width="1.2"><path d="M50 44h28M50 54h28M50 64h28M50 74h28M50 84h28M50 94h28M128 32h34M128 42h34M128 52h34M128 62h34M128 72h34M128 82h34M128 92h34M12 68h22M12 78h22M12 88h22M94 76h18M94 86h18M94 96h18M178 62h22M178 72h22M178 82h22M178 92h22"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>',
     roofkey: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><path d="M12 72 64 28l52 44v48H12z"/><path d="M126 84l32-26 32 26v36h-64z"/></g><g fill="none" style="stroke:var(--gold-2);stroke-opacity:.55" stroke-width="1.6"><path d="M12 72 64 28l52 44"/><path d="M126 84l32-26 32 26"/><circle cx="64" cy="84" r="11"/><path d="M64 95v18M64 104h6M64 109h5"/><rect x="148" y="92" width="22" height="28" rx="2"/><path d="M153 92V80h12v12"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>',
-    bolt: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4"><path d="M0 28h58l22 22h48l16-16h46l20 18h30"/><path d="M0 68h40l24-20h44l18 18h58l20-20h36"/><path d="M0 102h88l22-22h62l22 22h46"/><circle cx="58" cy="28" r="3.4"/><circle cx="188" cy="34" r="3.4"/><circle cx="112" cy="68" r="3.4"/><circle cx="198" cy="102" r="3.4"/></g><path d="M170 6 132 66h27l-10 48 45-66h-29z" style="fill:var(--gold-2);fill-opacity:.55"/></svg>'
+    bolt: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4"><path d="M0 28h58l22 22h48l16-16h46l20 18h30"/><path d="M0 68h40l24-20h44l18 18h58l20-20h36"/><path d="M0 102h88l22-22h62l22 22h46"/><circle cx="58" cy="28" r="3.4"/><circle cx="188" cy="34" r="3.4"/><circle cx="112" cy="68" r="3.4"/><circle cx="198" cy="102" r="3.4"/></g><path d="M170 6 132 66h27l-10 48 45-66h-29z" style="fill:var(--gold-2);fill-opacity:.55"/></svg>',
+    hands: '<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="rgba(255,255,255,.09)"><path d="M28 92c0-10 8-18 18-18h24l22-14c10-6 22 4 14 14l-16 18h-20l-8 10H46c-10 0-18-4-18-10z"/><path d="M212 92c0-10-8-18-18-18h-24l-22-14c-10-6-22 4-14 14l16 18h20l8 10h16c10 0 18-4 18-10z"/><circle cx="120" cy="34" r="14"/></g><g fill="none" style="stroke:var(--gold-2);stroke-opacity:.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M28 92c0-10 8-18 18-18h24l22-14c10-6 22 4 14 14l-16 18h-20l-8 10H46c-10 0-18-4-18-10z"/><path d="M212 92c0-10-8-18-18-18h-24l-22-14c-10-6-22 4-14 14l16 18h20l8 10h16c10 0 18-4 18-10z"/><circle cx="120" cy="34" r="14"/></g><g style="fill:var(--gold-2);fill-opacity:.55"><path d="M120 86l-9-12a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6z"/></g><path d="M0 120h240" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>'
   };
   function mascotVariant() { var b = (S.meta && S.meta.brand) || {}; return b.mascotVariant || {}; }
   function seriesInfo() { var t = (S.meta && S.meta.theme) || {}; return t.series || {}; }
@@ -4745,7 +5586,7 @@
 
   function topbar(o) {
     var rtName = S.route && S.route.name;
-    var showGear = o.gear !== false && rtName !== 'study' && rtName !== 'listen' && rtName !== 'welcome' && rtName !== 'settings';
+    var showGear = o.gear !== false && rtName !== 'study' && rtName !== 'listen' && rtName !== 'welcome' && rtName !== 'lecture' && rtName !== 'settings';
     var right = (o.right || '') + (showGear ? gearBtnHTML('top') : '');
     return '<header class="topbar">' +
       '<button type="button" class="backbtn" data-act="back" aria-label="전단계로 돌아가기" title="전단계로"><span aria-hidden="true">←</span></button>' +
@@ -4766,7 +5607,7 @@
     var bar = document.getElementById('tabbar');
     if (!bar) return;
     var rt = S.route;
-    var hidden = (rt.name === 'study' || rt.name === 'listen' || rt.name === 'welcome');
+    var hidden = (rt.name === 'study' || rt.name === 'listen' || rt.name === 'welcome' || rt.name === 'lecture');
     bar.classList.toggle('hidden', hidden);
     if (hidden) { bar.innerHTML = ''; return; }
     var active = rt.name === 'home' ? 'home'
@@ -4793,7 +5634,9 @@
       '<span class="dc-round">' + esc(roundName) + '</span>' +
       '<span class="dc-body">' + (has
         ? '<span class="dc-day">' + ddayText(sess.examDate) + '</span><span class="dc-date">' + dateLabel(sess.examDate) + ' (' + esc(sess.examDay || '') + ')</span>'
-        : '<span class="dc-day">일정 확인 중</span><span class="dc-date">공식 공고 대기</span>') +
+        : (sess && sess.status === 'always'
+          ? '<span class="dc-day">' + esc(sess.alwaysDay || '상시 응시') + '</span><span class="dc-date">' + esc(sess.alwaysDate || '시험장 예약제') + '</span>'
+          : '<span class="dc-day">일정 확인 중</span><span class="dc-date">공식 공고 대기</span>')) +
       '</span><span class="dc-info" aria-hidden="true">ⓘ</span></button>';
   }
 
@@ -4819,7 +5662,7 @@
           '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '</div>' +
           '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
             (essenceOn()
-              ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span>'
+              ? '<span class="ess-meta">' + studyModeTag() + ' ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span>'
               : '<span>' + fmt(subjTot) + '문항</span>') + '</div>' +
         '</button>' +
         // 🩺 #36529 — 성취도 바 탭 → 이 과목의 부족 단원·개념 쪽집게 진단 시트(2단계) · 카드 본문 탭은 기존대로 과목 상세
@@ -4830,7 +5673,7 @@
     }).join('');
     return '<div class="round-block">' +
       '<div class="round-head"><span class="round-pill' + roundPillCls(round) + '">' + esc(round) + '</span><span class="round-name">' + esc(round) + ' 시험</span>' +
-      '<span class="round-date">' + (sessHasDate(d) ? dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate) : '일정 확인 중') + '</span></div>' +
+      '<span class="round-date">' + (sessHasDate(d) ? dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate) : (d && d.status === 'always' ? esc(d.alwaysDay || '상시 응시') + (d.alwaysDate ? ' · ' + esc(d.alwaysDate) : '') : '일정 확인 중')) + '</span></div>' +
       '<div class="subj-list">' + rows + '</div></div>';
   }
 
@@ -4860,6 +5703,12 @@
 
   // ───────────────────────────────────────────────────── 화면: 대문 (#/welcome · 앱 소개 + 로그인)
   // 블로그(license-ox.tistory.com)의 매력 요소를 접목: ① 와이드 부엉이 배너(히어로 맨 위) ② 깔끔한 알약 특징 칩 줄
+  // 출처 한 줄 — config legal.sourceShort — 대문·설정에 표시
+  function sourceShortText() {
+    var L = (S.meta && S.meta.legal) || {};
+    return String(L.sourceShort || '').trim();
+  }
+
   function viewWelcome() {
     var meta = S.meta || {};
     var fem = audioDisplay('female'), mal = audioDisplay('male');
@@ -4912,6 +5761,7 @@
         wcHandsCard +
       '</section>' +
       '<div class="wc-trust" id="welcomeTrust"><span class="wc-trust-ico" aria-hidden="true">🛡️</span>' + esc(trust) + '</div>' +
+      (sourceShortText() ? '<div class="wc-source" id="welcomeSource">📚 출처: ' + esc(sourceShortText()) + '</div>' : '') +
     '</div>';
   }
 
@@ -4992,7 +5842,7 @@
       typeFilterHTML(null) +
       '<div class="quick-start">' +
         '<button type="button" class="qs-card" id="quick5" data-act="go" data-href="#/study/quick">' +
-          '<span class="qs-ico">⏱️</span><span class="qs-title">자투리 ' + qMin + '분</span><span class="qs-sub">' + (essOn ? '엑기스 ' + qCount + '문제 랜덤 · 1탭 시작' : qCount + '문제 랜덤 · 1탭 시작') + '</span></button>' +
+          '<span class="qs-ico">⏱️</span><span class="qs-title">자투리 ' + qMin + '분</span><span class="qs-sub">' + (essOn ? studyModeTagShort() + ' ' + qCount + '문제 랜덤 · 1탭 시작' : qCount + '문제 랜덤 · 1탭 시작') + '</span></button>' +
         '<button type="button" class="qs-card wrong" id="wrongCard" data-act="go" data-href="#/wrong">' +
           '<span class="qs-ico">📕</span><span class="qs-title">오답 집중 복습</span><span class="qs-sub">' + (wc > 0 ? '오답 ' + wc + '문제 다시 풀기 →' : '아직 오답 없음') + '</span></button>' +
         '<button type="button" class="qs-card weak" id="weakCard" data-act="go" data-href="' + weakHref + '">' +
@@ -5001,7 +5851,7 @@
       reviewCardHTML() +
       trialCardHTML() +
       '<section class="section">' +
-        '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? '🔥 엑기스 ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
+        '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? studyModeTag() + ' ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
         '<button type="button" class="section-link" data-act="go" data-href="#/subjects">전체 보기 ›</button></div>' +
         '<div class="rounds-grid">' + roundNames().map(homeRoundBlock).join('') + '</div>' +
       '</section>' +
@@ -5062,7 +5912,7 @@
       var metaLine = su.total > 0
         ? '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
           (essOn
-            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
+            ? '<span class="ess-meta">' + studyModeTag() + ' ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
             : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
           (cntTxt ? '<span>' + cntTxt + '</span>' : '') + '</div>'
         : '<div class="subj-meta"><span>문항 준비 중</span></div>';
@@ -5129,8 +5979,8 @@
         var bits;
         if (essOn) {
           var um = essenceUnitInfo(si, ui);
-          bits = ['🔥 엑기스 ' + essenceNumHTML('unit', si, ui) + '문항'];
-          if (um && um.total === 0) bits.push('엑기스 없음');
+          bits = [studyModeTag() + ' ' + essenceNumHTML('unit', si, ui) + '문항'];
+          if (um && um.total === 0) bits.push(studyModeTagShort() + ' 없음');
           bits.push('전체 ' + fmt(ut) + '문항');
         } else {
           bits = [fmt(ut) + '문항'];
@@ -5176,7 +6026,7 @@
       //   좌측 = 모드 한 줄 + 보조줄(전체·음성·패스) + 유형 배지 + 얇은 진행바, 우측 = 컴팩트 [바로 풀기 →] 나란히.
       summaryHTML = '<section class="subj-hero slim" data-tone="' + tone + '" id="subjectHero">' +
           '<div class="sh-main">' +
-            '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? '🔥 엑기스' : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span></div>' +
+            '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? studyModeTag() : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span></div>' +
             '<div class="sh-sub" id="subjectSubSummary">전체 ' + fmt(visTotal) + '문항 · 🎧 음성 ' + fmt(visibleAudioSubject(su)) + ' · <span class="sh-pass">패스 ' + fmt(passed) + ' (' + pct + '%)</span></div>' +
             '<div class="type-line" id="subjectTypes">' + typeBadgesHTML(suCounts(su)) + '</div>' +
             '<div class="sum-bar ach-sum-bar" id="subjectAchBar" data-ach="' + (achSub ? 'ready' : 'loading') + '"' + (achFailS > 0 ? ' data-fail="' + achFailS + '"' : '') + ' role="button" tabindex="0" data-act="open-ach-diag-subject" data-si="' + si + '" aria-label="' + esc(su.name + ' 학업성취도 ' + achTxt + '% · 합격선 ' + achAll.passLine + '%' + (achFailS > 0 ? ' · 과락선 ' + achFailS + '%' : '') + ' — 눌러서 부족한 단원·개념 진단 보기') + '">' +
@@ -5274,7 +6124,7 @@
 
   // 하단 고정 액션 바에 들어가는 답 컨트롤 (O/X 크게, 또는 입력 + 확인)
   function studyControlsHTML(s, it) {
-    var dis = s.answered ? ' disabled' : '';
+    var dis = (s.answered || studyLectureOnState()) ? ' disabled' : '';
     if (it.qt === 'ox') {
       var oCls = '', xCls = '';
       if (s.answered) {
@@ -5388,6 +6238,15 @@
     var status;
     var statusCls = '';
     if (S.voiceMsg) { status = S.voiceMsg; statusCls = ' warn'; }
+    else if (SLEC.on) {
+      if (playing === 'q') status = '🎬 강의모드 · 🔊 문제를 읽는 중…';
+      else if (playing === 'e') status = '🎬 강의모드 · 📖 해설을 읽는 중…';
+      else if (SLEC.phase === 'silence') status = '🎬 강의모드 · 🤔 생각할 시간 (2초)…';
+      else if (SLEC.phase === 'answer' || SLEC.phase === 'hold') status = (SLEC.sayVia === 'common' && A.cur && A.cur.kind === 'answer' && A.el && !A.el.paused) ? '🎬 강의모드 · 🔊 정답 안내를 읽는 중…' : '🎬 강의모드 · ✅ 정답 안내 — 곧 다음 문제로 넘어가요…';
+      else if (SLEC.phase === 'blocked' || SLEC.phase === 'stalled') status = '🎬 강의모드 — [🎬 강의]를 눌러 다시 시작해요';
+      else status = '🎬 강의모드 — 자동으로 이어서 들려드려요';
+      statusCls = ' live';
+    }
     else if (!has) { status = '🎧 이 문항은 아나운서 음성 준비 중 — 화면으로 읽고 답해 주세요'; }
     else if (playing === 'q') { status = '🔊 문제를 읽는 중…'; statusCls = ' live'; }
     else if (playing === 'e' && A.paused) { status = '⏸ 멈춤 — 비교표를 천천히 읽고 [▶ 계속]·[↺ 한 번 더]로 이어 들으세요'; statusCls = ' live'; }
@@ -5945,6 +6804,7 @@
 
   function viewFinish(s) {
     if (s && s.mode === 'trial') return viewTrialFinish(s);
+    var lecN = Number(s && s._lectureCount) || 0;
     var attempted = s.stats.correct + s.stats.wrong;
     var rate = attempted ? Math.round(s.stats.correct / attempted * 100) : 0;
     var wc = wrongCount();
@@ -5970,8 +6830,19 @@
       }
     }
     return '<div class="screen narrow study-screen">' +
-      topbar({ title: s.title || '학습', sub: s.mode === 'review' ? '망각곡선 복습 완료' : '학습 완료' }) +
+      topbar({ title: s.title || '학습', sub: lecN > 0 ? '🎬 강의 완료' : (s.mode === 'review' ? '망각곡선 복습 완료' : '학습 완료') }) +
       '<section class="card finish">' +
+        (lecN > 0 ? (
+        '<div class="finish-badge">🎬</div>' +
+        '<h2>강의 완료!</h2>' +
+        '<p>' + esc(s.sub || '') + '</p>' +
+        '<div class="finish-stats">' +
+          '<div class="stat-tile"><b>' + fmt(lecN) + '</b><span>들은 문제</span></div>' +
+          '<div class="stat-tile emerald"><b>0</b><span>오답노트 기록</span></div>' +
+          '<div class="stat-tile"><b>0</b><span>성취도 기록</span></div>' +
+        '</div>' +
+        '<p class="fineprint" id="finishLectureNote">🎬 강의모드로 들은 문항은 오답노트·학업성취도·진행 기록에 저장되지 않았어요.</p>'
+        ) : (
         '<div class="finish-badge">🎉</div>' +
         '<h2>' + (s.mode === 'review' ? '오늘의 복습 완료!' : '학습 완료!') + '</h2>' +
         '<p>' + esc(s.sub || '') + '</p>' +
@@ -5980,7 +6851,8 @@
           '<div class="stat-tile emerald"><b>' + fmt(s.stats.correct) + '</b><span>정답</span></div>' +
           '<div class="stat-tile coral"><b>' + fmt(s.stats.wrong) + '</b><span>오답</span></div>' +
         '</div>' +
-        '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + rate + '%"></i></div><span class="pct">정답률 ' + rate + '%</span></div>' +
+        '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + rate + '%"></i></div><span class="pct">정답률 ' + rate + '%</span></div>'
+        )) +
         '<div class="finish-actions">' +
           unitNavHTML +
           (s.mode === 'review' && revRemain > 0 ? '<button type="button" class="btn gold wide" id="reviewContinueBtn" data-act="review-continue">남은 복습 ' + fmt(revRemain) + '문제 이어 하기 →</button>' : '') +
@@ -6072,17 +6944,37 @@
   function viewEssenceEmpty(s) {
     var isSubj = !!(s && s.essenceEmptySubject);
     var backHref = isSubj ? '#/subjects' : '#/subject/' + (s && s.si != null ? s.si : 0);
-    var title = isSubj ? '이 과목은 엑기스 문항이 없습니다' : '이 단원은 엑기스 문항이 없습니다';
+    var title = isSubj ? ('이 과목은 ' + studyModeTagShort() + ' 문항이 없습니다') : ('이 단원은 ' + studyModeTagShort() + ' 문항이 없습니다');
     var totalTxt = (s && s.total) ? '전체 문제로 보면 ' + fmt(s.total) + '문항을 풀 수 있어요.' : '전체 문제로 보면 모든 문항을 풀 수 있어요.';
     return '<div class="screen narrow study-screen">' +
-      topbar({ title: (s && s.title) || '문제 풀이', sub: '🔥 엑기스 핵심 모드', right: '<span class="essence-chip" id="studyEssenceChip">🔥 엑기스</span>' }) +
+      topbar({ title: (s && s.title) || '문제 풀이', sub: studyModeTag() + ' 핵심 모드', right: '<span class="essence-chip" id="studyEssenceChip">' + studyModeTag() + '</span>' }) +
       '<section class="card empty essence-empty" id="essenceEmpty">' +
         '<div class="empty-ico">🔥</div>' +
         '<b>' + title + '</b>' +
-        '<p>이 ' + (isSubj ? '과목' : '단원') + '에는 엑기스 핵심 기준(개정 최우선 · 최근 빈출 · 깊은 해설)에 맞는 문항이 없어요.<br>' + totalTxt + '</p>' +
+        '<p>이 ' + (isSubj ? '과목' : '단원') + '에는 ' + studyModeTagShort() + ' 선정 기준에 맞는 문항이 없어요.<br>' + totalTxt + '</p>' +
         '<div class="cta-row">' +
           '<button type="button" class="btn gold wide" id="essenceFallbackAll" data-act="essence-mode" data-v="all">전체 보기로 전환</button>' +
           '<button type="button" class="btn line wide" data-act="go" data-href="' + backHref + '">' + (isSubj ? '과목 보러 가기' : '단원 목록으로') + '</button>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+  }
+
+  // 🎚️ 난이도 필터로 이 범위의 문항이 0건일 때 — 안내 + 원클릭 [전체(골고루)로 보기]
+  function viewDiffEmpty(s) {
+    var kind = (s && s.diffEmptyKind) || 'unit';
+    var what = kind === 'subject' ? '과목' : kind === 'quick' ? '전 과목' : '단원';
+    var cur = diffLabel(diffMode());
+    return '<div class="screen narrow study-screen">' +
+      topbar({ title: (s && s.title) || '문제 풀이', sub: '난이도 선택' }) +
+      '<section class="card empty diff-empty" id="diffEmpty">' +
+        '<div class="empty-ico">🎚️</div>' +
+        '<b>지금 난이도에는 문항이 없어요</b>' +
+        '<p>지금 난이도는 ‘' + esc(cur) + '’이에요.<br>이 ' + what + '에는 ‘' + esc(cur) + '’ 난이도 문항이 없어요.' +
+          (s && s.total ? '<br>전체 난이도로 보면 ' + fmt(s.total) + '문항을 풀 수 있어요.' : '') + '</p>' +
+        '<div class="cta-row">' +
+          '<button type="button" class="btn gold wide" id="diffAllOn" data-act="set-difficulty" data-v="all">전체(골고루)로 보기</button>' +
+          '<button type="button" class="btn line wide" data-act="go" data-href="#/settings">설정으로 가기</button>' +
         '</div>' +
       '</section>' +
     '</div>';
@@ -6116,7 +7008,10 @@
   //   아래 줄: 단원 · 차수 · 🔥 엑기스 + n / total — 색만 CSS(.theme-dark 또는 .theme-light)에서 테마별로 다르다.
   //   (라이트도 같은 필 구조라 긴 '과목명 · 1차 · 🔥 엑기스'가 잘리지 않고 서브라인 한 줄로 정리된다)
   function studyHeaderHTML(s, essShow, curNo, total, theme) {
-    var chip = essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '';
+    var chip = essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개념방당 최상 대표 선정">' + studyModeTag() + '</span>' : '';
+    // 🎬 플레이 화면 인라인 강의모드 — [🔥 엑기스] 배지 바로 오른쪽 빈 자리 (2026-12-30 22:00 사장님 확정)
+    var slOn = studyLectureOnState();
+    var lecBtn = '<button type="button" class="lecture-chip' + (slOn ? ' on' : '') + '" id="studyLectureBtn" data-act="study-lecture" data-lecture="' + (slOn ? 'on' : 'off') + '" role="switch" aria-checked="' + (slOn ? 'true' : 'false') + '" aria-label="강의모드" title="지금 보는 과목·개념방 그대로 자동 강의모드 켜기/끄기">🎬 강의' + (slOn ? ' ON' : '') + '</button>';
     var step = '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>';
     var su = (s.si != null && S.meta.subjects[s.si]) ? S.meta.subjects[s.si] : null;
     var examTxt = S.meta.name || '';
@@ -6138,7 +7033,10 @@
         '<div class="topbar-right">' + studyGearHTML() + '</div>' +
       '</header>' +
       '<div class="shorts-subline">' +
-        '<span class="shorts-subtxt">' + esc(subBits.join(' · ')) + (subBits.length && chip ? ' · ' : '') + chip + '</span>' + step +
+        '<span class="shorts-subleft">' +
+          '<span class="shorts-subtxt">' + esc(subBits.join(' · ')) + (subBits.length && chip ? ' · ' : '') + '</span>' +
+          chip + lecBtn +
+        '</span>' + step +
       '</div>';
   }
 
@@ -6170,6 +7068,12 @@
       (curOrder === 'seq' ? '단원 안 문항을 1번부터 차례대로 출제해요' : '새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제해요') +
       '</span></div>' +
       '<div class="seg sh-seg sh-order-seg" id="studyOrderSeg" role="group" aria-label="출제 순서">' + orderBtns + '</div></div>';
+    // 🎚️ 난이도 — 전체(골고루) | 하 | 중 | 상 (설정 › 학습 화면과 같은 설정 · 같은 set-difficulty 동작)
+    var shDiffCur = diffMode();
+    var shDiffRow = '<div class="sh-row sh-row-col sh-diff-row"><div class="sh-label"><b>난이도</b><span>' +
+      (shDiffCur === 'all' ? '하·중·상 골고루 섞어 출제해요' : diffLabel(shDiffCur) + ' 난이도 문항만 출제해요') +
+      '</span></div>' +
+      '<div class="seg sh-seg sh-diff-seg" id="studySheetDiffSeg" role="group" aria-label="난이도">' + diffSegHtml() + '</div></div>';
     var rateBtns = rateOptions().map(function (r) {
       return '<button type="button" class="' + (Math.abs(st.rate - r) < 0.001 ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '">' + Number(r).toFixed(1) + 'x</button>';
     }).join('');
@@ -6194,6 +7098,7 @@
         '<button type="button" class="toggle sh-toggle' + (st.voice ? ' on' : '') + '" id="studyVoiceToggle" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div>' +
       orderRow +
       masterRow +
+      shDiffRow +
       themeRow;
     return '<div class="study-sheet-wrap' + (open ? ' open' : '') + '" id="studySheetWrap">' +
       '<div class="study-sheet-backdrop" data-act="close-study-settings"></div>' +
@@ -6209,6 +7114,7 @@
     if (s && s.mode === 'review' && s.total === 0) return s.reviewTypeEmpty ? viewReviewTypeEmpty() : viewReviewEmpty();
     if (s && (s.mode === 'wrong' || s.mode === 'weak10') && s.total === 0 && s.wrongEmpty) return viewWrongEmpty(s);
     if (s && s.typeEmpty) return viewTypeEmpty(s);
+    if (s && s.diffEmpty) return viewDiffEmpty(s);
     if (s && s.conceptEmpty) return viewConceptEmpty(s);
     if (s && s.essenceEmpty) return viewEssenceEmpty(s);
     if (!s || s.finished || !s.queue.length) {
@@ -6252,7 +7158,7 @@
           '<button type="button" class="master-later-btn" id="masterLaterBtn" data-act="master-later" data-cid="' + esc(it.conceptId) + '" aria-label="이 개념 보강 나중에 하기">이 개념 나중에</button>' +
         '</div>'
       : '';
-    return '<div class="screen narrow study-screen theme-' + theme + (isStudyDarkTheme(theme) ? ' theme-dark' : '') + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '">' +
+    return '<div class="screen narrow study-screen theme-' + theme + (isStudyDarkTheme(theme) ? ' theme-dark' : '') + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '" data-lecture="' + (studyLectureOnState() ? 'on' : 'off') + '">' +
       studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       masterMiniBadgeHTML(s, e, it) +
@@ -6268,6 +7174,7 @@
             '<p class="qtext' + qCls + '">' + esc(qTxtClean) + '</p>' +
           '</section>' +
           audioBarHTML(s, it) +
+          lectureNoEHTML(it) +
         '</div>' +
         '<section id="explainArea">' + (s.answered ? explainHTML(s, it) : '') + '</section>' +
         (s.answered ? masterStatusHTML(it) : '') +
@@ -6807,7 +7714,7 @@
     }
     return '<section class="card readiness-card" id="readinessCard">' +
       head + subsHtml +
-      '<p class="rd-formula" id="readinessFormula">빈출도와 최근 학습 기록을 종합한 참고 지표예요. 실제 시험 점수를 보장하지 않아요.' + (r.noFailCut ? ' · 이 시험은 과목 과락 없음(평균 ' + achPassLineFrom(achPcOf()) + '점 이상 합격)' : ' · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험') + '</p>' +
+      '<p class="rd-formula" id="readinessFormula">빈출도와 최근 학습 기록을 종합한 참고 지표예요. 실제 시험 점수를 보장하지 않아요.' + (r.noFailCut ? ' · 이 시험은 과목별 과락 없음(' + esc(achNoFailNote(achPcOf())) + ' 합격)' : ' · 절대평가 회차 과목 정답률 40% 미만은 ⚠ 과락 위험') + '</p>' +
     '</section>';
   }
 
@@ -7600,7 +8507,12 @@
       var on = curOrder === o.id;
       return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="set-order-mode" data-v="' + o.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o.label) + '</button>';
     }).join('');
-    var displayHtml = '<section class="section" id="setDisplay"><div class="section-head"><h2 class="section-title">앱 테마 <small>색상 · 출제 순서</small></h2></div>' +
+    var curDiff = diffMode();
+    var setDiffBtns = diffSegHtml();
+    var diffNote = curDiff === 'all'
+      ? '하·중·상 골고루 섞어 출제해요 · 하나를 고르면 그 난이도 문항만 출제해요'
+      : diffLabel(curDiff) + ' 난이도 문항만 출제해요 · 일반 풀이와 🎬 강의에 함께 적용돼요';
+    var displayHtml = '<section class="section" id="setDisplay"><div class="section-head"><h2 class="section-title">학습 화면 <small>테마 · 출제 순서 · 난이도</small></h2></div>' +
         '<div class="card set-card set-display-card" id="setThemeCard"><div class="set-display-row">' +
           '<div class="set-label"><b>앱 테마</b><span>앱 전체 색상을 바꿔요 · 탭 한 번으로 저장</span></div>' +
           '<div class="seg set-display-seg set-theme-seg" id="studyThemeSeg" role="group" aria-label="앱 테마">' + setThemeBtns + '</div>' +
@@ -7608,6 +8520,10 @@
         '<div class="card set-card set-display-card" id="setOrderCard"><div class="set-display-row">' +
           '<div class="set-label"><b>출제 순서</b><span>' + (curOrder === 'seq' ? '단원 안 문항을 1번부터 차례대로 출제해요' : '새로 들어갈 때마다 단원 안 문항을 새로 섞어 출제해요') + '</span></div>' +
           '<div class="seg set-display-seg set-order-seg" id="studyOrderSeg" role="group" aria-label="출제 순서">' + setOrderBtns + '</div>' +
+        '</div></div>' +
+        '<div class="card set-card set-display-card" id="setDifficultyCard"><div class="set-display-row">' +
+          '<div class="set-label"><b>난이도</b><span id="setDifficultyNote">' + esc(diffNote) + '</span></div>' +
+          '<div class="seg set-display-seg set-diff-seg" id="studyDifficultySeg" role="group" aria-label="난이도">' + setDiffBtns + '</div>' +
         '</div></div>' +
       '</section>';
     return '<div class="screen narrow settings-screen" id="settingsScreen">' +
@@ -7627,6 +8543,7 @@
           '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setLegalBtn" data-act="go" data-href="#/legal">법적 고지 (약관·개인정보·환불) <span class="set-chev" aria-hidden="true">›</span></button></div>' +
           '<div class="set-row" style="padding:0"><button type="button" class="set-link" id="setWelcomeBtn" data-act="go" data-href="#/welcome">🏠 대문 다시 보기 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
         '</div></section>' +
+      (sourceShortText() ? '<p class="fineprint" id="setSourceRow">📚 출처: ' + esc(sourceShortText()) + '</p>' : '') +
       '<p class="fineprint">' + esc((S.meta && S.meta.appName) || S.meta.name) + ' · 설정은 이 기기에만 저장돼요.</p>' +
     '</div>';
   }
@@ -7722,7 +8639,7 @@
           '<li>홈의 <b>오늘의 망각곡선 복습</b> 카드나 내 학습의 <b>오늘 / 내일 / 장기 기억</b> 요약에서 복습 대기 문항을 확인하고, 1탭으로 복습을 시작해요. 복습 일정은 시험마다 따로 저장돼요.</li>' +
           '<li><b>합격 준비도</b> — 빈출도와 최근 학습 기록을 종합한 참고 지표예요. 실제 시험 점수를 보장하지 않아요.</li>' +
           (achNoFailCut(achPcOf())
-            ? '<li>이 시험은 <b>과목별 과락이 없어요</b> — 전 과목 평균 ' + achPassLineFrom(achPcOf()) + '점 이상이면 합격이에요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>'
+            ? '<li>이 시험은 <b>과목별 과락이 없어요</b> — ' + esc(achNoFailNote(achPcOf())) + '이면 합격이에요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>'
             : '<li>절대평가 회차(1차) 과목의 최근 정답률이 40% 미만이면 그 과목 막대 옆에 <b>⚠ 과락 위험</b> 배지가 붙어요. 푼 문항이 없으면 점수를 만들지 않고 “풀기 시작하면 계산돼요”로 안내해요.</li>') +
         '</ul>' +
       '</section>' +
@@ -7749,6 +8666,14 @@
           '<div class="iday-reg">정기접수 ' + esc(sess.regLabel || '확인 중') + '</div>' +
           '</div>';
       }
+      if (sess && sess.status === 'always') {
+        return '<div class="' + cls + '">' +
+          '<div class="iday-round">' + esc(round) + ' 시험 · ' + esc(roundTag()) + '</div>' +
+          '<div class="iday-dday">' + esc(sess.alwaysDay || '상시 응시') + '</div>' +
+          '<div class="iday-date">' + esc(sess.alwaysDate || '시험장 예약제') + '</div>' +
+          (sess.regLabel && sess.regLabel !== sess.alwaysDate ? '<div class="iday-reg">' + esc(sess.regLabel) + '</div>' : '') +
+          '</div>';
+      }
       return '<div class="' + cls + '">' +
         '<div class="iday-round">' + esc(round) + ' 시험 · ' + esc(roundTag()) + '</div>' +
         '<div class="iday-dday tbd">일정 확인 중</div>' +
@@ -7768,7 +8693,7 @@
     function schedCell(sess, key, labelKey) {
       var s = sess || {};
       if (key === 'examDate') {
-        if (!sessHasDate(s)) return '<td>확인 중</td>';
+        if (!sessHasDate(s)) return (s.status === 'always') ? '<td class="now"><b>' + esc(s.alwaysDay || '상시 응시') + '</b><span>' + esc(s.alwaysDate || '시험장 예약제') + '</span></td>' : '<td>확인 중</td>';
         return '<td class="now"><b>' + dateLabel(s.examDate) + ' (' + esc(s.examDay || '') + ')</b><span>' + ddayText(s.examDate) + '</span></td>';
       }
       if (key === 'announce') {
@@ -8180,7 +9105,7 @@
   function render() {
     var token = ++S.renderToken;
     var rt = S.route;
-    if (rt.name === 'study' || rt.name === 'listen') document.body.dataset.screen = rt.name;
+    if (rt.name === 'study' || rt.name === 'listen' || rt.name === 'lecture') document.body.dataset.screen = rt.name;
     var app = document.getElementById('app');
     var chain;
     if (rt.name === 'welcome') chain = Promise.resolve(viewWelcome());
@@ -8193,6 +9118,7 @@
     else if (rt.name === 'study') chain = prepareStudy(rt, token).then(function (s) { return s ? viewStudy(s) : null; });
     else if (rt.name === 'wrong') chain = viewWrong(token);
     else if (rt.name === 'listen') chain = viewListen(token);
+    else if (rt.name === 'lecture') chain = viewLecture(token);
     else if (rt.name === 'my') chain = Promise.resolve(viewMy());
     else if (rt.name === 'settings') chain = Promise.resolve(viewSettings());
     else if (rt.name === 'plans') chain = Promise.resolve(viewPlans());
@@ -8208,6 +9134,7 @@
       if (token !== S.renderToken || html == null) return;
       document.body.dataset.screen = S.route.name;
       document.body.dataset.essence = essenceOn() ? 'on' : 'off';
+      document.body.dataset.studyMode = studyMode();
       document.body.dataset.studyTheme = (S.route.name === 'study') ? studyTheme() : '';
       applyAppTheme();   // 앱 전체 테마 — html·body.app-theme-* 항상 현재 S.settings.studyTheme 와 동기화
       app.innerHTML = html;
@@ -8221,8 +9148,9 @@
       }
       var screen = app.querySelector('.screen');
       if (screen && window.scrollY > 6) screen.classList.add('scrolled');
-      if (S.route.name === 'study' || S.route.name === 'listen') requestWake(); else releaseWake();
+      if (S.route.name === 'study' || S.route.name === 'listen' || S.route.name === 'lecture') requestWake(); else releaseWake();
       maybeAutoRead();
+      maybeStudyLecture();
     }).catch(function (err) {
       if (token !== S.renderToken) return;
       console.error(err);
@@ -8311,19 +9239,30 @@
         } else navigate(href);
         break;
       }
+      case 'set-difficulty': {
+        // 🎚️ 난이도 필터 — 전체(골고루) | 하 | 중 | 상 · 설정 › 학습 화면 + 학습 ⚙️ 시트 공용
+        setDifficultyMode(el.getAttribute('data-v') || 'all');
+        break;
+      }
       case 'essence-mode': {
-        // 📚 전체 ↔ 🔥 엑기스 핵심 (개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선) — settings.essenceMode 에 저장
-        var wantCore = el.getAttribute('data-v') === 'core';
-        if (!!S.settings.essenceMode === wantCore) break;
-        S.settings.essenceMode = wantCore;
+        // 📚 3단 학습 모드 — 전체(all) ↔ 🔥 엑기스(개념방당 최상 1문항) ↔ 🎓 마스터(방당 상·중·하 최상 대표 3문항)
+        //   settings.studyMode 와 settings.essenceMode(하위 호환 불리언)를 함께 저장한다.
+        if (studyLectureOnState()) studyLectureOff({ silent: true });   // 강의모드 중 3단 모드 변경 → 강의모드 먼저 종료·설정 복원
+        var mv = el.getAttribute('data-v');
+        var nextMode = mv === 'master' ? 'master' : mv === 'core' ? 'essence' : 'all';
+        if (studyMode() === nextMode) break;
+        S.settings.studyMode = nextMode;
+        S.settings.essenceMode = (nextMode !== 'all');
         saveSettings();
         if (S.route.name === 'study') {
           stopAudio(); stopVoice(); resetExplainState();
           S.playingKind = null; S.voiceMsg = '';
           S.session = null;
         }
-        if (wantCore) ensureEssenceReady();
-        toast(wantCore ? '🔥 엑기스 핵심 모드 — 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 문항만 풀어요.' : '전체 문항 모드 — 모든 문항을 풀어요.');
+        if (nextMode !== 'all') ensureEssenceReady();
+        toast(nextMode === 'master' ? '🎓 마스터 대표 모드 — 개념방마다 기출 우선 상·중·하 최상 대표 1문항씩(최대 3문항)을 풀어요.'
+          : nextMode === 'essence' ? '🔥 엑기스 핵심 모드 — 개념방마다 기출 우선 최상 1문항씩 초압축으로 풀어요.'
+          : '전체 문항 모드 — 모든 문항을 풀어요.');
         render();
         break;
       }
@@ -8413,6 +9352,7 @@
         break;
       case 'toggle-master-mode': {
         // 🎯 마스터 모드 ON/OFF (기본 ON) — settings.masterMode 저장(localStorage 유지)
+        if (studyLectureOnState()) { toast('🎬 강의모드에서는 마스터 모드가 자동으로 꺼져 있어요 — [🎬 강의]를 끄면 다시 켜져요.'); break; }
         S.settings.masterMode = !masterOn();
         saveSettings();
         if (!S.settings.masterMode && S.session) {
@@ -8544,9 +9484,11 @@
         navigate('#/listen');
         break;
       }
-      case 'answer': answerOX(el.getAttribute('data-v')); break;
+      case 'study-lecture': studyLectureToggle(); break;
+      case 'answer': if (studyLectureOnState()) break; answerOX(el.getAttribute('data-v')); break;
       case 'unsure': {
         // 🎯 모르겠어요 — 오답과 같은 트리거(같은 개념 보강 예약 · streak 0)
+        if (studyLectureOnState()) break;
         var sU = S.session;
         if (!sU || sU.answered || !sU.queue.length) break;
         gradeCurrent(false, { unsure: true });
@@ -8587,15 +9529,23 @@
         render();
         break;
       }
-      case 'submit': submitInput(); break;
+      case 'submit': if (studyLectureOnState()) break; submitInput(); break;
       case 'hint':
         if (s && !s.answered) { s.hints[el.getAttribute('data-v')] = !s.hints[el.getAttribute('data-v')]; render(); }
         break;
       case 'next': nextQuestion(); break;
-      case 'play': studyPlay(el.getAttribute('data-v') || 'q'); break;
-      case 'explain-toggle': explainToggleAct(); break;
-      case 'explain-again': explainAgainAct(); break;
-      case 'mic': startStudyVoice({ gesture: true }); break;
+      case 'play':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        studyPlay(el.getAttribute('data-v') || 'q'); break;
+      case 'explain-toggle':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        explainToggleAct(); break;
+      case 'explain-again':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        explainAgainAct(); break;
+      case 'mic':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        startStudyVoice({ gesture: true }); break;
       case 'listen-mic': startListenVoice({ gesture: true }); break;
       case 'set-gender': {
         var g = el.getAttribute('data-v') === 'male' ? 'male' : 'female';
@@ -8693,6 +9643,9 @@
         render();
         break;
       }
+      case 'lec-toggle': lectureToggle(); break;
+      case 'lec-next': lectureNext(null); break;
+      case 'lec-explain': lectureSetExplain(!lectureExplainOn()); break;
       case 'l-play': listenPlayToggle(); break;
       case 'l-prev': listenMove(-1); break;
       case 'l-next': listenMove(1); break;
@@ -9126,6 +10079,8 @@
       if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
       if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
       if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
+      if (!STUDY_MODES[S.settings.studyMode]) S.settings.studyMode = S.settings.essenceMode ? 'essence' : 'all';
+      S.settings.essenceMode = (S.settings.studyMode !== 'all');
       if (!studyThemeOption(S.settings.studyTheme)) S.settings.studyTheme = 'shorts';
       if (S.settings.orderMode !== 'seq' && S.settings.orderMode !== 'random') S.settings.orderMode = 'random';
       if (typeof S.settings.masterMode !== 'boolean') S.settings.masterMode = true;
@@ -9221,6 +10176,46 @@
     audioCur: function () { return A.cur; },
     session: function () { return S.session; },
     listen: function () { return S.listen; },
+    lecture: function () {
+      var L = S.lecture;
+      if (!L) return null;
+      var cur = lectureCur();
+      var info = cur ? audioInfo(cur.it) : null;
+      return { idx: L.idx, total: L.items.length, phase: L.phase, playing: !!L.playing, paused: !!L.paused, loading: !!L.loading, blocked: !!L.blocked,
+        explain: lectureExplainOn(), say: L.say || '', sayVia: L.sayVia || '', explainNote: L.explainNote || '', mode: L.mode || studyMode(),
+        id: cur ? cur.it.id : null, a: cur ? cur.it.a : null, hasE: !!(info && info.e), hasQ: !!(info && info.q),
+        silenceMs: LECTURE_SILENCE_MS, answerHoldMs: LECTURE_ANSWER_HOLD_MS, answerPreEMs: LECTURE_ANSWER_PRE_E_MS, timerDueAt: L.timerDueAt || 0 };
+    },
+    lectureStart: function () { lectureBegin(); return true; },
+    lectureToggle: function () { lectureToggle(); return true; },
+    lectureNext: function () { lectureNext(null); return true; },
+    lectureJump: function (id) {
+      var L = S.lecture; if (!L || !L.items.length) return false;
+      for (var i = 0; i < L.items.length; i++) { if (L.items[i].it.id === id) { lectureStart(i); return true; } }
+      return false;
+    },
+    setLectureExplain: function (on) { lectureSetExplain(on); return lectureExplainOn(); },
+    setLectureSilenceMs: function (ms) { LECTURE_SILENCE_MS = Math.max(0, Number(ms) || 0); return LECTURE_SILENCE_MS; },
+    studyLecture: function () {
+      return { on: !!SLEC.on, phase: SLEC.phase, explain: studyLectureEffectiveExplain(), silenceMs: LECTURE_SILENCE_MS, answerHoldMs: LECTURE_ANSWER_HOLD_MS,
+        say: SLEC.say || '', sayVia: SLEC.sayVia || '', blocked: !!SLEC.blocked, timerDueAt: SLEC.timerDueAt || 0,
+        prev: SLEC.prev ? { studyMode: SLEC.prev.studyMode, essenceMode: SLEC.prev.essenceMode, masterMode: SLEC.prev.masterMode } : null,
+        masterMode: masterOn(), studyMode: studyMode(), queueLeft: (S.session && S.session.queue) ? S.session.queue.length : 0,
+        answered: !!(S.session && S.session.answered), ok: S.session ? S.session.ok : null };
+    },
+    studyLectureOn: function () { studyLectureSet(true); return !!SLEC.on; },
+    studyLectureOff: function () { studyLectureSet(false); return !!SLEC.on; },
+    studyLectureToggle: function () { studyLectureToggle(); return !!SLEC.on; },
+    setStudyLectureSilenceMs: function (ms) { LECTURE_SILENCE_MS = Math.max(0, Number(ms) || 0); return LECTURE_SILENCE_MS; },
+    lectureCommonAnswerUrl: function (it) { return lectureCommonAnswerUrl(it); },
+    difficulty: function () { return { mode: diffMode(), label: diffLabel(diffMode()), on: diffOn(), keys: DIFF_KEYS.slice() }; },
+    diffVisible: function (it) { return diffVisible(it); },
+    difficultyPool: function () {
+      var q = (S.session && S.session.queue) || [], c = { easy: 0, medium: 0, hard: 0, none: 0 };
+      for (var i = 0; i < q.length; i++) { var k = diffKeyOf(q[i] && q[i].it && q[i].it.difficulty); c[k || 'none'] += 1; }
+      return { total: q.length, counts: c, mode: diffMode() };
+    },
+    setDifficulty: function (v) { return setDifficultyMode(v); },
     stack: function () { return S.nav.stack.slice(); },
     audioInfo: function (it) { return audioInfo(it); },
     parseVoice: function (s) { return parseVoice(s); },
@@ -9249,15 +10244,19 @@
     goalPace: function (v) { return goalPaceText(v); },
     essence: function () {
       var e = S.essence;
+      var mk = essenceModeKey();
+      var bm = (e.byMode && e.byMode[mk]) || {};
       return {
-        on: essenceOn(), ready: !!e.ready, failed: !!e.failed,
+        on: essenceOn(), ready: !!e.ready, failed: !!e.failed, mode: studyMode(),
         ratio: essenceRatio(), minStars: essenceMinStars(), minCover: essenceMinCover(),
-        total: e.ready ? e.total : null, all: (S.meta && S.meta.total) || 0,
-        unitsTotal: e.unitsTotal || 0, unitsCovered: e.unitsCovered || 0, minPerUnit: e.minPerUnit != null ? e.minPerUnit : null,
-        bySubject: e.bySubject || {},
+        total: e.ready ? (bm.total != null ? bm.total : null) : null, all: (S.meta && S.meta.total) || 0,
+        totals: { essence: essenceModeTotal('essence'), master: essenceModeTotal('master'), all: (S.meta && S.meta.total) || 0 },
+        unitsTotal: bm.unitsTotal || 0, unitsCovered: bm.unitsCovered || 0, minPerUnit: bm.minPerUnit != null ? bm.minPerUnit : null,
+        bySubject: bm.bySubject || {},
+        byId: bm.byId || {},
       };
     },
-    essenceIds: function (si) { return S.essence.byId[si] ? Object.keys(S.essence.byId[si]) : []; },
+    essenceIds: function (si) { var bm = essenceModeBucket(essenceModeKey()); return (bm && bm.byId[si]) ? Object.keys(bm.byId[si]) : []; },
     subjectPay: function (si) { return S.subjects[si] || null; },
     shortAllowed: function (si) { return subjectAllowsShort(si); },
     types: function () {
@@ -9273,7 +10272,18 @@
     essenceScore: function (it) { return essenceScore(it); },
     essenceRevised: function (it) { return essenceRevised(it); },
     essenceRecency: function (it) { return essenceRecency(it); },
-    setEssence: function (on) { S.settings.essenceMode = !!on; saveSettings(); if (on) ensureEssenceReady(); render(); return S.settings.essenceMode; },
+    setEssence: function (on) {
+      S.settings.studyMode = on ? 'essence' : 'all';
+      S.settings.essenceMode = !!on;
+      saveSettings(); if (on) ensureEssenceReady(); render(); return !!on;
+    },
+    studyMode: function () { return studyMode(); },
+    setStudyMode: function (m) {
+      if (!STUDY_MODES[m]) m = 'all';
+      S.settings.studyMode = m;
+      S.settings.essenceMode = (m !== 'all');
+      saveSettings(); if (m !== 'all') ensureEssenceReady(); render(); return studyMode();
+    },
     checkAlarm: function () { return checkAlarm(); },
     jumpTo: function (id) {
       var s = S.session;
