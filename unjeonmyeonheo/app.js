@@ -1691,7 +1691,8 @@
     var it = s.queue[0].it;
     var mode = explainReadMode();
     var skipExplain = (mode === 'skip') || (mode === 'wrong' && s.ok);
-    if (!skipExplain && audioInfo(it)) { autoPlayExplain(s, it); return true; }
+    var infR = audioInfo(it);
+    if (!skipExplain && infR && infR.e) { autoPlayExplain(s, it); return true; }
     S.playingKind = null;
     if (!scheduleAutoNext(s, AUTO_REPEAT_SKIP_DELAY, true)) {
       autoNextState.explainDone = true;
@@ -1830,8 +1831,8 @@
     var files = idx.files && idx.files[g];
     if (!files || !files[ent.s]) return null;
     var seg = g === 'male' ? { q: ent.qm, e: ent.em } : { q: ent.q, e: ent.e };
-    if (!seg.q || !seg.e) return null;
-    return { code: it.aud, file: files[ent.s], q: seg.q, e: seg.e, gender: g };
+    if (!seg.q) return null;   // Q_ONLY 팩(e/em 없음 — 문제 낭독만)은 q 만으로 재생한다. e 가 있는 기존 q+e 문항은 그대로 q+e.
+    return { code: it.aud, file: files[ent.s], q: seg.q, e: seg.e || null, gender: g };
   }
 
   function playSegment(it, kind) {
@@ -1840,6 +1841,7 @@
     var info = audioInfo(it);
     if (!info) return Promise.resolve('noaudio');
     var seg = kind === 'e' ? info.e : info.q;
+    if (!seg) return Promise.resolve('noexplain');   // 해설 음성이 없는 문항(Q_ONLY) — 호출부가 해설 생략으로 처리한다
     var url = S.audioBase + info.code + '/' + encodeURIComponent(info.file);
     var myToken = ++A.token;
     try { A.el.pause(); } catch (e) {}
@@ -3827,7 +3829,7 @@
           var w = wrong[it.id];
           var m = cid ? mastery[cid] : null;
           var tier = achTierFromStars(it.stars);
-          var secs = Math.max(5, Number(info.e[1]) - Number(info.q[0]));
+          var secs = Math.max(5, Number(info.e ? info.e[1] : info.q[1]) - Number(info.q[0]));
           var wc = w ? (Number(w.wrongCount) || 1) : 0;
           var weakConcept = (cid && st.score > 0 && st.score < ACH_SCORE_MASTER) || (m && m.status !== 'mastered' && ((Number(m.wrongCount) || 0) > 0 || Number(m.streak) >= 1));
           var en = { it: it, si: su.si, ui: ui };
@@ -4247,8 +4249,10 @@
     if (!s || !s.answered || S.session !== s || !s.queue.length) { render(); return; }
     var it = s.queue[0].it;
     var mode = explainReadMode();
-    var skipExplain = (mode === 'skip') || (mode === 'wrong' && s.ok);
-    if (S.route.name === 'study' && S.settings.autoRead && audioInfo(it) && !S.playingKind) {
+    var infA = audioInfo(it);
+    var hasE = !!(infA && infA.e);   // Q_ONLY(문제 낭독만)처럼 해설 음성이 없으면 해설 재생을 건너뛴다
+    var skipExplain = (mode === 'skip') || (mode === 'wrong' && s.ok) || !hasE;
+    if (S.route.name === 'study' && S.settings.autoRead && infA && !S.playingKind) {
       if (!skipExplain) { autoPlayExplain(s, it); return; }
       S.voiceMsg = '';
       S.playingKind = null;
@@ -4257,7 +4261,7 @@
         autoNextState.explainDone = true;
         autoNextState.skipped = true;
       }
-      toast(s.ok ? '정답! 해설 생략' : '해설 생략');
+      toast(!hasE ? (s.ok ? '정답! — 이 문항은 문제 낭독만 있어요' : '오답 — 이 문항은 문제 낭독만 있어요') : (s.ok ? '정답! 해설 생략' : '해설 생략'));
       render();
       return;
     }
@@ -4265,7 +4269,8 @@
   }
   function autoPlayExplain(s, it) {
     if (S.route.name !== 'study' || S.session !== s || !s.answered) return;
-    if (!S.settings.autoRead || !audioInfo(it)) return;
+    var infE = audioInfo(it);
+    if (!S.settings.autoRead || !infE || !infE.e) return;
     clearAutoNext();
     autoNextState.explainDone = false;
     S.voiceMsg = '';
@@ -4389,6 +4394,7 @@
     if (!s || !s.queue.length || !s.answered) return;
     var it = s.queue[0].it;
     if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
+    if (!audioInfo(it).e) { toast('이 문항은 해설 음성이 아직 준비 중이에요 — 문제 낭독만 들을 수 있어요.'); return; }
     // 재생 중이거나 자동 넘김 대기 중 → 멈춤
     if ((S.playingKind === 'e' && A.cur && !A.paused) || (autoNextState.dueAt && explainHold !== 'timer')) { pauseExplainPlayback(); return; }
     // 일시정지 중 → 계속
@@ -4402,6 +4408,7 @@
     if (!s || !s.queue.length || !s.answered) return;
     var it = s.queue[0].it;
     if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
+    if (!audioInfo(it).e) { toast('이 문항은 해설 음성이 아직 준비 중이에요 — 문제 낭독만 들을 수 있어요.'); return; }
     explainHold = null;
     S.voiceMsg = '';
     stopVoice();
@@ -4496,6 +4503,7 @@
     if (!s || !s.queue.length) return;
     var it = s.queue[0].it;
     if (!audioInfo(it)) { toast('이 문항은 아나운서 음성이 아직 준비 중이에요.'); return; }
+    if (kind === 'e' && !audioInfo(it).e) { toast('이 문항은 해설 음성이 아직 준비 중이에요 — 문제 낭독만 들을 수 있어요.'); return; }
     if (A.cur && A.cur.kind === kind) { stopAudio(); S.playingKind = null; render(); return; }
     S.voiceMsg = '';
     stopVoice();
@@ -4584,7 +4592,7 @@
       playSegment(it, 'e').then(function (res) {
         if (S.listen !== L || my !== L.token) return;
         L.playing = false;
-        if (res === 'done') { listenAfterExplain(L, my); return; }
+        if (res === 'done' || res === 'noexplain') { listenAfterExplain(L, my); return; }
         render();
       });
       return;
@@ -4615,7 +4623,7 @@
     playSegment(it, 'e').then(function (res) {
       if (S.listen !== L || my !== L.token) return;
       L.playing = false;
-      if (res === 'done') { listenAfterExplain(L, my); return; }
+      if (res === 'done' || res === 'noexplain') { listenAfterExplain(L, my); return; }
       render();
     });
   }
@@ -4672,7 +4680,7 @@
     playSegment(entry.it, 'e').then(function (res) {
       if (S.listen !== L || my !== L.token) return;
       L.playing = false;
-      if (res === 'done') { listenAfterExplain(L, my); return; }
+      if (res === 'done' || res === 'noexplain') { listenAfterExplain(L, my); return; }
       render();
     });
   }
@@ -5367,7 +5375,9 @@
   }
 
   function audioBarHTML(s, it) {
-    var has = !!audioInfo(it);
+    var infH = audioInfo(it);
+    var has = !!infH;
+    var hasE = !!(infH && infH.e);   // 해설 음성(e) 보유 여부 — Q_ONLY(문제 낭독만)는 false
     var st = S.settings;
     var playing = S.playingKind;
     var voiceName = audioDisplay(st.gender === 'male' ? 'male' : 'female').label;
@@ -5385,7 +5395,8 @@
       else status = (autoNextState.skipped ? '⏭ 해설 생략 — 곧 다음 문제로 넘어가요…' : '⏭ 해설이 끝났어요 — 곧 다음 문제로 넘어가요…');
       statusCls = ' live';
     }
-    else if (s.answered && autoNextState.explainDone) { status = (autoNextState.skipped ? '📖 해설을 생략했어요 — [📖 해설] 버튼으로 듣거나 [다음 문제 →] 를 눌러 주세요' : '📖 해설을 다 읽었어요 — [다음 문제 →] 를 눌러 주세요'); statusCls = ' live'; }
+    else if (s.answered && autoNextState.explainDone && hasE) { status = (autoNextState.skipped ? '📖 해설을 생략했어요 — [📖 해설] 버튼으로 듣거나 [다음 문제 →] 를 눌러 주세요' : '📖 해설을 다 읽었어요 — [다음 문제 →] 를 눌러 주세요'); statusCls = ' live'; }
+    else if (has && !hasE) { status = s.answered ? '🎧 이 문항은 문제 낭독만 제공돼요 — 해설 음성은 준비 중이에요' : '🎧 아나운서 음성 · ' + voiceName + ' (문제 낭독만)'; }
     else { status = '🎧 아나운서 음성 · ' + voiceName; }
     // 음성답하기는 O/X 전용 — 계산·단답 문제에서는 버튼을 눈에 띄게 dim 처리 (누르면 O/X 전용 안내가 나와요)
     var voiceOx = (it.qt || 'ox') === 'ox';
@@ -5401,19 +5412,20 @@
       // 채점 후 — 2026-12-27 사장님 지시: 해설 재생 줄을 [⏸ 멈춤 / ▶ 계속] · [↺ 한 번 더] 두 버튼으로 분리
       //   (+ 🎤 해설 명령 · 진행시간 · 진행바) · 멈춤 중에는 자동 넘김 타이머도 멈춰 비교표를 충분히 읽는다
       var infS = audioInfo(it);
-      var eLenS = infS ? Math.max(0, infS.e[1] - infS.e[0]) : 0;
-      var initTimeS = has ? ('0:00 / ' + fmtTime(eLenS)) : '';
-      var exBusy = (playing === 'e' && A.cur && !A.paused) || (!!autoNextState.dueAt && explainHold !== 'timer');
-      var exPaused = (playing === 'e' && A.paused) || explainHold === 'timer';
+      var hasE = !!(infS && infS.e);   // Q_ONLY — 해설 버튼·재생은 e 가 있을 때만 활성화
+      var eLenS = hasE ? Math.max(0, infS.e[1] - infS.e[0]) : 0;
+      var initTimeS = hasE ? ('0:00 / ' + fmtTime(eLenS)) : '';
+      var exBusy = hasE && ((playing === 'e' && A.cur && !A.paused) || (!!autoNextState.dueAt && explainHold !== 'timer'));
+      var exPaused = hasE && ((playing === 'e' && A.paused) || explainHold === 'timer');
       var exToggleLabel = exBusy ? '⏸ 멈춤' : (exPaused ? '▶ 계속' : '▶ 해설 듣기');
-      var exToggleAria = exBusy ? '해설 재생 멈춤 — 비교표를 천천히 읽어요' : (exPaused ? '해설 이어 듣기' : '해설 듣기 시작');
-      return '<div class="audiobar compact shorts-answered' + (has ? '' : ' noaudio') + (exPaused ? ' ex-paused' : '') + '" id="audiobar">' +
+      var exToggleAria = !hasE ? '해설 음성 준비 중' : (exBusy ? '해설 재생 멈춤 — 비교표를 천천히 읽어요' : (exPaused ? '해설 이어 듣기' : '해설 듣기 시작'));
+      return '<div class="audiobar compact shorts-answered' + (hasE ? '' : ' noaudio') + (exPaused ? ' ex-paused' : '') + '" id="audiobar">' +
         '<div class="ab-mini ab-mini-2row">' +
           '<span class="exp-pill">핵심 해설</span>' +
-          '<button type="button" class="ab-btn primary ab-mini-play sh-explain-play ab-ex-toggle" id="explainToggleBtn" data-act="explain-toggle"' + (has ? '' : ' disabled') + ' aria-label="' + esc(exToggleAria) + '">' + exToggleLabel + '</button>' +
-          '<button type="button" class="ab-btn ab-ex-again" id="explainAgainBtn" data-act="explain-again"' + (has ? '' : ' disabled') + ' aria-label="해설을 처음부터 다시 듣기">↺ 한 번 더</button>' +
+          '<button type="button" class="ab-btn primary ab-mini-play sh-explain-play ab-ex-toggle" id="explainToggleBtn" data-act="explain-toggle"' + (hasE ? '' : ' disabled') + ' aria-label="' + esc(exToggleAria) + '">' + exToggleLabel + '</button>' +
+          '<button type="button" class="ab-btn ab-ex-again" id="explainAgainBtn" data-act="explain-again"' + (hasE ? '' : ' disabled') + ' aria-label="해설을 처음부터 다시 듣기">↺ 한 번 더</button>' +
           '<button type="button" class="ab-btn voice ab-ex-mic" id="explainVoiceBtn" data-act="mic" aria-label="음성 명령 — 멈춰 · 다시" title="음성 명령 — ‘멈춰’·‘한 번 더’라고 말해요">🎤</button>' +
-          (has ? '<span class="ab-mini-progwrap"><span class="ab-mini-time" id="audtime">' + esc(initTimeS) + '</span><span class="ab-mini-prog" aria-hidden="true"><i id="audbar" style="width:0%"></i></span></span>' : '') +
+          (hasE ? '<span class="ab-mini-progwrap"><span class="ab-mini-time" id="audtime">' + esc(initTimeS) + '</span><span class="ab-mini-prog" aria-hidden="true"><i id="audbar" style="width:0%"></i></span></span>' : '') +
         '</div>' +
         '<div class="ab-status ab-mini-status' + statusCls + '"><span class="dot"></span><span id="audstatus">' + esc(status) + '</span></div>' +
         '<span class="sr-only" id="voiceTip">' + esc(tipTxt) + '</span>' +
@@ -5421,7 +5433,7 @@
     }
     // 채점 전 — 슬림 액션 바. 다크는 [▶ 문제 듣기]가 문제 카드 우상단(절대 위치), 라이트는 바 안에 [▶ 문제 듣기] [📖 해설] [🎤 음성답하기] 나란히
     var sumChip = '<button type="button" class="sb-summary" id="studySettingChip" data-act="open-study-settings" aria-label="음성·화면 설정 열기">' + esc(studySettingsSummary()) + '</button>';
-    var explainBtn = isDark ? '' : '<button type="button" class="ab-btn sb-explain" data-act="play" data-v="e"' + (has ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '📖 해설') + '</button>';
+    var explainBtn = isDark ? '' : '<button type="button" class="ab-btn sb-explain" data-act="play" data-v="e"' + (hasE ? '' : ' disabled') + '>' + (playing === 'e' ? '⏸ 해설' : '📖 해설') + '</button>';
     return '<div class="audiobar shorts-bar' + (has ? '' : ' noaudio') + '" id="audiobar">' +
         '<div class="sb-main">' +
           '<button type="button" class="ab-btn primary sb-play" id="abPlayQ" data-act="play" data-v="q"' + (has ? '' : ' disabled') + '>' + (playing === 'q' ? '⏸ 듣는 중…' : '▶ 문제 듣기') + '</button>' +

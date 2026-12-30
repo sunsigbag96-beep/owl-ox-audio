@@ -2,9 +2,9 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2026-12-30T23:32:09+09:00",
- "buildHash": "9ff4aea7",
- "cacheName": "owl-frame-tax_agent_1-9ff4aea7",
+ "builtAt": "2026-12-31T06:11:23+09:00",
+ "buildHash": "6ec2ab48",
+ "cacheName": "owl-frame-tax_agent_1-6ec2ab48",
  "total": 9902,
  "counts": {
   "ox": 9902,
@@ -94,16 +94,16 @@
  },
  "sourceSnapshot": {
   "exams/tax_agent_1/main/s0.json": "659bcb88f7fc728b76bc8c298da3294a1590b682e3f8e106a556c7e1fa4b7b6a",
-  "exams/tax_agent_1/main/s1.json": "de064ffca84446eaa3bbe9f47faa6651eb326716e46df0ffabd8692d92a9557a",
-  "exams/tax_agent_1/main/s2.json": "117da17c177e53f72a6d0d0fdf7d3f79624be0133071a7f3fa28cf60945af6f4",
-  "exams/tax_agent_1/main/s3.json": "5b0fe0bcc01fa6e759935f182baa7ed3735eb57e2676d26d24743512723190fa",
-  "exams/tax_agent_1/main/s4.json": "d4ca4fb013e24fcda1f55846482fd4aaa4c22a3438162d580affd84a2bec08a5",
-  "exams/tax_agent_1/main/s5.json": "0c17977d80f658c2517b100dadcbc0b9c13848f06e215ddf8662b6549a24703a",
-  "audio_index": "64805d3f20f4273a1309db144da91ebe389bda53ed58d54818879954f62ae8b0",
+  "exams/tax_agent_1/main/s1.json": "2e1e70ad47187a3a303736b00432534b2a10142f171722cf18204e760ccd67db",
+  "exams/tax_agent_1/main/s2.json": "29685e423a20d70c715adbeb0cf1a9eaf51b54965703bd0f25d3a253701c8301",
+  "exams/tax_agent_1/main/s3.json": "36409fbc14aa74908d75b551cb7eb5186a1b3a00b413b2ba2e2cfbd80d1d0dd9",
+  "exams/tax_agent_1/main/s4.json": "c1188826e31d2a1e98b134de6860c0f6bf934176060cbde5f848d5e0f7ba8831",
+  "exams/tax_agent_1/main/s5.json": "7802f76f5f8dd45b18743363adeb480c5759c7b3d64ec5dd532ed2109e7151c7",
+  "audio_index": "639490ec61515b4ce847130494c75257e0cff32ecf577aef1dbb79ff2ee48041",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 35757580,
- "distMB": 34.1
+ "distBytes": 35768941,
+ "distMB": 34.11
 }

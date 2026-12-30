@@ -95,7 +95,8 @@
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
    "unjeonmyeonheo",
-   "driver_master"
+   "driver_master",
+   "qonly_unjeon_rerecord_20261231_w9"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",

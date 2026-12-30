@@ -2,9 +2,9 @@
  "examId": "unjeonmyeonheo",
  "order": 10,
  "name": "운전면허(1·2종 보통)",
- "builtAt": "2026-12-29T09:45:50+09:00",
- "buildHash": "a984bbb0",
- "cacheName": "owl-frame-unjeonmyeonheo-a984bbb0",
+ "builtAt": "2026-12-31T06:11:24+09:00",
+ "buildHash": "ed6b55fa",
+ "cacheName": "owl-frame-unjeonmyeonheo-ed6b55fa",
  "total": 3526,
  "counts": {
   "ox": 3508,
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/unjeonmyeonheo/main/s0.json": "901a9434c25c0d5ac516c1a4b2b8963a25a51a9626c1843b0779873ded3d42cc",
-  "audio_index": "a8e8741a1b32526a075b19d5c7f3c8085a9fcf7aac26a2581b1926b0dd13edc2",
+  "exams/unjeonmyeonheo/main/s0.json": "febf8d36650b06e498d692c9308ff6e1756e372926e8f8a5308a101773c9e6ff",
+  "audio_index": "a0e4380d69cedf355c99997fc2891207dd27106b6c5aa55f0b16336d348da794",
   "catalog": "4604bf92cc9f4058d605018817810eeb4701a4d5272547b5c4bca0e52e5bffc7"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 10504645,
- "distMB": 10.02
+ "distBytes": 10616446,
+ "distMB": 10.12
 }
