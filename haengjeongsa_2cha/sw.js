@@ -1,6 +1,7 @@
 /* 행정사 2차 핵심 쟁점 기출카드 — service worker (cache-first, 오프라인 지원)
-   음성(오디오)은 아직 없음 — data/cards.json 까지만 precache 한다. */
-var VER = 'haengjeongsa_2cha-25831ade';
+   음성 오디오(audio 아래 female·male 폴더의 m4a)는 절대 precache하지 않는다.
+       .m4a 요청은 서비스 워커가 가로채지 않고 브라우저가 Range 요청으로 네트워크 스트리밍한다. */
+var VER = 'haengjeongsa_2cha-2fc0274a';
 var CORE = [
   './',
   'index.html',
@@ -9,6 +10,7 @@ var CORE = [
   'manifest.webmanifest',
   'data/cards.json',
   'data/meta.json',
+  'data/audio.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/favicon-64.png'
@@ -33,6 +35,8 @@ self.addEventListener('fetch', function (ev) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // 🎧 음성 오디오(.m4a) — SW 우회: 네트워크 스트리밍만(캐시 저장·precache 없음, Range 요청 그대로 통과)
+  if (/\.m4a$/i.test(url.pathname) || url.pathname.indexOf('/audio/') >= 0) return;
   if (req.mode === 'navigate') {
     ev.respondWith(
       caches.match('index.html').then(function (hit) { return hit || fetch(req); })
