@@ -2,9 +2,9 @@
  "examId": "judicial_scrivener",
  "order": 26,
  "name": "법무사 1차 핵심",
- "builtAt": "2026-12-30T09:23:20+09:00",
- "buildHash": "8e313ac8",
- "cacheName": "owl-frame-judicial_scrivener-8e313ac8",
+ "builtAt": "2026-12-30T10:39:04+09:00",
+ "buildHash": "1d2a28da",
+ "cacheName": "owl-frame-judicial_scrivener-1d2a28da",
  "total": 15327,
  "counts": {
   "ox": 15327,
@@ -113,19 +113,19 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/judicial_scrivener/main/s0.json": "ae0cf6d772c7844f578357eeeded9d99ccfae0768d48eb02e1da1f66b0e2047a",
-  "exams/judicial_scrivener/main/s1.json": "cdf9e233cd05c8fd5d1750b750385f3f4d4327bb8edb70eb6a85576d19919462",
-  "exams/judicial_scrivener/main/s2.json": "80b8ba6669bf897238eb4d9e79f56208d3eb917e355927e31bcb857ca25ab321",
-  "exams/judicial_scrivener/main/s3.json": "18818a65aaccec7b1f9176a6f999a6eb3521746ce0fc14a82934bc74164da5f2",
-  "exams/judicial_scrivener/main/s4.json": "29915c88667c996d75904cdf68e12bcfe8bf68f416578a28e137710fe1d10a07",
-  "exams/judicial_scrivener/main/s5.json": "a773f91222be4024a397e08180d602936dbb40a903c13cbd331c5bfab9a57756",
-  "exams/judicial_scrivener/main/s6.json": "399460f23e2abb5f65d31bc4287fba1e5adc1b58944231978a7b6aec72d0d4ce",
-  "exams/judicial_scrivener/main/s7.json": "9bb4c9c9d32dfb15d23ac8ec4dc0297c7d9bb21a679daa0a450abaa249e5e22c",
+  "exams/judicial_scrivener/main/s0.json": "599b53caaf73e667d82c5e487fb11f7ede7889fecb0cde01656119c8f8864d1b",
+  "exams/judicial_scrivener/main/s1.json": "d733227d7b1c9bd6df118b84e24eeba85ca76e86a6da93a4e03bc9b49f0e39ca",
+  "exams/judicial_scrivener/main/s2.json": "baa64e14d29e1bc25d7ad20c2917c156d551576a87e27fad87ea9b03e9f10dd6",
+  "exams/judicial_scrivener/main/s3.json": "f59076c215ecced44a25a4f34ca2e9a0bc153a246d8908d67f7aa0fa8d5a7c30",
+  "exams/judicial_scrivener/main/s4.json": "29b7dda7e5202354fcae444ecdcbda9b890469ce86ac91b1960a15693e7e9d29",
+  "exams/judicial_scrivener/main/s5.json": "863a07428d7e839666671f93ca7546d865bb81ec746c06227e058842b7b51d53",
+  "exams/judicial_scrivener/main/s6.json": "61b228751b2c8727ae0da307218d189dac12edaf69767156760a1a554f9360d9",
+  "exams/judicial_scrivener/main/s7.json": "11157c3c91c9f3729dea4ee447324fdf2006b7abd5bd405ab2ec92ca78ab25c3",
   "audio_index": "4763194bc775d82107a0ac6ec154d00fdbd9b07c2df209b064dbde2176f09fb1",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 23,
- "distBytes": 47070573,
- "distMB": 44.89
+ "distBytes": 46209852,
+ "distMB": 44.07
 }
