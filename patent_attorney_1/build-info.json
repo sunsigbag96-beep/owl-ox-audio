@@ -2,12 +2,12 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-30T09:23:22+09:00",
- "buildHash": "77c08ecb",
- "cacheName": "owl-frame-patent_attorney_1-77c08ecb",
- "total": 3530,
+ "builtAt": "2026-12-30T09:59:00+09:00",
+ "buildHash": "ff6d14de",
+ "cacheName": "owl-frame-patent_attorney_1-ff6d14de",
+ "total": 3789,
  "counts": {
-  "ox": 3530,
+  "ox": 3789,
   "calc": 0,
   "short": 0
  },
@@ -18,7 +18,7 @@
    "si": 0,
    "name": "산업재산권법",
    "round": "1차",
-   "total": 1634,
+   "total": 1768,
    "withAudio": 164,
    "allowShort": false,
    "hiddenShort": 0,
@@ -28,7 +28,7 @@
    "si": 1,
    "name": "민법개론",
    "round": "1차",
-   "total": 1477,
+   "total": 1553,
    "withAudio": 98,
    "allowShort": false,
    "hiddenShort": 0,
@@ -38,7 +38,7 @@
    "si": 2,
    "name": "자연과학개론",
    "round": "1차",
-   "total": 419,
+   "total": 468,
    "withAudio": 98,
    "allowShort": false,
    "hiddenShort": 0,
@@ -49,13 +49,13 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 3530,
-  "fromSource": 3530,
+  "total": 3789,
+  "fromSource": 3789,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 1071,
-   "medium": 2105,
+   "easy": 1151,
+   "medium": 2284,
    "hard": 354
   },
   "mapFile": "",
@@ -63,14 +63,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/patent_attorney_1/main/s0.json": "e9c61c55cdfb1e444d4b702f061c35a4980f0b64e0bba504ed03da5ab357d02e",
-  "exams/patent_attorney_1/main/s1.json": "216e569df955788bc0d848982f1cb00b913932da18224b2f2947246381d9928e",
-  "exams/patent_attorney_1/main/s2.json": "04161c85b47c7149cbe73d589f820a56cbebb977ca868bd316186803c288e00c",
+  "exams/patent_attorney_1/main/s0.json": "c78e90449c6b82aa126ac04a81c7a0f79cd0b7a02518c9646472bdfdbb18e195",
+  "exams/patent_attorney_1/main/s1.json": "69febd688716ea1ad3d139c1b4557cc66bfcdbd13e4443e4c2df5d04d699bf97",
+  "exams/patent_attorney_1/main/s2.json": "80c22a40481727f3822063f09cebefb1c10c27cc7568748ec8177e3c82cd3a54",
   "audio_index": "0a8a3d512c3fd719bc70968a80fc866dbcbbd094ceff766d6e317b3a8535a7da",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
- "files": 18,
- "distBytes": 14352687,
- "distMB": 13.69
+ "files": 19,
+ "distBytes": 15378205,
+ "distMB": 14.67
 }
