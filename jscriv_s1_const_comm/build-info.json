@@ -2,9 +2,9 @@
  "examId": "jscriv_s1_const_comm",
  "order": 26,
  "name": "법무사 1차 헌법·상법 심화",
- "builtAt": "2026-12-30T09:23:26+09:00",
- "buildHash": "6f91a17c",
- "cacheName": "owl-frame-jscriv_s1_const_comm-6f91a17c",
+ "builtAt": "2026-12-30T14:53:00+09:00",
+ "buildHash": "7d542092",
+ "cacheName": "owl-frame-jscriv_s1_const_comm-7d542092",
  "total": 3988,
  "counts": {
   "ox": 3988,
@@ -54,12 +54,12 @@
  },
  "sourceSnapshot": {
   "exams/jscriv_s1_const_comm/main/s0.json": "3112c8ed0b402314919506d898c656b3131660e5d98c929411efa87058a62361",
-  "exams/jscriv_s1_const_comm/main/s1.json": "06abeda140e8282e937f2d7be13e6da705a1501d012f28552bfbf7949737a61a",
+  "exams/jscriv_s1_const_comm/main/s1.json": "cbba2ed95c79c1b4705265eb5c2912750854eb6ece963144df9aa41d6224e56d",
   "audio_index": "5f7e1e6c1cf21c50a007600384a9cf1c02431791cf8e41e2f8f0e99fa114941f",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 13261353,
+ "distBytes": 13264888,
  "distMB": 12.65
 }

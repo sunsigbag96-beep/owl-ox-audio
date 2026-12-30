@@ -2,9 +2,9 @@
  "examId": "judicial_scrivener",
  "order": 26,
  "name": "법무사 1차 핵심",
- "builtAt": "2026-12-30T13:58:19+09:00",
- "buildHash": "77b724dc",
- "cacheName": "owl-frame-judicial_scrivener-77b724dc",
+ "builtAt": "2026-12-30T14:53:00+09:00",
+ "buildHash": "35103169",
+ "cacheName": "owl-frame-judicial_scrivener-35103169",
  "total": 15327,
  "counts": {
   "ox": 15327,
@@ -114,7 +114,7 @@
  },
  "sourceSnapshot": {
   "exams/judicial_scrivener/main/s0.json": "f4457bb50d73e632b4e3c3f6fb06645ec8d691ad938baa87f9c44906cb55465c",
-  "exams/judicial_scrivener/main/s1.json": "7c24368765b1aaf44aa38e0c2348b1d416ec080338297b4b9272c2bc67b2bcaf",
+  "exams/judicial_scrivener/main/s1.json": "2faf8352a5f59cc68c309b6fd1aeef06317d5dab5b2ab28bfca7f0acdea31b39",
   "exams/judicial_scrivener/main/s2.json": "9493c0cc2c512bf8f962bfb9d5ac931902e6c453f568e520c6388ec0c4e2fced",
   "exams/judicial_scrivener/main/s3.json": "db6631c0ad217674522952f6566873424f662aca2d032cec2f9922ff0bb6bd66",
   "exams/judicial_scrivener/main/s4.json": "482ca36f63e8e8f80d77cc3f7cedbd6e09e2958b5e66fd1f802b1ea8eee3eb44",
@@ -126,6 +126,6 @@
  },
  "iconMode": "copied",
  "files": 23,
- "distBytes": 47187694,
- "distMB": 45.0
+ "distBytes": 47191229,
+ "distMB": 45.01
 }
