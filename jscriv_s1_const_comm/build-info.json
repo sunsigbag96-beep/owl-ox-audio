@@ -2,16 +2,16 @@
  "examId": "jscriv_s1_const_comm",
  "order": 26,
  "name": "법무사 1차 헌법·상법 심화",
- "builtAt": "2026-12-29T20:32:50+09:00",
- "buildHash": "dd2de35e",
- "cacheName": "owl-frame-jscriv_s1_const_comm-dd2de35e",
+ "builtAt": "2026-12-30T09:23:26+09:00",
+ "buildHash": "6f91a17c",
+ "cacheName": "owl-frame-jscriv_s1_const_comm-6f91a17c",
  "total": 3988,
  "counts": {
   "ox": 3988,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 200,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "헌법",
    "round": "1차",
    "total": 1600,
-   "withAudio": 30,
+   "withAudio": 78,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -29,7 +29,7 @@
    "name": "상법",
    "round": "1차",
    "total": 2388,
-   "withAudio": 50,
+   "withAudio": 122,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -53,13 +53,13 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s1_const_comm/main/s0.json": "e456d831f4121b7fb566830ccaaad17aef03e20cae5ee74f8be60c6c4371074e",
-  "exams/jscriv_s1_const_comm/main/s1.json": "73d8060c3e91ed2211efe6524c37074eb498aa0093d0ff7fbadb38c05a2b9426",
-  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "exams/jscriv_s1_const_comm/main/s0.json": "3112c8ed0b402314919506d898c656b3131660e5d98c929411efa87058a62361",
+  "exams/jscriv_s1_const_comm/main/s1.json": "06abeda140e8282e937f2d7be13e6da705a1501d012f28552bfbf7949737a61a",
+  "audio_index": "5f7e1e6c1cf21c50a007600384a9cf1c02431791cf8e41e2f8f0e99fa114941f",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 18,
- "distBytes": 13147861,
- "distMB": 12.54
+ "files": 17,
+ "distBytes": 13261353,
+ "distMB": 12.65
 }

@@ -2,16 +2,16 @@
  "examId": "jscriv_s2_exec_dep",
  "order": 26,
  "name": "법무사 1차 집행·공탁 심화",
- "builtAt": "2026-12-29T20:32:50+09:00",
- "buildHash": "c6ebc488",
- "cacheName": "owl-frame-jscriv_s2_exec_dep-c6ebc488",
+ "builtAt": "2026-12-30T09:23:27+09:00",
+ "buildHash": "96081b59",
+ "cacheName": "owl-frame-jscriv_s2_exec_dep-96081b59",
  "total": 4904,
  "counts": {
   "ox": 4904,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 200,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "가족관계의 등록 등에 관한 법률",
    "round": "1차",
    "total": 705,
-   "withAudio": 18,
+   "withAudio": 38,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -29,7 +29,7 @@
    "name": "민사집행법",
    "round": "1차",
    "total": 2810,
-   "withAudio": 44,
+   "withAudio": 104,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -39,7 +39,7 @@
    "name": "공탁법",
    "round": "1차",
    "total": 1389,
-   "withAudio": 18,
+   "withAudio": 58,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -63,14 +63,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s2_exec_dep/main/s0.json": "9c7715e03f2336bc2f7ae0172666822cf0ae32f6dfee187db84ee5987993b7e3",
-  "exams/jscriv_s2_exec_dep/main/s1.json": "e193b99e6c3c3ceb999a14c382182a4bb141878c8ffb4fbc197ad12dbc69cb11",
-  "exams/jscriv_s2_exec_dep/main/s2.json": "a6de82c87b9f1e53c689cad055b7e89fd5299e69da398a9f16e72b5667db8d0b",
-  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "exams/jscriv_s2_exec_dep/main/s0.json": "f29b38bc6985a4693a53b29c31c4543d12d67b5ed2087d9ed66f1e47e00914a3",
+  "exams/jscriv_s2_exec_dep/main/s1.json": "5fa5763248250638046e4fc22aa5ed16cc3837396ff961d2399790786ca0eb85",
+  "exams/jscriv_s2_exec_dep/main/s2.json": "d390733d281593ee9f8031803e7bcf60d7ff5b03e6f30b2be431bf63b99e0d18",
+  "audio_index": "a36291b6dc52d09b579e84b1be9193bcbf70057a6851a9764d15cc0d149d2eb0",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 19,
- "distBytes": 16289784,
- "distMB": 15.54
+ "files": 18,
+ "distBytes": 16434335,
+ "distMB": 15.67
 }

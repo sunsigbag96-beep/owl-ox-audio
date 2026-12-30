@@ -2,16 +2,16 @@
  "examId": "jscriv_s3_reg_nonlit",
  "order": 26,
  "name": "법무사 1차 등기·비송 심화",
- "builtAt": "2026-12-29T20:32:50+09:00",
- "buildHash": "90061daf",
- "cacheName": "owl-frame-jscriv_s3_reg_nonlit-90061daf",
+ "builtAt": "2026-12-30T09:23:27+09:00",
+ "buildHash": "9cf1716b",
+ "cacheName": "owl-frame-jscriv_s3_reg_nonlit-9cf1716b",
  "total": 3415,
  "counts": {
   "ox": 3415,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 200,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "상업등기법 및 비송사건절차법",
    "round": "1차",
    "total": 1273,
-   "withAudio": 34,
+   "withAudio": 79,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -29,7 +29,7 @@
    "name": "부동산등기법",
    "round": "1차",
    "total": 2142,
-   "withAudio": 46,
+   "withAudio": 121,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -53,13 +53,13 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jscriv_s3_reg_nonlit/main/s0.json": "5575f0fb120dd71a3f8b98dd8136862ccad9e6f0581f3198c0760b6014a3a9ff",
-  "exams/jscriv_s3_reg_nonlit/main/s1.json": "82a51f56c75be3088d21b59793bfa4494583154737185af8c8706142b4170a86",
-  "audio_index": "a68713f3d72a79bb314dcc54bcf70c691fe4b22608ea14e2901cdfc28ddb4ead",
+  "exams/jscriv_s3_reg_nonlit/main/s0.json": "0a9742e2bb9f525055a265c2166e408abf995543aca4a8eb40c8886f517eaf71",
+  "exams/jscriv_s3_reg_nonlit/main/s1.json": "48a38a13d8b906094200267bbbbb956f974d2b6674d1a776a2f857a2871c8880",
+  "audio_index": "a45234d2597304c4aee78d664a0cba7457043e4196ab0d0a6b6f42f156cf004b",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
- "files": 18,
- "distBytes": 11939804,
- "distMB": 11.39
+ "files": 17,
+ "distBytes": 12058998,
+ "distMB": 11.5
 }

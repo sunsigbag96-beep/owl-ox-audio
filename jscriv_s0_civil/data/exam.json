@@ -7,7 +7,7 @@
  "shortName": "법무사S0OX",
  "appTitle": "부엉이 법무사 1차 심화 S0 민법 기출 OX 문제집",
  "appName": "부엉이 법무사 1차 심화 S0 민법 기출 OX 문제집",
- "description": "법무사 1차 제2과목 민법(총칙·물권·채권·친족상속) 심화편 S0 — 1과목 민법 문제집. 대법원 법원행정처 시험자료실 공개 기출 제16~32회(2010~2026, 17개년) 중 민법 5선지 3,181문항을 공식 확정정답과 대조해 선지 원문 그대로 O/X로 옮긴 5선지 1:1 OX 3,261문항(기출 3,181 + 기존 자체 창작 80문항)을 4중단원 24개념방으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문. 통합 앱(judicial_scrivener)의 기출을 과목별로 나눠 담은 심화 앱이에요(분할 앱 자체 편집으로 회차별 문항 수가 몇 문항 다를 수 있어요). 매 과목 40점 이상 과락·상대평가(목표선 60%는 학습용 자체 기준), 기출 본선 우선·자체 창작(아나운서 음성 80문항) 보존, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도.",
+ "description": "법무사 1차 제2과목 민법(총칙·물권·채권·친족상속) 심화편 S0 — 1과목 민법 문제집. 대법원 법원행정처 시험자료실 공개 기출 제16~32회(2010~2026, 17개년) 중 민법 5선지 3,181문항을 공식 확정정답과 대조해 선지 원문 그대로 O/X로 옮긴 5선지 1:1 OX 3,261문항(기출 3,181 + 기존 자체 창작 80문항)을 4중단원 24개념방으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문. 통합 앱(judicial_scrivener)의 기출을 과목별로 나눠 담은 심화 앱이에요(분할 앱 자체 편집으로 회차별 문항 수가 몇 문항 다를 수 있어요). 매 과목 40점 이상 과락·상대평가(목표선 60%는 학습용 자체 기준), 기출 본선 우선·자체 창작(아나운서 음성 200문항) 보존, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도.",
  "brand": {
   "sub": "심화 S0 · 민법 · 1:1 OX 3,261 · 24개념방",
   "mascotVariant": {
@@ -92,7 +92,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "jscriv_s0_civil"
+   "jscriv_s0_civil",
+   "master_jscriv_s0_civil_20261230_w2"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -192,7 +193,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 200,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -205,13 +206,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 80,
+   "withAudio": 200,
    "audioCounts": {
-    "ox": 80,
+    "ox": 200,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 80,
+   "oxWithAudio": 200,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -225,14 +226,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 18,
+     "withAudio": 44,
      "audioCounts": {
-      "ox": 18,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
      "ox": 703,
-     "oxWithAudio": 18,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
@@ -244,14 +245,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 19,
+     "withAudio": 48,
      "audioCounts": {
-      "ox": 19,
+      "ox": 48,
       "calc": 0,
       "short": 0
      },
      "ox": 801,
-     "oxWithAudio": 19,
+     "oxWithAudio": 48,
      "hiddenShort": 0
     },
     {
@@ -263,14 +264,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 27,
+     "withAudio": 77,
      "audioCounts": {
-      "ox": 27,
+      "ox": 77,
       "calc": 0,
       "short": 0
      },
      "ox": 1352,
-     "oxWithAudio": 27,
+     "oxWithAudio": 77,
      "hiddenShort": 0
     },
     {
@@ -282,14 +283,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 31,
      "audioCounts": {
-      "ox": 16,
+      "ox": 31,
       "calc": 0,
       "short": 0
      },
      "ox": 405,
-     "oxWithAudio": 16,
+     "oxWithAudio": 31,
      "hiddenShort": 0
     }
    ],

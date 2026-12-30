@@ -2,16 +2,16 @@
  "examId": "gamjeong_core",
  "order": 24,
  "name": "감정평가사 1차",
- "builtAt": "2026-12-30T08:13:27+09:00",
- "buildHash": "91bb1205",
- "cacheName": "owl-frame-gamjeong_core-91bb1205",
+ "builtAt": "2026-12-30T09:23:17+09:00",
+ "buildHash": "c52997e8",
+ "cacheName": "owl-frame-gamjeong_core-c52997e8",
  "total": 4087,
  "counts": {
   "ox": 4087,
   "calc": 0,
   "short": 0
  },
- "withAudio": 200,
+ "withAudio": 320,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "민법",
    "round": "1차",
    "total": 1340,
-   "withAudio": 40,
+   "withAudio": 64,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -29,7 +29,7 @@
    "name": "경제학원론",
    "round": "1차",
    "total": 522,
-   "withAudio": 40,
+   "withAudio": 64,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -39,7 +39,7 @@
    "name": "부동산학원론",
    "round": "1차",
    "total": 885,
-   "withAudio": 40,
+   "withAudio": 64,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -49,7 +49,7 @@
    "name": "감정평가 관계법규",
    "round": "1차",
    "total": 1027,
-   "withAudio": 40,
+   "withAudio": 64,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 9
@@ -59,7 +59,7 @@
    "name": "회계학",
    "round": "1차",
    "total": 313,
-   "withAudio": 40,
+   "withAudio": 64,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -83,16 +83,16 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gamjeong_core/main/s0.json": "cf90f3a6a5f9ceb94864bddcda6969c39b3e0c2d09f1ec89724885440c049cdd",
-  "exams/gamjeong_core/main/s1.json": "1c8b26123cfbf6e5e6e375b7a4eaf235a57a1fd4222609772a932400c8eb85b5",
-  "exams/gamjeong_core/main/s2.json": "e4e0bfc979895d1d3cdb320108eec97c71b674444eb514449ff1d0e863b9fc24",
-  "exams/gamjeong_core/main/s3.json": "453bd6a0e5dade5ccbe7d9cec818bbdb57c65fc7726d3a19e5789b55a81404b0",
-  "exams/gamjeong_core/main/s4.json": "c280fde15336464c9b0d69632ce692cb658351a34eea8cee07e86cc512914aff",
-  "audio_index": "4ddfc933134dd70dfd3314bb2b518c39965f980de99e5413ef4ba766267abcc7",
+  "exams/gamjeong_core/main/s0.json": "ebba59a8a76f82852507958986a0302c5114719f314ea8d5ac7e24384e546843",
+  "exams/gamjeong_core/main/s1.json": "aee36c241d8e2df86999ea4cfa3dcd2a306c4193486800b39200bd0f3c5ac64e",
+  "exams/gamjeong_core/main/s2.json": "f69f29334010fddb30d16bfb0b4f1620674caadb1d194c15813fff4ecca6d014",
+  "exams/gamjeong_core/main/s3.json": "6dbdb3d62cf40009135323a050388b271349b891b6678333d879d2775c31048b",
+  "exams/gamjeong_core/main/s4.json": "4260f5fd37cc632d11824fed6995b06dd535d3e8ad14c4523a4a66152f67c6ce",
+  "audio_index": "8b40a83b6d56d032d5fbe3cdd358f0642fd3dc390bac9a1fe4f7394089f5e68c",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 14835650,
- "distMB": 14.15
+ "distBytes": 14938832,
+ "distMB": 14.25
 }

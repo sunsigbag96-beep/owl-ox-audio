@@ -2,16 +2,16 @@
  "examId": "soc_off_sw",
  "order": 45,
  "name": "사회복지직 사회복지학개론",
- "builtAt": "2026-12-30T08:13:34+09:00",
- "buildHash": "f996035c",
- "cacheName": "owl-frame-soc_off_sw-f996035c",
+ "builtAt": "2026-12-30T09:23:22+09:00",
+ "buildHash": "9e0b530b",
+ "cacheName": "owl-frame-soc_off_sw-9e0b530b",
  "total": 1564,
  "counts": {
   "ox": 1564,
   "calc": 0,
   "short": 0
  },
- "withAudio": 200,
+ "withAudio": 320,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "사회복지의 개념·가치·윤리",
    "round": "필기",
    "total": 223,
-   "withAudio": 19,
+   "withAudio": 34,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -29,7 +29,7 @@
    "name": "사회복지의 역사",
    "round": "필기",
    "total": 223,
-   "withAudio": 21,
+   "withAudio": 33,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -39,7 +39,7 @@
    "name": "복지국가와 사회복지정책 기초",
    "round": "필기",
    "total": 221,
-   "withAudio": 23,
+   "withAudio": 37,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -49,7 +49,7 @@
    "name": "사회보장기본법과 사회보험",
    "round": "필기",
    "total": 151,
-   "withAudio": 27,
+   "withAudio": 41,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -59,7 +59,7 @@
    "name": "공공부조와 사회서비스",
    "round": "필기",
    "total": 92,
-   "withAudio": 19,
+   "withAudio": 30,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -69,7 +69,7 @@
    "name": "분야별 사회복지와 관련 법령",
    "round": "필기",
    "total": 143,
-   "withAudio": 17,
+   "withAudio": 29,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -79,7 +79,7 @@
    "name": "인간행동과 사회환경",
    "round": "필기",
    "total": 36,
-   "withAudio": 13,
+   "withAudio": 18,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -89,7 +89,7 @@
    "name": "사회복지실천과 실천기술",
    "round": "필기",
    "total": 312,
-   "withAudio": 29,
+   "withAudio": 47,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -99,7 +99,7 @@
    "name": "지역사회복지와 사회복지행정",
    "round": "필기",
    "total": 98,
-   "withAudio": 16,
+   "withAudio": 27,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -109,7 +109,7 @@
    "name": "사회복지조사",
    "round": "필기",
    "total": 65,
-   "withAudio": 16,
+   "withAudio": 24,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -133,21 +133,21 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/soc_off_sw/main/s0.json": "fc460a8afa2c6de65fa58b909d2f0c4713b2f5ada0ca016812452fc181bdbbb5",
-  "exams/soc_off_sw/main/s1.json": "c77de64c18e932d97c6fb69817a660ad5f5a07d3aaafd41f8c1f644156758e08",
-  "exams/soc_off_sw/main/s2.json": "d95e33753645de4dce203fe242b3b7c760ca08bea607151f0527664958dcb67b",
-  "exams/soc_off_sw/main/s3.json": "bd444bfd9da68771326c32d504fe9c74be2c469a3beae7d30eeb57b5dad9aa7b",
-  "exams/soc_off_sw/main/s4.json": "67620e34e99ce8e73fffe6b18da895bff564d5fa6c291325613f56fb92c10598",
-  "exams/soc_off_sw/main/s5.json": "b3d115ac722ec0d63d252f3ba39f46086321a5cabfee251deae616d31318f6ab",
-  "exams/soc_off_sw/main/s6.json": "3fc3c2552f3b721b4693762c55d74f30254e6421cce6931c8fde31571e1aa136",
-  "exams/soc_off_sw/main/s7.json": "f27d0662097572f977c39e15fa9b23d0d675d8b900de0705e0f5287c74abf388",
-  "exams/soc_off_sw/main/s8.json": "609e097a8a273e2dd03eb64e4317a4dab441b1b89f7618817f76dd65f28be7ed",
-  "exams/soc_off_sw/main/s9.json": "963b893b381236a7b173ad46bc2cfcf5ec8d6f6d42713771d21c7bf7e5fb5cbc",
-  "audio_index": "308589f9faba6c1a3677edcf36db745a26154b1b340372d4d1408910267a4a3c",
+  "exams/soc_off_sw/main/s0.json": "341d53d07294f7641387718cd31baa3113d6a586d0cb6d58b0b6be1282204095",
+  "exams/soc_off_sw/main/s1.json": "e3307fd0986657c215d06adc4d6d0687dbbd445581789a88d585666cc2c48d00",
+  "exams/soc_off_sw/main/s2.json": "b7ca93144992927da4ba666e2c808d56b07ed09bc01f78492b602d6905dd6c78",
+  "exams/soc_off_sw/main/s3.json": "945cae6b82d5e790c99b716c8b9bff9a3f7f7bbdf48a18f8ffeffce64f33eb04",
+  "exams/soc_off_sw/main/s4.json": "d143c50b4c29f61060b74e18daeb55906ed0cd3c5e7f60fe809e2395aac0cd0e",
+  "exams/soc_off_sw/main/s5.json": "49c34635c1f593c8c051a2c942e1e67c05d15b0c64910afdcdcdee68acff222f",
+  "exams/soc_off_sw/main/s6.json": "a353a0398f8b19f8c87ce1a6fa55d6d350d22e73323ff68a868341fc61fe0b2d",
+  "exams/soc_off_sw/main/s7.json": "75e97c5bab446549dadf0d6709a73fb320afeb12468c58b8cd253f18beb6a283",
+  "exams/soc_off_sw/main/s8.json": "d78396af6dc1f5abb928cad8995a70403cf01948ab058f3a7bacbdc9a80ce132",
+  "exams/soc_off_sw/main/s9.json": "ba7b86e5efb95356462e4a8991c8566357aadc1e193763d90af369742ca1d6ee",
+  "audio_index": "38ab924168d55a723636f43d8238f22aee0956e5eb158891eec91cee49549917",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 25,
- "distBytes": 7313070,
- "distMB": 6.97
+ "distBytes": 7381643,
+ "distMB": 7.04
 }

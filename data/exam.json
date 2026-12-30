@@ -135,7 +135,8 @@
    "housing_manager_acct",
    "housing_manager_civil",
    "housing_manager_law",
-   "master_jutaek1_20261230"
+   "master_jutaek1_20261230",
+   "master_jutaek1_20261230_w2"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -262,7 +263,7 @@
   "calc": 621,
   "short": 517
  },
- "withAudio": 7253,
+ "withAudio": 7553,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -275,13 +276,13 @@
     "calc": 267,
     "short": 0
    },
-   "withAudio": 966,
+   "withAudio": 1046,
    "audioCounts": {
-    "ox": 699,
+    "ox": 779,
     "calc": 267,
     "short": 0
    },
-   "oxWithAudio": 699,
+   "oxWithAudio": 779,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -295,14 +296,14 @@
       "calc": 10,
       "short": 0
      },
-     "withAudio": 48,
+     "withAudio": 50,
      "audioCounts": {
-      "ox": 38,
+      "ox": 40,
       "calc": 10,
       "short": 0
      },
      "ox": 120,
-     "oxWithAudio": 38,
+     "oxWithAudio": 40,
      "hiddenShort": 0
     },
     {
@@ -314,14 +315,14 @@
       "calc": 13,
       "short": 0
      },
-     "withAudio": 51,
+     "withAudio": 53,
      "audioCounts": {
-      "ox": 38,
+      "ox": 40,
       "calc": 13,
       "short": 0
      },
      "ox": 144,
-     "oxWithAudio": 38,
+     "oxWithAudio": 40,
      "hiddenShort": 0
     },
     {
@@ -333,14 +334,14 @@
       "calc": 40,
       "short": 0
      },
-     "withAudio": 121,
+     "withAudio": 139,
      "audioCounts": {
-      "ox": 81,
+      "ox": 99,
       "calc": 40,
       "short": 0
      },
      "ox": 508,
-     "oxWithAudio": 81,
+     "oxWithAudio": 99,
      "hiddenShort": 0
     },
     {
@@ -352,14 +353,14 @@
       "calc": 18,
       "short": 0
      },
-     "withAudio": 57,
+     "withAudio": 59,
      "audioCounts": {
-      "ox": 39,
+      "ox": 41,
       "calc": 18,
       "short": 0
      },
      "ox": 183,
-     "oxWithAudio": 39,
+     "oxWithAudio": 41,
      "hiddenShort": 0
     },
     {
@@ -371,14 +372,14 @@
       "calc": 13,
       "short": 0
      },
-     "withAudio": 46,
+     "withAudio": 49,
      "audioCounts": {
-      "ox": 33,
+      "ox": 36,
       "calc": 13,
       "short": 0
      },
      "ox": 130,
-     "oxWithAudio": 33,
+     "oxWithAudio": 36,
      "hiddenShort": 0
     },
     {
@@ -390,14 +391,14 @@
       "calc": 19,
       "short": 0
      },
-     "withAudio": 44,
+     "withAudio": 46,
      "audioCounts": {
-      "ox": 25,
+      "ox": 27,
       "calc": 19,
       "short": 0
      },
      "ox": 90,
-     "oxWithAudio": 25,
+     "oxWithAudio": 27,
      "hiddenShort": 0
     },
     {
@@ -409,14 +410,14 @@
       "calc": 23,
       "short": 0
      },
-     "withAudio": 64,
+     "withAudio": 70,
      "audioCounts": {
-      "ox": 41,
+      "ox": 47,
       "calc": 23,
       "short": 0
      },
      "ox": 191,
-     "oxWithAudio": 41,
+     "oxWithAudio": 47,
      "hiddenShort": 0
     },
     {
@@ -428,14 +429,14 @@
       "calc": 10,
       "short": 0
      },
-     "withAudio": 119,
+     "withAudio": 140,
      "audioCounts": {
-      "ox": 109,
+      "ox": 130,
       "calc": 10,
       "short": 0
      },
      "ox": 314,
-     "oxWithAudio": 109,
+     "oxWithAudio": 130,
      "hiddenShort": 0
     },
     {
@@ -447,14 +448,14 @@
       "calc": 6,
       "short": 0
      },
-     "withAudio": 52,
+     "withAudio": 56,
      "audioCounts": {
-      "ox": 46,
+      "ox": 50,
       "calc": 6,
       "short": 0
      },
      "ox": 97,
-     "oxWithAudio": 46,
+     "oxWithAudio": 50,
      "hiddenShort": 0
     },
     {
@@ -466,14 +467,14 @@
       "calc": 19,
       "short": 0
      },
-     "withAudio": 59,
+     "withAudio": 63,
      "audioCounts": {
-      "ox": 40,
+      "ox": 44,
       "calc": 19,
       "short": 0
      },
      "ox": 175,
-     "oxWithAudio": 40,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
@@ -485,14 +486,14 @@
       "calc": 15,
       "short": 0
      },
-     "withAudio": 68,
+     "withAudio": 74,
      "audioCounts": {
-      "ox": 53,
+      "ox": 59,
       "calc": 15,
       "short": 0
      },
      "ox": 217,
-     "oxWithAudio": 53,
+     "oxWithAudio": 59,
      "hiddenShort": 0
     },
     {
@@ -504,14 +505,14 @@
       "calc": 6,
       "short": 0
      },
-     "withAudio": 39,
+     "withAudio": 41,
      "audioCounts": {
-      "ox": 33,
+      "ox": 35,
       "calc": 6,
       "short": 0
      },
      "ox": 79,
-     "oxWithAudio": 33,
+     "oxWithAudio": 35,
      "hiddenShort": 0
     },
     {
@@ -523,14 +524,14 @@
       "calc": 47,
       "short": 0
      },
-     "withAudio": 82,
+     "withAudio": 86,
      "audioCounts": {
-      "ox": 35,
+      "ox": 39,
       "calc": 47,
       "short": 0
      },
      "ox": 404,
-     "oxWithAudio": 35,
+     "oxWithAudio": 39,
      "hiddenShort": 0
     },
     {
@@ -542,14 +543,14 @@
       "calc": 28,
       "short": 0
      },
-     "withAudio": 74,
+     "withAudio": 76,
      "audioCounts": {
-      "ox": 46,
+      "ox": 48,
       "calc": 28,
       "short": 0
      },
      "ox": 170,
-     "oxWithAudio": 46,
+     "oxWithAudio": 48,
      "hiddenShort": 0
     },
     {
@@ -561,14 +562,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 42,
+     "withAudio": 44,
      "audioCounts": {
-      "ox": 42,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
      "ox": 58,
-     "oxWithAudio": 42,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     }
    ],
@@ -628,13 +629,13 @@
     "calc": 112,
     "short": 0
    },
-   "withAudio": 1351,
+   "withAudio": 1431,
    "audioCounts": {
-    "ox": 1239,
+    "ox": 1319,
     "calc": 112,
     "short": 0
    },
-   "oxWithAudio": 1239,
+   "oxWithAudio": 1319,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -648,14 +649,14 @@
       "calc": 7,
       "short": 0
      },
-     "withAudio": 67,
+     "withAudio": 71,
      "audioCounts": {
-      "ox": 60,
+      "ox": 64,
       "calc": 7,
       "short": 0
      },
      "ox": 162,
-     "oxWithAudio": 60,
+     "oxWithAudio": 64,
      "hiddenShort": 0
     },
     {
@@ -667,14 +668,14 @@
       "calc": 4,
       "short": 0
      },
-     "withAudio": 56,
+     "withAudio": 62,
      "audioCounts": {
-      "ox": 52,
+      "ox": 58,
       "calc": 4,
       "short": 0
      },
      "ox": 186,
-     "oxWithAudio": 52,
+     "oxWithAudio": 58,
      "hiddenShort": 0
     },
     {
@@ -686,14 +687,14 @@
       "calc": 4,
       "short": 0
      },
-     "withAudio": 54,
+     "withAudio": 58,
      "audioCounts": {
-      "ox": 50,
+      "ox": 54,
       "calc": 4,
       "short": 0
      },
      "ox": 147,
-     "oxWithAudio": 50,
+     "oxWithAudio": 54,
      "hiddenShort": 0
     },
     {
@@ -705,14 +706,14 @@
       "calc": 5,
       "short": 0
      },
-     "withAudio": 92,
+     "withAudio": 100,
      "audioCounts": {
-      "ox": 87,
+      "ox": 95,
       "calc": 5,
       "short": 0
      },
      "ox": 284,
-     "oxWithAudio": 87,
+     "oxWithAudio": 95,
      "hiddenShort": 0
     },
     {
@@ -724,14 +725,14 @@
       "calc": 3,
       "short": 0
      },
-     "withAudio": 140,
+     "withAudio": 150,
      "audioCounts": {
-      "ox": 137,
+      "ox": 147,
       "calc": 3,
       "short": 0
      },
      "ox": 418,
-     "oxWithAudio": 137,
+     "oxWithAudio": 147,
      "hiddenShort": 0
     },
     {
@@ -743,14 +744,14 @@
       "calc": 5,
       "short": 0
      },
-     "withAudio": 57,
+     "withAudio": 59,
      "audioCounts": {
-      "ox": 52,
+      "ox": 54,
       "calc": 5,
       "short": 0
      },
      "ox": 133,
-     "oxWithAudio": 52,
+     "oxWithAudio": 54,
      "hiddenShort": 0
     },
     {
@@ -762,14 +763,14 @@
       "calc": 5,
       "short": 0
      },
-     "withAudio": 49,
+     "withAudio": 51,
      "audioCounts": {
-      "ox": 44,
+      "ox": 46,
       "calc": 5,
       "short": 0
      },
      "ox": 69,
-     "oxWithAudio": 44,
+     "oxWithAudio": 46,
      "hiddenShort": 0
     },
     {
@@ -781,14 +782,14 @@
       "calc": 8,
       "short": 0
      },
-     "withAudio": 163,
+     "withAudio": 171,
      "audioCounts": {
-      "ox": 155,
+      "ox": 163,
       "calc": 8,
       "short": 0
      },
      "ox": 418,
-     "oxWithAudio": 155,
+     "oxWithAudio": 163,
      "hiddenShort": 0
     },
     {
@@ -800,14 +801,14 @@
       "calc": 13,
       "short": 0
      },
-     "withAudio": 44,
+     "withAudio": 46,
      "audioCounts": {
-      "ox": 31,
+      "ox": 33,
       "calc": 13,
       "short": 0
      },
      "ox": 126,
-     "oxWithAudio": 31,
+     "oxWithAudio": 33,
      "hiddenShort": 0
     },
     {
@@ -819,14 +820,14 @@
       "calc": 9,
       "short": 0
      },
-     "withAudio": 104,
+     "withAudio": 112,
      "audioCounts": {
-      "ox": 95,
+      "ox": 103,
       "calc": 9,
       "short": 0
      },
      "ox": 319,
-     "oxWithAudio": 95,
+     "oxWithAudio": 103,
      "hiddenShort": 0
     },
     {
@@ -838,14 +839,14 @@
       "calc": 4,
       "short": 0
      },
-     "withAudio": 83,
+     "withAudio": 89,
      "audioCounts": {
-      "ox": 79,
+      "ox": 85,
       "calc": 4,
       "short": 0
      },
      "ox": 245,
-     "oxWithAudio": 79,
+     "oxWithAudio": 85,
      "hiddenShort": 0
     },
     {
@@ -857,14 +858,14 @@
       "calc": 9,
       "short": 0
      },
-     "withAudio": 98,
+     "withAudio": 102,
      "audioCounts": {
-      "ox": 89,
+      "ox": 93,
       "calc": 9,
       "short": 0
      },
      "ox": 286,
-     "oxWithAudio": 89,
+     "oxWithAudio": 93,
      "hiddenShort": 0
     },
     {
@@ -876,14 +877,14 @@
       "calc": 6,
       "short": 0
      },
-     "withAudio": 58,
+     "withAudio": 62,
      "audioCounts": {
-      "ox": 52,
+      "ox": 56,
       "calc": 6,
       "short": 0
      },
      "ox": 146,
-     "oxWithAudio": 52,
+     "oxWithAudio": 56,
      "hiddenShort": 0
     },
     {
@@ -895,14 +896,14 @@
       "calc": 3,
       "short": 0
      },
-     "withAudio": 68,
+     "withAudio": 72,
      "audioCounts": {
-      "ox": 65,
+      "ox": 69,
       "calc": 3,
       "short": 0
      },
      "ox": 166,
-     "oxWithAudio": 65,
+     "oxWithAudio": 69,
      "hiddenShort": 0
     },
     {
@@ -914,14 +915,14 @@
       "calc": 5,
       "short": 0
      },
-     "withAudio": 55,
+     "withAudio": 59,
      "audioCounts": {
-      "ox": 50,
+      "ox": 54,
       "calc": 5,
       "short": 0
      },
      "ox": 172,
-     "oxWithAudio": 50,
+     "oxWithAudio": 54,
      "hiddenShort": 0
     },
     {
@@ -933,14 +934,14 @@
       "calc": 9,
       "short": 0
      },
-     "withAudio": 64,
+     "withAudio": 66,
      "audioCounts": {
-      "ox": 55,
+      "ox": 57,
       "calc": 9,
       "short": 0
      },
      "ox": 118,
-     "oxWithAudio": 55,
+     "oxWithAudio": 57,
      "hiddenShort": 0
     },
     {
@@ -952,14 +953,14 @@
       "calc": 13,
       "short": 0
      },
-     "withAudio": 59,
+     "withAudio": 61,
      "audioCounts": {
-      "ox": 46,
+      "ox": 48,
       "calc": 13,
       "short": 0
      },
      "ox": 151,
-     "oxWithAudio": 46,
+     "oxWithAudio": 48,
      "hiddenShort": 0
     },
     {
@@ -1041,13 +1042,13 @@
     "calc": 79,
     "short": 0
    },
-   "withAudio": 2703,
+   "withAudio": 2816,
    "audioCounts": {
-    "ox": 2624,
+    "ox": 2737,
     "calc": 79,
     "short": 0
    },
-   "oxWithAudio": 2624,
+   "oxWithAudio": 2737,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1061,14 +1062,14 @@
       "calc": 9,
       "short": 0
      },
-     "withAudio": 607,
+     "withAudio": 635,
      "audioCounts": {
-      "ox": 598,
+      "ox": 626,
       "calc": 9,
       "short": 0
      },
      "ox": 1232,
-     "oxWithAudio": 598,
+     "oxWithAudio": 626,
      "hiddenShort": 0
     },
     {
@@ -1080,14 +1081,14 @@
       "calc": 2,
       "short": 0
      },
-     "withAudio": 337,
+     "withAudio": 349,
      "audioCounts": {
-      "ox": 335,
+      "ox": 347,
       "calc": 2,
       "short": 0
      },
      "ox": 610,
-     "oxWithAudio": 335,
+     "oxWithAudio": 347,
      "hiddenShort": 0
     },
     {
@@ -1099,14 +1100,14 @@
       "calc": 2,
       "short": 0
      },
-     "withAudio": 267,
+     "withAudio": 275,
      "audioCounts": {
-      "ox": 265,
+      "ox": 273,
       "calc": 2,
       "short": 0
      },
      "ox": 444,
-     "oxWithAudio": 265,
+     "oxWithAudio": 273,
      "hiddenShort": 0
     },
     {
@@ -1118,14 +1119,14 @@
       "calc": 22,
       "short": 0
      },
-     "withAudio": 255,
+     "withAudio": 261,
      "audioCounts": {
-      "ox": 233,
+      "ox": 239,
       "calc": 22,
       "short": 0
      },
      "ox": 421,
-     "oxWithAudio": 233,
+     "oxWithAudio": 239,
      "hiddenShort": 0
     },
     {
@@ -1137,14 +1138,14 @@
       "calc": 7,
       "short": 0
      },
-     "withAudio": 506,
+     "withAudio": 536,
      "audioCounts": {
-      "ox": 499,
+      "ox": 529,
       "calc": 7,
       "short": 0
      },
      "ox": 1041,
-     "oxWithAudio": 499,
+     "oxWithAudio": 529,
      "hiddenShort": 0
     },
     {
@@ -1156,14 +1157,14 @@
       "calc": 8,
       "short": 0
      },
-     "withAudio": 177,
+     "withAudio": 180,
      "audioCounts": {
-      "ox": 169,
+      "ox": 172,
       "calc": 8,
       "short": 0
      },
      "ox": 312,
-     "oxWithAudio": 169,
+     "oxWithAudio": 172,
      "hiddenShort": 0
     },
     {
@@ -1175,14 +1176,14 @@
       "calc": 21,
       "short": 0
      },
-     "withAudio": 492,
+     "withAudio": 513,
      "audioCounts": {
-      "ox": 471,
+      "ox": 492,
       "calc": 21,
       "short": 0
      },
      "ox": 884,
-     "oxWithAudio": 471,
+     "oxWithAudio": 492,
      "hiddenShort": 0
     },
     {
@@ -1194,14 +1195,14 @@
       "calc": 5,
       "short": 0
      },
-     "withAudio": 39,
+     "withAudio": 41,
      "audioCounts": {
-      "ox": 34,
+      "ox": 36,
       "calc": 5,
       "short": 0
      },
      "ox": 56,
-     "oxWithAudio": 34,
+     "oxWithAudio": 36,
      "hiddenShort": 0
     },
     {
@@ -1213,14 +1214,14 @@
       "calc": 3,
       "short": 0
      },
-     "withAudio": 23,
+     "withAudio": 26,
      "audioCounts": {
-      "ox": 20,
+      "ox": 23,
       "calc": 3,
       "short": 0
      },
      "ox": 33,
-     "oxWithAudio": 20,
+     "oxWithAudio": 23,
      "hiddenShort": 0
     }
    ],
@@ -1267,13 +1268,13 @@
     "calc": 71,
     "short": 223
    },
-   "withAudio": 1019,
+   "withAudio": 1046,
    "audioCounts": {
-    "ox": 725,
+    "ox": 752,
     "calc": 71,
     "short": 223
    },
-   "oxWithAudio": 725,
+   "oxWithAudio": 752,
    "audioComplete": false,
    "allowShort": true,
    "hiddenShort": 0,
@@ -1287,14 +1288,14 @@
       "calc": 5,
       "short": 23
      },
-     "withAudio": 122,
+     "withAudio": 124,
      "audioCounts": {
-      "ox": 94,
+      "ox": 96,
       "calc": 5,
       "short": 23
      },
      "ox": 252,
-     "oxWithAudio": 94,
+     "oxWithAudio": 96,
      "hiddenShort": 0
     },
     {
@@ -1325,14 +1326,14 @@
       "calc": 6,
       "short": 15
      },
-     "withAudio": 51,
+     "withAudio": 53,
      "audioCounts": {
-      "ox": 30,
+      "ox": 32,
       "calc": 6,
       "short": 15
      },
      "ox": 107,
-     "oxWithAudio": 30,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
@@ -1344,14 +1345,14 @@
       "calc": 7,
       "short": 21
      },
-     "withAudio": 98,
+     "withAudio": 105,
      "audioCounts": {
-      "ox": 70,
+      "ox": 77,
       "calc": 7,
       "short": 21
      },
      "ox": 318,
-     "oxWithAudio": 70,
+     "oxWithAudio": 77,
      "hiddenShort": 0
     },
     {
@@ -1401,14 +1402,14 @@
       "calc": 8,
       "short": 21
      },
-     "withAudio": 105,
+     "withAudio": 109,
      "audioCounts": {
-      "ox": 76,
+      "ox": 80,
       "calc": 8,
       "short": 21
      },
      "ox": 291,
-     "oxWithAudio": 76,
+     "oxWithAudio": 80,
      "hiddenShort": 0
     },
     {
@@ -1439,14 +1440,14 @@
       "calc": 6,
       "short": 17
      },
-     "withAudio": 76,
+     "withAudio": 80,
      "audioCounts": {
-      "ox": 53,
+      "ox": 57,
       "calc": 6,
       "short": 17
      },
      "ox": 215,
-     "oxWithAudio": 53,
+     "oxWithAudio": 57,
      "hiddenShort": 0
     },
     {
@@ -1477,14 +1478,14 @@
       "calc": 3,
       "short": 26
      },
-     "withAudio": 159,
+     "withAudio": 167,
      "audioCounts": {
-      "ox": 130,
+      "ox": 138,
       "calc": 3,
       "short": 26
      },
      "ox": 469,
-     "oxWithAudio": 130,
+     "oxWithAudio": 138,
      "hiddenShort": 0
     },
     {

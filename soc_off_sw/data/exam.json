@@ -7,7 +7,7 @@
  "shortName": "사회복지직OX",
  "appTitle": "부엉이 사회복지직 사회복지학개론 기출 OX 문제집",
  "appName": "부엉이 사회복지직 사회복지학개론 기출 OX 문제집",
- "description": "사회복지직 사회복지학개론(사회복지의 개념·가치·윤리, 사회복지의 역사, 복지국가와 사회복지정책 기초, 사회보장기본법과 사회보험, 공공부조와 사회서비스, 분야별 사회복지와 관련 법령, 인간행동과 사회환경, 사회복지실천과 실천기술, 지역사회복지와 사회복지행정, 사회복지조사) 10과목 문제집. 인사혁신처가 공개한 2007~2026년 국가직·지방직 9급 사회복지학개론 기출문제(4지선다·4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 옮긴 4선지 1:1 OX 1,564문항(기출 1,484 + 기존 자체 창작 80문항)을 12중단원 44개념방으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문. 매 과목 40점 이상 과락 기준, 기출 본선 우선·자체 창작(아나운서 음성 200문항) 보존, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도.",
+ "description": "사회복지직 사회복지학개론(사회복지의 개념·가치·윤리, 사회복지의 역사, 복지국가와 사회복지정책 기초, 사회보장기본법과 사회보험, 공공부조와 사회서비스, 분야별 사회복지와 관련 법령, 인간행동과 사회환경, 사회복지실천과 실천기술, 지역사회복지와 사회복지행정, 사회복지조사) 10과목 문제집. 인사혁신처가 공개한 2007~2026년 국가직·지방직 9급 사회복지학개론 기출문제(4지선다·4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 옮긴 4선지 1:1 OX 1,564문항(기출 1,484 + 기존 자체 창작 80문항)을 12중단원 44개념방으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문. 매 과목 40점 이상 과락 기준, 기출 본선 우선·자체 창작(아나운서 음성 320문항) 보존, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도.",
  "brand": {
   "sub": "10과목 · 1:1 OX 1,564 · 44개념방",
   "mascotVariant": {
@@ -101,7 +101,8 @@
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
    "soc_off_sw_v7",
-   "master_socoffsw_20261230"
+   "master_socoffsw_20261230",
+   "master_socoffsw_20261230_w2"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -201,7 +202,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 200,
+ "withAudio": 320,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -214,13 +215,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 19,
+   "withAudio": 34,
    "audioCounts": {
-    "ox": 19,
+    "ox": 34,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 19,
+   "oxWithAudio": 34,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -234,14 +235,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 19,
+     "withAudio": 34,
      "audioCounts": {
-      "ox": 19,
+      "ox": 34,
       "calc": 0,
       "short": 0
      },
      "ox": 223,
-     "oxWithAudio": 19,
+     "oxWithAudio": 34,
      "hiddenShort": 0
     }
    ],
@@ -257,13 +258,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 21,
+   "withAudio": 33,
    "audioCounts": {
-    "ox": 21,
+    "ox": 33,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 21,
+   "oxWithAudio": 33,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -277,14 +278,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 21,
+     "withAudio": 33,
      "audioCounts": {
-      "ox": 21,
+      "ox": 33,
       "calc": 0,
       "short": 0
      },
      "ox": 223,
-     "oxWithAudio": 21,
+     "oxWithAudio": 33,
      "hiddenShort": 0
     }
    ],
@@ -300,13 +301,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 23,
+   "withAudio": 37,
    "audioCounts": {
-    "ox": 23,
+    "ox": 37,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 23,
+   "oxWithAudio": 37,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -320,14 +321,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 17,
      "audioCounts": {
-      "ox": 12,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
      "ox": 101,
-     "oxWithAudio": 12,
+     "oxWithAudio": 17,
      "hiddenShort": 0
     },
     {
@@ -339,14 +340,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 11,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 11,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
      "ox": 120,
-     "oxWithAudio": 11,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     }
    ],
@@ -362,13 +363,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 27,
+   "withAudio": 41,
    "audioCounts": {
-    "ox": 27,
+    "ox": 41,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 27,
+   "oxWithAudio": 41,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -382,14 +383,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 27,
+     "withAudio": 41,
      "audioCounts": {
-      "ox": 27,
+      "ox": 41,
       "calc": 0,
       "short": 0
      },
      "ox": 151,
-     "oxWithAudio": 27,
+     "oxWithAudio": 41,
      "hiddenShort": 0
     }
    ],
@@ -405,13 +406,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 19,
+   "withAudio": 30,
    "audioCounts": {
-    "ox": 19,
+    "ox": 30,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 19,
+   "oxWithAudio": 30,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -425,14 +426,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 19,
+     "withAudio": 30,
      "audioCounts": {
-      "ox": 19,
+      "ox": 30,
       "calc": 0,
       "short": 0
      },
      "ox": 92,
-     "oxWithAudio": 19,
+     "oxWithAudio": 30,
      "hiddenShort": 0
     }
    ],
@@ -445,92 +446,6 @@
    "total": 143,
    "counts": {
     "ox": 143,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 17,
-   "audioCounts": {
-    "ox": 17,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 17,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "대상별 복지 법령",
-     "total": 143,
-     "counts": {
-      "ox": 143,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 17,
-     "audioCounts": {
-      "ox": 17,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 143,
-     "oxWithAudio": 17,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 6,
-   "name": "인간행동과 사회환경",
-   "round": "필기",
-   "total": 36,
-   "counts": {
-    "ox": 36,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 13,
-   "audioCounts": {
-    "ox": 13,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 13,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "인간발달·정신역동·체계",
-     "total": 36,
-     "counts": {
-      "ox": 36,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 13,
-     "audioCounts": {
-      "ox": 13,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 36,
-     "oxWithAudio": 13,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 7,
-   "name": "사회복지실천과 실천기술",
-   "round": "필기",
-   "total": 312,
-   "counts": {
-    "ox": 312,
     "calc": 0,
     "short": 0
    },
@@ -547,6 +462,92 @@
    "units": [
     {
      "ui": 0,
+     "name": "대상별 복지 법령",
+     "total": 143,
+     "counts": {
+      "ox": 143,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 29,
+     "audioCounts": {
+      "ox": 29,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 143,
+     "oxWithAudio": 29,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 6,
+   "name": "인간행동과 사회환경",
+   "round": "필기",
+   "total": 36,
+   "counts": {
+    "ox": 36,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 18,
+   "audioCounts": {
+    "ox": 18,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 18,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "인간발달·정신역동·체계",
+     "total": 36,
+     "counts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 18,
+     "audioCounts": {
+      "ox": 18,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 36,
+     "oxWithAudio": 18,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 7,
+   "name": "사회복지실천과 실천기술",
+   "round": "필기",
+   "total": 312,
+   "counts": {
+    "ox": 312,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 47,
+   "audioCounts": {
+    "ox": 47,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 47,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
      "name": "실천 개관·과정·기술",
      "total": 241,
      "counts": {
@@ -554,14 +555,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 24,
+     "withAudio": 38,
      "audioCounts": {
-      "ox": 24,
+      "ox": 38,
       "calc": 0,
       "short": 0
      },
      "ox": 241,
-     "oxWithAudio": 24,
+     "oxWithAudio": 38,
      "hiddenShort": 0
     },
     {
@@ -573,14 +574,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 9,
      "audioCounts": {
-      "ox": 5,
+      "ox": 9,
       "calc": 0,
       "short": 0
      },
      "ox": 71,
-     "oxWithAudio": 5,
+     "oxWithAudio": 9,
      "hiddenShort": 0
     }
    ],
@@ -596,13 +597,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 27,
    "audioCounts": {
-    "ox": 16,
+    "ox": 27,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 27,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -616,14 +617,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 27,
      "audioCounts": {
-      "ox": 16,
+      "ox": 27,
       "calc": 0,
       "short": 0
      },
      "ox": 98,
-     "oxWithAudio": 16,
+     "oxWithAudio": 27,
      "hiddenShort": 0
     }
    ],
@@ -639,13 +640,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 16,
+   "withAudio": 24,
    "audioCounts": {
-    "ox": 16,
+    "ox": 24,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 16,
+   "oxWithAudio": 24,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -659,14 +660,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 16,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
      "ox": 65,
-     "oxWithAudio": 16,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     }
    ],
