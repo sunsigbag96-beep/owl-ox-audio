@@ -2,9 +2,9 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2026-12-30T09:58:58+09:00",
- "buildHash": "7ec272e8",
- "cacheName": "owl-frame-tax_agent_1-7ec272e8",
+ "builtAt": "2026-12-30T10:56:55+09:00",
+ "buildHash": "3ea86df5",
+ "cacheName": "owl-frame-tax_agent_1-3ea86df5",
  "total": 9902,
  "counts": {
   "ox": 9902,
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/tax_agent_1/main/s0.json": "d95e66197532738af0b57d611906fe76dc8bcf172f97be537926333b9dd2cfee",
-  "exams/tax_agent_1/main/s1.json": "8ad07803b5c241a9fe52bc2e5b539d93b906afcc788d9af17310f81419ee72db",
-  "exams/tax_agent_1/main/s2.json": "38594c52137fb2746625cee9a5414a2ed2bd12ce67a0481a762b62d344127209",
-  "exams/tax_agent_1/main/s3.json": "b4e577b23e34ea55ad127b0c9c64df3d8f9626993a8aaa7eee0dfbd2363b1f58",
-  "exams/tax_agent_1/main/s4.json": "44bc6a98dfa4af6b46c14dc34a514f1f12076958aa1a19e51c2f31fe709dfe2c",
-  "exams/tax_agent_1/main/s5.json": "c4d6dfed126a5f1ee5b705bbf2cf552990c765df50cb037a0e72815b9ab26cba",
+  "exams/tax_agent_1/main/s0.json": "e3be27e10962e87d596e1c37ac5ed91cbcb80f967ec61a765d94341b698cca13",
+  "exams/tax_agent_1/main/s1.json": "ef1691bd3392a7c7cc546218d8c1c25baf6403e7121672f2cb43e14cb9e05d50",
+  "exams/tax_agent_1/main/s2.json": "ad28dcd6d03b9617db2530b5a5029095dfae3d0f6751f2cd21f583ad2b686ee4",
+  "exams/tax_agent_1/main/s3.json": "17f99faec507f053eb53648e166b0315ce49306df38bfb4a07e3b3c5f37726e4",
+  "exams/tax_agent_1/main/s4.json": "0dc3bfa2a6790bcda67b1233ac67734960f6394597fd46b7fa91904608adc68a",
+  "exams/tax_agent_1/main/s5.json": "2acef17e1f06a676e55257621f2883d3a75ffbf070a7854e8b6e16a552761093",
   "audio_index": "0b5d9e3b6e9fc575e6c4b47ef7a522593e50f06145625223e4082a841dceab4b",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 22,
- "distBytes": 31675555,
- "distMB": 30.21
+ "distBytes": 31206161,
+ "distMB": 29.76
 }
