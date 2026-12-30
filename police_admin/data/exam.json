@@ -298,39 +298,39 @@
     {
      "ui": 4,
      "name": "경찰 개념·임무·관할",
-     "total": 179,
+     "total": 180,
      "counts": {
-      "ox": 179,
+      "ox": 180,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 179,
+     "withAudio": 180,
      "audioCounts": {
-      "ox": 179,
+      "ox": 180,
       "calc": 0,
       "short": 0
      },
-     "ox": 179,
-     "oxWithAudio": 179,
+     "ox": 180,
+     "oxWithAudio": 180,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "경찰윤리·직업윤리",
-     "total": 150,
+     "total": 149,
      "counts": {
-      "ox": 150,
+      "ox": 149,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 150,
+     "withAudio": 149,
      "audioCounts": {
-      "ox": 150,
+      "ox": 149,
       "calc": 0,
       "short": 0
      },
-     "ox": 150,
-     "oxWithAudio": 150,
+     "ox": 149,
+     "oxWithAudio": 149,
      "hiddenShort": 0
     },
     {
