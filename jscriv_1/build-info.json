@@ -1,0 +1,163 @@
+{
+ "examId": "jscriv_1",
+ "order": 26,
+ "name": "법무사 1차",
+ "builtAt": "2026-12-31T07:33:59+09:00",
+ "buildHash": "b49dfaba",
+ "cacheName": "owl-frame-jscriv_1-b49dfaba",
+ "total": 15568,
+ "counts": {
+  "ox": 15568,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 800,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "헌법",
+   "round": "1차",
+   "total": 1600,
+   "withAudio": 78,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "상법",
+   "round": "1차",
+   "total": 2388,
+   "withAudio": 122,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 2,
+   "name": "민법",
+   "round": "1차",
+   "total": 3261,
+   "withAudio": 200,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 3,
+   "name": "가족관계의 등록 등에 관한 법률",
+   "round": "1차",
+   "total": 705,
+   "withAudio": 38,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 4,
+   "name": "민사집행법",
+   "round": "1차",
+   "total": 2810,
+   "withAudio": 104,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 5,
+   "name": "상업등기법 및 비송사건절차법",
+   "round": "1차",
+   "total": 1273,
+   "withAudio": 79,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 6,
+   "name": "부동산등기법",
+   "round": "1차",
+   "total": 2142,
+   "withAudio": 121,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 7,
+   "name": "공탁법",
+   "round": "1차",
+   "total": 1389,
+   "withAudio": 58,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  }
+ ],
+ "units": 30,
+ "dataEmpty": false,
+ "devNote": "격리 시제품 — jscriv_s0~s3 분할 심화 4앱을 gh-pages 466da0e03 에서 읽어 단일 jscriv_1로 병합(로컬 전용 · 배포 0).",
+ "difficulty": {
+  "total": 15568,
+  "fromSource": 15568,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 1635,
+   "medium": 13793,
+   "hard": 140
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "sourceCommit": "466da0e03",
+  "data/questions/s0.json": "56630fd46fdd76ea72dce13bedea56af657a34cac961b887c5b46917bcd4dcee",
+  "data/questions/s1.json": "c0e0945539bb00ba956d49abe2ab16bebcad969e53ed254ca75357f76f257a99",
+  "data/questions/s2.json": "4b52a369a0d3c3209a34c9ac973214ee23eccf0aec8c298dcb8118c0d7ff3970",
+  "data/questions/s3.json": "1b20e4f3f443d7286304db262c0d3c11bbbcd36e6b2aaf6841889dbb3af91d4c",
+  "data/questions/s4.json": "167c7e811875bd4f250e74077a5fd3723ca535763efcd10a9c6e49876cc520f6",
+  "data/questions/s5.json": "8de52e37f8265066866bb64884e708a4f48379b812c523ac1f9645049a9340e6",
+  "data/questions/s6.json": "d0e89564c788847c197c058351ce85960c40f434ef2afb2fab54410b7e262058",
+  "data/questions/s7.json": "3b11f66b3101716092dadf0f339e42a485bfa6318546c0e5164674b47dbf3b9a",
+  "data/exam.json": "2294cdc7a394af93f61e56251615eec58815801ec3cba6f415b4ef70105aea34",
+  "data/ach-index.json": "d413dccd01e7857677545c11ff389fee92e5c71f2061110f7bcd61bc1565ed84",
+  "data/audio/index.json": "6e6d2e6ab297ee966dfedab48eccf026baa247f9b1771beb54b400d3608c3a3e"
+ },
+ "mergedFrom": {
+  "jscriv_s0_civil": {
+   "examJson": "c75287a19137620f79bc9ca28e8bcecdbe95e05754a7f4f7998e3fa05b95b653",
+   "questions": {
+    "s0.json": "5a65cac833ecc35b16266bed42846660512d68c23148a92f3fb46dd296c83afd"
+   }
+  },
+  "jscriv_s1_const_comm": {
+   "examJson": "8503c70c2b85c7cb1ba22187d4b3e9cbe0328751d85f1fcd5ec916097ca37381",
+   "questions": {
+    "s0.json": "3112c8ed0b402314919506d898c656b3131660e5d98c929411efa87058a62361",
+    "s1.json": "cbba2ed95c79c1b4705265eb5c2912750854eb6ece963144df9aa41d6224e56d"
+   }
+  },
+  "jscriv_s2_exec_dep": {
+   "examJson": "3a5a3fea3a07599d52c130c0aaf8252e4efe8ab9b9ebd99826324f1a3de973ec",
+   "questions": {
+    "s0.json": "f29b38bc6985a4693a53b29c31c4543d12d67b5ed2087d9ed66f1e47e00914a3",
+    "s1.json": "5fa5763248250638046e4fc22aa5ed16cc3837396ff961d2399790786ca0eb85",
+    "s2.json": "d390733d281593ee9f8031803e7bcf60d7ff5b03e6f30b2be431bf63b99e0d18"
+   }
+  },
+  "jscriv_s3_reg_nonlit": {
+   "examJson": "cdc01fd156f3cba9a8f69b34faf01b611b8c4b54d0ac37532a658f199662a3f1",
+   "questions": {
+    "s0.json": "0a9742e2bb9f525055a265c2166e408abf995543aca4a8eb40c8886f517eaf71",
+    "s1.json": "48a38a13d8b906094200267bbbbb956f974d2b6674d1a776a2f857a2871c8880"
+   }
+  }
+ },
+ "iconMode": "copied",
+ "files": 24,
+ "distBytes": 48046518,
+ "distMB": 45.82
+}
