@@ -2,9 +2,9 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2026-12-30T09:58:59+09:00",
- "buildHash": "461b057c",
- "cacheName": "owl-frame-admin_scrivener-461b057c",
+ "builtAt": "2026-12-30T11:40:54+09:00",
+ "buildHash": "9591a38f",
+ "cacheName": "owl-frame-admin_scrivener-9591a38f",
  "total": 2957,
  "counts": {
   "ox": 2957,
@@ -63,14 +63,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/admin_scrivener/main/s0.json": "f8475061b44e30bcdb21a47d413dfce1d862a5e5c23818029427438b765355f7",
-  "exams/admin_scrivener/main/s1.json": "2c96a69bfa06aeccbb264800f56b1060bdd89653414eb8f1bd8818a2cd1a482a",
-  "exams/admin_scrivener/main/s2.json": "2faff070e9efd1c2f12a71f169c99bf133f9364ad0668ebcff82e272a741a59b",
+  "exams/admin_scrivener/main/s0.json": "cdc6b0fa592408bab2437a5a55994bdb32f597a32e548cee8081494ca42c00b4",
+  "exams/admin_scrivener/main/s1.json": "e136c3913d7555e0c200ce772a51a7fc7a8238e63f9c399dacc015069f540972",
+  "exams/admin_scrivener/main/s2.json": "d11f3518e94743679f228c5f5b3af60585ee8a335cdd03104de763a02623d59e",
   "audio_index": "ae6dd75cb07f8e7d19c97fe87ea92d523a2fae60aae0017da11bbda1d0c8370d",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 11085864,
- "distMB": 10.57
+ "distBytes": 10715645,
+ "distMB": 10.22
 }
