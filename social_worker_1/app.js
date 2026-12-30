@@ -1128,7 +1128,9 @@
       S.nav.internalHash = null;
     }
     var prevRouteName = (S.route && S.route.name) || '';
+    var prevRouteHash = (S.route && S.route.hash) || '';
     S.route = parsed;
+    if (studyLectureOnState() && parsed.hash !== prevRouteHash) studyLectureOff({ silent: true });   // 다른 화면·다른 범위로 이동 → 강의모드 종료·설정 복원
     autoReadState.key = null;
     autoReadState.blocked = false;
     if (parsed.name !== 'welcome') markWelcomeSeen();
@@ -1868,6 +1870,7 @@
   // 렌더 뒤 문제 화면이면 자동 낭독 시도 — 같은 문제는 한 번만, 브라우저가 막으면(blocked) 안내만 남긴다
   function maybeAutoRead() {
     if (S.route.name !== 'study') return;
+    if (studyLectureOnState()) return;   // 🎬 플레이 화면 강의모드가 자동 진행을 맡는다 (이중 재생 0)
     var s = S.session;
     if (!s || s.finished || !s.queue.length || s.answered) return;
     if (!S.settings.autoRead) return;
@@ -4361,6 +4364,7 @@
   function gradeCurrent(ok, opts) {
     var s = S.session;
     if (!s || s.answered || !s.queue.length) return;
+    if (studyLectureOnState()) return;   // 🎬 강의모드 — 순수 듣기 전용: 채점·진행·오답노트·학업성취도·SRS 기록 금지
     if (paywallBlocked() && s.mode !== 'trial') { toast('매일 무료 5문제를 다 썼어요 — 플랜을 보면 계속 풀 수 있어요.'); render(); return; }
     var e = s.queue[0];
     if (A.cur) stopAudio();
@@ -4393,6 +4397,7 @@
   function answerOX(v) {
     var s = S.session;
     if (!s || s.answered || !s.queue.length) return;
+    if (studyLectureOnState()) return;
     if (s.queue[0].it.qt !== 'ox') return;
     gradeCurrent(v === s.queue[0].it.a);
     afterAnswer(s);
@@ -4465,6 +4470,7 @@
   function nextQuestion() {
     var s = S.session;
     if (!s) return;
+    if (SLEC.on) { SLEC.token++; studyLectureClearTimer(); SLEC.phase = 'idle'; }
     S.explainPanelOpen = false;
     S.studySheetOpen = false;
     resetExplainState();
@@ -4493,7 +4499,7 @@
     }
     s.answered = false; s.ok = null; s.msg = ''; s.given = ''; s.draft = ''; s.hints = {};
     if (!s.queue.length) s.finished = true;
-    else saveLastFromSession(s);
+    else if (!SLEC.on) saveLastFromSession(s);   // 🎬 강의모드 — '이어 풀기' 위치·진행 localStorage 기록 금지(순수 듣기)
     window.scrollTo(0, 0);
     render();
   }
@@ -5177,6 +5183,201 @@
       '<span class="qs-ico" aria-hidden="true">🎬</span><span class="qs-body"><span class="qs-title">강의모드</span><span class="qs-sub">문제 → 2초 침묵 → 정답 → 해설 → 다음 문제</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>';
   }
 
+
+  // ───────────────────────────────────────────────────── 🎬 플레이 화면 인라인 강의모드 (샘플 1호 · 2026-12-30 22:00~22:02 사장님 확정)
+  //   · 위치: 학습(플레이) 화면 상단 [🔥 엑기스] 배지 바로 오른쪽 [🎬 강의] 버튼 하나 — 탭하면 ON/OFF 토글
+  //   · 풀: 지금 보고 있던 그 세션(과목 · 개념방 · 3단 학습모드 선택)의 큐 그대로 — 새로 고르지 않는다
+  //   · 흐름: 문제 낭독(q) → 2초 침묵 → 정답 공개 → 해설(e) → 다음 문제 자동 (전광판 강의모드와 같은 박자)
+  //   · 해설 옵션은 기존 설정 3종을 그대로 따른다 (중복 스위치 없음):
+  //       '전체 해설'(always) → 해설 재생 · '틀린 것만'(wrong) → 자동 진행이라 맞고 틀림이 없으므로 '전체 해설'로 동작
+  //       '해설 끄기'(skip · 패스) → 문제 → 2초 침묵 → 정답만 안내 → 다음 문제
+  //   · 순수 듣기 전용 보호 (22:02 사장님 확정):
+  //       ① [🎬 강의] 켜지면 마스터 모드 자동 OFF (settings.masterMode=false · 3단 학습모드가 🎓 마스터면 🔥 엑기스로 전환)
+  //       ② 오답노트 기록/편입 OFF · ③ 학업성취도 기록 OFF — 진행·SRS·마스터·학업성취도 그 어떤 학습 기록도 쓰지 않는다
+  //       ④ 끄거나 화면을 떠나면 켜기 전 설정(3단 모드 · 마스터 모드)을 그대로 복원
+  var SLEC = { on: false, phase: 'off', token: 0, timer: null, timerDueAt: 0, waitFn: null, blocked: false, say: '', sayVia: '', prev: null };
+  function studyLectureOnState() { return !!SLEC.on; }
+  function studyLectureEffectiveExplain() { return explainReadMode() === 'skip' ? 'skip' : 'always'; }   // 'wrong'(틀린 것만) → 'always' 로 동작
+  function studyLectureClearTimer() {
+    if (SLEC.timer) { clearTimeout(SLEC.timer); SLEC.timer = null; }
+    SLEC.waitFn = null; SLEC.timerDueAt = 0;
+  }
+  function studyLectureWait(ms, fn) {
+    studyLectureClearTimer();
+    var my = SLEC.token;
+    SLEC.waitFn = fn;
+    SLEC.timerDueAt = Date.now() + ms;
+    SLEC.timer = setTimeout(function () {
+      SLEC.timer = null; SLEC.timerDueAt = 0;
+      var f = SLEC.waitFn; SLEC.waitFn = null;
+      if (!SLEC.on || my !== SLEC.token || !f) return;
+      f();
+    }, ms);
+  }
+  function studyLectureScopeLabel(s) {
+    if (!s) return '이 범위';
+    if (s.mode === 'unit' || s.mode === 'resume') return (s.title ? s.title + ' 단원' : '이 단원') + (s.total ? ' ' + s.total + '문항' : '');
+    if (s.mode === 'concept') return (s.title || '이 개념') + (s.total ? ' ' + s.total + '문항' : '');
+    if (s.mode === 'subject') return ((S.meta && S.meta.subjects && S.meta.subjects[s.si]) ? S.meta.subjects[s.si].name : '이 과목') + (s.total ? ' ' + s.total + '문항' : '');
+    return (s.title || '이 범위') + (s.total ? ' ' + s.total + '문항' : '');
+  }
+  function studyLectureSet(on) {
+    if (on) {
+      var s = S.session;
+      if (SLEC.on) {
+        // 이미 켜짐 — 자동 재생이 막혀 멈춘 상태면 같은 버튼으로 다시 시작
+        if (SLEC.phase === 'blocked' || SLEC.phase === 'stalled') { SLEC.phase = 'idle'; SLEC.blocked = false; render(); return; }
+        return;
+      }
+      if (S.route.name !== 'study' || !s || s.finished || !s.queue || !s.queue.length) {
+        toast('지금은 강의모드로 들을 문항이 없어요.');
+        return;
+      }
+      // ① 마스터 모드 자동 OFF — 켜기 전 설정은 기억해 두었다가 끄면 그대로 복원
+      SLEC.prev = { studyMode: studyMode(), essenceMode: !!S.settings.essenceMode, masterMode: (S.settings.masterMode !== false) };
+      if (studyMode() === 'master') { S.settings.studyMode = 'essence'; S.settings.essenceMode = true; }
+      S.settings.masterMode = false;
+      saveSettings();
+      resetExplainState();
+      SLEC.on = true; SLEC.phase = 'idle'; SLEC.blocked = false; SLEC.say = ''; SLEC.sayVia = ''; SLEC.token++;
+      autoReadState.key = null;
+      toast('🎬 강의모드 ON — ' + studyLectureScopeLabel(s) + ' 그대로 자동으로 들려드려요 (오답노트·학업성취도 기록 안 함)');
+      render();
+      return;
+    }
+    studyLectureOff({});
+  }
+  function studyLectureToggle() { studyLectureSet(!SLEC.on); }
+  function studyLectureOff(opts) {
+    opts = opts || {};
+    if (!SLEC.on && !SLEC.prev) return;
+    var was = SLEC.on;
+    SLEC.token++; studyLectureClearTimer();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    stopAudio(); stopVoice();
+    if (S.playingKind === 'q' || S.playingKind === 'e') S.playingKind = null;
+    SLEC.on = false; SLEC.phase = 'off'; SLEC.blocked = false; SLEC.say = ''; SLEC.sayVia = '';
+    if (SLEC.prev) {
+      S.settings.studyMode = SLEC.prev.studyMode;
+      S.settings.essenceMode = SLEC.prev.essenceMode;
+      S.settings.masterMode = SLEC.prev.masterMode;
+      SLEC.prev = null;
+      saveSettings();
+    }
+    if (!opts.silent && was && S.route.name === 'study') {
+      toast('🎬 강의모드 OFF — 학습 기록이 다시 켜져요.');
+      render();
+    }
+  }
+  // 강의 끝(큐 소진) — 설정 복원 + 마무리 안내. 완료 화면(viewFinish)은 이미 렌더되어 있다.
+  function studyLectureFinish(s) {
+    SLEC.token++; studyLectureClearTimer();
+    SLEC.on = false; SLEC.phase = 'off'; SLEC.blocked = false;
+    if (S.playingKind === 'q' || S.playingKind === 'e') S.playingKind = null;
+    if (SLEC.prev) {
+      S.settings.studyMode = SLEC.prev.studyMode;
+      S.settings.essenceMode = SLEC.prev.essenceMode;
+      S.settings.masterMode = SLEC.prev.masterMode;
+      SLEC.prev = null;
+      saveSettings();
+    }
+    toast('🎬 강의모드 — 이 범위를 끝까지 들었어요! (학습 기록에는 담지 않았어요)');
+  }
+
+  // render() 뒤에 호출 — 강의모드가 켜져 있으면 현재 문제부터 자동 흐름을 시작한다
+  function maybeStudyLecture() {
+    if (S.route.name !== 'study' || !SLEC.on) return;
+    var s = S.session;
+    if (!s) return;
+    if (s.finished || !s.queue.length) { studyLectureFinish(s); return; }
+    if (SLEC.phase !== 'idle') return;
+    if (SLEC.timer) return;
+    studyLectureStartQuestion(s);
+  }
+
+  function studyLectureStartQuestion(s) {
+    var e = s.queue[0];
+    if (!e) return;
+    var it = e.it;
+    var my = ++SLEC.token;
+    SLEC.blocked = false; SLEC.say = ''; SLEC.sayVia = '';
+    if (s.answered) { studyLectureAfterReveal(s, my); return; }   // 이미 정답을 펼쳐 둔 상태면 해설(또는 정답 안내)부터 이어간다
+    if (!audioInfo(it)) {
+      // 문제 낭독 음성이 없는 문항 — 화면으로 잠깐 보여 주고 정답 공개
+      SLEC.phase = 'silence'; SLEC.timerDueAt = Date.now() + 800;
+      render();
+      studyLectureWait(800, function () { studyLectureReveal(s, my); });
+      return;
+    }
+    SLEC.phase = 'q';
+    S.playingKind = 'q';
+    render();
+    playSegment(it, 'q').then(function (res) {
+      if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+      if (S.playingKind === 'q') S.playingKind = null;
+      if (res === 'blocked') { SLEC.phase = 'blocked'; SLEC.blocked = true; render(); toast('브라우저가 자동 재생을 막았어요 — [🎬 강의]를 한 번 더 눌러 다시 시작해 주세요.'); return; }
+      if (res !== 'done') { SLEC.phase = 'stalled'; render(); return; }
+      SLEC.phase = 'silence'; SLEC.timerDueAt = Date.now() + LECTURE_SILENCE_MS;
+      render();
+      studyLectureWait(LECTURE_SILENCE_MS, function () { studyLectureReveal(s, my); });
+    });
+  }
+
+  // 정답 공개 — 순수 듣기: recordAnswer 를 부르지 않는다 (오답노트·학업성취도·SRS·진행·마스터 어느 것도 쓰지 않음)
+  function studyLectureReveal(s, my) {
+    if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+    if (!s.queue.length) return;
+    var e = s.queue[0], it = e.it;
+    if (!s.answered) {
+      s.answered = true;
+      s.ok = true;                       // 정답을 공개하는 화면 — 맞음/틀림 채점 아님
+      s.stats.done += 1;
+      s.stats.correct += 1;              // 화면 표시용(세션 메모리 · 저장 안 함)
+      s.msg = '🎬 강의모드 — 학습 기록에 저장하지 않았어요';
+      s._lectureCount = (Number(s._lectureCount) || 0) + 1;
+    }
+    SLEC.phase = 'answer';
+    SLEC.say = it.a === 'O' ? '정답은 O입니다' : '정답은 X입니다';
+    render();
+    studyLectureAfterReveal(s, my);
+  }
+
+  function studyLectureAfterReveal(s, my) {
+    if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+    var e = s.queue[0]; if (!e) return;
+    var it = e.it; var info = audioInfo(it);
+    var eff = studyLectureEffectiveExplain();
+    if (eff === 'always' && info && info.e) {
+      SLEC.phase = 'e'; SLEC.sayVia = 'answer-in-e';
+      S.playingKind = 'e';
+      render();
+      playSegment(it, 'e').then(function (res) {
+        if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+        if (S.playingKind === 'e') S.playingKind = null;
+        if (res === 'blocked') { SLEC.phase = 'blocked'; SLEC.blocked = true; render(); toast('브라우저가 자동 재생을 막았어요 — [🎬 강의]를 한 번 더 눌러 다시 시작해 주세요.'); return; }
+        studyLectureNext(s);
+      });
+      return;
+    }
+    // '패스'(해설 끄기) 또는 해설 음성이 없는 문항 — 정답만 안내하고 다음 문제로
+    var spoken = lectureSpeakAnswer(it);
+    SLEC.sayVia = spoken ? 'tts' : 'visual';
+    SLEC.phase = 'hold';
+    SLEC.timerDueAt = Date.now() + LECTURE_ANSWER_HOLD_MS;
+    render();
+    studyLectureWait(LECTURE_ANSWER_HOLD_MS, function () {
+      if (!SLEC.on || my !== SLEC.token || S.session !== s) return;
+      studyLectureNext(s);
+    });
+  }
+
+  function studyLectureNext(s) {
+    if (!SLEC.on || S.session !== s) return;
+    SLEC.token++; studyLectureClearTimer();
+    SLEC.phase = 'idle';
+    nextQuestion();
+  }
+
   // ───────────────────────────────────────────────────── Wake Lock
   var wakeSentinel = null;
   function requestWake() {
@@ -5785,7 +5986,7 @@
 
   // 하단 고정 액션 바에 들어가는 답 컨트롤 (O/X 크게, 또는 입력 + 확인)
   function studyControlsHTML(s, it) {
-    var dis = s.answered ? ' disabled' : '';
+    var dis = (s.answered || studyLectureOnState()) ? ' disabled' : '';
     if (it.qt === 'ox') {
       var oCls = '', xCls = '';
       if (s.answered) {
@@ -5899,6 +6100,15 @@
     var status;
     var statusCls = '';
     if (S.voiceMsg) { status = S.voiceMsg; statusCls = ' warn'; }
+    else if (SLEC.on) {
+      if (playing === 'q') status = '🎬 강의모드 · 🔊 문제를 읽는 중…';
+      else if (playing === 'e') status = '🎬 강의모드 · 📖 해설을 읽는 중…';
+      else if (SLEC.phase === 'silence') status = '🎬 강의모드 · 🤔 생각할 시간 (2초)…';
+      else if (SLEC.phase === 'answer' || SLEC.phase === 'hold') status = '🎬 강의모드 · ✅ 정답 안내 — 곧 다음 문제로 넘어가요…';
+      else if (SLEC.phase === 'blocked' || SLEC.phase === 'stalled') status = '🎬 강의모드 — [🎬 강의]를 눌러 다시 시작해요';
+      else status = '🎬 강의모드 — 자동으로 이어서 들려드려요';
+      statusCls = ' live';
+    }
     else if (!has) { status = '🎧 이 문항은 아나운서 음성 준비 중 — 화면으로 읽고 답해 주세요'; }
     else if (playing === 'q') { status = '🔊 문제를 읽는 중…'; statusCls = ' live'; }
     else if (playing === 'e' && A.paused) { status = '⏸ 멈춤 — 비교표를 천천히 읽고 [▶ 계속]·[↺ 한 번 더]로 이어 들으세요'; statusCls = ' live'; }
@@ -6456,6 +6666,7 @@
 
   function viewFinish(s) {
     if (s && s.mode === 'trial') return viewTrialFinish(s);
+    var lecN = Number(s && s._lectureCount) || 0;
     var attempted = s.stats.correct + s.stats.wrong;
     var rate = attempted ? Math.round(s.stats.correct / attempted * 100) : 0;
     var wc = wrongCount();
@@ -6481,8 +6692,19 @@
       }
     }
     return '<div class="screen narrow study-screen">' +
-      topbar({ title: s.title || '학습', sub: s.mode === 'review' ? '망각곡선 복습 완료' : '학습 완료' }) +
+      topbar({ title: s.title || '학습', sub: lecN > 0 ? '🎬 강의 완료' : (s.mode === 'review' ? '망각곡선 복습 완료' : '학습 완료') }) +
       '<section class="card finish">' +
+        (lecN > 0 ? (
+        '<div class="finish-badge">🎬</div>' +
+        '<h2>강의 완료!</h2>' +
+        '<p>' + esc(s.sub || '') + '</p>' +
+        '<div class="finish-stats">' +
+          '<div class="stat-tile"><b>' + fmt(lecN) + '</b><span>들은 문제</span></div>' +
+          '<div class="stat-tile emerald"><b>0</b><span>오답노트 기록</span></div>' +
+          '<div class="stat-tile"><b>0</b><span>성취도 기록</span></div>' +
+        '</div>' +
+        '<p class="fineprint" id="finishLectureNote">🎬 강의모드로 들은 문항은 오답노트·학업성취도·진행 기록에 저장되지 않았어요.</p>'
+        ) : (
         '<div class="finish-badge">🎉</div>' +
         '<h2>' + (s.mode === 'review' ? '오늘의 복습 완료!' : '학습 완료!') + '</h2>' +
         '<p>' + esc(s.sub || '') + '</p>' +
@@ -6491,7 +6713,8 @@
           '<div class="stat-tile emerald"><b>' + fmt(s.stats.correct) + '</b><span>정답</span></div>' +
           '<div class="stat-tile coral"><b>' + fmt(s.stats.wrong) + '</b><span>오답</span></div>' +
         '</div>' +
-        '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + rate + '%"></i></div><span class="pct">정답률 ' + rate + '%</span></div>' +
+        '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + rate + '%"></i></div><span class="pct">정답률 ' + rate + '%</span></div>'
+        )) +
         '<div class="finish-actions">' +
           unitNavHTML +
           (s.mode === 'review' && revRemain > 0 ? '<button type="button" class="btn gold wide" id="reviewContinueBtn" data-act="review-continue">남은 복습 ' + fmt(revRemain) + '문제 이어 하기 →</button>' : '') +
@@ -6628,6 +6851,9 @@
   //   (라이트도 같은 필 구조라 긴 '과목명 · 1차 · 🔥 엑기스'가 잘리지 않고 서브라인 한 줄로 정리된다)
   function studyHeaderHTML(s, essShow, curNo, total, theme) {
     var chip = essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개념방당 최상 대표 선정">' + studyModeTag() + '</span>' : '';
+    // 🎬 플레이 화면 인라인 강의모드 — [🔥 엑기스] 배지 바로 오른쪽 빈 자리 (2026-12-30 22:00 사장님 확정)
+    var slOn = studyLectureOnState();
+    var lecBtn = '<button type="button" class="lecture-chip' + (slOn ? ' on' : '') + '" id="studyLectureBtn" data-act="study-lecture" data-lecture="' + (slOn ? 'on' : 'off') + '" role="switch" aria-checked="' + (slOn ? 'true' : 'false') + '" aria-label="강의모드" title="지금 보는 과목·개념방 그대로 자동 강의모드 켜기/끄기">🎬 강의' + (slOn ? ' ON' : '') + '</button>';
     var step = '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>';
     var su = (s.si != null && S.meta.subjects[s.si]) ? S.meta.subjects[s.si] : null;
     var examTxt = S.meta.name || '';
@@ -6649,7 +6875,10 @@
         '<div class="topbar-right">' + studyGearHTML() + '</div>' +
       '</header>' +
       '<div class="shorts-subline">' +
-        '<span class="shorts-subtxt">' + esc(subBits.join(' · ')) + (subBits.length && chip ? ' · ' : '') + chip + '</span>' + step +
+        '<span class="shorts-subleft">' +
+          '<span class="shorts-subtxt">' + esc(subBits.join(' · ')) + (subBits.length && chip ? ' · ' : '') + '</span>' +
+          chip + lecBtn +
+        '</span>' + step +
       '</div>';
   }
 
@@ -6763,7 +6992,7 @@
           '<button type="button" class="master-later-btn" id="masterLaterBtn" data-act="master-later" data-cid="' + esc(it.conceptId) + '" aria-label="이 개념 보강 나중에 하기">이 개념 나중에</button>' +
         '</div>'
       : '';
-    return '<div class="screen narrow study-screen theme-' + theme + (isStudyDarkTheme(theme) ? ' theme-dark' : '') + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '">' +
+    return '<div class="screen narrow study-screen theme-' + theme + (isStudyDarkTheme(theme) ? ' theme-dark' : '') + (s.answered ? ' answered' : '') + '" data-study-theme="' + theme + '" data-lecture="' + (studyLectureOnState() ? 'on' : 'off') + '">' +
       studyHeaderHTML(s, essShow, curNo, total, theme) +
       '<div class="study-progress"><i style="width:' + pct + '%"></i></div>' +
       masterMiniBadgeHTML(s, e, it) +
@@ -8745,6 +8974,7 @@
       if (screen && window.scrollY > 6) screen.classList.add('scrolled');
       if (S.route.name === 'study' || S.route.name === 'listen' || S.route.name === 'lecture') requestWake(); else releaseWake();
       maybeAutoRead();
+      maybeStudyLecture();
     }).catch(function (err) {
       if (token !== S.renderToken) return;
       console.error(err);
@@ -8836,6 +9066,7 @@
       case 'essence-mode': {
         // 📚 3단 학습 모드 — 전체(all) ↔ 🔥 엑기스(개념방당 최상 1문항) ↔ 🎓 마스터(방당 상·중·하 최상 대표 3문항)
         //   settings.studyMode 와 settings.essenceMode(하위 호환 불리언)를 함께 저장한다.
+        if (studyLectureOnState()) studyLectureOff({ silent: true });   // 강의모드 중 3단 모드 변경 → 강의모드 먼저 종료·설정 복원
         var mv = el.getAttribute('data-v');
         var nextMode = mv === 'master' ? 'master' : mv === 'core' ? 'essence' : 'all';
         if (studyMode() === nextMode) break;
@@ -8940,6 +9171,7 @@
         break;
       case 'toggle-master-mode': {
         // 🎯 마스터 모드 ON/OFF (기본 ON) — settings.masterMode 저장(localStorage 유지)
+        if (studyLectureOnState()) { toast('🎬 강의모드에서는 마스터 모드가 자동으로 꺼져 있어요 — [🎬 강의]를 끄면 다시 켜져요.'); break; }
         S.settings.masterMode = !masterOn();
         saveSettings();
         if (!S.settings.masterMode && S.session) {
@@ -9071,9 +9303,11 @@
         navigate('#/listen');
         break;
       }
-      case 'answer': answerOX(el.getAttribute('data-v')); break;
+      case 'study-lecture': studyLectureToggle(); break;
+      case 'answer': if (studyLectureOnState()) break; answerOX(el.getAttribute('data-v')); break;
       case 'unsure': {
         // 🎯 모르겠어요 — 오답과 같은 트리거(같은 개념 보강 예약 · streak 0)
+        if (studyLectureOnState()) break;
         var sU = S.session;
         if (!sU || sU.answered || !sU.queue.length) break;
         gradeCurrent(false, { unsure: true });
@@ -9114,15 +9348,23 @@
         render();
         break;
       }
-      case 'submit': submitInput(); break;
+      case 'submit': if (studyLectureOnState()) break; submitInput(); break;
       case 'hint':
         if (s && !s.answered) { s.hints[el.getAttribute('data-v')] = !s.hints[el.getAttribute('data-v')]; render(); }
         break;
       case 'next': nextQuestion(); break;
-      case 'play': studyPlay(el.getAttribute('data-v') || 'q'); break;
-      case 'explain-toggle': explainToggleAct(); break;
-      case 'explain-again': explainAgainAct(); break;
-      case 'mic': startStudyVoice({ gesture: true }); break;
+      case 'play':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        studyPlay(el.getAttribute('data-v') || 'q'); break;
+      case 'explain-toggle':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        explainToggleAct(); break;
+      case 'explain-again':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        explainAgainAct(); break;
+      case 'mic':
+        if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }
+        startStudyVoice({ gesture: true }); break;
       case 'listen-mic': startListenVoice({ gesture: true }); break;
       case 'set-gender': {
         var g = el.getAttribute('data-v') === 'male' ? 'male' : 'female';
@@ -9773,6 +10015,17 @@
     },
     setLectureExplain: function (on) { lectureSetExplain(on); return lectureExplainOn(); },
     setLectureSilenceMs: function (ms) { LECTURE_SILENCE_MS = Math.max(0, Number(ms) || 0); return LECTURE_SILENCE_MS; },
+    studyLecture: function () {
+      return { on: !!SLEC.on, phase: SLEC.phase, explain: studyLectureEffectiveExplain(), silenceMs: LECTURE_SILENCE_MS, answerHoldMs: LECTURE_ANSWER_HOLD_MS,
+        say: SLEC.say || '', sayVia: SLEC.sayVia || '', blocked: !!SLEC.blocked, timerDueAt: SLEC.timerDueAt || 0,
+        prev: SLEC.prev ? { studyMode: SLEC.prev.studyMode, essenceMode: SLEC.prev.essenceMode, masterMode: SLEC.prev.masterMode } : null,
+        masterMode: masterOn(), studyMode: studyMode(), queueLeft: (S.session && S.session.queue) ? S.session.queue.length : 0,
+        answered: !!(S.session && S.session.answered), ok: S.session ? S.session.ok : null };
+    },
+    studyLectureOn: function () { studyLectureSet(true); return !!SLEC.on; },
+    studyLectureOff: function () { studyLectureSet(false); return !!SLEC.on; },
+    studyLectureToggle: function () { studyLectureToggle(); return !!SLEC.on; },
+    setStudyLectureSilenceMs: function (ms) { LECTURE_SILENCE_MS = Math.max(0, Number(ms) || 0); return LECTURE_SILENCE_MS; },
     stack: function () { return S.nav.stack.slice(); },
     audioInfo: function (it) { return audioInfo(it); },
     parseVoice: function (s) { return parseVoice(s); },
