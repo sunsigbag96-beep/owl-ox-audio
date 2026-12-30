@@ -1,8 +1,8 @@
 /* 주택관리사보 2차 주관식 기출카드 — service worker (cache-first, 오프라인 지원)
-   v4: 🎧 대용량 음성 오디오(audio 아래 female·male 폴더의 m4a 640개 · 90 MiB · 제20~29회 320장 수록 · 제17~19회 88장은 미녹음)는 절대 precache하지 않는다.
+   v5: 🎧 대용량 음성 오디오(audio 아래 female·male 폴더의 m4a 816개 · 139.4 MiB · 제17~29회 408장 전량)는 절대 precache하지 않는다.
        .m4a 요청은 서비스 워커가 가로채지 않고 브라우저가 Range 요청으로 네트워크 스트리밍한다(온디맨드 캐시 없음).
        — 전체 precache 금지 · 부분(206) 응답을 Cache Storage에 넣는 사고 방지 · SW 캐시 용량 폭주 방지 */
-var VER = 'jutaek_2cha-14c6fc35';
+var VER = 'jutaek_2cha-fb570c4c';
 var CORE = [
   './',
   'index.html',
