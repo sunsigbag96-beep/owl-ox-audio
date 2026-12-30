@@ -1,7 +1,7 @@
 /* 변리사 2차 필수 3과목 핵심 쟁점 기출카드 — service worker (cache-first, 오프라인 지원)
    음성 오디오(audio 아래 female·male 폴더의 m4a)는 절대 precache하지 않는다.
        .m4a 요청은 서비스 워커가 가로채지 않고 브라우저가 Range 요청으로 네트워크 스트리밍한다. */
-var VER = 'byeonri_2cha-b618c4ab';
+var VER = 'byeonri_2cha-c69b7d75';
 var CORE = [
   './',
   'index.html',
