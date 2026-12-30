@@ -711,7 +711,7 @@ body[data-essence="on"] .study-progress > i {
 .qmeta .qtype.qt-ox { background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%); color: #fff; box-shadow: 0 4px 10px rgba(30, 78, 140, .22); }
 .qmeta .qtype.qt-calc { background: linear-gradient(135deg, #F4C95F 0%, #DA9C28 100%); color: #1B2233; border-color: #B67C15; box-shadow: 0 4px 10px rgba(200, 138, 30, .28); }
 .qmeta .qtype.qt-short { background: linear-gradient(135deg, #2FA585 0%, #1F8A70 100%); color: #fff; border-color: #17735D; box-shadow: 0 4px 10px rgba(31, 138, 112, .28); }
-.qtext { font-size: 21px; line-height: 1.58; font-weight: 700; letter-spacing: -.015em; color: var(--ink); word-break: keep-all; }
+.qtext { font-size: 21px; line-height: 1.58; font-weight: 700; letter-spacing: -.015em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .qtext .qmark { color: var(--gold); font-weight: 800; }
 .given-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .given-chip { font-size: 12px; font-weight: 700; color: var(--navy); background: #F1F5FA; border: 1px solid #E3EAF3; border-radius: 10px; padding: 5px 9px; font-variant-numeric: tabular-nums; }
@@ -1972,6 +1972,22 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 }
 .ess-btn:active { transform: translateY(1px); }
 .ess-btn .ess-num { font-variant-numeric: tabular-nums; }
+/* 🎯 3단 학습 모드 토글 (전체 · 🔥 엑기스 · 🎓 마스터) — 390px 폰 3열에서도 글자 잘림 0 */
+.essence-toggle.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.essence-toggle.three .ess-btn { font-size: 11.5px; padding: 11px 2px; letter-spacing: -.035em; }
+.ess-btn.master.on {
+  background: linear-gradient(180deg, #1F9D7A 0%, #17836A 46%, #0F6651 100%);
+  border-color: rgba(255, 255, 255, .22); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 6px 14px rgba(15, 102, 81, .28), 0 2px 4px rgba(15, 102, 81, .16);
+}
+.ess-btn.master.on:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(15, 102, 81, .24), 0 1px 2px rgba(15, 102, 81, .14); }
+.essence-box.master.on {
+  border-color: rgba(23, 131, 106, .40);
+  background: linear-gradient(180deg, #F0FBF7 0%, #FFFFFF 72%);
+  box-shadow: 0 8px 22px rgba(23, 131, 106, .10), inset 0 1px 0 #FFFFFF, inset 0 -2px 4px rgba(15, 80, 64, .04);
+}
+.essence-box.master.on .essence-note { color: #0F6651; }
+.essence-box.master .ess-meta { color: #0F6651; }
 .ess-btn.all.on {
   background: linear-gradient(180deg, #2F6CC6 0%, #2458A3 52%, #163A6B 100%);
   border-color: rgba(255, 255, 255, .20); color: #fff;
@@ -2010,6 +2026,7 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 .essence-strip b { font-size: 14px; font-weight: 900; }
 @media (max-width: 370px) {
   .ess-btn { font-size: 12px; padding: 10px 4px; }
+  .essence-toggle.three .ess-btn { font-size: 10.5px; padding: 10px 2px; }
   .essence-note { font-size: 10px; }
 }
 /* ─────────────────────────────── 🎛️ 문제 유형 선택 칩 (O/X · 계산 · 단답) — 과목 상세(과목 범위) */
@@ -2342,7 +2359,7 @@ body[data-screen="study"][data-study-theme="shorts"] { background-color: #0a1424
 .study-screen.theme-dark .qmeta .askbtn { font-size: 10.5px; padding: 4px 8px; }
 .study-screen.theme-dark .qmeta .meta-plain { color: var(--sk-muted); }
 .study-screen.theme-dark .qmeta .askbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #e2e8f0; }
-.study-screen.theme-dark .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 14px 4px 10px; font-size: 29px; font-weight: 900; line-height: 1.44; letter-spacing: -.025em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); word-break: keep-all; }
+.study-screen.theme-dark .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 14px 4px 10px; font-size: 29px; font-weight: 900; line-height: 1.44; letter-spacing: -.025em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
 .study-screen.theme-dark .qtext.q-lg { font-size: 24px; }
 .study-screen.theme-dark .qtext.q-xl { font-size: 20px; line-height: 1.5; }
 .study-screen.theme-dark .given-chips { justify-content: center; margin-bottom: 8px; }
