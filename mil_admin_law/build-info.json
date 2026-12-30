@@ -2,16 +2,16 @@
  "examId": "mil_admin_law",
  "order": 33,
  "name": "군무원 행정법",
- "builtAt": "2026-12-30T09:23:20+09:00",
- "buildHash": "4d638a6b",
- "cacheName": "owl-frame-mil_admin_law-4d638a6b",
+ "builtAt": "2026-12-30T17:21:00+09:00",
+ "buildHash": "81a57921",
+ "cacheName": "owl-frame-mil_admin_law-81a57921",
  "total": 468,
  "counts": {
   "ox": 468,
   "calc": 0,
   "short": 0
  },
- "withAudio": 320,
+ "withAudio": 468,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "행정법",
    "round": "필기",
    "total": 468,
-   "withAudio": 320,
+   "withAudio": 468,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 9
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/mil_admin_law/main/s0.json": "3bb9e3039ff11b14565363a105dd2b464522a2ef1971c59ddfc4b39849e3d305",
-  "audio_index": "c216718bb84a64b4c2c1221c38fd57ed3675de54dff58548b207a3f682c01ae9",
+  "exams/mil_admin_law/main/s0.json": "7a37cf0492cbf4f818bf622ca79b4902da4ba2b7c2e36fbb8376b6b4afd03586",
+  "audio_index": "bcc7047c288f3ba494372bd8275ffdf0949cf6660ba9f7b624f6bb64086f260b",
   "catalog": "c21d78fe13c1a54f0775b31dba6fc50638c28477d52c3d6fdbb0d3a4b155a94b"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 3221363,
- "distMB": 3.07
+ "distBytes": 3291991,
+ "distMB": 3.14
 }

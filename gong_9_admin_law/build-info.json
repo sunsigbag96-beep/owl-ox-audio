@@ -2,16 +2,16 @@
  "examId": "gong_9_admin_law",
  "order": 29,
  "name": "9급 행정법총론",
- "builtAt": "2026-12-30T16:00:42+09:00",
- "buildHash": "60bf2fb5",
- "cacheName": "owl-frame-gong_9_admin_law-60bf2fb5",
+ "builtAt": "2026-12-30T17:20:51+09:00",
+ "buildHash": "9a40044b",
+ "cacheName": "owl-frame-gong_9_admin_law-9a40044b",
  "total": 2594,
  "counts": {
   "ox": 2594,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2120,
+ "withAudio": 2592,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "행정법 통칙·일반원칙",
    "round": "필기",
    "total": 476,
-   "withAudio": 392,
+   "withAudio": 476,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -29,7 +29,7 @@
    "name": "행정입법·행정계획",
    "round": "필기",
    "total": 163,
-   "withAudio": 129,
+   "withAudio": 163,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -39,7 +39,7 @@
    "name": "행정행위",
    "round": "필기",
    "total": 559,
-   "withAudio": 463,
+   "withAudio": 559,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -49,7 +49,7 @@
    "name": "행정절차·정보공개",
    "round": "필기",
    "total": 332,
-   "withAudio": 280,
+   "withAudio": 332,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -59,7 +59,7 @@
    "name": "행정의 실효성 확보수단",
    "round": "필기",
    "total": 316,
-   "withAudio": 239,
+   "withAudio": 316,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -69,7 +69,7 @@
    "name": "행정구제법",
    "round": "필기",
    "total": 748,
-   "withAudio": 617,
+   "withAudio": 746,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_admin_law/main/s0.json": "743f42d69ea2bbceabe8e8d7758e900783c6543b814dace613d32fc015bfe41c",
-  "exams/gong_9_admin_law/main/s1.json": "8d5df4b063e7bc3e2339d315d443d62e29e62677a0082f396ad14d3bcfa863fe",
-  "exams/gong_9_admin_law/main/s2.json": "911d6d4f0ebb89168512e0d70af42089b9847430215d6839d22d5f697abd26ea",
-  "exams/gong_9_admin_law/main/s3.json": "b1cf7da2576e42c55052186e6a19f90ea061b8c8b6a165321c7c20dd102a1153",
-  "exams/gong_9_admin_law/main/s4.json": "573bd76d88783f5358f17416ffb860682837e2a4e6e816981155ee620748fb57",
-  "exams/gong_9_admin_law/main/s5.json": "3fdb1c48e2e266191d0e9b73c059dd90aae0dce26ef4756b0331da2e51b86226",
-  "audio_index": "33cc7cd842394a48d65ccf4e76f4e56f7f2107455f87e6896509b06bb8bda192",
+  "exams/gong_9_admin_law/main/s0.json": "6dcf5e6ea5dcee1bb3217daea3ff0e32e60da3f4df68811f753d4024be390b66",
+  "exams/gong_9_admin_law/main/s1.json": "9d67dba916a7ba70cbe931525763f80888e122787df0e7fb5a7025c808942159",
+  "exams/gong_9_admin_law/main/s2.json": "a024110451895ba3f476126b37fa057e8931255e55d8a93710093c5d787387d4",
+  "exams/gong_9_admin_law/main/s3.json": "ef464815a43a7963a5baa72c864554fa2594d0d3f77378047c325ac59d95ea88",
+  "exams/gong_9_admin_law/main/s4.json": "e5c33cd19511dca4525064cfd212b313e46c7e0527b1324aea258b322fd77f59",
+  "exams/gong_9_admin_law/main/s5.json": "dd6f50c410c023f420349150b56a05b769ccd99fccf62020b5fb4f51e5f10f5b",
+  "audio_index": "857b61b72c3ebe5efe27192412c468afde1a2c1fda6e61f0b00156085c4c01f1",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 12496567,
- "distMB": 11.92
+ "distBytes": 12745146,
+ "distMB": 12.15
 }

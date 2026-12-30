@@ -2,16 +2,16 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2026-12-30T16:00:41+09:00",
- "buildHash": "0cbcc89e",
- "cacheName": "owl-frame-admin_scrivener-0cbcc89e",
+ "builtAt": "2026-12-30T17:20:50+09:00",
+ "buildHash": "d50a9ae1",
+ "cacheName": "owl-frame-admin_scrivener-d50a9ae1",
  "total": 2957,
  "counts": {
   "ox": 2957,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2445,
+ "withAudio": 2953,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "민법(총칙)",
    "round": "1차",
    "total": 986,
-   "withAudio": 814,
+   "withAudio": 986,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -29,7 +29,7 @@
    "name": "행정법",
    "round": "1차",
    "total": 1046,
-   "withAudio": 852,
+   "withAudio": 1045,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -39,7 +39,7 @@
    "name": "행정학개론",
    "round": "1차",
    "total": 925,
-   "withAudio": 779,
+   "withAudio": 922,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -63,14 +63,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/admin_scrivener/main/s0.json": "5d205025e8c2bad3b856029fe9c8dd250369b03b06560d7324c1a58cf5edcc9e",
-  "exams/admin_scrivener/main/s1.json": "c5981ab1e56d837a51e66987942a299497ba4d318005f4c6e11eca1e0d84493a",
-  "exams/admin_scrivener/main/s2.json": "c1fa578572f196245f981f2898589d40e1a994a796146bd3110830a1760ad1c2",
-  "audio_index": "ab7f8483ac26c900d5dad58e030eceeeae782ce0e8edeac7f833c99fcd44699d",
+  "exams/admin_scrivener/main/s0.json": "8c181e83f772da387651ea3014462084241c0b101dfc4594089e5be866653f93",
+  "exams/admin_scrivener/main/s1.json": "43dcef1ad0421d076f8da831c821a24b9d3663117d5b453c9fcc514c7625b3dd",
+  "exams/admin_scrivener/main/s2.json": "3be407b0cbd9b24cc2ad1cd9872c1764c3cc394e7c7237aca14e9c21c75b270d",
+  "audio_index": "1b2b0bbe06e4eb26b2df0c8729f158b12e32440f7a9f98ff5f66326fad291f70",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 11842036,
- "distMB": 11.29
+ "distBytes": 12110632,
+ "distMB": 11.55
 }

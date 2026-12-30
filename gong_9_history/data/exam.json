@@ -99,7 +99,8 @@
   "codes": [
    "gong_9_history_v7",
    "master_gong9_history_20261230",
-   "master_gong9_history_20261230_w2"
+   "master_gong9_history_20261230_w2",
+   "qonly_gong9hist_20261230_w6"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -199,7 +200,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 320,
+ "withAudio": 657,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -212,13 +213,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 72,
+   "withAudio": 162,
    "audioCounts": {
-    "ox": 72,
+    "ox": 162,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 72,
+   "oxWithAudio": 162,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -232,14 +233,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 28,
+     "withAudio": 56,
      "audioCounts": {
-      "ox": 28,
+      "ox": 56,
       "calc": 0,
       "short": 0
      },
      "ox": 81,
-     "oxWithAudio": 28,
+     "oxWithAudio": 56,
      "hiddenShort": 0
     },
     {
@@ -251,14 +252,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 11,
+     "withAudio": 26,
      "audioCounts": {
-      "ox": 11,
+      "ox": 26,
       "calc": 0,
       "short": 0
      },
      "ox": 31,
-     "oxWithAudio": 11,
+     "oxWithAudio": 26,
      "hiddenShort": 0
     },
     {
@@ -270,14 +271,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 46,
      "audioCounts": {
-      "ox": 20,
+      "ox": 46,
       "calc": 0,
       "short": 0
      },
      "ox": 56,
-     "oxWithAudio": 20,
+     "oxWithAudio": 46,
      "hiddenShort": 0
     },
     {
@@ -289,14 +290,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 13,
+     "withAudio": 34,
      "audioCounts": {
-      "ox": 13,
+      "ox": 34,
       "calc": 0,
       "short": 0
      },
      "ox": 47,
-     "oxWithAudio": 13,
+     "oxWithAudio": 34,
      "hiddenShort": 0
     }
    ],
@@ -312,13 +313,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 43,
+   "withAudio": 99,
    "audioCounts": {
-    "ox": 43,
+    "ox": 99,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 43,
+   "oxWithAudio": 99,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -332,14 +333,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 13,
+     "withAudio": 23,
      "audioCounts": {
-      "ox": 13,
+      "ox": 23,
       "calc": 0,
       "short": 0
      },
      "ox": 37,
-     "oxWithAudio": 13,
+     "oxWithAudio": 23,
      "hiddenShort": 0
     },
     {
@@ -351,14 +352,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 76,
      "audioCounts": {
-      "ox": 30,
+      "ox": 76,
       "calc": 0,
       "short": 0
      },
      "ox": 104,
-     "oxWithAudio": 30,
+     "oxWithAudio": 76,
      "hiddenShort": 0
     }
    ],
@@ -374,13 +375,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 93,
+   "withAudio": 201,
    "audioCounts": {
-    "ox": 93,
+    "ox": 201,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 93,
+   "oxWithAudio": 201,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -394,14 +395,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 29,
+     "withAudio": 66,
      "audioCounts": {
-      "ox": 29,
+      "ox": 66,
       "calc": 0,
       "short": 0
      },
      "ox": 99,
-     "oxWithAudio": 29,
+     "oxWithAudio": 66,
      "hiddenShort": 0
     },
     {
@@ -413,14 +414,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 64,
+     "withAudio": 135,
      "audioCounts": {
-      "ox": 64,
+      "ox": 135,
       "calc": 0,
       "short": 0
      },
      "ox": 205,
-     "oxWithAudio": 64,
+     "oxWithAudio": 135,
      "hiddenShort": 0
     }
    ],
@@ -436,13 +437,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 33,
+   "withAudio": 45,
    "audioCounts": {
-    "ox": 33,
+    "ox": 45,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 33,
+   "oxWithAudio": 45,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -456,14 +457,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 25,
+     "withAudio": 37,
      "audioCounts": {
-      "ox": 25,
+      "ox": 37,
       "calc": 0,
       "short": 0
      },
      "ox": 55,
-     "oxWithAudio": 25,
+     "oxWithAudio": 37,
      "hiddenShort": 0
     },
     {
@@ -498,13 +499,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 41,
+   "withAudio": 81,
    "audioCounts": {
-    "ox": 41,
+    "ox": 81,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 41,
+   "oxWithAudio": 81,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -518,14 +519,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 11,
+     "withAudio": 15,
      "audioCounts": {
-      "ox": 11,
+      "ox": 15,
       "calc": 0,
       "short": 0
      },
      "ox": 28,
-     "oxWithAudio": 11,
+     "oxWithAudio": 15,
      "hiddenShort": 0
     },
     {
@@ -537,14 +538,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 30,
+     "withAudio": 66,
      "audioCounts": {
-      "ox": 30,
+      "ox": 66,
       "calc": 0,
       "short": 0
      },
      "ox": 83,
-     "oxWithAudio": 30,
+     "oxWithAudio": 66,
      "hiddenShort": 0
     }
    ],
@@ -557,6 +558,68 @@
    "total": 66,
    "counts": {
     "ox": 66,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 44,
+   "audioCounts": {
+    "ox": 44,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 44,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "광복과 정부 수립",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "전쟁·경제·민주화",
+     "total": 50,
+     "counts": {
+      "ox": 50,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 50,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 6,
+   "name": "역사 유산·지역사",
+   "round": "필기",
+   "total": 28,
+   "counts": {
+    "ox": 28,
     "calc": 0,
     "short": 0
    },
@@ -573,29 +636,10 @@
    "units": [
     {
      "ui": 0,
-     "name": "광복과 정부 수립",
-     "total": 16,
+     "name": "문화유산과 영토",
+     "total": 28,
      "counts": {
-      "ox": 16,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 0,
-     "audioCounts": {
-      "ox": 0,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 16,
-     "oxWithAudio": 0,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "전쟁·경제·민주화",
-     "total": 50,
-     "counts": {
-      "ox": 50,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
@@ -605,51 +649,8 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 50,
-     "oxWithAudio": 25,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 6,
-   "name": "역사 유산·지역사",
-   "round": "필기",
-   "total": 28,
-   "counts": {
-    "ox": 28,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 13,
-   "audioCounts": {
-    "ox": 13,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 13,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "문화유산과 영토",
-     "total": 28,
-     "counts": {
-      "ox": 28,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 13,
-     "audioCounts": {
-      "ox": 13,
-      "calc": 0,
-      "short": 0
-     },
      "ox": 28,
-     "oxWithAudio": 13,
+     "oxWithAudio": 25,
      "hiddenShort": 0
     }
    ],

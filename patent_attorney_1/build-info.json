@@ -2,16 +2,16 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-30T13:58:34+09:00",
- "buildHash": "233afef4",
- "cacheName": "owl-frame-patent_attorney_1-233afef4",
+ "builtAt": "2026-12-30T17:21:02+09:00",
+ "buildHash": "51a3a737",
+ "cacheName": "owl-frame-patent_attorney_1-51a3a737",
  "total": 3789,
  "counts": {
   "ox": 3789,
   "calc": 0,
   "short": 0
  },
- "withAudio": 480,
+ "withAudio": 1908,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "산업재산권법",
    "round": "1차",
    "total": 1768,
-   "withAudio": 204,
+   "withAudio": 971,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -29,7 +29,7 @@
    "name": "민법개론",
    "round": "1차",
    "total": 1553,
-   "withAudio": 138,
+   "withAudio": 653,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -39,7 +39,7 @@
    "name": "자연과학개론",
    "round": "1차",
    "total": 468,
-   "withAudio": 138,
+   "withAudio": 284,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -63,14 +63,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/patent_attorney_1/main/s0.json": "c062cd94445c58a4823de3526c6b05291393a7f6575a7ebcc16a0b901a0d7698",
-  "exams/patent_attorney_1/main/s1.json": "d786dfabb695a2e19be7897ea02d9423f7c60fc2605191c38b3fddcb7292ff66",
-  "exams/patent_attorney_1/main/s2.json": "71cf0d62d97b97b7dd85b282c897929c65eaeb59025cd0503c8f7682c1c7955e",
-  "audio_index": "625d24b8c2afdbd03437048fc24042cc6f41d85d00c5c46c2e422c077f4577aa",
+  "exams/patent_attorney_1/main/s0.json": "7a9254af4a0d0269b5900d6e5f1d62f1ed3bd8edcbea4cc0b998e6e1d5635cb7",
+  "exams/patent_attorney_1/main/s1.json": "02b53cd1cb7ab895df27aa7b0b2fa54c2fd3efa48f2664dcedcf11747583ca8d",
+  "exams/patent_attorney_1/main/s2.json": "4c2036323bdddbeb750d223eb1650d11ce455f18a4015b975a97710b484618cc",
+  "audio_index": "390944e14874a9ae08f31db3bb66feb3b4e9ec59e5652148a19778cc219409bf",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 14801552,
- "distMB": 14.12
+ "distBytes": 15547099,
+ "distMB": 14.83
 }
