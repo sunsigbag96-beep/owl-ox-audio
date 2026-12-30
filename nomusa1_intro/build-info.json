@@ -2,16 +2,16 @@
  "examId": "nomusa1_intro",
  "order": 25,
  "name": "공인노무사 1차 입문",
- "builtAt": "2026-12-30T17:21:01+09:00",
- "buildHash": "a62c5dbb",
- "cacheName": "owl-frame-nomusa1_intro-a62c5dbb",
+ "builtAt": "2026-12-30T20:04:59+09:00",
+ "buildHash": "49c449dc",
+ "cacheName": "owl-frame-nomusa1_intro-49c449dc",
  "total": 6576,
  "counts": {
   "ox": 6576,
   "calc": 0,
   "short": 0
  },
- "withAudio": 4625,
+ "withAudio": 6536,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "노동법(1)",
    "round": "1차",
    "total": 1216,
-   "withAudio": 820,
+   "withAudio": 1216,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -29,7 +29,7 @@
    "name": "노동법(2)",
    "round": "1차",
    "total": 1295,
-   "withAudio": 810,
+   "withAudio": 1295,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -39,7 +39,7 @@
    "name": "민법",
    "round": "1차",
    "total": 1282,
-   "withAudio": 949,
+   "withAudio": 1276,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -49,7 +49,7 @@
    "name": "사회보험법",
    "round": "1차",
    "total": 1036,
-   "withAudio": 696,
+   "withAudio": 1034,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -59,7 +59,7 @@
    "name": "경제학원론",
    "round": "1차",
    "total": 839,
-   "withAudio": 619,
+   "withAudio": 823,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -69,7 +69,7 @@
    "name": "경영학개론",
    "round": "1차",
    "total": 908,
-   "withAudio": 731,
+   "withAudio": 892,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/nomusa1_intro/main/s0.json": "f3ed610522a7833b3e0e084755261d2272f745b95663af1c81348a241dad3c8b",
-  "exams/nomusa1_intro/main/s1.json": "5b1c4d725ed151459e412ef1038224deb5685cf3b42179be79b6740cfefcb2c7",
-  "exams/nomusa1_intro/main/s2.json": "b96ae536422221b53699f43f8aa154fa30b7859f4c203305b08dac2c78926897",
-  "exams/nomusa1_intro/main/s3.json": "d9127a78642100d9fdd96b506de197effa2eb29fdcc554b61b67ac07072ebd49",
-  "exams/nomusa1_intro/main/s4.json": "5be30dc1b53396bcb37586f7e90a6d4555217c0e3044279a886a336471e759ca",
-  "exams/nomusa1_intro/main/s5.json": "498527b4fc808892119103a37924f6bed3997317267a64ea9390874adb6e2bed",
-  "audio_index": "e376cc5a0957c1c364462249dd556a46cbe03a0c3108352082f026f642b31be9",
+  "exams/nomusa1_intro/main/s0.json": "2d02488ad4d7d0f1ad28ca5c7813d2625e62297d31252ba8533940488d365f9f",
+  "exams/nomusa1_intro/main/s1.json": "68f11cf4e1a8876f01e02ed8c315dd24273dddcac25f73e8325d1f1ef62f12c0",
+  "exams/nomusa1_intro/main/s2.json": "9fbbdde22f89d97da2bb26518efa79f998bea88a99320ac178c051eeb3f6b83a",
+  "exams/nomusa1_intro/main/s3.json": "16b29779cbbf6090c2b66f4b011f6e805ba8dbd2ac49ff253bdd901f87147725",
+  "exams/nomusa1_intro/main/s4.json": "508aebe1c7fa38096d0462e6342fa879bc0c11cf00f521b99e42fb13a50e6aae",
+  "exams/nomusa1_intro/main/s5.json": "7a2bb337614ef273d58f108bff8f2ceee0d619cdef6f59a9fe3865e340bcaec7",
+  "audio_index": "4bd2ad31388e69f800c6304eea6fcb61066ec8c920c4b34949f8656463289748",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 22783577,
- "distMB": 21.73
+ "distBytes": 23757303,
+ "distMB": 22.66
 }

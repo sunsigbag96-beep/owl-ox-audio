@@ -2,16 +2,16 @@
  "examId": "judicial_scrivener",
  "order": 26,
  "name": "법무사 1차 핵심",
- "builtAt": "2026-12-30T17:20:54+09:00",
- "buildHash": "490cc853",
- "cacheName": "owl-frame-judicial_scrivener-490cc853",
+ "builtAt": "2026-12-30T20:04:54+09:00",
+ "buildHash": "4918876b",
+ "cacheName": "owl-frame-judicial_scrivener-4918876b",
  "total": 15327,
  "counts": {
   "ox": 15327,
   "calc": 0,
   "short": 0
  },
- "withAudio": 6320,
+ "withAudio": 12168,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "헌법",
    "round": "1차",
    "total": 1582,
-   "withAudio": 624,
+   "withAudio": 1327,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -29,7 +29,7 @@
    "name": "상법",
    "round": "1차",
    "total": 2351,
-   "withAudio": 1055,
+   "withAudio": 1825,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -39,7 +39,7 @@
    "name": "민법",
    "round": "1차",
    "total": 3191,
-   "withAudio": 1341,
+   "withAudio": 2535,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -49,7 +49,7 @@
    "name": "가족관계의 등록 등에 관한 법률",
    "round": "1차",
    "total": 689,
-   "withAudio": 356,
+   "withAudio": 558,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -59,7 +59,7 @@
    "name": "민사집행법",
    "round": "1차",
    "total": 2784,
-   "withAudio": 1037,
+   "withAudio": 2146,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -69,7 +69,7 @@
    "name": "상업등기법 및 비송사건절차법",
    "round": "1차",
    "total": 1246,
-   "withAudio": 573,
+   "withAudio": 950,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -79,7 +79,7 @@
    "name": "부동산등기법",
    "round": "1차",
    "total": 2105,
-   "withAudio": 848,
+   "withAudio": 1725,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -89,7 +89,7 @@
    "name": "공탁법",
    "round": "1차",
    "total": 1379,
-   "withAudio": 486,
+   "withAudio": 1102,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -113,19 +113,19 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/judicial_scrivener/main/s0.json": "9fa11ab3898668f6fb70508040b7988613aa4162c9958585dfd1cc79f363fbf8",
-  "exams/judicial_scrivener/main/s1.json": "0fe188a8a3599c60c40c474cce2de4bb1ba29ee40fb2e2ec459521ec888c8c45",
-  "exams/judicial_scrivener/main/s2.json": "13ac87255062e8cfe795b1153647b48789abb3de7c7eeb0b1d837fc9fddceaaf",
-  "exams/judicial_scrivener/main/s3.json": "f8124f4e1732ee2ac6a0aa727d35687d54edf222a7e1f0e914a90fa75064a99d",
-  "exams/judicial_scrivener/main/s4.json": "9013e626eb58a4a472eacbd1fc1cf5b6c3a477f3c18076bb60c136af75e742c9",
-  "exams/judicial_scrivener/main/s5.json": "e3ab3a73e85e6cc70e6b35b553feca2d27a631b5006a329520a37ffc02f5a96d",
-  "exams/judicial_scrivener/main/s6.json": "5efa362e801a139d5e3b55e4af6e618adf6e5ed64cca58a7237c536ac41f700a",
-  "exams/judicial_scrivener/main/s7.json": "8cc16f710145c8f673aea8813b5d95f81e01bb263d135efe0764f886e167d020",
-  "audio_index": "985356d361b8dd8912cee26dfdf4bf53e2681135058550f97b6d6657db73401e",
+  "exams/judicial_scrivener/main/s0.json": "bc05dbbed36a1ce6e311b4b816ceb147c9f6af3a0ef56087139cd55bfeceec69",
+  "exams/judicial_scrivener/main/s1.json": "0658eed35bd25c5d8bd111e274e8674bcd2a9eda660950a65bbb1a730cd946a3",
+  "exams/judicial_scrivener/main/s2.json": "7647c978e6818f146fa98ee00b369f10dd2d26b66859c5d300153febabac19fd",
+  "exams/judicial_scrivener/main/s3.json": "f03cf005d012a9d1d1904643c0d620c1f29af5377675319420e7354f8675fec2",
+  "exams/judicial_scrivener/main/s4.json": "c6dcff0562ef6af9572150151b40a492ee38f062b0c1213914359b3714818944",
+  "exams/judicial_scrivener/main/s5.json": "b5e7898c1b636ddb447aeb93c06dcb1c8db350514455a04f2f82ac9cf7b9d357",
+  "exams/judicial_scrivener/main/s6.json": "036855c5552a61fcaa543755f3060b3544138852cacbb1ee9b2b2fb0ba1d699f",
+  "exams/judicial_scrivener/main/s7.json": "6b18f61a6f01b3452112e54ddaadab3867cf21ed5d9db95c174430a0a8f64678",
+  "audio_index": "e0eed6ab7724cf38a7273c72e5b4346d78da0f06809e2bc54a974d0a42be6bfa",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 23,
- "distBytes": 49469246,
- "distMB": 47.18
+ "distBytes": 52640270,
+ "distMB": 50.2
 }

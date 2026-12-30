@@ -2,16 +2,16 @@
  "examId": "gong_9_history",
  "order": 37,
  "name": "9급 한국사",
- "builtAt": "2026-12-30T17:20:51+09:00",
- "buildHash": "3389fafb",
- "cacheName": "owl-frame-gong_9_history-3389fafb",
+ "builtAt": "2026-12-30T20:04:53+09:00",
+ "buildHash": "eb85020d",
+ "cacheName": "owl-frame-gong_9_history-eb85020d",
  "total": 928,
  "counts": {
   "ox": 928,
   "calc": 0,
   "short": 0
  },
- "withAudio": 657,
+ "withAudio": 921,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "선사·고대",
    "round": "필기",
    "total": 215,
-   "withAudio": 162,
+   "withAudio": 211,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -29,7 +29,7 @@
    "name": "고려",
    "round": "필기",
    "total": 141,
-   "withAudio": 99,
+   "withAudio": 141,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -39,7 +39,7 @@
    "name": "조선",
    "round": "필기",
    "total": 304,
-   "withAudio": 201,
+   "withAudio": 301,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -49,7 +49,7 @@
    "name": "근대(개항기)",
    "round": "필기",
    "total": 63,
-   "withAudio": 45,
+   "withAudio": 63,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -59,7 +59,7 @@
    "name": "일제강점기",
    "round": "필기",
    "total": 111,
-   "withAudio": 81,
+   "withAudio": 111,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -69,7 +69,7 @@
    "name": "현대",
    "round": "필기",
    "total": 66,
-   "withAudio": 44,
+   "withAudio": 66,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -79,7 +79,7 @@
    "name": "역사 유산·지역사",
    "round": "필기",
    "total": 28,
-   "withAudio": 25,
+   "withAudio": 28,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -103,18 +103,18 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_history/main/s0.json": "b5c2554b71a1e620f1fe13e1fa4eaee106918ee4b1520c5efa9f94af07bf577e",
-  "exams/gong_9_history/main/s1.json": "a7aae0394fde06f9c2f0a62d73c0a0b72ebd3f86cf52f1f9a8dce7551864b14b",
-  "exams/gong_9_history/main/s2.json": "11adc73e3840a3ee92c21d50dcd7e1708488641c9a21cadecd10e2d925af7398",
-  "exams/gong_9_history/main/s3.json": "cd58ce73a6bd2284c782680ab2325391d618f2617674347cca8c73cef043ec7f",
-  "exams/gong_9_history/main/s4.json": "b35e47249d3f96d04b40fa5c8210d5475ad87bbdeae9b9ccca3db4b48f8cf2d7",
-  "exams/gong_9_history/main/s5.json": "c7ed06840d810dc7b7df32bce0aa24f0d2ae60b40bfd645460187dbb24446796",
-  "exams/gong_9_history/main/s6.json": "249cf8838e01e06310d28b626713cea50af2aeaadc71bd5c13d7ecfbc6799370",
-  "audio_index": "6f426ebd738f18a2c88ce0f8584c261025338bcb2073f1cb5252bc16928c0da1",
+  "exams/gong_9_history/main/s0.json": "8dd1c62dc61cd6ac3a54b609cb91fc531849aa1ba7fc73d27e9a87ae1159481a",
+  "exams/gong_9_history/main/s1.json": "108a49be95950f0be9210d31d1081351423225c107c6491bed7d5daad47376a7",
+  "exams/gong_9_history/main/s2.json": "136ea011a11ee0ee7ddde2f834a6b454759cca20826b299b39ded591bef0d65b",
+  "exams/gong_9_history/main/s3.json": "30bfa7e6a7c1dfd9f75006d8e760ece727e9c2e910e8b8063f15b882e77662e0",
+  "exams/gong_9_history/main/s4.json": "a6eceea5be3ac4cc6e96286e08eafb6683671f1736f81dd09ea67454aafd5e45",
+  "exams/gong_9_history/main/s5.json": "c52de4ff57e5bc19d2e1741a382cb78473d7d19bbe9ff36e17d35375c6f322ba",
+  "exams/gong_9_history/main/s6.json": "8f857762f0e1d5b6aa868fb2c539767b3b08636d67fbd3be5aae7736d5835b63",
+  "audio_index": "3d36e879489adcd53621bf4bf00730f75a504203fb35ae90e5ebf43cb80fb79c",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 22,
- "distBytes": 4818328,
- "distMB": 4.6
+ "distBytes": 4952215,
+ "distMB": 4.72
 }

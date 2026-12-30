@@ -7,7 +7,7 @@
  "shortName": "경찰헌법OX",
  "appTitle": "부엉이 경찰공무원 헌법 기출 OX 문제집",
  "appName": "부엉이 경찰공무원 헌법 기출 OX 문제집",
- "description": "경찰공무원 순경 공개경쟁채용 필기시험 헌법(헌법총론·한국 헌법의 기본질서·기본권 총론·기본권 각론·통치구조 보충)을 경찰청 사이버경찰청 인터넷 원서접수 자료실 공개 기출 2022~2026년 10회차 200문항을 선지별 1:1 OX 771문항(기출 691 + 기존 자체 창작 80문항)으로 재구성해 세부 개념방 49개(기출 48 + 보충 1)로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 500문항.",
+ "description": "경찰공무원 순경 공개경쟁채용 필기시험 헌법(헌법총론·한국 헌법의 기본질서·기본권 총론·기본권 각론·통치구조 보충)을 경찰청 사이버경찰청 인터넷 원서접수 자료실 공개 기출 2022~2026년 10회차 200문항을 선지별 1:1 OX 771문항(기출 691 + 기존 자체 창작 80문항)으로 재구성해 세부 개념방 49개(기출 48 + 보충 1)로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 769문항.",
  "brand": {
   "sub": "경찰 헌법 · 1:1 OX 771 · 49개념방",
   "mascotVariant": {
@@ -93,7 +93,8 @@
   "codes": [
    "police_const_law_v7",
    "master_policeconst_20261230_w2",
-   "qonly_polconst_20261230_w6"
+   "qonly_polconst_20261230_w6",
+   "qonly_polconst_20261230_w7"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -193,7 +194,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 769,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -206,13 +207,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 500,
+   "withAudio": 769,
    "audioCounts": {
-    "ox": 500,
+    "ox": 769,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 500,
+   "oxWithAudio": 769,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -226,14 +227,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 121,
+     "withAudio": 177,
      "audioCounts": {
-      "ox": 121,
+      "ox": 177,
       "calc": 0,
       "short": 0
      },
      "ox": 177,
-     "oxWithAudio": 121,
+     "oxWithAudio": 177,
      "hiddenShort": 0
     },
     {
@@ -245,14 +246,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 73,
+     "withAudio": 112,
      "audioCounts": {
-      "ox": 73,
+      "ox": 112,
       "calc": 0,
       "short": 0
      },
      "ox": 113,
-     "oxWithAudio": 73,
+     "oxWithAudio": 112,
      "hiddenShort": 0
     },
     {
@@ -264,14 +265,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 100,
+     "withAudio": 162,
      "audioCounts": {
-      "ox": 100,
+      "ox": 162,
       "calc": 0,
       "short": 0
      },
      "ox": 163,
-     "oxWithAudio": 100,
+     "oxWithAudio": 162,
      "hiddenShort": 0
     },
     {
@@ -283,14 +284,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 83,
+     "withAudio": 132,
      "audioCounts": {
-      "ox": 83,
+      "ox": 132,
       "calc": 0,
       "short": 0
      },
      "ox": 132,
-     "oxWithAudio": 83,
+     "oxWithAudio": 132,
      "hiddenShort": 0
     },
     {
@@ -302,14 +303,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 115,
+     "withAudio": 178,
      "audioCounts": {
-      "ox": 115,
+      "ox": 178,
       "calc": 0,
       "short": 0
      },
      "ox": 178,
-     "oxWithAudio": 115,
+     "oxWithAudio": 178,
      "hiddenShort": 0
     },
     {
