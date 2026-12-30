@@ -2,9 +2,9 @@
  "examId": "gong_9_admin_sci",
  "order": 30,
  "name": "9급 행정학개론",
- "builtAt": "2026-12-30T09:23:17+09:00",
- "buildHash": "d8b5bc23",
- "cacheName": "owl-frame-gong_9_admin_sci-d8b5bc23",
+ "builtAt": "2026-12-30T12:49:05+09:00",
+ "buildHash": "b2a37598",
+ "cacheName": "owl-frame-gong_9_admin_sci-b2a37598",
  "total": 2060,
  "counts": {
   "ox": 2060,
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_admin_sci/main/s0.json": "97c506d067766aecb3292b5a5ac4c7669160f1227bdf1998094fb1292790379f",
-  "exams/gong_9_admin_sci/main/s1.json": "2df647c752a2ffa25c0e851a724a01a568cf42a964b40f5bf0b2d96afba9987c",
-  "exams/gong_9_admin_sci/main/s2.json": "283ab3e9f59fd679fbc044140ddfc083ef90f843cd1fd94ace536169b5b325a6",
-  "exams/gong_9_admin_sci/main/s3.json": "035277f7994436cc5dcd096f4d84da785d3e81f0b6f6b156fe6e5e7280f4763d",
-  "exams/gong_9_admin_sci/main/s4.json": "82430cfd31f7b4fa3d3ccc2f42c8657466a76dc1c23caae7ba86a80880bca40a",
-  "exams/gong_9_admin_sci/main/s5.json": "d124b4af78c1a6264ee74ea21e29c453c070a95df2ee7868e7f9fcb85f957727",
+  "exams/gong_9_admin_sci/main/s0.json": "84ad7c763c93f5b990c0951cff8f859933cf760d676603293c302557357fa17c",
+  "exams/gong_9_admin_sci/main/s1.json": "1d58151e905c946569ba25e79eaa6c7926b4283536142e552fe4a796cc8fb81d",
+  "exams/gong_9_admin_sci/main/s2.json": "3ef52b7ed7aefaaaf080630c655767bb059245ea453f0f9d6c08b431d7e59289",
+  "exams/gong_9_admin_sci/main/s3.json": "bbc411370a0182e11c641f39bdfdfa1fd92427c8569bc8366263bd987277fc99",
+  "exams/gong_9_admin_sci/main/s4.json": "24ca604a5e24f9e7c42b2772f434db42ae059a4d764a93edb349bd7db06af5e6",
+  "exams/gong_9_admin_sci/main/s5.json": "be99aeb7e7eefe2c2272062bcb9358ba6c1bccd68ead1ca3e0047a01c06a3117",
   "audio_index": "8e8c96433e1390f37743c89fbd8bb0e180c40569b8f69b0cda278ce984d0ca35",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 9093299,
- "distMB": 8.67
+ "distBytes": 8458854,
+ "distMB": 8.07
 }
