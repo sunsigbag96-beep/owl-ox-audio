@@ -217,7 +217,7 @@
     var ts = (AUDIO && AUDIO.totalSec) || {};
     var tot = (Number(ts.female) || 0) + (Number(ts.male) || 0);
     var hh = Math.floor(tot / 3600), mm = Math.floor((tot % 3600) / 60);
-    return '카드 ' + n + '장 · 여/남 ' + f + '개 음성' + (tot ? ' (' + hh + '시간 ' + mm + '분)' : '') + ' · 제20~29회';
+    return '카드 ' + n + '장 · 여/남 ' + f + '개 음성' + (tot ? ' (' + hh + '시간 ' + mm + '분)' : '') + (AUDIO && AUDIO.rounds ? ' · ' + AUDIO.rounds : '');
   }
   function audioDur(id, gender) {
     var it = audioInfo(id);
@@ -940,7 +940,7 @@
       if (AUDIO && AUDIO.items) {
         return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
           '<span class="ab-na-ico">🎧</span>' +
-          '<span class="ab-na"><b>아직 음성이 없습니다</b><small>제17~19회 88문항은 녹음 전입니다 — 카드 3종으로 학습해 주세요</small></span>' +
+          '<span class="ab-na"><b>아직 음성이 없습니다</b><small>이 카드는 아직 녹음 전입니다 — 카드 3종으로 학습해 주세요</small></span>' +
           '</div>';
       }
       return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
