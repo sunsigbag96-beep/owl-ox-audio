@@ -4853,11 +4853,11 @@
   //   · 추가 녹음 0번 — 기존 _q / _a(앱에서는 audioInfo(it).q / .e) 슬롯만 그대로 재생한다.
   //   · 정답 안내 소리:
   //       ① 해설 e 를 재생할 때는 e 앞머리("정답은 O입니다…" — 12-30 MASTER 음성)가 정답 안내를 겸한다 → 따로 읽지 않음(중복 0)
-  //       ② e 를 재생하지 않을 때(해설 OFF · e 가 없는 Q_ONLY 문항) → 공통 "정답은 O/X입니다" 음원 자리(S.audioAnswer, 아직 미탑재)
-  //          → 없으면 Web Speech(speechSynthesis, ko-KR) → 그것도 없으면 무음 + 정답 배지 유지
+  //       ② e 를 재생하지 않을 때(해설 OFF · e 가 없는 Q_ONLY 문항) → 공통 정답 아나운서 음원 common/common_answer_{o|x}_{f|m}.m4a 실재생
+  //          (2026-12-30 업로드 · 여 선희 −5Hz _f · 남 현수 −2Hz _m · Web Speech 기계음 0% — 음원을 못 읽을 때만 정답 배지만 유지하고 다음)
   //   · 문제 풀 = 현재 3단 학습모드(전체 / 🔥 엑기스 / 🎓 마스터) 기준 · 전 과목 O/X · 문제 낭독 음성이 있는 문항 · 랜덤 순서
   var LECTURE_SILENCE_MS = 2000;        // 문제를 읽은 뒤 생각할 시간 (사장님 확정 2초)
-  var LECTURE_ANSWER_HOLD_MS = 1400;    // 정답 안내 비트 (공통 음원·TTS·무음 공통 유지 시간)
+  var LECTURE_ANSWER_HOLD_MS = 1400;    // 정답 안내 비트 (공통 정답 음원을 못 읽었을 때만 쓰는 정답 배지 유지 시간)
   var LECTURE_ANSWER_PRE_E_MS = 800;    // 해설 e 재생 직전 정답 배지 보여 주는 시간 (e 앞머리가 정답을 말하므로 중복 낭독 없음)
 
   function lectureBlank() {
@@ -4965,21 +4965,64 @@
     });
   }
 
-  // 공통 정답 음원 자리 — 지금은 Web Speech(한국어 음성이 있을 때만)로 "정답은 오/엑스입니다"를 읽는다.
-  //   공통 "정답은 O/X입니다" mp3 2종이 생기면 이 자리가 그 음원 재생(playSegment 와 같은 Audio)으로 바뀐다.
-  function lectureSpeakAnswer(it) {
-    try {
-      if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return false;
-      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      var ko = null;
-      for (var i = 0; i < voices.length; i++) { if (/^ko/i.test(voices[i].lang || '')) { ko = voices[i]; break; } }
-      if (!ko) return false;
-      var u = new window.SpeechSynthesisUtterance(it.a === 'O' ? '정답은 오입니다' : '정답은 엑스입니다');
-      u.lang = 'ko-KR'; u.voice = ko; u.rate = 1.0; u.volume = 1;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-      return true;
-    } catch (e) { return false; }
+  // 🎧 공통 정답 안내 아나운서 음원 (2026-12-30 · 전 앱 공용 · Web Speech 기계음 0%)
+  //   · owl-ox-audio main `common/common_answer_{o|x}_{f|m}.m4a` — "정답은 오입니다." / "정답은 엑스입니다."
+  //   · 지금 설정된 성우(gender) 그대로 — 여성 선희 −5Hz = _f · 남성 현수 −2Hz = _m
+  function lectureCommonAnswerUrl(it) {
+    var g = S.settings.gender === 'male' ? 'm' : 'f';
+    var v = (it && it.a === 'X') ? 'x' : 'o';
+    return S.audioBase + 'common/common_answer_' + v + '_' + g + '.m4a';
+  }
+  // 공통 정답 음원 1개를 끝까지 재생 — Promise<'done'|'blocked'|'error'|'stopped'> (playSegment 와 같은 Audio 엘리먼트 A.el)
+  function playCommonAnswer(it) {
+    initAudio();
+    stopVoice();
+    var url = lectureCommonAnswerUrl(it);
+    var myToken = ++A.token;
+    try { A.el.pause(); } catch (e) {}
+    if (A.resolve) { var old = A.resolve; A.cur = null; A.resolve = null; old('stopped'); }
+    return new Promise(function (resolve) {
+      A.cur = { start: 0, end: 3600, kind: 'answer', url: url };
+      A.paused = false;
+      A.resolve = resolve;
+      var ensure = Promise.resolve();
+      if (A.el.dataset.src !== url) {
+        ensure = new Promise(function (res) {
+          var done = false;
+          function fin() { if (done) return; done = true; res(); }
+          function onMeta() {
+            A.el.removeEventListener('loadedmetadata', onMeta);
+            if (A.cur && A.cur.url === url) { var d = Number(A.el.duration); if (isFinite(d) && d > 0.1) A.cur.end = d; }
+            fin();
+          }
+          A.el.addEventListener('loadedmetadata', onMeta);
+          A.el.dataset.src = url;
+          A.el.src = url;
+          try { A.el.load(); } catch (e) {}
+          setTimeout(fin, 8000);
+        });
+      } else {
+        var d0 = Number(A.el.duration);
+        if (isFinite(d0) && d0 > 0.1) A.cur.end = d0;
+      }
+      ensure.then(function () {
+        if (myToken !== A.token) return;
+        try { A.el.currentTime = 0; } catch (e) {}
+        try { A.el.playbackRate = Number(S.settings.rate) || 1; } catch (e) {}
+        syncAudioProgress();
+        var p = null;
+        try { p = A.el.play(); } catch (e) { finishAudio('error'); return; }
+        if (p && p.then) p.then(function () { if (myToken === A.token && A.cur) armEndTimer(); }).catch(function () {});
+        if (p && p.catch) {
+          p.catch(function (err) {
+            if (myToken !== A.token) return;
+            var name = err && err.name;
+            finishAudio(name === 'NotAllowedError' ? 'blocked' : 'error');
+          });
+        }
+        armEndTimer();
+      });
+    });
   }
 
   function lectureAnswer(L, my) {
@@ -5003,13 +5046,24 @@
       return;
     }
     if (!exOn) L.explainNote = hasE ? '벼락치기모드 — 해설을 건너뛰고 다음 문제로 넘어가요.' : '벼락치기모드 — 다음 문제로 넘어가요.';
-    else L.explainNote = '이 문항은 해설 음성이 없어요 — 정답 안내 뒤 다음 문제로 넘어가요.';
-    L.sayVia = lectureSpeakAnswer(it) ? 'tts' : 'visual';
+    else L.explainNote = '해설 음성 준비 중 — 정답만 안내해요';
+    L.sayVia = 'common';
     render();
-    lectureWait(L, LECTURE_ANSWER_HOLD_MS, function () {
+    playCommonAnswer(it).then(function (res) {
       if (S.lecture !== L || my !== L.token) return;
-      if (lectureExplainOn() && audioInfo(it).e) { lectureExplain(L, my); return; }   // 정답 비트 도중 해설 ON 으로 바뀌면 해설로
-      lectureNext(L);
+      if (res === 'blocked') { L.playing = false; L.blocked = true; L.phase = 'idle'; render(); toast('브라우저가 재생을 막았어요 — ▶ 를 한 번 눌러 주세요.'); return; }
+      if (res === 'stopped') return;
+      if (res === 'done') {
+        if (lectureExplainOn() && audioInfo(it).e) { lectureExplain(L, my); return; }   // 정답 비트 도중 해설 ON 으로 바뀌면 해설로
+        lectureNext(L);
+        return;
+      }
+      // 공통 정답 음원을 못 읽은 경우 — 정답 배지만 잠깐 보여 주고 다음 문제로
+      lectureWait(L, LECTURE_ANSWER_HOLD_MS, function () {
+        if (S.lecture !== L || my !== L.token) return;
+        if (lectureExplainOn() && audioInfo(it).e) { lectureExplain(L, my); return; }
+        lectureNext(L);
+      });
     });
   }
 
@@ -5146,8 +5200,8 @@
       }
       var bits = [];
       if (L.sayVia === 'hi-e' && phase === 'answer') bits.push('정답 안내는 해설 음성 앞머리가 그대로 읽어요');
-      if (L.sayVia === 'tts' && phase === 'answer') bits.push('기기 한국어 음성으로 정답을 읽어요');
-      if (L.sayVia === 'visual' && phase === 'answer') bits.push('공통 정답 음원 준비 전 — 정답을 화면으로 보여 줘요');
+      if (L.sayVia === 'common' && phase === 'answer') bits.push('공통 정답 아나운서 음성으로 정답을 읽어요');
+      if (L.sayVia === 'visual' && phase === 'answer') bits.push('정답을 화면으로 보여 줘요');
       if (L.explainNote) bits.push(L.explainNote);
       if (L.blocked) bits.push('브라우저가 자동 재생을 막았어요 — ▶ 를 한 번 눌러 주세요');
       if (bits.length) noteHtml = '<p class="lec-note" id="lecNote">' + esc(bits.join(' · ')) + '</p>';
@@ -5178,10 +5232,7 @@
     '</div>';
   }
 
-  function lectureCardHTML() {
-    return '<button type="button" class="lecture-card" id="lectureCard" data-act="go" data-href="#/lecture">' +
-      '<span class="qs-ico" aria-hidden="true">🎬</span><span class="qs-body"><span class="qs-title">강의모드</span><span class="qs-sub">문제 → 2초 침묵 → 정답 → 해설 → 다음 문제</span></span><span class="qs-arrow" aria-hidden="true">›</span></button>';
-  }
+  // (2026-12-30 사장님 확정) 홈 화면 큰 🎬 강의모드 카드 제거 — 입구는 플레이 화면 [🔥 엑기스] 오른쪽 [🎬 강의] 버튼 1곳만
 
 
   // ───────────────────────────────────────────────────── 🎬 플레이 화면 인라인 강의모드 (샘플 1호 · 2026-12-30 22:00~22:02 사장님 확정)
@@ -5359,15 +5410,22 @@
       });
       return;
     }
-    // '패스'(해설 끄기) 또는 해설 음성이 없는 문항 — 정답만 안내하고 다음 문제로
-    var spoken = lectureSpeakAnswer(it);
-    SLEC.sayVia = spoken ? 'tts' : 'visual';
-    SLEC.phase = 'hold';
-    SLEC.timerDueAt = Date.now() + LECTURE_ANSWER_HOLD_MS;
+    // '패스'(해설 끄기) 또는 해설 음성이 없는 문항 — 공통 정답 아나운서 음원(common_answer_{o|x}_{f|m}.m4a)만 재생하고 다음 문제로
+    //   (Web Speech 기계음 0% · 지금 설정된 성우 선희/현수 그대로 · 음원을 못 읽으면 정답 배지 1.4초 유지 후 다음 문제)
+    SLEC.phase = 'hold'; SLEC.sayVia = 'common';
     render();
-    studyLectureWait(LECTURE_ANSWER_HOLD_MS, function () {
-      if (!SLEC.on || my !== SLEC.token || S.session !== s) return;
-      studyLectureNext(s);
+    playCommonAnswer(it).then(function (res) {
+      if (!SLEC.on || my !== SLEC.token || S.session !== s || S.route.name !== 'study') return;
+      if (res === 'blocked') { SLEC.phase = 'blocked'; SLEC.blocked = true; render(); toast('브라우저가 자동 재생을 막았어요 — [🎬 강의]를 한 번 더 눌러 다시 시작해 주세요.'); return; }
+      if (res === 'stopped') return;
+      if (res === 'done') { studyLectureNext(s); return; }
+      SLEC.sayVia = 'visual';
+      SLEC.timerDueAt = Date.now() + LECTURE_ANSWER_HOLD_MS;
+      render();
+      studyLectureWait(LECTURE_ANSWER_HOLD_MS, function () {
+        if (!SLEC.on || my !== SLEC.token || S.session !== s) return;
+        studyLectureNext(s);
+      });
     });
   }
 
@@ -5376,6 +5434,15 @@
     SLEC.token++; studyLectureClearTimer();
     SLEC.phase = 'idle';
     nextQuestion();
+  }
+
+  // 🎬 강의모드 — 해설 음성(e)이 없는 문항(Q_ONLY) 한 줄 안내 (설정 고장처럼 보이지 않게)
+  function lectureNoEHTML(it) {
+    if (!studyLectureOnState()) return '';
+    if (studyLectureEffectiveExplain() === 'skip') return '';
+    var inf = audioInfo(it);
+    if (inf && inf.e) return '';
+    return '<div class="lecture-no-e" id="lectureNoENote" role="status"><span aria-hidden="true">🎧</span><span>해설 음성 준비 중 — 정답만 안내해요</span></div>';
   }
 
   // ───────────────────────────────────────────────────── Wake Lock
@@ -5699,7 +5766,6 @@
         '</div>' +
       '</section>' +
       killerRowHTML() +
-      lectureCardHTML() +
       essenceToggleHTML(false) +
       typeFilterHTML(null) +
       '<div class="quick-start">' +
@@ -6104,7 +6170,7 @@
       if (playing === 'q') status = '🎬 강의모드 · 🔊 문제를 읽는 중…';
       else if (playing === 'e') status = '🎬 강의모드 · 📖 해설을 읽는 중…';
       else if (SLEC.phase === 'silence') status = '🎬 강의모드 · 🤔 생각할 시간 (2초)…';
-      else if (SLEC.phase === 'answer' || SLEC.phase === 'hold') status = '🎬 강의모드 · ✅ 정답 안내 — 곧 다음 문제로 넘어가요…';
+      else if (SLEC.phase === 'answer' || SLEC.phase === 'hold') status = (SLEC.sayVia === 'common' && A.cur && A.cur.kind === 'answer' && A.el && !A.el.paused) ? '🎬 강의모드 · 🔊 정답 안내를 읽는 중…' : '🎬 강의모드 · ✅ 정답 안내 — 곧 다음 문제로 넘어가요…';
       else if (SLEC.phase === 'blocked' || SLEC.phase === 'stalled') status = '🎬 강의모드 — [🎬 강의]를 눌러 다시 시작해요';
       else status = '🎬 강의모드 — 자동으로 이어서 들려드려요';
       statusCls = ' live';
@@ -7008,6 +7074,7 @@
             '<p class="qtext' + qCls + '">' + esc(qTxtClean) + '</p>' +
           '</section>' +
           audioBarHTML(s, it) +
+          lectureNoEHTML(it) +
         '</div>' +
         '<section id="explainArea">' + (s.answered ? explainHTML(s, it) : '') + '</section>' +
         (s.answered ? masterStatusHTML(it) : '') +
@@ -10026,6 +10093,7 @@
     studyLectureOff: function () { studyLectureSet(false); return !!SLEC.on; },
     studyLectureToggle: function () { studyLectureToggle(); return !!SLEC.on; },
     setStudyLectureSilenceMs: function (ms) { LECTURE_SILENCE_MS = Math.max(0, Number(ms) || 0); return LECTURE_SILENCE_MS; },
+    lectureCommonAnswerUrl: function (it) { return lectureCommonAnswerUrl(it); },
     stack: function () { return S.nav.stack.slice(); },
     audioInfo: function (it) { return audioInfo(it); },
     parseVoice: function (s) { return parseVoice(s); },

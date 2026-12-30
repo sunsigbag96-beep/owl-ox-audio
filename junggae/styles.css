@@ -3937,3 +3937,43 @@ body[data-screen="lecture"] .toast { bottom: 122px; }
 .lecture-card .qs-sub { color: rgba(234, 241, 251, .72); }
 .lecture-card .qs-arrow { color: var(--gold-2); }
 @media (max-width: 370px) { .lec-main-btn, .lec-next-btn { font-size: 17px; } .lec-ans-big { font-size: 40px; } }
+
+
+/* ─────────────────────────── 🎬 플레이 화면 인라인 강의모드 버튼 (샘플 1호 · 2026-12-30 22:00 사장님 확정)
+   · [🔥 엑기스] 배지 바로 오른쪽 · 오른쪽 1 / N 카운터와 절대 안 겹치게 subline 을 [왼쪽 묶음][카운터] 2칸으로 나눈다
+   · 긴 단원명은 왼쪽 글자만 말줄임(…) — 배지·버튼·카운터는 절대 잘리거나 겹치지 않는다 */
+.study-screen .shorts-subline { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.study-screen .shorts-subleft { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.study-screen .shorts-subleft .shorts-subtxt { display: block; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.study-screen .shorts-subleft .essence-chip, .study-screen .shorts-subleft .lecture-chip { flex: 0 0 auto; }
+.study-screen .shorts-subline > .stepcount { flex: 0 0 auto; }
+.lecture-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 11px; font-weight: 800; line-height: 1.1; white-space: nowrap; letter-spacing: -.01em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+.lecture-chip:active { transform: scale(.96); }
+.study-screen.theme-dark .lecture-chip { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .30); color: #f3eef8; }
+.study-screen.theme-dark .lecture-chip.on {
+  background: linear-gradient(180deg, #9a6fc4 0%, #6c3c8f 52%, #542A5A 100%);
+  border-color: rgba(255, 255, 255, .44); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 4px 12px rgba(84, 42, 90, .48);
+}
+.study-screen.theme-light .lecture-chip { background: #F4EFF8; border-color: rgba(84, 42, 90, .28); color: var(--navy, #542A5A); }
+.study-screen.theme-light .lecture-chip.on {
+  background: linear-gradient(180deg, #7E4FA8 0%, #542A5A 100%);
+  border-color: rgba(84, 42, 90, .5); color: #fff;
+  box-shadow: 0 4px 10px rgba(84, 42, 90, .28);
+}
+
+
+/* ─────────────────────────── 🎬 강의모드 — 해설 음성 없는 문항(Q_ONLY) 한 줄 안내 (2026-12-30) */
+.lecture-no-e {
+  display: flex; align-items: center; gap: 6px;
+  margin: 8px 2px 0; padding: 7px 12px; border-radius: 12px;
+  font-size: 12.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em;
+}
+.study-screen.theme-dark .lecture-no-e { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #f3eef8; }
+.study-screen.theme-light .lecture-no-e { background: #F4EFF8; border: 1px solid rgba(84, 42, 90, .22); color: var(--navy, #542A5A); }
