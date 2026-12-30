@@ -2,16 +2,16 @@
  "examId": "security_instructor",
  "order": 69,
  "name": "경비지도사",
- "builtAt": "2026-12-30T12:46:08+09:00",
- "buildHash": "154168e7",
- "cacheName": "owl-frame-security_instructor-154168e7",
+ "builtAt": "2026-12-30T13:58:35+09:00",
+ "buildHash": "41ca4290",
+ "cacheName": "owl-frame-security_instructor-41ca4290",
  "total": 2029,
  "counts": {
   "ox": 2029,
   "calc": 0,
   "short": 0
  },
- "withAudio": 870,
+ "withAudio": 1355,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "법학개론",
    "round": "필기",
    "total": 850,
-   "withAudio": 451,
+   "withAudio": 651,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -29,7 +29,7 @@
    "name": "민간경비론",
    "round": "필기",
    "total": 1179,
-   "withAudio": 419,
+   "withAudio": 704,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -53,13 +53,13 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/security_instructor/main/s0.json": "c70930214a2209ce68bf3975f22372ba5237d8a464c54be57cfd009ffb2fcff2",
-  "exams/security_instructor/main/s1.json": "967c097a57596374cdde57e3dc0ff4562cceffd91f89e4359cf9a40949bfe777",
-  "audio_index": "c446fa1b53966fd135c3ca6ac36658cfbead9db265f61ea3d1a88ff7893646ca",
+  "exams/security_instructor/main/s0.json": "c42c8de523685e2dd7b5a693de294aea75e49739642999a3111a194a4ebaee9c",
+  "exams/security_instructor/main/s1.json": "96f94f07ecf9937ed59ecaf387550adf78cd8f8aa65406af78aaef54ce1e1c58",
+  "audio_index": "ef91a449af57b7540cbafae14ea20a9846638e2db74dfdb09ac468d2dcb76e8f",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 8017159,
- "distMB": 7.65
+ "distBytes": 8290398,
+ "distMB": 7.91
 }
