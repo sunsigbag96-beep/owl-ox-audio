@@ -1,0 +1,77 @@
+{
+ "examId": "police_officer",
+ "order": 31,
+ "name": "경찰공무원",
+ "builtAt": "2026-12-31T07:41:58+09:00",
+ "buildHash": "3767743e",
+ "cacheName": "owl-frame-police_officer-3767743e",
+ "total": 3412,
+ "counts": {
+  "ox": 3412,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 3410,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "헌법",
+   "round": "필기",
+   "total": 771,
+   "withAudio": 770,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 1,
+   "name": "형사법",
+   "round": "필기",
+   "total": 1355,
+   "withAudio": 1355,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 16
+  },
+  {
+   "si": 2,
+   "name": "경찰학",
+   "round": "필기",
+   "total": 1286,
+   "withAudio": 1285,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 13
+  }
+ ],
+ "units": 35,
+ "dataEmpty": false,
+ "devNote": "경찰공무원 3과목 통합 시제품(격리) — 원본 3앱 police_const_law·police_crim_law·police_admin 무손실 병합",
+ "conceptRooms": 186,
+ "difficulty": {
+  "total": 3412,
+  "fromSource": 3412,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 830,
+   "medium": 2390,
+   "hard": 192
+  },
+  "mapFile": null,
+  "mapEntries": 0
+ },
+ "sourceSnapshot": {
+  "exams/police_const_law/main/s0.json": "13872cabd676496aee3431408b39555f5abc3b850405f787643c599fef3b03cd",
+  "exams/police_crim_law/main/s0.json": "bf7b419ea4fe74b4d5cc03fa0fa8b4c2443b3e0e2e7123fd5e047823b9c5abb3",
+  "exams/police_admin/main/s0.json": "e0c699ecbc5f777249f6a6831986bfd8f470195a9bf2b253c4d425d54c0c94e5",
+  "audio_index": "5f72f47c66f06d8780f61c433b8c31c15ce562f0b7d370ee9c81923cd9c0c7aa"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 12995529,
+ "distMB": 12.39,
+ "sourceCommit": "466da0e03a3e4ddd8ed554813ca30a5a7197d35e",
+ "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"
+}

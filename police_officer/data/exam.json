@@ -1,0 +1,953 @@
+{
+ "schemaVersion": 1,
+ "examId": "police_officer",
+ "order": 31,
+ "name": "경찰공무원",
+ "nameLong": "경찰공무원(순경 공개경쟁채용 필기) — 헌법·형사법·경찰학 3과목 · 경찰청 공개 기출 2022~2026년 10회차 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240) · 186개념방",
+ "shortName": "경찰공무원OX",
+ "appTitle": "부엉이 경찰공무원 기출 OX 문제집",
+ "appName": "부엉이 경찰공무원 기출 OX 문제집",
+ "description": "경찰공무원 순경 공개경쟁채용 필기시험 3과목 — 헌법(771문항·49개념방) · 형사법(1,355문항·62개념방) · 경찰학(1,286문항·75개념방) — 을 경찰청 사이버경찰청 인터넷 원서접수 자료실 공개 기출 2022~2026년 10회차에서 선지별 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240문항)으로 재구성해 세부 개념방 186개로 매핑한 문제집. 1개 앱에서 헌법·형사법·경찰학 3과목 전부, 1회 결제로 모든 과목이 열려요. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 3,410문항.",
+ "brand": {
+  "sub": "3과목 · 1:1 OX 3,412 · 186개념방",
+  "mascotVariant": {
+   "id": "police-officer-shield",
+   "label": "딥 브라스 브론즈 경찰공무원 부엉이",
+   "concept": "헌법·형사법·경찰학 · 딥 브라스 브론즈",
+   "prop": "shield",
+   "deco": "shieldwall"
+  }
+ },
+ "theme": {
+  "themeColor": "#3D2258",
+  "backgroundColor": "#140A1E",
+  "primary": "#3D2258",
+  "primary2": "#472965",
+  "primary3": "#5C3880",
+  "primarySoft": "#E4E0E8",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(184,138,229,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(61,34,88,.12)",
+  "series": {
+   "badge": "31호 · 경찰공무원",
+   "concept": "헌법·형사법·경찰학 · 딥 브라스 브론즈",
+   "deco": "shieldwall",
+   "decoLabel": "로열 바이올렛 방패 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "경찰공무원 임용령 별표 2(2026-09-01 시행 · 순경 공개경쟁채용 필기 3과목: 헌법 — 기본권 총론·각론 80% 내외, 헌법총론·한국 헌법의 기본질서 20% 내외 · 형사법 — 형법총론 35% 내외, 형법각론 35% 내외, 형사소송법 30% 내외(수사·증거 각 15% 내외) · 경찰학 — 경찰행정법 35% 내외, 경찰학의 기초이론 30% 내외, 경찰행정학 15% 내외, 분야별 경찰활동 15% 내외, 한국경찰의 역사와 비교경찰 5% 내외) · 2026-12-28 현행 법령·판례 기준 · 경찰청 공개 기출 2022~2026년 10회차 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240) · 186개념방 · 2026-12-31 통합",
+  "builtAt": "2026-12-31",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "경찰청 공고 제2026-64호 「2027년 상반기 경찰공무원 채용시험 일정 공고」(2026-12-16 · 2026-12-28 확인) — 2027년 제1차(상반기) 순경 공개경쟁채용: 시험공고 2027-02-05(금) · 필기시험 2027-03-20(토) · 최종 합격자 발표 2027-06-25(금) · 2027년 연간 채용 계획(선발 인원)은 2027년 1월 중순 공고 예정 · 원서접수·체력·면접 일정은 2027-02-05 시험공고에서 확정 · 하반기(제2차) 일정은 아직 공고 전",
+  "caution": "원서접수는 경찰청 인터넷 원서접수 사이트(gosi.police.go.kr)에서 해요. 순경 공채 필기는 헌법(20문항·50점)·형사법(40문항·100점)·경찰학(40문항·100점) 3과목이고, 영어·한국사는 검정시험 성적으로 대체해요. 헌법은 기본권 총론·각론 80% 내외, 헌법총론·한국 헌법의 기본질서 20% 내외 / 형사법은 형법총론 35% 내외, 형법각론 35% 내외, 형사소송법 30% 내외(수사·증거 각 15% 내외) / 경찰학은 경찰행정법 35% 내외 · 경찰학의 기초이론 30% 내외 · 경찰행정학 15% 내외 · 분야별 경찰활동 15% 내외 · 한국경찰의 역사와 비교경찰 5% 내외로 출제돼요. 이 앱은 경찰청 공개 기출 2022~2026년 10회차 3과목을 선지별 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240)으로 담아 186개념방(헌법 49 · 형사법 62 · 경찰학 75)에 매핑했어요. 원서접수 기간과 하반기 일정은 경찰청 공고에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-03-20",
+    "examDay": "토",
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "확인 중",
+    "extraLabel": "확인 중",
+    "announceDate": "2027-06-25",
+    "announceLabel": "6.25",
+    "announceTitle": "최종합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "경찰공무원 임용령 제43조 제2항 제2호 · 별표 2(2026-09-01 시행) · 경찰청 공고 제2026-64호 · 경찰청 원서접수 안내(2026-12-28 확인) — 순경 공개경쟁채용 필기: 헌법 20문항·50점, 형사법 40문항·100점, 경찰학 40문항·100점(영어·한국사는 검정시험 대체) · 영어·한국사를 제외한 각 과목 만점의 40% 이상(헌법 20점·형사법 40점·경찰학 40점) 득점한 사람 중 전 과목 총점이 높은 순으로 합격자 결정 · 이 앱은 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240 · 186개념방) — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "과락 40% · 총점 순",
+    "lines": [
+     "각 과목 만점의 40% 이상(헌법 20점·형사법 40점·경찰학 40점)",
+     "영어·한국사 검정 기준 충족 후 총점 순"
+    ],
+    "note": "순경 공개경쟁채용 필기는 헌법 20문항·50점, 형사법 40문항·100점, 경찰학 40문항·100점 3과목이에요. 영어와 한국사는 영어능력검정시험·한국사능력검정시험(3급 이상) 성적으로 대체해요. 각 과목 만점의 40% 이상을 득점한 사람 중 전 과목 총점이 높은 순으로 선발예정인원 범위에서 합격자를 정해요(경찰공무원 임용령 제43조 제2항 제2호). 이 앱은 경찰청 공개 기출 2022~2026년 10회차 3과목(헌법·형사법·경찰학)의 선지별 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240)을 186개념방(헌법 49 · 형사법 62 · 경찰학 75)에 담았어요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "police_const_law_v7",
+   "master_policeconst_20261230_w2",
+   "qonly_polconst_20261230_w6",
+   "qonly_polconst_20261230_w7",
+   "master_policeconst_20261230_w9",
+   "master_policeconst_b2_20261230_w9",
+   "police_crim_law_v7",
+   "master_policecrim_20261230",
+   "master_policecrim_20261230_w2",
+   "qonly_polcrim_20261230_w5",
+   "qonly_polcrim_20261230_w6",
+   "police_admin_v7",
+   "master_policeadmin_20261230",
+   "master_policeadmin_20261230_w2",
+   "qonly_poladmin_20261230_w5",
+   "qonly_poladmin_20261230_w6",
+   "master_policeadmin_20261230_w9"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 경찰공무원 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "경찰공무원 3과목 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 헌법·형사법·경찰학 3과목 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "경찰청 · 경찰공무원(순경) 공개경쟁채용 필기시험 헌법·형사법·경찰학",
+  "sourceShort": "경찰청 공개 기출 2022~2026년 10회차 경찰공무원(순경) 3과목 1:1 OX 3,412문항(기출 3,172 + 자체 창작 변형 240)",
+  "sourceNotice": "이 앱의 기출 1:1 OX 3,172문항은 경찰청 사이버경찰청 인터넷 원서접수 자료실에 공개된 2022~2026년 10회차 경찰공무원(순경) 공개경쟁채용 필기시험 헌법 200문항·형사법 400문항·경찰학 400문항 중 경찰학 2022년 제2차 31번(공식 정답표에 '정답 없음'으로 표기)을 제외한 999문항을 보기별로 대조해 문장 변형 없이 O/X 형식으로 재구성한 것이고, 기존 자체 창작 변형 80문항×3과목=240문항(아나운서 음성 포함)을 2군 후보로 함께 보존했습니다. 경찰청 저작권정책은 공공누리(KOGL) 제1유형 표시가 부착된 자료를 자유이용 대상(출처 표시 조건)으로 안내하고 있으나, 사이버경찰청 인터넷 원서접수 자료실 게시글 화면에서는 공공누리 마크가 확인되지 않았습니다(미부착). 그래서 모든 기출 OX에 출처를 표시했고, 실서비스 배포 전 경찰청 담당부서(원서접수·시험 담당)에 공개 시험문제의 이용조건을 확인해 두시길 권장합니다. 경찰청 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 3412,
+ "counts": {
+  "ox": 3412,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 3410,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "헌법",
+   "round": "필기",
+   "total": 771,
+   "counts": {
+    "ox": 771,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 770,
+   "audioCounts": {
+    "ox": 770,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 770,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "헌법총론·헌법의 기본원리",
+     "total": 177,
+     "counts": {
+      "ox": 177,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 177,
+     "audioCounts": {
+      "ox": 177,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 177,
+     "oxWithAudio": 177,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "기본권 총론",
+     "total": 113,
+     "counts": {
+      "ox": 113,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 112,
+     "audioCounts": {
+      "ox": 112,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 113,
+     "oxWithAudio": 112,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "인간의 존엄·평등·신체의 자유",
+     "total": 163,
+     "counts": {
+      "ox": 163,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 163,
+     "audioCounts": {
+      "ox": 163,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 163,
+     "oxWithAudio": 163,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "사생활·정신적 자유",
+     "total": 132,
+     "counts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 132,
+     "audioCounts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 132,
+     "oxWithAudio": 132,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "경제·참정·청구·사회적 기본권",
+     "total": 178,
+     "counts": {
+      "ox": 178,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 178,
+     "audioCounts": {
+      "ox": 178,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 178,
+     "oxWithAudio": 178,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "통치구조(공식 출제범위 외 보충)",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "형사법",
+   "round": "필기",
+   "total": 1355,
+   "counts": {
+    "ox": 1355,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1355,
+   "audioCounts": {
+    "ox": 1355,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1355,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "형법총론: 죄형법정주의·적용범위",
+     "total": 95,
+     "counts": {
+      "ox": 95,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 95,
+     "audioCounts": {
+      "ox": 95,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 95,
+     "oxWithAudio": 95,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "형법총론: 범죄론·구성요건",
+     "total": 88,
+     "counts": {
+      "ox": 88,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 88,
+     "audioCounts": {
+      "ox": 88,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 88,
+     "oxWithAudio": 88,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "형법총론: 위법성론",
+     "total": 35,
+     "counts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 35,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 35,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "형법총론: 책임론",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "audioCounts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 40,
+     "oxWithAudio": 40,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "형법총론: 미수·공범·죄수론",
+     "total": 147,
+     "counts": {
+      "ox": 147,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 147,
+     "audioCounts": {
+      "ox": 147,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 147,
+     "oxWithAudio": 147,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "형법총론: 형벌론",
+     "total": 38,
+     "counts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 38,
+     "audioCounts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 38,
+     "oxWithAudio": 38,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "형법각론: 개인적 법익(비재산)",
+     "total": 172,
+     "counts": {
+      "ox": 172,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 172,
+     "audioCounts": {
+      "ox": 172,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 172,
+     "oxWithAudio": 172,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "형법각론: 개인적 법익(재산)",
+     "total": 145,
+     "counts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 145,
+     "audioCounts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 145,
+     "oxWithAudio": 145,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "형법각론: 사회적 법익",
+     "total": 77,
+     "counts": {
+      "ox": 77,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 77,
+     "audioCounts": {
+      "ox": 77,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 77,
+     "oxWithAudio": 77,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "형법각론: 국가적 법익",
+     "total": 105,
+     "counts": {
+      "ox": 105,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 105,
+     "audioCounts": {
+      "ox": 105,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 105,
+     "oxWithAudio": 105,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "형사소송법: 수사 개시·임의수사",
+     "total": 77,
+     "counts": {
+      "ox": 77,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 77,
+     "audioCounts": {
+      "ox": 77,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 77,
+     "oxWithAudio": 77,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "형사소송법: 강제처분",
+     "total": 127,
+     "counts": {
+      "ox": 127,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 127,
+     "audioCounts": {
+      "ox": 127,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 127,
+     "oxWithAudio": 127,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "형사소송법: 증거능력 제한",
+     "total": 50,
+     "counts": {
+      "ox": 50,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 50,
+     "audioCounts": {
+      "ox": 50,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 50,
+     "oxWithAudio": 50,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "형사소송법: 전문법칙과 예외",
+     "total": 75,
+     "counts": {
+      "ox": 75,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 75,
+     "audioCounts": {
+      "ox": 75,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 75,
+     "oxWithAudio": 75,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "형사소송법: 증명력·보강법칙",
+     "total": 68,
+     "counts": {
+      "ox": 68,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 68,
+     "audioCounts": {
+      "ox": 68,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 68,
+     "oxWithAudio": 68,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "형사소송법: 공소·공판·상소·특별절차(공식 출제범위 외 보충)",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "경찰학",
+   "round": "필기",
+   "total": 1286,
+   "counts": {
+    "ox": 1286,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1285,
+   "audioCounts": {
+    "ox": 1285,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1285,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "경찰행정법 총론",
+     "total": 108,
+     "counts": {
+      "ox": 108,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 108,
+     "audioCounts": {
+      "ox": 108,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 108,
+     "oxWithAudio": 108,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "경찰권·행정작용",
+     "total": 162,
+     "counts": {
+      "ox": 162,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 162,
+     "audioCounts": {
+      "ox": 162,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 162,
+     "oxWithAudio": 162,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "경찰관 직무집행법",
+     "total": 80,
+     "counts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 80,
+     "audioCounts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 80,
+     "oxWithAudio": 80,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "행정구제법",
+     "total": 52,
+     "counts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 51,
+     "audioCounts": {
+      "ox": 51,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 52,
+     "oxWithAudio": 51,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "경찰 개념·임무·관할",
+     "total": 180,
+     "counts": {
+      "ox": 180,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 180,
+     "audioCounts": {
+      "ox": 180,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 180,
+     "oxWithAudio": 180,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "경찰윤리·직업윤리",
+     "total": 149,
+     "counts": {
+      "ox": 149,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 149,
+     "audioCounts": {
+      "ox": 149,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 149,
+     "oxWithAudio": 149,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "범죄이론·지역사회",
+     "total": 90,
+     "counts": {
+      "ox": 90,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 90,
+     "audioCounts": {
+      "ox": 90,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 90,
+     "oxWithAudio": 90,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "경찰조직·인사관리",
+     "total": 121,
+     "counts": {
+      "ox": 121,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 121,
+     "audioCounts": {
+      "ox": 121,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 121,
+     "oxWithAudio": 121,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "경찰예산·장비·보안",
+     "total": 78,
+     "counts": {
+      "ox": 78,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 78,
+     "audioCounts": {
+      "ox": 78,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 78,
+     "oxWithAudio": 78,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "분야별 경찰활동: 생활안전·수사·경비",
+     "total": 142,
+     "counts": {
+      "ox": 142,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 142,
+     "audioCounts": {
+      "ox": 142,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 142,
+     "oxWithAudio": 142,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "분야별 경찰활동: 교통·정보·안보·외사",
+     "total": 56,
+     "counts": {
+      "ox": 56,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 56,
+     "audioCounts": {
+      "ox": 56,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 56,
+     "oxWithAudio": 56,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "한국경찰사",
+     "total": 36,
+     "counts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 36,
+     "audioCounts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 36,
+     "oxWithAudio": 36,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "비교경찰",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
