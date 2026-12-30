@@ -2,9 +2,9 @@
  "examId": "police_const_law",
  "order": 31,
  "name": "경찰공무원 헌법",
- "builtAt": "2026-12-30T09:23:27+09:00",
- "buildHash": "ae66f3a7",
- "cacheName": "owl-frame-police_const_law-ae66f3a7",
+ "builtAt": "2026-12-30T14:52:26+09:00",
+ "buildHash": "cf049199",
+ "cacheName": "owl-frame-police_const_law-cf049199",
  "total": 771,
  "counts": {
   "ox": 771,
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/police_const_law/main/s0.json": "3b94403903760542295715fa43b36a1eff3f9366d7e3820a34d395ec4fba4865",
+  "exams/police_const_law/main/s0.json": "e71069bf2d6ae2623e41ba84f5c13a460eacfd34a251eeb94be3e700d082af3f",
   "audio_index": "a5e2e3f7ffdbc7439b78ba81423d7d96803416e0a72058e623374b2b5dec7a26",
   "catalog": "bcf1e84057d5831742f752a9763de1cbab6f343d57007d140ad707cbb169ec1d"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 4067423,
- "distMB": 3.88
+ "distBytes": 3994041,
+ "distMB": 3.81
 }
