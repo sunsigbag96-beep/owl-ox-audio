@@ -7,7 +7,7 @@
  "shortName": "사회복지사 1급 OX",
  "appTitle": "부엉이 사회복지사 1급 기출 OX 문제집",
  "appName": "부엉이 사회복지사 1급 기출 OX 문제집",
- "description": "사회복지사 1급 8과목(인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지실천기술론·지역사회복지론·사회복지정책론·사회복지행정론·사회복지법제론) Q-Net 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30)을 세부 개념방 252개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 8762문항.",
+ "description": "사회복지사 1급 8과목(인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지실천기술론·지역사회복지론·사회복지정책론·사회복지행정론·사회복지법제론) Q-Net 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30)을 세부 개념방 252개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 8767문항.",
  "brand": {
   "sub": "8과목 · 1:1 OX 8,782 · 252개념방",
   "mascotVariant": {
@@ -111,7 +111,12 @@
    "qonly_sw1_20261230_w4",
    "qonly_sw1_20261230_w5",
    "qonly_sw1_20261230_w6",
-   "qonly_sw1_20261230_w7"
+   "qonly_sw1_20261230_w7",
+   "qonly_sw1_rerecord_20261231_w9",
+   "master_sw1_b1_20261230_w9",
+   "master_sw1_b2_20261230_w9",
+   "master_sw1_b3_20261230_w9",
+   "master_sw1_b4_20261230_w9"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -211,7 +216,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 8762,
+ "withAudio": 8767,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -638,13 +643,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1050,
+   "withAudio": 1051,
    "audioCounts": {
-    "ox": 1050,
+    "ox": 1051,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1050,
+   "oxWithAudio": 1051,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -677,14 +682,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 52,
+     "withAudio": 53,
      "audioCounts": {
-      "ox": 52,
+      "ox": 53,
       "calc": 0,
       "short": 0
      },
      "ox": 62,
-     "oxWithAudio": 52,
+     "oxWithAudio": 53,
      "hiddenShort": 0
     },
     {
@@ -995,14 +1000,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1144,
+   "withAudio": 1148,
    "audioCounts": {
-    "ox": 1144,
+    "ox": 1148,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1144,
-   "audioComplete": false,
+   "oxWithAudio": 1148,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -1072,14 +1077,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 228,
+     "withAudio": 232,
      "audioCounts": {
-      "ox": 228,
+      "ox": 232,
       "calc": 0,
       "short": 0
      },
      "ox": 232,
-     "oxWithAudio": 228,
+     "oxWithAudio": 232,
      "hiddenShort": 0
     },
     {
