@@ -101,7 +101,9 @@
    "master_gong9_history_20261230",
    "master_gong9_history_20261230_w2",
    "qonly_gong9hist_20261230_w6",
-   "qonly_gong9hist_20261230_w7"
+   "qonly_gong9hist_20261230_w7",
+   "master_gong9hist_20261230_w9",
+   "master_gong9hist_b2_20261230_w9"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -201,7 +203,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 921,
+ "withAudio": 926,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -214,13 +216,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 211,
+   "withAudio": 214,
    "audioCounts": {
-    "ox": 211,
+    "ox": 214,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 211,
+   "oxWithAudio": 214,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -234,14 +236,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 78,
+     "withAudio": 81,
      "audioCounts": {
-      "ox": 78,
+      "ox": 81,
       "calc": 0,
       "short": 0
      },
      "ox": 81,
-     "oxWithAudio": 78,
+     "oxWithAudio": 81,
      "hiddenShort": 0
     },
     {
@@ -376,13 +378,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 301,
+   "withAudio": 303,
    "audioCounts": {
-    "ox": 301,
+    "ox": 303,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 301,
+   "oxWithAudio": 303,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -415,14 +417,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 202,
+     "withAudio": 204,
      "audioCounts": {
-      "ox": 202,
+      "ox": 204,
       "calc": 0,
       "short": 0
      },
      "ox": 205,
-     "oxWithAudio": 202,
+     "oxWithAudio": 204,
      "hiddenShort": 0
     }
    ],
