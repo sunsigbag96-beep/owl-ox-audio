@@ -2,16 +2,16 @@
  "examId": "police_const_law",
  "order": 31,
  "name": "경찰공무원 헌법",
- "builtAt": "2026-12-30T20:04:59+09:00",
- "buildHash": "b0668106",
- "cacheName": "owl-frame-police_const_law-b0668106",
+ "builtAt": "2026-12-31T06:11:17+09:00",
+ "buildHash": "91f11873",
+ "cacheName": "owl-frame-police_const_law-91f11873",
  "total": 771,
  "counts": {
   "ox": 771,
   "calc": 0,
   "short": 0
  },
- "withAudio": 769,
+ "withAudio": 770,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "헌법",
    "round": "필기",
    "total": 771,
-   "withAudio": 769,
+   "withAudio": 770,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/police_const_law/main/s0.json": "55504c128d7c3b6b7c81633849c42b8ca7f88c7056cc9bb0d60f0a750bd107af",
-  "audio_index": "71e116ff660a5afc599308f120c023561fee99b8b5937165bcca53570cafd075",
+  "exams/police_const_law/main/s0.json": "13872cabd676496aee3431408b39555f5abc3b850405f787643c599fef3b03cd",
+  "audio_index": "93b04405919e8d9049e6565487d719ff393914b3830af48d6c1cbc69ea394e6b",
   "catalog": "bcf1e84057d5831742f752a9763de1cbab6f343d57007d140ad707cbb169ec1d"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 4288915,
- "distMB": 4.09
+ "distBytes": 4486591,
+ "distMB": 4.28
 }
