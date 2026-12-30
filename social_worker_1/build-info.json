@@ -2,16 +2,16 @@
  "examId": "social_worker_1",
  "order": 70,
  "name": "사회복지사 1급",
- "builtAt": "2026-12-30T10:27:21+09:00",
- "buildHash": "ed2446cd",
- "cacheName": "owl-frame-social_worker_1-ed2446cd",
+ "builtAt": "2026-12-30T12:46:09+09:00",
+ "buildHash": "8869abf7",
+ "cacheName": "owl-frame-social_worker_1-8869abf7",
  "total": 8782,
  "counts": {
   "ox": 8782,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2066,
+ "withAudio": 3866,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "인간행동과 사회환경",
    "round": "필기",
    "total": 1265,
-   "withAudio": 269,
+   "withAudio": 553,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -29,7 +29,7 @@
    "name": "사회복지조사론",
    "round": "필기",
    "total": 1052,
-   "withAudio": 292,
+   "withAudio": 547,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -39,7 +39,7 @@
    "name": "사회복지실천론",
    "round": "필기",
    "total": 985,
-   "withAudio": 201,
+   "withAudio": 429,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -49,7 +49,7 @@
    "name": "사회복지실천기술론",
    "round": "필기",
    "total": 1065,
-   "withAudio": 247,
+   "withAudio": 489,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -59,7 +59,7 @@
    "name": "지역사회복지론",
    "round": "필기",
    "total": 1022,
-   "withAudio": 191,
+   "withAudio": 387,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -69,7 +69,7 @@
    "name": "사회복지정책론",
    "round": "필기",
    "total": 1097,
-   "withAudio": 275,
+   "withAudio": 511,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -79,7 +79,7 @@
    "name": "사회복지행정론",
    "round": "필기",
    "total": 1148,
-   "withAudio": 227,
+   "withAudio": 418,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -89,7 +89,7 @@
    "name": "사회복지법제론",
    "round": "필기",
    "total": 1148,
-   "withAudio": 364,
+   "withAudio": 532,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -113,19 +113,19 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/social_worker_1/main/s0.json": "a290759bd0ceb10ceeaff8b39c27c9d9f4353cfa655fd88b0cca7ae4f70c71a9",
-  "exams/social_worker_1/main/s1.json": "4dc94058c37c252788ce0d66f7e904a0ade4fc37df7f0a547ba499fd5fbdd3a4",
-  "exams/social_worker_1/main/s2.json": "e0cc9ac48e3c5c4e6f7168cda5edb177cea2e8d4848a8a1feb333d8ebd049433",
-  "exams/social_worker_1/main/s3.json": "d099ff2af0d30906dfcace91889f094368d950f57735eef4118fc8075e5ca541",
-  "exams/social_worker_1/main/s4.json": "236fffc894b3196adcffd771ddedd5ea4f7d6bbe935520f4deeadb9cb9eb89cf",
-  "exams/social_worker_1/main/s5.json": "113d37625fb3bde0b3e6e56a3fc5f9023bf5d93baa0002dde46ff5d37aea85aa",
-  "exams/social_worker_1/main/s6.json": "1c283b5c6ff26ea87f7eb99a4105742a2792ee8fe044fd168573bb7b4645050b",
-  "exams/social_worker_1/main/s7.json": "ff3ca3389d811463a8574d2fd3756c80fe58a47e85cd550ace564ee52b07730e",
-  "audio_index": "00295ac2a1717085f26a0e5ed8a3d0975ef5566869df65fb933667c364355cbf",
+  "exams/social_worker_1/main/s0.json": "1c385d8b8ffa499b575836d0b2f3b80b6486428e69e65c6aef49eedb293458c2",
+  "exams/social_worker_1/main/s1.json": "86a0ce5e34e1d55fe8dc9045cd98879c545b86de87b43887860a04edf91bf173",
+  "exams/social_worker_1/main/s2.json": "f4eacb786aba427f751a5b3f168af94aa6baae21a648bc354032f4244004c289",
+  "exams/social_worker_1/main/s3.json": "85e2206c49618f53c38d3f169b310d49e7ea7e30a924de23b98482e9b1f0dcd3",
+  "exams/social_worker_1/main/s4.json": "5ab0537536caceeb9efd6401cae3e81cd6f76bf2a4cb3f7b06cec90c850dc164",
+  "exams/social_worker_1/main/s5.json": "a30652f21090a216da6dadc3082fdb68d9a00e8599286541e060c1da0d1c12fa",
+  "exams/social_worker_1/main/s6.json": "246985fe33db9fbe776c202cceb29ed4456906560286bc9689294474bcd2d98b",
+  "exams/social_worker_1/main/s7.json": "6bba77ce173be19c96ff1b0736fcd5dced7d2e1fc67ec366364edbf4303d365a",
+  "audio_index": "0b5a2fb6c9b4609bb2f66d08633cfac3c6110536d89e51c6f33cd8a43f99d2b4",
   "catalog": "749c36953c7eb8a84d412dceb58e2d70542c51682a749c4cc3db6d58cf912991"
  },
  "iconMode": "copied",
  "files": 23,
- "distBytes": 36058258,
- "distMB": 34.39
+ "distBytes": 36922855,
+ "distMB": 35.21
 }

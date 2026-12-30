@@ -2,16 +2,16 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-30T12:18:16+09:00",
- "buildHash": "c540fd2e",
- "cacheName": "owl-frame-patent_attorney_1-c540fd2e",
+ "builtAt": "2026-12-30T12:46:12+09:00",
+ "buildHash": "0ea822da",
+ "cacheName": "owl-frame-patent_attorney_1-0ea822da",
  "total": 3789,
  "counts": {
   "ox": 3789,
   "calc": 0,
   "short": 0
  },
- "withAudio": 360,
+ "withAudio": 420,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -29,7 +29,7 @@
    "name": "민법개론",
    "round": "1차",
    "total": 1553,
-   "withAudio": 98,
+   "withAudio": 118,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -39,7 +39,7 @@
    "name": "자연과학개론",
    "round": "1차",
    "total": 468,
-   "withAudio": 98,
+   "withAudio": 138,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -64,13 +64,13 @@
  },
  "sourceSnapshot": {
   "exams/patent_attorney_1/main/s0.json": "6bce34fc72946341df3084ed6d41ca317f2fe195cea0ed9704cff27d89493701",
-  "exams/patent_attorney_1/main/s1.json": "077f71779938e7ef5d3e28d2a471bd40ad3803a80f45115fb9752c54d186534c",
-  "exams/patent_attorney_1/main/s2.json": "abe6f9ac95c01b3040546042d0530f4f826d3fe3cc228d9a672461dfc000d2be",
-  "audio_index": "0a8a3d512c3fd719bc70968a80fc866dbcbbd094ceff766d6e317b3a8535a7da",
+  "exams/patent_attorney_1/main/s1.json": "b9095b934a4ca7bfc8c598a45a457be613c8a267582333646181030e46a3ce67",
+  "exams/patent_attorney_1/main/s2.json": "71cf0d62d97b97b7dd85b282c897929c65eaeb59025cd0503c8f7682c1c7955e",
+  "audio_index": "b29057a32ca5284c62cff8501a1520af28432f8b25c79c2b859b54cf81835174",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
- "files": 19,
- "distBytes": 14739935,
- "distMB": 14.06
+ "files": 18,
+ "distBytes": 14771136,
+ "distMB": 14.09
 }
