@@ -2,16 +2,16 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2026-12-30T20:05:02+09:00",
- "buildHash": "370a7a56",
- "cacheName": "owl-frame-tax_agent_1-370a7a56",
+ "builtAt": "2026-12-30T23:32:09+09:00",
+ "buildHash": "9ff4aea7",
+ "cacheName": "owl-frame-tax_agent_1-9ff4aea7",
  "total": 9902,
  "counts": {
   "ox": 9902,
   "calc": 0,
   "short": 0
  },
- "withAudio": 8836,
+ "withAudio": 9886,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "재정학",
    "round": "1차",
    "total": 1743,
-   "withAudio": 1616,
+   "withAudio": 1735,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -29,7 +29,7 @@
    "name": "세법학개론",
    "round": "1차",
    "total": 1351,
-   "withAudio": 1204,
+   "withAudio": 1351,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -39,7 +39,7 @@
    "name": "회계학개론",
    "round": "1차",
    "total": 1041,
-   "withAudio": 979,
+   "withAudio": 1040,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -49,7 +49,7 @@
    "name": "민법",
    "round": "1차",
    "total": 1982,
-   "withAudio": 1769,
+   "withAudio": 1980,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -59,7 +59,7 @@
    "name": "상법",
    "round": "1차",
    "total": 2017,
-   "withAudio": 1814,
+   "withAudio": 2016,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -69,7 +69,7 @@
    "name": "행정소송법",
    "round": "1차",
    "total": 1768,
-   "withAudio": 1454,
+   "withAudio": 1764,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/tax_agent_1/main/s0.json": "5a79143fa024103d048a50e90da7db9d9aeca157e5d32b4cef2cdbcb04d8b3cd",
-  "exams/tax_agent_1/main/s1.json": "81c5685abb132b845c628a408757dbdf7fd1947782a55070c8fe8a9b60cfa4cc",
-  "exams/tax_agent_1/main/s2.json": "e40d0bb284ca5f7f81ccc9e09a2e42b8e0fdcaa4091af6b91c2e3cffb9299015",
-  "exams/tax_agent_1/main/s3.json": "6a7a90af7fb5d003502f810cdd6146b7e01312fc09b8b6535477a533987f7d33",
-  "exams/tax_agent_1/main/s4.json": "3a626bfc714c8c65d4a95392d9430a594337b127092f8e37da7e560ffca2db13",
-  "exams/tax_agent_1/main/s5.json": "55b21454de7f5992bd6a110dd2f69ad13be31aec05365b4337cdf67f93a5210d",
-  "audio_index": "56e7ee62945ef7a78acbdc1409db7b0f346d87a92c8af4f2e695639f60330a4f",
+  "exams/tax_agent_1/main/s0.json": "659bcb88f7fc728b76bc8c298da3294a1590b682e3f8e106a556c7e1fa4b7b6a",
+  "exams/tax_agent_1/main/s1.json": "de064ffca84446eaa3bbe9f47faa6651eb326716e46df0ffabd8692d92a9557a",
+  "exams/tax_agent_1/main/s2.json": "117da17c177e53f72a6d0d0fdf7d3f79624be0133071a7f3fa28cf60945af6f4",
+  "exams/tax_agent_1/main/s3.json": "5b0fe0bcc01fa6e759935f182baa7ed3735eb57e2676d26d24743512723190fa",
+  "exams/tax_agent_1/main/s4.json": "d4ca4fb013e24fcda1f55846482fd4aaa4c22a3438162d580affd84a2bec08a5",
+  "exams/tax_agent_1/main/s5.json": "0c17977d80f658c2517b100dadcbc0b9c13848f06e215ddf8662b6549a24703a",
+  "audio_index": "64805d3f20f4273a1309db144da91ebe389bda53ed58d54818879954f62ae8b0",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 35248660,
- "distMB": 33.62
+ "distBytes": 35757580,
+ "distMB": 34.1
 }
