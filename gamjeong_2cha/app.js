@@ -213,7 +213,7 @@
     }
   }
 
-  /* ───────────── 🎧 음성 재생 (4단계 명품 음성 · 제20~29회 320장 × 여/남 640 m4a · 온디맨드 스트리밍) ───────────── */
+  /* ───────────── 🎧 음성 재생 (4단계 명품 음성 · 카드별 여/남 m4a · 온디맨드 스트리밍) ───────────── */
   function audioInfo(id) { return (AUDIO && AUDIO.items && AUDIO.items[id]) || null; }
   function hasAudio(id) { return !!audioInfo(id); }
   function audioPackLabel() {
@@ -221,7 +221,7 @@
     var ts = (AUDIO && AUDIO.totalSec) || {};
     var tot = (Number(ts.female) || 0) + (Number(ts.male) || 0);
     var hh = Math.floor(tot / 3600), mm = Math.floor((tot % 3600) / 60);
-    return '카드 ' + n + '장 · 여/남 ' + f + '개 음성' + (tot ? ' (' + hh + '시간 ' + mm + '분)' : '') + ' · 제20~29회';
+    return '카드 ' + n + '장 · 여/남 ' + f + '개 음성' + (tot ? ' (' + hh + '시간 ' + mm + '분)' : '') + (AUDIO && AUDIO.rounds ? ' · ' + AUDIO.rounds : '');
   }
   function audioDur(id, gender) {
     var it = audioInfo(id);
