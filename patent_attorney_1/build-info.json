@@ -2,9 +2,9 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-30T09:59:00+09:00",
- "buildHash": "ff6d14de",
- "cacheName": "owl-frame-patent_attorney_1-ff6d14de",
+ "builtAt": "2026-12-30T12:18:16+09:00",
+ "buildHash": "c540fd2e",
+ "cacheName": "owl-frame-patent_attorney_1-c540fd2e",
  "total": 3789,
  "counts": {
   "ox": 3789,
@@ -63,14 +63,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/patent_attorney_1/main/s0.json": "c78e90449c6b82aa126ac04a81c7a0f79cd0b7a02518c9646472bdfdbb18e195",
-  "exams/patent_attorney_1/main/s1.json": "69febd688716ea1ad3d139c1b4557cc66bfcdbd13e4443e4c2df5d04d699bf97",
-  "exams/patent_attorney_1/main/s2.json": "80c22a40481727f3822063f09cebefb1c10c27cc7568748ec8177e3c82cd3a54",
+  "exams/patent_attorney_1/main/s0.json": "6bce34fc72946341df3084ed6d41ca317f2fe195cea0ed9704cff27d89493701",
+  "exams/patent_attorney_1/main/s1.json": "077f71779938e7ef5d3e28d2a471bd40ad3803a80f45115fb9752c54d186534c",
+  "exams/patent_attorney_1/main/s2.json": "abe6f9ac95c01b3040546042d0530f4f826d3fe3cc228d9a672461dfc000d2be",
   "audio_index": "0a8a3d512c3fd719bc70968a80fc866dbcbbd094ceff766d6e317b3a8535a7da",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 15378205,
- "distMB": 14.67
+ "distBytes": 14739935,
+ "distMB": 14.06
 }
