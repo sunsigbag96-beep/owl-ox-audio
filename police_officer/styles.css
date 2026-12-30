@@ -2001,11 +2001,23 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 }
 .ess-btn.core.on:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(201, 61, 42, .24), 0 1px 2px rgba(201, 61, 42, .14); }
 .essence-note {
-  margin: 8px 2px 0; text-align: center;
-  font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.4;
+  margin: 8px 2px 0; text-align: left;   /* 3줄 설명 — 왼쪽 정렬 (2026-12-31) */
+  font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.5;
   word-break: keep-all;
+  padding: 0 2px;
 }
+.essence-note .en-line { display: block; }
+.essence-note .en-line + .en-line { margin-top: 2px; }
 .essence-box.on .essence-note { color: var(--ess-ink); }
+/* 🎚️ 난이도 필터 배지 — 단원·과목 카드·과목 상단 배너 (2026-12-31) */
+.dcap {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; white-space: nowrap;
+  color: #8A3A12; background: #FFE9D6; border: 1px solid rgba(201, 61, 42, .30);
+  vertical-align: 1px;
+}
+body.app-theme-dark .dcap { background: rgba(246, 196, 83, .16); color: #fcd34d; border-color: rgba(246, 196, 83, .42); }
 .ess-meta { color: var(--ess-ink); font-weight: 800; }
 .essence-chip {
   display: inline-flex; align-items: center; gap: 3px;

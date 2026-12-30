@@ -2,9 +2,9 @@
  "examId": "police_officer",
  "order": 31,
  "name": "경찰공무원",
- "builtAt": "2026-12-31T07:41:58+09:00",
- "buildHash": "3767743e",
- "cacheName": "owl-frame-police_officer-3767743e",
+ "builtAt": "2026-12-31T08:35:55+09:00",
+ "buildHash": "fdc145a5",
+ "cacheName": "owl-frame-police_officer-fdc145a5",
  "total": 3412,
  "counts": {
   "ox": 3412,
@@ -69,9 +69,9 @@
   "audio_index": "5f72f47c66f06d8780f61c433b8c31c15ce562f0b7d370ee9c81923cd9c0c7aa"
  },
  "iconMode": "copied",
- "files": 20,
- "distBytes": 12995529,
- "distMB": 12.39,
+ "files": 19,
+ "distBytes": 13005351,
+ "distMB": 12.4,
  "sourceCommit": "466da0e03a3e4ddd8ed554813ca30a5a7197d35e",
  "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"
 }
