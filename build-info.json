@@ -2,16 +2,16 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-30T14:52:59+09:00",
- "buildHash": "8095366e",
- "cacheName": "owl-frame-jutaek-myox10",
+ "builtAt": "2026-12-30T16:00:50+09:00",
+ "buildHash": "2c6aa676",
+ "cacheName": "owl-frame-jutaek-myox11",
  "total": 17095,
  "counts": {
   "ox": 15957,
   "calc": 621,
   "short": 517
  },
- "withAudio": 10587,
+ "withAudio": 11487,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "회계원리",
    "round": "1차",
    "total": 3147,
-   "withAudio": 2278,
+   "withAudio": 2576,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 15
@@ -29,7 +29,7 @@
    "name": "공동주택시설개론",
    "round": "1차",
    "total": 3698,
-   "withAudio": 1902,
+   "withAudio": 2292,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 18
@@ -39,7 +39,7 @@
    "name": "민법",
    "round": "1차",
    "total": 5112,
-   "withAudio": 3462,
+   "withAudio": 3674,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 9
@@ -83,16 +83,16 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jutaek/merged/s0.json": "01c647cac31f71b69594be7c60bdc648e3f4abcb00370c11ffee217d3e28bdfb",
-  "exams/jutaek/merged/s1.json": "b26cba7925e6a5e126bffae9d7c01b1458cbeb0053896950ab18ded114bd4aba",
-  "exams/jutaek/merged/s2.json": "bf15ba57b89100a5f03227adea88ae38d308dba5e9035691a0169f98c9bbfcb3",
+  "exams/jutaek/merged/s0.json": "10cccec77a0e5c8564e25b84e7dd265029224b9c32c7f94a2ae9ae752e00e417",
+  "exams/jutaek/merged/s1.json": "218eca690db1c8a1d20523f69473ba84ccf4c3d45b73ef8cd1fdcffb90d73643",
+  "exams/jutaek/merged/s2.json": "1047704fbb509801e40ef215716af5a2111dfc772b2e04e74c37a628c5378363",
   "exams/jutaek/merged/s3.json": "8474545e858625eee88d0d939b92fa1b8c99139c684774193d50a3be1a905c6a",
   "exams/jutaek/merged/s4.json": "248bfc70e359cbba0e09381f336364ea56a496ca7491f009e897950d62df61b3",
-  "audio_index": "234a8e90f2381590baf35c8369e2c2ce051186e1bf43d5920ad6245532c23e62",
+  "audio_index": "301093c568d4be4d1972bf67b895db3f2f3b825532235b4fad0f56352a96bae3",
   "catalog": "12b10180b2846e156cde762965ca050d571558efa6985f75b8401475d7d22df4"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 43786010,
- "distMB": 41.76
+ "distBytes": 44188244,
+ "distMB": 42.14
 }

@@ -102,7 +102,8 @@
   "codes": [
    "soc_off_sw_v7",
    "master_socoffsw_20261230",
-   "master_socoffsw_20261230_w2"
+   "master_socoffsw_20261230_w2",
+   "qonly_socoffsw_20261230_w5"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -202,7 +203,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 320,
+ "withAudio": 360,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -301,13 +302,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 38,
+   "withAudio": 42,
    "audioCounts": {
-    "ox": 38,
+    "ox": 42,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 38,
+   "oxWithAudio": 42,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -321,14 +322,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 20,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
      "ox": 113,
-     "oxWithAudio": 20,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
@@ -406,13 +407,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 33,
+   "withAudio": 36,
    "audioCounts": {
-    "ox": 33,
+    "ox": 36,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 33,
+   "oxWithAudio": 36,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -426,14 +427,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 33,
+     "withAudio": 36,
      "audioCounts": {
-      "ox": 33,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
      "ox": 111,
-     "oxWithAudio": 33,
+     "oxWithAudio": 36,
      "hiddenShort": 0
     }
    ],
@@ -446,6 +447,49 @@
    "total": 161,
    "counts": {
     "ox": 161,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 35,
+   "audioCounts": {
+    "ox": 35,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 35,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "대상별 복지 법령",
+     "total": 161,
+     "counts": {
+      "ox": 161,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 35,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 161,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 6,
+   "name": "인간행동과 사회환경",
+   "round": "필기",
+   "total": 40,
+   "counts": {
+    "ox": 40,
     "calc": 0,
     "short": 0
    },
@@ -462,10 +506,10 @@
    "units": [
     {
      "ui": 0,
-     "name": "대상별 복지 법령",
-     "total": 161,
+     "name": "인간발달·정신역동·체계",
+     "total": 40,
      "counts": {
-      "ox": 161,
+      "ox": 40,
       "calc": 0,
       "short": 0
      },
@@ -475,51 +519,8 @@
       "calc": 0,
       "short": 0
      },
-     "ox": 161,
-     "oxWithAudio": 26,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 6,
-   "name": "인간행동과 사회환경",
-   "round": "필기",
-   "total": 40,
-   "counts": {
-    "ox": 40,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 18,
-   "audioCounts": {
-    "ox": 18,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 18,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "인간발달·정신역동·체계",
-     "total": 40,
-     "counts": {
-      "ox": 40,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 18,
-     "audioCounts": {
-      "ox": 18,
-      "calc": 0,
-      "short": 0
-     },
      "ox": 40,
-     "oxWithAudio": 18,
+     "oxWithAudio": 26,
      "hiddenShort": 0
     }
    ],
@@ -535,13 +536,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 44,
+   "withAudio": 48,
    "audioCounts": {
-    "ox": 44,
+    "ox": 48,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 44,
+   "oxWithAudio": 48,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -555,14 +556,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 34,
+     "withAudio": 38,
      "audioCounts": {
-      "ox": 34,
+      "ox": 38,
       "calc": 0,
       "short": 0
      },
      "ox": 226,
-     "oxWithAudio": 34,
+     "oxWithAudio": 38,
      "hiddenShort": 0
     },
     {
@@ -640,13 +641,13 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 24,
+   "withAudio": 36,
    "audioCounts": {
-    "ox": 24,
+    "ox": 36,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 24,
+   "oxWithAudio": 36,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -660,14 +661,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 24,
+     "withAudio": 36,
      "audioCounts": {
-      "ox": 24,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
      "ox": 67,
-     "oxWithAudio": 24,
+     "oxWithAudio": 36,
      "hiddenShort": 0
     }
    ],

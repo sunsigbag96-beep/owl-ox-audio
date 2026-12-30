@@ -2,16 +2,16 @@
  "examId": "police_admin",
  "order": 49,
  "name": "경찰공무원 경찰학",
- "builtAt": "2026-12-30T15:26:01+09:00",
- "buildHash": "1d1a1ff6",
- "cacheName": "owl-frame-police_admin-1d1a1ff6",
+ "builtAt": "2026-12-30T16:00:51+09:00",
+ "buildHash": "5ec383b9",
+ "cacheName": "owl-frame-police_admin-5ec383b9",
  "total": 1286,
  "counts": {
   "ox": 1286,
   "calc": 0,
   "short": 0
  },
- "withAudio": 320,
+ "withAudio": 920,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "경찰학",
    "round": "필기",
    "total": 1286,
-   "withAudio": 320,
+   "withAudio": 920,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 13
@@ -43,12 +43,12 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/police_admin/main/s0.json": "06fbe9e7fd2a1d4fa8a3605d530eac222095be137949a9fadf9b1f92bc4c1769",
-  "audio_index": "6fa739cbe928fa3aa0d723fd3135f32905402d58a9347d6d8492c4238fd3b541",
+  "exams/police_admin/main/s0.json": "12c5686e27053e1cbc89ef763c73eaf71ad40e91972ac67509cedf37d0d8446d",
+  "audio_index": "91b287fe6de8ce228afc54d0be1e1a689982cf1b70b16a760af715ed4190bda6",
   "catalog": "bcf1e84057d5831742f752a9763de1cbab6f343d57007d140ad707cbb169ec1d"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 5293746,
- "distMB": 5.05
+ "distBytes": 5577644,
+ "distMB": 5.32
 }
