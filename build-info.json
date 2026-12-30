@@ -2,16 +2,16 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-30T23:32:07+09:00",
- "buildHash": "60edbf99",
- "cacheName": "owl-frame-jutaek-myox16",
+ "builtAt": "2026-12-31T06:11:15+09:00",
+ "buildHash": "976b8b82",
+ "cacheName": "owl-frame-jutaek-myox17",
  "total": 17095,
  "counts": {
   "ox": 15957,
   "calc": 621,
   "short": 517
  },
- "withAudio": 16794,
+ "withAudio": 16828,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "회계원리",
    "round": "1차",
    "total": 3147,
-   "withAudio": 3119,
+   "withAudio": 3132,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 15
@@ -39,7 +39,7 @@
    "name": "민법",
    "round": "1차",
    "total": 5112,
-   "withAudio": 5036,
+   "withAudio": 5041,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 9
@@ -49,7 +49,7 @@
    "name": "주택관리관계법규",
    "round": "2차",
    "total": 2505,
-   "withAudio": 2471,
+   "withAudio": 2483,
    "allowShort": true,
    "hiddenShort": 0,
    "units": 13
@@ -59,7 +59,7 @@
    "name": "공동주택관리실무",
    "round": "2차",
    "total": 2633,
-   "withAudio": 2575,
+   "withAudio": 2579,
    "allowShort": true,
    "hiddenShort": 0,
    "units": 15
@@ -83,16 +83,16 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jutaek/merged/s0.json": "6fcf4d2a669d1b0106a6e440d94cba5cbc6ddc6fd8676d4e16077d9f13035082",
-  "exams/jutaek/merged/s1.json": "82893f090671706d5b76c273df542ff1213b6bdfe84b5e79a97938492aba3caa",
-  "exams/jutaek/merged/s2.json": "a7743e6040e7ff8101a83788e944116de993c2a2cbc16c8dd73429f37e185eed",
-  "exams/jutaek/merged/s3.json": "8616fc38f59c344e227dace73da97c0cf206f659174edf9e603b821f40aa2bdc",
-  "exams/jutaek/merged/s4.json": "13ea80fb9921d73f34d16f983f0d271028b642797b515cc833b54087ce4482db",
-  "audio_index": "448b04c97fc8679c8365fc0ebb74d15cbae7a7596366ace8a6e8c8248d831395",
+  "exams/jutaek/merged/s0.json": "4d630172bacdbe29c07cdcf238454977a239296b3427b42b03940f56eacd57c7",
+  "exams/jutaek/merged/s1.json": "7cd86324f0ec343ae20ab5f9b863a04f245b626f44b1b2525b2dfef895e27ed2",
+  "exams/jutaek/merged/s2.json": "b7e3656e4e32b0026b17199a77feb3095da90e3e34266248847a06ed30aaba1d",
+  "exams/jutaek/merged/s3.json": "26aed4b34fbee6418b3695ab2c0a91260c3fb6a7cff8007406a13f23168148a6",
+  "exams/jutaek/merged/s4.json": "fe1ef5121d8bf7fd86aa0fc90a711d6387ccd67330ae6aadef0d97a1bc3e7a01",
+  "audio_index": "51f77a41dbc24ade4304be01c13ca714075c92d96a579fed988e3c1ff486545f",
   "catalog": "12b10180b2846e156cde762965ca050d571558efa6985f75b8401475d7d22df4"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 46640600,
- "distMB": 44.48
+ "distBytes": 47019121,
+ "distMB": 44.84
 }
