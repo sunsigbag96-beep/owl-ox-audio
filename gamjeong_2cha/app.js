@@ -979,16 +979,47 @@
   }
 
   function audioHtml(c) {
-    // 오디오는 아직 녹음 전 — 재생 버튼 없이 최소 표시만 (요청 0 · 에러 0)
-    return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
-      '<span class="ab-na-ico">🔇</span>' +
-      '<span class="ab-na"><b>음성 준비 중</b><small>이 카드의 음성 해설은 아직 준비 중입니다</small></span>' +
+    if (!hasAudio(c.id)) {
+      return '<div class="audiobar disabled" id="audiobar" data-state="none">' +
+        '<span class="ab-na-ico">🔇</span>' +
+        '<span class="ab-na"><b>음성 준비 중</b><small>이 카드의 음성 해설은 아직 준비 중입니다</small></span>' +
+        '</div>';
+    }
+    var g = P.audio.gender === 'male' ? 'male' : 'female';
+    var rate = Number(P.audio.rate) || 1;
+    var dur = audioDur(c.id, g);
+    var playing = audio.playing && audio.cardId === c.id;
+    var autoOn = !!P.audio.autoNext;
+    var ratesHtml = RATES.map(function (r) {
+      return '<button class="' + (r === rate ? 'on' : '') + '" data-act="audio-rate" data-v="' + r + '" aria-pressed="' + (r === rate ? 'true' : 'false') + '">' + rateLabel(r) + '</button>';
+    }).join('');
+    return '<div class="audiobar' + (playing ? ' playing' : '') + '" id="audiobar" data-audio-id="' + esc(c.id) + '" data-state="' + (playing ? 'playing' : 'idle') + '">' +
+      '<div class="ab-main">' +
+        '<button class="ab-play' + (playing ? ' playing' : '') + '" data-act="audio-toggle" aria-label="' + (playing ? '음성 일시정지' : '음성 듣기') + '">' + (playing ? '⏸ <span>일시정지</span>' : '▶ <span>듣기</span>') + '</button>' +
+        '<div class="ab-mid">' +
+          '<div class="ab-line"><b class="ab-title">🎧 4단계 명품 음성</b><span class="ab-time">-' + fmtAudioTime(dur) + '</span></div>' +
+          '<div class="ab-progwrap" data-act="audio-seek" role="slider" aria-label="음성 진행 위치" aria-valuemin="0" aria-valuemax="' + Math.round(dur) + '" aria-valuenow="0">' +
+            '<div class="ab-prog"><i class="ab-fill"></i></div>' +
+          '</div>' +
+          '<div class="ab-elapsed">0:00 / ' + fmtAudioTime(dur) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ab-opts">' +
+        '<div class="seg" role="group" aria-label="목소리"><button class="' + (g === 'female' ? 'on' : '') + '" data-act="audio-gender" data-v="female" aria-pressed="' + (g === 'female' ? 'true' : 'false') + '">여</button><button class="' + (g === 'male' ? 'on' : '') + '" data-act="audio-gender" data-v="male" aria-pressed="' + (g === 'male' ? 'true' : 'false') + '">남</button></div>' +
+        '<div class="seg" role="group" aria-label="배속">' + ratesHtml + '</div>' +
+        '<button class="ab-auto' + (autoOn ? ' on' : '') + '" data-act="audio-autonext" aria-pressed="' + (autoOn ? 'true' : 'false') + '" aria-label="다음 카드 자동 이동">↻ 자동 이동 <span class="ab-auto-state">' + (autoOn ? 'ON' : 'OFF') + '</span></button>' +
+      '</div>' +
       '</div>';
   }
 
   function settingsHtml() {
     var th = (P.theme === '2' || P.theme === '3') ? P.theme : '1';
     var nDone = Object.keys(P.done).length, nRev = Object.keys(P.review).length, nWrong = Object.keys(P.wrong).length, nHist = (P.history || []).length;
+    var g = P.audio.gender === 'male' ? 'male' : 'female';
+    var rate = Number(P.audio.rate) || 1;
+    var rateBtns = RATES.map(function (r) {
+      return '<button class="' + (r === rate ? 'on' : '') + '" data-act="set-rate" data-v="' + r + '" aria-pressed="' + (r === rate ? 'true' : 'false') + '">' + rateLabel(r) + '</button>';
+    }).join('');
     var themeOpts = THEMES.map(function (t) {
       return '<button class="theme-opt' + (th === t.id ? ' on' : '') + '" data-act="set-theme" data-v="' + t.id + '" aria-pressed="' + (th === t.id ? 'true' : 'false') + '">' +
         '<span class="tp-swatch tp' + t.id + '"><i></i><i></i><i></i></span>' +
@@ -1005,8 +1036,11 @@
         '<div class="set-body">' +
           '<section class="set-sec"><div class="set-label">앱 테마<small>탭 한 번으로 앱 전체 색이 바뀌고 자동 저장됩니다</small></div>' +
             '<div class="theme-opts" role="group" aria-label="앱 테마">' + themeOpts + '</div></section>' +
-          '<section class="set-sec"><div class="set-label">음성 안내<small>이 앱은 음성 해설을 아직 준비 중입니다</small></div>' +
-            '<div class="infocard" style="margin:0"><p>음성 준비 중 — 녹음이 끝나면 카드 화면에서 바로 들을 수 있습니다.</p></div></section>' +
+          '<section class="set-sec"><div class="set-label">음성 기본 설정<small>' + audioPackLabel() + '</small></div>' +
+            '<div class="set-row"><b>기본 목소리</b><div class="seg" role="group" aria-label="기본 목소리"><button class="' + (g === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female" aria-pressed="' + (g === 'female' ? 'true' : 'false') + '">여</button><button class="' + (g === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male" aria-pressed="' + (g === 'male' ? 'true' : 'false') + '">남</button></div></div>' +
+            '<div class="set-row"><b>기본 배속</b><div class="seg" role="group" aria-label="기본 배속">' + rateBtns + '</div></div>' +
+            '<button class="switchrow' + (P.audio.autoNext ? ' on' : '') + '" data-act="toggle-autonext" aria-pressed="' + (P.audio.autoNext ? 'true' : 'false') + '"><span class="sw-t"><b>다음 카드 자동재생</b><span>음성이 끝나면 다음 카드로 넘어가 저절로 이어서 재생합니다</span></span><span class="sw"><i></i></span></button>' +
+          '</section>' +
           '<section class="set-sec"><div class="set-label">학습 진도 초기화<small>암기 완료 · 다시 볼 것 · 암기 점검 기록 · 오답노트가 모두 지워집니다 (테마 설정은 유지)</small></div>' + resetBlock + '</section>' +
           '<p class="set-foot">학습 기록은 이 기기에만 저장됩니다 · v2 · ' + esc(D && D.meta ? D.meta.buildHash || '' : '') + '</p>' +
         '</div>' +
@@ -1996,10 +2030,13 @@
 
   /* ───────────── 시작 ───────────── */
   function boot() {
-    fetch('data/cards.json', { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) {
-        AUDIO = null;
+    Promise.all([
+      fetch('data/cards.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      fetch('data/audio.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ])
+      .then(function (arr) {
+        var d = arr[0];
+        AUDIO = (arr[1] && arr[1].items) ? arr[1] : null;
         D = d;
         D.cards.forEach(function (c) { byId[c.id] = c; });
         loadState();
