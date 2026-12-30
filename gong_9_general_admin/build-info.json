@@ -1,0 +1,183 @@
+{
+ "examId": "gong_9_general_admin",
+ "order": 29,
+ "name": "9급 행정직",
+ "builtAt": "2026-12-31T08:21:20+09:00",
+ "buildHash": "24a22237",
+ "cacheName": "owl-frame-gong_9_general_admin-24a22237",
+ "total": 5865,
+ "counts": {
+  "ox": 5865,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 5855,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "국어",
+   "round": "필기",
+   "total": 198,
+   "withAudio": 195,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 11,
+   "parts": 5
+  },
+  {
+   "si": 1,
+   "name": "영어",
+   "round": "필기",
+   "total": 88,
+   "withAudio": 88,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7,
+   "parts": 4
+  },
+  {
+   "si": 2,
+   "name": "한국사",
+   "round": "필기",
+   "total": 928,
+   "withAudio": 926,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 15,
+   "parts": 7
+  },
+  {
+   "si": 3,
+   "name": "행정법총론",
+   "round": "필기",
+   "total": 2591,
+   "withAudio": 2589,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 12,
+   "parts": 6
+  },
+  {
+   "si": 4,
+   "name": "행정학개론",
+   "round": "필기",
+   "total": 2060,
+   "withAudio": 2057,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 11,
+   "parts": 6
+  }
+ ],
+ "units": 56,
+ "conceptRooms": 280,
+ "parts": 28,
+ "dataEmpty": false,
+ "devNote": "격리 시제품 — gh-pages f7fcf6af5 의 9급 행정직 5과목 앱(gong_9_korean·gong_9_english·gong_9_history·gong_9_admin_law·gong_9_admin_sci)을 단일 gong_9_general_admin로 병합(로컬 전용 · 배포 0).",
+ "sourceCommit": "f7fcf6af5febdf1f29e45074f78197a923a46d2b",
+ "frameCommit": "f7fcf6af5 (gong_9_history = core5-ux 12-31 배포본 · core3+난이도+강의 프레임)",
+ "difficulty": {
+  "total": 5865,
+  "fromSource": 5865,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 1309,
+   "medium": 4221,
+   "hard": 335
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "dedupe": {
+  "applied": true,
+  "normalization": "NFKC + lowercase + strip whitespace/punctuation/brackets/quotes",
+  "groups": 3,
+  "removed": 3,
+  "sourceTotal": 5868,
+  "finalTotal": 5865,
+  "strictWhitespaceGroups": 1
+ },
+ "sourceSnapshot": {
+  "sourceCommit": "f7fcf6af5febdf1f29e45074f78197a923a46d2b",
+  "data/questions/s0.json": "e59645cd126cb8c591e444821527cab8970eb9fafc7b3be2e72ab4b49c5f129e",
+  "data/questions/s1.json": "29b211e7721fb47b2639cd897f1707217b380be3394368fd2e6ccca0807af826",
+  "data/questions/s2.json": "8b264388e6cacc391435a97c05308fee164c5d7e52c48f8a5215983bc88b38a4",
+  "data/questions/s3.json": "32c8f93827776a630f5f594f996596be3704c500573f07b05de63bab95e18e2c",
+  "data/questions/s4.json": "08f97f2694604861b9e04f1b2fa251112b4136d91055bb1c4ca7e07ad21db287",
+  "data/exam.json": "d32d399714a783124c6d7bdd70a65d85157da457f68af08ff90897a1606ca006",
+  "data/ach-index.json": "a0fd5a2aba5368aa6f13eec83488779163877f3803c5024fc6beb6218c48ec9b",
+  "data/audio/index.json": "32b74d206fc3fe71bef414ecec35538e7617550924f0432e5dfa5f7bed62094c"
+ },
+ "mergedFrom": {
+  "gong_9_korean": {
+   "examJson": "e918c9ccac97af214e8048f0d6305812705459bd7b2373ae99b3ed14bf2ed491",
+   "questions": {
+    "s0.json": "df6db1a2c0a86bf1ce6874072d5702de5724867f10a577f072315461e3565bf7",
+    "s1.json": "98f92f3fe1d1bbf60870442e0930e873f08ebee441f5c3072062944bee026b99",
+    "s2.json": "229665750a54f5d2ffcff5f6894e855dc230c7cd4c6727eb7efd2101c98ae466",
+    "s3.json": "e79216ec64451d34cbfc56f5b8376888984d5b55b147b09e5c59d2fef2ee135b",
+    "s4.json": "6a5add19564eaaa57378bb136342721dc5c01d62555cef7e8563a4a32483537c"
+   },
+   "achIndex": "5e1e5aab88f6187c476c2f895bb621927bef7ebf3aa43d4843a9f9083288f3d5",
+   "audioIndex": "1f469ded642d4665c76bc67858bc64f1e203803a12165f4a960b5ff0ebdd2d3a"
+  },
+  "gong_9_english": {
+   "examJson": "d113f45c7e9ed7a1a18791d3a61c4a9f7d938e359e218d0d86713736f829079a",
+   "questions": {
+    "s0.json": "fbf6025648d9a210ee4ab8022cea07221be4a900afd7c3ba911a2b0b4f7334de",
+    "s1.json": "4771ab40dabf4b5fdcd30c5e6f1247ac2ef07c9e7c63a78c563feec9e95fe8bc",
+    "s2.json": "c3026c824aa568b21e805825260e1a448b6eb0de0068887524cab4be7c42e3ec",
+    "s3.json": "0fee762e8af66e0239df8c7eac9432233992ebd78b76fa937460e9a1bc7c9032"
+   },
+   "achIndex": "c73c4aed49e56be382eb7592800f3c0cf165071541676ce1bda1dcb038775758",
+   "audioIndex": "0ba83503d72fcb6bc9b08826a9c222119891557013dd6ee09c2fa0cd94b645e8"
+  },
+  "gong_9_history": {
+   "examJson": "dbf2ee5c95d82cff948bc4fe30f11245485a4681e1b9ba2d18df506fa45ea425",
+   "questions": {
+    "s0.json": "7a90cb5579ad55a0d23354b95e1023d4abba96574984ddde486f34cc8eea75b7",
+    "s1.json": "55abcd69c739ef7d9eca951c596c073eae666c1cfadbe5b3c2bbfa786e1c5dc3",
+    "s2.json": "ae2463f3c087ac9ef21d0f51b59a3894ffb888951296686745f37047b82a7d89",
+    "s3.json": "8489383c0dc3c83e17ae1fc171f2a73039b918877d63c31944add2335af1bb70",
+    "s4.json": "2ade3472c556f4fd9ee2137dbf23d0311089bc197463b277d8da22d6cf74fce3",
+    "s5.json": "399ec127f8e28b98b0ffc342d6535ecca2269c27c08020f3d0c6b3f858d69f81",
+    "s6.json": "ca71909ac3bc80e8fa442f96c43d7e89158647ecb683070d7a33419409236f10"
+   },
+   "achIndex": "184c9fb705df33bc2b3c2aa4c1f5bb4c2d70ead23c923e6d29b206464229e53f",
+   "audioIndex": "dd7eb241dea886f33abb045fbd4c01f1fea927788882dd0bb4cb518755468b58"
+  },
+  "gong_9_admin_law": {
+   "examJson": "374612cb5a995fb7b95e165c1f6fffc8e626c20d070f40cb04bed1c59748ad95",
+   "questions": {
+    "s0.json": "6dcf5e6ea5dcee1bb3217daea3ff0e32e60da3f4df68811f753d4024be390b66",
+    "s1.json": "9d67dba916a7ba70cbe931525763f80888e122787df0e7fb5a7025c808942159",
+    "s2.json": "a024110451895ba3f476126b37fa057e8931255e55d8a93710093c5d787387d4",
+    "s3.json": "ef464815a43a7963a5baa72c864554fa2594d0d3f77378047c325ac59d95ea88",
+    "s4.json": "e5c33cd19511dca4525064cfd212b313e46c7e0527b1324aea258b322fd77f59",
+    "s5.json": "dd6f50c410c023f420349150b56a05b769ccd99fccf62020b5fb4f51e5f10f5b"
+   },
+   "achIndex": "e143ae8f3ea0690854200f22e5dc5fa43250ba033434ff12c219852415c8fe7b",
+   "audioIndex": "857b61b72c3ebe5efe27192412c468afde1a2c1fda6e61f0b00156085c4c01f1"
+  },
+  "gong_9_admin_sci": {
+   "examJson": "130fa514cb67586d7311ddd587f879874748ae2502ebe9f86c73d2a2646e9888",
+   "questions": {
+    "s0.json": "e486d99c1a9cff983b2ad2194eb765806a560a606fc1a382115d2a36b5dddc79",
+    "s1.json": "a599cc12b186310b837570f777b9dafb92989d8be13ac6d2777d701f75b367d3",
+    "s2.json": "c040ed36a8687817a96adca6355b6d44fe7d4391fe98798b26af0ca58edb7cc6",
+    "s3.json": "51179c741769a80bfced631f5833c97e02f60d408385f70ba7a7ec9665ab255f",
+    "s4.json": "eade6168f93bd9230452e8812ed3bb9a870d34f4198e7cf0147fb9c81e53de12",
+    "s5.json": "0af2ee385acb4ed5da43c0a8ed873ed9f36dc5c6d1f955fe54c49f2a4d81c76e"
+   },
+   "achIndex": "e8716944f2fb20f02bfd40cb801bc29815d072cf7ba5ebb91f0bf0d41435d26f",
+   "audioIndex": "4685215a08c05da49df2f545e8a51b5685a3d9be2e250a44573106fa9b996502"
+  }
+ },
+ "iconMode": "copied",
+ "files": 21,
+ "distBytes": 24463567,
+ "distMB": 23.33
+}
