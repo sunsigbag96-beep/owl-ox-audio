@@ -2,9 +2,9 @@
  "examId": "gong_9_admin_law",
  "order": 29,
  "name": "9급 행정법총론",
- "builtAt": "2026-12-30T09:23:17+09:00",
- "buildHash": "02e01ca3",
- "cacheName": "owl-frame-gong_9_admin_law-02e01ca3",
+ "builtAt": "2026-12-30T12:31:35+09:00",
+ "buildHash": "6c6f40b3",
+ "cacheName": "owl-frame-gong_9_admin_law-6c6f40b3",
  "total": 2594,
  "counts": {
   "ox": 2594,
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_admin_law/main/s0.json": "6df47e39d292f510f8a1a4f8e76c37851a9342396e4ef63f5d3b4ff04bd97159",
-  "exams/gong_9_admin_law/main/s1.json": "d017509efdb6b1d62978d55d422720d18b908c9c06b9612f31c381f64d1c94c4",
-  "exams/gong_9_admin_law/main/s2.json": "9c9300118712aa5df515907509bc35536b5f89de7a4f71db0d4834a3b793c0bb",
-  "exams/gong_9_admin_law/main/s3.json": "873aa63725920069e83f5cef76c4fea9b3f699a65039861ab26eab879738e622",
-  "exams/gong_9_admin_law/main/s4.json": "b432c8f068a1cf515aa2dd598d68e359d7c6fb981f097cbc5ed71275e3e3bdb6",
-  "exams/gong_9_admin_law/main/s5.json": "9e980cf3c4c3c873313fe421a949dbb52dd78ef0ad2beb26bee2b77c6d69b3a1",
+  "exams/gong_9_admin_law/main/s0.json": "82133e0f0168063ea98dbae78912c3e01ee07a76fc9a0b30163cb996b6d23063",
+  "exams/gong_9_admin_law/main/s1.json": "9ea02705e6eeb0e046e1fce5cb0ae1f40476b89c118dfba77b439ac834df3843",
+  "exams/gong_9_admin_law/main/s2.json": "b6a8e5243138aef5e48979d8d836ec95867077edc4c5f9d06d9db334b7a3bfe3",
+  "exams/gong_9_admin_law/main/s3.json": "fa4b6fff0b47f3ee7cb4486fac5c83b2a6e4d519b82b6b3dcc2427cc3c022e35",
+  "exams/gong_9_admin_law/main/s4.json": "f56f66e582acb0244399114b73ace02c1a3a51666449117767eecba7bf53a276",
+  "exams/gong_9_admin_law/main/s5.json": "8bd300d55d1e462132e5633cebe4650b0e0648cc0fefcc306a0c655bed030a5c",
   "audio_index": "eac83a234a8c906a0bc94a54c437abb27013df72f9b9ac26a74a0022fb65dcd8",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 12152947,
- "distMB": 11.59
+ "distBytes": 11531382,
+ "distMB": 11.0
 }
