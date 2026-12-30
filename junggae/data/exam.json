@@ -141,7 +141,8 @@
    "qonly_junggae_20261230_w5",
    "qonly_junggae_20261230_w6",
    "master_junggae_20261230_w6",
-   "qonly_junggae_20261230_w7"
+   "qonly_junggae_20261230_w7",
+   "qonly_junggae1_rerecord_20261231_w9"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -265,7 +266,7 @@
   "calc": 597,
   "short": 0
  },
- "withAudio": 15447,
+ "withAudio": 15448,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -578,13 +579,13 @@
     "calc": 32,
     "short": 0
    },
-   "withAudio": 2883,
+   "withAudio": 2884,
    "audioCounts": {
-    "ox": 2851,
+    "ox": 2852,
     "calc": 32,
     "short": 0
    },
-   "oxWithAudio": 2851,
+   "oxWithAudio": 2852,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -674,14 +675,14 @@
       "calc": 17,
       "short": 0
      },
-     "withAudio": 1174,
+     "withAudio": 1175,
      "audioCounts": {
-      "ox": 1157,
+      "ox": 1158,
       "calc": 17,
       "short": 0
      },
      "ox": 1249,
-     "oxWithAudio": 1157,
+     "oxWithAudio": 1158,
      "hiddenShort": 0
     },
     {

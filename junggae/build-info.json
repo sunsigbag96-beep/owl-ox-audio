@@ -2,16 +2,16 @@
  "examId": "junggae",
  "order": 2,
  "name": "공인중개사",
- "builtAt": "2026-12-31T00:49:24+09:00",
- "buildHash": "17433c5a",
- "cacheName": "owl-frame-junggae-17433c5a",
+ "builtAt": "2026-12-31T06:11:10+09:00",
+ "buildHash": "72ec5a60",
+ "cacheName": "owl-frame-junggae-72ec5a60",
  "total": 16369,
  "counts": {
   "ox": 15772,
   "calc": 597,
   "short": 0
  },
- "withAudio": 15447,
+ "withAudio": 15448,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -29,7 +29,7 @@
    "name": "민법 및 민사특별법",
    "round": "1차",
    "total": 3120,
-   "withAudio": 2883,
+   "withAudio": 2884,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/junggae/merged/s0.json": "021eff2831131bef6467b21cc5520f98bb76896c873719bc6b0d1ffb55b4b475",
-  "exams/junggae/merged/s1.json": "fafac591655bd3ec3df2c2810788473d33f1dfffce56597133bfcb03675062ea",
-  "exams/junggae/merged/s2.json": "cc82be43d9ce9b807d1ad7d18bf9bdc9e5a05b33a0e0f328ac7f3ed9a1937cf9",
-  "exams/junggae/merged/s3.json": "38e69cda94dfd80e84dc336c3d3e0ef75065c7674178ce531bfaadb41407c307",
-  "exams/junggae/merged/s4.json": "04f8b2f0c612ab53d6fac75c28aa61c45a80de6760c63d18c39b699c6646a858",
-  "exams/junggae/merged/s5.json": "c748dd065c16403efcde62a0e5846e005c5350ed2b32f530f82647264183dd3c",
-  "audio_index": "0dfc7372ed87401aae2c914731328e1704055890974fd5774c920f0b6de771eb",
+  "exams/junggae/merged/s0.json": "97f28c1ece0fdc4f5f228943e9e610673b025584756c6c7dcb6c9826b9b2db4c",
+  "exams/junggae/merged/s1.json": "c8cb9089994421310c0f41287a17c3bf17f6c3c0562ac32d171f20900e203e65",
+  "exams/junggae/merged/s2.json": "6938f63e9c7dca71c34fd7a47b1e64565a113bc6650bf752924b5f5531f5fdce",
+  "exams/junggae/merged/s3.json": "83c95689bc69240407818cd91ebda04a2d3ac63f4a9363c999b41cae7ca97b0f",
+  "exams/junggae/merged/s4.json": "683a7b29240804499635989fcd64fd6e2f922ed05c18b69a267d7bbbef257d47",
+  "exams/junggae/merged/s5.json": "c592b43fba60bcad1d9cf7d99db8b01cd3b5342e6e11046d04a67b95b3b427bd",
+  "audio_index": "8a30f3ea9a87703a149d0df8263f20ef72994a874882f8cea95b51032116ca29",
   "catalog": "12b10180b2846e156cde762965ca050d571558efa6985f75b8401475d7d22df4"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 52387375,
- "distMB": 49.96
+ "distBytes": 52429067,
+ "distMB": 50.0
 }
