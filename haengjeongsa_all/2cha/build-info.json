@@ -1,8 +1,8 @@
 {
  "examId": "haengjeongsa_2cha",
  "name": "행정사 2차 핵심 쟁점 기출카드",
- "builtAt": "2026-12-31T06:00:15+09:00",
- "buildHash": "2fc0274a",
+ "builtAt": "2027-01-01T00:29:33+09:00",
+ "buildHash": "2a3f6140",
  "count": 355,
  "counts": {
   "refined": 30,
@@ -794,6 +794,6 @@
   "sw.js"
  ],
  "fileCount": 724,
- "distBytes": 225536937,
+ "distBytes": 225536929,
  "source": "work/gichul-2cha/qnet2cha-expanded/all_cards.json + 2cha-cards-3exams-100/*_cards_*.json"
 }
