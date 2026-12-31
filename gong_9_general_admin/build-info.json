@@ -2,16 +2,16 @@
  "examId": "gong_9_general_admin",
  "order": 29,
  "name": "9급 행정직",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "4eb39050",
- "cacheName": "owl-frame-gong_9_general_admin-4eb39050",
+ "builtAt": "2027-01-01T05:55:37+09:00",
+ "buildHash": "64568873",
+ "cacheName": "owl-frame-gong_9_general_admin-64568873",
  "total": 5865,
  "counts": {
   "ox": 5865,
   "calc": 0,
   "short": 0
  },
- "withAudio": 5855,
+ "withAudio": 5865,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "국어",
    "round": "필기",
    "total": 198,
-   "withAudio": 195,
+   "withAudio": 198,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 11,
@@ -41,7 +41,7 @@
    "name": "한국사",
    "round": "필기",
    "total": 928,
-   "withAudio": 926,
+   "withAudio": 928,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 15,
@@ -52,7 +52,7 @@
    "name": "행정법총론",
    "round": "필기",
    "total": 2591,
-   "withAudio": 2589,
+   "withAudio": 2591,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 12,
@@ -63,7 +63,7 @@
    "name": "행정학개론",
    "round": "필기",
    "total": 2060,
-   "withAudio": 2057,
+   "withAudio": 2060,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 11,
@@ -102,14 +102,14 @@
  },
  "sourceSnapshot": {
   "sourceCommit": "f7fcf6af5febdf1f29e45074f78197a923a46d2b",
-  "data/questions/s0.json": "e59645cd126cb8c591e444821527cab8970eb9fafc7b3be2e72ab4b49c5f129e",
-  "data/questions/s1.json": "29b211e7721fb47b2639cd897f1707217b380be3394368fd2e6ccca0807af826",
-  "data/questions/s2.json": "8b264388e6cacc391435a97c05308fee164c5d7e52c48f8a5215983bc88b38a4",
-  "data/questions/s3.json": "32c8f93827776a630f5f594f996596be3704c500573f07b05de63bab95e18e2c",
-  "data/questions/s4.json": "08f97f2694604861b9e04f1b2fa251112b4136d91055bb1c4ca7e07ad21db287",
-  "data/exam.json": "d32d399714a783124c6d7bdd70a65d85157da457f68af08ff90897a1606ca006",
+  "data/questions/s0.json": "3a4b0590a333f18e3c305344f7fdaaf80ee8aaba6b6cf5515727213821a3ae34",
+  "data/questions/s1.json": "53135fe72b88e16e11a9b2b7623c1de50ce4eaf203de6021ccc61381d36bfa1a",
+  "data/questions/s2.json": "080c695b30682b21a32018ed2fc136cd689259378c90e881ee5ee4c2472dae79",
+  "data/questions/s3.json": "2c77f98d749e78bf8a21246da4c156c796e4ce54211c7e3606b5712f84be9196",
+  "data/questions/s4.json": "2e79a12639d67cadca7560bf03425e04536b94639a0ac3260748d86c7cb19a16",
+  "data/exam.json": "7cced97da883221f7f5b66021d18b292bcab2058b0cd7ceb74ff08cef053fd92",
   "data/ach-index.json": "a0fd5a2aba5368aa6f13eec83488779163877f3803c5024fc6beb6218c48ec9b",
-  "data/audio/index.json": "32b74d206fc3fe71bef414ecec35538e7617550924f0432e5dfa5f7bed62094c"
+  "data/audio/index.json": "1f5c15de39021ce2534ff55170cfd183b6796cdb84d05cee2b48e96a80b4af1a"
  },
  "mergedFrom": {
   "gong_9_korean": {
@@ -178,6 +178,7 @@
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 24469012,
- "distMB": 23.34
+ "distBytes": 21511006,
+ "distMB": 20.51,
+ "noAudioItems": 0
 }
