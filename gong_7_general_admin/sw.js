@@ -1,10 +1,10 @@
-/* 7급 행정직(헌법·행정법·행정학 3과목 통합 · gong_7_general_admin) — 부엉이 학습 서비스 워커 (오프라인 앱 껍데기·문항 캐시. 아나운서 음성은 외부 호스팅 그대로 스트리밍)
+/* 7급 행정직 4과목 완전판(헌법·행정법·행정학·경제학 · gong_7_general_admin) — 부엉이 학습 서비스 워커 (오프라인 앱 껍데기·문항 캐시. 아나운서 음성은 외부 호스팅 그대로 스트리밍)
  * build_exam.py 가 시험별 이름·캐시 이름·핵심 파일 목록으로 자동 생성한다.
  * 앱 껍데기(app.js)는 기본적으로 서비스 워커를 등록하지 않는다 — PWA/TWA 로 출시할 때
  * index.html 끝에 다음 한 줄을 넣거나 registerSw.js 를 추가한다:
  *   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
  */
-var CACHE = 'owl-frame-gong_7_general_admin-3b794500';
+var CACHE = 'owl-frame-gong_7_general_admin-1c55d4d8';
 // 이 시험 앱의 옛 캐시만 지운다 — 같은 오리진(GitHub Pages)의 다른 시험 앱 캐시(예: owl-frame-junggae-*)는 건드리지 않는다 (2026-12-26 크로스체크 P1)
 var CACHE_PREFIX = CACHE.replace(/[^-]+$/, '');
 var CORE = [
@@ -20,6 +20,7 @@ var CORE = [
   "./data/questions/s0.json",
   "./data/questions/s1.json",
   "./data/questions/s2.json",
+  "./data/questions/s3.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
