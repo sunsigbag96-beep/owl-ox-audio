@@ -1,0 +1,833 @@
+{
+ "schemaVersion": 1,
+ "examId": "nomusa1_intro",
+ "order": 25,
+ "name": "공인노무사 1차 입문",
+ "nameLong": "공인노무사 1차 입문 — 노동법(1)·노동법(2)·민법·사회보험법·경제학원론·경영학개론 6과목 · 1:1 OX 6,576문항(기출 6,466 + 자체 창작 110)",
+ "shortName": "노무사1차OX",
+ "appTitle": "부엉이 공인노무사 1차 입문 기출 OX 문제집",
+ "appName": "부엉이 공인노무사 1차 입문 기출 OX 문제집",
+ "description": "공인노무사 1차 6과목(노동법(1)·노동법(2)·민법·사회보험법·경제학원론·경영학개론) Q-Net 공개 기출 제24~31·33~35회(2015~2022·2024~2026, 11회차) 5선지 1:1 OX 6,576문항(기출 6,466 + 기존 자체 창작 110문항)을 세부 개념 200개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 6536문항.",
+ "brand": {
+  "sub": "1차 6과목 · 1:1 OX 6,576 · 200개념",
+  "mascotVariant": {
+   "id": "labor",
+   "label": "딥 아메시스트 노무 부엉이",
+   "concept": "노동법·민법 · 딥 아메시스트 퍼플",
+   "prop": "gavel",
+   "deco": "people"
+  }
+ },
+ "theme": {
+  "themeColor": "#432258",
+  "backgroundColor": "#170A1E",
+  "primary": "#432258",
+  "primary2": "#4E2965",
+  "primary3": "#643880",
+  "primarySoft": "#E5E0E8",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(194,138,229,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(67,34,88,.12)",
+  "series": {
+   "badge": "25호 · 공인노무사 1차 입문",
+   "concept": "노동법·민법 · 딥 아메시스트 퍼플",
+   "deco": "people",
+   "decoLabel": "아메시스트 법봉·사람 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "공인노무사법 시행령 제6조·별표 2(공인노무사 1차 시험과목: 노동법(1)·노동법(2)·민법·사회보험법·선택과목(경제학원론·경영학개론)) · 2026-12-28 현행 법령·판례 기준 · Q-Net 공개 기출 제24~31·33~35회(2015~2022·2024~2026, 11회차) 5선지 1:1 OX 6,576문항(기출 6,466 + 자체 창작 110) · 6과목 200개념 · 2026-12-28 확인",
+  "builtAt": "2026-12-29",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "1차",
+   "subjects": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-28 확인) — 2027년 제36회 공인노무사 · 1차 정기접수 2027-03-29~04-01(4일간) · 1차 빈자리 접수 2027-05-06~05-07 · 1차 시험 2027-05-15(토) · 1차 합격발표 2027-06-23(수) · 2·3차 정기접수 2027-07-12~07-15 동시 · 2차 시험 2027-08-28~08-29 · 3차 시험 2027-11-26 · 최종 합격발표 2027-12-08(수) · 최종 일정·시험지역은 공인노무사 시행계획 공고(공인노무사법 시행령 제10조)에서 확정",
+  "caution": "2027년 제36회 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역은 공인노무사 시행계획 공고에서 다시 확인해 주세요. 실제 1차는 영어(공인어학성적 대체)를 제외한 5과목(노동법(1)·노동법(2)·민법·사회보험법·경제학원론/경영학개론 중 1과목) 과목당 40문항 총 200문항이고 1교시 80분·2교시 120분이에요. 이 앱은 Q-Net 공개 기출 제24~31·33~35회(2015~2022·2024~2026, 11회차) 5선지 1:1 OX 6,576문항(6과목 25중단원 200개념 · 기출 6,466 + 자체 창작 110 · 선택과목 경제학원론·경영학개론 모두 수록)을 담았어요.",
+  "sessions": {
+   "1차": {
+    "examDate": "2027-05-15",
+    "examDay": "토",
+    "regStart": "2027-03-29",
+    "regEnd": "2027-04-01",
+    "regLabel": "3.29~4.1(4일간)",
+    "extraLabel": "5.6~5.7",
+    "announceDate": "2027-06-23",
+    "announceLabel": "6.23",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "공인노무사법 시행령 제12조·제6조(별표 2) · 한국산업인력공단 2027년도 제36회 공인노무사 자격시험 시행일정 사전공고(공고 제2026-192호) · 큐넷 공인노무사 시험과목·합격기준 확인(2026-12-28) — 1차: 영어(공인어학성적 대체)를 제외한 노동법(1)·노동법(2)·민법·사회보험법·선택 1과목(경제학원론·경영학개론) 5과목, 과목당 100점 만점에 각 과목 40점 이상·전 과목 평균 60점 이상 · 과목당 40문항 총 200문항 · 1교시 80분(노동법(1)·노동법(2)) · 2교시 120분(민법·사회보험법·선택) · 이 앱은 1:1 OX 6,576문항(기출 6,466 + 자체 창작 110 · 6과목 200개념) — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "1차": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "과목당 100점 만점 · 각 과목 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "공인노무사 1차는 영어(공인어학성적 대체)를 제외한 5과목(노동법(1)·노동법(2)·민법·사회보험법·선택 1과목)에서 과목당 100점 만점에 각 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(공인노무사법 시행령 제12조). 실제 1차는 과목당 40문항 총 200문항(1교시 80분·2교시 120분)이에요. 이 앱은 Q-Net 공개 기출 제24~31·33~35회(2015~2022·2024~2026, 11회차) 5선지 1:1 OX 6,576문항(6과목 25중단원 200개념 · 기출 6,466 + 자체 창작 110, 선택과목 경제학원론·경영학개론 모두 수록)을 담았어요(제32회는 원문 이미지 스캔으로 제외). 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "nomusa1_intro_v7",
+   "nomusa1_master",
+   "master_nomusa1_20261230",
+   "master_nomusa1_20261230_w2",
+   "qonly_nomusa1_20261230_w3",
+   "master_nomusa1_20261230_w3",
+   "qonly_nomusa1_20261230_w4",
+   "master_nomusa1_20261230_w4",
+   "qonly_nomusa1_20261230_w5",
+   "qonly_nomusa1_20261230_w6",
+   "qonly_nomusa1_20261230_w7",
+   "qonly_nomusa1_rerecord_20261231_w9"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 공인노무사 1차 입문 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "공인노무사 1차 입문 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(큐넷)",
+  "sourceShort": "Q-Net 공인노무사 1차 공개 기출 제24~31·33~35회(2015~2022·2024~2026, 11회차) 5선지 1:1 OX 6,576문항(기출 6,466 + 자체 창작 변형 110)",
+  "sourceNotice": "이 앱의 기출 1:1 OX 6,466문항은 한국산업인력공단 Q-Net에 공개된 공인노무사 1차 제24~31·33~35회(2015~2022·2024~2026, 11회차) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 제32회(2023)는 원문 이미지 스캔으로, 경제학원론·경영학개론 수식·그래픽 선지와 복수정답 문항은 제외했습니다. (제25·27·29·30회(2016·2018·2020·2021)는 원문 이미지 스캔을 OCR로 판독해 수록했습니다.) 기존 자체 창작 변형 110문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 6576,
+ "counts": {
+  "ox": 6576,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 6536,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "노동법(1)",
+   "round": "1차",
+   "total": 1216,
+   "counts": {
+    "ox": 1216,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1216,
+   "audioCounts": {
+    "ox": 1216,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1216,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "노동법 총론·근로기준법",
+     "total": 631,
+     "counts": {
+      "ox": 631,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 631,
+     "audioCounts": {
+      "ox": 631,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 631,
+     "oxWithAudio": 631,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "개별적 근로관계법",
+     "total": 585,
+     "counts": {
+      "ox": 585,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 585,
+     "audioCounts": {
+      "ox": 585,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 585,
+     "oxWithAudio": 585,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "노동법(2)",
+   "round": "1차",
+   "total": 1295,
+   "counts": {
+    "ox": 1295,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1295,
+   "audioCounts": {
+    "ox": 1295,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1295,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "노동3권·노동조합",
+     "total": 252,
+     "counts": {
+      "ox": 252,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 252,
+     "audioCounts": {
+      "ox": 252,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 252,
+     "oxWithAudio": 252,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "단체교섭·단체협약",
+     "total": 286,
+     "counts": {
+      "ox": 286,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 286,
+     "audioCounts": {
+      "ox": 286,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 286,
+     "oxWithAudio": 286,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "쟁의행위·노동쟁의 조정",
+     "total": 277,
+     "counts": {
+      "ox": 277,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 277,
+     "audioCounts": {
+      "ox": 277,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 277,
+     "oxWithAudio": 277,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "부당노동행위",
+     "total": 107,
+     "counts": {
+      "ox": 107,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 107,
+     "audioCounts": {
+      "ox": 107,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 107,
+     "oxWithAudio": 107,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "노동위원회·근로자참여·공무원·교원 노동조합법",
+     "total": 373,
+     "counts": {
+      "ox": 373,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 373,
+     "audioCounts": {
+      "ox": 373,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 373,
+     "oxWithAudio": 373,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "민법",
+   "round": "1차",
+   "total": 1282,
+   "counts": {
+    "ox": 1282,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1276,
+   "audioCounts": {
+    "ox": 1276,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1276,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "민법총칙",
+     "total": 560,
+     "counts": {
+      "ox": 560,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 555,
+     "audioCounts": {
+      "ox": 555,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 560,
+     "oxWithAudio": 555,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "채권총론",
+     "total": 418,
+     "counts": {
+      "ox": 418,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 417,
+     "audioCounts": {
+      "ox": 417,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 418,
+     "oxWithAudio": 417,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "채권각론(계약·사무관리·부당이득·불법행위)",
+     "total": 304,
+     "counts": {
+      "ox": 304,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 304,
+     "audioCounts": {
+      "ox": 304,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 304,
+     "oxWithAudio": 304,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "사회보험법",
+   "round": "1차",
+   "total": 1036,
+   "counts": {
+    "ox": 1036,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1034,
+   "audioCounts": {
+    "ox": 1034,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1034,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "사회보장기본법",
+     "total": 145,
+     "counts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 144,
+     "audioCounts": {
+      "ox": 144,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 145,
+     "oxWithAudio": 144,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "고용산재보험료징수법",
+     "total": 210,
+     "counts": {
+      "ox": 210,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 210,
+     "audioCounts": {
+      "ox": 210,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 210,
+     "oxWithAudio": 210,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "고용보험법",
+     "total": 229,
+     "counts": {
+      "ox": 229,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 229,
+     "audioCounts": {
+      "ox": 229,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 229,
+     "oxWithAudio": 229,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "산업재해보상보험법",
+     "total": 231,
+     "counts": {
+      "ox": 231,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 231,
+     "audioCounts": {
+      "ox": 231,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 231,
+     "oxWithAudio": 231,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "국민연금법",
+     "total": 109,
+     "counts": {
+      "ox": 109,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 109,
+     "audioCounts": {
+      "ox": 109,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 109,
+     "oxWithAudio": 109,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "국민건강보험법",
+     "total": 112,
+     "counts": {
+      "ox": 112,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 111,
+     "audioCounts": {
+      "ox": 111,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 112,
+     "oxWithAudio": 111,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "경제학원론",
+   "round": "1차",
+   "total": 839,
+   "counts": {
+    "ox": 839,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 823,
+   "audioCounts": {
+    "ox": 823,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 823,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "미시경제",
+     "total": 365,
+     "counts": {
+      "ox": 365,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 354,
+     "audioCounts": {
+      "ox": 354,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 365,
+     "oxWithAudio": 354,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "노동경제",
+     "total": 135,
+     "counts": {
+      "ox": 135,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 135,
+     "audioCounts": {
+      "ox": 135,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 135,
+     "oxWithAudio": 135,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "거시경제·국제경제",
+     "total": 339,
+     "counts": {
+      "ox": 339,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 334,
+     "audioCounts": {
+      "ox": 334,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 339,
+     "oxWithAudio": 334,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 5,
+   "name": "경영학개론",
+   "round": "1차",
+   "total": 908,
+   "counts": {
+    "ox": 908,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 892,
+   "audioCounts": {
+    "ox": 892,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 892,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "경영학 총론·조직",
+     "total": 262,
+     "counts": {
+      "ox": 262,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 262,
+     "audioCounts": {
+      "ox": 262,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 262,
+     "oxWithAudio": 262,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "인사관리",
+     "total": 94,
+     "counts": {
+      "ox": 94,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 94,
+     "audioCounts": {
+      "ox": 94,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 94,
+     "oxWithAudio": 94,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "마케팅",
+     "total": 175,
+     "counts": {
+      "ox": 175,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 169,
+     "audioCounts": {
+      "ox": 169,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 175,
+     "oxWithAudio": 169,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "생산·운영관리",
+     "total": 97,
+     "counts": {
+      "ox": 97,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 88,
+     "audioCounts": {
+      "ox": 88,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 97,
+     "oxWithAudio": 88,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "재무·회계",
+     "total": 174,
+     "counts": {
+      "ox": 174,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 174,
+     "audioCounts": {
+      "ox": 174,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 174,
+     "oxWithAudio": 174,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "전략·경영정보시스템",
+     "total": 106,
+     "counts": {
+      "ox": 106,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 105,
+     "audioCounts": {
+      "ox": 105,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 106,
+     "oxWithAudio": 105,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

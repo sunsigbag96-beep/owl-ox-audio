@@ -1,0 +1,109 @@
+{
+ "examId": "nomusa1_intro",
+ "order": 25,
+ "name": "공인노무사 1차 입문",
+ "builtAt": "2026-12-31T09:00:19+09:00",
+ "buildHash": "f4a7fe59",
+ "cacheName": "owl-frame-nomusa1_intro-f4a7fe59",
+ "total": 6576,
+ "counts": {
+  "ox": 6576,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 6536,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "노동법(1)",
+   "round": "1차",
+   "total": 1216,
+   "withAudio": 1216,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 1,
+   "name": "노동법(2)",
+   "round": "1차",
+   "total": 1295,
+   "withAudio": 1295,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 2,
+   "name": "민법",
+   "round": "1차",
+   "total": 1282,
+   "withAudio": 1276,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 3,
+   "name": "사회보험법",
+   "round": "1차",
+   "total": 1036,
+   "withAudio": 1034,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 4,
+   "name": "경제학원론",
+   "round": "1차",
+   "total": 839,
+   "withAudio": 823,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 5,
+   "name": "경영학개론",
+   "round": "1차",
+   "total": 908,
+   "withAudio": 892,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  }
+ ],
+ "units": 25,
+ "dataEmpty": false,
+ "devNote": "",
+ "difficulty": {
+  "total": 6576,
+  "fromSource": 6576,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 2113,
+   "medium": 3950,
+   "hard": 513
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/nomusa1_intro.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "exams/nomusa1_intro/main/s0.json": "905acedffc17753e61b07eb9dae58e661cd2b35ae106384ad93023b397527279",
+  "exams/nomusa1_intro/main/s1.json": "788264debff978073894d833294a51761f59b2fb47047f2dc5ddd9fade67ac17",
+  "exams/nomusa1_intro/main/s2.json": "3fc4a2ab63ec8bcbc97732a38c4ecd9f5cc851526b1ac58609460dbb9b4ec16e",
+  "exams/nomusa1_intro/main/s3.json": "9a17a18590615f1bd7b4add36e053daf97f71cdf4a8a208af0691f9c086fb8ff",
+  "exams/nomusa1_intro/main/s4.json": "8376d547217b07242500f855fd6c1e0519303031f32cdd56cecb063b074d906f",
+  "exams/nomusa1_intro/main/s5.json": "b03f34ee05099aec744134ddc4bbb8acfbef3d593895186f52e4063c65ade617",
+  "audio_index": "3704a2607e884bf8ed22f930a7af5d88bdc1701105c054706ed541319fa633d5",
+  "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
+ },
+ "iconMode": "copied",
+ "files": 21,
+ "distBytes": 23893231,
+ "distMB": 22.7
+}
