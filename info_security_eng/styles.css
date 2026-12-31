@@ -3990,3 +3990,19 @@ body[data-exam="info_security_eng"] .study-screen .resultbanner .rtitle { overfl
 body[data-exam="info_security_eng"] .wc-source { margin: 10px auto 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.84); padding: 0 14px; word-break: keep-all; }
 body[data-exam="info_security_eng"] #setSourceRow { margin-top: 10px; color: var(--muted); }
 body[data-exam="info_security_eng"] .brand-name { word-break: keep-all; }
+
+/* 2026-12-31 입력칸 색 대비 고정 — 밝은 배경(.ans-calc/.ans-short) 위에서 다크 테마의 흰 글자(--ink)가 묻히지 않게 항상 고대비 진한 글자 */
+.inputwrap.ans-calc input,
+.inputwrap.ans-calc input:focus,
+.inputwrap.ans-short input,
+.inputwrap.ans-short input:focus {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #111827 !important;
+}
+.inputwrap.ans-calc input::placeholder,
+.inputwrap.ans-short input::placeholder {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+  opacity: 1 !important;
+}

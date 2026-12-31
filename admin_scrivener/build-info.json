@@ -2,9 +2,9 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2026-12-30T17:20:50+09:00",
- "buildHash": "d50a9ae1",
- "cacheName": "owl-frame-admin_scrivener-d50a9ae1",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "fd83e393",
+ "cacheName": "owl-frame-admin_scrivener-fd83e393",
  "total": 2957,
  "counts": {
   "ox": 2957,

@@ -3993,3 +3993,19 @@ body[data-exam="hangeom_adv"] .brand-name { word-break: keep-all; }
 /* 15호는 1과목(심화) 단일 시험이라 D-day 칩의 중복 라운드 pill('심화')을 생략(브랜드 부제에 이미 '심화') */
 body[data-exam="hangeom_adv"] .dday-chip .dc-round { display: none; }
 body[data-exam="hangeom_adv"] .dday-chip .dc-body { min-width: 0; }
+
+/* 2026-12-31 입력칸 색 대비 고정 — 밝은 배경(.ans-calc/.ans-short) 위에서 다크 테마의 흰 글자(--ink)가 묻히지 않게 항상 고대비 진한 글자 */
+.inputwrap.ans-calc input,
+.inputwrap.ans-calc input:focus,
+.inputwrap.ans-short input,
+.inputwrap.ans-short input:focus {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #111827 !important;
+}
+.inputwrap.ans-calc input::placeholder,
+.inputwrap.ans-short input::placeholder {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+  opacity: 1 !important;
+}

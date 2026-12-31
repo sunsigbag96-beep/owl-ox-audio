@@ -2,9 +2,9 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2026-12-31T08:35:55+09:00",
- "buildHash": "020fe948",
- "cacheName": "owl-frame-jutaek-myox22",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "ae0599ed",
+ "cacheName": "owl-frame-jutaek-myox23",
  "total": 17095,
  "counts": {
   "ox": 15957,

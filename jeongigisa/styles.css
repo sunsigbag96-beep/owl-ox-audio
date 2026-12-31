@@ -3847,3 +3847,19 @@ body[data-exam="jeongigisa"] .study-screen.theme-royal .ex-kw.kw-num,
 body[data-exam="jeongigisa"] .study-screen.theme-royal mark.num-hi { color: #FFE066; background: rgba(22, 16, 0, .48); }
 body[data-exam="jeongigisa"] .study-screen.theme-royal .ex-kw.kw-pos { color: #8CF3D8; background: rgba(4, 44, 38, .60); }
 body[data-exam="jeongigisa"] .study-screen.theme-royal .ex-kw.kw-neg { color: #FFB9C4; background: rgba(62, 10, 26, .54); }
+
+/* 2026-12-31 입력칸 색 대비 고정 — 밝은 배경(.ans-calc/.ans-short) 위에서 다크 테마의 흰 글자(--ink)가 묻히지 않게 항상 고대비 진한 글자 */
+.inputwrap.ans-calc input,
+.inputwrap.ans-calc input:focus,
+.inputwrap.ans-short input,
+.inputwrap.ans-short input:focus {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #111827 !important;
+}
+.inputwrap.ans-calc input::placeholder,
+.inputwrap.ans-short input::placeholder {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+  opacity: 1 !important;
+}

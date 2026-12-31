@@ -3,9 +3,9 @@
  "order": 1,
  "name": "세무사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2026-12-31T09:00:19+09:00",
- "buildHash": "145f9ee0",
- "cacheName": "owl-frame-semusa_all-145f9ee0",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "6df176c9",
+ "cacheName": "owl-frame-semusa_all-6df176c9",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 9902,
     "source": "tax_agent_1",
-    "sourceBuildHash": "ce12d9da",
+    "sourceBuildHash": "2304bbc2",
     "withAudio": 9886,
     "subjects": 6
    },

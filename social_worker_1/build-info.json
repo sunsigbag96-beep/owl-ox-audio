@@ -2,9 +2,9 @@
  "examId": "social_worker_1",
  "order": 70,
  "name": "사회복지사 1급",
- "builtAt": "2026-12-31T08:35:55+09:00",
- "buildHash": "704e0084",
- "cacheName": "owl-frame-social_worker_1-704e0084",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "972425af",
+ "cacheName": "owl-frame-social_worker_1-972425af",
  "total": 8782,
  "counts": {
   "ox": 8782,

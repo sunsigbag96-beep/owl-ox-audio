@@ -2,9 +2,9 @@
  "examId": "info_comm_eng",
  "order": 60,
  "name": "정보통신기사",
- "builtAt": "2026-12-29T09:45:54+09:00",
- "buildHash": "9d14448a",
- "cacheName": "owl-frame-info_comm_eng-9d14448a",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "6991efa3",
+ "cacheName": "owl-frame-info_comm_eng-6991efa3",
  "total": 30,
  "counts": {
   "ox": 30,

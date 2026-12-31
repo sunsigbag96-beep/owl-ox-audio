@@ -2,9 +2,9 @@
  "examId": "ind_hygiene_eng",
  "order": 66,
  "name": "산업위생관리기사",
- "builtAt": "2026-12-29T09:45:54+09:00",
- "buildHash": "7d314cf5",
- "cacheName": "owl-frame-ind_hygiene_eng-7d314cf5",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "e9bdb864",
+ "cacheName": "owl-frame-ind_hygiene_eng-e9bdb864",
  "total": 30,
  "counts": {
   "ox": 30,

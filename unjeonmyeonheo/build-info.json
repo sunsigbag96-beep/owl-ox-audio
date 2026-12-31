@@ -2,9 +2,9 @@
  "examId": "unjeonmyeonheo",
  "order": 10,
  "name": "운전면허(1·2종 보통)",
- "builtAt": "2026-12-31T10:30:36+09:00",
- "buildHash": "1ee0e524",
- "cacheName": "owl-frame-unjeonmyeonheo-1ee0e524",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "d56b5888",
+ "cacheName": "owl-frame-unjeonmyeonheo-d56b5888",
  "total": 3526,
  "counts": {
   "ox": 3508,

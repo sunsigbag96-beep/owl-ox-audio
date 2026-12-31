@@ -3,9 +3,9 @@
  "order": 1,
  "name": "행정사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2026-12-31T09:00:19+09:00",
- "buildHash": "334d34f5",
- "cacheName": "owl-frame-haengjeongsa_all-334d34f5",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "984c9701",
+ "cacheName": "owl-frame-haengjeongsa_all-984c9701",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 2957,
     "source": "admin_scrivener",
-    "sourceBuildHash": "f7331720",
+    "sourceBuildHash": "5d9f4312",
     "withAudio": 2953,
     "subjects": 3
    },

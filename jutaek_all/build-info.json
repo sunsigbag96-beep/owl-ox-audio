@@ -3,9 +3,9 @@
  "order": 1,
  "name": "주택관리사보 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2026-12-31T08:36:41+09:00",
- "buildHash": "7c29da94",
- "cacheName": "owl-frame-jutaek_all-7c29da94",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "20589f72",
+ "cacheName": "owl-frame-jutaek_all-20589f72",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 17095,
     "source": "jutaek (root)",
-    "sourceBuildHash": "3c144664",
+    "sourceBuildHash": "af8f24a2",
     "withAudio": 16828,
     "subjects": 5
    },

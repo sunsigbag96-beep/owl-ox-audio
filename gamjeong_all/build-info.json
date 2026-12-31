@@ -3,9 +3,9 @@
  "order": 1,
  "name": "감정평가사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2026-12-31T09:00:19+09:00",
- "buildHash": "c3c5ddfd",
- "cacheName": "owl-frame-gamjeong_all-c3c5ddfd",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "03961fb9",
+ "cacheName": "owl-frame-gamjeong_all-03961fb9",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 4398,
     "source": "gamjeong_core",
-    "sourceBuildHash": "f003a435",
+    "sourceBuildHash": "d46a4c16",
     "withAudio": 4367,
     "subjects": 5
    },

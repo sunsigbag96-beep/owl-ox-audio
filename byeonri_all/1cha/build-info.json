@@ -2,9 +2,9 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-31T09:00:19+09:00",
- "buildHash": "1ec87100",
- "cacheName": "owl-frame-patent_attorney_1-1ec87100",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "5ebc9fc7",
+ "cacheName": "owl-frame-patent_attorney_1-5ebc9fc7",
  "total": 3789,
  "counts": {
   "ox": 3789,

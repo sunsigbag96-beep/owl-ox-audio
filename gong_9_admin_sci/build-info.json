@@ -2,9 +2,9 @@
  "examId": "gong_9_admin_sci",
  "order": 30,
  "name": "9급 행정학개론",
- "builtAt": "2026-12-30T20:04:52+09:00",
- "buildHash": "f71bd22f",
- "cacheName": "owl-frame-gong_9_admin_sci-f71bd22f",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "a5df35ed",
+ "cacheName": "owl-frame-gong_9_admin_sci-a5df35ed",
  "total": 2060,
  "counts": {
   "ox": 2060,

@@ -2,9 +2,9 @@
  "examId": "police_officer",
  "order": 31,
  "name": "경찰공무원",
- "builtAt": "2026-12-31T08:35:55+09:00",
- "buildHash": "fdc145a5",
- "cacheName": "owl-frame-police_officer-fdc145a5",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "0dc50e15",
+ "cacheName": "owl-frame-police_officer-0dc50e15",
  "total": 3412,
  "counts": {
   "ox": 3412,

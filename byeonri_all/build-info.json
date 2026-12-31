@@ -3,9 +3,9 @@
  "order": 1,
  "name": "변리사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2026-12-31T09:00:19+09:00",
- "buildHash": "418377cf",
- "cacheName": "owl-frame-byeonri_all-418377cf",
+ "builtAt": "2026-12-31T12:20:29+09:00",
+ "buildHash": "0fa38912",
+ "cacheName": "owl-frame-byeonri_all-0fa38912",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 3789,
     "source": "patent_attorney_1",
-    "sourceBuildHash": "1ec87100",
+    "sourceBuildHash": "5ebc9fc7",
     "withAudio": 3778,
     "subjects": 3
    },

@@ -4102,3 +4102,19 @@ body[data-screen="lecture"] .toast { bottom: 122px; }
   .settings-screen .set-display-seg.set-diff-seg > button { font-size: 11px; }
   .study-sheet .sh-diff-seg > button { font-size: 11px; padding: 8px 2px; }
 }
+
+/* 2026-12-31 입력칸 색 대비 고정 — 밝은 배경(.ans-calc/.ans-short) 위에서 다크 테마의 흰 글자(--ink)가 묻히지 않게 항상 고대비 진한 글자 */
+.inputwrap.ans-calc input,
+.inputwrap.ans-calc input:focus,
+.inputwrap.ans-short input,
+.inputwrap.ans-short input:focus {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  caret-color: #111827 !important;
+}
+.inputwrap.ans-calc input::placeholder,
+.inputwrap.ans-short input::placeholder {
+  color: #6b7280 !important;
+  -webkit-text-fill-color: #6b7280 !important;
+  opacity: 1 !important;
+}
