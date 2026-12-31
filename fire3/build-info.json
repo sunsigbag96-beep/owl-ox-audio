@@ -2,9 +2,9 @@
  "examId": "fire3",
  "order": 67,
  "name": "소방안전관리자 3급",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "ca336b6b",
- "cacheName": "owl-frame-fire3-ca336b6b",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "c73e8192",
+ "cacheName": "owl-frame-fire3-c73e8192",
  "total": 198,
  "counts": {
   "ox": 198,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 2257970,
+ "distBytes": 2258561,
  "distMB": 2.15
 }

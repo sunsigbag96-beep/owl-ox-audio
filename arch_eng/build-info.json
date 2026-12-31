@@ -2,9 +2,9 @@
  "examId": "arch_eng",
  "order": 65,
  "name": "건축기사",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "4192ce25",
- "cacheName": "owl-frame-arch_eng-4192ce25",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "b070d018",
+ "cacheName": "owl-frame-arch_eng-b070d018",
  "total": 30,
  "counts": {
   "ox": 30,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 1800912,
+ "distBytes": 1801503,
  "distMB": 1.72
 }

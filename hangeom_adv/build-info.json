@@ -2,9 +2,9 @@
  "examId": "hangeom_adv",
  "order": 15,
  "name": "한국사능력검정(심화)",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "6723342b",
- "cacheName": "owl-frame-hangeom_adv-6723342b",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "bc2e42e8",
+ "cacheName": "owl-frame-hangeom_adv-bc2e42e8",
  "total": 100,
  "counts": {
   "ox": 100,
@@ -115,6 +115,6 @@
  },
  "iconMode": "copied",
  "files": 22,
- "distBytes": 1965907,
- "distMB": 1.87
+ "distBytes": 1966498,
+ "distMB": 1.88
 }

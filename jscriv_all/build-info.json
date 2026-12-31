@@ -2,9 +2,9 @@
  "examId": "jscriv_all",
  "order": 26,
  "name": "법무사 1차",
- "builtAt": "2026-12-31T14:06:48+09:00",
- "buildHash": "99f4fb48",
- "cacheName": "owl-frame-jscriv_all-99f4fb48",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "ef384d9a",
+ "cacheName": "owl-frame-jscriv_all-ef384d9a",
  "total": 15675,
  "counts": {
   "ox": 15675,
@@ -157,7 +157,7 @@
  },
  "iconMode": "copied",
  "files": 24,
- "distBytes": 52816157,
+ "distBytes": 52816684,
  "distMB": 50.37,
  "sourceCommit": "4978323fe",
  "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"

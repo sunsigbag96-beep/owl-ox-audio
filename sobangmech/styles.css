@@ -710,7 +710,7 @@ body[data-essence="on"] .study-progress > i {
 .qmeta .qtype.qt-ox { background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%); color: #fff; box-shadow: 0 4px 10px rgba(30, 78, 140, .22); }
 .qmeta .qtype.qt-calc { background: linear-gradient(135deg, #F4C95F 0%, #DA9C28 100%); color: #1B2233; border-color: #B67C15; box-shadow: 0 4px 10px rgba(200, 138, 30, .28); }
 .qmeta .qtype.qt-short { background: linear-gradient(135deg, #2FA585 0%, #1F8A70 100%); color: #fff; border-color: #17735D; box-shadow: 0 4px 10px rgba(31, 138, 112, .28); }
-.qtext { font-size: 21px; line-height: 1.58; font-weight: 700; letter-spacing: -.015em; color: var(--ink); word-break: keep-all; }
+.qtext { font-size: 21px; line-height: 1.58; font-weight: 700; letter-spacing: -.015em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .qtext .qmark { color: var(--gold); font-weight: 800; }
 .given-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .given-chip { font-size: 12px; font-weight: 700; color: var(--navy); background: #F1F5FA; border: 1px solid #E3EAF3; border-radius: 10px; padding: 5px 9px; font-variant-numeric: tabular-nums; }
@@ -2341,7 +2341,7 @@ body[data-screen="study"][data-study-theme="shorts"] { background-color: #0a1424
 .study-screen.theme-dark .qmeta .askbtn { font-size: 10.5px; padding: 4px 8px; }
 .study-screen.theme-dark .qmeta .meta-plain { color: var(--sk-muted); }
 .study-screen.theme-dark .qmeta .askbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #e2e8f0; }
-.study-screen.theme-dark .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 14px 4px 10px; font-size: 29px; font-weight: 900; line-height: 1.44; letter-spacing: -.025em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); word-break: keep-all; }
+.study-screen.theme-dark .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 14px 4px 10px; font-size: 29px; font-weight: 900; line-height: 1.44; letter-spacing: -.025em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
 .study-screen.theme-dark .qtext.q-lg { font-size: 24px; }
 .study-screen.theme-dark .qtext.q-xl { font-size: 20px; line-height: 1.5; }
 .study-screen.theme-dark .given-chips { justify-content: center; margin-bottom: 8px; }

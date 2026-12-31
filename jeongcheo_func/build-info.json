@@ -2,9 +2,9 @@
  "examId": "jeongcheo_func",
  "order": 20,
  "name": "프로그래밍기능사",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "0a0056dd",
- "cacheName": "owl-frame-jeongcheo_func-0a0056dd",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "649107ad",
+ "cacheName": "owl-frame-jeongcheo_func-649107ad",
  "total": 68,
  "counts": {
   "ox": 68,
@@ -82,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1901088,
+ "distBytes": 1901679,
  "distMB": 1.81
 }

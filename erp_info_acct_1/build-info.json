@@ -2,9 +2,9 @@
  "examId": "erp_info_acct_1",
  "order": 46,
  "name": "ERP정보관리사 회계1급",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "2802cd96",
- "cacheName": "owl-frame-erp_info_acct_1-2802cd96",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "24d254c6",
+ "cacheName": "owl-frame-erp_info_acct_1-24d254c6",
  "total": 80,
  "counts": {
   "ox": 80,
@@ -82,6 +82,6 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1899034,
+ "distBytes": 1899625,
  "distMB": 1.81
 }

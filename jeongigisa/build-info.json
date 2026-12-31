@@ -2,9 +2,9 @@
  "examId": "jeongigisa",
  "order": 3,
  "name": "전기기사",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "6f9746ea",
- "cacheName": "owl-frame-jeongigisa-6f9746ea",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "24aeb65c",
+ "cacheName": "owl-frame-jeongigisa-24aeb65c",
  "total": 110,
  "counts": {
   "ox": 110,
@@ -93,6 +93,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 1925863,
+ "distBytes": 1926454,
  "distMB": 1.84
 }

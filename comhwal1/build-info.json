@@ -2,9 +2,9 @@
  "examId": "comhwal1",
  "order": 22,
  "name": "컴퓨터활용능력 1급",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "bd8681f0",
- "cacheName": "owl-frame-comhwal1-bd8681f0",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "2bd1b31c",
+ "cacheName": "owl-frame-comhwal1-2bd1b31c",
  "total": 100,
  "counts": {
   "ox": 100,
@@ -71,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1953010,
+ "distBytes": 1953601,
  "distMB": 1.86
 }

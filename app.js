@@ -5964,9 +5964,15 @@
     // 대문 특징 문구는 실제 탑재 상태에 맞춘다 — 녹음 음성(withAudio)이 0이면 '음성 준비 중', 이웃 개념 판(nb)이 비면 이웃 비교 문구를 쓰지 않는다 (2026-12-26 뮤즈 P0-6)
     var audioReady = Number(meta.withAudio) > 0;
     var nbReady = !!(S.neighbors && S.neighbors.groups && S.neighbors.groups.length);
+    // 🎙️ '100%' 문구는 실제로 전 문항에 음성이 있을 때만 — 부분 음성 앱의 거짓 100% 표기 방지 (2027-01-01)
+    var wcAudioTotal = Number(meta.total) || 0;
+    var wcAudioHave = Number(meta.withAudio) || 0;
+    var wcAudioFull = wcAudioTotal > 0 && wcAudioHave >= wcAudioTotal;
+    var wcVoiceTitle = wcAudioFull ? '100% 아나운서 사람 목소리'
+      : (wcAudioTotal > 0 ? '아나운서 사람 목소리 ' + fmt(wcAudioHave) + '/' + fmt(wcAudioTotal) + '문항' : '아나운서 사람 목소리');
     var wcVoiceChip = audioReady ? '여성·남성 음성' : '아나운서 음성 준비 중';
     var wcVoiceCard = audioReady
-      ? '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>100% 아나운서 사람 목소리</b><span>' + esc(fem.name + ' · ' + mal.name) + ' — 기계음 대신 사람 아나운서 녹음</span></div></div>'
+      ? '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>' + wcVoiceTitle + '</b><span>' + esc(fem.name + ' · ' + mal.name) + ' — 기계음 대신 사람 아나운서 녹음</span></div></div>'
       : '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🎙️</div><div class="wc-cardbody"><b>아나운서 음성 준비 중</b><span>기계음 대신 사람 아나운서 녹음을 준비하고 있어요 — 지금은 문제와 해설을 화면으로 읽어요</span></div></div>';
     var wcConceptCard = nbReady
       ? '<div class="wc-card"><div class="wc-ico" aria-hidden="true">🧩</div><div class="wc-cardbody"><b>입체 해설 &amp; 이웃 개념 한눈에 비교</b><span>왜 맞는지 3단 해설 · 헷갈리는 이웃 개념을 나란히 비교</span></div></div>'

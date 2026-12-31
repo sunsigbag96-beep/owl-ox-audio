@@ -2,9 +2,9 @@
  "examId": "police_officer",
  "order": 31,
  "name": "경찰공무원",
- "builtAt": "2026-12-31T21:37:03+09:00",
- "buildHash": "5ad207b6",
- "cacheName": "owl-frame-police_officer-5ad207b6",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "0936bfae",
+ "cacheName": "owl-frame-police_officer-0936bfae",
  "total": 3412,
  "counts": {
   "ox": 3412,
@@ -74,7 +74,7 @@
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 11850879,
+ "distBytes": 11851406,
  "distMB": 11.3,
  "sourceCommit": "466da0e03a3e4ddd8ed554813ca30a5a7197d35e",
  "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"

@@ -4,7 +4,7 @@
  * index.html 끝에 다음 한 줄을 넣거나 registerSw.js 를 추가한다:
  *   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
  */
-var CACHE = 'owl-frame-jscriv_s0_civil-475f78af';
+var CACHE = 'owl-frame-jscriv_s0_civil-d980012b';
 // 이 시험 앱의 옛 캐시만 지운다 — 같은 오리진(GitHub Pages)의 다른 시험 앱 캐시(예: owl-frame-junggae-*)는 건드리지 않는다 (2026-12-26 크로스체크 P1)
 var CACHE_PREFIX = CACHE.replace(/[^-]+$/, '');
 var CORE = [

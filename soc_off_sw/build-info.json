@@ -2,9 +2,9 @@
  "examId": "soc_off_sw",
  "order": 45,
  "name": "사회복지직 사회복지학개론",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "57449b26",
- "cacheName": "owl-frame-soc_off_sw-57449b26",
+ "builtAt": "2027-01-01T04:17:54+09:00",
+ "buildHash": "534d5bd5",
+ "cacheName": "owl-frame-soc_off_sw-534d5bd5",
  "total": 1564,
  "counts": {
   "ox": 1564,
@@ -148,6 +148,6 @@
  },
  "iconMode": "copied",
  "files": 25,
- "distBytes": 7642311,
+ "distBytes": 7642902,
  "distMB": 7.29
 }
