@@ -1,0 +1,18 @@
+{
+  "name": "세무사 2차 핵심 쟁점 기출카드",
+  "short_name": "세무사 2차",
+  "description": "세무사 2차 기출 전수 757장 — 세법학 1·2부·회계학 1·2부 소문항 전수 카드 + 정교 3종 해설 50장 + 내 과목 큰 카드 홈·셀프 암기 점검·학업성취도.",
+  "id": "./semusa_2cha/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101B3E",
+  "theme_color": "#2645A1",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

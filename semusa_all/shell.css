@@ -1,0 +1,45 @@
+/* [1차 OX | 2차 주관식 카드] 통합 앱 셸 — 상단 세그먼트 탭 + 자식 iframe 2개 */
+:root{
+  --uni-gold:#e2a83b; --uni-gold-2:#f2c56a; --uni-ink:#14213a;
+  --uni-navy:#0f2342; --uni-navy-2:#0c1c37; --uni-line:rgba(226,168,59,.24);
+  --uni-bar-h:56px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:#081735;overflow:hidden}
+body{
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","돋움",system-ui,-apple-system,sans-serif;
+  color:#fff;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+}
+#uniBar{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  padding:calc(6px + env(safe-area-inset-top)) 10px 5px;
+  background:linear-gradient(180deg,#0f2342 0%,#0c1c37 100%);
+  border-bottom:1px solid var(--uni-line);
+  box-shadow:0 2px 12px rgba(0,0,0,.38);
+}
+.uni-seg{
+  display:flex;gap:4px;height:44px;padding:4px;border-radius:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+}
+.uni-tab{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;
+  border:0;margin:0;padding:0 6px;border-radius:10px;background:transparent;
+  color:#b9c7de;font:inherit;font-weight:800;font-size:14px;letter-spacing:-.02em;
+  white-space:nowrap;cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.uni-tab .uni-t{overflow:hidden;text-overflow:ellipsis}
+.uni-tab .uni-n{
+  flex:none;font-size:11.5px;font-weight:800;opacity:.82;font-variant-numeric:tabular-nums;
+  padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.10);
+}
+.uni-tab[aria-selected="true"]{
+  background:linear-gradient(180deg,var(--uni-gold-2) 0%,var(--uni-gold) 100%);
+  color:var(--uni-ink);box-shadow:0 2px 10px rgba(226,168,59,.38);
+}
+.uni-tab[aria-selected="true"] .uni-n{background:rgba(20,33,58,.14);opacity:.9}
+.uni-tab:active{transform:translateY(.5px)}
+.uni-tab:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#uniView{position:fixed;left:0;right:0;bottom:0;top:calc(var(--uni-bar-h) + env(safe-area-inset-top))}
+.uni-frame{display:block;width:100%;height:100%;border:0;background:#0f2342}
+.uni-frame[hidden]{display:none}
+@media (max-width:359px){ .uni-tab{font-size:13px;gap:4px} .uni-tab .uni-n{font-size:10.5px;padding:1px 5px} }
