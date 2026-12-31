@@ -1,0 +1,582 @@
+{
+ "schemaVersion": 1,
+ "examId": "sobang_facility_mgr_1",
+ "order": 88,
+ "name": "소방시설관리사 1차",
+ "shortName": "소방시설관리사OX",
+ "appTitle": "부엉이 소방시설관리사 1차 기출 OX 문제집",
+ "appName": "부엉이 소방시설관리사 1차 기출 OX 문제집",
+ "nameLong": "소방시설관리사 1차(국가전문자격) — 5과목 · Q-Net 공개 기출 1:1 OX 1,538문항 · 11중단원 59개념 · 아나운서 음성 1,537문항",
+ "description": "소방시설관리사 1차 5과목(소방안전관리론 및 화재역학, 소방수리학·약제화학 및 소방전기, 소방관련법령, 위험물의 성상 및 시설기준, 소방시설의 구조원리) 통합 OX 문제집. 한국산업인력공단 Q-Net에 공개된 제13·14·15·16·17·22·26회(2013~2026) 기출문제를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X로 옮긴 1:1 OX 1,538문항(소방안전관리론 및 화재역학 368 · 소방수리학·약제화학 및 소방전기 204 · 소방관련법령 320 · 위험물의 성상 및 시설기준 301 · 소방시설의 구조원리 345)을 11중단원 59개념으로 매핑했어요. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 1,537문항(99.93%)을 담았어요.",
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "문항별 표시 — Q-Net 공개 기출 제13·14·15·16·17·22·26회(2013~2026) · 2026-12-30 현행 법령 대조 기준 · 1:1 OX 1,538문항 · 11중단원 59개념 · 2026-12-31 조립",
+  "builtAt": "2026-12-31",
+  "allowShort": false
+ },
+ "schedule": {
+  "basis": "소방시설관리사 1차는 한국산업인력공단(Q-Net) 시행 국가전문자격 — 2027년 시험 일정은 아직 공식 공고 전 · Q-Net 공고 확인 중",
+  "caution": "시험일·접수기간·합격발표일은 공식 시행계획 공고가 나오면 이 화면에 반영돼요. 지어낸 날짜는 넣지 않았어요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "확인 중",
+    "extraLabel": "확인 중",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "tbd"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가전문자격 시험 기준(현행) — 시행계획 공고 시 재확인",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "과목당 100점 만점 기준 · 매 과목 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "5과목(소방안전관리론 및 화재역학, 소방수리학·약제화학 및 소방전기, 소방관련법령, 위험물의 성상 및 시설기준, 소방시설의 구조원리) 객관식 필기예요. 세부 문항 수·시험시간은 Q-Net 공고에서 확인해 주세요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(Q-Net) · 소방시설관리사 1차 기출문제 게시판",
+  "sourceShort": "Q-Net 공개 기출 제13·14·15·16·17·22·26회(2013~2026) 1:1 OX 1,538문항",
+  "sourceNotice": "이 앱의 1:1 OX 1,538문항은 한국산업인력공단 Q-Net에 공개된 소방시설관리사 1차 기출문제 제13·14·15·16·17·22·26회(2013~2026, A형)를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X 형식으로 재구성한 것입니다. 원문은 공공누리 제1유형(출처표시) 조건으로 공개된 자료이며, 그 조건에 따라 출처(한국산업인력공단 Q-Net)를 표시합니다. 정답표가 이미지로 게시된 회차는 육안 전사 후 표본 재독으로 대조했고, 2018~2021·2023~2025 회차는 원문 텍스트 레이어가 없어 이 앱에 담지 않았습니다. 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 자동 해설(핵심·보충·함정)이며, 아나운서 음성은 1,537문항(99.93%)에 들어 있습니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "소방시설관리사 1차 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 소방시설관리사 1차 전 과목(5과목 1,538문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "brand": {
+  "sub": "5과목 · 1:1 OX 1,538 · 59개념",
+  "mascotVariant": {
+   "id": "sobang_facility_mgr_1_owl",
+   "label": "딥 아이비 올리브 소방시설관리사 1차 부엉이",
+   "concept": "소방시설관리사 1차 · 딥 아이비 올리브",
+   "prop": "hydrant",
+   "deco": "hydrant"
+  }
+ },
+ "theme": {
+  "themeColor": "#415A2A",
+  "backgroundColor": "#131B0D",
+  "primary": "#415A2A",
+  "primary2": "#415A2A",
+  "primary3": "#536A3F",
+  "primarySoft": "#E5E8E1",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#2B103D",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(133, 149, 119, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(65, 90, 42, .12)",
+  "series": {
+   "badge": "88호 · 소방시설관리사 1차",
+   "concept": "소방시설관리사 1차 · 딥 아이비 올리브",
+   "deco": "hydrant",
+   "decoLabel": "소방시설 데코"
+  }
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "qonly_sobangfm1_20261231_w10"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 소방시설관리사 1차 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 1538,
+ "counts": {
+  "ox": 1538,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 1537,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "소방안전관리론 및 화재역학",
+   "round": "필기",
+   "total": 368,
+   "counts": {
+    "ox": 368,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 368,
+   "audioCounts": {
+    "ox": 368,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 368,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "연기·공기",
+     "total": 247,
+     "counts": {
+      "ox": 247,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 247,
+     "audioCounts": {
+      "ox": 247,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 247,
+     "oxWithAudio": 247,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "건축물·피난",
+     "total": 121,
+     "counts": {
+      "ox": 121,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 121,
+     "audioCounts": {
+      "ox": 121,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 121,
+     "oxWithAudio": 121,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "소방안전관리론 및 화재역학",
+     "label": "",
+     "units": [
+      0,
+      1
+     ],
+     "total": 368
+    }
+   ]
+  },
+  {
+   "si": 1,
+   "name": "소방수리학·약제화학 및 소방전기",
+   "round": "필기",
+   "total": 204,
+   "counts": {
+    "ox": 204,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 204,
+   "audioCounts": {
+    "ox": 204,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 204,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "물의·인가",
+     "total": 170,
+     "counts": {
+      "ox": 170,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 170,
+     "audioCounts": {
+      "ox": 170,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 170,
+     "oxWithAudio": 170,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "분말소화약제·kg",
+     "total": 19,
+     "counts": {
+      "ox": 19,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 19,
+     "audioCounts": {
+      "ox": 19,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 19,
+     "oxWithAudio": 19,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "구조·소방기본법령상",
+     "total": 15,
+     "counts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 15,
+     "audioCounts": {
+      "ox": 15,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 15,
+     "oxWithAudio": 15,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "소방수리학·약제화학 및 소방전기",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2
+     ],
+     "total": 204
+    }
+   ]
+  },
+  {
+   "si": 2,
+   "name": "소방관련법령",
+   "round": "필기",
+   "total": 320,
+   "counts": {
+    "ox": 320,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 320,
+   "audioCounts": {
+    "ox": 320,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 320,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "위험물안전관리법령상·소방기본법령상",
+     "total": 152,
+     "counts": {
+      "ox": 152,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 152,
+     "audioCounts": {
+      "ox": 152,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 152,
+     "oxWithAudio": 152,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "유지·설치",
+     "total": 168,
+     "counts": {
+      "ox": 168,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 168,
+     "audioCounts": {
+      "ox": 168,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 168,
+     "oxWithAudio": 168,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "소방관련법령",
+     "label": "",
+     "units": [
+      0,
+      1
+     ],
+     "total": 320
+    }
+   ]
+  },
+  {
+   "si": 3,
+   "name": "위험물의 성상 및 시설기준",
+   "round": "필기",
+   "total": 301,
+   "counts": {
+    "ox": 301,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 301,
+   "audioCounts": {
+    "ox": 301,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 301,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "위험물·kg",
+     "total": 177,
+     "counts": {
+      "ox": 177,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 177,
+     "audioCounts": {
+      "ox": 177,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 177,
+     "oxWithAudio": 177,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "위험물안전관리법령상·기준",
+     "total": 124,
+     "counts": {
+      "ox": 124,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 124,
+     "audioCounts": {
+      "ox": 124,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 124,
+     "oxWithAudio": 124,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "위험물의 성상 및 시설기준",
+     "label": "",
+     "units": [
+      0,
+      1
+     ],
+     "total": 301
+    }
+   ]
+  },
+  {
+   "si": 4,
+   "name": "소방시설의 구조원리",
+   "round": "필기",
+   "total": 345,
+   "counts": {
+    "ox": 345,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 344,
+   "audioCounts": {
+    "ox": 344,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 344,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "바닥면적·mm",
+     "total": 294,
+     "counts": {
+      "ox": 294,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 293,
+     "audioCounts": {
+      "ox": 293,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 294,
+     "oxWithAudio": 293,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "소화약제·kg",
+     "total": 51,
+     "counts": {
+      "ox": 51,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 51,
+     "audioCounts": {
+      "ox": 51,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 51,
+     "oxWithAudio": 51,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "소방시설의 구조원리",
+     "label": "",
+     "units": [
+      0,
+      1
+     ],
+     "total": 345
+    }
+   ]
+  }
+ ]
+}
