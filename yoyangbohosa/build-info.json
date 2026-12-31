@@ -2,9 +2,9 @@
  "examId": "yoyangbohosa",
  "order": 9,
  "name": "요양보호사",
- "builtAt": "2026-12-31T14:06:48+09:00",
- "buildHash": "51be2514",
- "cacheName": "owl-frame-yoyangbohosa-51be2514",
+ "builtAt": "2026-12-31T14:41:14+09:00",
+ "buildHash": "cb46d0c8",
+ "cacheName": "owl-frame-yoyangbohosa-cb46d0c8",
  "total": 1128,
  "counts": {
   "ox": 1110,
@@ -34,21 +34,21 @@
   "fromMap": 1038,
   "missing": 0,
   "distribution": {
-   "easy": 497,
-   "medium": 501,
-   "hard": 130
+   "easy": 499,
+   "medium": 498,
+   "hard": 131
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/yoyangbohosa.json",
   "mapEntries": 1038,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/yoyangbohosa/main/s0.json": "1dca0cbc51f57b4caeddc7d50ad2fa196f6dede3261208d5bdd09a20a074c5ba",
-  "audio_index": "15df026407dbdd5b117e51f20672a8f3ed1c3fafd01b9b6d1e75ed3864747f67",
+  "exams/yoyangbohosa/main/s0.json": "e8e8af7fcbdeb39c89aa8ec2fb5a75fb25760b6ef9543a9626490b2ced27d2b3",
+  "audio_index": "2613ccd174280d8aa557ca22358c21a3896709f54408a8e0990dc6ce87ce56e2",
   "catalog": "c2b4ca21eed520dbb2e5e84e7b473514e4c431015a40057ea2d969dff49df6e3"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 4187321,
- "distMB": 3.99
+ "distBytes": 4225336,
+ "distMB": 4.03
 }
