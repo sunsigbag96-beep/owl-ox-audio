@@ -104,7 +104,7 @@ body[data-screen="listen"] {
   animation: rise .22s ease-out both;
 }
 .screen.narrow { max-width: 760px; }
-body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="welcome"]) #app { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+body:not([data-screen="study"]):not([data-screen="listen"]):not([data-screen="welcome"]):not([data-screen="lecture"]) #app { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
@@ -711,7 +711,7 @@ body[data-essence="on"] .study-progress > i {
 .qmeta .qtype.qt-ox { background: linear-gradient(135deg, var(--sapphire-hi) 0%, var(--sapphire-2) 100%); color: #fff; box-shadow: 0 4px 10px rgba(30, 78, 140, .22); }
 .qmeta .qtype.qt-calc { background: linear-gradient(135deg, #F4C95F 0%, #DA9C28 100%); color: #1B2233; border-color: #B67C15; box-shadow: 0 4px 10px rgba(200, 138, 30, .28); }
 .qmeta .qtype.qt-short { background: linear-gradient(135deg, #2FA585 0%, #1F8A70 100%); color: #fff; border-color: #17735D; box-shadow: 0 4px 10px rgba(31, 138, 112, .28); }
-.qtext { font-size: 21px; line-height: 1.58; font-weight: 700; letter-spacing: -.015em; color: var(--ink); word-break: keep-all; }
+.qtext { font-size: 21px; line-height: 1.58; font-weight: 700; letter-spacing: -.015em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .qtext .qmark { color: var(--gold); font-weight: 800; }
 .given-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .given-chip { font-size: 12px; font-weight: 700; color: var(--navy); background: #F1F5FA; border: 1px solid #E3EAF3; border-radius: 10px; padding: 5px 9px; font-variant-numeric: tabular-nums; }
@@ -1972,6 +1972,22 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 }
 .ess-btn:active { transform: translateY(1px); }
 .ess-btn .ess-num { font-variant-numeric: tabular-nums; }
+/* 🎯 3단 학습 모드 토글 (전체 · 🔥 엑기스 · 🎓 마스터) — 390px 폰 3열에서도 글자 잘림 0 */
+.essence-toggle.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.essence-toggle.three .ess-btn { font-size: 11.5px; padding: 11px 2px; letter-spacing: -.035em; }
+.ess-btn.master.on {
+  background: linear-gradient(180deg, #1F9D7A 0%, #17836A 46%, #0F6651 100%);
+  border-color: rgba(255, 255, 255, .22); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 6px 14px rgba(15, 102, 81, .28), 0 2px 4px rgba(15, 102, 81, .16);
+}
+.ess-btn.master.on:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(15, 102, 81, .24), 0 1px 2px rgba(15, 102, 81, .14); }
+.essence-box.master.on {
+  border-color: rgba(23, 131, 106, .40);
+  background: linear-gradient(180deg, #F0FBF7 0%, #FFFFFF 72%);
+  box-shadow: 0 8px 22px rgba(23, 131, 106, .10), inset 0 1px 0 #FFFFFF, inset 0 -2px 4px rgba(15, 80, 64, .04);
+}
+.essence-box.master.on .essence-note { color: #0F6651; }
+.essence-box.master .ess-meta { color: #0F6651; }
 .ess-btn.all.on {
   background: linear-gradient(180deg, #2F6CC6 0%, #2458A3 52%, #163A6B 100%);
   border-color: rgba(255, 255, 255, .20); color: #fff;
@@ -1985,11 +2001,23 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 }
 .ess-btn.core.on:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 3px 8px rgba(201, 61, 42, .24), 0 1px 2px rgba(201, 61, 42, .14); }
 .essence-note {
-  margin: 8px 2px 0; text-align: center;
-  font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.4;
+  margin: 8px 2px 0; text-align: left;   /* 3줄 설명 — 왼쪽 정렬 (2026-12-31) */
+  font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.5;
   word-break: keep-all;
+  padding: 0 2px;
 }
+.essence-note .en-line { display: block; }
+.essence-note .en-line + .en-line { margin-top: 2px; }
 .essence-box.on .essence-note { color: var(--ess-ink); }
+/* 🎚️ 난이도 필터 배지 — 단원·과목 카드·과목 상단 배너 (2026-12-31) */
+.dcap {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; white-space: nowrap;
+  color: #8A3A12; background: #FFE9D6; border: 1px solid rgba(201, 61, 42, .30);
+  vertical-align: 1px;
+}
+body.app-theme-dark .dcap { background: rgba(246, 196, 83, .16); color: #fcd34d; border-color: rgba(246, 196, 83, .42); }
 .ess-meta { color: var(--ess-ink); font-weight: 800; }
 .essence-chip {
   display: inline-flex; align-items: center; gap: 3px;
@@ -2010,6 +2038,7 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 .essence-strip b { font-size: 14px; font-weight: 900; }
 @media (max-width: 370px) {
   .ess-btn { font-size: 12px; padding: 10px 4px; }
+  .essence-toggle.three .ess-btn { font-size: 10.5px; padding: 10px 2px; }
   .essence-note { font-size: 10px; }
 }
 /* ─────────────────────────────── 🎛️ 문제 유형 선택 칩 (O/X · 계산 · 단답) — 과목 상세(과목 범위) */
@@ -2342,7 +2371,7 @@ body[data-screen="study"][data-study-theme="shorts"] { background-color: #0a1424
 .study-screen.theme-dark .qmeta .askbtn { font-size: 10.5px; padding: 4px 8px; }
 .study-screen.theme-dark .qmeta .meta-plain { color: var(--sk-muted); }
 .study-screen.theme-dark .qmeta .askbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #e2e8f0; }
-.study-screen.theme-dark .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 14px 4px 10px; font-size: 29px; font-weight: 900; line-height: 1.44; letter-spacing: -.025em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); word-break: keep-all; }
+.study-screen.theme-dark .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 14px 4px 10px; font-size: 29px; font-weight: 900; line-height: 1.44; letter-spacing: -.025em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
 .study-screen.theme-dark .qtext.q-lg { font-size: 24px; }
 .study-screen.theme-dark .qtext.q-xl { font-size: 20px; line-height: 1.5; }
 .study-screen.theme-dark .given-chips { justify-content: center; margin-bottom: 8px; }
@@ -3996,3 +4025,132 @@ body[data-exam="unjeonmyeonheo"] .brand-name { word-break: keep-all; }
    → '상시 응시 · 운전면허시험장 예약제(상시)'는 내용만큼, 오른쪽 ʻ성취도’ 미니 카드가 남은 폭을 끝까지 채운다 */
 body[data-exam="unjeonmyeonheo"] .dday-chip .dc-round { display: none; }
 body[data-exam="unjeonmyeonheo"] .dday-chip .dc-body { min-width: 0; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   🎬 강의모드 (자동 재생 · 해설 ON/OFF — 2026-12-30 사장님 확정 · 격리 시제품)
+   · 귀로만 모드와 같은 밤색 팔레트 · 390px 폰에서 버튼 큼직 · 잘림 0
+   · 버튼은 ▶ 시작/⏸ 일시정지 · ⏭ 다음 · 해설 ON/OFF 토글 하나만
+   ════════════════════════════════════════════════════════════════════════════ */
+body[data-screen="lecture"] {
+  color: #EAF1FB !important; background-color: var(--night) !important;
+  background-image:
+    radial-gradient(900px 520px at 50% -12%, rgba(217, 164, 65, .16), rgba(13, 24, 41, 0) 70%),
+    radial-gradient(680px 420px at 105% 108%, rgba(31, 138, 112, .20), rgba(13, 24, 41, 0) 70%) !important;
+  background-repeat: no-repeat !important; background-attachment: fixed !important;
+}
+.lecture-screen { max-width: 620px; margin: 0 auto; padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px)); min-height: 100vh; display: flex; flex-direction: column; }
+body.app-theme-dark[data-screen="lecture"] .topbar,
+body[data-screen="lecture"] .lecture-screen .topbar { background: var(--night); margin: 0 -18px 4px; padding-left: 18px; padding-right: 18px; border-bottom-color: transparent; }
+body.app-theme-dark[data-screen="lecture"] .backbtn,
+body[data-screen="lecture"] .lecture-screen .backbtn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .14); color: #F2F6FD; box-shadow: none; }
+body.app-theme-dark[data-screen="lecture"] .topbar-title,
+body[data-screen="lecture"] .lecture-screen .topbar-title { color: #F2F6FD; }
+body.app-theme-dark[data-screen="lecture"] .topbar-sub,
+body[data-screen="lecture"] .lecture-screen .topbar-sub { color: rgba(234, 241, 251, .55); }
+.lecture-main { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0; min-width: 0; }
+.lec-meta { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.lec-count { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--gold-2); }
+.lec-chip { font-size: 11px; font-weight: 800; color: #CFE0F7; background: rgba(255, 255, 255, .08); border: 1px solid var(--night-line); border-radius: 999px; padding: 3px 9px; }
+.lec-prog { width: 100%; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .10); overflow: hidden; margin-top: 10px; }
+.lec-prog > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width .2s linear; }
+.lec-phase { margin-top: 14px; display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; color: rgba(234, 241, 251, .82); background: rgba(255, 255, 255, .06); border: 1px solid var(--night-line); border-radius: 999px; padding: 8px 14px; max-width: 100%; }
+.lec-phase .ls-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-2); flex: 0 0 auto; }
+.lecture-screen[data-phase="q"] .lec-phase .ls-dot,
+.lecture-screen[data-phase="e"] .lec-phase .ls-dot { animation: pulse 1.1s ease-in-out infinite; }
+.lecture-screen[data-phase="answer"] .lec-phase { background: rgba(31, 138, 112, .22); border-color: rgba(43, 165, 133, .45); color: #A7E8D7; }
+.lec-card { width: 100%; margin-top: 14px; padding: 16px 15px; border-radius: 22px; background: rgba(255, 255, 255, .055); border: 1px solid var(--night-line); text-align: left; min-width: 0; }
+.lec-q { margin: 0; font-size: 19px; line-height: 1.58; font-weight: 700; letter-spacing: -.015em; color: #EEF3FB; word-break: keep-all; overflow-wrap: anywhere; }
+.lec-q .qdim { display: block; font-size: 11.5px; letter-spacing: normal; font-weight: 700; color: rgba(234, 241, 251, .5); margin-bottom: 8px; }
+.lec-answer { margin-top: 14px; width: 100%; max-width: 340px; border-radius: 22px; padding: 12px 16px 13px; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 2px; text-align: left; }
+.lec-answer.o { background: rgba(31, 138, 112, .26); border: 1px solid rgba(43, 165, 133, .55); }
+.lec-answer.x { background: rgba(214, 69, 69, .22); border: 1px solid rgba(214, 69, 69, .5); }
+.lec-ans-kicker { grid-column: 1 / -1; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: rgba(234, 241, 251, .6); }
+.lec-ans-big { font-size: 46px; line-height: 1.05; font-weight: 900; letter-spacing: -.02em; }
+.lec-answer.o .lec-ans-big { color: #9FE6D4; }
+.lec-answer.x .lec-ans-big { color: #F6B9B9; }
+.lec-ans-say { font-size: 15px; font-weight: 800; color: #F2F7FF; }
+.lec-explain-preview { margin-top: 10px; width: 100%; padding: 12px 14px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid var(--night-line); font-size: 13px; line-height: 1.6; font-weight: 600; color: rgba(234, 241, 251, .86); text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+.lec-note { margin: 12px 2px 0; font-size: 12px; line-height: 1.55; font-weight: 600; color: rgba(234, 241, 251, .55); text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.lecture-controls { padding-top: 10px; }
+.lec-explain-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 58px; padding: 0 18px; border-radius: 20px; border: 1px solid var(--night-line); background: rgba(255, 255, 255, .06); color: #EEF3FB; font-size: 16px; font-weight: 800; }
+.lec-explain-toggle .let-label { font-size: 15px; opacity: .85; }
+.lec-explain-toggle .let-state { font-size: 19px; }
+.lec-explain-toggle .let-sub { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .10); color: #CFE0F7; }
+.lec-explain-toggle .let-sw { margin-left: auto; width: 54px; height: 30px; border-radius: 999px; background: rgba(255, 255, 255, .16); position: relative; transition: background .18s ease; flex: 0 0 auto; }
+.lec-explain-toggle .let-sw i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .18s ease; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.lec-explain-toggle.on { border-color: rgba(43, 165, 133, .55); background: rgba(31, 138, 112, .24); }
+.lec-explain-toggle.on .let-sw { background: #2BA585; }
+.lec-explain-toggle.on .let-sw i { transform: translateX(24px); }
+.lec-explain-toggle.off .let-state { color: #FFD08A; }
+.lec-btns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
+.lec-main-btn, .lec-next-btn { min-height: 66px; border-radius: 22px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; border: 0; }
+.lec-main-btn { background: linear-gradient(145deg, #F0C56E, #D9A441); color: #14243E; box-shadow: 0 0 0 6px rgba(217, 164, 65, .14), 0 14px 30px rgba(0, 0, 0, .35); }
+.lec-next-btn { background: rgba(255, 255, 255, .08); color: #EEF3FB; border: 1px solid var(--night-line); }
+.lec-main-btn:active, .lec-next-btn:active, .lec-explain-toggle:active { transform: scale(.98); }
+.lec-main-btn:disabled, .lec-next-btn:disabled { opacity: .45; }
+body[data-screen="lecture"] .toast { bottom: 122px; }
+
+/* 홈 — 강의모드 입구 카드 */
+.lecture-card { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; border-radius: var(--r-lg); padding: 14px 16px; text-align: left; color: #F5F8FD; border: 1px solid rgba(217, 164, 65, .5); background: linear-gradient(135deg, #172A47 0%, #0F1E36 100%); box-shadow: var(--shadow-sm); transition: transform .12s ease; }
+.lecture-card:active { transform: scale(.99); }
+.lecture-card .qs-ico { background: rgba(255, 255, 255, .12); }
+.lecture-card .qs-title { font-size: 15.5px; color: #FFE0A3; }
+.lecture-card .qs-sub { color: rgba(234, 241, 251, .72); }
+.lecture-card .qs-arrow { color: var(--gold-2); }
+@media (max-width: 370px) { .lec-main-btn, .lec-next-btn { font-size: 17px; } .lec-ans-big { font-size: 40px; } }
+
+
+/* ─────────────────────────── 🎬 플레이 화면 인라인 강의모드 버튼 (샘플 1호 · 2026-12-30 22:00 사장님 확정)
+   · [🔥 엑기스] 배지 바로 오른쪽 · 오른쪽 1 / N 카운터와 절대 안 겹치게 subline 을 [왼쪽 묶음][카운터] 2칸으로 나눈다
+   · 긴 단원명은 왼쪽 글자만 말줄임(…) — 배지·버튼·카운터는 절대 잘리거나 겹치지 않는다 */
+.study-screen .shorts-subline { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.study-screen .shorts-subleft { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.study-screen .shorts-subleft .shorts-subtxt { display: block; flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.study-screen .shorts-subleft .essence-chip, .study-screen .shorts-subleft .lecture-chip { flex: 0 0 auto; }
+.study-screen .shorts-subline > .stepcount { flex: 0 0 auto; }
+.lecture-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid transparent;
+  font-size: 11px; font-weight: 800; line-height: 1.1; white-space: nowrap; letter-spacing: -.01em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+.lecture-chip:active { transform: scale(.96); }
+.study-screen.theme-dark .lecture-chip { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .30); color: #f3eef8; }
+.study-screen.theme-dark .lecture-chip.on {
+  background: linear-gradient(180deg, #9a6fc4 0%, #6c3c8f 52%, #542A5A 100%);
+  border-color: rgba(255, 255, 255, .44); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 4px 12px rgba(84, 42, 90, .48);
+}
+.study-screen.theme-light .lecture-chip { background: #F4EFF8; border-color: rgba(84, 42, 90, .28); color: var(--navy, #542A5A); }
+.study-screen.theme-light .lecture-chip.on {
+  background: linear-gradient(180deg, #7E4FA8 0%, #542A5A 100%);
+  border-color: rgba(84, 42, 90, .5); color: #fff;
+  box-shadow: 0 4px 10px rgba(84, 42, 90, .28);
+}
+
+
+/* ─────────────────────────── 🎬 강의모드 — 해설 음성 없는 문항(Q_ONLY) 한 줄 안내 (2026-12-30) */
+.lecture-no-e {
+  display: flex; align-items: center; gap: 6px;
+  margin: 8px 2px 0; padding: 7px 12px; border-radius: 12px;
+  font-size: 12.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em;
+}
+.study-screen.theme-dark .lecture-no-e { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #f3eef8; }
+.study-screen.theme-light .lecture-no-e { background: #F4EFF8; border: 1px solid rgba(84, 42, 90, .22); color: var(--navy, #542A5A); }
+
+/* ─────────────────────────── 🎚️ 난이도 필터 — 설정 › 학습 화면 · 학습 ⚙️ 시트 (2026-12-31) */
+.settings-screen .set-display-seg.set-diff-seg { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2px; }
+.settings-screen .set-display-seg.set-diff-seg > button { font-size: 12px; letter-spacing: -.03em; padding-left: 2px; padding-right: 2px; }
+.study-sheet .sh-diff-row { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.study-sheet .sh-diff-row .sh-label b { display: block; font-size: 14px; font-weight: 800; }
+.study-sheet .sh-diff-row .sh-label span { display: block; font-size: 11.5px; margin-top: 2px; color: var(--muted); }
+.study-sheet .sh-diff-seg { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; width: 100%; gap: 2px; border-radius: 12px; }
+.study-sheet .sh-diff-seg > button { padding: 8px 4px; font-size: 12px; font-weight: 800; white-space: nowrap; min-width: 0; border-radius: 10px; letter-spacing: -.03em; }
+.study-screen.theme-dark .study-sheet .sh-diff-seg { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; width: 100%; gap: 2px; }
+.study-screen.theme-dark .study-sheet .sh-diff-seg > button { padding: 8px 4px; min-height: 34px; border-radius: 8px; }
+.study-screen.theme-dark .study-sheet .sh-diff-row .sh-label span { color: var(--sk-muted, #94a3b8); }
+@media (max-width: 370px) {
+  .settings-screen .set-display-seg.set-diff-seg > button { font-size: 11px; }
+  .study-sheet .sh-diff-seg > button { font-size: 11px; padding: 8px 2px; }
+}
