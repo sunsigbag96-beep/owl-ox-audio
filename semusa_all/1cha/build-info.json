@@ -1,0 +1,109 @@
+{
+ "examId": "tax_agent_1",
+ "order": 55,
+ "name": "세무사 1차",
+ "builtAt": "2026-12-31T09:00:19+09:00",
+ "buildHash": "ce12d9da",
+ "cacheName": "owl-frame-tax_agent_1-ce12d9da",
+ "total": 9902,
+ "counts": {
+  "ox": 9902,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 9886,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재정학",
+   "round": "1차",
+   "total": 1743,
+   "withAudio": 1735,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "세법학개론",
+   "round": "1차",
+   "total": 1351,
+   "withAudio": 1351,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 6
+  },
+  {
+   "si": 2,
+   "name": "회계학개론",
+   "round": "1차",
+   "total": 1041,
+   "withAudio": 1040,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 3,
+   "name": "민법",
+   "round": "1차",
+   "total": 1982,
+   "withAudio": 1980,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 4,
+   "name": "상법",
+   "round": "1차",
+   "total": 2017,
+   "withAudio": 2016,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 5,
+   "name": "행정소송법",
+   "round": "1차",
+   "total": 1768,
+   "withAudio": 1764,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  }
+ ],
+ "units": 27,
+ "dataEmpty": false,
+ "devNote": "",
+ "difficulty": {
+  "total": 9902,
+  "fromSource": 9902,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 3115,
+   "medium": 6304,
+   "hard": 483
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "exams/tax_agent_1/main/s0.json": "659bcb88f7fc728b76bc8c298da3294a1590b682e3f8e106a556c7e1fa4b7b6a",
+  "exams/tax_agent_1/main/s1.json": "2e1e70ad47187a3a303736b00432534b2a10142f171722cf18204e760ccd67db",
+  "exams/tax_agent_1/main/s2.json": "29685e423a20d70c715adbeb0cf1a9eaf51b54965703bd0f25d3a253701c8301",
+  "exams/tax_agent_1/main/s3.json": "36409fbc14aa74908d75b551cb7eb5186a1b3a00b413b2ba2e2cfbd80d1d0dd9",
+  "exams/tax_agent_1/main/s4.json": "c1188826e31d2a1e98b134de6860c0f6bf934176060cbde5f848d5e0f7ba8831",
+  "exams/tax_agent_1/main/s5.json": "7802f76f5f8dd45b18743363adeb480c5759c7b3d64ec5dd532ed2109e7151c7",
+  "audio_index": "639490ec61515b4ce847130494c75257e0cff32ecf577aef1dbb79ff2ee48041",
+  "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
+ },
+ "iconMode": "copied",
+ "files": 21,
+ "distBytes": 35856708,
+ "distMB": 34.11
+}
