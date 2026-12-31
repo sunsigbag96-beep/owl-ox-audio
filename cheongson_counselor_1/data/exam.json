@@ -6,12 +6,12 @@
  "shortName": "청소년상담사1차OX",
  "appTitle": "부엉이 청소년상담사 1차 기출 OX 문제집",
  "appName": "부엉이 청소년상담사 1차 기출 OX 문제집",
- "nameLong": "청소년상담사 1차(국가전문자격) — 22과목 · Q-Net 공개 기출 1:1 OX 19,779문항 · 110중단원 503개념 · 아나운서 음성 19,779문항",
- "description": "청소년상담사 1차 22과목(상담사 교육 및 사례지도, 청소년 관련 법과 행정, 상담연구방법론의 실제, 비행상담, 성상담, 약물상담, 위기상담, 청소년 상담의 이론과 실제, 상담연구방법론의 기초, 심리측정 평가의 활용, 이상심리, 진로상담, 집단상담, 가족상담, 학업상담, 발달심리, 집단상담의 기초, 심리측정 및 평가, 상담이론, 학습이론, 청소년이해론, 청소년수련활동론) 통합 OX 문제집. 한국산업인력공단 Q-Net에 공개된 제12~24회(2014~2025) 청소년상담사 1차 기출문제(1·2·3급 × 1·2교시)를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X로 옮긴 1:1 OX 19,779문항(상담사 교육 및 사례지도 911 · 청소년 관련 법과 행정 630 · 상담연구방법론의 실제 783 · 비행상담 847 · 성상담 1,114 · 약물상담 879 · 위기상담 889 · 청소년 상담의 이론과 실제 942 · 상담연구방법론의 기초 804 · 심리측정 평가의 활용 887 · 이상심리 936 · 진로상담 973 · 집단상담 1,027 · 가족상담 1,100 · 학업상담 1,033 · 발달심리 960 · 집단상담의 기초 1,035 · 심리측정 및 평가 940 · 상담이론 972 · 학습이론 948 · 청소년이해론 605 · 청소년수련활동론 564)을 110중단원 503개념으로 매핑했어요. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 19,779문항(100.0%)을 담았어요.",
+ "nameLong": "청소년상담사 1차(국가전문자격) — 22과목 · Q-Net 공개 기출 1:1 OX 19,827문항 · 110중단원 503개념 · 아나운서 음성 19,827문항",
+ "description": "청소년상담사 1차 22과목(상담사 교육 및 사례지도, 청소년 관련 법과 행정, 상담연구방법론의 실제, 비행상담, 성상담, 약물상담, 위기상담, 청소년 상담의 이론과 실제, 상담연구방법론의 기초, 심리측정 평가의 활용, 이상심리, 진로상담, 집단상담, 가족상담, 학업상담, 발달심리, 집단상담의 기초, 심리측정 및 평가, 상담이론, 학습이론, 청소년이해론, 청소년수련활동론) 통합 OX 문제집. 한국산업인력공단 Q-Net에 공개된 제12~24회(2014~2025) 청소년상담사 1차 기출문제(1·2·3급 × 1·2교시)를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X로 옮긴 1:1 OX 19,827문항(상담사 교육 및 사례지도 911 · 청소년 관련 법과 행정 633 · 상담연구방법론의 실제 786 · 비행상담 849 · 성상담 1,119 · 약물상담 880 · 위기상담 890 · 청소년 상담의 이론과 실제 943 · 상담연구방법론의 기초 804 · 심리측정 평가의 활용 892 · 이상심리 937 · 진로상담 973 · 집단상담 1,031 · 가족상담 1,100 · 학업상담 1,039 · 발달심리 960 · 집단상담의 기초 1,036 · 심리측정 및 평가 940 · 상담이론 984 · 학습이론 948 · 청소년이해론 608 · 청소년수련활동론 564)을 110중단원 503개념으로 매핑했어요. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 19,827문항(100.0%)을 담았어요.",
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "문항별 표시 — Q-Net 공개 기출 제12~24회(2014~2025) · 2026-12-30 원문·공식 최종정답 대조 기준 · 1:1 OX 19,779문항 · 110중단원 503개념 · 2026-12-31 조립",
+  "lawAsOf": "문항별 표시 — Q-Net 공개 기출 제12~24회(2014~2025) · 2026-12-30 원문·공식 최종정답 대조 기준 · 1:1 OX 19,827문항 · 110중단원 503개념 · 2026-12-31 조립",
   "builtAt": "2026-12-31",
   "allowShort": false
  },
@@ -59,8 +59,8 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(Q-Net) · 청소년상담사 1차 기출문제 게시판",
-  "sourceShort": "Q-Net 공개 기출 제12~24회(2014~2025) 1:1 OX 19,779문항",
-  "sourceNotice": "이 앱의 1:1 OX 19,779문항은 한국산업인력공단 Q-Net에 공개된 청소년상담사 1차 기출문제 제12~24회(2014~2025, 1·2·3급 × 1·2교시)를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X 형식으로 재구성한 것입니다. 원문은 공공누리 제1유형(출처표시) 조건으로 공개된 자료이며, 그 조건에 따라 출처(한국산업인력공단 Q-Net)를 표시합니다. 정답표가 이미지로 게시된 회차는 육안 전사 후 표본 재독으로 대조했고, 2026년 제25회는 공식 최종정답이 게시되지 않아 담지 않았습니다. 원문 발문·그림이 누락돼 판단할 수 없는 문항(HOLD 219)과 음성 재녹음이 필요한 문항(53)은 이번 수록에서 제외했습니다. 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 자동 해설(핵심·보충·함정)이며, 아나운서 음성은 19,779문항(100.0%)에 들어 있습니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceShort": "Q-Net 공개 기출 제12~24회(2014~2025) 1:1 OX 19,827문항",
+  "sourceNotice": "이 앱의 1:1 OX 19,827문항은 한국산업인력공단 Q-Net에 공개된 청소년상담사 1차 기출문제 제12~24회(2014~2025, 1·2·3급 × 1·2교시)를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X 형식으로 재구성한 것입니다. 원문은 공공누리 제1유형(출처표시) 조건으로 공개된 자료이며, 그 조건에 따라 출처(한국산업인력공단 Q-Net)를 표시합니다. 정답표가 이미지로 게시된 회차는 육안 전사 후 표본 재독으로 대조했고, 2026년 제25회는 공식 최종정답이 게시되지 않아 담지 않았습니다. 원문 발문·그림이 누락돼 판단할 수 없는 문항(HOLD 219)과 음성 재녹음이 필요한 문항(5)은 이번 수록에서 제외했습니다. 2026-12-31 재녹음으로 보충한 48문항(제12~24회)은 이번 판에 다시 넣었습니다. 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 자동 해설(핵심·보충·함정)이며, 아나운서 음성은 19,827문항(100.0%)에 들어 있습니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "paywall": {
   "enabled": false,
@@ -77,7 +77,7 @@
     "price": "₩9,900",
     "period": "/1회",
     "badge": "추천",
-    "note": "한 번 결제로 청소년상담사 1차 전 과목(22과목 19,779문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "note": "한 번 결제로 청소년상담사 1차 전 과목(22과목 19,827문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
     "listPrice": "₩9,900",
     "discount": "1회 결제 · 자동결제 없음",
     "duration": "결제일부터 기간 제한 없이",
@@ -86,7 +86,7 @@
   ]
  },
  "brand": {
-  "sub": "22과목 · 1:1 OX 19,779 · 503개념",
+  "sub": "22과목 · 1:1 OX 19,827 · 503개념",
   "mascotVariant": {
    "id": "cheongson_counselor_1_owl",
    "label": "딥 아이리스 바이올렛 청소년상담사 1차 부엉이",
@@ -206,13 +206,13 @@
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 19779,
+ "total": 19827,
  "counts": {
-  "ox": 19779,
+  "ox": 19827,
   "calc": 0,
   "short": 0
  },
- "withAudio": 19779,
+ "withAudio": 19827,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -351,19 +351,19 @@
    "si": 1,
    "name": "청소년 관련 법과 행정",
    "round": "필기",
-   "total": 630,
+   "total": 633,
    "counts": {
-    "ox": 630,
+    "ox": 633,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 630,
+   "withAudio": 633,
    "audioCounts": {
-    "ox": 630,
+    "ox": 633,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 630,
+   "oxWithAudio": 633,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -371,20 +371,20 @@
     {
      "ui": 0,
      "name": "청소년복지·청소년",
-     "total": 228,
+     "total": 231,
      "counts": {
-      "ox": 228,
+      "ox": 231,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 228,
+     "withAudio": 231,
      "audioCounts": {
-      "ox": 228,
+      "ox": 231,
       "calc": 0,
       "short": 0
      },
-     "ox": 228,
-     "oxWithAudio": 228,
+     "ox": 231,
+     "oxWithAudio": 231,
      "hiddenShort": 0
     },
     {
@@ -475,7 +475,7 @@
       3,
       4
      ],
-     "total": 630
+     "total": 633
     }
    ]
   },
@@ -483,19 +483,19 @@
    "si": 2,
    "name": "상담연구방법론의 실제",
    "round": "필기",
-   "total": 783,
+   "total": 786,
    "counts": {
-    "ox": 783,
+    "ox": 786,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 783,
+   "withAudio": 786,
    "audioCounts": {
-    "ox": 783,
+    "ox": 786,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 783,
+   "oxWithAudio": 786,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -541,20 +541,20 @@
     {
      "ui": 2,
      "name": "척도·상관",
-     "total": 157,
+     "total": 160,
      "counts": {
-      "ox": 157,
+      "ox": 160,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 157,
+     "withAudio": 160,
      "audioCounts": {
-      "ox": 157,
+      "ox": 160,
       "calc": 0,
       "short": 0
      },
-     "ox": 157,
-     "oxWithAudio": 157,
+     "ox": 160,
+     "oxWithAudio": 160,
      "hiddenShort": 0
     },
     {
@@ -607,7 +607,7 @@
       3,
       4
      ],
-     "total": 783
+     "total": 786
     }
    ]
   },
@@ -615,19 +615,19 @@
    "si": 3,
    "name": "비행상담",
    "round": "필기",
-   "total": 847,
+   "total": 849,
    "counts": {
-    "ox": 847,
+    "ox": 849,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 847,
+   "withAudio": 849,
    "audioCounts": {
-    "ox": 847,
+    "ox": 849,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 847,
+   "oxWithAudio": 849,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -654,20 +654,20 @@
     {
      "ui": 1,
      "name": "비행청소년·척도",
-     "total": 139,
+     "total": 141,
      "counts": {
-      "ox": 139,
+      "ox": 141,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 139,
+     "withAudio": 141,
      "audioCounts": {
-      "ox": 139,
+      "ox": 141,
       "calc": 0,
       "short": 0
      },
-     "ox": 139,
-     "oxWithAudio": 139,
+     "ox": 141,
+     "oxWithAudio": 141,
      "hiddenShort": 0
     },
     {
@@ -739,7 +739,7 @@
       3,
       4
      ],
-     "total": 847
+     "total": 849
     }
    ]
   },
@@ -747,19 +747,19 @@
    "si": 4,
    "name": "성상담",
    "round": "필기",
-   "total": 1114,
+   "total": 1119,
    "counts": {
-    "ox": 1114,
+    "ox": 1119,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1114,
+   "withAudio": 1119,
    "audioCounts": {
-    "ox": 1114,
+    "ox": 1119,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1114,
+   "oxWithAudio": 1119,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -767,39 +767,39 @@
     {
      "ui": 0,
      "name": "사랑·여성",
-     "total": 281,
+     "total": 282,
      "counts": {
-      "ox": 281,
+      "ox": 282,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 281,
+     "withAudio": 282,
      "audioCounts": {
-      "ox": 281,
+      "ox": 282,
       "calc": 0,
       "short": 0
      },
-     "ox": 281,
-     "oxWithAudio": 281,
+     "ox": 282,
+     "oxWithAudio": 282,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "청소년·아동",
-     "total": 187,
+     "total": 189,
      "counts": {
-      "ox": 187,
+      "ox": 189,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 187,
+     "withAudio": 189,
      "audioCounts": {
-      "ox": 187,
+      "ox": 189,
       "calc": 0,
       "short": 0
      },
-     "ox": 187,
-     "oxWithAudio": 187,
+     "ox": 189,
+     "oxWithAudio": 189,
      "hiddenShort": 0
     },
     {
@@ -824,20 +824,20 @@
     {
      "ui": 3,
      "name": "성폭력·피해자",
-     "total": 284,
+     "total": 286,
      "counts": {
-      "ox": 284,
+      "ox": 286,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 284,
+     "withAudio": 286,
      "audioCounts": {
-      "ox": 284,
+      "ox": 286,
       "calc": 0,
       "short": 0
      },
-     "ox": 284,
-     "oxWithAudio": 284,
+     "ox": 286,
+     "oxWithAudio": 286,
      "hiddenShort": 0
     },
     {
@@ -871,7 +871,7 @@
       3,
       4
      ],
-     "total": 1114
+     "total": 1119
     }
    ]
   },
@@ -879,19 +879,19 @@
    "si": 5,
    "name": "약물상담",
    "round": "필기",
-   "total": 879,
+   "total": 880,
    "counts": {
-    "ox": 879,
+    "ox": 880,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 879,
+   "withAudio": 880,
    "audioCounts": {
-    "ox": 879,
+    "ox": 880,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 879,
+   "oxWithAudio": 880,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -918,20 +918,20 @@
     {
      "ui": 1,
      "name": "내담자·변화",
-     "total": 207,
+     "total": 208,
      "counts": {
-      "ox": 207,
+      "ox": 208,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 207,
+     "withAudio": 208,
      "audioCounts": {
-      "ox": 207,
+      "ox": 208,
       "calc": 0,
       "short": 0
      },
-     "ox": 207,
-     "oxWithAudio": 207,
+     "ox": 208,
+     "oxWithAudio": 208,
      "hiddenShort": 0
     },
     {
@@ -1003,7 +1003,7 @@
       3,
       4
      ],
-     "total": 879
+     "total": 880
     }
    ]
   },
@@ -1011,19 +1011,19 @@
    "si": 6,
    "name": "위기상담",
    "round": "필기",
-   "total": 889,
+   "total": 890,
    "counts": {
-    "ox": 889,
+    "ox": 890,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 889,
+   "withAudio": 890,
    "audioCounts": {
-    "ox": 889,
+    "ox": 890,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 889,
+   "oxWithAudio": 890,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1031,20 +1031,20 @@
     {
      "ui": 0,
      "name": "자살·학교폭력",
-     "total": 288,
+     "total": 289,
      "counts": {
-      "ox": 288,
+      "ox": 289,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 288,
+     "withAudio": 289,
      "audioCounts": {
-      "ox": 288,
+      "ox": 289,
       "calc": 0,
       "short": 0
      },
-     "ox": 288,
-     "oxWithAudio": 288,
+     "ox": 289,
+     "oxWithAudio": 289,
      "hiddenShort": 0
     },
     {
@@ -1135,7 +1135,7 @@
       3,
       4
      ],
-     "total": 889
+     "total": 890
     }
    ]
   },
@@ -1143,19 +1143,19 @@
    "si": 7,
    "name": "청소년 상담의 이론과 실제",
    "round": "필기",
-   "total": 942,
+   "total": 943,
    "counts": {
-    "ox": 942,
+    "ox": 943,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 942,
+   "withAudio": 943,
    "audioCounts": {
-    "ox": 942,
+    "ox": 943,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 942,
+   "oxWithAudio": 943,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1220,20 +1220,20 @@
     {
      "ui": 3,
      "name": "내담자·상담",
-     "total": 234,
+     "total": 235,
      "counts": {
-      "ox": 234,
+      "ox": 235,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 234,
+     "withAudio": 235,
      "audioCounts": {
-      "ox": 234,
+      "ox": 235,
       "calc": 0,
       "short": 0
      },
-     "ox": 234,
-     "oxWithAudio": 234,
+     "ox": 235,
+     "oxWithAudio": 235,
      "hiddenShort": 0
     },
     {
@@ -1267,7 +1267,7 @@
       3,
       4
      ],
-     "total": 942
+     "total": 943
     }
    ]
   },
@@ -1407,19 +1407,19 @@
    "si": 9,
    "name": "심리측정 평가의 활용",
    "round": "필기",
-   "total": 887,
+   "total": 892,
    "counts": {
-    "ox": 887,
+    "ox": 892,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 887,
+   "withAudio": 892,
    "audioCounts": {
-    "ox": 887,
+    "ox": 892,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 887,
+   "oxWithAudio": 892,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1427,20 +1427,20 @@
     {
      "ui": 0,
      "name": "IV·소검사",
-     "total": 173,
+     "total": 178,
      "counts": {
-      "ox": 173,
+      "ox": 178,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 173,
+     "withAudio": 178,
      "audioCounts": {
-      "ox": 173,
+      "ox": 178,
       "calc": 0,
       "short": 0
      },
-     "ox": 173,
-     "oxWithAudio": 173,
+     "ox": 178,
+     "oxWithAudio": 178,
      "hiddenShort": 0
     },
     {
@@ -1531,7 +1531,7 @@
       3,
       4
      ],
-     "total": 887
+     "total": 892
     }
    ]
   },
@@ -1539,19 +1539,19 @@
    "si": 10,
    "name": "이상심리",
    "round": "필기",
-   "total": 936,
+   "total": 937,
    "counts": {
-    "ox": 936,
+    "ox": 937,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 936,
+   "withAudio": 937,
    "audioCounts": {
-    "ox": 936,
+    "ox": 937,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 936,
+   "oxWithAudio": 937,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1616,20 +1616,20 @@
     {
      "ui": 3,
      "name": "장애·DSM",
-     "total": 306,
+     "total": 307,
      "counts": {
-      "ox": 306,
+      "ox": 307,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 306,
+     "withAudio": 307,
      "audioCounts": {
-      "ox": 306,
+      "ox": 307,
       "calc": 0,
       "short": 0
      },
-     "ox": 306,
-     "oxWithAudio": 306,
+     "ox": 307,
+     "oxWithAudio": 307,
      "hiddenShort": 0
     },
     {
@@ -1663,7 +1663,7 @@
       3,
       4
      ],
-     "total": 936
+     "total": 937
     }
    ]
   },
@@ -1803,19 +1803,19 @@
    "si": 12,
    "name": "집단상담",
    "round": "필기",
-   "total": 1027,
+   "total": 1031,
    "counts": {
-    "ox": 1027,
+    "ox": 1031,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1027,
+   "withAudio": 1031,
    "audioCounts": {
-    "ox": 1027,
+    "ox": 1031,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1027,
+   "oxWithAudio": 1031,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1842,20 +1842,20 @@
     {
      "ui": 1,
      "name": "집단상담·청소년",
-     "total": 221,
+     "total": 225,
      "counts": {
-      "ox": 221,
+      "ox": 225,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 221,
+     "withAudio": 225,
      "audioCounts": {
-      "ox": 221,
+      "ox": 225,
       "calc": 0,
       "short": 0
      },
-     "ox": 221,
-     "oxWithAudio": 221,
+     "ox": 225,
+     "oxWithAudio": 225,
      "hiddenShort": 0
     },
     {
@@ -1927,7 +1927,7 @@
       3,
       4
      ],
-     "total": 1027
+     "total": 1031
     }
    ]
   },
@@ -2067,19 +2067,19 @@
    "si": 14,
    "name": "학업상담",
    "round": "필기",
-   "total": 1033,
+   "total": 1039,
    "counts": {
-    "ox": 1033,
+    "ox": 1039,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1033,
+   "withAudio": 1039,
    "audioCounts": {
-    "ox": 1033,
+    "ox": 1039,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1033,
+   "oxWithAudio": 1039,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -2087,20 +2087,20 @@
     {
      "ui": 0,
      "name": "내용·시험불안",
-     "total": 372,
+     "total": 377,
      "counts": {
-      "ox": 372,
+      "ox": 377,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 372,
+     "withAudio": 377,
      "audioCounts": {
-      "ox": 372,
+      "ox": 377,
       "calc": 0,
       "short": 0
      },
-     "ox": 372,
-     "oxWithAudio": 372,
+     "ox": 377,
+     "oxWithAudio": 377,
      "hiddenShort": 0
     },
     {
@@ -2144,20 +2144,20 @@
     {
      "ui": 3,
      "name": "학습장애·어려움",
-     "total": 249,
+     "total": 250,
      "counts": {
-      "ox": 249,
+      "ox": 250,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 249,
+     "withAudio": 250,
      "audioCounts": {
-      "ox": 249,
+      "ox": 250,
       "calc": 0,
       "short": 0
      },
-     "ox": 249,
-     "oxWithAudio": 249,
+     "ox": 250,
+     "oxWithAudio": 250,
      "hiddenShort": 0
     },
     {
@@ -2191,7 +2191,7 @@
       3,
       4
      ],
-     "total": 1033
+     "total": 1039
     }
    ]
   },
@@ -2331,19 +2331,19 @@
    "si": 16,
    "name": "집단상담의 기초",
    "round": "필기",
-   "total": 1035,
+   "total": 1036,
    "counts": {
-    "ox": 1035,
+    "ox": 1036,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1035,
+   "withAudio": 1036,
    "audioCounts": {
-    "ox": 1035,
+    "ox": 1036,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1035,
+   "oxWithAudio": 1036,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -2389,20 +2389,20 @@
     {
      "ui": 2,
      "name": "지금·집단원들",
-     "total": 218,
+     "total": 219,
      "counts": {
-      "ox": 218,
+      "ox": 219,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 218,
+     "withAudio": 219,
      "audioCounts": {
-      "ox": 218,
+      "ox": 219,
       "calc": 0,
       "short": 0
      },
-     "ox": 218,
-     "oxWithAudio": 218,
+     "ox": 219,
+     "oxWithAudio": 219,
      "hiddenShort": 0
     },
     {
@@ -2455,7 +2455,7 @@
       3,
       4
      ],
-     "total": 1035
+     "total": 1036
     }
    ]
   },
@@ -2595,19 +2595,19 @@
    "si": 18,
    "name": "상담이론",
    "round": "필기",
-   "total": 972,
+   "total": 984,
    "counts": {
-    "ox": 972,
+    "ox": 984,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 972,
+   "withAudio": 984,
    "audioCounts": {
-    "ox": 972,
+    "ox": 984,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 972,
+   "oxWithAudio": 984,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -2615,77 +2615,77 @@
     {
      "ui": 0,
      "name": "상담기법·친구",
-     "total": 243,
+     "total": 244,
      "counts": {
-      "ox": 243,
+      "ox": 244,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 243,
+     "withAudio": 244,
      "audioCounts": {
-      "ox": 243,
+      "ox": 244,
       "calc": 0,
       "short": 0
      },
-     "ox": 243,
-     "oxWithAudio": 243,
+     "ox": 244,
+     "oxWithAudio": 244,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "교류분석·개념",
-     "total": 67,
+     "total": 68,
      "counts": {
-      "ox": 67,
+      "ox": 68,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 67,
+     "withAudio": 68,
      "audioCounts": {
-      "ox": 67,
+      "ox": 68,
       "calc": 0,
       "short": 0
      },
-     "ox": 67,
-     "oxWithAudio": 67,
+     "ox": 68,
+     "oxWithAudio": 68,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "개인·인간",
-     "total": 249,
+     "total": 253,
      "counts": {
-      "ox": 249,
+      "ox": 253,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 249,
+     "withAudio": 253,
      "audioCounts": {
-      "ox": 249,
+      "ox": 253,
       "calc": 0,
       "short": 0
      },
-     "ox": 249,
-     "oxWithAudio": 249,
+     "ox": 253,
+     "oxWithAudio": 253,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "상담자·내담자",
-     "total": 359,
+     "total": 365,
      "counts": {
-      "ox": 359,
+      "ox": 365,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 359,
+     "withAudio": 365,
      "audioCounts": {
-      "ox": 359,
+      "ox": 365,
       "calc": 0,
       "short": 0
      },
-     "ox": 359,
-     "oxWithAudio": 359,
+     "ox": 365,
+     "oxWithAudio": 365,
      "hiddenShort": 0
     },
     {
@@ -2719,7 +2719,7 @@
       3,
       4
      ],
-     "total": 972
+     "total": 984
     }
    ]
   },
@@ -2859,19 +2859,19 @@
    "si": 20,
    "name": "청소년이해론",
    "round": "필기",
-   "total": 605,
+   "total": 608,
    "counts": {
-    "ox": 605,
+    "ox": 608,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 605,
+   "withAudio": 608,
    "audioCounts": {
-    "ox": 605,
+    "ox": 608,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 605,
+   "oxWithAudio": 608,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -2898,20 +2898,20 @@
     {
      "ui": 1,
      "name": "문화·청소년기",
-     "total": 211,
+     "total": 214,
      "counts": {
-      "ox": 211,
+      "ox": 214,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 211,
+     "withAudio": 214,
      "audioCounts": {
-      "ox": 211,
+      "ox": 214,
       "calc": 0,
       "short": 0
      },
-     "ox": 211,
-     "oxWithAudio": 211,
+     "ox": 214,
+     "oxWithAudio": 214,
      "hiddenShort": 0
     },
     {
@@ -2983,7 +2983,7 @@
       3,
       4
      ],
-     "total": 605
+     "total": 608
     }
    ]
   },
