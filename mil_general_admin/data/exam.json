@@ -1,0 +1,993 @@
+{
+ "schemaVersion": 1,
+ "examId": "mil_general_admin",
+ "order": 33,
+ "name": "군무원 9급 행정직",
+ "nameLong": "군무원 9급 행정직 — 3과목(국어·행정법·행정학) · 행정법은 국방부 군무원 공개 기출 2023~2026년 4회차 1:1 OX 468문항(명품 해설 468/468 = 100%) · 국어 198문항(명품 115)·행정학 2,060문항(명품 240)은 인사혁신처 9급 공개 기출 기반(군무원 전용 추가 보강 예정) · 1:1 OX 2,726문항 · 12구분 31중단원 151개념 · 아나운서 음성 2,720문항",
+ "shortName": "군무원행정직OX",
+ "appTitle": "부엉이 군무원 9급 행정직 기출 OX 문제집",
+ "appName": "부엉이 군무원 9급 행정직 기출 OX 문제집",
+ "description": "군무원 9급 행정직 3과목(국어·행정법·행정학) 통합 문제집. 행정법은 국방부 군무원 채용관리 공개 기출 2023~2026년 4회차를 선지별 1:1 OX로 옮긴 468문항(기출 388 + 자체 창작 80)에 명품 해설 468/468(100%)을 담았고, 국어 198문항(기출 118 + 자체 창작 80, 명품 115)과 행정학 2,060문항(기출 1,980 + 자체 창작 80, 명품 240)은 인사혁신처 9급 공개 기출 기반입니다(군무원 전용 추가 보강 예정). 3과목 1:1 OX 2,726문항을 12구분 31중단원 151개념으로 매핑했어요. 영어·한국사는 군무원 시험에서 검정시험으로 대체하므로 9급 행정직 필기는 이 3과목이 정확한 시험 구성입니다. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 2,720문항(99.78%).",
+ "brand": {
+  "sub": "3과목 · 1:1 OX 2,726 · 151개념",
+  "mascotVariant": {
+   "id": "mil_general_admin_owl",
+   "label": "딥 밀리터리 그린 군무원 9급 행정직 부엉이",
+   "concept": "국어·행정법·행정학 · 딥 밀리터리 그린",
+   "prop": "building",
+   "deco": "skyline"
+  }
+ },
+ "theme": {
+  "themeColor": "#284F1A",
+  "backgroundColor": "#111B0D",
+  "primary": "#284F1A",
+  "primary2": "#284F1A",
+  "primary3": "#3C6D2A",
+  "primarySoft": "#E3E8E1",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(127, 149, 119, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(55, 90, 42, .12)",
+  "series": {
+   "badge": "33호 · 군무원 9급 행정직",
+   "concept": "군무원 9급 행정직 · 3과목 통합 · 딥 밀리터리 그린",
+   "deco": "skyline",
+   "decoLabel": "정부청사 스카이라인 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "국방부 일반군무원 공개경쟁채용시험 9급 행정직 시험과목(국어·행정법·행정학 · 과목당 25문항·100점 만점 · 영어·한국사는 검정시험 대체) · 2026-12-31 현행 기준 · 행정법 = 국방부 군무원 공개 기출 2023~2026년 4회차 468문항(명품 468/468) · 국어 198문항·행정학 2,060문항 = 인사혁신처 9급 공개 기출 기반(군무원 전용 추가 보강 예정) · 3과목 12구분 31중단원 151개념 · 통합(mil_general_admin) · 2026-12-31 확인",
+  "builtAt": "2026-12-31",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "국방부·각 군 2026-12-31 기준 공개 공고에서 2027년 일반군무원 공개경쟁채용시험 일정은 아직 발표되지 않았음(2027년도 시행계획 공고 대기) · 참고: 2026년 국방부 일반군무원 공채(국방부공고 제2026-142호) 원서접수 2026-04-23~04-29 · 필기시험 2026-07-04(토) · 필기 합격자 발표 2026-08-10 · 면접시험 2026-09-16~09-18 · 최종 합격자 발표 2026-09-30",
+  "caution": "2027년 일반군무원 공채 일정은 아직 공고되지 않았어요. 국방부·각 군 군무원 채용 홈페이지(recruit.mnd.go.kr)의 2027년 시행계획 공고에서 원서접수·필기일을 확인해 주세요. 군무원 9급 행정직 필기는 국어·행정법·행정학 3과목(과목당 25문항·100점 만점 · 총 75분), 7급 행정직은 국어·행정법·행정학·경제학 4과목(총 100분)이고 영어·한국사는 검정시험으로 대체해요. 이 앱은 행정법 468문항(국방부 군무원 공개 기출 2023~2026년 4회차 · 명품 해설 468/468 = 100%)에 국어 198문항·행정학 2,060문항을 합친 2,726문항이에요. 국어·행정학은 인사혁신처 9급 공개 기출 기반으로 군무원 전용 추가 보강 예정이라 실제 군무원 출제와 범위가 다를 수 있어요. 시험 일정·시험과목은 국방부 공고에서 다시 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "확인 중",
+    "extraLabel": "확인 중",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "tbd"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국방부 군무원 채용 홈페이지 시험안내(2026-12-31 확인) · 군무원인사법 시행령 별표 4의2(영어)·별표 4의3(한국사) — 군무원 공개경쟁채용 필기: 객관식 과목당 25문항·100점 만점(문항당 4점) · 9급 3과목 총 75분, 7급 4과목 총 100분 · 영어·한국사 검정 기준(9급 TOEIC 470점·한국사능력검정 4급 이상) 충족 후 영어·한국사를 제외한 나머지 과목에서 매 과목 40% 이상, 전 과목 총점의 60% 이상 득점한 사람 중 높은 점수 순으로 선발예정인원의 150% 범위에서 합격자 결정 · 이 앱은 3과목 1:1 OX 2,726문항(국어 198 · 행정법 468 · 행정학 2,060 · 12구분 31중단원 151개념) — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가(과락 40% · 총점 60% 이상)",
+    "lines": [
+     "매 과목 100점 만점 · 과목당 40점 이상",
+     "전 과목 총점의 60% 이상"
+    ],
+    "note": "군무원 9급 행정직 필기는 국어·행정법·행정학 3과목, 과목당 25문항·100점 만점(문항당 4점)·총 75분이에요. 영어·한국사는 검정시험으로 대체하고, 영어·한국사를 제외한 나머지 과목에서 매 과목 40% 이상, 전 과목 총점의 60% 이상 득점한 사람 중 높은 점수 순으로 선발예정인원의 150% 범위에서 필기 합격자를 정해요(국방부 군무원 채용 안내). 이 앱은 행정법 468문항(국방부 군무원 공개 기출 2023~2026년 4회차 · 명품 해설 468/468 = 100%)과 국어 198문항·행정학 2,060문항(인사혁신처 9급 공개 기출 기반 · 군무원 전용 추가 보강 예정)을 합친 1:1 OX 2,726문항(12구분 31중단원 151개념)을 담았어요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "gong_9_korean_v7",
+   "master_gong9_korean_20261230",
+   "mil_admin_law_v7",
+   "master_miladmin_20261230",
+   "master_miladmin_20261230_w2",
+   "qonly_miladmin_20261230_w6",
+   "master_miladmin_20261230_w8",
+   "master_miladmin_20261230_w9",
+   "gong_9_admin_sci_v7",
+   "master_gong9_adminsci_20261230",
+   "master_gong9_adminsci_20261230_w2",
+   "qonly_gong9adm_20261230_w4",
+   "qonly_gong9adm_20261230_w5",
+   "qonly_gong9adm_20261230_w6",
+   "qonly_gong9adm_20261230_w7"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 군무원 9급 행정직 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "군무원 9급 행정직 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 군무원 9급 행정직 전 과목(3과목 2,726문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "국방부(군무원 채용관리) · 인사혁신처(공공데이터포털·국가공무원 채용시스템) · 군무원 9급 행정직 3과목(국어·행정법·행정학)",
+  "sourceShort": "국방부 군무원 공개 기출 2023~2026년 4회차 행정법 468문항(명품 468/468) + 인사혁신처 9급 공개 기출 기반 국어 198·행정학 2,060문항 · 3과목 통합 1:1 OX 2,726문항",
+  "sourceNotice": "이 앱의 1:1 OX 2,726문항은 세 출처를 한 앱으로 합친 통합판입니다. 행정법 468문항은 국방부 군무원 채용관리 공지사항에 공개된 2023~2026년도 군무원 채용 필기시험 행정법 9급 100문항(2023년 25문항·2024년 25문항·2025년 25문항·2026년 25문항) 가운데 2025년 2문항·2026년 1문항을 정비 단계에서 제외한 97문항을 보기별로 대조해 O/X 형식으로 재구성한 기출 388문항과 기존 자체 창작 변형 80문항을 합한 것이고, 전 문항에 명품 해설(요건·갈림길) 468/468(100%)이 들어 있습니다. 국어 198문항(기출 118 + 자체 창작 80, 명품 115)과 행정학 2,060문항(기출 1,980 + 자체 창작 80, 명품 240)은 인사혁신처가 공개한 2007~2021년(국어 24회차)·2007~2026년(행정학 36회차) 국가직·지방직 9급 기출문제(4지선다 4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 재구성한 것이며, 9급 공개 기출 기반이라 군무원 전용 추가 보강 예정입니다. 인사혁신처 자료는 「공무원시험 기출문제(AI 학습용)」(공공데이터포털 데이터셋 15168062, 2026-09-28 개방) 및 국가공무원 채용시스템(gongmuwon.gosi.kr) 공개분으로, 공공데이터포털 이용허락범위 제한 없음(공공누리 제1유형 출처표시)에 따라 출처를 표시합니다. 국방부 군무원 문제·정답은 국민권익위원회 권고(2019)에 따라 2020년부터 공개해 온 자료이나 게시글 화면에서 공공누리·저작권 문구가 확인되지 않았습니다(공공누리 미부착·미확인) — 실서비스 배포 전 국방부 담당부서에 이용조건을 확인해 두시길 권장합니다. 같은 문장이 다른 회차에 다시 출제된 기출 1그룹 1건은 회차별 실제 기출이므로 제거하지 않고 보존했습니다. 기출 OX의 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 해설이며, 아나운서 음성은 2,720문항/2,726문항(99.78% · 국어 195·행정법 468·행정학 2,057 — 6문항은 음성 없음)에 들어 있습니다. 국방부·인사혁신처 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 2726,
+ "counts": {
+  "ox": 2726,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 2720,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "국어",
+   "round": "필기",
+   "total": 198,
+   "counts": {
+    "ox": 198,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 195,
+   "audioCounts": {
+    "ox": 195,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 195,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "한글 맞춤법·표준어·표준 발음",
+     "total": 35,
+     "counts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 35,
+     "audioCounts": {
+      "ox": 35,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 35,
+     "oxWithAudio": 35,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "문법(문장·용언·단어·표현)",
+     "total": 18,
+     "counts": {
+      "ox": 18,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 18,
+     "audioCounts": {
+      "ox": 18,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 18,
+     "oxWithAudio": 18,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "어문 생활(고쳐쓰기·공공언어)",
+     "total": 19,
+     "counts": {
+      "ox": 19,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 19,
+     "audioCounts": {
+      "ox": 19,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 19,
+     "oxWithAudio": 19,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "어휘와 의미",
+     "total": 13,
+     "counts": {
+      "ox": 13,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 13,
+     "audioCounts": {
+      "ox": 13,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 13,
+     "oxWithAudio": 13,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "한자와 성어",
+     "total": 44,
+     "counts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 44,
+     "audioCounts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 44,
+     "oxWithAudio": 44,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "사실적·추론적 이해",
+     "total": 25,
+     "counts": {
+      "ox": 25,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 22,
+     "audioCounts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 25,
+     "oxWithAudio": 22,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "논리·비판",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "현대 문학",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "고전 문학",
+     "total": 2,
+     "counts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 2,
+     "audioCounts": {
+      "ox": 2,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 2,
+     "oxWithAudio": 2,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "화법",
+     "total": 22,
+     "counts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 22,
+     "audioCounts": {
+      "ox": 22,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 22,
+     "oxWithAudio": 22,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "작문",
+     "total": 0,
+     "counts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 0,
+     "audioCounts": {
+      "ox": 0,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 0,
+     "oxWithAudio": 0,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "어문 규범과 어법",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2
+     ],
+     "total": 72
+    },
+    {
+     "name": "어휘와 한자",
+     "label": "",
+     "units": [
+      3,
+      4
+     ],
+     "total": 57
+    },
+    {
+     "name": "비문학 독해",
+     "label": "",
+     "units": [
+      5,
+      6
+     ],
+     "total": 41
+    },
+    {
+     "name": "문학",
+     "label": "",
+     "units": [
+      7,
+      8
+     ],
+     "total": 6
+    },
+    {
+     "name": "화법과 작문",
+     "label": "",
+     "units": [
+      9,
+      10
+     ],
+     "total": 22
+    }
+   ]
+  },
+  {
+   "si": 1,
+   "name": "행정법",
+   "round": "필기",
+   "total": 468,
+   "counts": {
+    "ox": 468,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 468,
+   "audioCounts": {
+    "ox": 468,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 468,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "행정법 총론·일반원칙",
+     "total": 75,
+     "counts": {
+      "ox": 75,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 75,
+     "audioCounts": {
+      "ox": 75,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 75,
+     "oxWithAudio": 75,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "행정입법·행정계획·행정지도",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "audioCounts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 40,
+     "oxWithAudio": 40,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "행정행위",
+     "total": 68,
+     "counts": {
+      "ox": 68,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 68,
+     "audioCounts": {
+      "ox": 68,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 68,
+     "oxWithAudio": 68,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "행정절차·정보공개·개인정보",
+     "total": 60,
+     "counts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 60,
+     "audioCounts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 60,
+     "oxWithAudio": 60,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "행정강제·행정벌",
+     "total": 47,
+     "counts": {
+      "ox": 47,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 47,
+     "audioCounts": {
+      "ox": 47,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 47,
+     "oxWithAudio": 47,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "행정구제 ① 행정심판",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "행정구제 ② 행정소송",
+     "total": 98,
+     "counts": {
+      "ox": 98,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 98,
+     "audioCounts": {
+      "ox": 98,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 98,
+     "oxWithAudio": 98,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "국가배상·손실보상",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "audioCounts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 40,
+     "oxWithAudio": 40,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "공법상 계약·군 행정",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "행정법",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "total": 468
+    }
+   ]
+  },
+  {
+   "si": 2,
+   "name": "행정학",
+   "round": "필기",
+   "total": 2060,
+   "counts": {
+    "ox": 2060,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 2057,
+   "audioCounts": {
+    "ox": 2057,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 2057,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "행정학 기초·이론",
+     "total": 333,
+     "counts": {
+      "ox": 333,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 333,
+     "audioCounts": {
+      "ox": 333,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 333,
+     "oxWithAudio": 333,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "정책의제·결정·참여자",
+     "total": 187,
+     "counts": {
+      "ox": 187,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 187,
+     "audioCounts": {
+      "ox": 187,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 187,
+     "oxWithAudio": 187,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "정책집행·평가·분석",
+     "total": 122,
+     "counts": {
+      "ox": 122,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 122,
+     "audioCounts": {
+      "ox": 122,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 122,
+     "oxWithAudio": 122,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "조직구조·조직이론",
+     "total": 242,
+     "counts": {
+      "ox": 242,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 241,
+     "audioCounts": {
+      "ox": 241,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 242,
+     "oxWithAudio": 241,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "조직행태·관리",
+     "total": 149,
+     "counts": {
+      "ox": 149,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 149,
+     "audioCounts": {
+      "ox": 149,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 149,
+     "oxWithAudio": 149,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "인사제도·직위분류",
+     "total": 145,
+     "counts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 145,
+     "audioCounts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 145,
+     "oxWithAudio": 145,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "임용·평정·윤리",
+     "total": 149,
+     "counts": {
+      "ox": 149,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 149,
+     "audioCounts": {
+      "ox": 149,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 149,
+     "oxWithAudio": 149,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "예산제도·이론",
+     "total": 167,
+     "counts": {
+      "ox": 167,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 167,
+     "audioCounts": {
+      "ox": 167,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 167,
+     "oxWithAudio": 167,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "예산과정·결산·재정관리",
+     "total": 141,
+     "counts": {
+      "ox": 141,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 141,
+     "audioCounts": {
+      "ox": 141,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 141,
+     "oxWithAudio": 141,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "지방자치·지방재정·주민참여",
+     "total": 303,
+     "counts": {
+      "ox": 303,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 301,
+     "audioCounts": {
+      "ox": 301,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 303,
+     "oxWithAudio": 301,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "행정환류·전자정부·공공부문",
+     "total": 122,
+     "counts": {
+      "ox": 122,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 122,
+     "audioCounts": {
+      "ox": 122,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 122,
+     "oxWithAudio": 122,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "행정학 총론·행정이론",
+     "label": "",
+     "units": [
+      0
+     ],
+     "total": 333
+    },
+    {
+     "name": "정책학",
+     "label": "",
+     "units": [
+      1,
+      2
+     ],
+     "total": 309
+    },
+    {
+     "name": "조직론",
+     "label": "",
+     "units": [
+      3,
+      4
+     ],
+     "total": 391
+    },
+    {
+     "name": "인사행정",
+     "label": "",
+     "units": [
+      5,
+      6
+     ],
+     "total": 294
+    },
+    {
+     "name": "재무행정",
+     "label": "",
+     "units": [
+      7,
+      8
+     ],
+     "total": 308
+    },
+    {
+     "name": "지방행정·행정환류·전자정부",
+     "label": "",
+     "units": [
+      9,
+      10
+     ],
+     "total": 425
+    }
+   ]
+  }
+ ]
+}

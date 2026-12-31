@@ -1,0 +1,173 @@
+{
+ "examId": "mil_general_admin",
+ "order": 33,
+ "name": "군무원 9급 행정직",
+ "builtAt": "2026-12-31T10:09:38+09:00",
+ "buildHash": "ad686930",
+ "cacheName": "owl-frame-mil_general_admin-ad686930",
+ "total": 2726,
+ "counts": {
+  "ox": 2726,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 2720,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "국어",
+   "round": "필기",
+   "total": 198,
+   "withAudio": 195,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 11,
+   "parts": 5
+  },
+  {
+   "si": 1,
+   "name": "행정법",
+   "round": "필기",
+   "total": 468,
+   "withAudio": 468,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 9,
+   "parts": 1
+  },
+  {
+   "si": 2,
+   "name": "행정학",
+   "round": "필기",
+   "total": 2060,
+   "withAudio": 2057,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 11,
+   "parts": 6
+  }
+ ],
+ "units": 31,
+ "conceptRooms": 151,
+ "parts": 12,
+ "dataEmpty": false,
+ "devNote": "격리 시제품 — 군무원 9급 행정직 3과목(국어 gong_9_korean · 행정법 mil_admin_law · 행정학 gong_9_admin_sci)을 단일 mil_general_admin 로 병합(로컬 전용 · 배포 0 · origin/gh-pages git archive 원본 그대로).",
+ "sourceCommit": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
+ "frameCommit": "42c37ac4a (social_worker_1 = 42c37ac4 22연타 최신 폼: 난이도↔엑기스 수정 + 3줄 '한 개념당')",
+ "difficulty": {
+  "total": 2726,
+  "fromSource": 2726,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 536,
+   "medium": 2011,
+   "hard": 179
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "expLevel": {
+  "명품 해설(요건·갈림길)": 823,
+  "None": 160,
+  "공식정답 근거(자동)": 1743
+ },
+ "duplicates": {
+  "applied": false,
+  "policy": "보존(제거 0) — 같은 문장이 다른 회차에 다시 출제된 기출은 회차별 실제 기출 선지이므로 모두 유지",
+  "groups": 1,
+  "extraItems": 1,
+  "strictWhitespaceGroups": 1,
+  "answerConflicts": 0,
+  "crossExamGroups": 0,
+  "crossSubjectGroups": 0,
+  "groupsDifferingConceptId": 0
+ },
+ "audio": {
+  "codes": [
+   "gong_9_korean_v7",
+   "master_gong9_korean_20261230",
+   "mil_admin_law_v7",
+   "master_miladmin_20261230",
+   "master_miladmin_20261230_w2",
+   "qonly_miladmin_20261230_w6",
+   "master_miladmin_20261230_w8",
+   "master_miladmin_20261230_w9",
+   "gong_9_admin_sci_v7",
+   "master_gong9_adminsci_20261230",
+   "master_gong9_adminsci_20261230_w2",
+   "qonly_gong9adm_20261230_w4",
+   "qonly_gong9adm_20261230_w5",
+   "qonly_gong9adm_20261230_w6",
+   "qonly_gong9adm_20261230_w7"
+  ],
+  "codeCount": 15,
+  "codesBySubject": {
+   "0": [
+    "gong_9_korean_v7",
+    "master_gong9_korean_20261230"
+   ],
+   "1": [
+    "mil_admin_law_v7",
+    "master_miladmin_20261230",
+    "master_miladmin_20261230_w2",
+    "qonly_miladmin_20261230_w6",
+    "master_miladmin_20261230_w8",
+    "master_miladmin_20261230_w9"
+   ],
+   "2": [
+    "gong_9_admin_sci_v7",
+    "master_gong9_adminsci_20261230",
+    "master_gong9_adminsci_20261230_w2",
+    "qonly_gong9adm_20261230_w4",
+    "qonly_gong9adm_20261230_w5",
+    "qonly_gong9adm_20261230_w6",
+    "qonly_gong9adm_20261230_w7"
+   ]
+  },
+  "liveOnMain": true,
+  "withAudio": 2720,
+  "noAudioItems": 6,
+  "noAudioIds": [
+   "gong_9_korean-gichul-2015-사복-A-q14-c1",
+   "gong_9_korean-gichul-2015-사복-A-q14-c3",
+   "gong_9_korean-gichul-2015-사복-A-q14-c4",
+   "gong_9_admin_sci-gichul-2015-사-q06-b1",
+   "gong_9_admin_sci-gichul-2008-행-q18-c1",
+   "gong_9_admin_sci-gichul-2021-q17-c3"
+  ]
+ },
+ "sourceSnapshot": {
+  "frame": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
+  "gong_9_korean/s0.json": "df6db1a2c0a86bf1ce6874072d5702de5724867f10a577f072315461e3565bf7",
+  "gong_9_korean/s1.json": "98f92f3fe1d1bbf60870442e0930e873f08ebee441f5c3072062944bee026b99",
+  "gong_9_korean/s2.json": "229665750a54f5d2ffcff5f6894e855dc230c7cd4c6727eb7efd2101c98ae466",
+  "gong_9_korean/s3.json": "e79216ec64451d34cbfc56f5b8376888984d5b55b147b09e5c59d2fef2ee135b",
+  "gong_9_korean/s4.json": "6a5add19564eaaa57378bb136342721dc5c01d62555cef7e8563a4a32483537c",
+  "mil_admin_law/s0.json": "321c186d4404102b680dfc8e04fc3c6ce71bcb648ce1451698be1e1228c45db4",
+  "gong_9_admin_sci/s0.json": "e486d99c1a9cff983b2ad2194eb765806a560a606fc1a382115d2a36b5dddc79",
+  "gong_9_admin_sci/s1.json": "a599cc12b186310b837570f777b9dafb92989d8be13ac6d2777d701f75b367d3",
+  "gong_9_admin_sci/s2.json": "c040ed36a8687817a96adca6355b6d44fe7d4391fe98798b26af0ca58edb7cc6",
+  "gong_9_admin_sci/s3.json": "51179c741769a80bfced631f5833c97e02f60d408385f70ba7a7ec9665ab255f",
+  "gong_9_admin_sci/s4.json": "eade6168f93bd9230452e8812ed3bb9a870d34f4198e7cf0147fb9c81e53de12",
+  "gong_9_admin_sci/s5.json": "0af2ee385acb4ed5da43c0a8ed873ed9f36dc5c6d1f955fe54c49f2a4d81c76e",
+  "gong_9_korean/ach-index.json": "5e1e5aab88f6187c476c2f895bb621927bef7ebf3aa43d4843a9f9083288f3d5",
+  "mil_admin_law/ach-index.json": "321c224cf8cfcc79f09d99f6a89d6fd4de7ce3bd3f8abccfeddd2fa273de7abf",
+  "gong_9_admin_sci/ach-index.json": "e8716944f2fb20f02bfd40cb801bc29815d072cf7ba5ebb91f0bf0d41435d26f",
+  "gong_9_korean/audio/index.json": "1f469ded642d4665c76bc67858bc64f1e203803a12165f4a960b5ff0ebdd2d3a",
+  "mil_admin_law/audio/index.json": "dd1dccdb0367d927eab84cfaf557db2e04a3b2da22c84b6e2ac17c9530b0c9bd",
+  "gong_9_admin_sci/audio/index.json": "4685215a08c05da49df2f545e8a51b5685a3d9be2e250a44573106fa9b996502",
+  "gong_9_korean/exam.json": "e918c9ccac97af214e8048f0d6305812705459bd7b2373ae99b3ed14bf2ed491",
+  "mil_admin_law/exam.json": "e8eaf9aade0ee2626450ec8a373bd94e89ae836ee1c09a5d5c030431b5088526",
+  "gong_9_admin_sci/exam.json": "130fa514cb67586d7311ddd587f879874748ae2502ebe9f86c73d2a2646e9888",
+  "data/exam.json": "ad91bc5f9ed314635a303d390a7d2c7ed42acf26bfa775fc503644317e7e7b46",
+  "data/ach-index.json": "c3ba2f0f3be03f6292fec54223d536045ce05df3c8767723a23d2eb6c4fa82d2",
+  "data/audio/index.json": "11fdc8e0db062d2c2e0dd637d220000a31559726841782afbdab9fb90783bbad"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 11661511,
+ "distMB": 11.12
+}
