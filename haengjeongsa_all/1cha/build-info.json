@@ -2,16 +2,17 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "aebb9f7a",
- "cacheName": "owl-frame-admin_scrivener-aebb9f7a",
+ "builtAt": "2027-01-01T07:22:10+09:00",
+ "buildHash": "dabf10de",
+ "cacheName": "owl-frame-admin_scrivener-dabf10de",
  "total": 2957,
  "counts": {
   "ox": 2957,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2953,
+ "withAudio": 2949,
+ "noAudioItems": 8,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +20,7 @@
    "name": "민법(총칙)",
    "round": "1차",
    "total": 986,
-   "withAudio": 986,
+   "withAudio": 985,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -29,7 +30,7 @@
    "name": "행정법",
    "round": "1차",
    "total": 1046,
-   "withAudio": 1045,
+   "withAudio": 1043,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -39,7 +40,7 @@
    "name": "행정학개론",
    "round": "1차",
    "total": 925,
-   "withAudio": 922,
+   "withAudio": 921,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -63,14 +64,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/admin_scrivener/main/s0.json": "f960476e565a4ae8f302df6d311e674d2ef3deb5c2138b9950c1b6d80b68c24a",
-  "exams/admin_scrivener/main/s1.json": "72c517188f4e514d1cd99f4bda3bd721947291b15ec538daa3ecc5bc2e4ef79e",
-  "exams/admin_scrivener/main/s2.json": "7e9b674e298f0fec3ddfc3851b760110eff6d8498fdb90a9c565e7c7ec6e59a8",
-  "audio_index": "1b2b0bbe06e4eb26b2df0c8729f158b12e32440f7a9f98ff5f66326fad291f70",
+  "exams/admin_scrivener/main/s0.json": "f16578eec63e1b510b8730bb34dbb88cef8b4ef0e8e491daa894e5eef0c8d4e4",
+  "exams/admin_scrivener/main/s1.json": "fde25e19a0e4ec09a4139a22ddd2a4aec5747ba6992eebd523348c9b368d2035",
+  "exams/admin_scrivener/main/s2.json": "29cfa928d9c045cab133f6724d4397f2545981b85dc7e5ed2af8b99320586a36",
+  "audio_index": "b62c0564b932b6b105ea2f531713152fc4af40c60652add9b5be54352213f104",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 12203466,
- "distMB": 11.64
+ "distBytes": 10326988,
+ "distMB": 9.85
 }
