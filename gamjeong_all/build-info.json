@@ -3,7 +3,7 @@
  "order": 1,
  "name": "감정평가사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2026-12-31T14:06:48+09:00",
+ "builtAt": "2027-01-01T01:09:33+09:00",
  "buildHash": "7f0983bc",
  "cacheName": "owl-frame-gamjeong_all-7f0983bc",
  "unified": {
@@ -22,7 +22,7 @@
     "label": "2차 주관식 카드",
     "count": 305,
     "source": "gamjeong_2cha",
-    "sourceBuildHash": "4ab82cfd",
+    "sourceBuildHash": "e0c12b26",
     "audioCards": 305,
     "audioFiles": 610,
     "rounds": [
@@ -55,7 +55,7 @@
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
-    "bytes": 374538962
+    "bytes": 374538680
    }
   },
   "skippedChildFiles": [
@@ -65,7 +65,7 @@
  },
  "files": 656,
  "fileCount": 656,
- "distBytes": 393025208,
+ "distBytes": 393024926,
  "fileList": [
   "index.html",
   "manifest.webmanifest",

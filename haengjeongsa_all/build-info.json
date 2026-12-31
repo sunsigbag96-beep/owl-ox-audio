@@ -3,7 +3,7 @@
  "order": 1,
  "name": "행정사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-01T00:29:33+09:00",
+ "builtAt": "2027-01-01T01:09:33+09:00",
  "buildHash": "6202e8c1",
  "cacheName": "owl-frame-haengjeongsa_all-6202e8c1",
  "unified": {
@@ -22,7 +22,7 @@
     "label": "2차 주관식 카드",
     "count": 355,
     "source": "haengjeongsa_2cha",
-    "sourceBuildHash": "2a3f6140",
+    "sourceBuildHash": "035cba1d",
     "audioCards": 355,
     "audioFiles": 710,
     "rounds": [
@@ -54,7 +54,7 @@
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
-    "bytes": 225573341
+    "bytes": 225572906
    }
   },
   "skippedChildFiles": [
@@ -64,7 +64,7 @@
  },
  "files": 754,
  "fileCount": 754,
- "distBytes": 238616770,
+ "distBytes": 238616335,
  "fileList": [
   "index.html",
   "manifest.webmanifest",

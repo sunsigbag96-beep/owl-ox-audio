@@ -1,8 +1,8 @@
 {
  "examId": "nomusa_2cha",
  "name": "공인노무사 2차 핵심 쟁점 기출카드",
- "builtAt": "2026-12-31T23:45:53+09:00",
- "buildHash": "96092ab8",
+ "builtAt": "2027-01-01T01:09:33+09:00",
+ "buildHash": "4b5a4d6d",
  "count": 344,
  "counts": {
   "refined": 35,
@@ -772,6 +772,6 @@
   "sw.js"
  ],
  "fileCount": 702,
- "distBytes": 330869735,
+ "distBytes": 330869024,
  "source": "work/gichul-2cha/qnet2cha-expanded/all_cards.json + 2cha-cards-3exams-100/*_cards_*.json"
 }

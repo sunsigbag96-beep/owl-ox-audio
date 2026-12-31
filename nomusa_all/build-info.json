@@ -3,7 +3,7 @@
  "order": 1,
  "name": "공인노무사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2026-12-31T23:45:53+09:00",
+ "builtAt": "2027-01-01T01:09:33+09:00",
  "buildHash": "856d4b6a",
  "cacheName": "owl-frame-nomusa_all-856d4b6a",
  "unified": {
@@ -22,7 +22,7 @@
     "label": "2차 주관식 카드",
     "count": 344,
     "source": "nomusa_2cha",
-    "sourceBuildHash": "96092ab8",
+    "sourceBuildHash": "4b5a4d6d",
     "audioCards": 344,
     "audioFiles": 688,
     "rounds": [
@@ -53,7 +53,7 @@
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
-    "bytes": 330901735
+    "bytes": 330901024
    }
   },
   "skippedChildFiles": [
@@ -63,7 +63,7 @@
  },
  "files": 735,
  "fileCount": 735,
- "distBytes": 355649967,
+ "distBytes": 355649256,
  "fileList": [
   "index.html",
   "manifest.webmanifest",
