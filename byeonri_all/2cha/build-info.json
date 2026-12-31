@@ -1,8 +1,8 @@
 {
  "examId": "byeonri_2cha",
  "name": "변리사 2차 필수 3과목 핵심 쟁점 기출카드",
- "builtAt": "2026-12-31T06:00:15+09:00",
- "buildHash": "c69b7d75",
+ "builtAt": "2027-01-01T00:09:04+09:00",
+ "buildHash": "ad059792",
  "count": 402,
  "counts": {
   "refined": 50,
@@ -885,6 +885,6 @@
   "sw.js"
  ],
  "fileCount": 818,
- "distBytes": 472212499,
+ "distBytes": 472212405,
  "source": "work/gichul-2cha/qnet2cha-expanded/all_cards.json + 2cha-cards-semusa-byeonri100/*_cards_50.json"
 }
