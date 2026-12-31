@@ -96,7 +96,9 @@
   "codes": [
    "unjeonmyeonheo",
    "driver_master",
-   "qonly_unjeon_rerecord_20261231_w9"
+   "qonly_unjeon_rerecord_20261231_w9",
+   "qonly_unjeon_rerecord_20261231_w10",
+   "unjeon_rerecord_20261231"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
