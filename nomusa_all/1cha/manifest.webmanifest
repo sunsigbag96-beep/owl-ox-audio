@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "부엉이 공인노무사 1차 입문 기출 OX 문제집",
+  "short_name": "노무사1차OX",
+  "description": "공인노무사 1차 6과목(노동법(1)·노동법(2)·민법·사회보험법·경제학원론·경영학개론) Q-Net 공개 기출 제24~31·33~35회(2015~2022·2024~2026, 11회차) 5선지 1:1 OX 6,576문항(기출 6,466 + 기존 자체 창작 110문항)을 세부 개념 200개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 6536문항.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#170A1E",
+  "theme_color": "#432258",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
