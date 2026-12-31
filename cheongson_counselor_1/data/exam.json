@@ -1,0 +1,3123 @@
+{
+ "schemaVersion": 1,
+ "examId": "cheongson_counselor_1",
+ "order": 87,
+ "name": "청소년상담사 1차",
+ "shortName": "청소년상담사1차OX",
+ "appTitle": "부엉이 청소년상담사 1차 기출 OX 문제집",
+ "appName": "부엉이 청소년상담사 1차 기출 OX 문제집",
+ "nameLong": "청소년상담사 1차(국가전문자격) — 22과목 · Q-Net 공개 기출 1:1 OX 19,779문항 · 110중단원 503개념 · 아나운서 음성 19,779문항",
+ "description": "청소년상담사 1차 22과목(상담사 교육 및 사례지도, 청소년 관련 법과 행정, 상담연구방법론의 실제, 비행상담, 성상담, 약물상담, 위기상담, 청소년 상담의 이론과 실제, 상담연구방법론의 기초, 심리측정 평가의 활용, 이상심리, 진로상담, 집단상담, 가족상담, 학업상담, 발달심리, 집단상담의 기초, 심리측정 및 평가, 상담이론, 학습이론, 청소년이해론, 청소년수련활동론) 통합 OX 문제집. 한국산업인력공단 Q-Net에 공개된 제12~24회(2014~2025) 청소년상담사 1차 기출문제(1·2·3급 × 1·2교시)를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X로 옮긴 1:1 OX 19,779문항(상담사 교육 및 사례지도 911 · 청소년 관련 법과 행정 630 · 상담연구방법론의 실제 783 · 비행상담 847 · 성상담 1,114 · 약물상담 879 · 위기상담 889 · 청소년 상담의 이론과 실제 942 · 상담연구방법론의 기초 804 · 심리측정 평가의 활용 887 · 이상심리 936 · 진로상담 973 · 집단상담 1,027 · 가족상담 1,100 · 학업상담 1,033 · 발달심리 960 · 집단상담의 기초 1,035 · 심리측정 및 평가 940 · 상담이론 972 · 학습이론 948 · 청소년이해론 605 · 청소년수련활동론 564)을 110중단원 503개념으로 매핑했어요. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 19,779문항(100.0%)을 담았어요.",
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "문항별 표시 — Q-Net 공개 기출 제12~24회(2014~2025) · 2026-12-30 원문·공식 최종정답 대조 기준 · 1:1 OX 19,779문항 · 110중단원 503개념 · 2026-12-31 조립",
+  "builtAt": "2026-12-31",
+  "allowShort": false
+ },
+ "schedule": {
+  "basis": "청소년상담사 1차는 한국산업인력공단(Q-Net) 시행 국가전문자격 — 2027년 시험 일정은 아직 공식 공고 전 · Q-Net 공고 확인 중",
+  "caution": "시험일·접수기간·합격발표일은 공식 시행계획 공고가 나오면 이 화면에 반영돼요. 지어낸 날짜는 넣지 않았어요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "확인 중",
+    "extraLabel": "확인 중",
+    "announceDate": null,
+    "announceLabel": "확인 중",
+    "announceTitle": "합격발표",
+    "status": "tbd"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가전문자격(청소년상담사) 시험 기준(현행) — 시행계획 공고 시 재확인",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "과목당 100점 만점 기준 · 매 과목 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "청소년상담사 1차 필기시험은 급수별(1·2·3급)로 과목이 달라요. 이 앱은 1·2·3급 × 1·2교시 22과목 기출을 모두 담았으니, 응시하시는 급수의 과목만 골라 학습해도 좋아요. 세부 시험과목·문항 수·시험시간은 Q-Net 시행계획 공고에서 확인해 주세요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(Q-Net) · 청소년상담사 1차 기출문제 게시판",
+  "sourceShort": "Q-Net 공개 기출 제12~24회(2014~2025) 1:1 OX 19,779문항",
+  "sourceNotice": "이 앱의 1:1 OX 19,779문항은 한국산업인력공단 Q-Net에 공개된 청소년상담사 1차 기출문제 제12~24회(2014~2025, 1·2·3급 × 1·2교시)를 공식 최종정답과 대조해 선지·보기 원문 그대로 O/X 형식으로 재구성한 것입니다. 원문은 공공누리 제1유형(출처표시) 조건으로 공개된 자료이며, 그 조건에 따라 출처(한국산업인력공단 Q-Net)를 표시합니다. 정답표가 이미지로 게시된 회차는 육안 전사 후 표본 재독으로 대조했고, 2026년 제25회는 공식 최종정답이 게시되지 않아 담지 않았습니다. 원문 발문·그림이 누락돼 판단할 수 없는 문항(HOLD 219)과 음성 재녹음이 필요한 문항(53)은 이번 수록에서 제외했습니다. 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 자동 해설(핵심·보충·함정)이며, 아나운서 음성은 19,779문항(100.0%)에 들어 있습니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "청소년상담사 1차 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 청소년상담사 1차 전 과목(22과목 19,779문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "brand": {
+  "sub": "22과목 · 1:1 OX 19,779 · 503개념",
+  "mascotVariant": {
+   "id": "cheongson_counselor_1_owl",
+   "label": "딥 아이리스 바이올렛 청소년상담사 1차 부엉이",
+   "concept": "청소년상담사 1차 · 딥 아이리스 바이올렛",
+   "prop": "heart",
+   "deco": "hands"
+  }
+ },
+ "theme": {
+  "themeColor": "#3E2A5A",
+  "backgroundColor": "#130D1B",
+  "primary": "#3E2A5A",
+  "primary2": "#3E2A5A",
+  "primary3": "#513F6A",
+  "primarySoft": "#E3E1E8",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#273D10",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(132, 119, 149, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(62, 42, 90, .12)",
+  "series": {
+   "badge": "87호 · 청소년상담사 1차",
+   "concept": "청소년상담사 1차 · 딥 아이리스 바이올렛",
+   "deco": "hands",
+   "decoLabel": "상담·공감 손길 데코"
+  }
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  }
+ ],
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "qonly_cheongson1_20261231_w10"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 청소년상담사 1차 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 19779,
+ "counts": {
+  "ox": 19779,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 19779,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "상담사 교육 및 사례지도",
+   "round": "필기",
+   "total": 911,
+   "counts": {
+    "ox": 911,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 911,
+   "audioCounts": {
+    "ox": 911,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 911,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "내담자·상담",
+     "total": 166,
+     "counts": {
+      "ox": 166,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 166,
+     "audioCounts": {
+      "ox": 166,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 166,
+     "oxWithAudio": 166,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "상담자·윤리적",
+     "total": 105,
+     "counts": {
+      "ox": 105,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 105,
+     "audioCounts": {
+      "ox": 105,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 105,
+     "oxWithAudio": 105,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "수퍼바이지·수퍼비전",
+     "total": 351,
+     "counts": {
+      "ox": 351,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 351,
+     "audioCounts": {
+      "ox": 351,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 351,
+     "oxWithAudio": 351,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "수련생·사례",
+     "total": 150,
+     "counts": {
+      "ox": 150,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 150,
+     "audioCounts": {
+      "ox": 150,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 150,
+     "oxWithAudio": 150,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "단계·수준",
+     "total": 139,
+     "counts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 139,
+     "audioCounts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 139,
+     "oxWithAudio": 139,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "상담사 교육 및 사례지도",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 911
+    }
+   ]
+  },
+  {
+   "si": 1,
+   "name": "청소년 관련 법과 행정",
+   "round": "필기",
+   "total": 630,
+   "counts": {
+    "ox": 630,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 630,
+   "audioCounts": {
+    "ox": 630,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 630,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "청소년복지·청소년",
+     "total": 228,
+     "counts": {
+      "ox": 228,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 228,
+     "audioCounts": {
+      "ox": 228,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 228,
+     "oxWithAudio": 228,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "오전·인터넷게임",
+     "total": 28,
+     "counts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 28,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "아동·성보호",
+     "total": 76,
+     "counts": {
+      "ox": 76,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 76,
+     "audioCounts": {
+      "ox": 76,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 76,
+     "oxWithAudio": 76,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "대책·청소년활동",
+     "total": 185,
+     "counts": {
+      "ox": 185,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 185,
+     "audioCounts": {
+      "ox": 185,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 185,
+     "oxWithAudio": 185,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "청소년상담사·청소년상담복지센터",
+     "total": 113,
+     "counts": {
+      "ox": 113,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 113,
+     "audioCounts": {
+      "ox": 113,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 113,
+     "oxWithAudio": 113,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "청소년 관련 법과 행정",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 630
+    }
+   ]
+  },
+  {
+   "si": 2,
+   "name": "상담연구방법론의 실제",
+   "round": "필기",
+   "total": 783,
+   "counts": {
+    "ox": 783,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 783,
+   "audioCounts": {
+    "ox": 783,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 783,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "정의·설계",
+     "total": 247,
+     "counts": {
+      "ox": 247,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 247,
+     "audioCounts": {
+      "ox": 247,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 247,
+     "oxWithAudio": 247,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "연구·통계적",
+     "total": 308,
+     "counts": {
+      "ox": 308,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 308,
+     "audioCounts": {
+      "ox": 308,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 308,
+     "oxWithAudio": 308,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "척도·상관",
+     "total": 157,
+     "counts": {
+      "ox": 157,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 157,
+     "audioCounts": {
+      "ox": 157,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 157,
+     "oxWithAudio": 157,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "표집·표본",
+     "total": 53,
+     "counts": {
+      "ox": 53,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 53,
+     "audioCounts": {
+      "ox": 53,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 53,
+     "oxWithAudio": 53,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "통제·사건",
+     "total": 18,
+     "counts": {
+      "ox": 18,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 18,
+     "audioCounts": {
+      "ox": 18,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 18,
+     "oxWithAudio": 18,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "상담연구방법론의 실제",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 783
+    }
+   ]
+  },
+  {
+   "si": 3,
+   "name": "비행상담",
+   "round": "필기",
+   "total": 847,
+   "counts": {
+    "ox": 847,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 847,
+   "audioCounts": {
+    "ox": 847,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 847,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "비행·처분",
+     "total": 266,
+     "counts": {
+      "ox": 266,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 266,
+     "audioCounts": {
+      "ox": 266,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 266,
+     "oxWithAudio": 266,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "비행청소년·척도",
+     "total": 139,
+     "counts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 139,
+     "audioCounts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 139,
+     "oxWithAudio": 139,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "범죄·낮은",
+     "total": 121,
+     "counts": {
+      "ox": 121,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 121,
+     "audioCounts": {
+      "ox": 121,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 121,
+     "oxWithAudio": 121,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "학교폭력·상담",
+     "total": 209,
+     "counts": {
+      "ox": 209,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 209,
+     "audioCounts": {
+      "ox": 209,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 209,
+     "oxWithAudio": 209,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "청소년·지원",
+     "total": 112,
+     "counts": {
+      "ox": 112,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 112,
+     "audioCounts": {
+      "ox": 112,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 112,
+     "oxWithAudio": 112,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "비행상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 847
+    }
+   ]
+  },
+  {
+   "si": 4,
+   "name": "성상담",
+   "round": "필기",
+   "total": 1114,
+   "counts": {
+    "ox": 1114,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1114,
+   "audioCounts": {
+    "ox": 1114,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1114,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "사랑·여성",
+     "total": 281,
+     "counts": {
+      "ox": 281,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 281,
+     "audioCounts": {
+      "ox": 281,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 281,
+     "oxWithAudio": 281,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "청소년·아동",
+     "total": 187,
+     "counts": {
+      "ox": 187,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 187,
+     "audioCounts": {
+      "ox": 187,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 187,
+     "oxWithAudio": 187,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "성적·행동",
+     "total": 246,
+     "counts": {
+      "ox": 246,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 246,
+     "audioCounts": {
+      "ox": 246,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 246,
+     "oxWithAudio": 246,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "성폭력·피해자",
+     "total": 284,
+     "counts": {
+      "ox": 284,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 284,
+     "audioCounts": {
+      "ox": 284,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 284,
+     "oxWithAudio": 284,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "성행동·위험",
+     "total": 116,
+     "counts": {
+      "ox": 116,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 116,
+     "audioCounts": {
+      "ox": 116,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 116,
+     "oxWithAudio": 116,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "성상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 1114
+    }
+   ]
+  },
+  {
+   "si": 5,
+   "name": "약물상담",
+   "round": "필기",
+   "total": 879,
+   "counts": {
+    "ox": 879,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 879,
+   "audioCounts": {
+    "ox": 879,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 879,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "코카인·헤로인",
+     "total": 242,
+     "counts": {
+      "ox": 242,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 242,
+     "audioCounts": {
+      "ox": 242,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 242,
+     "oxWithAudio": 242,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "내담자·변화",
+     "total": 207,
+     "counts": {
+      "ox": 207,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 207,
+     "audioCounts": {
+      "ox": 207,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 207,
+     "oxWithAudio": 207,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "POSIT·CAGE",
+     "total": 73,
+     "counts": {
+      "ox": 73,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 73,
+     "audioCounts": {
+      "ox": 73,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 73,
+     "oxWithAudio": 73,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "청소년·약물남용",
+     "total": 300,
+     "counts": {
+      "ox": 300,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 300,
+     "audioCounts": {
+      "ox": 300,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 300,
+     "oxWithAudio": 300,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "증가·이후",
+     "total": 57,
+     "counts": {
+      "ox": 57,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 57,
+     "audioCounts": {
+      "ox": 57,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 57,
+     "oxWithAudio": 57,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "약물상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 879
+    }
+   ]
+  },
+  {
+   "si": 6,
+   "name": "위기상담",
+   "round": "필기",
+   "total": 889,
+   "counts": {
+    "ox": 889,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 889,
+   "audioCounts": {
+    "ox": 889,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 889,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "자살·학교폭력",
+     "total": 288,
+     "counts": {
+      "ox": 288,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 288,
+     "audioCounts": {
+      "ox": 288,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 288,
+     "oxWithAudio": 288,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "내담자·단계",
+     "total": 219,
+     "counts": {
+      "ox": 219,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 219,
+     "audioCounts": {
+      "ox": 219,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 219,
+     "oxWithAudio": 219,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "청소년·장애",
+     "total": 231,
+     "counts": {
+      "ox": 231,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 231,
+     "audioCounts": {
+      "ox": 231,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 231,
+     "oxWithAudio": 231,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "아동·우울",
+     "total": 43,
+     "counts": {
+      "ox": 43,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 43,
+     "audioCounts": {
+      "ox": 43,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 43,
+     "oxWithAudio": 43,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "부모·자녀",
+     "total": 108,
+     "counts": {
+      "ox": 108,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 108,
+     "audioCounts": {
+      "ox": 108,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 108,
+     "oxWithAudio": 108,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "위기상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 889
+    }
+   ]
+  },
+  {
+   "si": 7,
+   "name": "청소년 상담의 이론과 실제",
+   "round": "필기",
+   "total": 942,
+   "counts": {
+    "ox": 942,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 942,
+   "audioCounts": {
+    "ox": 942,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 942,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "인간·상담이론",
+     "total": 215,
+     "counts": {
+      "ox": 215,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 215,
+     "audioCounts": {
+      "ox": 215,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 215,
+     "oxWithAudio": 215,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "학생·게임",
+     "total": 52,
+     "counts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 52,
+     "audioCounts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 52,
+     "oxWithAudio": 52,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "상담자·해석",
+     "total": 150,
+     "counts": {
+      "ox": 150,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 150,
+     "audioCounts": {
+      "ox": 150,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 150,
+     "oxWithAudio": 150,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "내담자·상담",
+     "total": 234,
+     "counts": {
+      "ox": 234,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 234,
+     "audioCounts": {
+      "ox": 234,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 234,
+     "oxWithAudio": 234,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "청소년·청소년상담",
+     "total": 291,
+     "counts": {
+      "ox": 291,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 291,
+     "audioCounts": {
+      "ox": 291,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 291,
+     "oxWithAudio": 291,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "청소년 상담의 이론과 실제",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 942
+    }
+   ]
+  },
+  {
+   "si": 8,
+   "name": "상담연구방법론의 기초",
+   "round": "필기",
+   "total": 804,
+   "counts": {
+    "ox": 804,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 804,
+   "audioCounts": {
+    "ox": 804,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 804,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "원칙·척도",
+     "total": 200,
+     "counts": {
+      "ox": 200,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 200,
+     "audioCounts": {
+      "ox": 200,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 200,
+     "oxWithAudio": 200,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "신뢰도·내용",
+     "total": 158,
+     "counts": {
+      "ox": 158,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 158,
+     "audioCounts": {
+      "ox": 158,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 158,
+     "oxWithAudio": 158,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "효과·집단",
+     "total": 126,
+     "counts": {
+      "ox": 126,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 126,
+     "audioCounts": {
+      "ox": 126,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 126,
+     "oxWithAudio": 126,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "of·개방코딩",
+     "total": 70,
+     "counts": {
+      "ox": 70,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 70,
+     "audioCounts": {
+      "ox": 70,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 70,
+     "oxWithAudio": 70,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "통계적·가설",
+     "total": 250,
+     "counts": {
+      "ox": 250,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 250,
+     "audioCounts": {
+      "ox": 250,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 250,
+     "oxWithAudio": 250,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "상담연구방법론의 기초",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 804
+    }
+   ]
+  },
+  {
+   "si": 9,
+   "name": "심리측정 평가의 활용",
+   "round": "필기",
+   "total": 887,
+   "counts": {
+    "ox": 887,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 887,
+   "audioCounts": {
+    "ox": 887,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 887,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "IV·소검사",
+     "total": 173,
+     "counts": {
+      "ox": 173,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 173,
+     "audioCounts": {
+      "ox": 173,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 173,
+     "oxWithAudio": 173,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "점수·지능검사",
+     "total": 104,
+     "counts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 104,
+     "audioCounts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 104,
+     "oxWithAudio": 104,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "척도·MMPI",
+     "total": 119,
+     "counts": {
+      "ox": 119,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 119,
+     "audioCounts": {
+      "ox": 119,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 119,
+     "oxWithAudio": 119,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "검사·심리검사",
+     "total": 320,
+     "counts": {
+      "ox": 320,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 320,
+     "audioCounts": {
+      "ox": 320,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 320,
+     "oxWithAudio": 320,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "반응·면담",
+     "total": 171,
+     "counts": {
+      "ox": 171,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 171,
+     "audioCounts": {
+      "ox": 171,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 171,
+     "oxWithAudio": 171,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "심리측정 평가의 활용",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 887
+    }
+   ]
+  },
+  {
+   "si": 10,
+   "name": "이상심리",
+   "round": "필기",
+   "total": 936,
+   "counts": {
+    "ox": 936,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 936,
+   "audioCounts": {
+    "ox": 936,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 936,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "성격장애·편집성",
+     "total": 178,
+     "counts": {
+      "ox": 178,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 178,
+     "audioCounts": {
+      "ox": 178,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 178,
+     "oxWithAudio": 178,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "증상·신체증상",
+     "total": 154,
+     "counts": {
+      "ox": 154,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 154,
+     "audioCounts": {
+      "ox": 154,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 154,
+     "oxWithAudio": 154,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "아동·개월",
+     "total": 194,
+     "counts": {
+      "ox": 194,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 194,
+     "audioCounts": {
+      "ox": 194,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 194,
+     "oxWithAudio": 194,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "장애·DSM",
+     "total": 306,
+     "counts": {
+      "ox": 306,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 306,
+     "audioCounts": {
+      "ox": 306,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 306,
+     "oxWithAudio": 306,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "이상행동·평가",
+     "total": 104,
+     "counts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 104,
+     "audioCounts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 104,
+     "oxWithAudio": 104,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "이상심리",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 936
+    }
+   ]
+  },
+  {
+   "si": 11,
+   "name": "진로상담",
+   "round": "필기",
+   "total": 973,
+   "counts": {
+    "ox": 973,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 973,
+   "audioCounts": {
+    "ox": 973,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 973,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "영향·Super",
+     "total": 293,
+     "counts": {
+      "ox": 293,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 293,
+     "audioCounts": {
+      "ox": 293,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 293,
+     "oxWithAudio": 293,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "일관성·일치성",
+     "total": 91,
+     "counts": {
+      "ox": 91,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 91,
+     "audioCounts": {
+      "ox": 91,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 91,
+     "oxWithAudio": 91,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "내담자·진로상담",
+     "total": 318,
+     "counts": {
+      "ox": 318,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 318,
+     "audioCounts": {
+      "ox": 318,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 318,
+     "oxWithAudio": 318,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "단계·Gottfredson",
+     "total": 168,
+     "counts": {
+      "ox": 168,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 168,
+     "audioCounts": {
+      "ox": 168,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 168,
+     "oxWithAudio": 168,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "유형·직업적응이론",
+     "total": 103,
+     "counts": {
+      "ox": 103,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 103,
+     "audioCounts": {
+      "ox": 103,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 103,
+     "oxWithAudio": 103,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "진로상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 973
+    }
+   ]
+  },
+  {
+   "si": 12,
+   "name": "집단상담",
+   "round": "필기",
+   "total": 1027,
+   "counts": {
+    "ox": 1027,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1027,
+   "audioCounts": {
+    "ox": 1027,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1027,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "집단·집단원",
+     "total": 362,
+     "counts": {
+      "ox": 362,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 362,
+     "audioCounts": {
+      "ox": 362,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 362,
+     "oxWithAudio": 362,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "집단상담·청소년",
+     "total": 221,
+     "counts": {
+      "ox": 221,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 221,
+     "audioCounts": {
+      "ox": 221,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 221,
+     "oxWithAudio": 221,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "요인·사람",
+     "total": 102,
+     "counts": {
+      "ox": 102,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 102,
+     "audioCounts": {
+      "ox": 102,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 102,
+     "oxWithAudio": 102,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "경험·자질",
+     "total": 155,
+     "counts": {
+      "ox": 155,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 155,
+     "audioCounts": {
+      "ox": 155,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 155,
+     "oxWithAudio": 155,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "감정·집단원들",
+     "total": 187,
+     "counts": {
+      "ox": 187,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 187,
+     "audioCounts": {
+      "ox": 187,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 187,
+     "oxWithAudio": 187,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "집단상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 1027
+    }
+   ]
+  },
+  {
+   "si": 13,
+   "name": "가족상담",
+   "round": "필기",
+   "total": 1100,
+   "counts": {
+    "ox": 1100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1100,
+   "audioCounts": {
+    "ox": 1100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "자녀·부모",
+     "total": 359,
+     "counts": {
+      "ox": 359,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 359,
+     "audioCounts": {
+      "ox": 359,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 359,
+     "oxWithAudio": 359,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "기법·보웬",
+     "total": 114,
+     "counts": {
+      "ox": 114,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 114,
+     "audioCounts": {
+      "ox": 114,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 114,
+     "oxWithAudio": 114,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "체계·인간",
+     "total": 208,
+     "counts": {
+      "ox": 208,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 208,
+     "audioCounts": {
+      "ox": 208,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 208,
+     "oxWithAudio": 208,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "모델·경험적",
+     "total": 152,
+     "counts": {
+      "ox": 152,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 152,
+     "audioCounts": {
+      "ox": 152,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 152,
+     "oxWithAudio": 152,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "내담자·상담자",
+     "total": 267,
+     "counts": {
+      "ox": 267,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 267,
+     "audioCounts": {
+      "ox": 267,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 267,
+     "oxWithAudio": 267,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "가족상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 1100
+    }
+   ]
+  },
+  {
+   "si": 14,
+   "name": "학업상담",
+   "round": "필기",
+   "total": 1033,
+   "counts": {
+    "ox": 1033,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1033,
+   "audioCounts": {
+    "ox": 1033,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1033,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "내용·시험불안",
+     "total": 372,
+     "counts": {
+      "ox": 372,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 372,
+     "audioCounts": {
+      "ox": 372,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 372,
+     "oxWithAudio": 372,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "지능·낮은",
+     "total": 211,
+     "counts": {
+      "ox": 211,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 211,
+     "audioCounts": {
+      "ox": 211,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 211,
+     "oxWithAudio": 211,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "경험·반두",
+     "total": 97,
+     "counts": {
+      "ox": 97,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 97,
+     "audioCounts": {
+      "ox": 97,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 97,
+     "oxWithAudio": 97,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "학습장애·어려움",
+     "total": 249,
+     "counts": {
+      "ox": 249,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 249,
+     "audioCounts": {
+      "ox": 249,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 249,
+     "oxWithAudio": 249,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "전략·설정",
+     "total": 104,
+     "counts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 104,
+     "audioCounts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 104,
+     "oxWithAudio": 104,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "학업상담",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 1033
+    }
+   ]
+  },
+  {
+   "si": 15,
+   "name": "발달심리",
+   "round": "필기",
+   "total": 960,
+   "counts": {
+    "ox": 960,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 960,
+   "audioCounts": {
+    "ox": 960,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 960,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "지능·증후군",
+     "total": 340,
+     "counts": {
+      "ox": 340,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 340,
+     "audioCounts": {
+      "ox": 340,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 340,
+     "oxWithAudio": 340,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "아동·기질",
+     "total": 145,
+     "counts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 145,
+     "audioCounts": {
+      "ox": 145,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 145,
+     "oxWithAudio": 145,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "DSM·배아기",
+     "total": 114,
+     "counts": {
+      "ox": 114,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 114,
+     "audioCounts": {
+      "ox": 114,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 114,
+     "oxWithAudio": 114,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "유아기·기억",
+     "total": 77,
+     "counts": {
+      "ox": 77,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 77,
+     "audioCounts": {
+      "ox": 77,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 77,
+     "oxWithAudio": 77,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "발달·도덕성",
+     "total": 284,
+     "counts": {
+      "ox": 284,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 284,
+     "audioCounts": {
+      "ox": 284,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 284,
+     "oxWithAudio": 284,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "발달심리",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 960
+    }
+   ]
+  },
+  {
+   "si": 16,
+   "name": "집단상담의 기초",
+   "round": "필기",
+   "total": 1035,
+   "counts": {
+    "ox": 1035,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1035,
+   "audioCounts": {
+    "ox": 1035,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1035,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "회기·계획",
+     "total": 295,
+     "counts": {
+      "ox": 295,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 295,
+     "audioCounts": {
+      "ox": 295,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 295,
+     "oxWithAudio": 295,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "집단·내용",
+     "total": 198,
+     "counts": {
+      "ox": 198,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 198,
+     "audioCounts": {
+      "ox": 198,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 198,
+     "oxWithAudio": 198,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "지금·집단원들",
+     "total": 218,
+     "counts": {
+      "ox": 218,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 218,
+     "audioCounts": {
+      "ox": 218,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 218,
+     "oxWithAudio": 218,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "행동·정신분석",
+     "total": 166,
+     "counts": {
+      "ox": 166,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 166,
+     "audioCounts": {
+      "ox": 166,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 166,
+     "oxWithAudio": 166,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "청소년·집단상담자",
+     "total": 158,
+     "counts": {
+      "ox": 158,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 158,
+     "audioCounts": {
+      "ox": 158,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 158,
+     "oxWithAudio": 158,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "집단상담의 기초",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 1035
+    }
+   ]
+  },
+  {
+   "si": 17,
+   "name": "심리측정 및 평가",
+   "round": "필기",
+   "total": 940,
+   "counts": {
+    "ox": 940,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 940,
+   "audioCounts": {
+    "ox": 940,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 940,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "척도·MMPI",
+     "total": 322,
+     "counts": {
+      "ox": 322,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 322,
+     "audioCounts": {
+      "ox": 322,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 322,
+     "oxWithAudio": 322,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "신뢰도·검사",
+     "total": 181,
+     "counts": {
+      "ox": 181,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 181,
+     "audioCounts": {
+      "ox": 181,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 181,
+     "oxWithAudio": 181,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "Rorschach·로샤",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "점수·표준편차",
+     "total": 175,
+     "counts": {
+      "ox": 175,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 175,
+     "audioCounts": {
+      "ox": 175,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 175,
+     "oxWithAudio": 175,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "수검자·검사자",
+     "total": 238,
+     "counts": {
+      "ox": 238,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 238,
+     "audioCounts": {
+      "ox": 238,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 238,
+     "oxWithAudio": 238,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "심리측정 및 평가",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 940
+    }
+   ]
+  },
+  {
+   "si": 18,
+   "name": "상담이론",
+   "round": "필기",
+   "total": 972,
+   "counts": {
+    "ox": 972,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 972,
+   "audioCounts": {
+    "ox": 972,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 972,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "상담기법·친구",
+     "total": 243,
+     "counts": {
+      "ox": 243,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 243,
+     "audioCounts": {
+      "ox": 243,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 243,
+     "oxWithAudio": 243,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "교류분석·개념",
+     "total": 67,
+     "counts": {
+      "ox": 67,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 67,
+     "audioCounts": {
+      "ox": 67,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 67,
+     "oxWithAudio": 67,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "개인·인간",
+     "total": 249,
+     "counts": {
+      "ox": 249,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 249,
+     "audioCounts": {
+      "ox": 249,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 249,
+     "oxWithAudio": 249,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "상담자·내담자",
+     "total": 359,
+     "counts": {
+      "ox": 359,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 359,
+     "audioCounts": {
+      "ox": 359,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 359,
+     "oxWithAudio": 359,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "자질·문화적",
+     "total": 54,
+     "counts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 54,
+     "audioCounts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 54,
+     "oxWithAudio": 54,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "상담이론",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 972
+    }
+   ]
+  },
+  {
+   "si": 19,
+   "name": "학습이론",
+   "round": "필기",
+   "total": 948,
+   "counts": {
+    "ox": 948,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 948,
+   "audioCounts": {
+    "ox": 948,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 948,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "기억·정보",
+     "total": 343,
+     "counts": {
+      "ox": 343,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 343,
+     "audioCounts": {
+      "ox": 343,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 343,
+     "oxWithAudio": 343,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "동기·과제",
+     "total": 129,
+     "counts": {
+      "ox": 129,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 129,
+     "audioCounts": {
+      "ox": 129,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 129,
+     "oxWithAudio": 129,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "self·전략",
+     "total": 147,
+     "counts": {
+      "ox": 147,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 147,
+     "audioCounts": {
+      "ox": 147,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 147,
+     "oxWithAudio": 147,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "행동·강화",
+     "total": 242,
+     "counts": {
+      "ox": 242,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 242,
+     "audioCounts": {
+      "ox": 242,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 242,
+     "oxWithAudio": 242,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "사례·관찰학습",
+     "total": 87,
+     "counts": {
+      "ox": 87,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 87,
+     "audioCounts": {
+      "ox": 87,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 87,
+     "oxWithAudio": 87,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "학습이론",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 948
+    }
+   ]
+  },
+  {
+   "si": 20,
+   "name": "청소년이해론",
+   "round": "필기",
+   "total": 605,
+   "counts": {
+    "ox": 605,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 605,
+   "audioCounts": {
+    "ox": 605,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 605,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "청소년·학교",
+     "total": 249,
+     "counts": {
+      "ox": 249,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 249,
+     "audioCounts": {
+      "ox": 249,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 249,
+     "oxWithAudio": 249,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "문화·청소년기",
+     "total": 211,
+     "counts": {
+      "ox": 211,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 211,
+     "audioCounts": {
+      "ox": 211,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 211,
+     "oxWithAudio": 211,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "자살·알코올",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "단계·Elkind",
+     "total": 65,
+     "counts": {
+      "ox": 65,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 65,
+     "audioCounts": {
+      "ox": 65,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 65,
+     "oxWithAudio": 65,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "지원법상·청소년치료재활센터",
+     "total": 50,
+     "counts": {
+      "ox": 50,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 50,
+     "audioCounts": {
+      "ox": 50,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 50,
+     "oxWithAudio": 50,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "청소년이해론",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 605
+    }
+   ]
+  },
+  {
+   "si": 21,
+   "name": "청소년수련활동론",
+   "round": "필기",
+   "total": 564,
+   "counts": {
+    "ox": 564,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 564,
+   "audioCounts": {
+    "ox": 564,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 564,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "프로그램·단계",
+     "total": 277,
+     "counts": {
+      "ox": 277,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 277,
+     "audioCounts": {
+      "ox": 277,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 277,
+     "oxWithAudio": 277,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "원리·특성",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "audioCounts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 40,
+     "oxWithAudio": 40,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "청소년·운영",
+     "total": 161,
+     "counts": {
+      "ox": 161,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 161,
+     "audioCounts": {
+      "ox": 161,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 161,
+     "oxWithAudio": 161,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "들어갈·시장",
+     "total": 75,
+     "counts": {
+      "ox": 75,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 75,
+     "audioCounts": {
+      "ox": 75,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 75,
+     "oxWithAudio": 75,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "청소년수련원·청소년수련관",
+     "total": 11,
+     "counts": {
+      "ox": 11,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 11,
+     "audioCounts": {
+      "ox": 11,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 11,
+     "oxWithAudio": 11,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "청소년수련활동론",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 564
+    }
+   ]
+  }
+ ]
+}
