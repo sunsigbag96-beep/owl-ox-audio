@@ -1,0 +1,118 @@
+{
+ "examId": "gong_7_general_admin",
+ "order": 71,
+ "name": "7급 행정직",
+ "builtAt": "2026-12-31T09:19:55+09:00",
+ "buildHash": "3b794500",
+ "cacheName": "owl-frame-gong_7_general_admin-3b794500",
+ "total": 7778,
+ "counts": {
+  "ox": 7778,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 7778,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "헌법",
+   "round": "필기",
+   "total": 3507,
+   "withAudio": 3507,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 15,
+   "parts": 3
+  },
+  {
+   "si": 1,
+   "name": "행정법",
+   "round": "필기",
+   "total": 2341,
+   "withAudio": 2341,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 18,
+   "parts": 3
+  },
+  {
+   "si": 2,
+   "name": "행정학",
+   "round": "필기",
+   "total": 1930,
+   "withAudio": 1930,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10,
+   "parts": 3
+  }
+ ],
+ "units": 43,
+ "conceptRooms": 223,
+ "parts": 9,
+ "dataEmpty": false,
+ "devNote": "격리 시제품 — 신규 7급 행정직 3과목(헌법 gong_7_const_law · 행정법 gong_7_admin_law · 행정학 gong_7_admin_sci)을 단일 gong_7_general_admin 로 병합(로컬 전용 · 배포 0).",
+ "sourceCommit": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
+ "frameCommit": "42c37ac4a (social_worker_1 = 42c37ac4 22연타 최신 폼: 난이도↔엑기스 수정 + 3줄 '한 개념당')",
+ "difficulty": {
+  "total": 7778,
+  "fromSource": 7778,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 1630,
+   "medium": 5722,
+   "hard": 426
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "duplicates": {
+  "applied": false,
+  "policy": "보존(제거 0) — 같은 문장이 다른 회차에 다시 출제된 기출은 회차별 실제 기출 선지이므로 모두 유지",
+  "groups": 91,
+  "extraItems": 118,
+  "strictWhitespaceGroups": 85,
+  "answerConflicts": 0,
+  "crossExamGroups": 6,
+  "crossSubjectGroups": 6,
+  "groupsDifferingConceptId": 37
+ },
+ "audio": {
+  "codes": [
+   "qonly_gong7const_20261230_w7",
+   "qonly_gong7adminlaw_20261230_w7",
+   "qonly_gong7admsci_20261230_w7"
+  ],
+  "staged": true,
+  "stagedWave": "wave7-staged-20261230",
+  "deployedToMain": false
+ },
+ "sourceSnapshot": {
+  "frame": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
+  "gong7-const-law-20261230/s0.json": "ac8573b13ded15fa570884e5ec65aa388beefab41de7c861bbec0524074370bb",
+  "gong7-const-law-20261230/s1.json": "459bf87bbbf20feab17d3b2074d9ec74e03a293bc299794f8435300ee675180d",
+  "gong7-const-law-20261230/s2.json": "7df8ad39d6059f3e81d8987f79106d34163f7a05ac0a37abf8c2092f27b10de0",
+  "gong7-admin-law-20261230/s0.json": "1026b9efdd4e1e82b213709e50457ff0d56b8c658fdd464a68b44223064a22ca",
+  "gong7-admin-law-20261230/s1.json": "95a761e39c5cbab0a02b1e0388221c00c6bf38a10bdf625c616a16b6ea2697f0",
+  "gong7-admin-law-20261230/s2.json": "0e10b80f8ab6579b42f3ee3134a07589e592ac569efc1ca0ba0d48c4339377f1",
+  "gong7-admin-sci-20261230/s0.json": "6c1035adfbe0556e55f5e84293616123997a58e38e84e93585225aacbdbf4b38",
+  "gong7-admin-sci-20261230/s1.json": "e311dc3eb6dd16f6d42b57b97e204aeb5d4cc77a55e8ba607a8f74c73506b8ee",
+  "gong7-admin-sci-20261230/s2.json": "3403eeb844a6f93715626536e4a4ae3d3f412c4807def542f202f0b4fb557110",
+  "gong7-const-law-20261230/ach-index.json": "6011f6ec0e167c5df44fee218c210c98c0e0dbc0eae30fa1975c7ae4b11e2c7c",
+  "gong7-admin-law-20261230/ach-index.json": "3ca040bd7ce1d985a5c8b1bc32b526244c88ab534005b7211488fb9937d6d09d",
+  "gong7-admin-sci-20261230/ach-index.json": "0608b35dbfcf165669b7a8cacb3c00e10ddb1321da4312b57323b5e7993d13fa",
+  "wave7/qonly_gong7const_20261230_w7/index.json": "0e32ab049c1f0570d1f5fbc6fa5fc313bf82327dc7760df301cdb519bd4ec0f7",
+  "wave7/qonly_gong7adminlaw_20261230_w7/index.json": "dcdffed9f53c1e3f2742743eba24a94537807f49b120b5dd1751527f7a3fee20",
+  "wave7/qonly_gong7admsci_20261230_w7/index.json": "eb6d2d664fc9971eaf908aca080f2fd6aababc5cb1448da934c570d10706a186",
+  "data/exam.json": "85ee32f72a85b10cb85cc87551c490afd5eed8923065f600b24dca8e6e7547af",
+  "data/ach-index.json": "b89d9b898686494994245c2886d15e983f7aafd6caf7779c4e9d2681cf5cab1c",
+  "data/audio/index.json": "c3a3bd39ba09110bbf7688241ea813b610d5aa91fbc9d6ec3868b65bd38c2a02"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 34576487,
+ "distMB": 32.97
+}

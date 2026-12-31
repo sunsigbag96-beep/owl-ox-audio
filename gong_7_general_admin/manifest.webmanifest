@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 7급 행정직 기출 OX 문제집",
+  "short_name": "7급행정직OX",
+  "description": "7급 행정직 3과목(헌법·행정법·행정학) 통합 문제집. 인사혁신처가 공개한 2007~2026년 국가직·지방직 7급 공채 기출문제(4지선다)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 옮긴 1:1 OX 7,778문항(헌법 3,507 · 행정법 2,341 · 행정학 1,930)을 9구분 43중단원 223개념으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문. 헌법·행정법·행정학을 과목마다 따로 결제하지 않고 한 앱으로 합친 통합판이며, 1회 결제(₩9,900) 한 번으로 3과목 전 과목이 열려요. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 7,778문항(100%).",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D121B",
+  "theme_color": "#2A3C5A",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
