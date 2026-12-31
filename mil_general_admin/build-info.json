@@ -2,16 +2,16 @@
  "examId": "mil_general_admin",
  "order": 33,
  "name": "군무원 9급 행정직",
- "builtAt": "2026-12-31T14:06:48+09:00",
- "buildHash": "b1b58588",
- "cacheName": "owl-frame-mil_general_admin-b1b58588",
+ "builtAt": "2026-12-31T15:51:35+09:00",
+ "buildHash": "583cb2a4",
+ "cacheName": "owl-frame-mil_general_admin-583cb2a4",
  "total": 2726,
  "counts": {
   "ox": 2726,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2720,
+ "withAudio": 2726,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "국어",
    "round": "필기",
    "total": 198,
-   "withAudio": 195,
+   "withAudio": 198,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 11,
@@ -41,7 +41,7 @@
    "name": "행정학",
    "round": "필기",
    "total": 2060,
-   "withAudio": 2057,
+   "withAudio": 2060,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 11,
@@ -61,18 +61,17 @@
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 536,
-   "medium": 2011,
-   "hard": 179
+   "easy": 526,
+   "medium": 2027,
+   "hard": 173
   },
   "mapFile": null,
   "mapEntries": 0,
   "mapUnused": 0
  },
  "expLevel": {
-  "명품 해설(요건·갈림길)": 823,
-  "None": 160,
-  "공식정답 근거(자동)": 1743
+  "명품 해설(요건·갈림길)": 2566,
+  "None": 160
  },
  "duplicates": {
   "applied": false,
@@ -101,13 +100,15 @@
    "qonly_gong9adm_20261230_w4",
    "qonly_gong9adm_20261230_w5",
    "qonly_gong9adm_20261230_w6",
-   "qonly_gong9adm_20261230_w7"
+   "qonly_gong9adm_20261230_w7",
+   "mil_rerecord_20261231"
   ],
-  "codeCount": 15,
+  "codeCount": 16,
   "codesBySubject": {
    "0": [
     "gong_9_korean_v7",
-    "master_gong9_korean_20261230"
+    "master_gong9_korean_20261230",
+    "mil_rerecord_20261231"
    ],
    "1": [
     "mil_admin_law_v7",
@@ -115,7 +116,8 @@
     "master_miladmin_20261230_w2",
     "qonly_miladmin_20261230_w6",
     "master_miladmin_20261230_w8",
-    "master_miladmin_20261230_w9"
+    "master_miladmin_20261230_w9",
+    "mil_rerecord_20261231"
    ],
    "2": [
     "gong_9_admin_sci_v7",
@@ -124,20 +126,14 @@
     "qonly_gong9adm_20261230_w4",
     "qonly_gong9adm_20261230_w5",
     "qonly_gong9adm_20261230_w6",
-    "qonly_gong9adm_20261230_w7"
+    "qonly_gong9adm_20261230_w7",
+    "mil_rerecord_20261231"
    ]
   },
   "liveOnMain": true,
-  "withAudio": 2720,
-  "noAudioItems": 6,
-  "noAudioIds": [
-   "gong_9_korean-gichul-2015-사복-A-q14-c1",
-   "gong_9_korean-gichul-2015-사복-A-q14-c3",
-   "gong_9_korean-gichul-2015-사복-A-q14-c4",
-   "gong_9_admin_sci-gichul-2015-사-q06-b1",
-   "gong_9_admin_sci-gichul-2008-행-q18-c1",
-   "gong_9_admin_sci-gichul-2021-q17-c3"
-  ]
+  "withAudio": 2726,
+  "noAudioItems": 0,
+  "noAudioIds": []
  },
  "sourceSnapshot": {
   "frame": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
@@ -162,12 +158,15 @@
   "gong_9_korean/exam.json": "e918c9ccac97af214e8048f0d6305812705459bd7b2373ae99b3ed14bf2ed491",
   "mil_admin_law/exam.json": "e8eaf9aade0ee2626450ec8a373bd94e89ae836ee1c09a5d5c030431b5088526",
   "gong_9_admin_sci/exam.json": "130fa514cb67586d7311ddd587f879874748ae2502ebe9f86c73d2a2646e9888",
-  "data/exam.json": "ad91bc5f9ed314635a303d390a7d2c7ed42acf26bfa775fc503644317e7e7b46",
+  "data/exam.json": "e18437183a5e001e70f6e5f57f1a9e8c12a84235a2cddff3fd24a34955ca3a5e",
   "data/ach-index.json": "c3ba2f0f3be03f6292fec54223d536045ce05df3c8767723a23d2eb6c4fa82d2",
-  "data/audio/index.json": "11fdc8e0db062d2c2e0dd637d220000a31559726841782afbdab9fb90783bbad"
+  "data/audio/index.json": "75b46bfc67c7852ac18d01e50ff761f72e444de529d42d5acdec090bf0e7820d",
+  "data/questions/s0.json": "d5a636a3d85169a57826a03f4eda7e510ce22a94bacbaa010c8fc82e701b58ac",
+  "data/questions/s1.json": "0757e9ad24e9416dbe7815bee773077d6f5a780927cfd09cb9eb7bd5463b3e9a",
+  "data/questions/s2.json": "c7bedece7de05fd7ef85ad0e1e91cfa252ddbbb216b00d8c49e00a7841ec5cf4"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 11666429,
- "distMB": 11.13
+ "distBytes": 11206972,
+ "distMB": 10.69
 }

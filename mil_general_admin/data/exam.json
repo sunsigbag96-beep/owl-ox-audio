@@ -3,11 +3,11 @@
  "examId": "mil_general_admin",
  "order": 33,
  "name": "군무원 9급 행정직",
- "nameLong": "군무원 9급 행정직 — 3과목(국어·행정법·행정학) · 행정법은 국방부 군무원 공개 기출 2023~2026년 4회차 1:1 OX 468문항(명품 해설 468/468 = 100%) · 국어 198문항(명품 115)·행정학 2,060문항(명품 240)은 인사혁신처 9급 공개 기출 기반(군무원 전용 추가 보강 예정) · 1:1 OX 2,726문항 · 12구분 31중단원 151개념 · 아나운서 음성 2,720문항",
+ "nameLong": "군무원 9급 행정직 — 3과목(국어·행정법·행정학) · 행정법은 국방부 군무원 공개 기출 2023~2026년 4회차 1:1 OX 468문항(명품 해설 468/468 = 100%) · 국어 198문항(명품 115)·행정학 2,060문항(명품 240)은 인사혁신처 9급 공개 기출 기반(군무원 전용 추가 보강 예정) · 1:1 OX 2,726문항 · 12구분 31중단원 151개념 · 아나운서 음성 2,726문항(100%)",
  "shortName": "군무원행정직OX",
  "appTitle": "부엉이 군무원 9급 행정직 기출 OX 문제집",
  "appName": "부엉이 군무원 9급 행정직 기출 OX 문제집",
- "description": "군무원 9급 행정직 3과목(국어·행정법·행정학) 통합 문제집. 행정법은 국방부 군무원 채용관리 공개 기출 2023~2026년 4회차를 선지별 1:1 OX로 옮긴 468문항(기출 388 + 자체 창작 80)에 명품 해설 468/468(100%)을 담았고, 국어 198문항(기출 118 + 자체 창작 80, 명품 115)과 행정학 2,060문항(기출 1,980 + 자체 창작 80, 명품 240)은 인사혁신처 9급 공개 기출 기반입니다(군무원 전용 추가 보강 예정). 3과목 1:1 OX 2,726문항을 12구분 31중단원 151개념으로 매핑했어요. 영어·한국사는 군무원 시험에서 검정시험으로 대체하므로 9급 행정직 필기는 이 3과목이 정확한 시험 구성입니다. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 2,720문항(99.78%).",
+ "description": "군무원 9급 행정직 3과목(국어·행정법·행정학) 통합 문제집. 행정법은 국방부 군무원 채용관리 공개 기출 2023~2026년 4회차를 선지별 1:1 OX로 옮긴 468문항(기출 388 + 자체 창작 80)에 명품 해설 468/468(100%)을 담았고, 국어 198문항(기출 118 + 자체 창작 80, 명품 115)과 행정학 2,060문항(기출 1,980 + 자체 창작 80, 명품 240)은 인사혁신처 9급 공개 기출 기반입니다(군무원 전용 추가 보강 예정). 3과목 1:1 OX 2,726문항을 12구분 31중단원 151개념으로 매핑했어요. 영어·한국사는 군무원 시험에서 검정시험으로 대체하므로 9급 행정직 필기는 이 3과목이 정확한 시험 구성입니다. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 2,726문항(100%).",
  "brand": {
   "sub": "3과목 · 1:1 OX 2,726 · 151개념",
   "mascotVariant": {
@@ -107,7 +107,8 @@
    "qonly_gong9adm_20261230_w4",
    "qonly_gong9adm_20261230_w5",
    "qonly_gong9adm_20261230_w6",
-   "qonly_gong9adm_20261230_w7"
+   "qonly_gong9adm_20261230_w7",
+   "mil_rerecord_20261231"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -196,7 +197,7 @@
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "국방부(군무원 채용관리) · 인사혁신처(공공데이터포털·국가공무원 채용시스템) · 군무원 9급 행정직 3과목(국어·행정법·행정학)",
   "sourceShort": "국방부 군무원 공개 기출 2023~2026년 4회차 행정법 468문항(명품 468/468) + 인사혁신처 9급 공개 기출 기반 국어 198·행정학 2,060문항 · 3과목 통합 1:1 OX 2,726문항",
-  "sourceNotice": "이 앱의 1:1 OX 2,726문항은 세 출처를 한 앱으로 합친 통합판입니다. 행정법 468문항은 국방부 군무원 채용관리 공지사항에 공개된 2023~2026년도 군무원 채용 필기시험 행정법 9급 100문항(2023년 25문항·2024년 25문항·2025년 25문항·2026년 25문항) 가운데 2025년 2문항·2026년 1문항을 정비 단계에서 제외한 97문항을 보기별로 대조해 O/X 형식으로 재구성한 기출 388문항과 기존 자체 창작 변형 80문항을 합한 것이고, 전 문항에 명품 해설(요건·갈림길) 468/468(100%)이 들어 있습니다. 국어 198문항(기출 118 + 자체 창작 80, 명품 115)과 행정학 2,060문항(기출 1,980 + 자체 창작 80, 명품 240)은 인사혁신처가 공개한 2007~2021년(국어 24회차)·2007~2026년(행정학 36회차) 국가직·지방직 9급 기출문제(4지선다 4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 재구성한 것이며, 9급 공개 기출 기반이라 군무원 전용 추가 보강 예정입니다. 인사혁신처 자료는 「공무원시험 기출문제(AI 학습용)」(공공데이터포털 데이터셋 15168062, 2026-09-28 개방) 및 국가공무원 채용시스템(gongmuwon.gosi.kr) 공개분으로, 공공데이터포털 이용허락범위 제한 없음(공공누리 제1유형 출처표시)에 따라 출처를 표시합니다. 국방부 군무원 문제·정답은 국민권익위원회 권고(2019)에 따라 2020년부터 공개해 온 자료이나 게시글 화면에서 공공누리·저작권 문구가 확인되지 않았습니다(공공누리 미부착·미확인) — 실서비스 배포 전 국방부 담당부서에 이용조건을 확인해 두시길 권장합니다. 같은 문장이 다른 회차에 다시 출제된 기출 1그룹 1건은 회차별 실제 기출이므로 제거하지 않고 보존했습니다. 기출 OX의 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 해설이며, 아나운서 음성은 2,720문항/2,726문항(99.78% · 국어 195·행정법 468·행정학 2,057 — 6문항은 음성 없음)에 들어 있습니다. 국방부·인사혁신처 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceNotice": "이 앱의 1:1 OX 2,726문항은 세 출처를 한 앱으로 합친 통합판입니다. 행정법 468문항은 국방부 군무원 채용관리 공지사항에 공개된 2023~2026년도 군무원 채용 필기시험 행정법 9급 100문항(2023년 25문항·2024년 25문항·2025년 25문항·2026년 25문항) 가운데 2025년 2문항·2026년 1문항을 정비 단계에서 제외한 97문항을 보기별로 대조해 O/X 형식으로 재구성한 기출 388문항과 기존 자체 창작 변형 80문항을 합한 것이고, 전 문항에 명품 해설(요건·갈림길) 468/468(100%)이 들어 있습니다. 국어 198문항(기출 118 + 자체 창작 80, 명품 115)과 행정학 2,060문항(기출 1,980 + 자체 창작 80, 명품 240)은 인사혁신처가 공개한 2007~2021년(국어 24회차)·2007~2026년(행정학 36회차) 국가직·지방직 9급 기출문제(4지선다 4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 재구성한 것이며, 9급 공개 기출 기반이라 군무원 전용 추가 보강 예정입니다. 인사혁신처 자료는 「공무원시험 기출문제(AI 학습용)」(공공데이터포털 데이터셋 15168062, 2026-09-28 개방) 및 국가공무원 채용시스템(gongmuwon.gosi.kr) 공개분으로, 공공데이터포털 이용허락범위 제한 없음(공공누리 제1유형 출처표시)에 따라 출처를 표시합니다. 국방부 군무원 문제·정답은 국민권익위원회 권고(2019)에 따라 2020년부터 공개해 온 자료이나 게시글 화면에서 공공누리·저작권 문구가 확인되지 않았습니다(공공누리 미부착·미확인) — 실서비스 배포 전 국방부 담당부서에 이용조건을 확인해 두시길 권장합니다. 같은 문장이 다른 회차에 다시 출제된 기출 1그룹 1건은 회차별 실제 기출이므로 제거하지 않고 보존했습니다. 기출 OX의 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 해설이며, 아나운서 음성은 2,726문항/2,726문항(100% · 국어 198·행정법 468·행정학 2,060)에 들어 있습니다. 국방부·인사혁신처 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
@@ -207,7 +208,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 2720,
+ "withAudio": 2726,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -220,34 +221,34 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 195,
+   "withAudio": 198,
    "audioCounts": {
-    "ox": 195,
+    "ox": 198,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 195,
-   "audioComplete": false,
+   "oxWithAudio": 198,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
      "name": "한글 맞춤법·표준어·표준 발음",
-     "total": 35,
+     "total": 34,
      "counts": {
-      "ox": 35,
+      "ox": 34,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 35,
+     "withAudio": 34,
      "audioCounts": {
-      "ox": 35,
+      "ox": 34,
       "calc": 0,
       "short": 0
      },
-     "ox": 35,
-     "oxWithAudio": 35,
+     "ox": 34,
+     "oxWithAudio": 34,
      "hiddenShort": 0
     },
     {
@@ -272,115 +273,115 @@
     {
      "ui": 2,
      "name": "어문 생활(고쳐쓰기·공공언어)",
-     "total": 19,
+     "total": 20,
      "counts": {
-      "ox": 19,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 19,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 19,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 19,
-     "oxWithAudio": 19,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "어휘와 의미",
-     "total": 13,
+     "total": 14,
      "counts": {
-      "ox": 13,
+      "ox": 14,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 13,
+     "withAudio": 14,
      "audioCounts": {
-      "ox": 13,
+      "ox": 14,
       "calc": 0,
       "short": 0
      },
-     "ox": 13,
-     "oxWithAudio": 13,
+     "ox": 14,
+     "oxWithAudio": 14,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "한자와 성어",
-     "total": 44,
+     "total": 42,
      "counts": {
-      "ox": 44,
+      "ox": 42,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 44,
+     "withAudio": 42,
      "audioCounts": {
-      "ox": 44,
+      "ox": 42,
       "calc": 0,
       "short": 0
      },
-     "ox": 44,
-     "oxWithAudio": 44,
+     "ox": 42,
+     "oxWithAudio": 42,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "사실적·추론적 이해",
-     "total": 25,
+     "total": 26,
      "counts": {
-      "ox": 25,
+      "ox": 26,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 22,
+     "withAudio": 26,
      "audioCounts": {
-      "ox": 22,
+      "ox": 26,
       "calc": 0,
       "short": 0
      },
-     "ox": 25,
-     "oxWithAudio": 22,
+     "ox": 26,
+     "oxWithAudio": 26,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "논리·비판",
-     "total": 16,
+     "total": 18,
      "counts": {
-      "ox": 16,
+      "ox": 18,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 18,
      "audioCounts": {
-      "ox": 16,
+      "ox": 18,
       "calc": 0,
       "short": 0
      },
-     "ox": 16,
-     "oxWithAudio": 16,
+     "ox": 18,
+     "oxWithAudio": 18,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "현대 문학",
-     "total": 4,
+     "total": 3,
      "counts": {
-      "ox": 4,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 3,
      "audioCounts": {
-      "ox": 4,
+      "ox": 3,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 3,
+     "oxWithAudio": 3,
      "hiddenShort": 0
     },
     {
@@ -405,20 +406,20 @@
     {
      "ui": 9,
      "name": "화법",
-     "total": 22,
+     "total": 21,
      "counts": {
-      "ox": 22,
+      "ox": 21,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 22,
+     "withAudio": 21,
      "audioCounts": {
-      "ox": 22,
+      "ox": 21,
       "calc": 0,
       "short": 0
      },
-     "ox": 22,
-     "oxWithAudio": 22,
+     "ox": 21,
+     "oxWithAudio": 21,
      "hiddenShort": 0
     },
     {
@@ -459,7 +460,7 @@
       3,
       4
      ],
-     "total": 57
+     "total": 56
     },
     {
      "name": "비문학 독해",
@@ -468,7 +469,7 @@
       5,
       6
      ],
-     "total": 41
+     "total": 44
     },
     {
      "name": "문학",
@@ -477,7 +478,7 @@
       7,
       8
      ],
-     "total": 6
+     "total": 5
     },
     {
      "name": "화법과 작문",
@@ -486,7 +487,7 @@
       9,
       10
      ],
-     "total": 22
+     "total": 21
     }
    ]
   },
@@ -514,39 +515,39 @@
     {
      "ui": 0,
      "name": "행정법 총론·일반원칙",
-     "total": 75,
+     "total": 74,
      "counts": {
-      "ox": 75,
+      "ox": 74,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 75,
+     "withAudio": 74,
      "audioCounts": {
-      "ox": 75,
+      "ox": 74,
       "calc": 0,
       "short": 0
      },
-     "ox": 75,
-     "oxWithAudio": 75,
+     "ox": 74,
+     "oxWithAudio": 74,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "행정입법·행정계획·행정지도",
-     "total": 40,
+     "total": 43,
      "counts": {
-      "ox": 40,
+      "ox": 43,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 40,
+     "withAudio": 43,
      "audioCounts": {
-      "ox": 40,
+      "ox": 43,
       "calc": 0,
       "short": 0
      },
-     "ox": 40,
-     "oxWithAudio": 40,
+     "ox": 43,
+     "oxWithAudio": 43,
      "hiddenShort": 0
     },
     {
@@ -571,20 +572,20 @@
     {
      "ui": 3,
      "name": "행정절차·정보공개·개인정보",
-     "total": 60,
+     "total": 59,
      "counts": {
-      "ox": 60,
+      "ox": 59,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 60,
+     "withAudio": 59,
      "audioCounts": {
-      "ox": 60,
+      "ox": 59,
       "calc": 0,
       "short": 0
      },
-     "ox": 60,
-     "oxWithAudio": 60,
+     "ox": 59,
+     "oxWithAudio": 59,
      "hiddenShort": 0
     },
     {
@@ -609,77 +610,77 @@
     {
      "ui": 5,
      "name": "행정구제 ① 행정심판",
-     "total": 24,
+     "total": 23,
      "counts": {
-      "ox": 24,
+      "ox": 23,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 24,
+     "withAudio": 23,
      "audioCounts": {
-      "ox": 24,
+      "ox": 23,
       "calc": 0,
       "short": 0
      },
-     "ox": 24,
-     "oxWithAudio": 24,
+     "ox": 23,
+     "oxWithAudio": 23,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "행정구제 ② 행정소송",
-     "total": 98,
+     "total": 91,
      "counts": {
-      "ox": 98,
+      "ox": 91,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 98,
+     "withAudio": 91,
      "audioCounts": {
-      "ox": 98,
+      "ox": 91,
       "calc": 0,
       "short": 0
      },
-     "ox": 98,
-     "oxWithAudio": 98,
+     "ox": 91,
+     "oxWithAudio": 91,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "국가배상·손실보상",
-     "total": 40,
+     "total": 46,
      "counts": {
-      "ox": 40,
+      "ox": 46,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 40,
+     "withAudio": 46,
      "audioCounts": {
-      "ox": 40,
+      "ox": 46,
       "calc": 0,
       "short": 0
      },
-     "ox": 40,
-     "oxWithAudio": 40,
+     "ox": 46,
+     "oxWithAudio": 46,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "공법상 계약·군 행정",
-     "total": 16,
+     "total": 17,
      "counts": {
-      "ox": 16,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 17,
      "audioCounts": {
-      "ox": 16,
+      "ox": 17,
       "calc": 0,
       "short": 0
      },
-     "ox": 16,
-     "oxWithAudio": 16,
+     "ox": 17,
+     "oxWithAudio": 17,
      "hiddenShort": 0
     }
    ],
@@ -712,14 +713,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 2057,
+   "withAudio": 2060,
    "audioCounts": {
-    "ox": 2057,
+    "ox": 2060,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 2057,
-   "audioComplete": false,
+   "oxWithAudio": 2060,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -789,14 +790,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 241,
+     "withAudio": 242,
      "audioCounts": {
-      "ox": 241,
+      "ox": 242,
       "calc": 0,
       "short": 0
      },
      "ox": 242,
-     "oxWithAudio": 241,
+     "oxWithAudio": 242,
      "hiddenShort": 0
     },
     {
@@ -859,39 +860,39 @@
     {
      "ui": 7,
      "name": "예산제도·이론",
-     "total": 167,
+     "total": 163,
      "counts": {
-      "ox": 167,
+      "ox": 163,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 167,
+     "withAudio": 163,
      "audioCounts": {
-      "ox": 167,
+      "ox": 163,
       "calc": 0,
       "short": 0
      },
-     "ox": 167,
-     "oxWithAudio": 167,
+     "ox": 163,
+     "oxWithAudio": 163,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "예산과정·결산·재정관리",
-     "total": 141,
+     "total": 145,
      "counts": {
-      "ox": 141,
+      "ox": 145,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 141,
+     "withAudio": 145,
      "audioCounts": {
-      "ox": 141,
+      "ox": 145,
       "calc": 0,
       "short": 0
      },
-     "ox": 141,
-     "oxWithAudio": 141,
+     "ox": 145,
+     "oxWithAudio": 145,
      "hiddenShort": 0
     },
     {
@@ -903,14 +904,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 301,
+     "withAudio": 303,
      "audioCounts": {
-      "ox": 301,
+      "ox": 303,
       "calc": 0,
       "short": 0
      },
      "ox": 303,
-     "oxWithAudio": 301,
+     "oxWithAudio": 303,
      "hiddenShort": 0
     },
     {
