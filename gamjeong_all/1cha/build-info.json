@@ -1,0 +1,98 @@
+{
+ "examId": "gamjeong_core",
+ "order": 24,
+ "name": "감정평가사 1차",
+ "builtAt": "2026-12-31T09:00:19+09:00",
+ "buildHash": "f003a435",
+ "cacheName": "owl-frame-gamjeong_core-f003a435",
+ "total": 4398,
+ "counts": {
+  "ox": 4398,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 4367,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "민법",
+   "round": "1차",
+   "total": 1466,
+   "withAudio": 1463,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 4
+  },
+  {
+   "si": 1,
+   "name": "경제학원론",
+   "round": "1차",
+   "total": 608,
+   "withAudio": 604,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3
+  },
+  {
+   "si": 2,
+   "name": "부동산학원론",
+   "round": "1차",
+   "total": 885,
+   "withAudio": 877,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "감정평가 관계법규",
+   "round": "1차",
+   "total": 1093,
+   "withAudio": 1077,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 9
+  },
+  {
+   "si": 4,
+   "name": "회계학",
+   "round": "1차",
+   "total": 346,
+   "withAudio": 346,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 26,
+ "dataEmpty": false,
+ "devNote": "",
+ "difficulty": {
+  "total": 4398,
+  "fromSource": 4398,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 1183,
+   "medium": 2882,
+   "hard": 333
+  },
+  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gamjeong_core.json",
+  "mapEntries": 80,
+  "mapUnused": 0
+ },
+ "sourceSnapshot": {
+  "exams/gamjeong_core/main/s0.json": "e53f709372879ebd2c3aa2f5265ca25b884e63d9c2fb708a8f5e3ae6c9e6a240",
+  "exams/gamjeong_core/main/s1.json": "22dff2506798f4dfe57c78d604a240ac96a3875abf7bacd38a361f02e6b16a80",
+  "exams/gamjeong_core/main/s2.json": "1247ffe9854b4d842b48dd532d2e37780731eef914b480c162dc8c41b6f1a186",
+  "exams/gamjeong_core/main/s3.json": "7317221f2d5b39490db3be5894298bf3e297749b8b8c372390b33fe1fafd3f1a",
+  "exams/gamjeong_core/main/s4.json": "9d5669ef71f85039a3b40ff4fdd4e11dc12fc4528106957f9ec1fda81bf997d9",
+  "audio_index": "58c0d9328dfa98b090e6e07e867803fac50a03f973539d3fdc3ef64b8ba4b3d9",
+  "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 17640239,
+ "distMB": 16.74
+}
