@@ -1,0 +1,604 @@
+{
+ "schemaVersion": 1,
+ "examId": "gong_9_mech",
+ "order": 82,
+ "name": "9급 기계직",
+ "shortName": "9급기계직OX",
+ "appTitle": "부엉이 9급 기계직 기출 OX 문제집",
+ "appName": "부엉이 9급 기계직 기출 OX 문제집",
+ "nameLong": "9급 기계직 — 2과목(기계일반, 기계설계) · 인사혁신처 공개 기출 1:1 OX 2,315문항 · 17중단원 45개념 · 아나운서 음성 2,315문항",
+ "description": "9급 기계직 2과목(기계일반, 기계설계) 통합 OX 문제집. 인사혁신처가 공개한 「공무원시험 기출문제(AI 학습용)」 2007~2026년 국가직·지방직 9급 기출문제(4지선다)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 옮긴 1:1 OX 2,315문항(기계일반 1,719 · 기계설계 596)을 17중단원 45개념으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 2,315문항(100.0%)을 담았어요.",
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "인사혁신처 국가공무원 9급 공개경쟁채용시험 기계일반·기계설계 출제영역 · 2026-12-30 현행 기준 · 1:1 OX 2,315문항 · 17중단원 45개념 · 2026-12-31 조립",
+  "builtAt": "2026-12-31",
+  "allowShort": false
+ },
+ "schedule": {
+  "basis": "인사혁신처 공고 제2026-595호 「2027년도 국가공무원 공개경쟁채용시험 등 일정 공고」(2026-11-05 · 2026-12-28 확인) — 2027년 9급 공개경쟁채용시험: 원서접수 2027-01-25 09:00 ~ 01-29 18:00 · 시험장소 공고 2027-03-19 · 필기시험 2027-03-27(토) · 필기 합격자 발표 2027-04-30 · 면접시험 2027-05-27 ~ 06-01 · 최종 합격자 발표 2027-06-16 · 선발예정인원·시험과목 등 세부사항은 2027년 1월 초 「2027년도 국가공무원 공개경쟁채용시험 등 계획 공고」 예정",
+  "caution": "원서접수는 국가공무원 채용시스템(gongmuwon.gosi.kr)에서 받아요. 2027년부터 9급 필기의 한국사 과목은 한국사능력검정시험(3급 이상)으로 대체되고, 국어·영어·전문 2과목 4과목은 각 25문항(총 100문항·110분) 체계로 시행될 예정이에요(2027년 1월 초 계획 공고에서 확정). 이 앱은 인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 기계일반·기계설계 4지선다 1:1 OX 2,315문항(2과목 17중단원 45개념)을 담았어요. 시험 일정·시험과목은 인사혁신처 공고에서 다시 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-03-27",
+    "examDay": "토",
+    "regStart": "2027-01-25",
+    "regEnd": "2027-01-29",
+    "regLabel": "1.25~1.29",
+    "extraLabel": "없음",
+    "announceDate": "2027-04-30",
+    "announceLabel": "4.30",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "공무원임용시험령 제25조 · 인사혁신처 공고 제2026-595호(2026-11-05) · 인사혁신처 9급 공무원채용시험 안내(2026-12-31 확인) — 국가직 9급 공채 필기: 국어·영어·한국사(2027년부터 한국사능력검정시험 3급 이상 대체)와 직렬별 필수 2과목 · 매 과목 만점의 40% 이상 득점한 사람 중 총득점이 높은 순으로 선발예정인원의 1.5배수 범위에서 필기 합격자 결정 · 이 앱은 인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 기계일반·기계설계 4지선다 1:1 OX 2,315문항(2과목 17중단원 45개념) — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "과락 40% · 총점 순",
+    "lines": [
+     "매 과목 100점 만점 · 과목당 40점 이상(과락)",
+     "선발예정인원의 1.5배수 범위에서 총득점 순"
+    ],
+    "note": "국가직 9급 공채 필기는 국어·영어·한국사(2027년부터 한국사능력검정시험 3급 이상으로 대체)와 직렬별 필수 2과목을 치러요. 2027년부터 4과목 각 25문항(총 100문항·110분) 체계로 시행될 예정이에요(2027년 1월 초 계획 공고에서 확정). 매 과목 만점의 40% 이상을 득점한 사람 중 총득점이 높은 순으로 선발예정인원의 1.5배수 범위에서 필기 합격자를 정해요(공무원임용시험령 제25조). 이 앱은 인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 기계일반·기계설계 4지선다 1:1 OX 2,315문항(2과목 17중단원 45개념)을 담았어요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "인사혁신처(공공데이터포털·국가공무원 채용시스템) · 9급 공개경쟁채용시험 기계일반·기계설계 (2007~2026년 국가직·지방직 9급 공개 기출)",
+  "sourceShort": "인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 기계일반·기계설계 4지선다 1:1 OX 2,315문항",
+  "sourceNotice": "이 앱의 1:1 OX 2,315문항은 인사혁신처가 공개한 2007~2026년 국가직·지방직 9급 기계일반·기계설계 기출문제(4지선다 4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X 형식으로 재구성한 것입니다. 원문은 인사혁신처 「공무원시험 기출문제(AI 학습용)」(공공데이터포털 데이터셋 15168062, 2026-09-28 개방)이며, 공공데이터포털 이용허락범위 제한 없음(공공누리 제1유형 출처표시)에 따라 출처를 표시합니다. 기출 OX의 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 자동 해설(핵심·보충·함정)이며, 아나운서 음성은 2,315문항(100.0%)에 들어 있습니다. 인사혁신처 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "9급 기계직 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 9급 기계직 전 과목(2과목 2,315문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "brand": {
+  "sub": "2과목 · 1:1 OX 2,315 · 45개념",
+  "mascotVariant": {
+   "id": "gong_9_mech_owl",
+   "label": "딥 켈리 그린 9급 기계직 부엉이",
+   "concept": "9급 기계직 · 딥 켈리 그린",
+   "prop": "gear",
+   "deco": "gear"
+  }
+ },
+ "theme": {
+  "themeColor": "#2A5A37",
+  "backgroundColor": "#0D1B11",
+  "primary": "#2A5A37",
+  "primary2": "#2A5A37",
+  "primary3": "#3F6A4B",
+  "primarySoft": "#E1E8E2",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D102D",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(119, 149, 127, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(42, 90, 55, .12)",
+  "series": {
+   "badge": "82호 · 9급 기계직",
+   "concept": "9급 기계직 · 딥 켈리 그린",
+   "deco": "gear",
+   "decoLabel": "기어·축 데코"
+  }
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1
+   ]
+  }
+ ],
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "qonly_gong9mech_20261230_w9",
+   "qonly_gong9mechgap_20261231_w10"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 9급 기계직 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 2315,
+ "counts": {
+  "ox": 2315,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 2315,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "기계일반",
+   "round": "필기",
+   "total": 1719,
+   "counts": {
+    "ox": 1719,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1719,
+   "audioCounts": {
+    "ox": 1719,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1719,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "기계재료 — 금속조직·소성변형·재결정",
+     "total": 66,
+     "counts": {
+      "ox": 66,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 66,
+     "audioCounts": {
+      "ox": 66,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 66,
+     "oxWithAudio": 66,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "기계재료 — 철강·비철·열처리",
+     "total": 180,
+     "counts": {
+      "ox": 180,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 180,
+     "audioCounts": {
+      "ox": 180,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 180,
+     "oxWithAudio": 180,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "기계재료 — 기계적 성질·시험·신소재",
+     "total": 139,
+     "counts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 139,
+     "audioCounts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 139,
+     "oxWithAudio": 139,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "기계가공 — 절삭·연삭·특수가공",
+     "total": 254,
+     "counts": {
+      "ox": 254,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 254,
+     "audioCounts": {
+      "ox": 254,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 254,
+     "oxWithAudio": 254,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "주조 — 사형주조·특수주조",
+     "total": 103,
+     "counts": {
+      "ox": 103,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 103,
+     "audioCounts": {
+      "ox": 103,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 103,
+     "oxWithAudio": 103,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "용접 — 아크·가스·특수용접",
+     "total": 72,
+     "counts": {
+      "ox": 72,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 72,
+     "audioCounts": {
+      "ox": 72,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 72,
+     "oxWithAudio": 72,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "소성가공 — 단조·압연·판재성형·분말",
+     "total": 167,
+     "counts": {
+      "ox": 167,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 167,
+     "audioCounts": {
+      "ox": 167,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 167,
+     "oxWithAudio": 167,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "기계요소 — 결합용·전동용 요소",
+     "total": 338,
+     "counts": {
+      "ox": 338,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 338,
+     "audioCounts": {
+      "ox": 338,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 338,
+     "oxWithAudio": 338,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "재료역학·기계설계 기초",
+     "total": 54,
+     "counts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 54,
+     "audioCounts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 54,
+     "oxWithAudio": 54,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "유공압·유체기계",
+     "total": 139,
+     "counts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 139,
+     "audioCounts": {
+      "ox": 139,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 139,
+     "oxWithAudio": 139,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "내연기관·열기관",
+     "total": 123,
+     "counts": {
+      "ox": 123,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 123,
+     "audioCounts": {
+      "ox": 123,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 123,
+     "oxWithAudio": 123,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "측정·제도·생산시스템·안전",
+     "total": 84,
+     "counts": {
+      "ox": 84,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 84,
+     "audioCounts": {
+      "ox": 84,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 84,
+     "oxWithAudio": 84,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "기계일반",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "total": 1719
+    }
+   ]
+  },
+  {
+   "si": 1,
+   "name": "기계설계",
+   "round": "필기",
+   "total": 596,
+   "counts": {
+    "ox": 596,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 596,
+   "audioCounts": {
+    "ox": 596,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 596,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "축·베어링·클러치·브레이크",
+     "total": 119,
+     "counts": {
+      "ox": 119,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 119,
+     "audioCounts": {
+      "ox": 119,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 119,
+     "oxWithAudio": 119,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "기어·나사·결합용 요소",
+     "total": 203,
+     "counts": {
+      "ox": 203,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 203,
+     "audioCounts": {
+      "ox": 203,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 203,
+     "oxWithAudio": 203,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "동력전달·스프링",
+     "total": 91,
+     "counts": {
+      "ox": 91,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 91,
+     "audioCounts": {
+      "ox": 91,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 91,
+     "oxWithAudio": 91,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "재료강도·공차",
+     "total": 104,
+     "counts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 104,
+     "audioCounts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 104,
+     "oxWithAudio": 104,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "배관·밸브·치공구·제도",
+     "total": 79,
+     "counts": {
+      "ox": 79,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 79,
+     "audioCounts": {
+      "ox": 79,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 79,
+     "oxWithAudio": 79,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "기계설계",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "total": 596
+    }
+   ]
+  }
+ ]
+}

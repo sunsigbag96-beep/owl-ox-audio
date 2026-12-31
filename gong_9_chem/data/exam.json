@@ -1,0 +1,723 @@
+{
+ "schemaVersion": 1,
+ "examId": "gong_9_chem",
+ "order": 86,
+ "name": "9급 화공직",
+ "shortName": "9급화공직OX",
+ "appTitle": "부엉이 9급 화공직 기출 OX 문제집",
+ "appName": "부엉이 9급 화공직 기출 OX 문제집",
+ "nameLong": "9급 화공직 — 2과목(공업화학, 화학공학일반) · 인사혁신처 공개 기출 1:1 OX 1,678문항 · 23중단원 41개념 · 아나운서 음성 1,678문항",
+ "description": "9급 화공직 2과목(공업화학, 화학공학일반) 통합 OX 문제집. 인사혁신처가 공개한 「공무원시험 기출문제(AI 학습용)」 2007~2026년 국가직·지방직 9급 기출문제(4지선다)를 공식 최종정답과 대조해 선지 원문 그대로 O/X로 옮긴 1:1 OX 1,678문항(공업화학 889 · 화학공학일반 789)을 23중단원 41개념으로 매핑했어요. 모든 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 1,678문항(100.0%)을 담았어요.",
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "인사혁신처 국가공무원 9급 공개경쟁채용시험 공업화학·화학공학일반 출제영역 · 2026-12-30 현행 기준 · 1:1 OX 1,678문항 · 23중단원 41개념 · 2026-12-31 조립",
+  "builtAt": "2026-12-31",
+  "allowShort": false
+ },
+ "schedule": {
+  "basis": "인사혁신처 공고 제2026-595호 「2027년도 국가공무원 공개경쟁채용시험 등 일정 공고」(2026-11-05 · 2026-12-28 확인) — 2027년 9급 공개경쟁채용시험: 원서접수 2027-01-25 09:00 ~ 01-29 18:00 · 시험장소 공고 2027-03-19 · 필기시험 2027-03-27(토) · 필기 합격자 발표 2027-04-30 · 면접시험 2027-05-27 ~ 06-01 · 최종 합격자 발표 2027-06-16 · 선발예정인원·시험과목 등 세부사항은 2027년 1월 초 「2027년도 국가공무원 공개경쟁채용시험 등 계획 공고」 예정",
+  "caution": "원서접수는 국가공무원 채용시스템(gongmuwon.gosi.kr)에서 받아요. 2027년부터 9급 필기의 한국사 과목은 한국사능력검정시험(3급 이상)으로 대체되고, 국어·영어·전문 2과목 4과목은 각 25문항(총 100문항·110분) 체계로 시행될 예정이에요(2027년 1월 초 계획 공고에서 확정). 이 앱은 인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 공업화학·화학공학일반 4지선다 1:1 OX 1,678문항(2과목 23중단원 41개념)을 담았어요. 시험 일정·시험과목은 인사혁신처 공고에서 다시 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-03-27",
+    "examDay": "토",
+    "regStart": "2027-01-25",
+    "regEnd": "2027-01-29",
+    "regLabel": "1.25~1.29",
+    "extraLabel": "없음",
+    "announceDate": "2027-04-30",
+    "announceLabel": "4.30",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "공무원임용시험령 제25조 · 인사혁신처 공고 제2026-595호(2026-11-05) · 인사혁신처 9급 공무원채용시험 안내(2026-12-31 확인) — 국가직 9급 공채 필기: 국어·영어·한국사(2027년부터 한국사능력검정시험 3급 이상 대체)와 직렬별 필수 2과목 · 매 과목 만점의 40% 이상 득점한 사람 중 총득점이 높은 순으로 선발예정인원의 1.5배수 범위에서 필기 합격자 결정 · 이 앱은 인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 공업화학·화학공학일반 4지선다 1:1 OX 1,678문항(2과목 23중단원 41개념) — 성취도 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "과락 40% · 총점 순",
+    "lines": [
+     "매 과목 100점 만점 · 과목당 40점 이상(과락)",
+     "선발예정인원의 1.5배수 범위에서 총득점 순"
+    ],
+    "note": "국가직 9급 공채 필기는 국어·영어·한국사(2027년부터 한국사능력검정시험 3급 이상으로 대체)와 직렬별 필수 2과목을 치러요. 2027년부터 4과목 각 25문항(총 100문항·110분) 체계로 시행될 예정이에요(2027년 1월 초 계획 공고에서 확정). 매 과목 만점의 40% 이상을 득점한 사람 중 총득점이 높은 순으로 선발예정인원의 1.5배수 범위에서 필기 합격자를 정해요(공무원임용시험령 제25조). 이 앱은 인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 공업화학·화학공학일반 4지선다 1:1 OX 1,678문항(2과목 23중단원 41개념)을 담았어요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "인사혁신처(공공데이터포털·국가공무원 채용시스템) · 9급 공개경쟁채용시험 공업화학·화학공학일반 (2007~2026년 국가직·지방직 9급 공개 기출)",
+  "sourceShort": "인사혁신처 공개 기출 2007~2026년 국가직·지방직 9급 공업화학·화학공학일반 4지선다 1:1 OX 1,678문항",
+  "sourceNotice": "이 앱의 1:1 OX 1,678문항은 인사혁신처가 공개한 2007~2026년 국가직·지방직 9급 공업화학·화학공학일반 기출문제(4지선다 4선지)를 공식 최종정답과 대조해 선지 원문 그대로 O/X 형식으로 재구성한 것입니다. 원문은 인사혁신처 「공무원시험 기출문제(AI 학습용)」(공공데이터포털 데이터셋 15168062, 2026-09-28 개방)이며, 공공데이터포털 이용허락범위 제한 없음(공공누리 제1유형 출처표시)에 따라 출처를 표시합니다. 기출 OX의 해설은 공식 최종정답·원문 선지 위치에 근거한 3단 자동 해설(핵심·보충·함정)이며, 아나운서 음성은 1,678문항(100.0%)에 들어 있습니다. 인사혁신처 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "9급 화공직 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 9급 화공직 전 과목(2과목 1,678문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "brand": {
+  "sub": "2과목 · 1:1 OX 1,678 · 41개념",
+  "mascotVariant": {
+   "id": "gong_9_chem_owl",
+   "label": "딥 오키드 바이올렛 9급 화공직 부엉이",
+   "concept": "9급 화공직 · 딥 오키드 바이올렛",
+   "prop": "flask",
+   "deco": "flask"
+  }
+ },
+ "theme": {
+  "themeColor": "#502A5A",
+  "backgroundColor": "#180D1B",
+  "primary": "#502A5A",
+  "primary2": "#502A5A",
+  "primary3": "#613F6A",
+  "primarySoft": "#E6E1E8",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#163D10",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(143, 119, 149, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(80, 42, 90, .12)",
+  "series": {
+   "badge": "86호 · 9급 화공직",
+   "concept": "9급 화공직 · 딥 오키드 바이올렛",
+   "deco": "flask",
+   "decoLabel": "플라스크·분자 데코"
+  }
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1
+   ]
+  }
+ ],
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "qonly_gong9chem_20261231_w10"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 9급 화공직 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 1678,
+ "counts": {
+  "ox": 1678,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 1678,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "공업화학",
+   "round": "필기",
+   "total": 889,
+   "counts": {
+    "ox": 889,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 889,
+   "audioCounts": {
+    "ox": 889,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 889,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "고분자 화학 — 구조·중합·수지",
+     "total": 117,
+     "counts": {
+      "ox": 117,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 117,
+     "audioCounts": {
+      "ox": 117,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 117,
+     "oxWithAudio": 117,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "유지·지방산·계면활성제",
+     "total": 119,
+     "counts": {
+      "ox": 119,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 119,
+     "audioCounts": {
+      "ox": 119,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 119,
+     "oxWithAudio": 119,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "석유화학·정유",
+     "total": 117,
+     "counts": {
+      "ox": 117,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 117,
+     "audioCounts": {
+      "ox": 117,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 117,
+     "oxWithAudio": 117,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "석탄·천연가스·C1 화학",
+     "total": 51,
+     "counts": {
+      "ox": 51,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 51,
+     "audioCounts": {
+      "ox": 51,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 51,
+     "oxWithAudio": 51,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "무기화학 공업 — 황산·질산·염산·소다·알루미나",
+     "total": 30,
+     "counts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 30,
+     "audioCounts": {
+      "ox": 30,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 30,
+     "oxWithAudio": 30,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "비료",
+     "total": 79,
+     "counts": {
+      "ox": 79,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 79,
+     "audioCounts": {
+      "ox": 79,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 79,
+     "oxWithAudio": 79,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "유기화학·생화학",
+     "total": 112,
+     "counts": {
+      "ox": 112,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 112,
+     "audioCounts": {
+      "ox": 112,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 112,
+     "oxWithAudio": 112,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "생물공학·환경",
+     "total": 39,
+     "counts": {
+      "ox": 39,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 39,
+     "audioCounts": {
+      "ox": 39,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 39,
+     "oxWithAudio": 39,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "전기화학·전지",
+     "total": 38,
+     "counts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 38,
+     "audioCounts": {
+      "ox": 38,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 38,
+     "oxWithAudio": 38,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "반도체·신소재",
+     "total": 69,
+     "counts": {
+      "ox": 69,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 69,
+     "audioCounts": {
+      "ox": 69,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 69,
+     "oxWithAudio": 69,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "촉매",
+     "total": 54,
+     "counts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 54,
+     "audioCounts": {
+      "ox": 54,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 54,
+     "oxWithAudio": 54,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "펄프·제지·목재",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "화학 기초·분석",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "공업화학",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "total": 889
+    }
+   ]
+  },
+  {
+   "si": 1,
+   "name": "화학공학일반",
+   "round": "필기",
+   "total": 789,
+   "counts": {
+    "ox": 789,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 789,
+   "audioCounts": {
+    "ox": 789,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 789,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "유체역학·유체물성",
+     "total": 113,
+     "counts": {
+      "ox": 113,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 113,
+     "audioCounts": {
+      "ox": 113,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 113,
+     "oxWithAudio": 113,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "열전달",
+     "total": 130,
+     "counts": {
+      "ox": 130,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 130,
+     "audioCounts": {
+      "ox": 130,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 130,
+     "oxWithAudio": 130,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "물질전달·분리공정",
+     "total": 174,
+     "counts": {
+      "ox": 174,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 174,
+     "audioCounts": {
+      "ox": 174,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 174,
+     "oxWithAudio": 174,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "반응공학",
+     "total": 52,
+     "counts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 52,
+     "audioCounts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 52,
+     "oxWithAudio": 52,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "열역학",
+     "total": 78,
+     "counts": {
+      "ox": 78,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 78,
+     "audioCounts": {
+      "ox": 78,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 78,
+     "oxWithAudio": 78,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "분체·분쇄·침강·집진·여과",
+     "total": 78,
+     "counts": {
+      "ox": 78,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 78,
+     "audioCounts": {
+      "ox": 78,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 78,
+     "oxWithAudio": 78,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "펌프·밸브·배관·유량계",
+     "total": 64,
+     "counts": {
+      "ox": 64,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 64,
+     "audioCounts": {
+      "ox": 64,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 64,
+     "oxWithAudio": 64,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "공정제어",
+     "total": 28,
+     "counts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 28,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "경제성·비용·프로젝트관리",
+     "total": 52,
+     "counts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 52,
+     "audioCounts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 52,
+     "oxWithAudio": 52,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "기초·재료·부식·고분자",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "화학공학일반",
+     "label": "",
+     "units": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "total": 789
+    }
+   ]
+  }
+ ]
+}

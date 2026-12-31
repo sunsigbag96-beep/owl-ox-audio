@@ -1,0 +1,93 @@
+{
+ "examId": "gong_9_mech",
+ "order": 82,
+ "name": "9급 기계직",
+ "builtAt": "2026-12-31T18:49:29+09:00",
+ "buildHash": "399cc59e",
+ "cacheName": "owl-frame-gong_9_mech-399cc59e",
+ "total": 2315,
+ "counts": {
+  "ox": 2315,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 2315,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "기계일반",
+   "round": "필기",
+   "total": 1719,
+   "withAudio": 1719,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 12,
+   "parts": 1
+  },
+  {
+   "si": 1,
+   "name": "기계설계",
+   "round": "필기",
+   "total": 596,
+   "withAudio": 596,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5,
+   "parts": 1
+  }
+ ],
+ "units": 17,
+ "conceptRooms": 45,
+ "parts": 2,
+ "dataEmpty": false,
+ "devNote": "wave10 격리 조립 — 9급 기계직(gong_9_mech) · 2026-12-31 최신 폼 프레임 승계 · 배포 0",
+ "difficulty": {
+  "total": 2315,
+  "fromSource": 2315,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 854,
+   "medium": 1430,
+   "hard": 31
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "qonly_gong9mech_20261230_w9",
+   "qonly_gong9mechgap_20261231_w10"
+  ],
+  "deployedToMain": false,
+  "stagedFrom": [
+   "/workspace/work/wave9-staged-20261231/qonly_gong9mech_20261230_w9",
+   "/workspace/work/wave10-4apps-pkg-20261231/overlay/owl-ox-audio/qonly_gong9mechgap_20261231_w10"
+  ]
+ },
+ "sourceSnapshot": {
+  "styles.css": "f1333d140685a7845ad9f6a2a862a9211d1c8238ab2c99ae3d4167931484a934",
+  "index.html": "e110413abd5cf024ef9419603bd108333ece19807cdd884e2a13f39c76767625",
+  "manifest.webmanifest": "8d4183010ea4d5cf161ffd231a9ae2bdea12649fa051acb78c599d5a22220497",
+  "sw.js": "9d57dc28f430e7692979feecd123e19fcd3717623903c87ebf06e310e2270bfe",
+  "app.js": "0df023d44631543d6d66157ca9559c7e92950bbba9e2073f2c3230ad6e22f012",
+  "data/neighbors.json": "373aba48ece2f7ddf24aedbf9a2c5e3eba45a805b28f4a7f3f909cc994c3ec36",
+  "data/exam.json": "9b58643f8b4cd1ad4eae766783d947357b985f917c54cf809e4f85133451399c",
+  "data/ach-index.json": "05e0672a4b18daaafecd0cc1239eb7aa428d69cd1ebd87832b68dabbe72070db",
+  "data/questions/s0.json": "c1fb381e80a865d8fba5046d9bf0b213c1899b36e0baf2abd17900d562454b53",
+  "data/questions/s1.json": "0b75f1710a3d1cff16d4f3a619dab78a0be0c5d582a7bc27a52a6475d0787095",
+  "data/audio/index.json": "7e8478ce85b582c06456cbd800eb915edc12ea587e420df5ce1d7a725eb72fcf",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 11087673,
+ "distMB": 10.57
+}

@@ -1,0 +1,91 @@
+{
+ "examId": "gong_9_chem",
+ "order": 86,
+ "name": "9급 화공직",
+ "builtAt": "2026-12-31T18:49:31+09:00",
+ "buildHash": "eb01fecd",
+ "cacheName": "owl-frame-gong_9_chem-eb01fecd",
+ "total": 1678,
+ "counts": {
+  "ox": 1678,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 1678,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "공업화학",
+   "round": "필기",
+   "total": 889,
+   "withAudio": 889,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 13,
+   "parts": 1
+  },
+  {
+   "si": 1,
+   "name": "화학공학일반",
+   "round": "필기",
+   "total": 789,
+   "withAudio": 789,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 10,
+   "parts": 1
+  }
+ ],
+ "units": 23,
+ "conceptRooms": 41,
+ "parts": 2,
+ "dataEmpty": false,
+ "devNote": "wave10 격리 조립 — 9급 화공직(gong_9_chem) · 2026-12-31 최신 폼 프레임 승계 · 배포 0",
+ "difficulty": {
+  "total": 1678,
+  "fromSource": 1678,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 608,
+   "medium": 914,
+   "hard": 156
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "qonly_gong9chem_20261231_w10"
+  ],
+  "deployedToMain": false,
+  "stagedFrom": [
+   "/workspace/work/wave10-4apps-pkg-20261231/overlay/owl-ox-audio/qonly_gong9chem_20261231_w10"
+  ]
+ },
+ "sourceSnapshot": {
+  "styles.css": "f0233a8c3ceece86f95bcf399ad651b185445e1349d945aa71feda06f653cb02",
+  "index.html": "f53fe3212e4246a17334b31a3f4781fd2dd361572b209aaebcdb420f96ff032e",
+  "manifest.webmanifest": "ee70c5dd1fc91478844e4aa873596476e1e8098691052a828334eb5e6e23eaf8",
+  "sw.js": "a30816b345d3c924770d538591a60a9339965ac832417edfb800f33702c44a3e",
+  "app.js": "cf587ede9d7a978f77a08f6bc4f29e17719e1fa5021b796834cc81a578a0d8ea",
+  "data/neighbors.json": "4a178826e05f03286bd6cb5a19fd20cfba1dea2ddfc318bb4891d552148168cb",
+  "data/exam.json": "806368190482c0b90191d5aeb847c62fb8a3d061fe3225514c48bf9469ff0039",
+  "data/ach-index.json": "979c6d402ff9e6b857397a19dc4a452128d06d1c9d348fff915a5221f7a0495b",
+  "data/questions/s0.json": "4505328a6ba655857e517c6de47e3a1d086ce30475d36c4a7ca2eef1ea6a2583",
+  "data/questions/s1.json": "7aad1eb66d420bc987c6db51fd56cb48b31c217293e575be39f2e6c6e7956373",
+  "data/audio/index.json": "95d4a027028b87cbbb23663b9f838d60476086e954afa135e36ec87a45977960",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 7908857,
+ "distMB": 7.54
+}
