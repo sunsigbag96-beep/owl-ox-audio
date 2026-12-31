@@ -1,0 +1,623 @@
+{
+ "schemaVersion": 1,
+ "examId": "patent_attorney_1",
+ "order": 57,
+ "name": "변리사 1차",
+ "nameLong": "변리사 1차 — 산업재산권법·민법개론·자연과학개론 3과목 · 1:1 OX 3,789문항(기출 3,669 + 자체 창작 120)",
+ "shortName": "변리사 1차 OX",
+ "appTitle": "부엉이 변리사 1차 기출 OX 문제집",
+ "appName": "부엉이 변리사 1차 기출 OX 문제집",
+ "description": "변리사 1차 3과목(산업재산권법·민법개론·자연과학개론) Q-Net 공개 기출 제52~58·60·61·63회(2015~2024·2026, 11회차) 5선지 1:1 OX 3,789문항(기출 3,669 + 기존 자체 창작 120문항)을 세부 개념 219개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 3778문항.",
+ "brand": {
+  "sub": "1차 3과목 · 1:1 OX 3,789 · 219개념",
+  "mascotVariant": {
+   "id": "violet-patent",
+   "label": "딥 바이올렛 특허 부엉이",
+   "concept": "지식재산·특허 · 딥 바이올렛 네이비",
+   "prop": "stamp",
+   "deco": "scale"
+  }
+ },
+ "theme": {
+  "themeColor": "#342960",
+  "backgroundColor": "#100C1D",
+  "primary": "#342960",
+  "primary2": "#342960",
+  "primary3": "#483E70",
+  "primarySoft": "#E3E1E9",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(125,118,153,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(52,41,96,.12)",
+  "series": {
+   "badge": "57호 · 변리사 1차",
+   "concept": "지식재산·특허 · 딥 바이올렛 네이비",
+   "deco": "scale",
+   "decoLabel": "딥 바이올렛 지재권 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "변리사법 시행령 제4조·별표 1(2025-10-01 시행) · 한국산업인력공단 2027년도 제64회 변리사 국가자격시험 시행계획 공고(공고 제2026-166호) 확인(2026-12-28) · 2026-12-28 현행 법령 기준 · Q-Net 공개 기출 제52~58·60·61·63회(2015~2024·2026, 11회차) 5선지 1:1 OX 3,789문항(기출 3,669 + 자체 창작 120) · 3과목 219개념",
+  "builtAt": "2026-12-29",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "1차",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단 2027년도 제64회 변리사 국가자격시험 시행계획 공고(공고 제2026-166호, 2026-11-20) · 큐넷 변리사 시험일정 확인(2026-12-28) — 제64회 1차 원서접수 2027-01-11~01-15 · 1차 시험 2027-02-27(토) · 합격자 발표 2027-03-31",
+  "caution": "원서접수는 큐넷 변리사 홈페이지에서 받고, 접수 첫날 09:00부터 마지막 날 18:00까지예요. 1차 시험은 산업재산권법·민법개론·자연과학개론 각 40문항(총 120문항) 객관식 5지택일형이고 산업재산권법·민법개론 각 70분, 자연과학개론 60분이며 영어는 공인영어 성적으로 대체해요. 이 앱은 Q-Net 공개 기출 제52~58·60·61·63회(2015~2024·2026, 11회차) 5선지 1:1 OX 3,789문항(3과목 18중단원 219개념 · 기출 3,669 + 자체 창작 120)을 담았어요.",
+  "sessions": {
+   "1차": {
+    "examDate": "2027-02-27",
+    "examDay": "토",
+    "regStart": "2027-01-11",
+    "regEnd": "2027-01-15",
+    "regLabel": "1.11~1.15",
+    "extraLabel": "제64회",
+    "announceDate": "2027-03-31",
+    "announceLabel": "3.31",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "변리사법 시행령 제4조 제1항(2025-10-01 시행) · 지식재산처 변리사시험 합격기준 확인(2026-12-28) — 1차는 영어능력검정시험 기준점수 이상을 받고 영어를 제외한 3과목에서 과목당 100점 만점 각 과목 40점 이상, 전 과목 평균 60점 이상을 받은 사람 중 전 과목 총점이 높은 사람 순으로 합격자 결정(1차 최소합격인원의 3배수) · 이 앱은 1:1 OX 3,789문항(기출 3,669 + 자체 창작 120 · 3과목 219개념) — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "1차": {
+    "type": "절대평가 요건 + 고득점자순 결정 · 과락 40%",
+    "lines": [
+     "영어능력검정시험 기준점수 이상 (별표 2)",
+     "영어 제외 3과목 · 과목당 100점 만점 기준 매 과목 40점 이상 · 전 과목 평균 60점 이상",
+     "요건 충족자 중 전 과목 총점 고득점자순 (1차 최소합격인원의 3배수)"
+    ],
+    "note": "변리사 1차는 산업재산권법·민법개론·자연과학개론 각 40문항(총 120문항) 객관식 5지택일형이고, 영어는 공인영어능력검정시험 성적으로 대체해요. 영어 기준점수 이상을 받고 영어를 제외한 3과목에서 매 과목 100점 만점 기준 40점 이상, 전 과목 평균 60점 이상을 받아야 하고, 그중 전 과목 총점이 높은 사람 순으로 1차 최소합격인원의 3배수(2027년 600명 규모)를 뽑아요. 이 앱은 Q-Net 공개 기출 제52~58·60·61·63회(2015~2024·2026, 11회차) 5선지 1:1 OX 3,789문항(3과목 18중단원 219개념 · 기출 3,669 + 자체 창작 120)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "patent_attorney_1_final20",
+   "patent_attorney_1_clean",
+   "master_patent1_20261230",
+   "master_patent1_20261230_w2",
+   "master_patent1_20261230_w3",
+   "master_patent1_20261230_w4",
+   "qonly_patent1_20261230_w6",
+   "qonly_patent1_20261230_w7",
+   "qonly_patent1_20261230_w8"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "특허·상표·디자인 법령·조문 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 변리사 1차 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "변리사 1차 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(Q-Net) · 특허청",
+  "sourceShort": "Q-Net 변리사 1차 공개 기출 제52~58·60·61·63회(2015~2024·2026, 11회차) 5선지 1:1 OX 3,789문항(기출 3,669 + 자체 창작 변형 120)",
+  "sourceNotice": "이 앱의 기출 1:1 OX 3,669문항은 한국산업인력공단 Q-Net에 공개된 변리사 1차 제52~58·60·61·63회(2015~2024·2026, 11회차) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 제59·62회(2022·2025)는 원문 이미지 스캔으로, 자연과학개론 수식·그래픽 선지와 복수정답 문항은 제외했습니다. (제57회(2020)는 원문 이미지 스캔을 OCR로 판독해 수록했습니다.) 기존 자체 창작 변형 120문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 한국산업인력공단·특허청 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 3789,
+ "counts": {
+  "ox": 3789,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 3778,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "산업재산권법",
+   "round": "1차",
+   "total": 1768,
+   "counts": {
+    "ox": 1768,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1768,
+   "audioCounts": {
+    "ox": 1768,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1768,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "특허법 총칙·절차·권리주체",
+     "total": 132,
+     "counts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 132,
+     "audioCounts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 132,
+     "oxWithAudio": 132,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "특허요건",
+     "total": 101,
+     "counts": {
+      "ox": 101,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 101,
+     "audioCounts": {
+      "ox": 101,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 101,
+     "oxWithAudio": 101,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "특허출원·심사",
+     "total": 250,
+     "counts": {
+      "ox": 250,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 250,
+     "audioCounts": {
+      "ox": 250,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 250,
+     "oxWithAudio": 250,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "특허권·실시권·침해",
+     "total": 225,
+     "counts": {
+      "ox": 225,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 225,
+     "audioCounts": {
+      "ox": 225,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 225,
+     "oxWithAudio": 225,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "특허 심판·소송·조약",
+     "total": 259,
+     "counts": {
+      "ox": 259,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 259,
+     "audioCounts": {
+      "ox": 259,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 259,
+     "oxWithAudio": 259,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "실용신안법",
+     "total": 55,
+     "counts": {
+      "ox": 55,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 55,
+     "audioCounts": {
+      "ox": 55,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 55,
+     "oxWithAudio": 55,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "상표법",
+     "total": 372,
+     "counts": {
+      "ox": 372,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 372,
+     "audioCounts": {
+      "ox": 372,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 372,
+     "oxWithAudio": 372,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "디자인보호법",
+     "total": 374,
+     "counts": {
+      "ox": 374,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 374,
+     "audioCounts": {
+      "ox": 374,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 374,
+     "oxWithAudio": 374,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "민법개론",
+   "round": "1차",
+   "total": 1553,
+   "counts": {
+    "ox": 1553,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1552,
+   "audioCounts": {
+    "ox": 1552,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1552,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "민법총칙 — 통칙·자연인·법인·물건",
+     "total": 158,
+     "counts": {
+      "ox": 158,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 158,
+     "audioCounts": {
+      "ox": 158,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 158,
+     "oxWithAudio": 158,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "민법총칙 — 법률행위·대리·무효취소·조건기한·기간",
+     "total": 250,
+     "counts": {
+      "ox": 250,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 250,
+     "audioCounts": {
+      "ox": 250,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 250,
+     "oxWithAudio": 250,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "민법총칙 — 소멸시효",
+     "total": 51,
+     "counts": {
+      "ox": 51,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 51,
+     "audioCounts": {
+      "ox": 51,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 51,
+     "oxWithAudio": 51,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "물권법 — 총론·점유·소유",
+     "total": 202,
+     "counts": {
+      "ox": 202,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 202,
+     "audioCounts": {
+      "ox": 202,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 202,
+     "oxWithAudio": 202,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "물권법 — 용익·담보물권",
+     "total": 220,
+     "counts": {
+      "ox": 220,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 220,
+     "audioCounts": {
+      "ox": 220,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 220,
+     "oxWithAudio": 220,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "채권총론",
+     "total": 368,
+     "counts": {
+      "ox": 368,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 368,
+     "audioCounts": {
+      "ox": 368,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 368,
+     "oxWithAudio": 368,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "채권각론(계약·사무관리·부당이득·불법행위)",
+     "total": 304,
+     "counts": {
+      "ox": 304,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 303,
+     "audioCounts": {
+      "ox": 303,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 304,
+     "oxWithAudio": 303,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "자연과학개론",
+   "round": "1차",
+   "total": 468,
+   "counts": {
+    "ox": 468,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 458,
+   "audioCounts": {
+    "ox": 458,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 458,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "물리·화학",
+     "total": 41,
+     "counts": {
+      "ox": 41,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 41,
+     "audioCounts": {
+      "ox": 41,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 41,
+     "oxWithAudio": 41,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "생물",
+     "total": 217,
+     "counts": {
+      "ox": 217,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 211,
+     "audioCounts": {
+      "ox": 211,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 217,
+     "oxWithAudio": 211,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "지구과학",
+     "total": 210,
+     "counts": {
+      "ox": 210,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 206,
+     "audioCounts": {
+      "ox": 206,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 210,
+     "oxWithAudio": 206,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
