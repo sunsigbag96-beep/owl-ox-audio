@@ -2350,7 +2350,7 @@ body[data-screen="study"][data-study-theme="shorts"] { background-color: #0a1424
 .study-screen.theme-dark .qcard { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; background: transparent; border: 0; box-shadow: none; padding: 0; border-radius: 0; }
 /* 2026-12-25 사용자 지적("기출 2회 · 20…" 칩 잘림) → 쇼츠형은 한 줄 가로스크롤 대신 줄바꿈 — 어떤 칩도 잘리지 않는다.
    오른쪽 [▶ 문제 듣기] 자리는 padding-right 로 비워 두고, 칩을 약간 조여 3줄 안으로 정리. */
-.study-screen.theme-dark .qmeta { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 88px; margin-bottom: 4px; gap: 5px 4px; align-items: center; }
+.study-screen.theme-dark .qmeta { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 116px; margin-bottom: 4px; gap: 5px 4px; align-items: center; }
 .study-screen.theme-dark .qmeta > * { flex: 0 0 auto; max-width: 100%; }
 .study-screen.theme-dark .qmeta .qtype { padding: 3px 8px; }
 .study-screen.theme-dark .qmeta .badge { font-size: 10.5px; padding: 2px 5px; }
@@ -4127,3 +4127,12 @@ body[data-screen="lecture"] .toast { bottom: 122px; }
   -webkit-text-fill-color: #6b7280 !important;
   opacity: 1 !important;
 }
+
+/* ═══ ◀ 이전 버튼 + 상단 듣기 버튼 겹침 방지 (2026-12-31) ═══ */
+/* ◀ 이전 — 🤔 모르겠어요 왼쪽 · 채점 후 [다음 문제 →] 왼쪽 (높이는 옆 버튼과 자동 정렬 · 1번 문항은 disabled) */
+.actbar .prevbtn { flex: 0 0 auto; white-space: nowrap; }
+.actbar .prevbtn:disabled { opacity: .38; }
+/* 채점 후 액션 줄 — 좁은 화면(요양보호사 큰 버튼)에서는 [다음 문제 →] 가 다음 줄 전체 너비로 깔끔히 내려오게 */
+.actbar .nextrow { flex-wrap: wrap; }
+.actbar .nextrow .prevbtn { border-radius: 14px; }
+body[data-exam="yoyangbohosa"] .study-screen.theme-dark .actbar .nextrow .prevbtn { border-radius: 18px; }

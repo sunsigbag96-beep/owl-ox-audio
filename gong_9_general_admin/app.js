@@ -2787,6 +2787,7 @@
       requeued: {}, answered: false, ok: null, msg: '', given: '', draft: '',
       hints: {}, finished: false, isWrongMode: false, pendingRequeue: null,
       seen: {}, pendingMaster: [], masterSkip: {}, masterQueued: {},   // 🎯 마스터 모드 — 이 세션에 나온 문항 · 삽입 대기 보강 · 건너뛴 개념 · 보강 예약 기록
+      hist: [], future: [], viewNo: null,   // ◀ 이전 — 지나온 문항 스냅샷 · 되돌아온 문항 · [◀ 이전]으로 뒤로 가 있는 동안의 표시 번호
     }, base);
   }
 
@@ -4140,6 +4141,7 @@
         var sess = newSession({
           key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: subTxt,
           queue: entries.slice(startIdx), total: entries.length,
+          hist: prevPrefixSnapshots(entries.slice(0, startIdx)),
           stats: { done: startIdx, correct: 0, wrong: 0 },
         });
         return sess;
@@ -4189,6 +4191,7 @@
           title: su.name + (ess2 ? ' ' + studyModeTagShort() + ' 핵심' : ' 전체'),
           sub: su.round + (ess2 ? ' · ' + studyModeTag() + ' 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
           queue: entries2, total: entries2.length,
+          hist: prevPrefixSnapshots(rotIdx > 0 ? entries2.slice(entries2.length - rotIdx) : []),
           stats: { done: rotIdx, correct: 0, wrong: 0 },
         });
       });
@@ -4538,6 +4541,35 @@
     afterAnswer(s);
   }
 
+  // ◀ 이전 — 직전 문제로 바로 이동. [다음 문제 →] 로 되돌아올 문항은 s.future 에 쌓아 두고, 되돌아온 화면에서는 큐를 건드리지 않는다.
+  function prevFocusEntry(s, entry) {
+    if (s.queue.length && s.queue[0] === entry) return;
+    for (var i = 1; i < s.queue.length; i++) {
+      if (s.queue[i] === entry) { s.queue.splice(i, 1); break; }
+    }
+    s.queue.unshift(entry);
+  }
+  function prevQuestion() {
+    var s = S.session;
+    if (!s || !s.queue || !s.queue.length || s.finished) return;
+    if (studyLectureOnState()) return;
+    if (!canGoPrev(s)) return;
+    var cur = (s.viewNo != null) ? s.viewNo : Math.min(s.stats.done + (s.answered ? 0 : 1), s.total);
+    S.explainPanelOpen = false;
+    S.studySheetOpen = false;
+    resetExplainState();
+    stopVoice(); stopAudio();
+    S.playingKind = null; S.voiceMsg = '';
+    if (!s.future) s.future = [];
+    s.future.push(prevSnap(s));
+    var p = s.hist.pop();
+    prevFocusEntry(s, p.entry);
+    s.answered = !!p.answered; s.ok = p.ok; s.msg = p.msg || ''; s.draft = p.draft || ''; s.given = p.given || ''; s.hints = p.hints || {};
+    s.viewNo = Math.max(1, cur - 1);
+    window.scrollTo(0, 0);
+    render();
+  }
+
   function nextQuestion() {
     var s = S.session;
     if (!s) return;
@@ -4547,6 +4579,23 @@
     resetExplainState();
     stopVoice(); stopAudio();
     S.playingKind = null; S.voiceMsg = '';
+    // ◀ 이전 — [◀ 이전]으로 되돌아와 보던 중이면 원래 보던 문항으로 그대로 복귀한다(출제 큐·보강·재출제 손대지 않음)
+    if (s.future && s.future.length && s.queue.length) {
+      var fwd = s.future.pop();
+      var curN = (s.viewNo != null) ? s.viewNo : Math.min(s.stats.done + (s.answered ? 0 : 1), s.total);
+      if (!s.hist) s.hist = [];
+      s.hist.push(prevSnap(s));
+      prevFocusEntry(s, fwd.entry);
+      s.answered = !!fwd.answered; s.ok = fwd.ok; s.msg = fwd.msg || ''; s.draft = fwd.draft || ''; s.given = fwd.given || ''; s.hints = fwd.hints || {};
+      s.viewNo = s.future.length ? Math.min(s.total, curN + 1) : null;
+      window.scrollTo(0, 0);
+      render();
+      return;
+    }
+    s.future = [];
+    if (!s.hist) s.hist = [];
+    if (s.queue.length) s.hist.push(prevSnap(s));
+    s.viewNo = null;
     if (s.queue.length) s.queue.shift();
     // 🎯 마스터 모드 — 오답 뒤 같은 개념 보강 문항을 2~3문항 뒤에 삽입 (큐 밖에서 새로 넣은 경우만 total +1)
     //   재출제(pendingRequeue)보다 먼저 넣어 보강 문항이 정확히 index 2 또는 3 자리를 지키게 한다.
@@ -6148,14 +6197,33 @@
       '</div>';
   }
 
+  // ◀ 이전 — 직전 문제로 바로 이동(목록으로 나가지 않음). 지나온 문항은 s.hist, 되돌아온 문항은 s.future 에 스냅샷으로 쌓는다.
+  function prevSnap(s) {
+    return { entry: s.queue[0], answered: !!s.answered, ok: s.ok, msg: s.msg || '', draft: s.draft || '', given: s.given || '', hints: s.hints || {} };
+  }
+  function prevPrefixSnapshots(arr) {
+    var out = [];
+    for (var i = 0; i < arr.length; i++) out.push({ entry: arr[i], answered: true, ok: null, msg: '', draft: '', given: '', hints: {} });
+    return out;
+  }
+  function canGoPrev(s) {
+    if (!s || !s.queue || !s.queue.length || s.finished || studyLectureOnState()) return false;
+    if (!s.hist || !s.hist.length) return false;
+    var cur = (s.viewNo != null) ? s.viewNo : Math.min(s.stats.done + (s.answered ? 0 : 1), s.total);
+    return cur > 1;
+  }
+  function prevBtnHTML(s) {
+    return '<button type="button" class="hintbtn prevbtn" id="prevBtn" data-act="prev" aria-label="이전 문제로 돌아가기"' + (canGoPrev(s) ? '' : ' disabled') + '>◀ 이전</button>';
+  }
   function studyHintsHTML(s, it) {
     if (s.answered) return '';
+    var prevB = prevBtnHTML(s);
     // 🎯 마스터 모드 — conceptId 가 있는 문항에만 '모르겠어요'(오답과 같은 트리거: 같은 개념 보강 예약) 버튼을 붙인다
     var unsure = masteryOnItem(it)
       ? '<button type="button" class="hintbtn unsurebtn" id="unsureBtn" data-act="unsure" aria-label="모르겠어요 — 오답 처리하고 같은 개념 문제를 2~3문제 뒤에 다시 보여 드려요">🤔 모르겠어요</button>'
       : '';
-    if (it.qt !== 'calc') return unsure ? ('<div class="hintrow hintrow-unsure">' + unsure + '</div>') : '';
-    var h = '<div class="hintrow">' +
+    if (it.qt !== 'calc') return '<div class="hintrow hintrow-unsure">' + prevB + unsure + '</div>';
+    var h = '<div class="hintrow">' + prevB +
       '<button type="button" class="hintbtn" data-act="hint" data-v="formula">공식 보기</button>' +
       '<button type="button" class="hintbtn" data-act="hint" data-v="step">첫 단계 보기</button>' + unsure +
       '</div>';
@@ -6718,7 +6786,11 @@
     var srsTxt = srsChipText(S.srs[it.id]);
     var msg = String(s.msg || '');
     var parts = [];
-    if (ok) {
+    var prevOnly = (ok === null || ok === undefined);   // ◀ 이전으로 다시 본, 이번 세션에서 채점하지 않은 이전 문항
+    if (prevOnly) {
+      parts.push('<span class="rmini-ans">정답 ' + esc(it.qt === 'ox' ? it.a : ansTxt) + '</span>');
+      parts.push('<span class="rmini-streak">이전에 푼 문제</span>');
+    } else if (ok) {
       parts.push('<span class="rmini-ans">정답 ' + esc(it.qt === 'ox' ? it.a : ansTxt) + '</span>');
       var mm = /(\d+)\s*번\s*연속\s*정답/.exec(msg);
       if (mm) parts.push('<span class="rmini-streak">' + esc(mm[1] + '연속') + '</span>');
@@ -6738,13 +6810,14 @@
     if (isStudyDarkTheme()) {
       // 🦉 쇼츠형 다크 — 상단 3D O/X 배지 + 대형 [정답은 O/X!] 배너 (+ 핵심 한 줄·연속·SRS)
       var isOx = it.qt === 'ox';
-      var ansLetter = isOx ? (it.a === 'O' ? 'O' : 'X') : (ok ? '✓' : '✗');
-      var badgeCls = isOx ? (it.a === 'O' ? 'o' : 'x') : (ok ? 'ok' : 'no');
-      var titleS = isOx ? (ok ? ('정답은 ' + it.a + '! 🎉') : ('아쉬워요! 정답은 ' + it.a))
-        : (ok ? '정답이에요! 🎉' : ('아쉬워요! 정답은 ' + ansTxt));
+      var ansLetter = isOx ? (it.a === 'O' ? 'O' : 'X') : (prevOnly ? '✓' : (ok ? '✓' : '✗'));
+      var badgeCls = isOx ? (it.a === 'O' ? 'o' : 'x') : (prevOnly ? 'ok' : (ok ? 'ok' : 'no'));
+      var titleS = prevOnly ? ('정답은 ' + (isOx ? it.a : ansTxt))
+        : (isOx ? (ok ? ('정답은 ' + it.a + '! 🎉') : ('아쉬워요! 정답은 ' + it.a))
+        : (ok ? '정답이에요! 🎉' : ('아쉬워요! 정답은 ' + ansTxt)));
       var leadS = '';
       try { leadS = explainParts(it).lead || ''; } catch (eS) {}
-      return '<div class="resultbanner slim shorts-banner ' + (ok ? 'correct' : 'wrong') + '">' +
+      return '<div class="resultbanner slim shorts-banner ' + (prevOnly || ok ? 'correct' : 'wrong') + '">' +
         '<div class="rmark ans-badge ' + badgeCls + '">' + esc(ansLetter) + '</div>' +
         '<div class="ans-info">' +
           '<b class="rtitle">' + esc(titleS) + '</b>' +
@@ -6753,9 +6826,9 @@
         '</div>' +
       '</div>';
     }
-    return '<div class="resultbanner slim ' + (ok ? 'correct' : 'wrong') + '">' +
-      '<div class="rmark">' + (ok ? '✓' : '✗') + '</div>' +
-      '<b class="rtitle">' + (ok ? '정답입니다!' : '오답입니다!') + '</b>' +
+    return '<div class="resultbanner slim ' + (prevOnly || ok ? 'correct' : 'wrong') + '">' +
+      '<div class="rmark">' + (prevOnly || ok ? '✓' : '✗') + '</div>' +
+      '<b class="rtitle">' + (prevOnly ? ('정답은 ' + esc(ansTxt)) : (ok ? '정답입니다!' : '오답입니다!')) + '</b>' +
       '<div class="rmini">' + parts.join('<span class="rdot" aria-hidden="true">·</span>') + '</div>' +
     '</div>';
   }
@@ -7124,7 +7197,7 @@
     if (paywallBlocked() && s.mode !== 'trial') return viewPaywallBlock(s);
     var e = s.queue[0], it = e.it;
     var total = s.total;
-    var curNo = Math.min(s.stats.done + (s.answered ? 0 : 1), total);
+    var curNo = (s.viewNo != null) ? Math.min(s.viewNo, total) : Math.min(s.stats.done + (s.answered ? 0 : 1), total);
     var pct = total ? Math.round(s.stats.done / total * 100) : 0;
     var given = '';
     if (it.qt === 'calc' && it.given && it.given.length) {
@@ -7134,6 +7207,7 @@
     var barHtml;
     if (s.answered) {
       barHtml = '<div class="nextrow" id="nextrow">' +
+        prevBtnHTML(s) +
         '<button type="button" class="askbtn askchip" id="studyAskChip" data-act="open-ask" title="이 문제에 대해 부엉이에게 질문하기">🦉 부엉이에게 질문</button>' +
         '<button type="button" class="nextbtn" data-act="next">' + (hasMore ? '다음 문제 →' : '학습 결과 보기 →') + '</button>' +
       '</div>';
@@ -9533,6 +9607,7 @@
       case 'hint':
         if (s && !s.answered) { s.hints[el.getAttribute('data-v')] = !s.hints[el.getAttribute('data-v')]; render(); }
         break;
+      case 'prev': prevQuestion(); break;
       case 'next': nextQuestion(); break;
       case 'play':
         if (studyLectureOnState()) { toast('🎬 강의모드 자동 진행 중 — 멈추려면 [🎬 강의]를 눌러 주세요.'); break; }

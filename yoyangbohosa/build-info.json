@@ -2,9 +2,9 @@
  "examId": "yoyangbohosa",
  "order": 9,
  "name": "요양보호사",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "fe037b6a",
- "cacheName": "owl-frame-yoyangbohosa-fe037b6a",
+ "builtAt": "2026-12-31T14:06:48+09:00",
+ "buildHash": "51be2514",
+ "cacheName": "owl-frame-yoyangbohosa-51be2514",
  "total": 1128,
  "counts": {
   "ox": 1110,
@@ -49,6 +49,6 @@
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 4182403,
+ "distBytes": 4187321,
  "distMB": 3.99
 }

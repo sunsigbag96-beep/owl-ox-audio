@@ -2,9 +2,9 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2026-12-31T12:20:29+09:00",
- "buildHash": "5ebc9fc7",
- "cacheName": "owl-frame-patent_attorney_1-5ebc9fc7",
+ "builtAt": "2026-12-31T14:06:48+09:00",
+ "buildHash": "0fb13bd3",
+ "cacheName": "owl-frame-patent_attorney_1-0fb13bd3",
  "total": 3789,
  "counts": {
   "ox": 3789,
@@ -71,6 +71,6 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 16606193,
- "distMB": 15.75
+ "distBytes": 16611111,
+ "distMB": 15.84
 }
