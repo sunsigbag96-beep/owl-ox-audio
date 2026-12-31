@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2342">
+  <meta name="description" content="행정사 1·2차 통합 앱 — 1차 OX 2,957문항 + 2차 주관식 카드 355장을 한 앱에서 [1차 OX | 2차 주관식 카드] 원탭 전환. 아나운서 음성·3단 해설·오답노트·학업성취도 · 1회 결제.">
+  <title>행정사 1·2차 · 1차 OX 2,957</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="shell.css?v=334d34f5">
+</head>
+<body data-exam="haengjeongsa_all" data-unified="1cha-2cha" data-tab="1cha">
+  <header id="uniBar" aria-label="1차 OX · 2차 주관식 카드 전환">
+    <div class="uni-seg" role="tablist" aria-label="학습 탭">
+      <button type="button" role="tab" id="uniTab1cha" class="uni-tab" data-tab="1cha" aria-selected="true" aria-controls="frame1cha" tabindex="0">
+        <span class="uni-t">1차 OX</span><span class="uni-n">2,957</span>
+      </button>
+      <button type="button" role="tab" id="uniTab2cha" class="uni-tab" data-tab="2cha" aria-selected="false" aria-controls="frame2cha" tabindex="-1">
+        <span class="uni-t">2차 주관식 카드</span><span class="uni-n">355</span>
+      </button>
+    </div>
+  </header>
+  <main id="uniView">
+    <iframe id="frame1cha" class="uni-frame" src="1cha/index.html" title="1차 OX 2,957 · 행정사 1·2차" allow="autoplay; microphone; clipboard-write" aria-labelledby="uniTab1cha"></iframe>
+    <iframe id="frame2cha" class="uni-frame" src="2cha/index.html" title="2차 주관식 카드 355 · 행정사 1·2차" allow="autoplay; microphone; clipboard-write" aria-labelledby="uniTab2cha" hidden></iframe>
+  </main>
+  <noscript><p style="padding:24px;color:#fff">이 앱은 자바스크립트가 필요합니다.</p></noscript>
+  <script src="shell.js?v=334d34f5"></script>
+</body>
+</html>

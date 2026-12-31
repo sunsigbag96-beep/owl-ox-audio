@@ -1,0 +1,660 @@
+{
+ "schemaVersion": 1,
+ "examId": "admin_scrivener",
+ "order": 27,
+ "name": "행정사 1차 핵심",
+ "nameLong": "행정사 1차 핵심 — 민법(총칙)·행정법·행정학개론 3과목 · 1:1 OX 2,957문항(기출 2,877 + 자체 창작 80)",
+ "shortName": "행정사1차OX",
+ "appTitle": "부엉이 행정사 1차 핵심 기출 OX 문제집",
+ "appName": "부엉이 행정사 1차 핵심 기출 OX 문제집",
+ "description": "행정사 1차 3과목(민법(총칙)·행정법·행정학개론) Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(기출 2,877 + 기존 자체 창작 80문항)을 세부 개념 89개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 2953문항.",
+ "brand": {
+  "sub": "1차 3과목 · 1:1 OX 2,957 · 89개념",
+  "mascotVariant": {
+   "id": "admin",
+   "label": "딥 바이올렛 행정 부엉이",
+   "concept": "행정법·행정학 · 딥 바이올렛 블루",
+   "prop": "clipboard",
+   "deco": "cityhall"
+  }
+ },
+ "theme": {
+  "themeColor": "#382867",
+  "backgroundColor": "#0E0A19",
+  "primary": "#382867",
+  "primary2": "#3A2B69",
+  "primary3": "#4C3B7C",
+  "primarySoft": "#E7E5ED",
+  "accent": "#F6C945",
+  "accent2": "#ffdd6e",
+  "accentSoft": "#fff6d6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(156,134,223,.32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(56,40,103,.12)",
+  "series": {
+   "badge": "27호 · 행정사 1차",
+   "concept": "행정법·행정학 · 딥 바이올렛 블루",
+   "deco": "cityhall",
+   "decoLabel": "바이올렛 청사 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "행정사법 시행령 별표 1(2026년 시행 기준 · 1차 민법(총칙)·행정법·행정학개론(지방자치행정 포함)) · 2026-12-28 현행 법령 기준 · Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(기출 2,877 + 자체 창작 80) · 3과목 89개념 · 2026-12-28 확인",
+  "builtAt": "2026-12-29",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "1차",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-08 재공고 · 2026-12-28 확인) — 2027년 제15회 행정사 · 1차 정기접수 2027-04-12~04-16(빈자리 접수 없음) · 1차 시험 2027-05-29(토) · 1차 합격자 발표 2027-06-30(수) · 2차 정기접수 2027-07-26~07-30 · 2차 시험 2027-10-02(토) · 최종 합격자 발표 2027-12-15(수) · 최종 일정·시험지역은 제15회 시행계획 공고에서 확정",
+  "caution": "2027년 제15회 행정사 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역·수험자 유의사항은 제15회 시행계획 공고와 큐넷에서 다시 확인해 주세요. 1차는 민법(총칙)·행정법·행정학개론 3과목 75문항 75분이고, 이 앱은 Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(3과목 20중단원 89개념 · 기출 2,877 + 자체 창작 80)을 담았어요.",
+  "sessions": {
+   "1차": {
+    "examDate": "2027-05-29",
+    "examDay": "토",
+    "regStart": "2027-04-12",
+    "regEnd": "2027-04-16",
+    "regLabel": "4.12~4.16",
+    "extraLabel": "없음",
+    "announceDate": "2027-06-30",
+    "announceLabel": "6.30",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "행정사법 시행령 제17조 제1항(제1차시험 합격자 결정) · 제9조 및 별표 1(시험과목) · 제8조(시험의 실시·공고) · 한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-08 재공고) · 큐넷(Q-net) 행정사 시험 안내(2026-12-28 확인) — 1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목, 과목당 25문항 총 75문항·75분(제14회 시행계획 기준) · 과목당 100점 만점에 모든 과목 40점 이상이면서 전 과목 평균 60점 이상이면 합격(절대평가) · 이 앱은 1:1 OX 2,957문항(기출 2,877 + 자체 창작 80 · 3과목 89개념) — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "1차": {
+    "type": "절대평가",
+    "lines": [
+     "각 과목 100점 만점 · 과목당 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "행정사 1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목 각 25문항 총 75문항 75분이고, 모든 과목 40점 이상이면서 전 과목 평균 60점 이상이면 합격이에요(행정사법 시행령 제17조 제1항). 이 앱은 Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(3과목 20중단원 89개념 · 기출 2,877 + 자체 창작 80)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "admin_scrivener_v7",
+   "master_admin1_20261230",
+   "master_admin1_20261230_w2",
+   "qonly_admin1_20261230_w3",
+   "master_admin1_20261230_w3",
+   "qonly_admin1_20261230_w4",
+   "master_admin1_20261230_w4",
+   "qonly_admin1_20261230_w5",
+   "qonly_admin1_20261230_w6"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 행정사 1차 핵심 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "행정사 1차 핵심 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "행정안전부·한국산업인력공단(큐넷) · 행정사 1차 시험과목(행정사법 시행령 별표 1)",
+  "sourceShort": "Q-Net 행정사 1차 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(기출 2,877 + 자체 창작 변형 80)",
+  "sourceNotice": "이 앱의 기출 1:1 OX 2,877문항은 한국산업인력공단 Q-Net에 공개된 행정사 1차 제3~13회(2015~2025, 11회차) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 제14회(2026)는 원문 이미지 스캔으로, 복수정답 문항은 제외했습니다. (제8회(2020)는 원문 이미지 스캔을 OCR로 판독해 수록했습니다.) 기존 자체 창작 변형 80문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 행정안전부·한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 2957,
+ "counts": {
+  "ox": 2957,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 2953,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "민법(총칙)",
+   "round": "1차",
+   "total": 986,
+   "counts": {
+    "ox": 986,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 986,
+   "audioCounts": {
+    "ox": 986,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 986,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "통칙",
+     "total": 69,
+     "counts": {
+      "ox": 69,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 69,
+     "audioCounts": {
+      "ox": 69,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 69,
+     "oxWithAudio": 69,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "자연인",
+     "total": 104,
+     "counts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 104,
+     "audioCounts": {
+      "ox": 104,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 104,
+     "oxWithAudio": 104,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "법인",
+     "total": 132,
+     "counts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 132,
+     "audioCounts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 132,
+     "oxWithAudio": 132,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "물건",
+     "total": 47,
+     "counts": {
+      "ox": 47,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 47,
+     "audioCounts": {
+      "ox": 47,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 47,
+     "oxWithAudio": 47,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "법률행위",
+     "total": 479,
+     "counts": {
+      "ox": 479,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 479,
+     "audioCounts": {
+      "ox": 479,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 479,
+     "oxWithAudio": 479,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "기간",
+     "total": 45,
+     "counts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 45,
+     "audioCounts": {
+      "ox": 45,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 45,
+     "oxWithAudio": 45,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "소멸시효",
+     "total": 110,
+     "counts": {
+      "ox": 110,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 110,
+     "audioCounts": {
+      "ox": 110,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 110,
+     "oxWithAudio": 110,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "행정법",
+   "round": "1차",
+   "total": 1046,
+   "counts": {
+    "ox": 1046,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1045,
+   "audioCounts": {
+    "ox": 1045,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1045,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "행정법 통칙",
+     "total": 105,
+     "counts": {
+      "ox": 105,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 105,
+     "audioCounts": {
+      "ox": 105,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 105,
+     "oxWithAudio": 105,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "행정작용법",
+     "total": 193,
+     "counts": {
+      "ox": 193,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 193,
+     "audioCounts": {
+      "ox": 193,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 193,
+     "oxWithAudio": 193,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "행정절차·정보공개",
+     "total": 122,
+     "counts": {
+      "ox": 122,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 122,
+     "audioCounts": {
+      "ox": 122,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 122,
+     "oxWithAudio": 122,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "실효성 확보수단",
+     "total": 94,
+     "counts": {
+      "ox": 94,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 94,
+     "audioCounts": {
+      "ox": 94,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 94,
+     "oxWithAudio": 94,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "행정상 손해전보",
+     "total": 90,
+     "counts": {
+      "ox": 90,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 90,
+     "audioCounts": {
+      "ox": 90,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 90,
+     "oxWithAudio": 90,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "행정쟁송",
+     "total": 170,
+     "counts": {
+      "ox": 170,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 169,
+     "audioCounts": {
+      "ox": 169,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 170,
+     "oxWithAudio": 169,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "행정조직·공무원·특별행정",
+     "total": 272,
+     "counts": {
+      "ox": 272,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 272,
+     "audioCounts": {
+      "ox": 272,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 272,
+     "oxWithAudio": 272,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "행정학개론",
+   "round": "1차",
+   "total": 925,
+   "counts": {
+    "ox": 925,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 922,
+   "audioCounts": {
+    "ox": 922,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 922,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "행정학 기초",
+     "total": 199,
+     "counts": {
+      "ox": 199,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 197,
+     "audioCounts": {
+      "ox": 197,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 199,
+     "oxWithAudio": 197,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "정책학",
+     "total": 126,
+     "counts": {
+      "ox": 126,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 126,
+     "audioCounts": {
+      "ox": 126,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 126,
+     "oxWithAudio": 126,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "조직이론",
+     "total": 117,
+     "counts": {
+      "ox": 117,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 116,
+     "audioCounts": {
+      "ox": 116,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 117,
+     "oxWithAudio": 116,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "인사행정",
+     "total": 132,
+     "counts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 132,
+     "audioCounts": {
+      "ox": 132,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 132,
+     "oxWithAudio": 132,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "재무행정",
+     "total": 93,
+     "counts": {
+      "ox": 93,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 93,
+     "audioCounts": {
+      "ox": 93,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 93,
+     "oxWithAudio": 93,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "행정환류·개혁·지방자치",
+     "total": 258,
+     "counts": {
+      "ox": 258,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 258,
+     "audioCounts": {
+      "ox": 258,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 258,
+     "oxWithAudio": 258,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
