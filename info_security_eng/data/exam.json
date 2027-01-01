@@ -3,13 +3,13 @@
  "examId": "info_security_eng",
  "order": 59,
  "name": "정보보안기사",
- "nameLong": "정보보안기사 필기 30문항(핵심 10개념 정예) — 한국방송통신전파진흥원(KCA) · 국가기술자격",
+ "nameLong": "정보보안기사 필기 기출 OX 500행(125문항 × 4선지 · 5과목 64단원 125개념 · 자체 창작 0) — 한국방송통신전파진흥원(KCA) · 국가기술자격",
  "shortName": "정보보안기사 OX",
  "appTitle": "부엉이 정보보안기사 기출 OX 문제집",
  "appName": "부엉이 정보보안기사 기출 OX 문제집",
- "description": "정보보안기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 5과목 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+ "description": "정보보안기사 필기(시스템 보안, 네트워크 보안, 어플리케이션 보안, 정보보안 일반, 정보보안 관리 및 법규) 5과목 문제집. 공개된 정보보안기사 필기 기출 2022년 2회·2023년 1회 125문항의 4지선다 선지를 공식 정답과 대조해 O/X 500행(125문항 × 4선지)으로 옮기고 5과목 64단원 125개념으로 매핑했어요. 자체 창작 문항 0건, 전 문항 공개 기출 기반. 매 과목 100점 만점에 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
  "brand": {
-  "sub": "필기 10개념 30문항 · 정예",
+  "sub": "5과목 · 1:1 OX 500 · 125개념",
   "mascotVariant": {
    "id": "sea-security",
    "label": "딥 씨 보안 부엉이",
@@ -43,21 +43,25 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국방송통신전파진흥원(KCA) 정보보안기사 출제기준·시험과목(5과목 100문항·2시간 30분) 확인(2026-12-28) · 10개념 핵심 정예 30문항 범위 한정판",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국방송통신전파진흥원(KCA) 정보보안기사 출제기준·시험과목(5과목 100문항·2시간 30분) 확인(2026-12-28) · 2027-01-01 현행 기준 · 공개 기출 2022년 2회·2023년 1회 125문항 4지선다 1:1 OX 500행 · 5과목 64단원 125개념 · 자체 창작 0",
+  "builtAt": "2027-01-01",
   "allowShort": false
  },
  "rounds": [
   {
    "name": "필기",
    "subjects": [
-    0
+    0,
+    1,
+    2,
+    3,
+    4
    ]
   }
  ],
  "schedule": {
   "basis": "한국방송통신전파진흥원(KCA) 2027년도 국가기술자격검정 시행계획 · 고용노동부 공고 제2026-518호(2026-11-23) · KCA 자격검정(cq.or.kr) 확인(2026-12-28) — 2027년 제1회 전파·정보통신 분야 필기 원서접수 2027-01-25~01-28 · 필기시험(CBT) 2027-02-10~03-05 · 필기 합격예정자 발표 2027-03-12 · 실기 접수 2027-03-15~03-18 · 실기 2027-04-10~04-25 · 최종 발표 2027-05-07",
-  "caution": "정보보안기사는 한국방송통신전파진흥원(KCA)이 시행하고, 원서접수·수험표·합격자 발표는 KCA 자격검정 홈페이지(cq.or.kr)에서 해요. 필기시험은 2.10~3.5 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 필기는 5과목 100문항·2시간 30분이고, 이 앱은 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 회차별 시험장·변경 여부는 KCA 공고에서 확인해 주세요.",
+  "caution": "정보보안기사는 한국방송통신전파진흥원(KCA)이 시행하고, 원서접수·수험표·합격자 발표는 KCA 자격검정 홈페이지(cq.or.kr)에서 해요. 필기시험은 2.10~3.5 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 필기는 5과목 100문항·2시간 30분이고, 이 앱은 공개 기출 2022년 2회·2023년 1회 125문항을 5과목 64단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 시험장·변경 여부는 KCA 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-02-10",
@@ -74,7 +78,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격법 시행령 제20조② · 한국방송통신전파진흥원(KCA) 정보보안기사 시험과목·시험방법(5과목 100문항·2시간 30분·과목당 20문항) 확인(2026-12-28) — 필기: 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기: 정보보안 실무 필답형 3시간 100점 만점 60점 이상 · 이 앱은 핵심 10개념 30문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "국가기술자격법 시행령 제20조② · 한국방송통신전파진흥원(KCA) 정보보안기사 시험과목·시험방법(5과목 100문항·2시간 30분·과목당 20문항) 확인(2026-12-28) — 필기: 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기: 정보보안 실무 필답형 3시간 100점 만점 60점 이상 · 이 앱은 공개 기출 2022년 2회·2023년 1회 125문항 4지선다 1:1 OX 500행(5과목 64단원 125개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가 · 과락 40%",
@@ -82,7 +86,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "정보보안기사 필기는 시스템보안·네트워크보안·어플리케이션보안·정보보안일반·정보보안관리 및 법규 5과목, 과목당 20문항 총 100문항·2시간 30분 객관식 4지선다형이고 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요. 실기는 정보보안 실무 필답형 3시간 100점 만점 60점 이상이에요. 이 앱은 5과목 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "정보보안기사 필기는 시스템보안·네트워크보안·어플리케이션보안·정보보안일반·정보보안관리 및 법규 5과목, 과목당 20문항 총 100문항·2시간 30분 객관식 4지선다형이고 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요. 실기는 정보보안 실무 필답형 3시간 100점 만점 60점 이상이에요. 이 앱은 공개 기출 2022년 2회·2023년 1회 125문항을 5과목 64단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -91,7 +95,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "info_security_eng_final20"
+   "info_security_eng_final20",
+   "info_sec"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -178,231 +183,1410 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국방송통신전파진흥원(KCA)",
-  "sourceShort": "062~071 final-20 정보보안기사 OX 마스터세트 기반 자체 창작 변형 30문항",
-  "sourceNotice": "이 앱의 문항은 한국방송통신전파진흥원 정보보안기사 출제기준과 2026-12-28 현행 보안 표준·법령을 바탕으로 직접 작성한 자체 창작 변형 30문항입니다. 실제 필기 5과목 100문항의 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국방송통신전파진흥원 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국방송통신전파진흥원(KCA) 정보보안기사 · 공개 기출 2022년 2회·2023년 1회 125문항",
+  "sourceShort": "정보보안기사 필기 공개 기출 2022년 2회·2023년 1회 125문항 4지선다 1:1 OX 500행(5과목 64단원 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 정보보안기사 필기 공개 기출 2022년 2회(37문항)·2023년 1회(88문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 출처는 각 문항의 회차·문번을 따릅니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 근거·판정 · ② 비교·보충 · ③ 함정·출처)으로 작성되어 있으며, 한국방송통신전파진흥원 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 30,
+ "total": 500,
  "counts": {
-  "ox": 30,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "정보보안기사 필기",
+   "name": "시스템 보안",
    "round": "필기",
-   "total": 30,
+   "total": 100,
    "counts": {
-    "ox": 30,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 30,
+   "withAudio": 100,
    "audioCounts": {
-    "ox": 30,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 30,
+   "oxWithAudio": 100,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "대칭키와 공개키 암호",
-     "total": 3,
+     "name": "윈도우 보안",
+     "total": 20,
      "counts": {
-      "ox": 3,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 3,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "해시함수와 메시지 인증",
-     "total": 3,
+     "name": "운영체제 기초",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "PKI와 전자서명",
-     "total": 3,
+     "name": "보안 솔루션",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "접근통제 모델",
-     "total": 3,
+     "name": "웹 보안 기초",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "방화벽과 침입탐지·차단",
-     "total": 3,
+     "name": "리눅스 보안",
+     "total": 16,
      "counts": {
-      "ox": 3,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 3,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "웹 애플리케이션 공격",
-     "total": 3,
+     "name": "인공지능 보안",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 6,
-     "name": "시스템 공격과 권한 상승",
-     "total": 3,
+     "name": "네트워크 도구",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 7,
-     "name": "TLS와 IPSec",
-     "total": 3,
+     "name": "악성코드",
+     "total": 16,
      "counts": {
-      "ox": 3,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 3,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 8,
-     "name": "무선랜 보안",
-     "total": 3,
+     "name": "소프트웨어 보안",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 9,
-     "name": "정보보호 관리와 위험평가",
-     "total": 3,
+     "name": "파일 시스템 보안",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "접근통제",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "인증",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "시스템 기초",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "네트워크 보안",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "네트워크 접근통제",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "봇넷·C&C",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "메일 보안·패킷 분석",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "스니핑",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "봇넷·DDoS",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "스푸핑 대응",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "웹 방화벽",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "공격 단계·정찰",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "VLAN 보안",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "스푸핑",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "네트워크 공격 분류",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "침입탐지시스템",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "포트·서비스",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "VPN",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "무선랜 보안",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "DDoS 대응",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "클라우드·가상화 보안",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "라우팅 프로토콜",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "IPsec",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "스니핑 탐지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "포트 스캐닝·핑거프린팅",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "어플리케이션 보안",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "웹 보안",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "이메일 보안",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "FTP 보안",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "IoT 보안",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "소프트웨어 보안",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "전자상거래 보안",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "DNS 보안",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "모바일 보안",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "데이터베이스 보안",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "인증 보안",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "전자서명",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "정보보안 일반",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "PKI·인증서",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "사용자 인증",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "전송 보안",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "무결성·인증",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "접근통제",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "개인정보 보호",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "키 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "암호 공격",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "공개키 암호",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "스마트카드",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "해시함수",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "계정·권한 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "정보보안 관리 및 법규",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "데이터베이스 보안",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "정보보호 관리체계",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "개인정보 보호법",
+     "total": 28,
+     "counts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 28,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "위험관리",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "디지털 포렌식",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "보안 관리 실무",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "정보보안 관련 법규",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "금융 보안 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "정보보안 윤리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "업무 연속성 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],
