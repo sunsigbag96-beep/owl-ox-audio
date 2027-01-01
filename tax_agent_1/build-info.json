@@ -2,16 +2,16 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2027-01-01T09:40:00+09:00",
- "buildHash": "2d609677",
- "cacheName": "owl-frame-tax_agent_1-2d609677",
+ "builtAt": "2027-01-01T10:43:16+09:00",
+ "buildHash": "875239e2",
+ "cacheName": "owl-frame-tax_agent_1-875239e2",
  "total": 9905,
  "counts": {
   "ox": 9905,
   "calc": 0,
   "short": 0
  },
- "withAudio": 9886,
+ "withAudio": 9887,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "재정학",
    "round": "1차",
    "total": 1743,
-   "withAudio": 1735,
+   "withAudio": 1736,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
