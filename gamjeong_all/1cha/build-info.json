@@ -2,16 +2,16 @@
  "examId": "gamjeong_core",
  "order": 24,
  "name": "감정평가사 1차",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "78f4c5cc",
- "cacheName": "owl-frame-gamjeong_core-78f4c5cc",
+ "builtAt": "2027-01-01T12:27:26+09:00",
+ "buildHash": "16edb11f",
+ "cacheName": "owl-frame-gamjeong_core-16edb11f",
  "total": 4398,
  "counts": {
   "ox": 4398,
   "calc": 0,
   "short": 0
  },
- "withAudio": 4367,
+ "withAudio": 4398,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "민법",
    "round": "1차",
    "total": 1466,
-   "withAudio": 1463,
+   "withAudio": 1466,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -29,7 +29,7 @@
    "name": "경제학원론",
    "round": "1차",
    "total": 608,
-   "withAudio": 604,
+   "withAudio": 608,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -39,7 +39,7 @@
    "name": "부동산학원론",
    "round": "1차",
    "total": 885,
-   "withAudio": 877,
+   "withAudio": 885,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -49,7 +49,7 @@
    "name": "감정평가 관계법규",
    "round": "1차",
    "total": 1093,
-   "withAudio": 1077,
+   "withAudio": 1093,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 9
@@ -93,6 +93,6 @@
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 17645684,
- "distMB": 16.83
+ "distBytes": 15046529,
+ "distMB": 14.35
 }
