@@ -4286,3 +4286,5 @@ body[data-exam="word_proc"] .study-screen .resultbanner .rtitle { overflow-wrap:
 body[data-exam="word_proc"] .wc-source { margin: 10px auto 0; text-align: center; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.84); padding: 0 14px; word-break: keep-all; }
 body[data-exam="word_proc"] #setSourceRow { margin-top: 10px; color: var(--muted); }
 body[data-exam="word_proc"] .brand-name { word-break: keep-all; }
+
+.myox-card-path { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 6px; word-break: keep-all; }
