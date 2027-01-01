@@ -2,108 +2,108 @@
  "examId": "saneopanjeon",
  "order": 7,
  "name": "산업안전기사",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "0355369f",
- "cacheName": "owl-frame-saneopanjeon-0355369f",
- "total": 110,
+ "builtAt": "2027-01-02T07:09:30+09:00",
+ "buildHash": "809737be",
+ "cacheName": "owl-frame-saneopanjeon-809737be",
+ "total": 500,
  "counts": {
-  "ox": 110,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 110,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "1과목 산업재해 예방 및 안전보건교육",
+   "name": "산업재해 예방 및 안전보건교육",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 84,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 15
   },
   {
    "si": 1,
-   "name": "2과목 인간공학 및 위험성 평가·관리",
+   "name": "인간공학 및 위험성평가·관리",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 84,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 13
   },
   {
    "si": 2,
-   "name": "3과목 기계·기구 및 설비 안전 관리",
+   "name": "기계·기구 및 설비 안전관리",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 84,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 20
   },
   {
    "si": 3,
-   "name": "4과목 전기설비 안전 관리",
+   "name": "전기설비 안전관리",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 84,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 16
   },
   {
    "si": 4,
-   "name": "5과목 화학설비 안전 관리",
+   "name": "화학설비 안전관리",
    "round": "필기",
-   "total": 22,
-   "withAudio": 22,
+   "total": 84,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 6
   },
   {
    "si": 5,
-   "name": "6과목 건설공사 안전 관리",
+   "name": "건설공사 안전관리",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 80,
+   "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 14
   }
  ],
- "units": 24,
+ "units": 84,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 110,
-  "fromSource": 30,
-  "fromMap": 80,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 37,
-   "medium": 46,
-   "hard": 27
+   "easy": 156,
+   "medium": 292,
+   "hard": 52
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/saneopanjeon.json",
-  "mapEntries": 80,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/saneopanjeon/main/s0.json": "0cf68a8b78a6b611367036bb7876aa7014e600072da867ae279eb95db516334d",
-  "exams/saneopanjeon/main/s1.json": "53ec2b83c46da5ffee8c079dbfd9a29de481bc08c89e5d6565405f590675ef48",
-  "exams/saneopanjeon/main/s2.json": "d27d0782ba3f40e59bfdb61904199609cb4637cd194f1dbb7241f10fca95e0f8",
-  "exams/saneopanjeon/main/s3.json": "522d0ae0766cb96154dd06f3c7bd6acf7d96abacbc5c945678a2739304f61dd2",
-  "exams/saneopanjeon/main/s4.json": "84d762f99bfca525144bcefe46b3056a02494e873d03909d63f0d5622ec260ca",
-  "exams/saneopanjeon/main/s5.json": "7173034b2a6863ee1c122249319588277daf5965873b96c388817728bb9874ef",
-  "audio_index": "d60bcab52f58e6b5b05c38becc2445c191e08b8ed87727418ad125665cad4486",
+  "exams/saneopanjeon/main/s0.json": "43a38d2c3064f40c8b265c395e99ccc06fb7e7afdf80006fe3288142a51b0d04",
+  "exams/saneopanjeon/main/s1.json": "7ce14a3a07e0e12f0e2f218dc04226703d59a003ebc3273c8914005c7b026317",
+  "exams/saneopanjeon/main/s2.json": "db1886d088a3ec6a3d31a504af26ee6245e277a8549a5bc2a36e7b6e026e9f34",
+  "exams/saneopanjeon/main/s3.json": "a16454aeefadb02a1712cdd9ce2829e6d4e52c9994cc36e71ee3cc7fbaf4c444",
+  "exams/saneopanjeon/main/s4.json": "e34be2fea64b18ff0c062c86f028a9c4d60e630b8a588a55dda90144138a3a50",
+  "exams/saneopanjeon/main/s5.json": "012bcab4f0d08ca02c4e1b908e1b4b2e5cfa6893879e10138e22169dd7e292c3",
+  "audio_index": "952f5047bd52256251d5118ed130d005816ccb1141f746d21bf41828aee15f77",
   "catalog": "63f08804392dd7354f02dd3c10b6b8717e933b3f1051404d8de6e7f7bb4f327d"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 1958467,
- "distMB": 1.87
+ "distBytes": 2842386,
+ "distMB": 2.71
 }
