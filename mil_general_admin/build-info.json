@@ -2,24 +2,24 @@
  "examId": "mil_general_admin",
  "order": 33,
  "name": "군무원 9급 행정직",
- "builtAt": "2027-01-01T10:18:44+09:00",
- "buildHash": "f4c3c385",
- "cacheName": "owl-frame-mil_general_admin-f4c3c385",
- "total": 2726,
+ "builtAt": "2027-01-01T15:42:34+09:00",
+ "buildHash": "ef7b9b3b",
+ "cacheName": "owl-frame-mil_general_admin-ef7b9b3b",
+ "total": 4987,
  "counts": {
-  "ox": 2726,
+  "ox": 4987,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2726,
+ "withAudio": 4985,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "국어",
    "round": "필기",
-   "total": 198,
-   "withAudio": 198,
+   "total": 118,
+   "withAudio": 118,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 11,
@@ -29,8 +29,8 @@
    "si": 1,
    "name": "행정법",
    "round": "필기",
-   "total": 468,
-   "withAudio": 468,
+   "total": 2889,
+   "withAudio": 2887,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 9,
@@ -40,8 +40,8 @@
    "si": 2,
    "name": "행정학",
    "round": "필기",
-   "total": 2060,
-   "withAudio": 2060,
+   "total": 1980,
+   "withAudio": 1980,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 11,
@@ -49,40 +49,40 @@
   }
  ],
  "units": 31,
- "conceptRooms": 151,
+ "conceptRooms": 213,
  "parts": 12,
  "dataEmpty": false,
- "devNote": "격리 시제품 — 군무원 9급 행정직 3과목(국어 gong_9_korean · 행정법 mil_admin_law · 행정학 gong_9_admin_sci)을 단일 mil_general_admin 로 병합(로컬 전용 · 배포 0 · origin/gh-pages git archive 원본 그대로).",
+ "devNote": "군무원 9급 행정직 3과목 — 국어(gong_9_korean) 118 · 행정법(mil_admin_law + gong_9_admin_law) 2,889 · 행정학(gong_9_admin_sci) 1,980 = 기출 4,987문항(비기출 0 · 기출 매핑 100%) · 자체 창작 240문항 격리(목록 보존 · work/mil-adminlaw-merge-pkg-20270101/out/quarantine_selfmade_240.json) · 아나운서 음성 4,985/4,987(99.96%).",
  "sourceCommit": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
  "frameCommit": "42c37ac4a (social_worker_1 = 42c37ac4 22연타 최신 폼: 난이도↔엑기스 수정 + 3줄 '한 개념당')",
  "difficulty": {
-  "total": 2726,
-  "fromSource": 2726,
+  "total": 4987,
+  "fromSource": 4987,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 526,
-   "medium": 2027,
-   "hard": 173
+   "medium": 3646,
+   "easy": 1127,
+   "hard": 214
   },
   "mapFile": null,
   "mapEntries": 0,
   "mapUnused": 0
  },
  "expLevel": {
-  "명품 해설(요건·갈림길)": 2566,
-  "None": 160
+  "명품 해설(요건·갈림길)": 2721,
+  "공식정답 근거(자동)": 2266
  },
  "duplicates": {
   "applied": false,
-  "policy": "보존(제거 0) — 같은 문장이 다른 회차에 다시 출제된 기출은 회차별 실제 기출 선지이므로 모두 유지",
-  "groups": 1,
-  "extraItems": 1,
-  "strictWhitespaceGroups": 1,
+  "policy": "보존(제거 0) — 같은 문장이 다른 회차에 다시 출제된 기출은 회차별 실제 기출 선지이므로 모두 유지 (교차 중복 13건만 gong 쪽에서 제외)",
+  "groups": 4,
+  "extraItems": 4,
+  "strictWhitespaceGroups": 2,
   "answerConflicts": 0,
   "crossExamGroups": 0,
   "crossSubjectGroups": 0,
-  "groupsDifferingConceptId": 0
+  "groupsDifferingConceptId": 2
  },
  "audio": {
   "codes": [
@@ -102,40 +102,48 @@
    "qonly_gong9adm_20261230_w6",
    "qonly_gong9adm_20261230_w7",
    "mil_rerecord_20261231",
-   "mil_gong_rerecord_20270101"
+   "mil_gong_rerecord_20270101",
+   "gong_9_admin_law_v7",
+   "master_gong9_adminlaw_20261230",
+   "master_gong9_adminlaw_20261230_w2",
+   "qonly_gong9_adminlaw_20261230_w3",
+   "qonly_gong9_adminlaw_20261230_w4",
+   "qonly_gong9_adminlaw_20261230_w5",
+   "qonly_gong9_adminlaw_20261230_w6"
   ],
-  "codeCount": 17,
+  "codeCount": 24,
   "codesBySubject": {
    "0": [
-    "gong_9_korean_v7",
     "master_gong9_korean_20261230",
     "mil_rerecord_20261231"
    ],
    "1": [
-    "mil_admin_law_v7",
     "master_miladmin_20261230",
     "master_miladmin_20261230_w2",
-    "qonly_miladmin_20261230_w6",
     "master_miladmin_20261230_w8",
     "master_miladmin_20261230_w9",
-    "mil_rerecord_20261231"
+    "mil_rerecord_20261231",
+    "master_gong9_adminlaw_20261230",
+    "master_gong9_adminlaw_20261230_w2",
+    "qonly_gong9_adminlaw_20261230_w3",
+    "qonly_gong9_adminlaw_20261230_w4",
+    "qonly_gong9_adminlaw_20261230_w5",
+    "qonly_gong9_adminlaw_20261230_w6"
    ],
    "2": [
-    "gong_9_admin_sci_v7",
     "master_gong9_adminsci_20261230",
     "master_gong9_adminsci_20261230_w2",
-    "qonly_gong9adm_20261230_w4",
-    "qonly_gong9adm_20261230_w5",
-    "qonly_gong9adm_20261230_w6",
-    "qonly_gong9adm_20261230_w7",
     "mil_rerecord_20261231",
     "mil_gong_rerecord_20270101"
    ]
   },
   "liveOnMain": true,
-  "withAudio": 2726,
-  "noAudioItems": 0,
-  "noAudioIds": []
+  "withAudio": 4985,
+  "noAudioItems": 2,
+  "noAudioIds": [
+   "gong_9_admin_law-gichul-2014-사복-A-q11-c2",
+   "gong_9_admin_law-gichul-2012-지방-A-q16-c1"
+  ]
  },
  "sourceSnapshot": {
   "frame": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
@@ -160,15 +168,15 @@
   "gong_9_korean/exam.json": "e918c9ccac97af214e8048f0d6305812705459bd7b2373ae99b3ed14bf2ed491",
   "mil_admin_law/exam.json": "e8eaf9aade0ee2626450ec8a373bd94e89ae836ee1c09a5d5c030431b5088526",
   "gong_9_admin_sci/exam.json": "130fa514cb67586d7311ddd587f879874748ae2502ebe9f86c73d2a2646e9888",
-  "data/exam.json": "fc5631c1c11360c999c2b23eb0b6423e02f954ddf78c9f002dc28bf08f1af351",
-  "data/ach-index.json": "c3ba2f0f3be03f6292fec54223d536045ce05df3c8767723a23d2eb6c4fa82d2",
-  "data/audio/index.json": "95373c565fbf214a5e5379639f9bfae96a85f131c8138bd97dbb697f943f6f1d",
-  "data/questions/s0.json": "d5a636a3d85169a57826a03f4eda7e510ce22a94bacbaa010c8fc82e701b58ac",
-  "data/questions/s1.json": "0757e9ad24e9416dbe7815bee773077d6f5a780927cfd09cb9eb7bd5463b3e9a",
-  "data/questions/s2.json": "0343b30787c6978ace3f1c086f6e962a4ff4002c6987e66f1191a746052d992a"
+  "data/exam.json": "8ed27be7d0cf5b892d16934a9be6a92c013c96ad3e15632f4d20ddafb9ee9035",
+  "data/ach-index.json": "5d30b2e417701ce5e627e3f6ea7ba8ed90a55e8ed8dae0def0163d83c01a14e4",
+  "data/audio/index.json": "a915fc1a544e9c02eb490ce8f0f5ec18bf6eb30a449e65be42af192cbd5f62bc",
+  "data/questions/s0.json": "354ddd5015acfcabe7a87dfc505b4f113ddb768eaa3bcafdc1f64f346289bf15",
+  "data/questions/s1.json": "8b2e96505cdc63d499ae5936ca6654a49a78342781888b69296ca73a9d46106b",
+  "data/questions/s2.json": "a63c3690e425f41abeea6cace3f357e182be5a62f64fbbb6b078f990532aebfc"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 11225589,
- "distMB": 10.71
+ "distBytes": 21066697,
+ "distMB": 20.09
 }
