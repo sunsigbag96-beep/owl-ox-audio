@@ -2,64 +2,66 @@
  "examId": "sqld",
  "order": 18,
  "name": "SQLD(SQL 개발자)",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "d8f145a6",
- "cacheName": "owl-frame-sqld-d8f145a6",
- "total": 300,
+ "builtAt": "2027-01-02T00:02:29+09:00",
+ "buildHash": "df1ef053",
+ "cacheName": "owl-frame-sqld-df1ef053",
+ "total": 500,
  "counts": {
-  "ox": 300,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "데이터 모델링의 이해",
    "round": "필기",
-   "total": 77,
-   "withAudio": 77,
+   "total": 100,
+   "withAudio": 100,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 2
+   "units": 7,
+   "parts": 0
   },
   {
    "si": 1,
    "name": "SQL 기본 및 활용",
    "round": "필기",
-   "total": 223,
-   "withAudio": 223,
+   "total": 400,
+   "withAudio": 400,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 21,
+   "parts": 0
   }
  ],
- "units": 6,
+ "units": 28,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "SQLD(sqld · 18호) 제자리 재구축 — 자체 창작 변형 300행 백업 후 제외 · BANGGLE_16 최종본 기출 500행(2025년 제56~59회) · SOONSIK_56B 음성 sqld_20270101 · 프레임 무수정",
  "difficulty": {
-  "total": 300,
-  "fromSource": 0,
-  "fromMap": 300,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 90,
-   "medium": 150,
-   "hard": 60
+   "easy": 192,
+   "medium": 216,
+   "hard": 92
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/sqld.json",
-  "mapEntries": 300,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/sqld/main/s0.json": "2b68510fd832090eaf8e397372ea05bb0ae61096824ea5e8163f667cd9d5de68",
-  "exams/sqld/main/s1.json": "d74c52bda3132d3beb0dd51e4163753b7844e8414fc848ab6e895ceebc0dc431",
-  "audio_index": "cb100d03fd4905d1ea01f9bbc358acc9d3b7ffa23320d8619a58f72d427eb28a",
+  "exams/sqld/main/s0.json": "bb4d9487d9e17e14c03cf586c3e5b5728a43cd0c91f9454c78e37daf4ec598ba",
+  "exams/sqld/main/s1.json": "6ab3820d62aaa42a7eb1eab4233a3c025101cd4b8c872d5b2bf63a04ed7edbd8",
+  "audio_index": "fd1ac55db2db834768592b920f6441b7c051ab8c663ec25a29dabc162df05988",
   "catalog": "b97426925c9b32928013bebe9ba4891c8432a83d4aceb77802c2580c4d969075"
  },
  "iconMode": "copied",
- "files": 17,
- "distBytes": 2400600,
- "distMB": 2.29
+ "files": 18,
+ "distBytes": 2595957,
+ "distMB": 2.48
 }

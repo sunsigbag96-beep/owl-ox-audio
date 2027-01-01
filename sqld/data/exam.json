@@ -3,13 +3,13 @@
  "examId": "sqld",
  "order": 18,
  "name": "SQLD(SQL 개발자)",
- "nameLong": "SQLD(SQL 개발자)(한국데이터산업진흥원 KDATA)",
+ "nameLong": "SQLD(SQL 개발자) 필기(한국데이터산업진흥원 KDATA 공인자격 제2022-04호) — 2과목(데이터 모델링의 이해·SQL 기본 및 활용) · sqldpass 공개 기출 복원 2025년 제56~59회 4회차 125문항 4지선다 1:1 OX 500행 · 28중단원 114개념 · 자체 창작 0 · 아나운서 음성 500문항(100%)",
  "shortName": "SQLD OX",
  "appTitle": "부엉이 SQLD 기출 OX 문제집",
  "appName": "부엉이 SQLD 기출 OX 문제집",
- "description": "SQLD(SQL 개발자) 2과목(데이터 모델링의 이해·SQL 기본 및 활용)을 300문항 O/X로 익히는 문제집. 50문항·90분, 총점 60점 이상·과목별 40% 이상, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "SQLD(SQL 개발자) 필기 2과목(데이터 모델링의 이해, SQL 기본 및 활용) 문제집. sqldpass에 공개된 SQLD 기출 복원(2025년 제56~59회 4회차) 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행(데이터 모델링의 이해 100행 · SQL 기본 및 활용 400행 · 28단원 114개념)으로 옮겼어요. 자체 창작 문항 0건. 모든 OX 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
  "brand": {
-  "sub": "필기 50문항 · 90분",
+  "sub": "2과목 · 1:1 OX 500 · 114개념",
   "mascotVariant": {
    "id": "indigo-blue",
    "label": "딥 인디고 블루 SQLD 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국데이터산업진흥원(KDATA) SQLD 출제기준(2024년 개편·2026 적용) · Oracle SQL 문법 · 2026-12-28 확인",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국데이터산업진흥원(KDATA) SQLD 출제기준(2024년 개편·2026 적용 · 1과목 데이터 모델링의 이해 10문항·2과목 SQL 기본 및 활용 40문항 = 50문항·90분) 확인 · 2027-01-01 현행 기준 · sqldpass 공개 기출 복원 2025년 제56~59회 4회차 125문항 4지선다 1:1 OX 500행 · 2과목 28중단원 114개념 · 자체 창작 0 · 2027-01-01 재구축",
+  "builtAt": "2027-01-01",
   "allowShort": false
  },
  "rounds": [
@@ -57,8 +57,8 @@
   }
  ],
  "schedule": {
-  "basis": "한국데이터산업진흥원 2027년도 데이터자격검정 시행 공고(2026-11-27) · 데이터자격검정 SQLD 종목안내 확인(2026-12-28) — 2027년 제64~67회 연 4회 · 제64회 원서접수 2027-02-01~02-05 · 시험 2027-03-13(토) · 합격발표 2027-04-09 · 시험 10:00~11:30(90분)",
-  "caution": "원서접수는 데이터자격검정(dataq.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지이며 접수 후 2시간 안에 응시료를 결제해야 확정돼요. 시험은 10:00~11:30(90분)이고 09:30까지 입실해요. 회차별 고사장과 변경 여부는 데이터자격검정 공고에서 확인해 주세요.",
+  "basis": "한국데이터산업진흥원 「2027년도 데이터자격검정 시행 공고」(2026-11-27 게시 · 2026-12-29 수정) · 데이터자격검정(dataq.or.kr) SQLD 종목안내 확인(2027-01-01) — 2027년 제64~67회 연 4회(제64회 3.13(토) · 제65회 5.29(토) · 제66회 8.28(토) · 제67회 11.14(일)) · 제64회 원서접수 2027-02-01~02-05 · 시험 2027-03-13(토) 10:00~11:30(90분) · 합격발표 2027-04-09",
+  "caution": "원서접수는 데이터자격검정(dataq.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지이며 접수 후 2시간 안에 응시료를 결제해야 확정돼요. 시험은 10:00~11:30(90분)이고 09:30까지 입실해요. SQLD 필기는 2과목(데이터 모델링의 이해 10문항 20점 · SQL 기본 및 활용 40문항 80점) 50문항·문항당 2점 객관식이고, 이 앱은 공개 기출 복원 2025년 제56~59회 125문항을 2과목 28중단원 114개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 고사장과 변경 여부는 데이터자격검정 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-03-13",
@@ -75,7 +75,7 @@
   }
  },
  "passCriteria": {
-  "basis": "한국데이터산업진흥원(KDATA) 데이터자격검정 SQLD 종목안내·2027년도 시행 공고 확인(2026-12-28) — 1과목 데이터 모델링의 이해 10문항(20점) + 2과목 SQL 기본 및 활용 40문항(80점) = 50문항·90분·문항당 2점 객관식 · 과목별 40% 미만 과락(1과목 4문항·2과목 16문항 미만 정답) · 총점 60점 이상 합격",
+  "basis": "한국데이터산업진흥원(KDATA) 데이터자격검정 SQLD 종목안내 · 「2027년도 데이터자격검정 시행 공고」(2026-11-27 게시 · 2026-12-29 수정) 확인(2027-01-01) — 1과목 데이터 모델링의 이해 10문항(20점) + 2과목 SQL 기본 및 활용 40문항(80점) = 50문항·90분·문항당 2점 객관식 · 과목별 40% 미만 과락(1과목 4문항·2과목 16문항 미만 정답) · 총점 60점 이상 합격 · 이 앱은 공개 기출 복원 2025년 제56~59회 125문항 4지선다 1:1 OX 500행(2과목 28중단원 114개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -83,7 +83,7 @@
      "총점 60점 이상(100점 만점)",
      "과목별 40% 미만 과락 — 1과목 4문항·2과목 16문항 미만 정답 시 과락"
     ],
-    "note": "SQLD는 데이터 모델링의 이해 10문항(20점) + SQL 기본 및 활용 40문항(80점) = 50문항 · 90분 · 문항당 2점 객관식이에요. 총점 60점 이상이면서 과목별로 40% 이상(1과목 4문항, 2과목 16문항 이상)을 맞혀야 합격이에요. 2024년 제52회부터 단답형은 폐지되어 모두 객관식이에요."
+    "note": "SQLD는 데이터 모델링의 이해 10문항(20점) + SQL 기본 및 활용 40문항(80점) = 50문항 · 90분 · 문항당 2점 객관식이에요. 총점 60점 이상이면서 과목별로 40% 이상(1과목 4문항, 2과목 16문항 이상)을 맞혀야 합격이에요. 2024년 제52회부터 단답형은 폐지되어 모두 객관식이에요. 이 앱은 공개 기출 복원 2025년 제56~59회 125문항을 2과목 28중단원 114개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이고, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -92,7 +92,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "sqld"
+   "sqld",
+   "sqld_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -140,7 +141,7 @@
     "price": "₩9,900",
     "period": "/1회",
     "badge": "추천",
-    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "note": "한 번 결제로 SQLD(SQL 개발자) 전 과목(2과목 500문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
     "listPrice": "₩9,900",
     "discount": "1회 결제 · 자동결제 없음",
     "duration": "결제일부터 기간 제한 없이",
@@ -179,79 +180,174 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국데이터산업진흥원(KDATA) SQLD",
-  "sourceShort": "한국데이터산업진흥원 SQLD 출제기준 기반 자체 창작 변형 300문항",
-  "sourceNotice": "이 앱의 문항은 한국데이터산업진흥원(KDATA) SQLD 출제기준(2024년 개편·2026 적용)과 Oracle SQL 문법을 기준으로 직접 작성한 자체 창작 변형 300문항입니다. 기출문제의 복제가 아니며, 한국데이터산업진흥원과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국데이터산업진흥원(KDATA) SQLD(SQL 개발자) 필기 · sqldpass 공개 기출 복원 2025년 제56~59회 4회차 125문항",
+  "sourceShort": "SQLD(SQL 개발자) 필기 공개 기출 복원 2025년 제56~59회 125문항 4지선다 1:1 OX 500행(2과목 28단원 114개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 1:1 OX 500행(125문항 × 4선지)은 sqldpass에 공개된 SQLD(SQL 개발자) 기출 복원(2025년 제56~59회 4회차 125문항)의 4지선다 선지를 공개 정답과 대조해 선지별 O/X 평서문으로 옮긴 것입니다. 자체 창작 문항은 0건입니다. 공식 기출 원본(한국데이터산업진흥원)과의 대조는 하지 않았고 공개 복원본을 기준으로 했으며, 복원본 특성상 실제 출제 원문과 표현이 다를 수 있습니다. 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 해설은 선지별 3단(핵심·보충·함정)이며 아나운서 음성은 500문항(100%)에 들어 있습니다. 한국데이터산업진흥원과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 300,
+ "total": 500,
  "counts": {
-  "ox": 300,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 300,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "데이터 모델링의 이해",
    "round": "필기",
-   "total": 77,
+   "total": 100,
    "counts": {
-    "ox": 77,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 77,
+   "withAudio": 100,
    "audioCounts": {
-    "ox": 77,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 77,
+   "oxWithAudio": 100,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "모델링 개요와 엔터티·속성",
-     "total": 39,
+     "name": "관계",
+     "total": 16,
      "counts": {
-      "ox": 39,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 39,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 39,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 39,
-     "oxWithAudio": 39,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "정규화·반정규화·NULL 모델링",
-     "total": 38,
+     "name": "데이터 모델링",
+     "total": 24,
      "counts": {
-      "ox": 38,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 38,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 38,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 38,
-     "oxWithAudio": 38,
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "서브쿼리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "식별자",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "엔터티",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "속성",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "정규화",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     }
    ],
@@ -261,97 +357,420 @@
    "si": 1,
    "name": "SQL 기본 및 활용",
    "round": "필기",
-   "total": 223,
+   "total": 400,
    "counts": {
-    "ox": 223,
+    "ox": 400,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 223,
+   "withAudio": 400,
    "audioCounts": {
-    "ox": 223,
+    "ox": 400,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 223,
+   "oxWithAudio": 400,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "SELECT·함수·WHERE·정렬",
-     "total": 62,
+     "name": "DCL",
+     "total": 4,
      "counts": {
-      "ox": 62,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 62,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 62,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 62,
-     "oxWithAudio": 62,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "다중 테이블 결합 질의",
-     "total": 45,
+     "name": "DDL",
+     "total": 16,
      "counts": {
-      "ox": 45,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 45,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 45,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 45,
-     "oxWithAudio": 45,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "분석 함수와 계층·정규표현식",
-     "total": 58,
+     "name": "DML",
+     "total": 8,
      "counts": {
-      "ox": 58,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 58,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 58,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 58,
-     "oxWithAudio": 58,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "테이블·제약·트랜잭션·권한",
-     "total": 58,
+     "name": "GROUP BY 확장",
+     "total": 12,
      "counts": {
-      "ox": 58,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 58,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 58,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 58,
-     "oxWithAudio": 58,
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "NULL",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "PIVOT·UNPIVOT",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "SELECT문",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "SQL 명령어 분류",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "SQL 실행 순서",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "WHERE 조건",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "계층형질의",
+     "total": 28,
+     "counts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 28,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "그룹함수",
+     "total": 52,
+     "counts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 52,
+     "audioCounts": {
+      "ox": 52,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 52,
+     "oxWithAudio": 52,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "서브쿼리",
+     "total": 44,
+     "counts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 44,
+     "audioCounts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 44,
+     "oxWithAudio": 44,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "연산자",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "윈도우함수",
+     "total": 36,
+     "counts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 36,
+     "audioCounts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 36,
+     "oxWithAudio": 36,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "정규표현식",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "제약조건",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "조인",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "집합연산자",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "트랜잭션",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "함수",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     }
    ],

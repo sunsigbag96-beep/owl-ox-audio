@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 SQLD 기출 OX 문제집",
   "short_name": "SQLD OX",
-  "description": "SQLD(SQL 개발자) 2과목(데이터 모델링의 이해·SQL 기본 및 활용)을 300문항 O/X로 익히는 문제집. 50문항·90분, 총점 60점 이상·과목별 40% 이상, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+  "description": "SQLD(SQL 개발자) 필기 2과목(데이터 모델링의 이해, SQL 기본 및 활용) 문제집. sqldpass에 공개된 SQLD 기출 복원(2025년 제56~59회 4회차) 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행(데이터 모델링의 이해 100행 · SQL 기본 및 활용 400행 · 28단원 114개념)으로 옮겼어요. 자체 창작 문항 0건. 모든 OX 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#0B1327",
   "theme_color": "#253C6E",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
