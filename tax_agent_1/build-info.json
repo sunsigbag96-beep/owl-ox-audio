@@ -2,16 +2,16 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2027-01-01T15:22:03+09:00",
- "buildHash": "4748d3f2",
- "cacheName": "owl-frame-tax_agent_1-4748d3f2",
+ "builtAt": "2027-01-01T15:51:24+09:00",
+ "buildHash": "a4c83bd1",
+ "cacheName": "owl-frame-tax_agent_1-a4c83bd1",
  "total": 9905,
  "counts": {
   "ox": 9905,
   "calc": 0,
   "short": 0
  },
- "withAudio": 9890,
+ "withAudio": 9891,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -69,7 +69,7 @@
    "name": "행정소송법",
    "round": "1차",
    "total": 1768,
-   "withAudio": 1764,
+   "withAudio": 1765,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -104,6 +104,6 @@
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 35798213,
+ "distBytes": 35800585,
  "distMB": 34.14
 }
