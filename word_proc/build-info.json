@@ -2,75 +2,75 @@
  "examId": "word_proc",
  "order": 50,
  "name": "워드프로세서",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "d32c9683",
- "cacheName": "owl-frame-word_proc-d32c9683",
- "total": 80,
+ "builtAt": "2027-01-02T06:10:30+09:00",
+ "buildHash": "2209c7d6",
+ "cacheName": "owl-frame-word_proc-2209c7d6",
+ "total": 500,
  "counts": {
-  "ox": 80,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "1과목 워드프로세싱 용어 및 기능",
+   "name": "워드프로세싱 일반",
    "round": "필기",
-   "total": 27,
-   "withAudio": 27,
+   "total": 168,
+   "withAudio": 168,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
   },
   {
    "si": 1,
-   "name": "2과목 PC운영체제",
+   "name": "PC 운영체제",
    "round": "필기",
-   "total": 27,
-   "withAudio": 27,
+   "total": 168,
+   "withAudio": 168,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 5
   },
   {
    "si": 2,
-   "name": "3과목 컴퓨터 및 정보 활용",
+   "name": "컴퓨터 및 정보활용",
    "round": "필기",
-   "total": 26,
-   "withAudio": 26,
+   "total": 164,
+   "withAudio": 164,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 6
   }
  ],
- "units": 10,
+ "units": 15,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 28,
-   "medium": 28,
-   "hard": 24
+   "easy": 184,
+   "medium": 264,
+   "hard": 52
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/word_proc.json",
-  "mapEntries": 80,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/word_proc/main/s0.json": "555830a9c3bdd239bd5b6701a53297e64d5b05d1cf93d2b4063576fc9ca88019",
-  "exams/word_proc/main/s1.json": "84807a2afcf1f3c4fe91ce18bf01d0bca48a3cfae01a66119d724bc23863ea9c",
-  "exams/word_proc/main/s2.json": "6002b06bf7a90caae3b58017d96877b1e9c85619b5f280e73241e0edb6486784",
-  "audio_index": "7201619f2c93ea4d977065e1b20cdd8e139c58bd16117bf672e1770b92db3aba",
+  "exams/word_proc/main/s0.json": "931bc5369fba1fe3de4c7eb051292d1deb99e689ee14b3fcf25945e01e2986f1",
+  "exams/word_proc/main/s1.json": "e88247ee2d8110ccdb425d4d64929eeff9ed8d6188db19fa112b967d8fdecc80",
+  "exams/word_proc/main/s2.json": "8c124e6aed0e710d185f38982e444ea9c512fa918a9ae462888d1983a5350ab2",
+  "audio_index": "270e85e25b2ec0f00096dadb37177ba895bd2f9a28abfec9b45d1d15fcfccfed",
   "catalog": "db9fca6c185bd97be1024d3ecbb5fa2011d36fb6acb031aa8df67c9e83767c1e"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1895287,
- "distMB": 1.81
+ "distBytes": 2712975,
+ "distMB": 2.59
 }

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 워드프로세서 기출 OX 문제집",
   "short_name": "워드프로세서OX",
-  "description": "워드프로세서 공식 출제 범위 3과목(워드프로세싱 용어 및 기능·PC 운영체제·PC 기본상식)의 핵심 쟁점 v7.1 정예 80문항을 O/X로 익히는 문제집. 과목당 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027~2029년 출제기준(Windows 11·자동화·협업 기능·AI 기초 활용)을 반영한 v7.1 정예 범위 한정판이에요.",
+  "description": "워드프로세서 필기 3과목(워드프로세싱 일반·PC 운영체제·컴퓨터 및 정보활용) 문제집. 공개 기출 2026년 상시01·상시02·2023년 상시03 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 3과목 15단원 123개념으로 매핑했어요. 자체 창작 문항 0건. 객관식 60문항·60분, 매 과목 40점 이상·평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#191E0A",
   "theme_color": "#485622",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
