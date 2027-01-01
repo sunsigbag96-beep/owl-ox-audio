@@ -1,0 +1,292 @@
+{
+ "note": "공인노무사 1차(nomusa_all/1cha · nomusa1_intro) SOONSIK_46 — 3001~4000 차단 3행(3859 a X→O · 3865·3870 a O→X · e 전면 재작성) + e 내용 오류 2행(3913·3915) + e 조문 인용 오류 14행(3191·3198·3681·3775·3797·3825·3858·3873·3878·3885·3889·3912·3951·3953) + e 오자 1행(3170) + e 인용 경미 1행(3186) = 21문항 해설만 재녹음(e-only · q/qm 없음) 스프라이트 인덱스(v7 청크형 · 청크 s0 단일). items[id] = {s, e, em} 21문항 전부 · s = 청크 번호(0 = s0-female.m4a / s0-male.m4a) · e = 여성 선희 −5Hz 스팬 · em = 남성 현수 −2Hz 스팬(초 · span=[lead 시작 −0.10s, 클립 끝 +0.12s]). e_after 3단(① 핵심 / ② 비교 / ③ 함정) 중 낭독 대본 e_tts_text = e① + e② 이어 읽기, e③(함정)은 화면 전용. 판정어 접두 \"O, 맞습니다.\" / \"X, 틀립니다.\"는 e① 앞에 그대로 낭독(a_after 와 일치 · 3859 O · 3865·3870 X). 적용: 21문항 전부 기존 aud(qonly_* 문제 낭독 · q/qm 스팬만 있음) 유지 + eAud=이 코드(eAud override — 라이브 nomusa_all/1cha app.js 기존재) · aud 교체 금지(새 코드 항목에 q 스팬 없음). 텍스트는 e(3줄)·exp(e_after_text)·a 3행(3859·3865·3870)을 함께 패치. gh-pages 반영은 work/s46-audio-20270101/PATCH_PLAN.json 참조.",
+ "code": "nomusa_s46_20270101",
+ "title": "🦉 공인노무사 1차 — SOONSIK_46 3001~4000 차단3행·조문정정 21문항 2027-01-01 아나운서 음성 (해설 e 21 · 여·남 2 m4a)",
+ "builtAt": "2027-01-01 16:38:16",
+ "voices": {
+  "female": "ko-KR-SunHiNeural",
+  "male": "ko-KR-HyunsuMultilingualNeural"
+ },
+ "pitches": {
+  "female": "-5Hz",
+  "male": "-2Hz"
+ },
+ "subjects": [
+  {
+   "name": "민법",
+   "round": "제33~35회",
+   "n": 6
+  },
+  {
+   "name": "사회보험법",
+   "round": "제24회·제26회·제29~31회·제34회",
+   "n": 15
+  }
+ ],
+ "chunks": [
+  {
+   "s": 0,
+   "chunk": "s0",
+   "subject": "공인노무사 1차 (민법·사회보험법)",
+   "n": 21,
+   "chars": 5775,
+   "female": "s0-female.m4a",
+   "male": "s0-male.m4a"
+  }
+ ],
+ "files": {
+  "female": [
+   "s0-female.m4a"
+  ],
+  "male": [
+   "s0-male.m4a"
+  ]
+ },
+ "secs": {
+  "female": [
+   846.8
+  ],
+  "male": [
+   874.4
+  ]
+ },
+ "counts": {
+  "items": 21,
+  "total": 21,
+  "subjectGenders": 2,
+  "expect": 2
+ },
+ "items": {
+  "nomusa1_intro-gichul-r34-g2-civil-q35-c5": {
+   "s": 0,
+   "e": [
+    0.05,
+    39.45
+   ],
+   "em": [
+    0.05,
+    41.24
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g2-civil-q19-b1": {
+   "s": 0,
+   "e": [
+    39.8,
+    75.13
+   ],
+   "em": [
+    41.59,
+    78.62
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g2-civil-q24-c2": {
+   "s": 0,
+   "e": [
+    75.48,
+    114.06
+   ],
+   "em": [
+    78.97,
+    118.29
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g2-civil-q28-c4": {
+   "s": 0,
+   "e": [
+    114.41,
+    155.47
+   ],
+   "em": [
+    118.64,
+    160.74
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g2-civil-q36-c2": {
+   "s": 0,
+   "e": [
+    155.82,
+    200.1
+   ],
+   "em": [
+    161.09,
+    205.22
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g2-civil-q39-b3": {
+   "s": 0,
+   "e": [
+    200.45,
+    244.82
+   ],
+   "em": [
+    205.57,
+    251.49
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-socialins-q76-c4": {
+   "s": 0,
+   "e": [
+    245.17,
+    286.62
+   ],
+   "em": [
+    251.84,
+    293.86
+   ]
+  },
+  "nomusa1_intro-gichul-r26-g1-socialins-q76-c5": {
+   "s": 0,
+   "e": [
+    286.97,
+    324.49
+   ],
+   "em": [
+    294.21,
+    333.29
+   ]
+  },
+  "nomusa1_intro-gichul-r29-g1-socialins-q76-c3": {
+   "s": 0,
+   "e": [
+    324.84,
+    359.96
+   ],
+   "em": [
+    333.64,
+    369.07
+   ]
+  },
+  "nomusa1_intro-gichul-r29-g1-socialins-q76-c4": {
+   "s": 0,
+   "e": [
+    360.31,
+    414.04
+   ],
+   "em": [
+    369.42,
+    425.72
+   ]
+  },
+  "nomusa1_intro-gichul-r29-g1-socialins-q78-c2": {
+   "s": 0,
+   "e": [
+    414.39,
+    454.5
+   ],
+   "em": [
+    426.07,
+    467.97
+   ]
+  },
+  "nomusa1_intro-gichul-r30-g1-socialins-q77-c1": {
+   "s": 0,
+   "e": [
+    454.85,
+    492.48
+   ],
+   "em": [
+    468.32,
+    508.32
+   ]
+  },
+  "nomusa1_intro-gichul-r30-g1-socialins-q77-c4": {
+   "s": 0,
+   "e": [
+    492.83,
+    531.29
+   ],
+   "em": [
+    508.67,
+    548.02
+   ]
+  },
+  "nomusa1_intro-gichul-r30-g1-socialins-q78-c5": {
+   "s": 0,
+   "e": [
+    531.64,
+    567.87
+   ],
+   "em": [
+    548.37,
+    585.56
+   ]
+  },
+  "nomusa1_intro-gichul-r31-g2-socialins-q77-c2": {
+   "s": 0,
+   "e": [
+    568.22,
+    600.73
+   ],
+   "em": [
+    585.91,
+    619.86
+   ]
+  },
+  "nomusa1_intro-gichul-r31-g2-socialins-q79-c1": {
+   "s": 0,
+   "e": [
+    601.08,
+    636.0
+   ],
+   "em": [
+    620.21,
+    656.3
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g2-socialins-q41-c5": {
+   "s": 0,
+   "e": [
+    636.35,
+    670.48
+   ],
+   "em": [
+    656.65,
+    692.48
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g2-socialins-q42-c1": {
+   "s": 0,
+   "e": [
+    670.83,
+    715.11
+   ],
+   "em": [
+    692.83,
+    740.62
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g2-socialins-q42-c3": {
+   "s": 0,
+   "e": [
+    715.46,
+    757.91
+   ],
+   "em": [
+    740.97,
+    785.23
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-socialins-q96-c3": {
+   "s": 0,
+   "e": [
+    758.26,
+    805.79
+   ],
+   "em": [
+    785.58,
+    833.52
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-socialins-q96-c5": {
+   "s": 0,
+   "e": [
+    806.14,
+    846.55
+   ],
+   "em": [
+    833.87,
+    874.13
+   ]
+  }
+ }
+}
