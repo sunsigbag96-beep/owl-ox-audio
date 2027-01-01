@@ -2,9 +2,9 @@
  "examId": "gong_9_english",
  "order": 36,
  "name": "9급 영어",
- "builtAt": "2027-01-01T23:03:01+09:00",
- "buildHash": "1822c6dc",
- "cacheName": "owl-frame-gong_9_english-1822c6dc",
+ "builtAt": "2027-01-02T06:17:02+09:00",
+ "buildHash": "8e4d290f",
+ "cacheName": "owl-frame-gong_9_english-8e4d290f",
  "total": 1760,
  "counts": {
   "ox": 1760,
@@ -73,15 +73,15 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_english/main/s0.json": "08c71a6ebd9f46a18ee2b3921029b40f170d4491e85cdd23c8805194b4b709c6",
-  "exams/gong_9_english/main/s1.json": "e5449ba88cf2be5c621ecd12a5e61f15431a3323a303e294f9e1738d1e67cd89",
+  "exams/gong_9_english/main/s0.json": "1affccda4ca0ff8a17d909b2be2fe6f15c03fe528330f3226d74a610a22ff5c5",
+  "exams/gong_9_english/main/s1.json": "d0d1f7825e7db5c7eea677814c52dcddf4b3081084afb7415b58e962e346d4ad",
   "exams/gong_9_english/main/s2.json": "0c553ee57aa124270431f1c4e7381378d84d981c8e05fc3f9b5eddbd729a2eeb",
-  "exams/gong_9_english/main/s3.json": "22b9239059f80c15a62bdf5ac0cd8e9290536cd7e80144be94182a528dbe14de",
-  "audio_index": "07fa831e77e9f66c3c1b63de3f5f45bb7b8346662b278e8def22824360de723f",
+  "exams/gong_9_english/main/s3.json": "c8f604c174fd826dbd92bb94e1dc19679395e9a2d02949877e2d4de9dc20387d",
+  "audio_index": "20f0889e7d30b5d247bcf24bbed9c29a95492718eaa3320bbf710605ad9e0e16",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 5752528,
- "distMB": 5.49
+ "distBytes": 5889128,
+ "distMB": 5.62
 }
