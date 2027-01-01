@@ -3,13 +3,13 @@
  "examId": "jeongcheogi",
  "order": 23,
  "name": "정보처리기사",
- "nameLong": "정보처리기사 필기 4과목 80문항(v7.3 정예) — 한국산업인력공단 큐넷 정보처리기사 시험",
+ "nameLong": "정보처리기사 필기 기출 OX 496행(124문항 × 4선지 · 2027 개편 4과목 39단원 121개념 · 자체 창작 0) — 한국산업인력공단 큐넷 정보처리기사",
  "shortName": "정처기OX",
  "appTitle": "부엉이 정보처리기사 기출 OX 문제집",
  "appName": "부엉이 정보처리기사 기출 OX 문제집",
- "description": "정보처리기사 필기 4과목(소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리) v7.3 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상·평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027년 제1회부터 적용되는 4과목 80문항·2시간 출제기준의 핵심 쟁점만 담은 범위 한정판이에요.",
+ "description": "정보처리기사 필기 4과목(소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리) 문제집. 공개 기출 복원본 2024년 1회 98문항·2024년 2회 26문항의 4지선다 선지를 O/X 평서문 496행(124문항 × 4선지)으로 옮기고 2027 개편 4과목 39단원 121개념으로 매핑했어요. 자체 창작 문항 0건. 2027년 1월 1일부터 정보처리기사 필기는 4과목 80문항·2시간(120분)으로 시행돼요. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 496행(100%).",
  "brand": {
-  "sub": "필기 4과목 80문항 · v7.3 정예",
+  "sub": "필기 4과목 · 1:1 OX 496 · 121개념",
   "mascotVariant": {
    "id": "mulberry",
    "label": "딥 멀베리 정보처리 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국산업인력공단 정보처리기사 출제기준(2027-01-01부터 2027~2029 출제기준 4과목 80문항·2시간 적용 · 소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리) · 2026-12-28 현행 법령·기술 기준 · 필기 4과목 80문항 v7.3 정예 범위 한정판 · 2026-12-28 확인",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국산업인력공단 정보처리기사 출제기준(2027-01-01부터 2027~2029 출제기준 4과목 80문항·2시간 적용 · 소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리) · 공개 기출 복원본 2024년 1회·2회 124문항 4지선다 1:1 OX 496행 · 4과목 39단원 121개념 · 자체 창작 0 · 2027-01-02",
+  "builtAt": "2027-01-02",
   "allowShort": false
  },
  "rounds": [
@@ -60,7 +60,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27) · 큐넷 정보처리기사 시험일정 확인(2026-12-28) — 2027년 정기 기사 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험(CBT) 2027-02-12~03-02 · 필기 합격발표 2027-03-10 · 실기 원서접수 2027-03-22~03-25 · 실기시험 2027-04-17~05-04 · 최종 합격발표 1차 2027-06-04 / 2차 2027-06-11 · 연 3회(제1~3회)",
-  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 2027년 제1회부터 필기 출제기준이 4과목 80문항·2시간으로 바뀌고, 이 앱은 개편 4과목 핵심 쟁점 v7.3 정예 80문항만 담은 범위 한정판이에요. 회차별 시험장·변경 여부는 큐넷 공고에서 확인해 주세요.",
+  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 2027년 제1회부터 필기 출제기준이 4과목 80문항·2시간으로 시행되고, 이 앱은 2024년 공개 기출 복원본 124문항을 2027 개편 4과목 39단원 121개념으로 매핑한 4지선다 1:1 OX 496행(자체 창작 0)을 담았어요. 회차별 시험장·변경 여부는 큐넷 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-02-12",
@@ -77,7 +77,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 정보처리기사 종목안내 확인(2026-12-28) — 기사 필기: 과목당 100점 만점에 매 과목 40점 이상, 전 과목 평균 60점 이상 · 2027년 제1회부터 4과목(소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리) 80문항·120분 (국가기술자격법 시행규칙 개정 고용노동부령 제483호, 2027-01-01 시행) · 이 앱은 개편 4과목 핵심 쟁점 80문항(v7.3 정예)만 담은 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 정보처리기사 종목안내 확인(2026-12-28) — 기사 필기: 과목당 100점 만점에 매 과목 40점 이상, 전 과목 평균 60점 이상 · 2027년 제1회부터 4과목(소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리) 80문항·120분 (국가기술자격법 시행규칙 개정 고용노동부령 제483호, 2027-01-01 시행) · 이 앱은 2024년 공개 기출 복원본 124문항 4지선다 1:1 OX 496행(2027 개편 4과목 39단원 121개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -85,7 +85,7 @@
      "과목당 100점 만점 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "정보처리기사 필기는 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 2027년 제1회부터는 소프트웨어 설계가 소프트웨어 개발로 합쳐진 4과목 80문항·2시간(과목당 20문항)으로 바뀌어요. 이 앱은 개편 4과목의 핵심 쟁점 v7.3 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "정보처리기사 필기는 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 2027년 제1회부터는 소프트웨어 설계가 소프트웨어 개발로 합쳐진 4과목 80문항·2시간(과목당 20문항)으로 바뀌어요. 이 앱은 2024년 공개 기출 복원본 124문항을 2027 개편 4과목 39단원 121개념으로 매핑한 4지선다 1:1 OX 496행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -95,7 +95,8 @@
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
    "info_proc_eng_v7",
-   "infoproc_master"
+   "infoproc_master",
+   "jeongcheogi_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,122 +183,317 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단(큐넷) · 정보처리기사 출제기준",
-  "sourceShort": "정보처리기사 출제기준(큐넷 · 2027 개편 4과목) 기반 자체 창작 변형 v7.3 정예 80문항",
-  "sourceNotice": "이 앱의 문항은 한국산업인력공단 정보처리기사 출제기준(2027-01-01부터 적용되는 4과목 80문항·2시간 — 소프트웨어 개발·데이터베이스 구축·프로그래밍 언어 활용·정보시스템 구축관리)을 기준으로 직접 작성한 자체 창작 변형 v7.3 정예 80문항입니다. 4과목 80문항 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단(Q-Net) · 정보처리기사 공개 기출 복원본 2024년 1회·2회 124문항(cbtstudy)",
+  "sourceShort": "정보처리기사 필기 공개 기출 복원본 2024년 1회·2회 124문항 4지선다 1:1 OX 496행(2027 개편 4과목 39단원 121개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 496행(124문항 × 4선지)은 정보처리기사 필기 공개 기출 복원본 2024년 1회(98문항)·2회(26문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 출처는 cbtstudy 공개 기출 복원본으로, CBT 문제은행 방식이라 공식 원문·확정답안과의 직접 대조는 불가능하며 복원본 정답표와 전 문항을 대조했습니다. 2027 개편 4과목 기준으로 재분류했고, HOLD로 분리한 2024년 1회 40번(파티션 유형) 4행은 별도 구제 검수 뒤 음성 재녹음 전이라 이번 496행에 넣지 않았습니다. 아나운서 음성은 496행(124문항)/496행(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 110,
+ "total": 496,
  "counts": {
-  "ox": 110,
+  "ox": 496,
   "calc": 0,
   "short": 0
  },
- "withAudio": 110,
+ "withAudio": 496,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "1과목 소프트웨어 개발",
+   "name": "소프트웨어 개발",
    "round": "필기",
-   "total": 26,
+   "total": 184,
    "counts": {
-    "ox": 26,
+    "ox": 184,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 26,
+   "withAudio": 184,
    "audioCounts": {
-    "ox": 26,
+    "ox": 184,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 26,
+   "oxWithAudio": 184,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "화면 설계",
-     "total": 2,
+     "name": "애플리케이션 설계",
+     "total": 32,
      "counts": {
-      "ox": 2,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 2,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 2,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 2,
-     "oxWithAudio": 2,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "통합 구현·패키징·테스트 관리",
-     "total": 5,
+     "name": "요구사항 확인",
+     "total": 60,
      "counts": {
-      "ox": 5,
+      "ox": 60,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 60,
      "audioCounts": {
-      "ox": 5,
+      "ox": 60,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 60,
+     "oxWithAudio": 60,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "소프트웨어개발 방법론 활용",
-     "total": 6,
+     "name": "화면 설계",
+     "total": 8,
      "counts": {
-      "ox": 6,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 6,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
-     "oxWithAudio": 6,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "요구사항 확인",
-     "total": 6,
+     "name": "애플리케이션 테스트 관리",
+     "total": 24,
      "counts": {
-      "ox": 6,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 6,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
-     "oxWithAudio": 6,
+     "ox": 24,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "애플리케이션 설계",
+     "name": "인터페이스 구현",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "제품 소프트웨어 패키징",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "통합 구현",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "비용 산정",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "소프트웨어 개발 방법론",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "데이터베이스 구축",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "SQL",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "개체-관계 모델",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "관계 데이터 모델",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "관계대수",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "관계해석",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -316,50 +512,26 @@
     },
     {
      "ui": 5,
-     "name": "인터페이스 설계·구현",
-     "total": 3,
+     "name": "데이터 모델",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 1,
-   "name": "2과목 데이터베이스 구축",
-   "round": "필기",
-   "total": 26,
-   "counts": {
-    "ox": 26,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 26,
-   "audioCounts": {
-    "ox": 26,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 26,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
+    },
     {
-     "ui": 0,
-     "name": "물리 데이터베이스 설계",
+     "ui": 6,
+     "name": "데이터베이스 설계",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -377,27 +549,46 @@
      "hiddenShort": 0
     },
     {
-     "ui": 1,
-     "name": "SQL 응용",
-     "total": 7,
+     "ui": 7,
+     "name": "무결성",
+     "total": 12,
      "counts": {
-      "ox": 7,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 7,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 7,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 7,
-     "oxWithAudio": 7,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
-     "ui": 2,
-     "name": "SQL 활용",
+     "ui": 8,
+     "name": "병행제어",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "뷰",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -415,27 +606,103 @@
      "hiddenShort": 0
     },
     {
-     "ui": 3,
-     "name": "논리 데이터베이스 설계",
-     "total": 7,
+     "ui": 10,
+     "name": "스키마",
+     "total": 4,
      "counts": {
-      "ox": 7,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 7,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 7,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 7,
-     "oxWithAudio": 7,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
-     "ui": 4,
-     "name": "데이터 전환",
+     "ui": 11,
+     "name": "시스템 카탈로그",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "정규화",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "키",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "트랜잭션",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "트랜잭션 분석",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -457,185 +724,66 @@
   },
   {
    "si": 2,
-   "name": "3과목 프로그래밍 언어 활용",
+   "name": "프로그래밍 언어 활용",
    "round": "필기",
-   "total": 35,
+   "total": 132,
    "counts": {
-    "ox": 35,
+    "ox": 132,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 35,
+   "withAudio": 132,
    "audioCounts": {
-    "ox": 35,
+    "ox": 132,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 35,
+   "oxWithAudio": 132,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "서버프로그램 구현",
-     "total": 2,
+     "name": "자료구조",
+     "total": 32,
      "counts": {
-      "ox": 2,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 2,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 2,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 2,
-     "oxWithAudio": 2,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "자료구조·알고리즘",
-     "total": 11,
+     "name": "C언어",
+     "total": 20,
      "counts": {
-      "ox": 11,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 11,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 11,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 11,
-     "oxWithAudio": 11,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "응용 SW 기초 기술 활용",
-     "total": 16,
-     "counts": {
-      "ox": 16,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 16,
-     "audioCounts": {
-      "ox": 16,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 16,
-     "oxWithAudio": 16,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "프로그래밍 언어 활용",
-     "total": 6,
-     "counts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 6,
-     "audioCounts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 6,
-     "oxWithAudio": 6,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 3,
-   "name": "4과목 정보시스템 구축관리",
-   "round": "필기",
-   "total": 23,
-   "counts": {
-    "ox": 23,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 23,
-   "audioCounts": {
-    "ox": 23,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 23,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "IT프로젝트 정보시스템 구축관리",
-     "total": 5,
-     "counts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 5,
-     "audioCounts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 5,
-     "oxWithAudio": 5,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "시스템 보안 구축",
-     "total": 5,
-     "counts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 5,
-     "audioCounts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 5,
-     "oxWithAudio": 5,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "정보시스템 운영·관리 개요",
-     "total": 5,
-     "counts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 5,
-     "audioCounts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 5,
-     "oxWithAudio": 5,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "소프트웨어 개발 보안 구축",
+     "name": "Java",
      "total": 8,
      "counts": {
       "ox": 8,
@@ -650,6 +798,239 @@
      },
      "ox": 8,
      "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "Python",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "개발 환경 구축",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "네트워크",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "모듈 설계",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "운영체제",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "정보시스템 구축관리",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "소프트웨어 재공학",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "소프트웨어 재사용",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "소프트웨어 품질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "시스템 구축 기술",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "신기술 동향",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "정보보안",
+     "total": 44,
+     "counts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 44,
+     "audioCounts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 44,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     }
    ],
