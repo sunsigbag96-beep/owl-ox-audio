@@ -7021,6 +7021,10 @@
     if (!e1body) e1body = '<p class="ex-body">' + exKwHi(cleanUI((it.e && it.e[0]) || ''), { max: 4 }) + '</p>';
     var e2body = p.e1rows.length ? e2RowsHTML(p.e1rows) : (p.e1 ? '<p>' + exKwHi(p.e1, { max: 3 }) + '</p>' : '');
     var e3body = traps + (p.e2 ? '<p>' + exKwHi(p.e2, { max: 2 }) + '</p>' : '');
+    // 빈 해설 카드 숨김(2026-12-31): ①·②·③ 카드에 보일 글자가 하나도 없으면 그 카드 자체를 그리지 않는다
+    var e1has = !!(e1body.replace(/<[^>]*>/g, '').trim() || (verdict && verdict.replace(/<[^>]*>/g, '').trim()) || (extra && extra.replace(/<[^>]*>/g, '').trim()));
+    var e2has = !!e2body.replace(/<[^>]*>/g, '').trim();
+    var e3has = !!e3body.replace(/<[^>]*>/g, '').trim();
     var nb = neighborHTML(it);
     var darkExp = isStudyDarkTheme();
     var t1 = darkExp ? ('왜 ' + word + '인가? (핵심 원리)') : ('왜 ' + word + '인가');
@@ -7032,9 +7036,9 @@
       : '<div class="srcline">출처: ' + esc(cleanUI(it.src)) + '</div>') : '';
     return banner + expHead +
       '<div class="explain">' +
-        '<div class="ecard e1"><div class="ehead"><span class="enum">1</span><span class="etitle">' + esc(t1) + '</span>' + verdict + '</div>' + e1body + extra + '</div>' +
-        '<div class="ecard e2"><div class="ehead"><span class="enum">2</span><span class="etitle">' + esc(t2) + '</span></div>' + e2body + '</div>' +
-        '<div class="ecard e3"><div class="ehead"><span class="enum">3</span><span class="etitle">' + esc(t3) + '</span></div>' + e3body + '</div>' +
+        (e1has ? '<div class="ecard e1"><div class="ehead"><span class="enum">1</span><span class="etitle">' + esc(t1) + '</span>' + verdict + '</div>' + e1body + extra + '</div>' : '') +
+        (e2has ? '<div class="ecard e2"><div class="ehead"><span class="enum">2</span><span class="etitle">' + esc(t2) + '</span></div>' + e2body + '</div>' : '') +
+        (e3has ? '<div class="ecard e3"><div class="ehead"><span class="enum">3</span><span class="etitle">' + esc(t3) + '</span></div>' + e3body + '</div>' : '') +
         nb +
       '</div>' +
       srcHtml;

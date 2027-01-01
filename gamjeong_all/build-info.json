@@ -3,9 +3,9 @@
  "order": 1,
  "name": "감정평가사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-01T12:27:26+09:00",
- "buildHash": "553814d5",
- "cacheName": "owl-frame-gamjeong_all-553814d5",
+ "builtAt": "2027-01-01T13:01:47+09:00",
+ "buildHash": "32518a02",
+ "cacheName": "owl-frame-gamjeong_all-32518a02",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 4398,
     "source": "gamjeong_core",
-    "sourceBuildHash": "16edb11f",
+    "sourceBuildHash": "87e9bd43",
     "withAudio": 4398,
     "subjects": 5
    },
@@ -51,7 +51,7 @@
   "children": {
    "1cha": {
     "sw": "disabled (셸 SW가 캐시)",
-    "bytes": 15046529
+    "bytes": 15047000
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
@@ -65,7 +65,7 @@
  },
  "files": 656,
  "fileCount": 656,
- "distBytes": 390461238,
+ "distBytes": 390461709,
  "fileList": [
   "index.html",
   "manifest.webmanifest",
