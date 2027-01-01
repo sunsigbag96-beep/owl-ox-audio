@@ -1,0 +1,100 @@
+{
+ "note": "세무사 1차(tax_agent_1) MASTER 해설 4문항(5217 r63-civil-q59-c5 · 4915 r61-civil-q54-c3 · 4928 r63-civil-q52-c1 · 4937 r63-civil-q53-c5)의 새 해설(e①·②)만 녹음한 SOONSIK_38 8 mp3(여 _e_f 4 · 남 _e_m 4)를 단일 청크(s0) × 여·남으로 조립한 스프라이트 인덱스(v7 12키 · 청크형). items[id] = {s, e, em} 뿐(q/qm 없음 · e-only). s = 청크 번호(0 = s0-female.m4a / s0-male.m4a), e = 여성 선희 −5Hz 스팬 · em = 남성 현수 −2Hz 스팬(초 단위 · span=[lead 시작 −0.10s, 클립 끝 +0.12s]). ⚠️ e-only 항목은 라이브 app.js audioInfo() 의 \"if (!seg.q) return null;\" 때문에 그대로는 재생되지 않는다 — 이 4문항은 기존 aud(master_tax1_20261230_w2 3 · master_tax1_20261230 1 = 문제 낭독+옛 해설)를 그대로 두고 eAud=\"tax1_master4e_20270101\" 로 해설만 덮어쓴다(OPTION_A · app.js eAud override 패치 필요 — PATCH_PLAN.json). 녹음분은 e①·②만(e③ 화면 전용 제외).",
+ "code": "tax1_master4e_20270101",
+ "title": "🦉 세무사 1차 — MASTER 해설 4문항 재녹음 2027-01-01 아나운서 음성 (해설 e만 · 여·남 2 m4a)",
+ "builtAt": "2027-01-01 13:49:37",
+ "voices": {
+  "female": "ko-KR-SunHiNeural",
+  "male": "ko-KR-HyunsuMultilingualNeural"
+ },
+ "pitches": {
+  "female": "-5Hz",
+  "male": "-2Hz"
+ },
+ "subjects": [
+  {
+   "name": "민법",
+   "round": "제61회·제63회",
+   "n": 4
+  }
+ ],
+ "chunks": [
+  {
+   "s": 0,
+   "chunk": "s0",
+   "subject": "세무사 1차 (민법)",
+   "n": 4,
+   "chars": 1219,
+   "female": "s0-female.m4a",
+   "male": "s0-male.m4a"
+  }
+ ],
+ "files": {
+  "female": [
+   "s0-female.m4a"
+  ],
+  "male": [
+   "s0-male.m4a"
+  ]
+ },
+ "secs": {
+  "female": [
+   170.6
+  ],
+  "male": [
+   177.3
+  ]
+ },
+ "counts": {
+  "items": 4,
+  "total": 4,
+  "subjectGenders": 2,
+  "expect": 2
+ },
+ "items": {
+  "tax_agent_1-gichul-r61-g2-civil-q54-c3": {
+   "s": 0,
+   "e": [
+    0.05,
+    40.99
+   ],
+   "em": [
+    0.05,
+    43.46
+   ]
+  },
+  "tax_agent_1-gichul-r63-g2-civil-q52-c1": {
+   "s": 0,
+   "e": [
+    41.34,
+    78.88
+   ],
+   "em": [
+    43.81,
+    82.46
+   ]
+  },
+  "tax_agent_1-gichul-r63-g2-civil-q53-c5": {
+   "s": 0,
+   "e": [
+    79.23,
+    113.84
+   ],
+   "em": [
+    82.81,
+    118.59
+   ]
+  },
+  "tax_agent_1-gichul-r63-g2-civil-q59-c5": {
+   "s": 0,
+   "e": [
+    114.19,
+    170.33
+   ],
+   "em": [
+    118.94,
+    177.0
+   ]
+  }
+ }
+}
