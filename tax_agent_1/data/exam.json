@@ -111,7 +111,9 @@
    "tax1_new16_20270101",
    "tax1_qonly10_20270101",
    "tax1_master4e_20270101",
-   "tax1_rerecord108_20270101"
+   "tax1_rerecord108_20270101",
+   "tax1_rerecord59_20270101",
+   "tax1_master3e_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
