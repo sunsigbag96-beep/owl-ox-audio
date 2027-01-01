@@ -2,75 +2,76 @@
  "examId": "jeonsanhoegye1",
  "order": 14,
  "name": "전산회계 1급",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "aeeda4dc",
- "cacheName": "owl-frame-jeonsanhoegye1-aeeda4dc",
- "total": 100,
+ "builtAt": "2027-01-02T08:47:51+09:00",
+ "buildHash": "958c64b3",
+ "cacheName": "owl-frame-jeonsanhoegye1-958c64b3",
+ "total": 500,
  "counts": {
-  "ox": 100,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 100,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "재무회계(회계원리)",
+   "name": "회계원리",
    "round": "이론",
-   "total": 53,
-   "withAudio": 53,
+   "total": 268,
+   "withAudio": 268,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 1
   },
   {
    "si": 1,
    "name": "원가회계",
    "round": "이론",
-   "total": 27,
-   "withAudio": 27,
+   "total": 140,
+   "withAudio": 140,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 1
   },
   {
    "si": 2,
-   "name": "부가가치세",
+   "name": "세무회계",
    "round": "이론",
-   "total": 20,
-   "withAudio": 20,
+   "total": 92,
+   "withAudio": 92,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 1
   }
  ],
- "units": 15,
+ "units": 3,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 100,
+  "total": 500,
   "fromSource": 0,
-  "fromMap": 100,
-  "missing": 0,
+  "fromMap": 0,
+  "missing": 500,
   "distribution": {
-   "easy": 34,
-   "medium": 54,
-   "hard": 12
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeonsanhoegye1.json",
-  "mapEntries": 100,
-  "mapUnused": 0
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 MUSE1_43 500행과 개념상세분류표 v2(119개념)에 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 500으로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 119(개념당 1문항)이며 정직 안내를 표시한다."
  },
  "sourceSnapshot": {
-  "exams/jeonsanhoegye1/main/s0.json": "f2bc4660a6c346065c83ec41f464e7029eefa4a08ad23479d29863e372af9c92",
-  "exams/jeonsanhoegye1/main/s1.json": "3ad3e8636dddf7adb6894cd2abf0b8177f6b8fe032f146051cca04d4e4a4c9a2",
-  "exams/jeonsanhoegye1/main/s2.json": "043e5433f66ff4e63182b88b2008313e31d8a2ecd0b6247ebe9ee07b879113e7",
-  "audio_index": "0a8dbf3edfb13cdd41560522ad36db3a99df3a415a48011f092fb49640cc6a1e",
+  "exams/jeonsanhoegye1/main/s0.json": "40a06af61e81516aa98ffa92439c58cab983b5ae775787a929aaef412fdfe87d",
+  "exams/jeonsanhoegye1/main/s1.json": "30e606594f57ed4397d6b572672cfd0bad42e97b0a7ac945ced35d8af8aea9f8",
+  "exams/jeonsanhoegye1/main/s2.json": "e498353271edb00bbacef1fa0bcfa8c9411f5fc2f35580e27943f788a949be4f",
+  "audio_index": "42e58fcc925a93650bbd6f6bc7ac74f06578a5e73facd49daf1827ae6e69ee9f",
   "catalog": "de032260cccbc03b63ee3f7e227cbd7b409f45b85b577b2c5aa86cb1009b7613"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1952604,
- "distMB": 1.86
+ "distBytes": 2897697,
+ "distMB": 2.76
 }

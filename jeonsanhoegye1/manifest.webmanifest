@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 전산회계 1급 기출 OX 문제집",
   "short_name": "전산회계1급OX",
-  "description": "전산회계 1급 이론(재무회계(회계원리)·원가회계·부가가치세) v7.5 정예 100문항을 O/X로 익히는 문제집. 분개·결산·원가·부가가치세 핵심과 2026년 개정사항까지 3단 해설·오답노트·마스터 모드·아나운서 음성. 이론 핵심 쟁점 100문항만 담은 범위 한정판이에요.",
+  "description": "전산회계 1급 이론(회계원리·원가회계·세무회계) OX 문제집. sqldpass에 공개된 전산회계 1급 이론 기출 복원(2025년 제120~123회·2026년 제124~128회 9회차) 135문항 중 복수정답·중복 개념 등 10문항을 제외한 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행(회계원리 268·원가회계 140·세무회계 92 · 3과목 119개념)으로 옮기고 119개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 이론 30%(객관식 4지선다 15문항) + 실무 70%(KcLep 실기) 합산 100점 만점 70점 이상이며, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요. 이 앱은 이론만 담은 이론 전용 앱이에요.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#0A1B26",
   "theme_color": "#224054",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
