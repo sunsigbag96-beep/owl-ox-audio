@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 전산세무 2급 기출 OX 문제집",
   "short_name": "전산세무2급OX",
-  "description": "전산세무 2급 이론(재무회계·원가회계·부가가치세·소득세) v7.5 정예 97문항을 O/X로 익히는 문제집. 이론 30%(객관식 15문항) + 실무 70% 합산 100점 만점 70점 이상 합격, 2026년 귀속 세법·회계기준까지 3단 해설·오답노트·마스터 모드·아나운서 음성. 이론 4과목 핵심 쟁점 97문항만 담은 범위 한정판이에요.",
+  "description": "전산세무 2급 이론(재무회계·원가회계·세무회계) 3과목 OX 문제집. sqldpass에 공개된 전산세무 2급 이론 기출 복원(2025년 제120~123회·2026년 제124~128회 9회차) 135문항 중 복수정답·그래프·원문 전제 불확정·동일 개념 중복인 10문항을 제외한 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행(재무회계 172 · 원가회계 156 · 세무회계 172)으로 옮기고 3과목 125개념으로 매핑했어요. 자체 창작 문항 0건. 모든 OX 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#1A0C18",
   "theme_color": "#552A4F",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

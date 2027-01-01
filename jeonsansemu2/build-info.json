@@ -2,86 +2,78 @@
  "examId": "jeonsansemu2",
  "order": 21,
  "name": "전산세무 2급",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "b2089fc6",
- "cacheName": "owl-frame-jeonsansemu2-b2089fc6",
- "total": 97,
+ "builtAt": "2027-01-01T23:27:54+09:00",
+ "buildHash": "9dc185ee",
+ "cacheName": "owl-frame-jeonsansemu2-9dc185ee",
+ "total": 500,
  "counts": {
-  "ox": 97,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 97,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "재무회계",
    "round": "이론",
-   "total": 25,
-   "withAudio": 25,
+   "total": 172,
+   "withAudio": 172,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 1,
+   "parts": 0
   },
   {
    "si": 1,
    "name": "원가회계",
    "round": "이론",
-   "total": 27,
-   "withAudio": 27,
+   "total": 156,
+   "withAudio": 156,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 1,
+   "parts": 0
   },
   {
    "si": 2,
-   "name": "부가가치세",
+   "name": "세무회계",
    "round": "이론",
-   "total": 25,
-   "withAudio": 25,
+   "total": 172,
+   "withAudio": 172,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
-  },
-  {
-   "si": 3,
-   "name": "소득세",
-   "round": "이론",
-   "total": 20,
-   "withAudio": 20,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": 2
+   "units": 1,
+   "parts": 0
   }
  ],
- "units": 15,
+ "units": 3,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 97,
+  "total": 500,
   "fromSource": 0,
-  "fromMap": 97,
-  "missing": 0,
+  "fromMap": 0,
+  "missing": 500,
   "distribution": {
-   "easy": 26,
-   "medium": 51,
-   "hard": 20
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeonsansemu2.json",
-  "mapEntries": 97,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jeonsansemu2/main/s0.json": "95822c3da162094cad12b721f16d825eb7a37fd4deb82114e3e63952b66e4485",
-  "exams/jeonsansemu2/main/s1.json": "2a9254e3add71e0e5e69c8fe80e89919f67a5e4a3802146c456dee6f60dfc1d8",
-  "exams/jeonsansemu2/main/s2.json": "ab137164049fedcf9f9049a37b7cf22391344bcd322257b7993851ed4de53a42",
-  "exams/jeonsansemu2/main/s3.json": "9ebdae648dd93dcdd3b007e7f9df186e0a03de85b971da7cd20163264b37cc18",
-  "audio_index": "04e5d5168d61f428bf5c4662f0f2f6cb3304e506b932fb9cf9b35cef2b2b291a",
+  "exams/jeonsansemu2/main/s0.json": "b9b95cf111144b0a856b1bf3dd3190b9628ca47613d90939cc1cc2d7a7c7ec30",
+  "exams/jeonsansemu2/main/s1.json": "0776a9b36bb719b83c31cc7ddcb1dfc98e1ca9adde6e0a3c1afe462d0dc635c1",
+  "exams/jeonsansemu2/main/s2.json": "5984f1fb5127cce31935f4a788267551f7f773daf848e7ba045af22999bd01e2",
+  "audio_index": "d23db7ca45ed8ecb773029352cb34339f29d5fec94a7fc2a197c2221166df9ae",
   "catalog": "74c71e6ac8cefdbfa6cac8dd8c09ec37936f3386c6ceaee28921afb8a69c9051"
  },
  "iconMode": "copied",
- "files": 19,
- "distBytes": 1939507,
- "distMB": 1.85
+ "files": 18,
+ "distBytes": 2731731,
+ "distMB": 2.61
 }

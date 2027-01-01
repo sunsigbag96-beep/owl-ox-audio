@@ -3,13 +3,13 @@
  "examId": "jeonsansemu2",
  "order": 21,
  "name": "전산세무 2급",
- "nameLong": "전산세무 2급 이론 4과목 97문항(v7.5 정예) — 한국세무사회 전산세무 2급 시험",
+ "nameLong": "전산세무 2급 이론 기출 OX 500행(125문항 × 4선지 · 3과목 125개념 · 자체 창작 0) — 한국세무사회 전산세무 2급",
  "shortName": "전산세무2급OX",
  "appTitle": "부엉이 전산세무 2급 기출 OX 문제집",
  "appName": "부엉이 전산세무 2급 기출 OX 문제집",
- "description": "전산세무 2급 이론(재무회계·원가회계·부가가치세·소득세) v7.5 정예 97문항을 O/X로 익히는 문제집. 이론 30%(객관식 15문항) + 실무 70% 합산 100점 만점 70점 이상 합격, 2026년 귀속 세법·회계기준까지 3단 해설·오답노트·마스터 모드·아나운서 음성. 이론 4과목 핵심 쟁점 97문항만 담은 범위 한정판이에요.",
+ "description": "전산세무 2급 이론(재무회계·원가회계·세무회계) 3과목 OX 문제집. sqldpass에 공개된 전산세무 2급 이론 기출 복원(2025년 제120~123회·2026년 제124~128회 9회차) 135문항 중 복수정답·그래프·원문 전제 불확정·동일 개념 중복인 10문항을 제외한 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행(재무회계 172 · 원가회계 156 · 세무회계 172)으로 옮기고 3과목 125개념으로 매핑했어요. 자체 창작 문항 0건. 모든 OX 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
  "brand": {
-  "sub": "이론 4과목 97문항 · v7.5 정예",
+  "sub": "3과목 · 1:1 OX 500 · 125개념",
   "mascotVariant": {
    "id": "plum",
    "label": "딥 플럼 전산세무 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국세무사회 전산세무 2급 출제범위 · 일반기업회계기준·부가가치세법·소득세법 2026년 귀속 현행 기준 · 이론 4과목 핵심 쟁점 v7.5 정예 97문항 범위 한정판 · 2026-12-28 확인",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국세무사회 전산세무 2급 이론 출제범위(재무회계·원가회계·세무회계) · 2026년 귀속 현행 세법·일반기업회계기준 기준 · 공개 기출 복원 2025년 제120~123회·2026년 제124~128회 9회차 125문항 4지선다 1:1 OX 500행 · 3과목 125개념 · 2027-01-01 재구축",
+  "builtAt": "2027-01-01",
   "allowShort": false
  },
  "rounds": [
@@ -53,14 +53,13 @@
    "subjects": [
     0,
     1,
-    2,
-    3
+    2
    ]
   }
  ],
  "schedule": {
   "basis": "한국세무사회 전산세무 2급 2027년 시험일정(2026-12-09 공고 확인 · 2026-12-28 재확인) — 제130회 접수 2027-01-01~01-08 · 시험 2027-01-30(토) · 합격발표 2027-02-25 · 연 6회 시행(제130~135회) · 시험 12:30~14:00(90분)",
-  "caution": "접수 마감은 2027년 1월 8일 18시까지예요. 시험은 12:30~14:00(90분)에 이론(객관식 15문항, 30%)과 실무(KcLep, 70%)를 함께 치러요. 이 앱은 전산세무 2급 이론 4과목 핵심 쟁점 v7.5 정예 97문항만 담은 범위 한정판이에요. 회차별 시험장·시험 시간은 한국세무사회(license.kacpta.or.kr) 공식 공고에서 다시 확인해 주세요.",
+  "caution": "접수 마감은 2027년 1월 8일 18시까지예요. 시험은 12:30~14:00(90분)에 이론(객관식 15문항, 30%)과 실무(KcLep, 70%)를 함께 치러요. 이 앱은 전산세무 2급 이론 3과목(재무회계·원가회계·세무회계) 공개 기출 복원 125문항의 선지별 1:1 OX 500행만 담았어요. 회차별 시험장·시험 시간은 한국세무사회(license.kacpta.or.kr) 공식 공고에서 다시 확인해 주세요.",
   "sessions": {
    "이론": {
     "examDate": "2027-01-30",
@@ -77,7 +76,7 @@
   }
  },
  "passCriteria": {
-  "basis": "한국세무사회 전산세무 2급 시험 안내 확인(2026-12-28) — 이론 30%(객관식 4지선다 15문항 · 재무회계 10%·원가회계 10%·세무회계(부가가치세·소득세) 10%) + 실무 70%(KcLep 프로그램 실기) 합산 100점 만점 70점 이상 · 이론·실무별 최저 점수 없음 · 시험시간 90분 · 이 앱은 이론 4과목 핵심 쟁점 97문항(v7.5 정예)만 담은 범위 한정판 — 성취도 합격선 70은 이 앱 범위 기준",
+  "basis": "한국세무사회 전산세무 2급 시험 안내 확인(2026-12-28) — 이론 30%(객관식 4지선다 15문항 · 재무회계 10%·원가회계 10%·세무회계(부가가치세·소득세) 10%) + 실무 70%(KcLep 프로그램 실기) 합산 100점 만점 70점 이상 · 이론·실무별 최저 점수 없음 · 시험시간 90분 · 이 앱은 이론 3과목 공개 기출 복원 125문항의 선지별 1:1 OX 500행(3과목 125개념 · 자체 창작 0)만 담은 이론 전용 앱 — 성취도 합격선 70은 이 앱 범위 기준",
   "rounds": {
    "이론": {
     "type": "절대평가",
@@ -85,7 +84,7 @@
      "이론 30% + 실무 70% 합산 100점 만점",
      "70점 이상 합격 · 과목별 과락 없음"
     ],
-    "note": "이 앱은 전산세무 2급 이론(30%)만 다뤄요. 이론은 객관식 4지선다 15문항(문항당 2점)으로 재무회계·원가회계·세무회계(부가가치세·소득세)에서 10%씩 나와요. 실무는 KcLep(케이렙) 프로그램 실기 70점이고, 이론·실무를 합산해 100점 만점에 70점 이상이면 합격해요. 이론·실무별 최저 점수(과락)는 없어요. 이 앱은 이론 4과목 핵심 쟁점 v7.5 정예 97문항만 담은 범위 한정판이에요. 성취도 합격선 70은 이 앱 범위 기준이에요."
+    "note": "이 앱은 전산세무 2급 이론(30%)만 다뤄요. 이론은 객관식 4지선다 15문항(문항당 2점)으로 재무회계·원가회계·세무회계(부가가치세·소득세)에서 10%씩 나와요. 실무는 KcLep(케이렙) 프로그램 실기 70점이고, 이론·실무를 합산해 100점 만점에 70점 이상이면 합격해요. 이론·실무별 최저 점수(과락)는 없어요. 이 앱은 공개 기출 복원 2025년 제120~123회·2026년 제124~128회 이론 125문항의 선지별 1:1 OX 500행(3과목 125개념 · 자체 창작 0)만 담았어요. 성취도 합격선 70은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 70,
@@ -95,7 +94,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "jeonsansemu2_v7"
+   "jeonsansemu2_v7",
+   "jeontax2_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,136 +182,60 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국세무사회 전산세무 2급",
-  "sourceShort": "한국세무사회 전산세무 2급 출제범위 기반 자체 창작 변형 v7.5 정예 97문항(이론)",
-  "sourceNotice": "이 앱의 문항은 한국세무사회 전산세무 2급 출제범위와 일반기업회계기준·부가가치세법·소득세법 2026년 귀속 현행 기준을 바탕으로 직접 작성한 자체 창작 변형 v7.5 정예 97문항(이론)입니다. 이론 4과목 핵심 쟁점 97문항만 담은 범위 한정판으로 출제 범위 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 한국세무사회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다. 실무(KcLep 실기)는 다루지 않습니다."
+  "sourceOrg": "한국세무사회 전산세무 2급 이론(재무회계·원가회계·세무회계) · sqldpass 공개 기출 복원 2025년 제120~123회·2026년 제124~128회",
+  "sourceShort": "전산세무 2급 이론 공개 기출 복원 125문항 × 4선지 = 선지별 1:1 OX 500행(3과목 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 1:1 OX 500행은 sqldpass에 공개된 전산세무 2급 이론 기출 복원(2025년 제120~123회·2026년 제124~128회, 각 15문항 총 135문항) 중 복수정답·그래프·원문 전제 불확정·동일 개념 중복인 10문항을 제외한 125문항(재무회계 43 · 원가회계 39 · 세무회계 43)의 4지선다 선지를 공개 정답과 대조해 선지별 O/X 평서문으로 옮긴 것입니다. 자체 창작 문항은 0건입니다. 공식 기출 원본(한국세무사회)과의 대조는 하지 않았고 공개 복원본을 기준으로 했으며, 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 해설은 선지별 3단(핵심·보충·함정)이며 아나운서 음성은 500문항(100%)에 들어 있습니다. 한국세무사회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 97,
+ "total": 500,
  "counts": {
-  "ox": 97,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 97,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "재무회계",
    "round": "이론",
-   "total": 25,
+   "total": 172,
    "counts": {
-    "ox": 25,
+    "ox": 172,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 25,
+   "withAudio": 172,
    "audioCounts": {
-    "ox": 25,
+    "ox": 172,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 25,
+   "oxWithAudio": 172,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "유형·무형자산",
-     "total": 5,
+     "name": "전체 기출",
+     "total": 172,
      "counts": {
-      "ox": 5,
+      "ox": 172,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 172,
      "audioCounts": {
-      "ox": 5,
+      "ox": 172,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "유가증권과 투자유가증권",
-     "total": 5,
-     "counts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 5,
-     "audioCounts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 5,
-     "oxWithAudio": 5,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "부채(사채·충당부채)",
-     "total": 5,
-     "counts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 5,
-     "audioCounts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 5,
-     "oxWithAudio": 5,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "자본·수익·오류수정",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "당좌·재고·대손",
-     "total": 6,
-     "counts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 6,
-     "audioCounts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 6,
-     "oxWithAudio": 6,
+     "ox": 172,
+     "oxWithAudio": 172,
      "hiddenShort": 0
     }
    ],
@@ -321,116 +245,40 @@
    "si": 1,
    "name": "원가회계",
    "round": "이론",
-   "total": 27,
+   "total": 156,
    "counts": {
-    "ox": 27,
+    "ox": 156,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 27,
+   "withAudio": 156,
    "audioCounts": {
-    "ox": 27,
+    "ox": 156,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 27,
+   "oxWithAudio": 156,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "종합원가계산(단일·공정별)",
-     "total": 6,
+     "name": "전체 기출",
+     "total": 156,
      "counts": {
-      "ox": 6,
+      "ox": 156,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 6,
+     "withAudio": 156,
      "audioCounts": {
-      "ox": 6,
+      "ox": 156,
       "calc": 0,
       "short": 0
      },
-     "ox": 6,
-     "oxWithAudio": 6,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "조별·등급별·결합원가",
-     "total": 3,
-     "counts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 3,
-     "audioCounts": {
-      "ox": 3,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 3,
-     "oxWithAudio": 3,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "부문별 원가계산",
-     "total": 6,
-     "counts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 6,
-     "audioCounts": {
-      "ox": 6,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 6,
-     "oxWithAudio": 6,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "원가 개념과 원가흐름",
-     "total": 7,
-     "counts": {
-      "ox": 7,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 7,
-     "audioCounts": {
-      "ox": 7,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 7,
-     "oxWithAudio": 7,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "개별원가계산",
-     "total": 5,
-     "counts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 5,
-     "audioCounts": {
-      "ox": 5,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 156,
+     "oxWithAudio": 156,
      "hiddenShort": 0
     }
    ],
@@ -438,142 +286,42 @@
   },
   {
    "si": 2,
-   "name": "부가가치세",
+   "name": "세무회계",
    "round": "이론",
-   "total": 25,
+   "total": 172,
    "counts": {
-    "ox": 25,
+    "ox": 172,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 25,
+   "withAudio": 172,
    "audioCounts": {
-    "ox": 25,
+    "ox": 172,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 25,
+   "oxWithAudio": 172,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "매입세액·대손·공통매입",
-     "total": 8,
+     "name": "전체 기출",
+     "total": 172,
      "counts": {
-      "ox": 8,
+      "ox": 172,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 172,
      "audioCounts": {
-      "ox": 8,
+      "ox": 172,
       "calc": 0,
       "short": 0
      },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "부가가치세 총칙·과세거래",
-     "total": 9,
-     "counts": {
-      "ox": 9,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 9,
-     "audioCounts": {
-      "ox": 9,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 9,
-     "oxWithAudio": 9,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "세금계산서·가산세",
-     "total": 8,
-     "counts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 8,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 3,
-   "name": "소득세",
-   "round": "이론",
-   "total": 20,
-   "counts": {
-    "ox": 20,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 20,
-   "audioCounts": {
-    "ox": 20,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 20,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "소득세 총칙과 종합소득",
-     "total": 10,
-     "counts": {
-      "ox": 10,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 10,
-     "audioCounts": {
-      "ox": 10,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 10,
-     "oxWithAudio": 10,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "원천징수와 연말정산",
-     "total": 10,
-     "counts": {
-      "ox": 10,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 10,
-     "audioCounts": {
-      "ox": 10,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 10,
-     "oxWithAudio": 10,
+     "ox": 172,
+     "oxWithAudio": 172,
      "hiddenShort": 0
     }
    ],
