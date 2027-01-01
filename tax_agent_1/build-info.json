@@ -2,9 +2,9 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2027-01-01T11:05:45+09:00",
- "buildHash": "c95c2c4b",
- "cacheName": "owl-frame-tax_agent_1-c95c2c4b",
+ "builtAt": "2027-01-01T13:28:03+09:00",
+ "buildHash": "493b2b18",
+ "cacheName": "owl-frame-tax_agent_1-493b2b18",
  "total": 9905,
  "counts": {
   "ox": 9905,
@@ -104,6 +104,6 @@
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 35769532,
- "distMB": 34.11
+ "distBytes": 35772330,
+ "distMB": 34.12
 }
