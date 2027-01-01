@@ -2,53 +2,108 @@
  "examId": "civil_eng",
  "order": 64,
  "name": "토목기사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "817317ee",
- "cacheName": "owl-frame-civil_eng-817317ee",
- "total": 30,
+ "builtAt": "2027-01-02T08:39:30+09:00",
+ "buildHash": "2240c129",
+ "cacheName": "owl-frame-civil_eng-2240c129",
+ "total": 500,
  "counts": {
-  "ox": 30,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "토목기사 필기",
+   "name": "응용역학",
    "round": "필기",
-   "total": 30,
-   "withAudio": 30,
+   "total": 84,
+   "withAudio": 84,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 14
+  },
+  {
+   "si": 1,
+   "name": "측량학",
+   "round": "필기",
+   "total": 84,
+   "withAudio": 84,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 11
+  },
+  {
+   "si": 2,
+   "name": "수리학 및 수문학",
+   "round": "필기",
+   "total": 84,
+   "withAudio": 84,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 12
+  },
+  {
+   "si": 3,
+   "name": "철근콘크리트 및 강구조",
+   "round": "필기",
+   "total": 84,
+   "withAudio": 84,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 15
+  },
+  {
+   "si": 4,
+   "name": "토질 및 기초",
+   "round": "필기",
+   "total": 84,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 10
+  },
+  {
+   "si": 5,
+   "name": "상하수도공학",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
   }
  ],
- "units": 10,
+ "units": 70,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 30,
-  "fromSource": 30,
+  "total": 500,
+  "fromSource": 500,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 10,
-   "medium": 10,
-   "hard": 10
+   "easy": 164,
+   "medium": 296,
+   "hard": 40
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/civil_eng/main/s0.json": "be77f7be2b32e9a16547204b19e214bda9ca024a7eae328b42b9336f47ac40e2",
-  "audio_index": "5f45773985c577a8b4bf9985f109f54ad77631f5ca88ce77797a3b1947c02232",
+  "exams/civil_eng/main/s0.json": "6c9423e1a7cb6b9d90cef40008748c13374f891551970512abd91c5d5417f056",
+  "exams/civil_eng/main/s1.json": "c858fcadf296e4d68344739431c225a657344a3d53b8090ec11fb6e0867d8525",
+  "exams/civil_eng/main/s2.json": "b5d9bab81605cddfc492120a40f8778b7bbb68840f2b57531934b09a5bde952b",
+  "exams/civil_eng/main/s3.json": "3c8d6e7f96d447c853c2487b3e40d0b0a8efb2b07d0b886d55ee9bb4ed139a1d",
+  "exams/civil_eng/main/s4.json": "7cb0fddce0eacd52057c05694d11cfb4e718929d5f541ace978d1ab44b23709d",
+  "exams/civil_eng/main/s5.json": "223bb7819eabe80554370875532cdbbfdb9c75c441437ee6f668d458da785943",
+  "audio_index": "128ae207f1418319b60aae724be8a5e430b713c9d3d0ac5e91e38bc08ac0cbf0",
   "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1802990,
- "distMB": 1.72
+ "files": 21,
+ "distBytes": 2807100,
+ "distMB": 2.68
 }
