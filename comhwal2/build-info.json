@@ -2,64 +2,64 @@
  "examId": "comhwal2",
  "order": 12,
  "name": "컴퓨터활용능력 2급",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "74aabc5f",
- "cacheName": "owl-frame-comhwal2-74aabc5f",
- "total": 100,
+ "builtAt": "2027-01-02T00:22:54+09:00",
+ "buildHash": "7350ceb4",
+ "cacheName": "owl-frame-comhwal2-7350ceb4",
+ "total": 500,
  "counts": {
-  "ox": 100,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 100,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "컴퓨터 일반",
    "round": "필기",
-   "total": 50,
-   "withAudio": 50,
+   "total": 256,
+   "withAudio": 256,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 7
   },
   {
    "si": 1,
    "name": "스프레드시트 일반",
    "round": "필기",
-   "total": 50,
-   "withAudio": 50,
+   "total": 244,
+   "withAudio": 244,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 5
   }
  ],
- "units": 13,
+ "units": 12,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 100,
-  "fromSource": 0,
-  "fromMap": 100,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 48,
-   "medium": 35,
-   "hard": 17
+   "easy": 220,
+   "medium": 236,
+   "hard": 44
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/comhwal2.json",
-  "mapEntries": 100,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/comhwal2/main/s0.json": "d641c5477ed7935fac8d64613d163c7acd803e2291ba5f9844a26608d5790b0a",
-  "exams/comhwal2/main/s1.json": "7dd708cc7b03fbdad2791a31f86e1698a71af11f17a3c6529726532dcd0c0e89",
-  "audio_index": "fb45d2ab9c5a19de63d45904f7e713b486175461664e145e6a6b43594acf537e",
+  "exams/comhwal2/main/s0.json": "e5ee9563029330598024d1834b0b2d2c428a10d51993754cb9a5c9630e7fb8fe",
+  "exams/comhwal2/main/s1.json": "9e846a2532b2a6f73828c389d1bc016aaf19b5f575e8e56495b4280e1236f58e",
+  "audio_index": "c8725f1d1309f688c7568a4e82ad568129f199d9ad6094c47acc76d261e96155",
   "catalog": "92ee71d206f1051eab9a986095768fb2b6f2b76784f6387a90c842c7d12272a4"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 1954678,
- "distMB": 1.86
+ "distBytes": 2583020,
+ "distMB": 2.46
 }
