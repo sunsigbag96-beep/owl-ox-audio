@@ -1,0 +1,144 @@
+{
+ "note": "공인노무사 1차(nomusa_all/1cha · nomusa1_intro) SOONSIK_51 — 5501~6000 조사 오류 8행(5669~5675·5677) 문제 q 재녹음(q-only) 스프라이트 인덱스(v7 청크형 · 청크 s0 단일). SOONSIK_27 교정본이 모음으로 끝나는 선택지 8개의 올바른 조사 「’는」을 「’은」으로 바꿔 놓아(‘과업관리’은·‘작업지도표 제도’은·‘차별적 성과급제’은·‘기능식 직장제도’은·‘컨베이어’은·‘시간 및 동작 연구’은·‘기능적 직장제도’은·‘과업에 적합한 종업원 선발과 훈련 강조’은), 질문 음성 16 mp3(q_f·q_m)를 fixed_q(‘…’는) 원문 그대로 재녹음한 것. e·a·exp 무변경. items[id] = {s, q, qm} 8문항 — q = 여성 선희 −5Hz 스팬, qm = 남성 현수 −2Hz 스팬(초 · span=[lead 시작 −0.10s, 클립 끝 +0.12s]), s = 청크 번호(0 = s0-female.m4a / s0-male.m4a). 적용: 8문항 aud 를 nomusa_s51_20270101 로 교체(기존 qonly_nomusa1_20261230_w5 5행 · w7 3행 — 문제 낭독 q/qm 스팬만, e 스팬 없음) + q 텍스트를 fixed_q 로 패치. withAudio 6,536 불변. gh-pages 반영은 work/s51-live-20270101/REPORT.md 참조.",
+ "code": "nomusa_s51_20270101",
+ "title": "🦉 공인노무사 1차 — SOONSIK_51 5501~6000 조사 오류 8행(5669~5675·5677) 문제 q 재녹음 · 여·남 2 m4a (q 8문항 · 16 mp3)",
+ "builtAt": "2027-01-01 18:58:31",
+ "voices": {
+  "female": "ko-KR-SunHiNeural",
+  "male": "ko-KR-HyunsuMultilingualNeural"
+ },
+ "pitches": {
+  "female": "-5Hz",
+  "male": "-2Hz"
+ },
+ "subjects": [
+  {
+   "name": "경영학개론",
+   "round": "제24회·제28회",
+   "n": 8
+  }
+ ],
+ "chunks": [
+  {
+   "s": 0,
+   "chunk": "s0",
+   "subject": "공인노무사 1차 (경영학개론)",
+   "n": 8,
+   "chars": 288,
+   "female": "s0-female.m4a",
+   "male": "s0-male.m4a"
+  }
+ ],
+ "files": {
+  "female": [
+   "s0-female.m4a"
+  ],
+  "male": [
+   "s0-male.m4a"
+  ]
+ },
+ "secs": {
+  "female": [
+   40.1
+  ],
+  "male": [
+   41.5
+  ]
+ },
+ "counts": {
+  "items": 8,
+  "total": 8,
+  "subjectGenders": 2,
+  "expect": 2
+ },
+ "items": {
+  "nomusa1_intro-gichul-r24-g1-mgmt-q103-c1": {
+   "s": 0,
+   "q": [
+    0.05,
+    3.87
+   ],
+   "qm": [
+    0.05,
+    3.99
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-mgmt-q103-c2": {
+   "s": 0,
+   "q": [
+    4.22,
+    8.67
+   ],
+   "qm": [
+    4.34,
+    8.79
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-mgmt-q103-c3": {
+   "s": 0,
+   "q": [
+    9.02,
+    13.59
+   ],
+   "qm": [
+    9.14,
+    13.83
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-mgmt-q103-c4": {
+   "s": 0,
+   "q": [
+    13.94,
+    18.45
+   ],
+   "qm": [
+    14.18,
+    18.87
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-mgmt-q103-c5": {
+   "s": 0,
+   "q": [
+    18.8,
+    22.59
+   ],
+   "qm": [
+    19.22,
+    23.09
+   ]
+  },
+  "nomusa1_intro-gichul-r28-g1-mgmt-q101-c1": {
+   "s": 0,
+   "q": [
+    22.94,
+    27.83
+   ],
+   "qm": [
+    23.44,
+    28.54
+   ]
+  },
+  "nomusa1_intro-gichul-r28-g1-mgmt-q101-c2": {
+   "s": 0,
+   "q": [
+    28.18,
+    33.09
+   ],
+   "qm": [
+    28.89,
+    34.01
+   ]
+  },
+  "nomusa1_intro-gichul-r28-g1-mgmt-q101-c4": {
+   "s": 0,
+   "q": [
+    33.44,
+    39.78
+   ],
+   "qm": [
+    34.36,
+    41.2
+   ]
+  }
+ }
+}
