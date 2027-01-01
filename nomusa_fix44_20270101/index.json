@@ -1,0 +1,540 @@
+{
+ "note": "공인노무사 1차 입문(nomusa_all/1cha) SOONSIK_42 — 2001~2500 차단 P0 2행(2385 a X→O · 2439 a O→X) + e 조문·서술·메타·오타 정정 42행의 해설 재녹음 스프라이트 인덱스(v7 청크형 · 청크 s0 단일). items[id] = {s, e, em} 44문항 전부(해설만 재녹음 · q/qm 없음). s = 청크 번호(0 = s0-female.m4a / s0-male.m4a) · e = 여성 선희 −5Hz 스팬 · em = 남성 현수 −2Hz 스팬(초 · span=[lead 시작 −0.10s, 클립 끝 +0.12s]). 44문항 모두 라이브 app.js eAud override(SOONSIK_37 배포로 반영됨)로 기존 aud(Q_ONLY 문제 낭독) 유지 + eAud=이 코드. 헌재 2026.7.23. 단순위헌 관련 3행(2443·2457·2480)은 이 팩에 없다(사장님 결정 대기). gh-pages 반영은 work/s41-s42-audio-20270101/PATCH_PLAN.json 참조.",
+ "code": "nomusa_fix44_20270101",
+ "title": "🦉 공인노무사 1차 입문 — SOONSIK_42 차단 2행·조문정정 44문항 2027-01-01 아나운서 음성 (해설 e 44 · 여·남 2 m4a)",
+ "builtAt": "2027-01-01 14:42:44",
+ "voices": {
+  "female": "ko-KR-SunHiNeural",
+  "male": "ko-KR-HyunsuMultilingualNeural"
+ },
+ "pitches": {
+  "female": "-5Hz",
+  "male": "-2Hz"
+ },
+ "subjects": [
+  {
+   "name": "노동법(2)",
+   "round": "제24회·제26~27회·제29~31회·제33~35회",
+   "n": 44
+  }
+ ],
+ "chunks": [
+  {
+   "s": 0,
+   "chunk": "s0",
+   "subject": "공인노무사 1차 (노동법)",
+   "n": 44,
+   "chars": 10714,
+   "female": "s0-female.m4a",
+   "male": "s0-male.m4a"
+  }
+ ],
+ "files": {
+  "female": [
+   "s0-female.m4a"
+  ],
+  "male": [
+   "s0-male.m4a"
+  ]
+ },
+ "secs": {
+  "female": [
+   1159.9
+  ],
+  "male": [
+   1221.1
+  ]
+ },
+ "counts": {
+  "items": 44,
+  "total": 44,
+  "subjectGenders": 2,
+  "expect": 2
+ },
+ "items": {
+  "nomusa1_intro-gichul-r33-g1-labor2-q59-c4": {
+   "s": 0,
+   "e": [
+    0.05,
+    29.61
+   ],
+   "em": [
+    0.05,
+    31.33
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q59-c5": {
+   "s": 0,
+   "e": [
+    29.96,
+    64.73
+   ],
+   "em": [
+    31.68,
+    68.81
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q56-c3": {
+   "s": 0,
+   "e": [
+    65.08,
+    97.3
+   ],
+   "em": [
+    69.16,
+    102.75
+   ]
+  },
+  "nomusa1_intro-gichul-r29-g1-labor2-q46-c4": {
+   "s": 0,
+   "e": [
+    97.65,
+    125.39
+   ],
+   "em": [
+    103.1,
+    133.53
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q46-b4": {
+   "s": 0,
+   "e": [
+    125.74,
+    146.93
+   ],
+   "em": [
+    133.88,
+    156.82
+   ]
+  },
+  "nomusa1_intro-gichul-r26-g1-labor2-q50-c1": {
+   "s": 0,
+   "e": [
+    147.28,
+    179.33
+   ],
+   "em": [
+    157.17,
+    191.31
+   ]
+  },
+  "nomusa1_intro-gichul-r29-g1-labor2-q43-c4": {
+   "s": 0,
+   "e": [
+    179.68,
+    216.0
+   ],
+   "em": [
+    191.66,
+    229.68
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q69-c2": {
+   "s": 0,
+   "e": [
+    216.35,
+    240.57
+   ],
+   "em": [
+    230.03,
+    255.55
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q71-c5": {
+   "s": 0,
+   "e": [
+    240.92,
+    272.24
+   ],
+   "em": [
+    255.9,
+    288.79
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q65-c5": {
+   "s": 0,
+   "e": [
+    272.59,
+    290.48
+   ],
+   "em": [
+    289.14,
+    307.97
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q66-c4": {
+   "s": 0,
+   "e": [
+    290.83,
+    317.57
+   ],
+   "em": [
+    308.32,
+    335.58
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q67-c1": {
+   "s": 0,
+   "e": [
+    317.92,
+    350.38
+   ],
+   "em": [
+    335.93,
+    370.29
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q67-c2": {
+   "s": 0,
+   "e": [
+    350.73,
+    374.46
+   ],
+   "em": [
+    370.64,
+    395.69
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q67-c3": {
+   "s": 0,
+   "e": [
+    374.81,
+    395.66
+   ],
+   "em": [
+    396.04,
+    417.01
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q67-c4": {
+   "s": 0,
+   "e": [
+    396.01,
+    416.85
+   ],
+   "em": [
+    417.36,
+    439.53
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q67-c5": {
+   "s": 0,
+   "e": [
+    417.2,
+    440.73
+   ],
+   "em": [
+    439.88,
+    463.68
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q72-c1": {
+   "s": 0,
+   "e": [
+    441.08,
+    464.0
+   ],
+   "em": [
+    464.03,
+    488.16
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q72-c2": {
+   "s": 0,
+   "e": [
+    464.35,
+    484.64
+   ],
+   "em": [
+    488.51,
+    510.14
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q72-c3": {
+   "s": 0,
+   "e": [
+    484.99,
+    507.24
+   ],
+   "em": [
+    510.49,
+    533.84
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q70-c1": {
+   "s": 0,
+   "e": [
+    507.59,
+    540.95
+   ],
+   "em": [
+    534.19,
+    569.33
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q70-c2": {
+   "s": 0,
+   "e": [
+    541.3,
+    568.12
+   ],
+   "em": [
+    569.68,
+    597.91
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q70-c5": {
+   "s": 0,
+   "e": [
+    568.47,
+    592.65
+   ],
+   "em": [
+    598.26,
+    623.44
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q71-c4": {
+   "s": 0,
+   "e": [
+    593.0,
+    617.37
+   ],
+   "em": [
+    623.79,
+    648.86
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q71-c5": {
+   "s": 0,
+   "e": [
+    617.72,
+    639.92
+   ],
+   "em": [
+    649.21,
+    671.61
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q74-c3": {
+   "s": 0,
+   "e": [
+    640.27,
+    664.15
+   ],
+   "em": [
+    671.96,
+    697.18
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q66-c5": {
+   "s": 0,
+   "e": [
+    664.5,
+    689.89
+   ],
+   "em": [
+    697.53,
+    725.75
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q67-c1": {
+   "s": 0,
+   "e": [
+    690.24,
+    711.0
+   ],
+   "em": [
+    726.1,
+    748.09
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q67-c2": {
+   "s": 0,
+   "e": [
+    711.35,
+    732.18
+   ],
+   "em": [
+    748.44,
+    770.09
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q67-c3": {
+   "s": 0,
+   "e": [
+    732.53,
+    754.9
+   ],
+   "em": [
+    770.44,
+    794.17
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q67-c4": {
+   "s": 0,
+   "e": [
+    755.25,
+    776.36
+   ],
+   "em": [
+    794.52,
+    816.58
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q67-c5": {
+   "s": 0,
+   "e": [
+    776.71,
+    796.28
+   ],
+   "em": [
+    816.93,
+    837.64
+   ]
+  },
+  "nomusa1_intro-gichul-r29-g1-labor2-q48-c4": {
+   "s": 0,
+   "e": [
+    796.63,
+    837.0
+   ],
+   "em": [
+    837.99,
+    880.97
+   ]
+  },
+  "nomusa1_intro-gichul-r30-g1-labor2-q50-c1": {
+   "s": 0,
+   "e": [
+    837.35,
+    857.8
+   ],
+   "em": [
+    881.32,
+    901.71
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q80-c4": {
+   "s": 0,
+   "e": [
+    858.15,
+    886.1
+   ],
+   "em": [
+    902.06,
+    930.7
+   ]
+  },
+  "nomusa1_intro-gichul-r24-g1-labor2-q48-c4": {
+   "s": 0,
+   "e": [
+    886.45,
+    909.81
+   ],
+   "em": [
+    931.05,
+    955.86
+   ]
+  },
+  "nomusa1_intro-gichul-r26-g1-labor2-q48-c5": {
+   "s": 0,
+   "e": [
+    910.16,
+    941.22
+   ],
+   "em": [
+    956.21,
+    990.42
+   ]
+  },
+  "nomusa1_intro-gichul-r27-g1-labor2-q49-c1": {
+   "s": 0,
+   "e": [
+    941.57,
+    976.89
+   ],
+   "em": [
+    990.77,
+    1028.12
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q79-c4": {
+   "s": 0,
+   "e": [
+    977.24,
+    1000.88
+   ],
+   "em": [
+    1028.47,
+    1052.87
+   ]
+  },
+  "nomusa1_intro-gichul-r33-g1-labor2-q80-c3": {
+   "s": 0,
+   "e": [
+    1001.23,
+    1026.47
+   ],
+   "em": [
+    1053.22,
+    1079.88
+   ]
+  },
+  "nomusa1_intro-gichul-r34-g1-labor2-q79-c5": {
+   "s": 0,
+   "e": [
+    1026.82,
+    1060.3
+   ],
+   "em": [
+    1080.23,
+    1116.55
+   ]
+  },
+  "nomusa1_intro-gichul-r35-g1-labor2-q79-c1": {
+   "s": 0,
+   "e": [
+    1060.65,
+    1082.96
+   ],
+   "em": [
+    1116.9,
+    1140.64
+   ]
+  },
+  "nomusa1_intro-gichul-r31-g1-labor2-q29-c2": {
+   "s": 0,
+   "e": [
+    1083.31,
+    1108.55
+   ],
+   "em": [
+    1140.99,
+    1167.54
+   ]
+  },
+  "nomusa1_intro-gichul-r31-g1-labor2-q29-c3": {
+   "s": 0,
+   "e": [
+    1108.9,
+    1136.21
+   ],
+   "em": [
+    1167.89,
+    1195.75
+   ]
+  },
+  "nomusa1_intro-gichul-r31-g1-labor2-q29-c4": {
+   "s": 0,
+   "e": [
+    1136.56,
+    1159.56
+   ],
+   "em": [
+    1196.1,
+    1220.79
+   ]
+  }
+ }
+}
