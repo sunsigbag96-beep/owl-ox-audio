@@ -2,16 +2,16 @@
  "examId": "mil_general_admin",
  "order": 33,
  "name": "군무원 9급 행정직",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "ba8b0fa3",
- "cacheName": "owl-frame-mil_general_admin-ba8b0fa3",
+ "builtAt": "2027-01-01T10:18:44+09:00",
+ "buildHash": "f4c3c385",
+ "cacheName": "owl-frame-mil_general_admin-f4c3c385",
  "total": 2726,
  "counts": {
   "ox": 2726,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2702,
+ "withAudio": 2726,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -41,7 +41,7 @@
    "name": "행정학",
    "round": "필기",
    "total": 2060,
-   "withAudio": 2036,
+   "withAudio": 2060,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 11,
@@ -101,9 +101,10 @@
    "qonly_gong9adm_20261230_w5",
    "qonly_gong9adm_20261230_w6",
    "qonly_gong9adm_20261230_w7",
-   "mil_rerecord_20261231"
+   "mil_rerecord_20261231",
+   "mil_gong_rerecord_20270101"
   ],
-  "codeCount": 16,
+  "codeCount": 17,
   "codesBySubject": {
    "0": [
     "gong_9_korean_v7",
@@ -127,38 +128,14 @@
     "qonly_gong9adm_20261230_w5",
     "qonly_gong9adm_20261230_w6",
     "qonly_gong9adm_20261230_w7",
-    "mil_rerecord_20261231"
+    "mil_rerecord_20261231",
+    "mil_gong_rerecord_20270101"
    ]
   },
   "liveOnMain": true,
-  "withAudio": 2702,
-  "noAudioItems": 24,
-  "noAudioIds": [
-   "gong_9_admin_sci-gichul-2019-지방-A-q20-c1",
-   "gong_9_admin_sci-gichul-2017-마-q08-c4",
-   "gong_9_admin_sci-gichul-2025-q11-c4",
-   "gong_9_admin_sci-gichul-2009-지방-A-q19-c1",
-   "gong_9_admin_sci-gichul-2011-재-q05-c4",
-   "gong_9_admin_sci-gichul-2015-사-q13-c1",
-   "gong_9_admin_sci-gichul-2018-지방-B-q05-c4",
-   "gong_9_admin_sci-gichul-2020-q08-c1",
-   "gong_9_admin_sci-gichul-2026-q19-b1",
-   "gong_9_admin_sci-gichul-2026-q19-b2",
-   "gong_9_admin_sci-gichul-2026-q19-b3",
-   "gong_9_admin_sci-gichul-2011-지방-C-q17-c2",
-   "gong_9_admin_sci-gichul-2025-q07-c3",
-   "gong_9_admin_sci-gichul-2016-사복-C-q20-c4",
-   "gong_9_admin_sci-gichul-2017-마-q20-c4",
-   "gong_9_admin_sci-gichul-2014-지방-A-q20-c4",
-   "gong_9_admin_sci-gichul-2016-2-q12-c3",
-   "gong_9_admin_sci-gichul-2018-지방-B-q13-c1",
-   "gong_9_admin_sci-gichul-2010-지방-C-q01-c4",
-   "gong_9_admin_sci-gichul-2011-재-q05-c3",
-   "gong_9_admin_sci-gichul-2015-사복-C-q09-c3",
-   "gong_9_admin_sci-gichul-2015-사복-C-q15-c3",
-   "gong_9_admin_sci-gichul-2017-마-q05-c4",
-   "gong_9_admin_sci-gichul-2015-사-q19-c1"
-  ]
+  "withAudio": 2726,
+  "noAudioItems": 0,
+  "noAudioIds": []
  },
  "sourceSnapshot": {
   "frame": "42c37ac4ad0b79bdd9a8289e570e0d422367e42a",
@@ -183,15 +160,15 @@
   "gong_9_korean/exam.json": "e918c9ccac97af214e8048f0d6305812705459bd7b2373ae99b3ed14bf2ed491",
   "mil_admin_law/exam.json": "e8eaf9aade0ee2626450ec8a373bd94e89ae836ee1c09a5d5c030431b5088526",
   "gong_9_admin_sci/exam.json": "130fa514cb67586d7311ddd587f879874748ae2502ebe9f86c73d2a2646e9888",
-  "data/exam.json": "2c83a8965aee4821fae4b9a1121ca9b88f1ab9da0c39cf3ad4f2889119ecc58b",
+  "data/exam.json": "fc5631c1c11360c999c2b23eb0b6423e02f954ddf78c9f002dc28bf08f1af351",
   "data/ach-index.json": "c3ba2f0f3be03f6292fec54223d536045ce05df3c8767723a23d2eb6c4fa82d2",
-  "data/audio/index.json": "75b46bfc67c7852ac18d01e50ff761f72e444de529d42d5acdec090bf0e7820d",
+  "data/audio/index.json": "95373c565fbf214a5e5379639f9bfae96a85f131c8138bd97dbb697f943f6f1d",
   "data/questions/s0.json": "d5a636a3d85169a57826a03f4eda7e510ce22a94bacbaa010c8fc82e701b58ac",
   "data/questions/s1.json": "0757e9ad24e9416dbe7815bee773077d6f5a780927cfd09cb9eb7bd5463b3e9a",
-  "data/questions/s2.json": "d9a8f3e1793131814b7ef395da0443e161e3287fcdfb4a9f6f7ae52bc731de99"
+  "data/questions/s2.json": "0343b30787c6978ace3f1c086f6e962a4ff4002c6987e66f1191a746052d992a"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 11220287,
- "distMB": 10.7
+ "distBytes": 11225589,
+ "distMB": 10.71
 }

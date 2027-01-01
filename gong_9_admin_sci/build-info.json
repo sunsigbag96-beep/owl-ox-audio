@@ -2,16 +2,16 @@
  "examId": "gong_9_admin_sci",
  "order": 30,
  "name": "9급 행정학개론",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "c6f51f59",
- "cacheName": "owl-frame-gong_9_admin_sci-c6f51f59",
+ "builtAt": "2027-01-01T10:18:44+09:00",
+ "buildHash": "deb7dbd9",
+ "cacheName": "owl-frame-gong_9_admin_sci-deb7dbd9",
  "total": 2060,
  "counts": {
   "ox": 2060,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2049,
+ "withAudio": 2057,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -39,7 +39,7 @@
    "name": "조직론",
    "round": "필기",
    "total": 391,
-   "withAudio": 389,
+   "withAudio": 390,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -59,7 +59,7 @@
    "name": "재무행정",
    "round": "필기",
    "total": 308,
-   "withAudio": 301,
+   "withAudio": 308,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -95,15 +95,15 @@
  "sourceSnapshot": {
   "exams/gong_9_admin_sci/main/s0.json": "e486d99c1a9cff983b2ad2194eb765806a560a606fc1a382115d2a36b5dddc79",
   "exams/gong_9_admin_sci/main/s1.json": "a599cc12b186310b837570f777b9dafb92989d8be13ac6d2777d701f75b367d3",
-  "exams/gong_9_admin_sci/main/s2.json": "c40d63385482f65e35d0e5accdd47d7ff07fbe08e1ff0e920f3aab8c6c115029",
+  "exams/gong_9_admin_sci/main/s2.json": "e9c438cd48488a7da4db5a82b2f677f07c69e24aa28df5e4700f5990e6687178",
   "exams/gong_9_admin_sci/main/s3.json": "51179c741769a80bfced631f5833c97e02f60d408385f70ba7a7ec9665ab255f",
-  "exams/gong_9_admin_sci/main/s4.json": "826b86d4aa29de8c481d38b07e4fc616b2900e886acfc2b8d3ba8c8018a717f9",
-  "exams/gong_9_admin_sci/main/s5.json": "6338ab22111cd22bd65881329bdeb3ad43d06519ddc40385a8d96a7eb6dfa6dc",
-  "audio_index": "4685215a08c05da49df2f545e8a51b5685a3d9be2e250a44573106fa9b996502",
+  "exams/gong_9_admin_sci/main/s4.json": "6fc0c3aa133bb7f15b98435354a7674521beda58f18e1a922783f5b0dbcc4be3",
+  "exams/gong_9_admin_sci/main/s5.json": "ead5fb188fdadc72e8919ca83649663089af73339c074a445c408b7adaa798bb",
+  "audio_index": "0099f1dd8a300559c5f1f5b2a46b1d21c4ae0be8e4f81b43804038b47fd534f6",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 9387130,
- "distMB": 8.95
+ "distBytes": 9392471,
+ "distMB": 8.96
 }
