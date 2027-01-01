@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "examId": "jeonsanhoegye2",
+ "order": 90,
+ "name": "전산회계 2급",
+ "nameLong": "전산회계 2급 이론 — 회계원리 · 공개 기출 복원 2025년 제120~123회·2026년 제124~128회 9회차 4지선다 1:1 OX 500행(125문항 × 4선지 · 자체 창작 0) · 121개념 · 아나운서 음성 500문항(100%)",
+ "shortName": "전산회계2급OX",
+ "appTitle": "부엉이 전산회계 2급 기출 OX 문제집",
+ "appName": "부엉이 전산회계 2급 기출 OX 문제집",
+ "description": "전산회계 2급 이론(회계원리) OX 문제집. sqldpass에 공개된 전산회계 2급 이론 기출 복원(2025년 제120~123회·2026년 제124~128회 9회차) 135문항 중 2027년 현행 회계기준과 충돌하거나 복수정답·그래프·중복 개념인 10문항을 제외한 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행(회계원리 500)으로 옮기고 121개념으로 매핑했어요. 자체 창작 문항 0건. 모든 OX 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
+ "brand": {
+  "sub": "1과목 · 1:1 OX 500 · 121개념",
+  "mascotVariant": {
+   "id": "jeonsanhoegye2_owl",
+   "label": "딥 청회색 전산회계 2급 부엉이",
+   "concept": "전산회계 2급 · 딥 청회색",
+   "prop": "building",
+   "deco": "skyline"
+  }
+ },
+ "theme": {
+  "themeColor": "#2A4A5A",
+  "backgroundColor": "#0D161B",
+  "primary": "#2A4A5A",
+  "primary2": "#2A4A5A",
+  "primary3": "#3F5C6A",
+  "primarySoft": "#E1E6E8",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(119, 139, 149, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(42, 74, 90, .12)",
+  "series": {
+   "badge": "90호 · 전산회계 2급",
+   "concept": "전산회계 2급 · 딥 청회색",
+   "deco": "skyline",
+   "decoLabel": "회계 빌딩·스카이라인 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국세무사회 전산회계 2급 이론 출제범위(회계원리) · 2026년 귀속 현행 일반기업회계기준 기준 · 공개 기출 복원 2025년 제120~123회·2026년 제124~128회 9회차 125문항 4지선다 1:1 OX 500행 · 1과목 121개념 · 2027-01-01 조립",
+  "builtAt": "2027-01-01",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "이론",
+   "subjects": [
+    0
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국세무사회 전산세무회계자격시험 2027년 시행공고(제130~135회 · 연 6회 · 2027-01-01 확인) — 제130회 원서접수 2027-01-01~01-08 · 시험 2027-01-30(토) 12:30~13:30(60분) · 합격자 발표 2027-02-25 · 전산회계 2급 시험시간 12:30~13:30(60분) · 입실 12:10까지",
+  "caution": "전산회계 2급은 이론(30% · 객관식 4지선다)과 실무(70% · KcLep 전산세무회계 프로그램 실기)를 60분(12:30~13:30) 안에 함께 치러요. 이 앱은 전산회계 2급 이론 1과목(회계원리) 공개 기출 복원 125문항의 선지별 1:1 OX 500행만 담았어요. 전산세무 2급도 같은 날 12:30에 시작해 시간이 겹치고, 회차별 접수·시험장은 한국세무사회(license.kacpta.or.kr) 공식 공고에서 다시 확인해 주세요.",
+  "sessions": {
+   "이론": {
+    "examDate": "2027-01-30",
+    "examDay": "토",
+    "regStart": "2027-01-01",
+    "regEnd": "2027-01-08",
+    "regLabel": "1.1~1.8",
+    "extraLabel": "제130회",
+    "announceDate": "2027-02-25",
+    "announceLabel": "2.25",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "한국세무사회 전산세무회계자격시험 합격자 결정기준(2027년 시행공고 확인) — 100점 만점에 70점 이상 · 이론 30%(객관식 4지선다: 회계원리 30%) + 실무 70%(KcLep 전산세무회계 프로그램 실기: 기초정보 등록·수정 20%·거래자료 입력 40%·입력자료 및 제장부 조회 10%) 합산 · 시험시간 60분(12:30~13:30) · 이 앱은 이론 1과목 공개 기출 복원 125문항의 선지별 1:1 OX 500행만 담은 이론 전용 앱 — 성취도 합격선 70은 이 앱 범위 기준",
+  "rounds": {
+   "이론": {
+    "type": "절대평가",
+    "lines": [
+     "이론 30% + 실무 70% 합산 100점 만점",
+     "70점 이상 합격"
+    ],
+    "note": "이 앱은 전산회계 2급 이론(30%)만 다뤄요. 이론은 객관식 4지선다로 회계원리 30%이고, 실무는 KcLep 프로그램 실기 70%(기초정보 등록·수정 20%·거래자료 입력 40%·입력자료 및 제장부 조회 10%)예요. 이론·실무를 합산해 100점 만점에 70점 이상이면 합격해요. 이 앱은 공개 기출 복원 2025년 제120~123회·2026년 제124~128회 이론 125문항의 선지별 1:1 OX 500행(회계원리 1과목 121개념)만 담았어요. 성취도 합격선 70은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 70,
+  "noFailCut": true,
+  "noFailNote": "이론 30% + 실무 70% 합산 100점 만점 70점 이상"
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "jeonacct2_20270101"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령·판례 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 전산회계 2급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "전산회계 2급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 전산회계 2급 전 과목(1과목 500문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국세무사회 전산회계 2급 이론(회계원리) · sqldpass 공개 기출 복원 2025년 제120~123회·2026년 제124~128회",
+  "sourceShort": "전산회계 2급 이론 공개 기출 복원 125문항 × 4선지 = 선지별 1:1 OX 500행(회계원리 1과목 121개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 1:1 OX 500행은 sqldpass에 공개된 전산회계 2급 이론 기출 복원(2025년 제120~123회·2026년 제124~128회, 각 15문항 총 135문항) 중 2027년 현행 회계기준과 충돌하거나 복수정답·그래프·중복 개념인 10문항(제120회 10·11·13·14, 제121회 6·10, 제122회 1·4·7·15)을 제외한 125문항(회계원리 125)의 4지선다 선지를 공개 정답과 대조해 선지별 O/X 평서문으로 옮긴 것입니다. 자체 창작 문항은 0건입니다. 공식 기출 원본(한국세무사회)과의 대조는 하지 않았고 공개 복원본을 기준으로 했으며, 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 해설은 선지별 3단(핵심·보충·함정)이며 아나운서 음성은 500문항(100%)에 들어 있습니다. 한국세무사회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "회계원리",
+   "round": "이론",
+   "total": 500,
+   "counts": {
+    "ox": 500,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 500,
+   "audioCounts": {
+    "ox": 500,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 500,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 500,
+     "counts": {
+      "ox": 500,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 500,
+     "audioCounts": {
+      "ox": 500,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 500,
+     "oxWithAudio": 500,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": [
+    {
+     "name": "전체 기출",
+     "label": "",
+     "units": [
+      0
+     ],
+     "total": 500
+    }
+   ]
+  }
+ ]
+}

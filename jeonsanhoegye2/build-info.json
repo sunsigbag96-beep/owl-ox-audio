@@ -1,0 +1,79 @@
+{
+ "examId": "jeonsanhoegye2",
+ "order": 90,
+ "name": "전산회계 2급",
+ "builtAt": "2027-01-01T23:11:33+09:00",
+ "buildHash": "6551a4df",
+ "cacheName": "owl-frame-jeonsanhoegye2-6551a4df",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "회계원리",
+   "round": "이론",
+   "total": 500,
+   "withAudio": 500,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1,
+   "parts": 1
+  }
+ ],
+ "units": 1,
+ "conceptRooms": 121,
+ "parts": 1,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 전산회계 2급(jeonsanhoegye2) · 2027-01-01 최신 폼 프레임 승계 · MUSE1_52 최종본 500행 · BANGGLE_AUDIO_07A 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "jeonacct2_20270101"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 27b7b95ebb · jeonacct2_20270101/"
+  ]
+ },
+ "sourceSnapshot": {
+  "styles.css": "d95db238616893d5fd8621228af52f3b475b8c3ae933c5a94260e1ee2c3172b3",
+  "index.html": "a052af2e44e91b282ac91598d1eff443926194d05e7c6c6331f7c1d8beaf1ddc",
+  "manifest.webmanifest": "9ca57d36f762620333df92271461b115755c74006cd7c8178fbe3a4708af7985",
+  "sw.js": "f8f05718b9ac7e6c907521c02cbfd86fbd4446115753c4a760341724da7c3203",
+  "app.js": "58c829ce45187a6db06e4e593ed724d06d89774e5ed4e7573bf67ec671eb2907",
+  "data/neighbors.json": "e0cd32eae11b3370fc03b6ac1d2ad44928c734e27c74d90a1d66e35586ee7f7b",
+  "data/exam.json": "c3cd7c9d612c7b75d297f7b7b1327e334ee4ff8c2a7e80161a846cdabda59e7a",
+  "data/ach-index.json": "e5295f27b10c650a363851e2031e5e5ebe37e5f665499c656944f9d1d5b2ae32",
+  "data/questions/s0.json": "53768702d66340b0dedc368fbc853e0c923654cb5fcf18045e4ce4d35e23f11e",
+  "data/audio/index.json": "b2d2b8acb26694316d352b256213062065590098c500eea307db9bc8f38eb41b",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177"
+ },
+ "iconMode": "copied",
+ "files": 17,
+ "distBytes": 2752229,
+ "distMB": 2.62
+}
