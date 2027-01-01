@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 직업상담사 2급 기출 OX 문제집",
+  "short_name": "직업상담사2급OX",
+  "description": "직업상담사 2급 필기 5과목(직업심리, 직업상담 및 취업지원, 직업정보, 노동시장, 고용노동관계법규(Ⅰ)) 문제집. silgi.kr에 공개된 직업상담사 2급 필기 기출 복원(2024년 1회 46문항·2회 42문항·3회 37문항, 총 300문항) 중 125문항의 4지선다 선지를 공개 정답표와 대조해 선지별 1:1 OX 500행(5과목 각 100행 · 66단원 125개념)으로 옮겼어요. 자체 창작 문항 0건. 과목명은 2025년 개편된 현행 출제기준의 5과목 명칭으로 표기했어요. 모든 OX 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171B0D",
+  "theme_color": "#4E5A2A",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

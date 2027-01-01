@@ -1,0 +1,127 @@
+{
+ "examId": "jigeopsangdam2",
+ "order": 91,
+ "name": "직업상담사 2급",
+ "builtAt": "2027-01-01T23:37:22+09:00",
+ "buildHash": "9ad394c3",
+ "cacheName": "owl-frame-jigeopsangdam2-9ad394c3",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "직업심리",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 14,
+   "parts": 1
+  },
+  {
+   "si": 1,
+   "name": "직업상담 및 취업지원",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 12,
+   "parts": 1
+  },
+  {
+   "si": 2,
+   "name": "직업정보",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 13,
+   "parts": 1
+  },
+  {
+   "si": 3,
+   "name": "노동시장",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 16,
+   "parts": 1
+  },
+  {
+   "si": 4,
+   "name": "고용노동관계법규(Ⅰ)",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 11,
+   "parts": 1
+  }
+ ],
+ "units": 66,
+ "conceptRooms": 125,
+ "parts": 5,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 직업상담사 2급(jigeopsangdam2) · 2027-01-01 최신 폼 프레임 승계 · BANGGLE_19 PASS본 500행(2025 개편 과목명 5종 치환) · BANGGLE_AUDIO_02A 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 76,
+   "medium": 328,
+   "hard": 96
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "jobcounsel2_20270101"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main f7fe76da7a · jobcounsel2_20270101/"
+  ]
+ },
+ "sourceSnapshot": {
+  "styles.css": "80ae4f88038ef30942c430ca231c464f8b040a3d7eb007063d714d0407b3cbda",
+  "index.html": "c3217859255da1366ef505809bcd26338980e02b39107697649b3b96b8af351a",
+  "manifest.webmanifest": "7b2d1692b94eda2f9a443eb2789ab75d012d6981cdab4e3aaa3288c3dde1ccaa",
+  "sw.js": "19fa1b746cd656a054cee7a11f84961d6f00caf3e07178d1163cf3486ccbd1e1",
+  "app.js": "cdc0c31808483e24111bd91f6f6c1baff5d5df84df1e79620af3836f6ceab33f",
+  "data/neighbors.json": "3cab05bdcc771439e618b099c5dab60302b2d5332e52c60b2c5a24bd3aed7536",
+  "data/exam.json": "2fb88f1d77c9f756f2909d0dfe831f325487c173d329adafec383552fe37d2d4",
+  "data/ach-index.json": "8bebedaf44a7b03e88029366b5bcd7c38e8389e951dae90cb0060084ed7baa40",
+  "data/questions/s0.json": "9e0bbcac379ffc5247f2facc701702bf5f787b1521a11ae8e87e002eea494c22",
+  "data/questions/s4.json": "b740a7346d24ef5bcac33da3a9346de478bcc852be28c19c5b59df49d3904250",
+  "data/questions/s2.json": "90dda465dcebc71c813802e13c02886985db48ef56147047846d99bfac553bb4",
+  "data/questions/s1.json": "4d18fc03d5d1383396d4e366c0457ebcb44412ad558ea92af1bc207e6dc33310",
+  "data/questions/s3.json": "45d97fda389f86f5db8064cf5cdf472dd26fd0b2f0164d9dce2e8d411c9c4a03",
+  "data/audio/index.json": "5616495eb715d4143444313be5b626a043d9fd153d2fcc60d317df6fa2b21ea9",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177"
+ },
+ "iconMode": "copied",
+ "files": 21,
+ "distBytes": 2752609,
+ "distMB": 2.63
+}
