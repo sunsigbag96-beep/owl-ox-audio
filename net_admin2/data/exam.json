@@ -1,0 +1,1912 @@
+{
+ "schemaVersion": 1,
+ "examId": "net_admin2",
+ "order": 93,
+ "name": "네트워크관리사 2급",
+ "nameLong": "네트워크관리사 2급 필기 기출 OX 500행(125문항 × 4선지 · 4과목 85단원 118개념 · 자체 창작 0) — 한국정보통신자격협회(ICQA) 네트워크관리사 2급(국가공인)",
+ "shortName": "네트워크관리사2급 OX",
+ "appTitle": "부엉이 네트워크관리사 2급 기출 OX 문제집",
+ "appName": "부엉이 네트워크관리사 2급 기출 OX 문제집",
+ "description": "네트워크관리사 2급 필기 4과목(TCP/IP·네트워크 일반·NOS·네트워크 운용기기) 문제집. 공개 기출 복원 2024년 2회·3회·4회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 85단원 118개념으로 매핑했어요. 자체 창작 문항 0건. 필기 4과목 50문항·50분(택일형, 과목별 5~18문항), 100점 만점에 60점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "brand": {
+  "sub": "필기 4과목 · 1:1 OX 500 · 118개념",
+  "mascotVariant": {
+   "id": "indigo-netadmin2",
+   "label": "딥 미드나이트 인디고 네트워크 부엉이",
+   "concept": "네트워크 · 딥 미드나이트 인디고",
+   "prop": "bolt",
+   "deco": "bolt"
+  }
+ },
+ "theme": {
+  "themeColor": "#212F54",
+  "backgroundColor": "#0A0E19",
+  "primary": "#212F54",
+  "primary2": "#212F54",
+  "primary3": "#374465",
+  "primarySoft": "#E0E1E7",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(113, 122, 146, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(33, 47, 84, .12)",
+  "series": {
+   "badge": "93호 · 네트워크관리사 2급",
+   "concept": "네트워크 · 딥 미드나이트 인디고",
+   "deco": "bolt",
+   "decoLabel": "네트워크 링크·노드 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국정보통신자격협회(ICQA · icqa.or.kr) 네트워크관리사 2급 검정과목·문항 수·제한시간·합격기준 확인(2027-01-02) — 필기 4과목(네트워크 일반·TCP/IP·NOS·네트워크 운용기기) 50문항·50분·택일형(과목별 5~18문항) · 실기 1 SET(1~20문항)·80분·작업/서술/선택형 · 합격기준 필기·실기 각 100점 만점 60점 이상 · 공개 기출 복원 2024년 2회·3회·4회 125문항 4지선다 → 1:1 OX 500행 · 4과목 85단원 118개념 · 자체 창작 0 · 2027-01-02 조립",
+  "builtAt": "2027-01-02",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국정보통신자격협회(ICQA · icqa.or.kr) 「시험일정」 확인(2027-01-02) — 2027년 네트워크관리사 2급 4회 시행 · 제1회 필기 접수 2027-01-12~01-15 · 시험 2027-02-21(일) · 발표 2027-02-23(화) · 제1회 실기 접수 2027-02-23~02-26 · 시험 2027-03-28(일) · 발표 2027-04-06(화) · 제2회 필기 접수 2027-04-06~04-09 · 시험 2027-05-16 · 발표 2027-05-18 · 제3회 필기 접수 2027-06-29~07-02 · 시험 2027-08-01 · 발표 2027-08-03 · 제4회 필기 접수 2027-10-05~10-08 · 시험 2027-11-07 · 발표 2027-11-09",
+  "caution": "원서접수는 한국정보통신자격협회(ICQA · icqa.or.kr) 인터넷 접수로 받고, 접수 기간(화요일 시작~금요일 마감) 안에 하면 돼요. 검정지역은 서울·인천·수원·대전·대구·부산·광주이고 제2회·제4회는 제주에서도 시행해요(지역별 접수 인원이 20명 미만이면 검정지역이 변경되거나 취소될 수 있어요). 필기시험은 4과목 50문항·50분 택일형(과목별 5~18문항)이고 100점 만점에 60점 이상이면 합격해요. 실기시험은 1 SET(1~20문항)·80분 작업/서술/선택형이고, 필기 합격일로부터 2년 이내에 응시할 수 있어요. 이 앱은 공개 기출 복원 2024년 2회·3회·4회 125문항을 4과목 85단원 118개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 시험장과 변경 여부는 ICQA 공고에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-02-21",
+    "examDay": "일",
+    "regStart": "2027-01-12",
+    "regEnd": "2027-01-15",
+    "regLabel": "1.12~1.15",
+    "extraLabel": "제1회",
+    "announceDate": "2027-02-23",
+    "announceLabel": "2.23",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "한국정보통신자격협회(ICQA · icqa.or.kr) 네트워크관리사 2급 검정기준·합격기준 확인(2027-01-02) — 필기 4과목 50문항·50분 택일형(과목별 5~18문항), 100점 만점에 60점 이상 합격 · 실기 1 SET(1~20문항)·80분 작업/서술/선택형, 100점 만점에 60점 이상 합격 · 2급 필기 응시자격 제한 없음 · 실기 응시자격은 필기 합격일로부터 2년 이내 · 이 앱은 공개 기출 복원 2024년 2회·3회·4회 125문항 4지선다 1:1 OX 500행(4과목 85단원 118개념 · 자체 창작 0) — 합격선 60은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "필기 100점 만점에 60점 이상",
+     "ICQA 검정기준 표에 과목별 최저점(과락) 기준은 없음"
+    ],
+    "note": "네트워크관리사 2급 필기는 4과목(네트워크 일반·TCP/IP·NOS·네트워크 운용기기) 50문항·50분 택일형(과목별 5~18문항)이고 100점 만점에 60점 이상이면 합격해요. ICQA 검정기준 표에는 만점 100점·합격점수 60점 이상만 적혀 있고 과목별 최저점(과락) 기준은 없어요. 실기는 1 SET(1~20문항)·80분 작업/서술/선택형으로 100점 만점에 60점 이상이면 합격해요. 2급 필기는 응시자격 제한이 없고, 실기는 필기 합격일로부터 2년 이내에 응시할 수 있어요. 이 앱은 공개 기출 복원 2024년 2회·3회·4회 125문항을 4과목 85단원 118개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 0
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "net_admin2_20270102"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·통계·분석 이론 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 네트워크관리사 2급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "네트워크관리사 2급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 네트워크관리사 2급 필기 4과목 500문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국정보통신자격협회(ICQA) 네트워크관리사 2급 · sqldpass.com 공개 기출 복원 2024년 2회·3회·4회 125문항",
+  "sourceShort": "네트워크관리사 2급 필기 공개 기출 복원 2024년 2회·3회·4회 125문항 4지선다 1:1 OX 500행(4과목 85단원 118개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 네트워크관리사 2급 필기 공개 기출 복원 2024년 2회(44문항)·2024년 3회(41문항)·2024년 4회(40문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 복원본에서 변환 가능했던 140문항 중 125문항을 수록했고 자체 창작 문항은 0건입니다. 네트워크관리사 2급 필기는 공식 문제·정답표가 공개되지 않아 공개 복원본(sqldpass.com)을 기준으로 했으므로 실제 출제 원문·정답과 표현이 다를 수 있습니다. 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 한국정보통신자격협회(ICQA)와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "TCP/IP",
+   "round": "필기",
+   "total": 172,
+   "counts": {
+    "ox": 172,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 172,
+   "audioCounts": {
+    "ox": 172,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 172,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "IP 헤더",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "응용 프로토콜",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "멀티캐스트",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "TCP 헤더",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "서브네팅",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "전송 계층",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "네트워크 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "ICMP",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "라우팅 프로토콜",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "DHCP",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "IPv6",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "주소 변환",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "IP 주소",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "인터넷 계층",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "응용 계층",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "TCP/IP 계층",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "IP 단편화",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "라우팅",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "보안 프로토콜",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "IP 주소 클래스",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "IGMP",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "전송 방식",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "TCP 연결 수립",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 23,
+     "name": "SSH",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 24,
+     "name": "네트워크 명령어",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 25,
+     "name": "HTTP와 HTTPS",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "네트워크 일반",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "토폴로지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "매체 접근 제어",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "이더넷 표준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "교환 방식",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "VPN",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "흐름 제어",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "OSI 참조 모델",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "컴퓨팅 아키텍처",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "네트워크 가상화",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "네트워크 토폴로지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "전송 매체",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "오류 제어",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "이동통신",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "프로토콜",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "무선 기술",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "OSI 7계층",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "패킷 교환",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "다중화",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "네트워크 범위",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "소프트웨어 정의 네트워킹",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "클라우드 컴퓨팅",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "NOS",
+   "round": "필기",
+   "total": 176,
+   "counts": {
+    "ox": 176,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 176,
+   "audioCounts": {
+    "ox": 176,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 176,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "Linux 네트워크 설정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "Linux 작업 예약",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "Linux 명령어",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "Apache 설정",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "Windows Server",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "Active Directory",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "Linux VI 편집기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "Linux 디렉터리",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "네트워크 명령어",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "Linux 셸",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "방화벽",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "Linux 부팅",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "Windows 보안",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "Linux 계정 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "Linux 파티션",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "Linux 로그",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "Apache 서버",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "Windows 관리 도구",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "Linux 권한",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "가상화",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "Linux 디스크",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "DHCP",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "DNS 레코드",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 23,
+     "name": "PowerShell",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 24,
+     "name": "Linux 파일시스템",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 25,
+     "name": "Linux 프로세스 명령어",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 26,
+     "name": "Windows 계정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 27,
+     "name": "Windows 성능 도구",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 28,
+     "name": "IIS 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 29,
+     "name": "Linux 파일 권한",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "네트워크 운용기기",
+   "round": "필기",
+   "total": 52,
+   "counts": {
+    "ox": 52,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 52,
+   "audioCounts": {
+    "ox": 52,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 52,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "스위치",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "주소 변환",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "전송 매체",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "스토리지",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "VLAN",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "로드밸런서",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "NAT와 부하 분산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "스위치 기술",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

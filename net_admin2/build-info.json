@@ -1,0 +1,111 @@
+{
+ "examId": "net_admin2",
+ "order": 93,
+ "name": "네트워크관리사 2급",
+ "builtAt": "2027-01-02T07:45:08+09:00",
+ "buildHash": "54808f03",
+ "cacheName": "owl-frame-net_admin2-54808f03",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "TCP/IP",
+   "round": "필기",
+   "total": 172,
+   "withAudio": 172,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 26
+  },
+  {
+   "si": 1,
+   "name": "네트워크 일반",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 21
+  },
+  {
+   "si": 2,
+   "name": "NOS",
+   "round": "필기",
+   "total": 176,
+   "withAudio": 176,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 30
+  },
+  {
+   "si": 3,
+   "name": "네트워크 운용기기",
+   "round": "필기",
+   "total": 52,
+   "withAudio": 52,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  }
+ ],
+ "units": 85,
+ "conceptRooms": 118,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 네트워크관리사 2급(net_admin2 · 93호 · 2027-01-02) · 루트 표준 프레임 + net_admin2 고유 3색 테마 · BANGGLE_17 최종본 500행 · SOONSIK_56A 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 280,
+   "medium": 208,
+   "hard": 12
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "net_admin2_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 0649f37d51 · net_admin2_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "9bb75b8abd355a3c4f1150a6eb734cfef3dec21972bece5410b18913153f6d98",
+  "data/ach-index.json": "2e3fc5f95d6bfbe7cc76df8752b7c8751ae31066370a0939e7106fe1b81dee5d",
+  "data/audio/index.json": "26379a852de4ab9156fae82d6b048313a8e2897f54800f9b1e1d99ba83fd22c9",
+  "data/exam.json": "cbdde4c360f0cef516890f84119d5946a8547d88b60a236038c64ca22ef30a47",
+  "data/neighbors.json": "96890c174b974b89b7110ab88b6a84199d3331fd41d2b2155b3f42d684a7b8d9",
+  "data/questions/s0.json": "3deec2e7437d399e684b85d3a8fefac361f1569f18b5be9aef3134c751a97bd6",
+  "data/questions/s1.json": "2bd93f846498dbf2596723bbc4f843be7e05744033f0c01683b1397534c350f8",
+  "data/questions/s2.json": "534c2d51a86b507f1c235e43b4e18f2766a850a1806650b39d6ee4a9932f1073",
+  "data/questions/s3.json": "6892563f731c06eb512560245ff31ad804af2b28f6e3b3480311a92da683cc30",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "7e656e5929c9507e2a765365170161bfdbb63e1fd565b5a3e063d9a7a6120926",
+  "manifest.webmanifest": "4934d581a05b9ac66cf1c61dca7f689f8bf9275fef2f3dd2c051826fa04b849f",
+  "styles.css": "1abffab48160f4f18c7246849f392c5da8b11edfd610474a0351f4c0b5da7b2f",
+  "sw.js": "b35931b1506c5f75e03fd0b15c35f37196ec7ccaebf90e4ed832818dac0b83e5"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 2805530,
+ "distMB": 2.68
+}
