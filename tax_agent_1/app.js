@@ -1832,7 +1832,16 @@
     if (!files || !files[ent.s]) return null;
     var seg = g === 'male' ? { q: ent.qm, e: ent.em } : { q: ent.q, e: ent.e };
     if (!seg.q) return null;   // Q_ONLY 팩(e/em 없음 — 문제 낭독만)은 q 만으로 재생한다. e 가 있는 기존 q+e 문항은 그대로 q+e.
-    return { code: it.aud, file: files[ent.s], q: seg.q, e: seg.e || null, gender: g };
+    var out = { code: it.aud, file: files[ent.s], q: seg.q, e: seg.e || null, gender: g };
+    // 🎙️ eAud — 해설만 따로 재녹음한 문항(SOONSIK_38 · 2027-01-01): 문제 낭독은 기존 aud 코드, 해설은 eAud 코드에서 (기존 aud 엔 옛 e 스팬이 살아 있어도 새 해설 우선)
+    if (it.eAud && S.audio[it.eAud]) {
+      var ex = S.audio[it.eAud], exf = ex && ex.files && ex.files[g], exi = ex && ex.items && ex.items[it.audId || it.id];
+      if (exi && exf && exf[exi.s]) {
+        var exs = g === 'male' ? exi.em : exi.e;
+        if (exs) { out.e = exs; out.eCode = it.eAud; out.eFile = exf[exi.s]; }
+      }
+    }
+    return out;
   }
 
   function playSegment(it, kind) {
@@ -1842,7 +1851,9 @@
     if (!info) return Promise.resolve('noaudio');
     var seg = kind === 'e' ? info.e : info.q;
     if (!seg) return Promise.resolve('noexplain');   // 해설 음성이 없는 문항(Q_ONLY) — 호출부가 해설 생략으로 처리한다
-    var url = S.audioBase + info.code + '/' + encodeURIComponent(info.file);
+    var uCode = (kind === 'e' && info.eCode) ? info.eCode : info.code;   // 🎙️ eAud — 해설만 다른 코드·파일에서 재생(문제 낭독은 기존 코드)
+    var uFile = (kind === 'e' && info.eCode) ? info.eFile : info.file;
+    var url = S.audioBase + uCode + '/' + encodeURIComponent(uFile);
     var myToken = ++A.token;
     try { A.el.pause(); } catch (e) {}
     if (A.resolve) { var old = A.resolve; A.cur = null; A.resolve = null; old('stopped'); }
