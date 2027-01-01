@@ -2,9 +2,9 @@
  "examId": "gong_9_chem",
  "order": 86,
  "name": "9급 화공직",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "72f2619c",
- "cacheName": "owl-frame-gong_9_chem-72f2619c",
+ "builtAt": "2027-01-02T07:16:28+09:00",
+ "buildHash": "50be65c9",
+ "cacheName": "owl-frame-gong_9_chem-50be65c9",
  "total": 1678,
  "counts": {
   "ox": 1678,

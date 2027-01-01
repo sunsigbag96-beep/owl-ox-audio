@@ -2,9 +2,9 @@
  "examId": "mil_general_admin",
  "order": 33,
  "name": "군무원 9급 행정직",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "3a385e46",
- "cacheName": "owl-frame-mil_general_admin-3a385e46",
+ "builtAt": "2027-01-02T07:16:28+09:00",
+ "buildHash": "f0fa1b52",
+ "cacheName": "owl-frame-mil_general_admin-f0fa1b52",
  "total": 4987,
  "counts": {
   "ox": 4987,

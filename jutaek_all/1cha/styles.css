@@ -4115,3 +4115,9 @@ body[data-screen="lecture"] .toast { bottom: 122px; }
 .actbar .nextrow { flex-wrap: wrap; }
 .actbar .nextrow .prevbtn { border-radius: 14px; }
 body[data-exam="yoyangbohosa"] .study-screen.theme-dark .actbar .nextrow .prevbtn { border-radius: 18px; }
+
+.myox-card-path { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 6px; word-break: keep-all; }
+
+.essence-note .en-line { display: block; }
+.essence-note .en-line + .en-line { margin-top: 2px; }
+.essence-note .en-honest { display: block; margin-top: 3px; font-weight: 800; color: #8A6314; }

@@ -2,9 +2,9 @@
  "examId": "gong_9_mech",
  "order": 82,
  "name": "9급 기계직",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "e5c5508a",
- "cacheName": "owl-frame-gong_9_mech-e5c5508a",
+ "builtAt": "2027-01-02T07:16:28+09:00",
+ "buildHash": "b2276249",
+ "cacheName": "owl-frame-gong_9_mech-b2276249",
  "total": 2315,
  "counts": {
   "ox": 2315,

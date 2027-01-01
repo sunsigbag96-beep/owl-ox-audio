@@ -2,9 +2,9 @@
  "examId": "sobang_facility_mgr_1",
  "order": 88,
  "name": "소방시설관리사 1차",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "4ec7ed0b",
- "cacheName": "owl-frame-sobang_facility_mgr_1-4ec7ed0b",
+ "builtAt": "2027-01-02T07:16:28+09:00",
+ "buildHash": "ef0f9f98",
+ "cacheName": "owl-frame-sobang_facility_mgr_1-ef0f9f98",
  "total": 1538,
  "counts": {
   "ox": 1538,

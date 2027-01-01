@@ -3,9 +3,9 @@
  "order": 1,
  "name": "주택관리사보 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "9830a63d",
- "cacheName": "owl-frame-jutaek_all-9830a63d",
+ "builtAt": "2027-01-02T07:19:01+09:00",
+ "buildHash": "70ba50c0",
+ "cacheName": "owl-frame-jutaek_all-70ba50c0",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1·2차 OX",
     "count": 17095,
     "source": "jutaek (root)",
-    "sourceBuildHash": "3e1bb4c7",
+    "sourceBuildHash": "ec9e54b5",
     "withAudio": 17095,
     "subjects": 5
    },
@@ -49,7 +49,7 @@
   "children": {
    "1cha": {
     "sw": "disabled (셸 SW가 캐시)",
-    "bytes": 52847249
+    "bytes": 52856310
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
@@ -64,7 +64,7 @@
  },
  "files": 864,
  "fileCount": 864,
- "distBytes": 204146792,
+ "distBytes": 204155853,
  "fileList": [
   ".nojekyll",
   "index.html",
