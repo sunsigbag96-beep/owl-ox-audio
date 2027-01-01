@@ -1,0 +1,237 @@
+{
+ "note": "Q_ONLY 문제 낭독 전용 신설·교정 패치 스프라이트 인덱스(v7 12키 · 청크형). 파일 1개(청크 s0) = 16문항 q 연속 스팬 · 해설 e 없음. items[id] = {s, q, qm} 뿐이고 e/em 이 없다. s = 청크 번호(0 = s0-female.m4a / s0-male.m4a), q = 여성 선희 −5Hz 스팬 · qm = 남성 현수 −2Hz 스팬(초 단위 · span=[lead 시작 −0.10s, 클립 끝 +0.12s]). 라이브 gh-pages app.js audioInfo() 는 e/em 이 없어도 q 만으로 재생하도록 이미 반영되어 있다 (seg = g==='male' ? {q:ent.qm,e:ent.em} : {q:ent.q,e:ent.e}; if (!seg.q) return null; → e 없음은 정상 재생, 해설 재생은 준비 중 안내). SOONSIK_33 세무사 1차 신설·교정 16문항(A안 신설 3 · 교정 13) × q × 여·남 = 32 mp3 전량. 반영 시 이 16개 id 의 aud 를 이 코드(tax1_new16_20270101)로 덮어쓰고 data/audio/index.json codes 에 이 인덱스를 추가한다 — 기존 코드(qonly_tax1_20261230_w3·w5·w6·w7 · tax1_rerecord_20270101)와 나머지 문항은 무수정. 신설 3문항(r57 q73 c2·c3, r61 q66 c3)은 기존 aud 없음 → 새로 음성 보유.",
+ "code": "tax1_new16_20270101",
+ "title": "🦉 세무사 1차 — Q_ONLY 신설·교정 16문항 2027-01-01 아나운서 음성 (16문항 · 여·남 2 m4a · 문제만)",
+ "builtAt": "2027-01-01 10:58:13",
+ "voices": {
+  "female": "ko-KR-SunHiNeural",
+  "male": "ko-KR-HyunsuMultilingualNeural"
+ },
+ "pitches": {
+  "female": "-5Hz",
+  "male": "-2Hz"
+ },
+ "subjects": [
+  {
+   "name": "회계학개론",
+   "round": "제52~53회·제60회",
+   "n": 13
+  },
+  {
+   "name": "세법학개론",
+   "round": "제57회·제61회",
+   "n": 3
+  }
+ ],
+ "chunks": [
+  {
+   "s": 0,
+   "chunk": "s0",
+   "subject": "세무사 1차 (회계학개론·세법학개론)",
+   "n": 16,
+   "chars": 5061,
+   "female": "s0-female.m4a",
+   "male": "s0-male.m4a"
+  }
+ ],
+ "files": {
+  "female": [
+   "s0-female.m4a"
+  ],
+  "male": [
+   "s0-male.m4a"
+  ]
+ },
+ "secs": {
+  "female": [
+   650.0
+  ],
+  "male": [
+   656.0
+  ]
+ },
+ "counts": {
+  "items": 16,
+  "total": 16,
+  "subjectGenders": 2,
+  "expect": 2
+ },
+ "items": {
+  "tax_agent_1-gichul-r52-g2-acct-q15-c1": {
+   "s": 0,
+   "q": [
+    0.05,
+    16.44
+   ],
+   "qm": [
+    0.05,
+    16.95
+   ]
+  },
+  "tax_agent_1-gichul-r52-g2-acct-q15-c3": {
+   "s": 0,
+   "q": [
+    16.79,
+    28.8
+   ],
+   "qm": [
+    17.3,
+    29.27
+   ]
+  },
+  "tax_agent_1-gichul-r57-g1-taxlaw-q73-c2": {
+   "s": 0,
+   "q": [
+    29.15,
+    44.74
+   ],
+   "qm": [
+    29.62,
+    45.29
+   ]
+  },
+  "tax_agent_1-gichul-r57-g1-taxlaw-q73-c3": {
+   "s": 0,
+   "q": [
+    45.09,
+    58.9
+   ],
+   "qm": [
+    45.64,
+    60.2
+   ]
+  },
+  "tax_agent_1-gichul-r61-g1-taxlaw-q66-c3": {
+   "s": 0,
+   "q": [
+    59.25,
+    154.06
+   ],
+   "qm": [
+    60.55,
+    159.26
+   ]
+  },
+  "tax_agent_1-gichul-r53-g2-acct-q09-c3": {
+   "s": 0,
+   "q": [
+    154.41,
+    177.69
+   ],
+   "qm": [
+    159.61,
+    182.45
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q35-c1": {
+   "s": 0,
+   "q": [
+    178.04,
+    224.96
+   ],
+   "qm": [
+    182.8,
+    229.61
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q35-c2": {
+   "s": 0,
+   "q": [
+    225.31,
+    272.38
+   ],
+   "qm": [
+    229.96,
+    276.97
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q35-c3": {
+   "s": 0,
+   "q": [
+    272.73,
+    319.75
+   ],
+   "qm": [
+    277.32,
+    324.32
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q35-c4": {
+   "s": 0,
+   "q": [
+    320.1,
+    367.13
+   ],
+   "qm": [
+    324.67,
+    371.66
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q35-c5": {
+   "s": 0,
+   "q": [
+    367.48,
+    414.44
+   ],
+   "qm": [
+    372.01,
+    419.06
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q37-c1": {
+   "s": 0,
+   "q": [
+    414.79,
+    461.3
+   ],
+   "qm": [
+    419.41,
+    466.19
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q37-c2": {
+   "s": 0,
+   "q": [
+    461.65,
+    508.51
+   ],
+   "qm": [
+    466.54,
+    513.63
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q37-c3": {
+   "s": 0,
+   "q": [
+    508.86,
+    555.15
+   ],
+   "qm": [
+    513.98,
+    560.65
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q37-c4": {
+   "s": 0,
+   "q": [
+    555.5,
+    602.26
+   ],
+   "qm": [
+    561.0,
+    608.01
+   ]
+  },
+  "tax_agent_1-gichul-r60-g2-acct-q37-c5": {
+   "s": 0,
+   "q": [
+    602.61,
+    649.72
+   ],
+   "qm": [
+    608.36,
+    655.7
+   ]
+  }
+ }
+}
