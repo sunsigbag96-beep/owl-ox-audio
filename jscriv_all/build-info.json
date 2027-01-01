@@ -2,9 +2,9 @@
  "examId": "jscriv_all",
  "order": 26,
  "name": "법무사 1차",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "ef384d9a",
- "cacheName": "owl-frame-jscriv_all-ef384d9a",
+ "builtAt": "2027-01-01T13:30:19+09:00",
+ "buildHash": "647c03ff",
+ "cacheName": "owl-frame-jscriv_all-647c03ff",
  "total": 15675,
  "counts": {
   "ox": 15675,
@@ -153,12 +153,12 @@
   "src/jscriv_1/data/questions/s6.json": "d0e89564c788847c197c058351ce85960c40f434ef2afb2fab54410b7e262058",
   "src/judicial_scrivener/data/questions/s7.json": "6b18f61a6f01b3452112e54ddaadab3867cf21ed5d9db95c174430a0a8f64678",
   "src/jscriv_1/data/questions/s7.json": "3b11f66b3101716092dadf0f339e42a485bfa6318546c0e5164674b47dbf3b9a",
-  "audio_index": "041eda0db996ebf837a7869095419a95922d941dd37bb6be49e166b56d5b66a8"
+  "audio_index": "29012e1d0e9eeedf9b18acad6c992c8cad8feb222b01718bd6c52ab7c905213a"
  },
  "iconMode": "copied",
  "files": 24,
- "distBytes": 52816684,
- "distMB": 50.37,
+ "distBytes": 52829374,
+ "distMB": 50.38,
  "sourceCommit": "4978323fe",
  "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"
 }

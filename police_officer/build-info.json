@@ -2,16 +2,16 @@
  "examId": "police_officer",
  "order": 31,
  "name": "경찰공무원",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "0936bfae",
- "cacheName": "owl-frame-police_officer-0936bfae",
+ "builtAt": "2027-01-01T13:30:19+09:00",
+ "buildHash": "a2269ecc",
+ "cacheName": "owl-frame-police_officer-a2269ecc",
  "total": 3412,
  "counts": {
   "ox": 3412,
   "calc": 0,
   "short": 0
  },
- "withAudio": 3405,
+ "withAudio": 3412,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "헌법",
    "round": "필기",
    "total": 771,
-   "withAudio": 769,
+   "withAudio": 771,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -29,7 +29,7 @@
    "name": "형사법",
    "round": "필기",
    "total": 1355,
-   "withAudio": 1351,
+   "withAudio": 1355,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 16
@@ -39,7 +39,7 @@
    "name": "경찰학",
    "round": "필기",
    "total": 1286,
-   "withAudio": 1285,
+   "withAudio": 1286,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 13
@@ -66,16 +66,16 @@
   "exams/police_const_law/main/s0.json": "13872cabd676496aee3431408b39555f5abc3b850405f787643c599fef3b03cd",
   "exams/police_crim_law/main/s0.json": "bf7b419ea4fe74b4d5cc03fa0fa8b4c2443b3e0e2e7123fd5e047823b9c5abb3",
   "exams/police_admin/main/s0.json": "e0c699ecbc5f777249f6a6831986bfd8f470195a9bf2b253c4d425d54c0c94e5",
-  "audio_index": "09c89c710d7048bd69be8859ce28932843fcb7febaf96a8d1a062d37eee05576",
-  "data/questions/s0.json": "c02fdec0f29de41303ff8a80f6c46bcfc08f34a100f39cbf5f3233af294d9ddf",
-  "data/questions/s1.json": "cf5516007eb279a25790383bd8eaa1985b122c96ab73cf45293bc64253bf45f6",
-  "data/questions/s2.json": "6261568cd69d71ea12312d8b5c700deb9ca2b6e846e94c11db301e1337b75ca1",
-  "data/exam.json": "46438a8246ba7028480fb4ec6c85eb258a0eeb564710980361f9a5b3a915ecf5"
+  "audio_index": "885691fa15a77f61f2811579cf08d07464f8be21b6002b4befb0e3a43ee89069",
+  "data/questions/s0.json": "eab24335065ef6df600793194fba68a5b1aad0382efd9ce22cb3fc1c92b41195",
+  "data/questions/s1.json": "141f38fdbc08c0acf0c7f56c826138c66482aac90af4f3b66cec829e9396f4ed",
+  "data/questions/s2.json": "84c9821ba045acda85e6db3eeb488280eb51e2fcf412e263ecf73f99d814b633",
+  "data/exam.json": "ac3d5575a57a636afa1de7faa4e5eaf07002f6d6547828794dc702721490ecf7"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 11851406,
- "distMB": 11.3,
+ "distBytes": 11864158,
+ "distMB": 11.31,
  "sourceCommit": "466da0e03a3e4ddd8ed554813ca30a5a7197d35e",
  "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"
 }

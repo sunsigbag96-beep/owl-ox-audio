@@ -2,9 +2,9 @@
  "examId": "jutaek",
  "order": 1,
  "name": "주택관리사보",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "c4084da9",
- "cacheName": "owl-frame-jutaek-myox21",
+ "builtAt": "2027-01-01T13:30:19+09:00",
+ "buildHash": "5a663a62",
+ "cacheName": "owl-frame-jutaek-myox22",
  "total": 17095,
  "counts": {
   "ox": 15957,
@@ -88,11 +88,11 @@
   "exams/jutaek/merged/s2.json": "de894a29ba0a3f6b3532e090f90cf8c43bf1c9661215d635d39c1b6b969291c8",
   "exams/jutaek/merged/s3.json": "0a89e6ab23e2f52fd04b62a54e0af623c4b603e054c948d271541cc7f7630ff9",
   "exams/jutaek/merged/s4.json": "34afbcbf3d88e5bdd2271585c94a185b4ac682a7588d8ba88d36474913bbf376",
-  "audio_index": "51f77a41dbc24ade4304be01c13ca714075c92d96a579fed988e3c1ff486545f",
+  "audio_index": "854b1767371b09b3153d25fd885751ff44b270872c3b8e5faecbc78557f6cbfb",
   "catalog": "12b10180b2846e156cde762965ca050d571558efa6985f75b8401475d7d22df4"
  },
  "iconMode": "copied",
  "files": 20,
- "distBytes": 52797912,
- "distMB": 50.35
+ "distBytes": 52812455,
+ "distMB": 50.37
 }

@@ -3,7 +3,7 @@
  "order": 1,
  "name": "변리사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-01T04:17:54+09:00",
+ "builtAt": "2027-01-01T13:30:19+09:00",
  "buildHash": "b5bf14e2",
  "cacheName": "owl-frame-byeonri_all-b5bf14e2",
  "unified": {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 3789,
     "source": "patent_attorney_1",
-    "sourceBuildHash": "530dbb6a",
+    "sourceBuildHash": "069c9129",
     "withAudio": 3778,
     "subjects": 3
    },
@@ -49,7 +49,7 @@
   "children": {
    "1cha": {
     "sw": "disabled (셸 SW가 캐시)",
-    "bytes": 16609433
+    "bytes": 16623250
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
@@ -63,7 +63,7 @@
  },
  "files": 848,
  "fileCount": 848,
- "distBytes": 489702311,
+ "distBytes": 489716128,
  "fileList": [
   "index.html",
   "manifest.webmanifest",

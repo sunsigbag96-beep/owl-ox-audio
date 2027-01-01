@@ -2,9 +2,9 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2027-01-01T07:22:10+09:00",
- "buildHash": "dabf10de",
- "cacheName": "owl-frame-admin_scrivener-dabf10de",
+ "builtAt": "2027-01-01T13:30:19+09:00",
+ "buildHash": "49f8219d",
+ "cacheName": "owl-frame-admin_scrivener-49f8219d",
  "total": 2957,
  "counts": {
   "ox": 2957,
@@ -67,11 +67,11 @@
   "exams/admin_scrivener/main/s0.json": "f16578eec63e1b510b8730bb34dbb88cef8b4ef0e8e491daa894e5eef0c8d4e4",
   "exams/admin_scrivener/main/s1.json": "fde25e19a0e4ec09a4139a22ddd2a4aec5747ba6992eebd523348c9b368d2035",
   "exams/admin_scrivener/main/s2.json": "29cfa928d9c045cab133f6724d4397f2545981b85dc7e5ed2af8b99320586a36",
-  "audio_index": "b62c0564b932b6b105ea2f531713152fc4af40c60652add9b5be54352213f104",
+  "audio_index": "7816c757602009eb2fdbf0de4d2e333d4804bd8ad7ec260ddca2a5a144f426f8",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 10326988,
- "distMB": 9.85
+ "distBytes": 10341595,
+ "distMB": 9.86
 }

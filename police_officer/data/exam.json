@@ -7,7 +7,7 @@
  "shortName": "경찰공무원OX",
  "appTitle": "부엉이 경찰공무원 기출 OX 문제집",
  "appName": "부엉이 경찰공무원 기출 OX 문제집",
- "description": "경찰공무원 순경 공개경쟁채용 필기시험 3과목 — 헌법(771문항·49개념) · 형사법(1,355문항·62개념) · 경찰학(1,286문항·75개념) — 을 경찰청 사이버경찰청 인터넷 원서접수 자료실 공개 기출 2022~2026년 10회차에서 선지별 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240문항)으로 재구성해 세부 개념 186개로 매핑한 문제집. 1개 앱에서 헌법·형사법·경찰학 3과목 전부, 1회 결제로 모든 과목이 열려요. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 3,405문항(검수 보류 7문항은 음성 제외).",
+ "description": "경찰공무원 순경 공개경쟁채용 필기시험 3과목 — 헌법(771문항·49개념) · 형사법(1,355문항·62개념) · 경찰학(1,286문항·75개념) — 을 경찰청 사이버경찰청 인터넷 원서접수 자료실 공개 기출 2022~2026년 10회차에서 선지별 1:1 OX 3,412문항(기출 3,172 + 자체 창작 240문항)으로 재구성해 세부 개념 186개로 매핑한 문제집. 1개 앱에서 헌법·형사법·경찰학 3과목 전부, 1회 결제로 모든 과목이 열려요. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도 필터·과목별 성취도·아나운서 음성 3,412문항(100%).",
  "brand": {
   "sub": "3과목 · 1:1 OX 3,412 · 186개념",
   "mascotVariant": {
@@ -110,7 +110,8 @@
    "qonly_poladmin_20261230_w5",
    "qonly_poladmin_20261230_w6",
    "master_policeadmin_20261230_w9",
-   "police_rerecord_20261231"
+   "police_rerecord_20261231",
+   "muse33_rerecord_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -210,7 +211,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 3405,
+ "withAudio": 3412,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -223,14 +224,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 769,
+   "withAudio": 771,
    "audioCounts": {
-    "ox": 769,
+    "ox": 771,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 769,
-   "audioComplete": false,
+   "oxWithAudio": 771,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -243,14 +244,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 176,
+     "withAudio": 177,
      "audioCounts": {
-      "ox": 176,
+      "ox": 177,
       "calc": 0,
       "short": 0
      },
      "ox": 177,
-     "oxWithAudio": 176,
+     "oxWithAudio": 177,
      "hiddenShort": 0
     },
     {
@@ -262,14 +263,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 112,
+     "withAudio": 113,
      "audioCounts": {
-      "ox": 112,
+      "ox": 113,
       "calc": 0,
       "short": 0
      },
      "ox": 113,
-     "oxWithAudio": 112,
+     "oxWithAudio": 113,
      "hiddenShort": 0
     },
     {
@@ -361,14 +362,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1351,
+   "withAudio": 1355,
    "audioCounts": {
-    "ox": 1351,
+    "ox": 1355,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1351,
-   "audioComplete": false,
+   "oxWithAudio": 1355,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -381,14 +382,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 94,
+     "withAudio": 95,
      "audioCounts": {
-      "ox": 94,
+      "ox": 95,
       "calc": 0,
       "short": 0
      },
      "ox": 95,
-     "oxWithAudio": 94,
+     "oxWithAudio": 95,
      "hiddenShort": 0
     },
     {
@@ -571,14 +572,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 74,
+     "withAudio": 77,
      "audioCounts": {
-      "ox": 74,
+      "ox": 77,
       "calc": 0,
       "short": 0
      },
      "ox": 77,
-     "oxWithAudio": 74,
+     "oxWithAudio": 77,
      "hiddenShort": 0
     },
     {
@@ -689,14 +690,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1285,
+   "withAudio": 1286,
    "audioCounts": {
-    "ox": 1285,
+    "ox": 1286,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1285,
-   "audioComplete": false,
+   "oxWithAudio": 1286,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -880,14 +881,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 141,
+     "withAudio": 142,
      "audioCounts": {
-      "ox": 141,
+      "ox": 142,
       "calc": 0,
       "short": 0
      },
      "ox": 142,
-     "oxWithAudio": 141,
+     "oxWithAudio": 142,
      "hiddenShort": 0
     },
     {
