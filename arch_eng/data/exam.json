@@ -3,13 +3,13 @@
  "examId": "arch_eng",
  "order": 65,
  "name": "건축기사",
- "nameLong": "건축기사 필기 30문항(핵심 10개념 정예) — 한국산업인력공단(Q-Net) · 국가기술자격",
+ "nameLong": "건축기사 필기 기출 OX 500행(125문항 × 4선지 · 2024년 1회·2회·3회 공개 기출 복원 · 125개념 · 자체 창작 0) — 2027 개편 4과목(건축계획 및 설계·건축시공·건축구조·건축설비) · 한국산업인력공단(Q-Net)",
  "shortName": "건축기사 OX",
  "appTitle": "부엉이 건축기사 기출 OX 문제집",
  "appName": "부엉이 건축기사 기출 OX 문제집",
- "description": "건축기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027년 개편 4과목 체계의 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+ "description": "건축기사 필기 4과목(건축계획 및 설계, 건축시공, 건축구조, 건축설비) OX 문제집. 2024년 1회·2회·3회 공개 기출 복원 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행으로 옮기고 125개념으로 매핑했어요. 자체 창작 문항 0건. 2027년 1월 1일부터 건축기사 필기는 4과목 80문항·120분으로 개편되어 건축관계법규 과목이 폐지되고 건축 법령 분석이 건축계획 및 설계에 들어갔어요 — 이 앱은 2024년 기출 당시 5과목(건축계획·건축시공·건축구조·건축설비·건축관계법규 각 25문항) 구분을 지켜 2027 4과목 체계로 묶어(건축계획 및 설계 200행 = 건축계획 100 + 건축관계법규 100) 담았어요. 과목당 100점 만점 매 과목 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
  "brand": {
-  "sub": "필기 10개념 30문항 · 정예",
+  "sub": "4과목 · 1:1 OX 500 · 125개념",
   "mascotVariant": {
    "id": "bronze-arch",
    "label": "딥 앤티크 건축 부엉이",
@@ -43,21 +43,24 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국산업인력공단(Q-Net) 건축기사 출제기준(2027.1.1~2031.12.31 · 2027년 개편 4과목 80문항·120분 — 건축계획 및 설계·건축시공·건축구조·건축설비) 확인(2026-12-28) · 10개념 핵심 정예 30문항 범위 한정판",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국산업인력공단(Q-Net) 건축기사 필기 출제기준 2027.1.1~2031.12.31 개편 확인(2027-01-01): 2027-01-01부터 4과목 80문항·120분(건축계획 및 설계·건축시공·건축구조·건축설비), 건축관계법규 폐지 — 건축 법령 분석은 건축계획 및 설계에 포함 · 이 앱은 개편 전 2024년 기출(당시 5과목: 건축계획·건축시공·건축구조·건축설비·건축관계법규 각 25문항) 125문항 4지선다 1:1 OX 500행 · 125개념 · 자체 창작 0 · 2027-01-01 조립",
+  "builtAt": "2027-01-01",
   "allowShort": false
  },
  "rounds": [
   {
    "name": "필기",
    "subjects": [
-    0
+    0,
+    1,
+    2,
+    3
    ]
   }
  ],
  "schedule": {
   "basis": "한국산업인력공단(Q-Net) 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27) · 고용노동부 공고 제2026-518호 2027년도 국가기술자격 검정시행계획(2026-11-23) · 큐넷 시험일정 확인(2026-12-28) — 2027년 정기 기사 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험(CBT) 2027-02-12~03-02 · 필기 합격(예정)자 발표 2027-03-10 · 실기 원서접수 2027-03-22~03-25 · 실기시험 2027-04-17~05-04 · 최종 합격발표 1차 2027-06-04 / 2차 2027-06-11 · 연 3회(제1~3회)",
-  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 회차별 시험장·변경 여부·종목별 세부 시험일은 큐넷 공고에서 확인해 주세요. 이 앱은 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 2027년 1월 1일부터 건축기사 필기는 4과목(건축계획 및 설계·건축시공·건축구조·건축설비) 80문항·120분으로 바뀌어요.",
+  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 회차별 시험장·변경 여부·종목별 세부 시험일은 큐넷 공고에서 확인해 주세요. 2027년 1월 1일부터 건축기사 필기는 4과목(건축계획 및 설계·건축시공·건축구조·건축설비) 80문항·120분으로 바뀌었고, 건축관계법규 과목은 폐지되어 건축 법령 분석이 건축계획 및 설계에 들어갔어요. 이 앱은 공개 기출 복원 2024년 1회·2회·3회 125문항을 4지선다 1:1 OX 500행(125개념 · 자체 창작 0)으로 담았고, 문항은 2024년 기출 당시 5과목 구분(건축계획·건축시공·건축구조·건축설비·건축관계법규)을 지켜 2027 4과목 체계로 묶었어요(건축계획 및 설계 = 건축계획 100행 + 건축관계법규 100행).",
   "sessions": {
    "필기": {
     "examDate": "2027-02-12",
@@ -74,7 +77,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 건축기사 출제기준(2027.1.1~2031.12.31 · 4과목 80문항·120분) 확인(2026-12-28) — 필기: 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기: 건축시공 실무 필답형 3시간 100점 만점 60점 이상 · 이 앱은 핵심 10개념 30문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 건축기사 출제기준(2027.1.1~2031.12.31 · 4과목 80문항·120분) 확인(2026-12-28) — 필기: 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기: 건축시공 실무 필답형 3시간 100점 만점 60점 이상 · 이 앱은 공개 기출 2024년 1회·2회·3회 125문항 4지선다 1:1 OX 500행(2027 4과목 125개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가 · 과락 40%",
@@ -82,7 +85,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "건축기사 필기는 2027년 1월 1일부터 4과목(건축계획 및 설계·건축시공·건축구조·건축설비) 과목당 20문항 총 80문항·120분 객관식이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 기존 건축관계법규 내용은 1과목 건축계획 및 설계의 건축설계 분석 검토 안으로 들어갔어요. 실기는 건축시공 실무 필답형 3시간이에요. 이 앱은 4과목 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "건축기사 필기는 2027년 1월 1일부터 4과목(건축계획 및 설계·건축시공·건축구조·건축설비) 과목당 20문항 총 80문항·120분 객관식이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 기존 건축관계법규 내용은 1과목 건축계획 및 설계의 건축설계 분석 검토 안으로 들어갔어요. 실기는 건축시공 실무 필답형 3시간이에요. 이 앱은 공개 기출 복원 2024년 1회·2회·3회 125문항을 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 2024년 기출 당시에는 5과목(건축계획·건축시공·건축구조·건축설비·건축관계법규)이었고, 이 앱은 그 5과목 구분을 2027 4과목 체계로 묶어 건축계획 및 설계 200행(건축계획 100 + 건축관계법규 100)·건축시공 100·건축구조 100·건축설비 100으로 담았어요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -91,7 +94,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "arch_eng_final20"
+   "arch_eng_final20",
+   "arch_eng_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -139,7 +143,7 @@
     "price": "₩9,900",
     "period": "/1회",
     "badge": "추천",
-    "note": "한 번 결제로 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "note": "한 번 결제로 건축기사 필기 전 과목(4과목 500문항) 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
     "listPrice": "₩9,900",
     "discount": "1회 결제 · 자동결제 없음",
     "duration": "결제일부터 기간 제한 없이",
@@ -178,231 +182,1519 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceShort": "062~071 final-20 건축기사 OX 마스터세트 기반 자체 창작 변형 30문항",
-  "sourceNotice": "이 앱의 문항은 한국산업인력공단 건축기사 필기 출제기준(2027.1.1~2031.12.31 · 4과목 80문항·120분)과 2026-12-28 현행 건축 법령을 바탕으로 직접 작성한 자체 창작 변형 30문항입니다. 실제 필기 4과목 80문항의 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단(Q-Net) 건축기사 필기 · silgi.kr 공개 기출 복원 2024년 1회·2회·3회 125문항",
+  "sourceShort": "건축기사 필기 공개 기출 복원 2024년 1회·2회·3회 125문항 × 4선지 = 선지별 1:1 OX 500행(2027 4과목 74단원 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 1:1 OX 500행(125문항 × 4선지)은 silgi.kr에 공개된 건축기사 필기 기출 복원 2024년 1회(45문항)·2회(40문항)·3회(40문항)의 4지선다 선지를 공개 정답과 대조해 선지별 O/X 평서문으로 옮긴 것입니다. 자체 창작 문항은 0건입니다. 2024년 기출 당시 과목 구분은 건축계획·건축시공·건축구조·건축설비·건축관계법규(각 25문항 수록)였으며, 2027년 1월 1일 시행 출제기준 개편(4과목 80문항·120분: 건축계획 및 설계·건축시공·건축구조·건축설비, 건축관계법규 폐지)에 맞춰 앱의 과목을 4과목으로 묶어 담았습니다(건축계획 및 설계 = 2024년 건축계획 100행 + 건축관계법규 100행). 공식 기출 원본(한국산업인력공단)과의 대조는 하지 않았고 공개 복원본을 기준으로 했으며, 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 해설은 선지별 3단(핵심·보충·함정/출처)이며 아나운서 음성은 500문항(100%)에 들어 있습니다. 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 30,
+ "total": 500,
  "counts": {
-  "ox": 30,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "건축기사 필기",
+   "name": "건축계획 및 설계",
    "round": "필기",
-   "total": 30,
+   "total": 200,
    "counts": {
-    "ox": 30,
+    "ox": 200,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 30,
+   "withAudio": 200,
    "audioCounts": {
-    "ox": 30,
+    "ox": 200,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 30,
+   "oxWithAudio": 200,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "건폐율과 용적률",
-     "total": 3,
+     "name": "병원건축",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "피난계획과 방화구획",
-     "total": 3,
+     "name": "사무소건축",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "철근콘크리트 피복과 정착",
-     "total": 3,
+     "name": "서양건축사",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "강구조 접합과 좌굴",
-     "total": 3,
+     "name": "미술관건축",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "기초 형식과 말뚝기초",
-     "total": 3,
+     "name": "주택건축",
+     "total": 12,
      "counts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "콘크리트 양생과 거푸집",
-     "total": 3,
+     "name": "공동주택",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 6,
-     "name": "방수공사와 조적공사",
-     "total": 3,
+     "name": "주거단지계획",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 7,
-     "name": "급배수 설비와 트랩·통기",
-     "total": 3,
+     "name": "전시건축",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 8,
-     "name": "단열·결로와 환기",
-     "total": 3,
+     "name": "학교건축",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 9,
-     "name": "건축허가와 사용승인",
-     "total": 3,
+     "name": "공장건축",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "도서관건축",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "호텔건축",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "극장건축",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "한국건축사",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "은행건축",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "상업건축",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "면적 산정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "내화구조",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "지하층",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "국토계획",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "건축물 높이",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "건축법 적용범위",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "지하층 피난",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 23,
+     "name": "용도지역",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 24,
+     "name": "지구단위계획",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 25,
+     "name": "비상용승강기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 26,
+     "name": "용어 정의",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 27,
+     "name": "공개공지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 28,
+     "name": "피난시설",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 29,
+     "name": "주차장",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 30,
+     "name": "피난계단",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 31,
+     "name": "착공신고",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 32,
+     "name": "부설주차장",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 33,
+     "name": "건축기준 오차",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 34,
+     "name": "건축지도원",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 35,
+     "name": "노외주차장",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "건축시공",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "도장공사",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "거푸집공사",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "콘크리트공사",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "공사관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "토공사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "목공사",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "공정관리",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "미장공사",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "커튼월공사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "계약제도",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "시공계획",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "건축재료",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "품질관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "방수공사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "건축구조",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "구조역학",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "철근콘크리트",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "audioCounts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 40,
+     "oxWithAudio": 40,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "토질·기초",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "내진설계",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "강구조",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "건축설비",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "건축환경·단열",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "급수·배관",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "공기조화·습공기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "급수·펌프",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "난방설비",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "건축환경·열환경",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "전기설비",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "냉동설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "공기조화방식",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "환기·실내공기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "수송설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "배수·통기설비",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "배수설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "소방설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "공기조화·부하",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "건축환경·음향",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "공기조화·에너지절약",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "급수설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "오수·정화설비",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],

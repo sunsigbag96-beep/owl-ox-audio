@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 건축기사 기출 OX 문제집",
   "short_name": "건축기사 OX",
-  "description": "건축기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027년 개편 4과목 체계의 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+  "description": "건축기사 필기 4과목(건축계획 및 설계, 건축시공, 건축구조, 건축설비) OX 문제집. 2024년 1회·2회·3회 공개 기출 복원 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 1:1 OX 500행으로 옮기고 125개념으로 매핑했어요. 자체 창작 문항 0건. 2027년 1월 1일부터 건축기사 필기는 4과목 80문항·120분으로 개편되어 건축관계법규 과목이 폐지되고 건축 법령 분석이 건축계획 및 설계에 들어갔어요 — 이 앱은 2024년 기출 당시 5과목(건축계획·건축시공·건축구조·건축설비·건축관계법규 각 25문항) 구분을 지켜 2027 4과목 체계로 묶어(건축계획 및 설계 200행 = 건축계획 100 + 건축관계법규 100) 담았어요. 과목당 100점 만점 매 과목 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#1C1909",
   "theme_color": "#5C541F",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
