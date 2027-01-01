@@ -1,0 +1,91 @@
+{
+ "examId": "erp_info_hr_1",
+ "order": 92,
+ "name": "ERP정보관리사 인사 1급",
+ "builtAt": "2027-01-02T00:10:39+09:00",
+ "buildHash": "0b84226b",
+ "cacheName": "owl-frame-erp_info_hr_1-0b84226b",
+ "total": 462,
+ "counts": {
+  "ox": 462,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 462,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "이론",
+   "round": "필기",
+   "total": 358,
+   "withAudio": 358,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5,
+   "parts": 1
+  },
+  {
+   "si": 1,
+   "name": "실무",
+   "round": "필기",
+   "total": 104,
+   "withAudio": 104,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 3,
+   "parts": 1
+  }
+ ],
+ "units": 8,
+ "conceptRooms": 112,
+ "parts": 2,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — ERP정보관리사 인사 1급(erp_info_hr_1 · 92호) · 2027-01-01 최신 폼 프레임 승계 · MUSE1_48 최종본 OK 462행(HOLD 38행 제외) · BANGGLE_AUDIO_02B 음성",
+ "difficulty": {
+  "total": 462,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 462,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "erphr1_20270101"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 5d3c774687 · erphr1_20270101/"
+  ]
+ },
+ "sourceSnapshot": {
+  "styles.css": "68ea6ecce6b04b070ab8f035ae7e3852e5a3c0a0af9ffa7f00d562e95d8f4221",
+  "index.html": "e6a1d1ceee145402e4288a899dfe14124ee117fdd95ea881efc3b4a5b2499790",
+  "manifest.webmanifest": "37dfebe45abd3c1b3bfe87f3ccc5717a287ee46d76c7ab642e68f353089f602a",
+  "sw.js": "7ff07558c4a027203bda6f90c3ddd59f75f2cd09b7db9a637231bb9357c1433e",
+  "app.js": "a7e31e611eae317b9a71b6250dbcb0eef2fbb0f90ab2955b6dab5d5ed6af9f7d",
+  "data/neighbors.json": "96ab92981fa6ce1c8d130738d5be0536699484bd6a8afa449bf8630ded6e817a",
+  "data/exam.json": "b4bb7149423e49923ff48a4ce49ace89053e04b7e62333bf73fd41c40e9966bb",
+  "data/ach-index.json": "1d6aac55166cb4dea6b4ad97b7f408b863f1ca8f1dec57316976473111fdbe81",
+  "data/questions/s0.json": "04b70ea193fdd010fc7c16e6376c260bae0b3e9781b4ad53366cdde97e0bb536",
+  "data/questions/s1.json": "795cb5825d2eb61da614c7089db6ebfab9d5e4723643b9a9616cf52a7ca66b6e",
+  "data/audio/index.json": "a18108fb7b749ec6f0e35401fc83566934920d9cf996c972aa8c552c038a33f6",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 2718613,
+ "distMB": 2.59
+}

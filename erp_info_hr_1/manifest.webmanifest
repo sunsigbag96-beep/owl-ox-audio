@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 ERP정보관리사 인사 1급 기출 OX 문제집",
+  "short_name": "ERP인사1급OX",
+  "description": "ERP정보관리사 인사 1급 필기(한국생산성본부 KPC) 문제집. iamoff.tistory.com에 공개된 ERP정보관리사 인사 1급 기출 복원 (2019년 3회(72회)·4회(73회)·5회(74회)·6회(75회) 이론·실무 125문항 × 4선지) 중 HOLD 38행(10문항)을 제외한 OK 462행(116문항)의 선지를 공개 정답표와 대조해 선지별 1:1 OX 평서문으로 옮겼어요. 이론 358행·실무 104행 · 8단원 112개념 · 자체 창작 문항 0건. 모든 OX 문항이 발문 없는 1:1 OX 평서문이고, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 462문항(100%)을 담았어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1B13",
+  "theme_color": "#2A5A3F",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
