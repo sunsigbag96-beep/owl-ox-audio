@@ -2252,13 +2252,13 @@ body.demo-customer .topbar { top: var(--demo-bar-h, 30px); }
 .study-sheet-wrap.open .study-sheet-backdrop { opacity: 1; }
 .study-sheet-wrap.open .study-sheet { transform: translateY(0); }
 .study-sheet-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; }
-.study-sheet-head h3 { margin: 0; font-size: 17px; font-weight: 900; color: var(--navy); }
-.study-sheet-close { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--navy-soft); color: var(--navy); font-size: 15px; font-weight: 800; }
+.study-sheet-head h3 { margin: 0; font-size: 17px; font-weight: 900; color: #14243E; }
+.study-sheet-close { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #E8EEF7; color: #14243E; font-size: 15px; font-weight: 800; }
 .study-sheet .sheet-grip { background: #DCE3ED; }
 .subj-sheet .essence-box.compact { margin: 2px 0 10px; }
 .subj-sheet .type-filter { margin-top: 0; }
 .subj-sheet-extra { margin-top: 10px; }
-.subj-sheet .sh-note, .study-sheet .sh-note { margin: 10px 2px 0; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.45; text-align: center; }
+.subj-sheet .sh-note, .study-sheet .sh-note { margin: 10px 2px 0; font-size: 11px; font-weight: 700; color: #55657E; line-height: 1.45; text-align: center; }
 
 /* 다크 시트(쇼츠형 학습 화면 안) */
 .study-screen.theme-dark .study-sheet { background: var(--sk-sheet-bg, #13223b); color: #f8fafc; border-top: 1.5px solid var(--sk-sheet-border, rgba(246, 196, 83, .45)); box-shadow: 0 -10px 30px rgba(0, 0, 0, .45); }

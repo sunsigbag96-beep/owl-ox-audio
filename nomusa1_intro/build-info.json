@@ -2,9 +2,9 @@
  "examId": "nomusa1_intro",
  "order": 25,
  "name": "공인노무사 1차 입문",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "ddbba7f1",
- "cacheName": "owl-frame-nomusa1_intro-ddbba7f1",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "6fc63ebc",
+ "cacheName": "owl-frame-nomusa1_intro-6fc63ebc",
  "total": 6576,
  "counts": {
   "ox": 6576,

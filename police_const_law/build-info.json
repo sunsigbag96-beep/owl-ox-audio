@@ -2,9 +2,9 @@
  "examId": "police_const_law",
  "order": 31,
  "name": "경찰공무원 헌법",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "e140e9aa",
- "cacheName": "owl-frame-police_const_law-e140e9aa",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "26eaad1b",
+ "cacheName": "owl-frame-police_const_law-26eaad1b",
  "total": 771,
  "counts": {
   "ox": 771,

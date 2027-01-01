@@ -2,9 +2,9 @@
  "examId": "gong_9_english",
  "order": 36,
  "name": "9급 영어",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "d5470838",
- "cacheName": "owl-frame-gong_9_english-d5470838",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "7ec7728c",
+ "cacheName": "owl-frame-gong_9_english-7ec7728c",
  "total": 88,
  "counts": {
   "ox": 88,

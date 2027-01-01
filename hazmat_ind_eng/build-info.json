@@ -2,9 +2,9 @@
  "examId": "hazmat_ind_eng",
  "order": 51,
  "name": "위험물산업기사",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "50a5fc8e",
- "cacheName": "owl-frame-hazmat_ind_eng-50a5fc8e",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "9f8130f9",
+ "cacheName": "owl-frame-hazmat_ind_eng-9f8130f9",
  "total": 80,
  "counts": {
   "ox": 80,

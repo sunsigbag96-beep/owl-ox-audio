@@ -2,9 +2,9 @@
  "examId": "civil_eng",
  "order": 64,
  "name": "토목기사",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "b2deb2d2",
- "cacheName": "owl-frame-civil_eng-b2deb2d2",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "2c669b3d",
+ "cacheName": "owl-frame-civil_eng-2c669b3d",
  "total": 30,
  "counts": {
   "ox": 30,

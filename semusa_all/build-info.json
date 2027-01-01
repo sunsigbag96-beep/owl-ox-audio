@@ -3,9 +3,9 @@
  "order": 1,
  "name": "세무사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "7f69b4aa",
- "cacheName": "owl-frame-semusa_all-7f69b4aa",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "478d8d90",
+ "cacheName": "owl-frame-semusa_all-478d8d90",
  "unified": {
   "tabs": [
    {

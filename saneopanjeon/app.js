@@ -1473,8 +1473,10 @@
     return (entries || []).filter(function (e) { return isEssenceItem(e.si, e.it) && qtVisible(e.it.qt || 'ox', e.si); });
   }
   function essenceNumValue(kind, si, ui) {
-    if (kind === 'all') return visibleTotal();
-    if (kind === 'total') return S.essence.ready ? essenceVisibleTotal() : null;
+    // (2027-01-01) 과목 설정 시트는 si 를 함께 넘긴다 — 'all'·'total' 을 그 과목 기준으로 센다. si 가 없으면(홈·과목 목록) 앱 전체 값.
+    var subj = (si != null && S.meta && S.meta.subjects) ? S.meta.subjects[si] : null;
+    if (kind === 'all') return subj ? visibleSubjectTotal(subj) : visibleTotal();
+    if (kind === 'total') return !S.essence.ready ? null : (subj ? essenceSubjectCount(si) : essenceVisibleTotal());
     if (kind === 'subj') return essenceSubjectCount(si);
     if (kind === 'unit') return essenceUnitCount(si, ui);
     return null;
@@ -1493,12 +1495,12 @@
       el.textContent = fmt(n);
     });
   }
-  function essenceToggleHTML(compact) {
+  function essenceToggleHTML(compact, si) {
     var on = essenceOn();
     return '<section class="essence-box' + (on ? ' on' : '') + (compact ? ' compact' : '') + '" id="essenceBox" aria-label="출제 범위 모드">' +
       '<div class="essence-toggle" role="group" aria-label="전체 문항 또는 엑기스 핵심 모드 고르기">' +
-        '<button type="button" class="ess-btn all' + (on ? '' : ' on') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (on ? 'false' : 'true') + '">전체 ' + essenceNumHTML('all') + '문항</button>' +
-        '<button type="button" class="ess-btn core' + (on ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (on ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('total') + '문항</button>' +
+        '<button type="button" class="ess-btn all' + (on ? '' : ' on') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (on ? 'false' : 'true') + '">전체 ' + essenceNumHTML('all', si) + '문항</button>' +
+        '<button type="button" class="ess-btn core' + (on ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (on ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('total', si) + '문항</button>' +
       '</div>' +
       '<p class="essence-note" id="essenceNote">🔥 엑기스 핵심 = 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 · 단원별 상위 30%</p>' +
     '</section>';
@@ -4509,11 +4511,51 @@
   }
 
   // ───────────────────────────────────────────────────── 귀로만 모드
+  // 🎧 출퇴근 귀로만 모드 큐 순서 (2027-01-01 사장님 지시 #66610)
+  //   — 개념방(conceptId) 안에서는 ★(중요도·빈출도) 가중 랜덤, 개념방끼리는 골고루 돌아가며(라운드 로빈) 뽑는다.
+  //   — 원문 데이터 순서(회차·개념 묶음)대로라 한 개념방 문항이 몰려 나오던 것을 방마다 고르게 섞는다.
+  function listenStarWeightedShuffle(list) {
+    // ★ 가중치 = 1 + ★개수 → ★가 많을수록 앞에 올 확률이 높다 (뽑을 때마다 남은 것들의 가중치 비례로 무작위 선택)
+    var pool = (list || []).slice(), out = [];
+    while (pool.length) {
+      var tot = 0, ws = [], i;
+      for (i = 0; i < pool.length; i++) { var w = 1 + essenceStarCount(pool[i] && pool[i].it); ws.push(w); tot += w; }
+      var r = Math.random() * tot, j = 0;
+      for (; j < pool.length - 1; j++) { r -= ws[j]; if (r < 0) break; }
+      out.push(pool.splice(j, 1)[0]);
+    }
+    return out;
+  }
+  function listenRoomOrder(entries) {
+    // 개념방(conceptId)별로 모아 방 안은 ★ 가중 랜덤으로 섞고, 방 순서는 무작위로 정해 한 방씩 번갈아(라운드 로빈) 뽑는다.
+    var rooms = {}, keys = [], seq = 0;
+    (entries || []).forEach(function (e) {
+      var it = e && e.it;
+      var key = (it && it.conceptId) ? String(it.conceptId) : ('__room_' + (seq++));
+      if (!rooms[key]) { rooms[key] = []; keys.push(key); }
+      rooms[key].push(e);
+    });
+    if (keys.length < 2) return listenStarWeightedShuffle(entries || []);
+    var roomOrder = shuffle(keys.slice());
+    var queues = {}, pos = {};
+    keys.forEach(function (k) { queues[k] = listenStarWeightedShuffle(rooms[k]); pos[k] = 0; });
+    var out = [], left = true;
+    while (left) {
+      left = false;
+      for (var i = 0; i < roomOrder.length; i++) {
+        var k = roomOrder[i];
+        if (pos[k] < queues[k].length) { out.push(queues[k][pos[k]]); pos[k] += 1; left = true; }
+      }
+    }
+    return out;
+  }
   function buildListen(pay, si, ui) {
     var items = [];
     var u = pay.units[ui];
     if (u) {
-      u.items.forEach(function (it) { if (it.qt === 'ox' && audioInfo(it)) items.push({ it: it, si: si, ui: ui }); });
+      var raw = [];
+      u.items.forEach(function (it) { if (it.qt === 'ox' && audioInfo(it)) raw.push({ it: it, si: si, ui: ui }); });
+      items = listenRoomOrder(raw);
     }
     return { si: si, ui: ui, items: items, idx: 0, phase: 'idle', answered: false, ok: null, playing: false, token: 0, repeatTimer: null, repeatDueAt: 0, repeatDelay: 0 };
   }
@@ -5190,7 +5232,7 @@
         '<div class="study-sheet subj-sheet" role="dialog" aria-modal="true" aria-label="학습 범위·유형 설정">' +
           '<div class="sheet-grip"></div>' +
           '<div class="study-sheet-head"><h3>⚙️ 학습 범위 · 유형 설정</h3><button type="button" class="study-sheet-close" id="subjectSheetClose" data-act="close-subject-settings" aria-label="설정 닫기">✕</button></div>' +
-          essenceToggleHTML(true) +
+          essenceToggleHTML(true, si) +
           typeFilterHTML(si) +
           (hasAudio ? '<div class="subj-sheet-extra"><button type="button" class="btn wide listen-ear" data-act="listen-subject" data-si="' + si + '" title="이 과목의 O/X 문제를 음성으로 들으며 답해요">🎧 귀로 듣기</button></div>' : '') +
           '<p class="sh-note">바꾸는 즉시 이 과목의 문항 수와 [바로 풀기] 범위에 반영돼요.</p>' +

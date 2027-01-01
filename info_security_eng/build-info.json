@@ -2,9 +2,9 @@
  "examId": "info_security_eng",
  "order": 59,
  "name": "정보보안기사",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "1d91af50",
- "cacheName": "owl-frame-info_security_eng-1d91af50",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "bf569b58",
+ "cacheName": "owl-frame-info_security_eng-bf569b58",
  "total": 30,
  "counts": {
   "ox": 30,

@@ -2,9 +2,9 @@
  "examId": "cpa_1",
  "order": 56,
  "name": "공인회계사(CPA) 1차",
- "builtAt": "2027-01-01T04:17:54+09:00",
- "buildHash": "355b1023",
- "cacheName": "owl-frame-cpa_1-355b1023",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "0121ea44",
+ "cacheName": "owl-frame-cpa_1-0121ea44",
  "total": 120,
  "counts": {
   "ox": 120,

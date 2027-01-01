@@ -3,9 +3,9 @@
  "order": 1,
  "name": "감정평가사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-01T13:01:47+09:00",
- "buildHash": "32518a02",
- "cacheName": "owl-frame-gamjeong_all-32518a02",
+ "builtAt": "2027-01-01T17:57:09+09:00",
+ "buildHash": "226ce668",
+ "cacheName": "owl-frame-gamjeong_all-226ce668",
  "unified": {
   "tabs": [
    {
