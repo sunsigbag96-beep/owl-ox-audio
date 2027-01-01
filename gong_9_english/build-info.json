@@ -2,16 +2,16 @@
  "examId": "gong_9_english",
  "order": 36,
  "name": "9급 영어",
- "builtAt": "2027-01-01T22:44:15+09:00",
- "buildHash": "b70b9a57",
- "cacheName": "owl-frame-gong_9_english-b70b9a57",
+ "builtAt": "2027-01-01T23:03:01+09:00",
+ "buildHash": "1822c6dc",
+ "cacheName": "owl-frame-gong_9_english-1822c6dc",
  "total": 1760,
  "counts": {
   "ox": 1760,
   "calc": 0,
   "short": 0
  },
- "withAudio": 1760,
+ "withAudio": 856,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -39,7 +39,7 @@
    "name": "독해",
    "round": "필기",
    "total": 904,
-   "withAudio": 904,
+   "withAudio": 0,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -77,11 +77,11 @@
   "exams/gong_9_english/main/s1.json": "e5449ba88cf2be5c621ecd12a5e61f15431a3323a303e294f9e1738d1e67cd89",
   "exams/gong_9_english/main/s2.json": "0c553ee57aa124270431f1c4e7381378d84d981c8e05fc3f9b5eddbd729a2eeb",
   "exams/gong_9_english/main/s3.json": "22b9239059f80c15a62bdf5ac0cd8e9290536cd7e80144be94182a528dbe14de",
-  "audio_index": "1431c5c203225ef8ca7471c50f120ff2aae17d6f9d6550b0d59d3e830048c8e8",
+  "audio_index": "07fa831e77e9f66c3c1b63de3f5f45bb7b8346662b278e8def22824360de723f",
   "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 5887822,
- "distMB": 5.62
+ "distBytes": 5752528,
+ "distMB": 5.49
 }
