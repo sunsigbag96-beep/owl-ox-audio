@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 ADsP 기출 OX 문제집",
   "short_name": "ADsP OX",
-  "description": "ADsP(데이터분석 준전문가) 3과목(데이터 이해·데이터분석 기획·데이터분석) v7.5 정예 80문항을 O/X로 익히는 문제집. 총점 60점 이상·과목별 40% 이상 과락 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 실제 시험 50문항과 다른, 3과목 핵심 쟁점만 담은 범위 한정판이에요.",
+  "description": "ADsP(데이터분석 준전문가) 3과목(데이터 이해·데이터 분석 기획·데이터 분석) 문제집. 공개 기출 복원자료에서 제41~51회 11회차에 걸쳐 뽑은 OX 498행을 3과목 19단원 410개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 3과목 50문항·90분·문항당 2점 객관식, 총점 60점 이상·과목별 40% 이상 과락 기준이며, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 498문항(100%)을 담았어요.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#141122",
   "theme_color": "#3A345E",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

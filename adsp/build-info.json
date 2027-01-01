@@ -2,75 +2,76 @@
  "examId": "adsp",
  "order": 19,
  "name": "ADsP(데이터분석 준전문가)",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "306a4972",
- "cacheName": "owl-frame-adsp-306a4972",
- "total": 80,
+ "builtAt": "2027-01-02T08:07:04+09:00",
+ "buildHash": "5aa5198a",
+ "cacheName": "owl-frame-adsp-5aa5198a",
+ "total": 498,
  "counts": {
-  "ox": 80,
+  "ox": 498,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 498,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "1과목 데이터 이해",
+   "name": "데이터 이해",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 100,
+   "withAudio": 100,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 4
   },
   {
    "si": 1,
-   "name": "2과목 데이터분석 기획",
+   "name": "데이터 분석 기획",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 100,
+   "withAudio": 100,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 2
+   "units": 4
   },
   {
    "si": 2,
-   "name": "3과목 데이터분석",
+   "name": "데이터 분석",
    "round": "필기",
-   "total": 48,
-   "withAudio": 48,
+   "total": 298,
+   "withAudio": 298,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 3
+   "units": 11
   }
  ],
- "units": 8,
+ "units": 19,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
+  "total": 498,
   "fromSource": 0,
-  "fromMap": 80,
+  "fromMap": 498,
   "missing": 0,
   "distribution": {
-   "easy": 18,
-   "medium": 42,
-   "hard": 20
+   "easy": 284,
+   "medium": 160,
+   "hard": 54
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/adsp.json",
-  "mapEntries": 80,
-  "mapUnused": 0
+  "mapFile": "MUSE1_39_개념상세분류표_adsp_v2_2027.json#concepts[].difficultyTarget (상→hard·중→medium·하→easy)",
+  "mapEntries": 410,
+  "mapUnused": 0,
+  "mapNote": "원문 498행에는 difficulty 필드가 없다(전 행 없음) — 개념상세분류표 v2의 개념별 difficultyTarget(개념 410개: 상 20·중 106·하 284)을 그 개념 행의 난이도로 매핑했다. 개념당 1종이라 마스터 == 엑기스 == 410."
  },
  "sourceSnapshot": {
-  "exams/adsp/main/s0.json": "f4e138a87450e3f8f7e961ca019868fc53da862e688db7c7ad6d8adc29f5161d",
-  "exams/adsp/main/s1.json": "fd63d498535d2f688c30b5b062a6af35310c6db7761a9beba54910b6e1d018e4",
-  "exams/adsp/main/s2.json": "d6a291c2a8bf8733ac5185e9619eccbdbc4a7bea8f1736a703cd632b2915cd8f",
-  "audio_index": "58a656ee07d37cf69d22888294ff4139aa28ad255eec2f470ee062b4087c4735",
+  "exams/adsp/main/s0.json": "293ce47d376e9cc55dc4b54ee5961c9f509d52ddd6a28b4f8ed26176a88e149e",
+  "exams/adsp/main/s1.json": "defc41fb1f94bcdfac36f46e6ee0f0b70348a7aca3f88c7d1476584bef9c509b",
+  "exams/adsp/main/s2.json": "a2978e8c3d1b534d20a417b6d02879b6e8ab04774a57f423914417a414b7d9b8",
+  "audio_index": "4e63ef1a4abe1ea1aa52625fca1da3c15fe3c54afcac28c8e5c09c6637ad2a72",
   "catalog": "db2dda83bc5755691143463c45585346edc894da04e7bbf2fbdab7eb6425f4e6"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1902454,
- "distMB": 1.81
+ "distBytes": 3046816,
+ "distMB": 2.91
 }
