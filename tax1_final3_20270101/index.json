@@ -1,0 +1,89 @@
+{
+ "note": "세무사 1차(tax_agent_1 · si 5 행정소송법) SOONSIK_45 — 마지막 3문항(9342·9641 P0 MASTER 해설 재작성 e-only 2 + 9761 오디오 누락 q-only 1) 재녹음 스프라이트 인덱스(v7 청크형 · 청크 s0 단일). items[id] = {s, e, em} 2문항(9342 tax_agent_1-gichul-r61-g2-adminlit-q58-c3 · 9641 tax_agent_1-gichul-r61-g2-adminlit-q53-c4 — 해설만 재녹음 · q/qm 없음 · e①·e② 낭독/e③ 함정 화면 전용) + {s, q, qm} 1문항(9761 tax_agent_1-gichul-r62-g2-adminlit-q58-c1 — 문제 낭독만 · e 없음). s = 청크 번호(0 = s0-female.m4a / s0-male.m4a) · q/e = 여성 선희 −5Hz 스팬 · qm/em = 남성 현수 −2Hz 스팬(초 · span=[lead 시작 −0.10s, 클립 끝 +0.12s]). 적용: 9342·9641 은 기존 aud(master_tax1_20261230_w2) 유지 + eAud=이 코드(eAud override — 라이브 tax_agent_1 app.js 기존재 · 기존 e 스팬보다 새 해설 우선). 9761 은 기존 aud 없음(오디오 누락) → aud=이 코드 신규 부여(문제 낭독만 · 해설 음성 없음 · eAud 추가 금지). gh-pages 반영은 work/s45-audio-20270101/PATCH_PLAN.json 참조.",
+ "code": "tax1_final3_20270101",
+ "title": "🦉 세무사 1차 — SOONSIK_45 마지막 3문항(9342·9641 해설 + 9761 문제) 2027-01-01 아나운서 음성 (e 2 + q 1 · 여·남 2 m4a)",
+ "builtAt": "2027-01-01 15:42:34",
+ "voices": {
+  "female": "ko-KR-SunHiNeural",
+  "male": "ko-KR-HyunsuMultilingualNeural"
+ },
+ "pitches": {
+  "female": "-5Hz",
+  "male": "-2Hz"
+ },
+ "subjects": [
+  {
+   "name": "행정소송법",
+   "round": "제61~62회",
+   "n": 3
+  }
+ ],
+ "chunks": [
+  {
+   "s": 0,
+   "chunk": "s0",
+   "subject": "세무사 1차 (행정소송법)",
+   "n": 3,
+   "chars": 1069,
+   "female": "s0-female.m4a",
+   "male": "s0-male.m4a"
+  }
+ ],
+ "files": {
+  "female": [
+   "s0-female.m4a"
+  ],
+  "male": [
+   "s0-male.m4a"
+  ]
+ },
+ "secs": {
+  "female": [
+   155.1
+  ],
+  "male": [
+   163.3
+  ]
+ },
+ "counts": {
+  "items": 3,
+  "total": 3,
+  "subjectGenders": 2,
+  "expect": 2
+ },
+ "items": {
+  "tax_agent_1-gichul-r61-g2-adminlit-q58-c3": {
+   "s": 0,
+   "e": [
+    0.05,
+    80.09
+   ],
+   "em": [
+    0.05,
+    84.81
+   ]
+  },
+  "tax_agent_1-gichul-r61-g2-adminlit-q53-c4": {
+   "s": 0,
+   "e": [
+    80.44,
+    139.99
+   ],
+   "em": [
+    85.16,
+    147.98
+   ]
+  },
+  "tax_agent_1-gichul-r62-g2-adminlit-q58-c1": {
+   "s": 0,
+   "q": [
+    140.34,
+    154.85
+   ],
+   "qm": [
+    148.33,
+    163.01
+   ]
+  }
+ }
+}
