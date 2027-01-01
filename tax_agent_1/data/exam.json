@@ -7,7 +7,7 @@
  "shortName": "세무사 1차 OX",
  "appTitle": "부엉이 세무사 1차 기출 OX 문제집",
  "appName": "부엉이 세무사 1차 기출 OX 문제집",
- "description": "세무사 1차 6과목(재정학·세법학개론·회계학개론·민법·상법·행정소송법) Q-Net 공개 기출 제52~63회(2015~2026, 12회차) 5선지 1:1 OX 9,905문항(기출 9,785 + 기존 자체 창작 120문항)을 세부 개념방 291개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 9887문항.",
+ "description": "세무사 1차 6과목(재정학·세법학개론·회계학개론·민법·상법·행정소송법) Q-Net 공개 기출 제52~63회(2015~2026, 12회차) 5선지 1:1 OX 9,905문항(기출 9,785 + 기존 자체 창작 120문항)을 세부 개념방 291개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 9890문항.",
  "brand": {
   "sub": "1차 6과목 · 1:1 OX 9,905 · 291개념방",
   "mascotVariant": {
@@ -107,7 +107,8 @@
    "qonly_tax1_20261230_w7",
    "qonly_tax1_20261230_w8",
    "qonly_tax1_rerecord_20261231_w9",
-   "tax1_rerecord_20270101"
+   "tax1_rerecord_20270101",
+   "tax1_new16_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -207,7 +208,7 @@
   "calc": 0,
   "short": 0
  },
- "withAudio": 9887,
+ "withAudio": 9890,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -320,14 +321,14 @@
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1351,
+   "withAudio": 1354,
    "audioCounts": {
-    "ox": 1351,
+    "ox": 1354,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1351,
-   "audioComplete": false,
+   "oxWithAudio": 1354,
+   "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
@@ -378,14 +379,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 226,
+     "withAudio": 227,
      "audioCounts": {
-      "ox": 226,
+      "ox": 227,
       "calc": 0,
       "short": 0
      },
      "ox": 227,
-     "oxWithAudio": 226,
+     "oxWithAudio": 227,
      "hiddenShort": 0
     },
     {
@@ -416,14 +417,14 @@
       "calc": 0,
       "short": 0
      },
-     "withAudio": 240,
+     "withAudio": 242,
      "audioCounts": {
-      "ox": 240,
+      "ox": 242,
       "calc": 0,
       "short": 0
      },
      "ox": 242,
-     "oxWithAudio": 240,
+     "oxWithAudio": 242,
      "hiddenShort": 0
     },
     {

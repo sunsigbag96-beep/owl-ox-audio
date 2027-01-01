@@ -2,16 +2,16 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2027-01-01T10:43:16+09:00",
- "buildHash": "875239e2",
- "cacheName": "owl-frame-tax_agent_1-875239e2",
+ "builtAt": "2027-01-01T11:05:45+09:00",
+ "buildHash": "c95c2c4b",
+ "cacheName": "owl-frame-tax_agent_1-c95c2c4b",
  "total": 9905,
  "counts": {
   "ox": 9905,
   "calc": 0,
   "short": 0
  },
- "withAudio": 9887,
+ "withAudio": 9890,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -29,7 +29,7 @@
    "name": "세법학개론",
    "round": "1차",
    "total": 1354,
-   "withAudio": 1351,
+   "withAudio": 1354,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
