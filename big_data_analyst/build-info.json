@@ -2,53 +2,86 @@
  "examId": "big_data_analyst",
  "order": 58,
  "name": "빅데이터분석기사",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "d1bda268",
- "cacheName": "owl-frame-big_data_analyst-d1bda268",
- "total": 30,
+ "builtAt": "2027-01-02T07:10:18+09:00",
+ "buildHash": "76c876b0",
+ "cacheName": "owl-frame-big_data_analyst-76c876b0",
+ "total": 500,
  "counts": {
-  "ox": 30,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "빅데이터분석기사 필기",
+   "name": "빅데이터 분석 기획",
    "round": "필기",
-   "total": 30,
-   "withAudio": 30,
+   "total": 124,
+   "withAudio": 124,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 11
+  },
+  {
+   "si": 1,
+   "name": "빅데이터 탐색",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 8
+  },
+  {
+   "si": 2,
+   "name": "빅데이터 모델링",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 3,
+   "name": "빅데이터 결과 해석",
+   "round": "필기",
+   "total": 128,
+   "withAudio": 128,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 13
   }
  ],
- "units": 10,
+ "units": 34,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 30,
-  "fromSource": 30,
+  "total": 500,
+  "fromSource": 500,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 10,
-   "medium": 10,
-   "hard": 10
+   "easy": 120,
+   "medium": 320,
+   "hard": 60
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/big_data_analyst/main/s0.json": "2e4d53819681884be86155f5516068bf7bae57ef2a89b567810f21fd3d21b01a",
-  "audio_index": "5f45773985c577a8b4bf9985f109f54ad77631f5ca88ce77797a3b1947c02232",
+  "exams/big_data_analyst/main/s0.json": "e15f54c3a4e0da123728bfa2d80d82e81e56cff7bf48ea9ca3b1bb35d92e40f9",
+  "exams/big_data_analyst/main/s1.json": "91533207e150c0ae062b56079101779fa2debc93d482e626790d711c98e53157",
+  "exams/big_data_analyst/main/s2.json": "166eee461695fe2919de86d5c8a345867f638a258f9e81e7c7017be18c44f849",
+  "exams/big_data_analyst/main/s3.json": "ef95e6507517126810924bb9fc05da8f4a48d7142ca2e96f6663762bcc11339f",
+  "audio_index": "dc31e51105c6c9882e8472ed87b9962b558ba66cfa579b35aa485e43bce131af",
   "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1802553,
- "distMB": 1.72
+ "files": 19,
+ "distBytes": 2753577,
+ "distMB": 2.63
 }

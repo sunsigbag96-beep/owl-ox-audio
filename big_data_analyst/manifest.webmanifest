@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 빅데이터분석기사 기출 OX 문제집",
   "short_name": "빅데이터분석기사 OX",
-  "description": "빅데이터분석기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 4과목 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+  "description": "빅데이터분석기사 필기 4과목(빅데이터 분석 기획·빅데이터 탐색·빅데이터 모델링·빅데이터 결과 해석) 문제집. 공개 기출 복원 2024년 8회·9회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 34단원 121개념으로 매핑했어요. 자체 창작 문항 0건. 필기 4과목 80문항·120분, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#0A1918",
   "theme_color": "#215451",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -3,13 +3,13 @@
  "examId": "big_data_analyst",
  "order": 58,
  "name": "빅데이터분석기사",
- "nameLong": "빅데이터분석기사 필기 30문항(핵심 10개념 정예) — 한국데이터산업진흥원 · 국가기술자격",
+ "nameLong": "빅데이터분석기사 필기 기출 OX 500행(125문항 × 4선지 · 4과목 34단원 121개념 · 자체 창작 0) — 한국데이터산업진흥원 · 국가기술자격",
  "shortName": "빅데이터분석기사 OX",
  "appTitle": "부엉이 빅데이터분석기사 기출 OX 문제집",
  "appName": "부엉이 빅데이터분석기사 기출 OX 문제집",
- "description": "빅데이터분석기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 4과목 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+ "description": "빅데이터분석기사 필기 4과목(빅데이터 분석 기획·빅데이터 탐색·빅데이터 모델링·빅데이터 결과 해석) 문제집. 공개 기출 복원 2024년 8회·9회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 34단원 121개념으로 매핑했어요. 자체 창작 문항 0건. 필기 4과목 80문항·120분, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
  "brand": {
-  "sub": "필기 10개념 30문항 · 정예",
+  "sub": "필기 4과목 · 1:1 OX 500 · 121개념",
   "mascotVariant": {
    "id": "lagoon-bigdata",
    "label": "딥 라군 데이터 부엉이",
@@ -43,21 +43,24 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국데이터산업진흥원(dataq.or.kr) 빅데이터분석기사 출제기준(2027.1.1~2030.12.31 · 필기 4과목 80문항·120분 — 빅데이터 분석기획·빅데이터 탐색·빅데이터 모델링·빅데이터 결과해석) 확인(2026-12-28) · 10개념 핵심 정예 30문항 범위 한정판",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국데이터산업진흥원(dataq.or.kr) 빅데이터분석기사 출제기준(2027.1.1~2030.12.31 · 필기 4과목 80문항·120분 — 빅데이터 분석기획·빅데이터 탐색·빅데이터 모델링·빅데이터 결과해석) 확인(2026-12-28) · 공개 기출 복원 2024년 8회·9회 125문항 4지선다 1:1 OX 500행 · 4과목 34단원 121개념 · 자체 창작 0",
+  "builtAt": "2027-01-02",
   "allowShort": false
  },
  "rounds": [
   {
    "name": "필기",
    "subjects": [
-    0
+    0,
+    1,
+    2,
+    3
    ]
   }
  ],
  "schedule": {
   "basis": "국가데이터처(mods.go.kr) 2027년 빅데이터분석기사 검정일정 확인(2026-12-28) · 한국데이터산업진흥원(dataq.or.kr) — 제14회 필기 원서접수 2027-03-08~03-12 · 필기시험 2027-04-10(토) · 필기 합격예정자 발표 2027-04-30 · 제15회 필기 접수 2027-08-02~08-06 · 시험 2027-09-04 · 발표 2027-09-24",
-  "caution": "원서접수는 데이터자격검정(dataq.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지이며 접수 후 2시간 안에 응시료를 결제해야 확정돼요. 필기시험은 4과목 80문항·120분(과목당 20문항) 객관식이에요. 이 앱은 4과목 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 회차별 고사장과 변경 여부는 데이터자격검정 공고에서 확인해 주세요.",
+  "caution": "원서접수는 데이터자격검정(dataq.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지이며 접수 후 2시간 안에 응시료를 결제해야 확정돼요. 필기시험은 4과목 80문항·120분(과목당 20문항) 객관식이에요. 이 앱은 공개 기출 복원 2024년 8회·9회 125문항을 4과목 34단원 121개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 고사장과 변경 여부는 데이터자격검정 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-04-10",
@@ -74,7 +77,7 @@
   }
  },
  "passCriteria": {
-  "basis": "한국데이터산업진흥원(dataq.or.kr) 빅데이터분석기사 합격기준·출제기준(2027.1.1~2030.12.31) 확인(2026-12-28) — 필기 4과목 80문항(과목당 20문항·120분) 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기 통합형(필답형·작업형) 100점 만점 60점 이상 · 이 앱은 핵심 10개념 30문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "한국데이터산업진흥원(dataq.or.kr) 빅데이터분석기사 합격기준·출제기준(2027.1.1~2030.12.31) 확인(2026-12-28) — 필기 4과목 80문항(과목당 20문항·120분) 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기 통합형(필답형·작업형) 100점 만점 60점 이상 · 이 앱은 공개 기출 복원 2024년 8회·9회 125문항 4지선다 1:1 OX 500행(4과목 34단원 121개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가 · 과락 40%",
@@ -82,7 +85,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "빅데이터분석기사 필기는 4과목(빅데이터 분석기획·빅데이터 탐색·빅데이터 모델링·빅데이터 결과해석) 과목당 20문항 총 80문항·120분 객관식이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요. 실기는 통합형(필답형·작업형) 100점 만점 60점 이상이에요. 이 앱은 4과목 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "빅데이터분석기사 필기는 4과목(빅데이터 분석기획·빅데이터 탐색·빅데이터 모델링·빅데이터 결과해석) 과목당 20문항 총 80문항·120분 객관식이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요. 실기는 통합형(필답형·작업형) 100점 만점 60점 이상이에요. 이 앱은 공개 기출 복원 2024년 8회·9회 125문항을 4과목 34단원 121개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -91,7 +94,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "big_data_analyst_final20"
+   "big_data_analyst_final20",
+   "bigdata_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -178,231 +182,759 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국데이터산업진흥원(KDATA) · 국가데이터처",
-  "sourceShort": "062~071 final-20 빅데이터분석기사 OX 마스터세트 기반 자체 창작 변형 30문항",
-  "sourceNotice": "이 앱의 문항은 한국데이터산업진흥원 빅데이터분석기사 출제기준(2027.1.1~2030.12.31)을 바탕으로 직접 작성한 자체 창작 변형 30문항입니다. 실제 필기 4과목 80문항의 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국데이터산업진흥원 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국데이터산업진흥원(KDATA) · 국가데이터처 · 빅데이터분석기사 공개 기출 복원 2024년 8회·9회 125문항",
+  "sourceShort": "빅데이터분석기사 필기 공개 기출 복원 2024년 8회·9회 125문항 4지선다 1:1 OX 500행(4과목 34단원 121개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 빅데이터분석기사 필기 공개 기출 복원 2024년 8회(67문항)·2024년 9회(58문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 빅데이터분석기사 필기는 공식 문제·정답표가 공개되지 않아 공개 복원본(sqldpass.com)을 기준으로 했으므로 실제 출제 원문·정답과 표현이 다를 수 있습니다. 출처는 각 문항의 회차·문번을 따릅니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 핵심·판정 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 한국데이터산업진흥원 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 30,
+ "total": 500,
  "counts": {
-  "ox": 30,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "빅데이터분석기사 필기",
+   "name": "빅데이터 분석 기획",
    "round": "필기",
-   "total": 30,
+   "total": 124,
    "counts": {
-    "ox": 30,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 30,
+   "withAudio": 124,
    "audioCounts": {
-    "ox": 30,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 30,
+   "oxWithAudio": 124,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "결측치 처리",
-     "total": 3,
+     "name": "빅데이터 개요",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "이상값 탐지와 IQR",
-     "total": 3,
+     "name": "개인정보 보호",
+     "total": 28,
      "counts": {
-      "ox": 3,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 3,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 28,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "정규화와 표준화",
-     "total": 3,
+     "name": "분석 과제 발굴",
+     "total": 16,
      "counts": {
-      "ox": 3,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 3,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "주성분분석 PCA",
-     "total": 3,
+     "name": "분석 방법론",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "분류 평가지표",
-     "total": 3,
+     "name": "데이터 수집",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "과적합과 교차검증",
-     "total": 3,
+     "name": "데이터 유형",
+     "total": 12,
      "counts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 6,
-     "name": "다중공선성과 VIF",
-     "total": 3,
+     "name": "데이터 전처리",
+     "total": 12,
      "counts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 3,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 7,
-     "name": "K-평균 군집",
-     "total": 3,
+     "name": "데이터 저장",
+     "total": 20,
      "counts": {
-      "ox": 3,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 3,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 8,
-     "name": "연관규칙 분석",
-     "total": 3,
+     "name": "분석 기획",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 9,
-     "name": "개인정보 비식별화",
-     "total": 3,
+     "name": "분석 조직",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "빅데이터 플랫폼",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "빅데이터 탐색",
+   "round": "필기",
+   "total": 124,
+   "counts": {
+    "ox": 124,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 124,
+   "audioCounts": {
+    "ox": 124,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 124,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "데이터 전처리",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "상관분석",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "기술통계",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "데이터 탐색",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "추정",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "확률과 분포",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "가설검정",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "차원축소",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "빅데이터 모델링",
+   "round": "필기",
+   "total": 124,
+   "counts": {
+    "ox": 124,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 124,
+   "audioCounts": {
+    "ox": 124,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 124,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "분석 모형 설계",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "분석 기법 적용",
+     "total": 100,
+     "counts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 100,
+     "audioCounts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 100,
+     "oxWithAudio": 100,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "빅데이터 결과 해석",
+   "round": "필기",
+   "total": 128,
+   "counts": {
+    "ox": 128,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 128,
+   "audioCounts": {
+    "ox": 128,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 128,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "모형 평가",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "분류 모형 평가",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "회귀 모형 평가",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "모형 검증",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "모형 진단",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "과적합 방지",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "모형 학습",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "앙상블",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "시각화",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "분석 활용",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "기술통계",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "회귀 모형 해석",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "텍스트 분석",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],
