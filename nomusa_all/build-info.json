@@ -3,7 +3,7 @@
  "order": 1,
  "name": "공인노무사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-01T17:21:48+09:00",
+ "builtAt": "2027-01-01T17:40:29+09:00",
  "buildHash": "8813d5f9",
  "cacheName": "owl-frame-nomusa_all-8813d5f9",
  "unified": {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 6576,
     "source": "nomusa1_intro",
-    "sourceBuildHash": "e6dcef2a",
+    "sourceBuildHash": "1fb5be88",
     "withAudio": 6536,
     "subjects": 6
    },
@@ -49,7 +49,7 @@
   "children": {
    "1cha": {
     "sw": "disabled (셸 SW가 캐시)",
-    "bytes": 23865071
+    "bytes": 23882429
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
@@ -63,7 +63,7 @@
  },
  "files": 735,
  "fileCount": 735,
- "distBytes": 355607564,
+ "distBytes": 355624922,
  "fileList": [
   "index.html",
   "manifest.webmanifest",
