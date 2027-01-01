@@ -96,7 +96,8 @@
   "codes": [
    "gong_9_english_v7",
    "master_gong9_english_20261230_w2",
-   "gong9_eng_20270101"
+   "gong9_eng_20270101",
+   "gong9_eng_fix8_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
