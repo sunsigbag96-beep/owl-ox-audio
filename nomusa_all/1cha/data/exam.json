@@ -108,7 +108,9 @@
    "qonly_nomusa1_20261230_w6",
    "qonly_nomusa1_20261230_w7",
    "qonly_nomusa1_rerecord_20261231_w9",
-   "nomusa_cite77_20270101"
+   "nomusa_cite77_20270101",
+   "nomusa_fix144_20270101",
+   "nomusa_fix44_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
