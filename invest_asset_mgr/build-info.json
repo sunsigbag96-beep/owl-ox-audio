@@ -2,75 +2,75 @@
  "examId": "invest_asset_mgr",
  "order": 38,
  "name": "투자자산운용사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "d60071df",
- "cacheName": "owl-frame-invest_asset_mgr-d60071df",
- "total": 80,
+ "builtAt": "2027-01-02T07:45:33+09:00",
+ "buildHash": "c55fb9ba",
+ "cacheName": "owl-frame-invest_asset_mgr-c55fb9ba",
+ "total": 500,
  "counts": {
-  "ox": 80,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "1과목 금융상품 및 세제",
+   "name": "금융상품 및 세제",
    "round": "필기",
-   "total": 16,
-   "withAudio": 16,
+   "total": 100,
+   "withAudio": 100,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 17
   },
   {
    "si": 1,
-   "name": "2과목 투자운용 및 전략Ⅱ 및 투자분석",
+   "name": "투자운용 및 전략Ⅱ 및 투자분석",
    "round": "필기",
-   "total": 24,
-   "withAudio": 24,
+   "total": 152,
+   "withAudio": 152,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 13
   },
   {
    "si": 2,
-   "name": "3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ",
+   "name": "직무윤리 및 법규/투자운용 및 전략Ⅰ 등",
    "round": "필기",
-   "total": 40,
-   "withAudio": 40,
+   "total": 248,
+   "withAudio": 248,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 9
+   "units": 12
   }
  ],
- "units": 21,
+ "units": 42,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 28,
-   "medium": 30,
-   "hard": 22
+   "easy": 88,
+   "medium": 332,
+   "hard": 80
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/invest_asset_mgr.json",
-  "mapEntries": 80,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/invest_asset_mgr/main/s0.json": "b3ffbeb2602b0fe4e2f8d15830c9472e313a49bf8b049f196f52a96389bd8317",
-  "exams/invest_asset_mgr/main/s1.json": "4d1b1f6f60be7a2b6e5ceaf26a3ee5bee198abf0212164dae17c0437e2a68f20",
-  "exams/invest_asset_mgr/main/s2.json": "7315298c4bd8ab1c77d45cc2f1e15e68c833d38c7f17f36f6d6e2c573f3bdacd",
-  "audio_index": "f174d6d76628223589872002864036cf7d83a8c127e9d786e19f50a7d2fa5c39",
+  "exams/invest_asset_mgr/main/s0.json": "dec281f7d18cae76d442f22e69db5acd09738e6679c6fcdcaab5f54fa785be9d",
+  "exams/invest_asset_mgr/main/s1.json": "30814fc299ae92686abc55d777a265fea0e3ea4d63ac4fb86b9046d86282cde2",
+  "exams/invest_asset_mgr/main/s2.json": "1b79e8823903eb884f90eca7b12f7797a795b811958908f9bbbd903c41777170",
+  "audio_index": "a0b607e543133cbb2fec5d0e145f35e61c03b7d664132f3809aa2ceea9f10f01",
   "catalog": "d2506e9d59dec8304f43ab7cd11c17ed4e98740bce920a464fe72d0952bb225e"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1903853,
- "distMB": 1.82
+ "distBytes": 2864137,
+ "distMB": 2.73
 }
