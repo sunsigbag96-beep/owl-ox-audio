@@ -1,0 +1,103 @@
+{
+ "examId": "jeonsansemu1",
+ "order": 89,
+ "name": "전산세무 1급",
+ "builtAt": "2027-01-01T23:01:01+09:00",
+ "buildHash": "ebdd7c0a",
+ "cacheName": "owl-frame-jeonsansemu1-ebdd7c0a",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재무회계",
+   "round": "이론",
+   "total": 168,
+   "withAudio": 168,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1,
+   "parts": 1
+  },
+  {
+   "si": 1,
+   "name": "원가회계",
+   "round": "이론",
+   "total": 156,
+   "withAudio": 156,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1,
+   "parts": 1
+  },
+  {
+   "si": 2,
+   "name": "세무회계",
+   "round": "이론",
+   "total": 176,
+   "withAudio": 176,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1,
+   "parts": 1
+  }
+ ],
+ "units": 3,
+ "conceptRooms": 125,
+ "parts": 3,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 전산세무 1급(jeonsansemu1) · 2027-01-01 최신 폼 프레임 승계 · MUSE1_49 500행 · BANGGLE_AUDIO_03 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "jeontax1_20270101"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main d626b71078 · jeontax1_20270101/"
+  ]
+ },
+ "sourceSnapshot": {
+  "styles.css": "6d54a1389dee29187bac7e348e72241b3a96dbd8b4530c4b4f45210ef1a14642",
+  "index.html": "cc44589906db548b00092ec95d462745af93af241e3b5b67a739ce5fefeb4ab9",
+  "manifest.webmanifest": "f5e4064bc0e7f8748b1d2b6f2bb55b9629f46461b5f809be87d4121d1ddc2dc9",
+  "sw.js": "298232fc6eff518aaabda2a12e3a311d8cf5388dc4880a224a82870673f85a0a",
+  "app.js": "b316806ef31c2f55d435bbf263da0c4c20cfedf8165b554495303a76a84e4a88",
+  "data/neighbors.json": "030fc75cfaf57c8ab565735874b7e7a7ea634440f0b858788014db8d17491aeb",
+  "data/exam.json": "020871dcc9fdbc050a549c44c464e561f377e23161b0dc92296662d0745b2fb6",
+  "data/ach-index.json": "db5740e91faa0229ebbf1dd6a03ed0a27a121959e8971606cfb707d6260f1821",
+  "data/questions/s0.json": "0583c39fdac6dd3978d640853a99dda347586d277386be0c85f14aa7356a57d1",
+  "data/questions/s2.json": "2e90f9c704107b07a663e36a19906ea30afe2acece6443569230af2a5bfc79b0",
+  "data/questions/s1.json": "03967b72ae0f586a648c7a0b6bb120c0d78672de1b070968e6ca34bb79dc247e",
+  "data/audio/index.json": "c10cba5fa19cd9197040434eb54185002fb090aa80350048b658fa205592186d",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 2800346,
+ "distMB": 2.67
+}
