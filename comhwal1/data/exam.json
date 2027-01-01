@@ -3,13 +3,13 @@
  "examId": "comhwal1",
  "order": 22,
  "name": "컴퓨터활용능력 1급",
- "nameLong": "컴퓨터활용능력 1급(대한상공회의소 자격평가사업단)",
+ "nameLong": "컴퓨터활용능력 1급 필기 기출 OX 500행(125문항 × 4선지 · 3과목 18단원 105개념 · 자체 창작 0) — 대한상공회의소 자격평가사업단 · 국가기술자격",
  "shortName": "컴활1급OX",
  "appTitle": "부엉이 컴퓨터활용능력 1급 기출 OX 문제집",
  "appName": "부엉이 컴퓨터활용능력 1급 기출 OX 문제집",
- "description": "컴퓨터활용능력 1급 필기 3과목(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) v7 명품 정예 100문항을 O/X로 익히는 문제집. 객관식 60문항·60분, 매 과목 40점 이상·평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+ "description": "컴퓨터활용능력 1급 필기 3과목(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) 문제집. 공개 기출 2024년 1회·2회·3회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 3과목 18단원 105개념으로 매핑했어요. 자체 창작 문항 0건. 객관식 60문항·60분, 매 과목 40점 이상·평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
  "brand": {
-  "sub": "필기 3과목 60문항 · 60분 · v7 명품 정예 100문항",
+  "sub": "필기 3과목 · 1:1 OX 500 · 105개념",
   "mascotVariant": {
    "id": "orchid",
    "label": "딥 오키드 컴활 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "대한상공회의소 컴퓨터활용능력 1급 출제기준(2024.1.1~2026.12.31) · 2027-01-01부터 2027~2029년 출제기준 적용 · 2026-12-28 확인",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "대한상공회의소 컴퓨터활용능력 1급 출제기준(2024.1.1~2026.12.31) · 2027-01-01부터 2027~2029년 출제기준 적용 · 2027-01-01 현행 기준 · 공개 기출 2024년 1회·2회·3회 125문항 4지선다 1:1 OX 500행 · 3과목 18단원 105개념 · 자체 창작 0",
+  "builtAt": "2027-01-01",
   "allowShort": false
  },
  "rounds": [
@@ -59,7 +59,7 @@
  ],
  "schedule": {
   "basis": "대한상공회의소 자격평가사업단 2027년 상시 자격시험 시작일정 안내(2026-11-25 공지 · 2026-12-28 확인) — 컴퓨터활용능력 1급 필기는 정기 회차 없이 전국 상공회의소 상시 시행 · 2027년 접수 시작 2027-01-04(월) 0시 · 첫 시험일(필기·실기) 2027-01-08(금)(서울·전국상의 기준, 지역상의별 상이) · 접수는 시험 개설일부터 시험일 4일 전까지 · 필기 합격발표는 시험 다음 날 10시 · 2026-12-30 18:00~2027-01-03 24:00 홈페이지·접수시스템 점검",
-  "caution": "컴활 1급 필기는 정해진 정기 회차 없이 시험장(전국 상공회의소)별 상시검정으로 시행해요. 2027년 원서접수는 1월 4일(월) 0시에 시작하고, 첫 필기 시험일은 1월 8일(금)이에요(지역 상의별 상이). 접수는 시험 개설일부터 시험일 4일 전까지이고 선착순이라, 정확한 시험일·잔여 좌석은 대한상공회의소 자격평가사업단(license.korcham.net) 접수 화면에서 확인해 주세요.",
+  "caution": "컴활 1급 필기는 정해진 정기 회차 없이 시험장(전국 상공회의소)별 상시검정으로 시행해요. 2027년 원서접수는 1월 4일(월) 0시에 시작하고, 첫 필기 시험일은 1월 8일(금)이에요(지역 상의별 상이). 접수는 시험 개설일부터 시험일 4일 전까지이고 선착순이라, 정확한 시험일·잔여 좌석은 대한상공회의소 자격평가사업단(license.korcham.net) 접수 화면에서 확인해 주세요. 이 앱은 공개 기출 2024년 1회·2회·3회 125문항을 3과목 18단원 105개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요.",
   "sessions": {
    "필기": {
     "examDate": null,
@@ -78,7 +78,7 @@
   }
  },
  "passCriteria": {
-  "basis": "대한상공회의소 자격평가사업단 컴퓨터활용능력 종목소개·시험안내 확인(2026-12-28) — 필기: 컴퓨터 일반·스프레드시트 일반·데이터베이스 일반 3과목, 객관식 60문항·60분(과목당 20문항) · 매 과목 100점 만점에 과목당 40점 이상이고 평균 60점 이상 · 실기: 스프레드시트 실무·데이터베이스 실무 2과목 컴퓨터 작업형 90분(과목별 45분), 100점 만점에 두 과목 모두 70점 이상",
+  "basis": "대한상공회의소 자격평가사업단 컴퓨터활용능력 종목소개·시험안내 확인(2026-12-28) — 필기: 컴퓨터 일반·스프레드시트 일반·데이터베이스 일반 3과목, 객관식 60문항·60분(과목당 20문항) · 매 과목 100점 만점에 과목당 40점 이상이고 평균 60점 이상 · 실기: 스프레드시트 실무·데이터베이스 실무 2과목 컴퓨터 작업형 90분(과목별 45분), 100점 만점에 두 과목 모두 70점 이상 — 이 앱은 공개 기출 2024년 1회·2회·3회 125문항 4지선다 1:1 OX 500행(3과목 18단원 105개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -86,7 +86,7 @@
      "매 과목 100점 만점 · 과목당 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "1급 필기시험은 컴퓨터 일반·스프레드시트 일반·데이터베이스 일반 3과목 객관식 60문항·60분(과목당 20문항)이에요. 합격은 매 과목 40점 이상이면서 평균 60점 이상이어야 해요. 실기(스프레드시트 실무·데이터베이스 실무)는 컴퓨터 작업형 90분(과목별 45분)이고 100점 만점에 두 과목 모두 70점 이상이에요."
+    "note": "1급 필기시험은 컴퓨터 일반·스프레드시트 일반·데이터베이스 일반 3과목 객관식 60문항·60분(과목당 20문항)이에요. 합격은 매 과목 40점 이상이면서 평균 60점 이상이어야 해요. 실기(스프레드시트 실무·데이터베이스 실무)는 컴퓨터 작업형 90분(과목별 45분)이고 100점 만점에 두 과목 모두 70점 이상이에요. 이 앱은 공개 기출 2024년 1회·2회·3회 125문항을 3과목 18단원 105개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -95,7 +95,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "comhwal1_v7"
+   "comhwal1_v7",
+   "comhwal1_20270101"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -182,193 +183,174 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "대한상공회의소 자격평가사업단 · 컴퓨터활용능력 1급 출제기준",
-  "sourceShort": "컴활 1급 필기 출제기준(대한상공회의소) 기반 자체 창작 변형 v7 명품 정예 100문항",
-  "sourceNotice": "이 앱의 문항은 대한상공회의소 컴퓨터활용능력 1급 필기 출제기준(2024.1.1~2026.12.31)과 MS오피스 LTSC Professional Plus 2021 환경을 기준으로 직접 작성한 자체 창작 변형 v7 명품 정예 100문항입니다. 대한상공회의소 자격평가사업단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "대한상공회의소 자격평가사업단 · 컴퓨터활용능력 1급 공개 기출 2024년 1회·2회·3회 125문항",
+  "sourceShort": "컴활 1급 필기 공개 기출 2024년 1회·2회·3회 125문항 4지선다 1:1 OX 500행(3과목 18단원 105개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 컴퓨터활용능력 1급 필기 공개 기출 2024년 1회(46문항)·2회(29문항)·3회(50문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 출처는 각 문항의 회차·문번을 따릅니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 핵심·판정 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 대한상공회의소 자격평가사업단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 100,
+ "total": 500,
  "counts": {
-  "ox": 100,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 100,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "컴퓨터 일반",
    "round": "필기",
-   "total": 34,
+   "total": 180,
    "counts": {
-    "ox": 34,
+    "ox": 180,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 34,
+   "withAudio": 180,
    "audioCounts": {
-    "ox": 34,
+    "ox": 180,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 34,
+   "oxWithAudio": 180,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "Windows 운영체제 관리",
-     "total": 4,
+     "name": "Windows 11 기본 사용",
+     "total": 36,
      "counts": {
-      "ox": 4,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 36,
      "audioCounts": {
-      "ox": 4,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 36,
+     "oxWithAudio": 36,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "운영체제와 프로세스",
-     "total": 4,
+     "name": "컴퓨터 하드웨어",
+     "total": 32,
      "counts": {
-      "ox": 4,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 4,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "네트워크 명령어와 장애진단",
-     "total": 4,
+     "name": "소프트웨어와 운영체제",
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "시스템 유지보수와 오류",
-     "total": 4,
+     "name": "자료의 표현",
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "정보보안 심화",
-     "total": 4,
+     "name": "네트워크와 인터넷",
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "네트워크와 인터넷",
-     "total": 5,
+     "name": "정보 보안",
+     "total": 28,
      "counts": {
-      "ox": 5,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 5,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 28,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
      "ui": 6,
-     "name": "컴퓨터 하드웨어 구조",
-     "total": 5,
+     "name": "ICT 융합 용어·디지털 정보 활용",
+     "total": 28,
      "counts": {
-      "ox": 5,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 5,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "진법과 자료 표현",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 28,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     }
    ],
@@ -378,173 +360,135 @@
    "si": 1,
    "name": "스프레드시트 일반",
    "round": "필기",
-   "total": 33,
+   "total": 160,
    "counts": {
-    "ox": 33,
+    "ox": 160,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 33,
+   "withAudio": 160,
    "audioCounts": {
-    "ox": 33,
+    "ox": 160,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 33,
+   "oxWithAudio": 160,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "고급 계산식(사용자 정의 함수)",
-     "total": 4,
+     "name": "워크시트 기본",
+     "total": 56,
      "counts": {
-      "ox": 4,
+      "ox": 56,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 56,
      "audioCounts": {
-      "ox": 4,
+      "ox": 56,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 56,
+     "oxWithAudio": 56,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "응용 프로그램 준비(1급)",
-     "total": 4,
+     "name": "수식과 함수",
+     "total": 32,
      "counts": {
-      "ox": 4,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 4,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "인쇄·보안·데이터 유효성",
-     "total": 4,
+     "name": "서식",
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "매크로 편집(사용자 정의 폼·개체)",
-     "total": 4,
+     "name": "데이터 관리·분석",
+     "total": 40,
      "counts": {
-      "ox": 4,
+      "ox": 40,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 40,
      "audioCounts": {
-      "ox": 4,
+      "ox": 40,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 40,
+     "oxWithAudio": 40,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "고급 계산식(배열 수식)",
-     "total": 5,
+     "name": "차트",
+     "total": 4,
      "counts": {
-      "ox": 5,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 5,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "외부 데이터 관리",
-     "total": 4,
+     "name": "매크로와 VBA",
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "핵심 조회·논리 함수",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "데이터 분석·피벗·차트",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     }
    ],
@@ -554,173 +498,116 @@
    "si": 2,
    "name": "데이터베이스 일반",
    "round": "필기",
-   "total": 33,
+   "total": 160,
    "counts": {
-    "ox": 33,
+    "ox": 160,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 33,
+   "withAudio": 160,
    "audioCounts": {
-    "ox": 33,
+    "ox": 160,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 33,
+   "oxWithAudio": 160,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "DBMS 파일 사용",
-     "total": 5,
+     "name": "데이터베이스 개요",
+     "total": 32,
      "counts": {
-      "ox": 5,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 5,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 5,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 5,
-     "oxWithAudio": 5,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "보고서 활용",
-     "total": 4,
+     "name": "테이블",
+     "total": 32,
      "counts": {
-      "ox": 4,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 4,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "테이블 활용",
-     "total": 4,
+     "name": "쿼리·SQL",
+     "total": 44,
      "counts": {
-      "ox": 4,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 44,
      "audioCounts": {
-      "ox": 4,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 44,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "데이터베이스 설계와 보안",
-     "total": 4,
+     "name": "폼",
+     "total": 44,
      "counts": {
-      "ox": 4,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 44,
      "audioCounts": {
-      "ox": 4,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 44,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "폼 활용",
-     "total": 4,
+     "name": "보고서",
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "모듈 활용(Access VBA)",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "쿼리 활용(SQL 기본)",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 7,
-     "name": "쿼리 활용(고급·실행)",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     }
    ],

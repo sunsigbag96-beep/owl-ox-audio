@@ -2,75 +2,75 @@
  "examId": "comhwal1",
  "order": 22,
  "name": "컴퓨터활용능력 1급",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "22890507",
- "cacheName": "owl-frame-comhwal1-22890507",
- "total": 100,
+ "builtAt": "2027-01-02T00:15:19+09:00",
+ "buildHash": "55bd898c",
+ "cacheName": "owl-frame-comhwal1-55bd898c",
+ "total": 500,
  "counts": {
-  "ox": 100,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 100,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "컴퓨터 일반",
    "round": "필기",
-   "total": 34,
-   "withAudio": 34,
+   "total": 180,
+   "withAudio": 180,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 7
   },
   {
    "si": 1,
    "name": "스프레드시트 일반",
    "round": "필기",
-   "total": 33,
-   "withAudio": 33,
+   "total": 160,
+   "withAudio": 160,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 6
   },
   {
    "si": 2,
    "name": "데이터베이스 일반",
    "round": "필기",
-   "total": 33,
-   "withAudio": 33,
+   "total": 160,
+   "withAudio": 160,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 5
   }
  ],
- "units": 24,
+ "units": 18,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 100,
-  "fromSource": 0,
-  "fromMap": 100,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 40,
-   "medium": 44,
-   "hard": 16
+   "easy": 188,
+   "medium": 228,
+   "hard": 84
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/comhwal1.json",
-  "mapEntries": 100,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/comhwal1/main/s0.json": "237162832169f82858738901ce24a81a86f30f0e65ff5201e12a36b655426aa5",
-  "exams/comhwal1/main/s1.json": "1ede0373d694d57cf5a050d56fb5447eb7852fa1b224f319029ecb09ea8ce30a",
-  "exams/comhwal1/main/s2.json": "69e46f5e8c800ae6f21ba30ac28dcbdbfb3b57b3b653557350302eb85f117cf9",
-  "audio_index": "23d11cd16b4007589bdcd86e681ce7513c5537099a01496e02f47f8d93b25cce",
+  "exams/comhwal1/main/s0.json": "dcf2aada62a5a2061b7197537430a30e33fff630ae922105b248d767d05ae4f1",
+  "exams/comhwal1/main/s1.json": "99702967bd89349bbc997c6d6b47c238f0ec95b8dc2fdc63453319a01f0694f0",
+  "exams/comhwal1/main/s2.json": "4839f95f9eb9331593bcf50a6ab05f97db475785fd9dbf49776251c9f0971f66",
+  "audio_index": "5406818df71a78e046c7f28a37869d9ff58360465c81b0fd092f01c57fd77ced",
   "catalog": "514c11e429e1c6d6f6319303b6b4f091c1ed287c4401751292556782a938a478"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 1953601,
- "distMB": 1.86
+ "distBytes": 2564081,
+ "distMB": 2.45
 }

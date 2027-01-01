@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 컴퓨터활용능력 1급 기출 OX 문제집",
   "short_name": "컴활1급OX",
-  "description": "컴퓨터활용능력 1급 필기 3과목(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) v7 명품 정예 100문항을 O/X로 익히는 문제집. 객관식 60문항·60분, 매 과목 40점 이상·평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성.",
+  "description": "컴퓨터활용능력 1급 필기 3과목(컴퓨터 일반·스프레드시트 일반·데이터베이스 일반) 문제집. 공개 기출 2024년 1회·2회·3회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 3과목 18단원 105개념으로 매핑했어요. 자체 창작 문항 0건. 객관식 60문항·60분, 매 과목 40점 이상·평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#1A0B1E",
   "theme_color": "#5A2C6B",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
