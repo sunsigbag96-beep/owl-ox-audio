@@ -1,0 +1,89 @@
+{
+ "note": "세무사 1차(tax_agent_1 · si 4 상법) SOONSIK_44 — p6001~8600 MASTER 해설 3문항(6204 · 7913 · 7925) 재녹음 스프라이트 인덱스(v7 청크형 · 청크 s0 단일). items[id] = {s, e, em} 3문항 전부(해설만 재녹음 · q/qm 없음). e①·e②만 낭독, e③(함정)은 화면 전용. s = 청크 번호(0 = s0-female.m4a / s0-male.m4a) · e = 여성 선희 −5Hz 스팬 · em = 남성 현수 −2Hz 스팬(초 · span=[lead 시작 −0.10s, 클립 끝 +0.12s]). 적용: 기존 aud(master_tax1_20261230_w2) 유지 + eAud=이 코드(eAud override — 라이브 tax_agent_1 app.js 에 이미 있음 · 기존 e 스팬보다 새 해설 우선). gh-pages 반영은 work/s43-s44-audio-20270101/PATCH_PLAN.json 참조.",
+ "code": "tax1_master3e_20270101",
+ "title": "🦉 세무사 1차 — SOONSIK_44 MASTER 해설 3문항(6204·7913·7925) 2027-01-01 아나운서 음성 (해설 e 3 · 여·남 2 m4a)",
+ "builtAt": "2027-01-01 15:13:11",
+ "voices": {
+  "female": "ko-KR-SunHiNeural",
+  "male": "ko-KR-HyunsuMultilingualNeural"
+ },
+ "pitches": {
+  "female": "-5Hz",
+  "male": "-2Hz"
+ },
+ "subjects": [
+  {
+   "name": "상법",
+   "round": "제58회·제62회",
+   "n": 3
+  }
+ ],
+ "chunks": [
+  {
+   "s": 0,
+   "chunk": "s0",
+   "subject": "세무사 1차 (상법)",
+   "n": 3,
+   "chars": 1166,
+   "female": "s0-female.m4a",
+   "male": "s0-male.m4a"
+  }
+ ],
+ "files": {
+  "female": [
+   "s0-female.m4a"
+  ],
+  "male": [
+   "s0-male.m4a"
+  ]
+ },
+ "secs": {
+  "female": [
+   171.9
+  ],
+  "male": [
+   173.3
+  ]
+ },
+ "counts": {
+  "items": 3,
+  "total": 3,
+  "subjectGenders": 2,
+  "expect": 2
+ },
+ "items": {
+  "tax_agent_1-gichul-r58-g2-comm-q41-c5": {
+   "s": 0,
+   "e": [
+    0.05,
+    54.78
+   ],
+   "em": [
+    0.05,
+    55.86
+   ]
+  },
+  "tax_agent_1-gichul-r62-g2-comm-q61-c2": {
+   "s": 0,
+   "e": [
+    55.13,
+    118.73
+   ],
+   "em": [
+    56.21,
+    119.27
+   ]
+  },
+  "tax_agent_1-gichul-r62-g2-comm-q72-c5": {
+   "s": 0,
+   "e": [
+    119.08,
+    171.59
+   ],
+   "em": [
+    119.62,
+    173.02
+   ]
+  }
+ }
+}
