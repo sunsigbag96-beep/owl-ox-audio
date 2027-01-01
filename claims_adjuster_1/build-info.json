@@ -2,9 +2,9 @@
  "examId": "claims_adjuster_1",
  "order": 39,
  "name": "손해사정사 1차",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "8529caea",
- "cacheName": "owl-frame-claims_adjuster_1-8529caea",
+ "builtAt": "2027-01-02T07:22:27+09:00",
+ "buildHash": "04a7b3ff",
+ "cacheName": "owl-frame-claims_adjuster_1-04a7b3ff",
  "total": 80,
  "counts": {
   "ox": 80,

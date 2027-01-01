@@ -2,9 +2,9 @@
  "examId": "jeongisan",
  "order": 4,
  "name": "전기산업기사",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "3fe3820c",
- "cacheName": "owl-frame-jeongisan-3fe3820c",
+ "builtAt": "2027-01-02T07:22:27+09:00",
+ "buildHash": "3636aa23",
+ "cacheName": "owl-frame-jeongisan-3636aa23",
  "total": 110,
  "counts": {
   "ox": 110,

@@ -2,9 +2,9 @@
  "examId": "gong_9_admin_law",
  "order": 29,
  "name": "9급 행정법총론",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "3942195e",
- "cacheName": "owl-frame-gong_9_admin_law-3942195e",
+ "builtAt": "2027-01-02T07:22:27+09:00",
+ "buildHash": "2b6c0827",
+ "cacheName": "owl-frame-gong_9_admin_law-2b6c0827",
  "total": 2594,
  "counts": {
   "ox": 2594,

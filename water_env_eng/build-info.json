@@ -2,9 +2,9 @@
  "examId": "water_env_eng",
  "order": 63,
  "name": "수질환경기사",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "d26c5afa",
- "cacheName": "owl-frame-water_env_eng-d26c5afa",
+ "builtAt": "2027-01-02T07:22:27+09:00",
+ "buildHash": "8387f718",
+ "cacheName": "owl-frame-water_env_eng-8387f718",
  "total": 30,
  "counts": {
   "ox": 30,

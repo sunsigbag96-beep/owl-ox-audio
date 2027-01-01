@@ -2,9 +2,9 @@
  "examId": "fire_special",
  "order": 68,
  "name": "소방안전관리자 특급",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "4f0198cb",
- "cacheName": "owl-frame-fire_special-4f0198cb",
+ "builtAt": "2027-01-02T07:22:27+09:00",
+ "buildHash": "be12b0c9",
+ "cacheName": "owl-frame-fire_special-be12b0c9",
  "total": 30,
  "counts": {
   "ox": 30,

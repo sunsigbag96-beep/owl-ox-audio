@@ -2,9 +2,9 @@
  "examId": "adsp",
  "order": 19,
  "name": "ADsP(데이터분석 준전문가)",
- "builtAt": "2027-01-01T17:57:09+09:00",
- "buildHash": "57a4f11b",
- "cacheName": "owl-frame-adsp-57a4f11b",
+ "builtAt": "2027-01-02T07:22:27+09:00",
+ "buildHash": "306a4972",
+ "cacheName": "owl-frame-adsp-306a4972",
  "total": 80,
  "counts": {
   "ox": 80,

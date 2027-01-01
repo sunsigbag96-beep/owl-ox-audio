@@ -134,7 +134,10 @@
     authUi: { tab: 'login', agreeTerms: false, marketing: false, email: '', pw: '', err: '', errField: '', focusId: null },
     checkout: null,
     fbUi: { stars: 0, cat: '', text: '', submitted: false },
-    essence: { ready: false, loading: null, failed: false, total: 0, unitsTotal: 0, unitsCovered: 0, minPerUnit: 0, bySubject: {}, byId: {} },
+    myox: [],          // ✏️ 나만의 OX 문제 만들기 (직접 쓴 O/X 문제) — localStorage owl_my_ox_v1 (examId 로 구분)
+    myoxPlay: null,    // ✏️ 나만의 OX 풀기 화면 상태
+    essence: { ready: false, loading: null, failed: false, total: 0, unitsTotal: 0, unitsCovered: 0, minPerUnit: 0, bySubject: {}, byId: {},
+      byMode: { essence: { bySubject: {}, byId: {} }, master: { bySubject: {}, byId: {} } } },
   };
 
   function feats() { return (S.meta && S.meta.features) || {}; }
@@ -475,6 +478,7 @@
       voice: true, voiceUserOff: false, wake: true, autoRead: true, autoNext: true, explainReadMode: 'always', listenSi: null, listenUi: null, plan: 'free',
       alarmOn: false, alarmTime: '08:00', alarmLastDate: '', planCanceled: false, planStartedYMD: '', planExpiresAt: '',
       essenceMode: false,
+      studyMode: 'all',
       masterMode: true,
       studyTheme: 'shorts',
       orderMode: 'random',
@@ -527,6 +531,112 @@
   function saveMastery() {
     try { localStorage.setItem(LS.mastery, JSON.stringify(S.mastery)); } catch (e) { noteStoreFail(); }
   }
+
+  // ───────────────────────────────────────────────────── ✏️ 나만의 OX 문제 만들기 (직접 쓰기)  [MYOX-BEGIN]
+  //   · 서버비 0원 — 이 기기 localStorage 전용. 기존 문제 DB·진도 키는 1바이트도 건드리지 않는다.
+  //   · owl_my_ox_v1 = [{ id, examId, si, subject, ui, unit, cid, concept, q, a, e, createdAt, updatedAt, tries, ok }]
+  //   · 2027-01-02 사장님 확정 — 어느 앱이든 다 있어야 하고, 과목 → 단원 → 소단원(개념)을 골라 넣을 수 있어야 한다.
+  var MYOX_KEY = 'owl_my_ox_v1';
+
+  function loadMyoxStore() {
+    var a = loadStore(MYOX_KEY, []);
+    return Array.isArray(a) ? a.filter(function (x) { return x && x.id && x.q; }) : [];
+  }
+  function saveMyox() { try { localStorage.setItem(MYOX_KEY, JSON.stringify(S.myox || [])); } catch (e) { noteStoreFail(); } }
+  function myoxExamId() { return String((S.meta && S.meta.examId) || ''); }
+  function myoxExamItems() {
+    var ex = myoxExamId();
+    return (S.myox || []).filter(function (x) { return x && x.examId === ex; });
+  }
+  function myoxById(id) {
+    var ex = myoxExamId();
+    for (var i = 0; i < (S.myox || []).length; i++) if (S.myox[i] && S.myox[i].id === id && S.myox[i].examId === ex) return S.myox[i];
+    return null;
+  }
+  function myoxSubjectName(si) {
+    if (si == null || si === '') return '';
+    var su = S.meta && S.meta.subjects && S.meta.subjects[si];
+    return su ? su.name : '';
+  }
+  function myoxNewId() { return 'myox-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+  // 과목 → 단원 → 소단원(개념) 선택 목록 — 단원은 meta.subjects[].units · 소단원(개념)은 ach-index 의 단원별 개념 목록
+  function myoxUnitList(si) {
+    var su = (si != null && si !== '' && S.meta && S.meta.subjects) ? S.meta.subjects[si] : null;
+    return (su && Array.isArray(su.units)) ? su.units : [];
+  }
+  function myoxUnitName(si, ui) {
+    if (si == null || si === '' || ui == null || ui === '') return '';
+    var us = myoxUnitList(si);
+    for (var i = 0; i < us.length; i++) if (Number(us[i].ui) === Number(ui)) return us[i].name || '';
+    return '';
+  }
+  function myoxConceptList(si, ui) {
+    var out = [];
+    if (si == null || si === '' || ui == null || ui === '') return out;
+    var idx = S.achIdx;
+    var ids = (idx && idx.unitMap && idx.unitMap[String(si)] && idx.unitMap[String(si)][String(ui)]) || null;
+    if (ids && ids.length) {
+      for (var i = 0; i < ids.length; i++) { var c = idx.map[ids[i]]; if (c) out.push({ id: c.id, name: c.name }); }
+      return out;
+    }
+    // ach-index 가 없으면(구버전 배포) 이미 불러온 과목 데이터에서 conceptId·conceptName 을 모아 만든다
+    var pay = S.subjects && S.subjects[si];
+    var u = pay && pay.units && pay.units[ui];
+    if (u && u.items) {
+      var seen = {};
+      for (var k = 0; k < u.items.length; k++) {
+        var it = u.items[k];
+        if (!it || !it.conceptId || seen[it.conceptId]) continue;
+        seen[it.conceptId] = 1; out.push({ id: it.conceptId, name: it.conceptName || it.concept || it.conceptId });
+      }
+    }
+    return out;
+  }
+  function myoxConceptName(si, ui, cid) {
+    if (!cid) return '';
+    var cs = myoxConceptList(si, ui);
+    for (var i = 0; i < cs.length; i++) if (String(cs[i].id) === String(cid)) return cs[i].name || '';
+    return '';
+  }
+  function myoxPathText(x) {
+    if (!x) return '';
+    return [x.subject, x.unit, x.concept].filter(function (v) { return !!v; }).join(' › ');
+  }
+  // 시트 select 옵션 — 과목/단원/소단원 3단계 공용
+  function myoxSelectOpts(list, cur, emptyLabel, valKey, labelKey) {
+    var h = '<option value=""' + (cur == null || cur === '' ? ' selected' : '') + '>' + esc(emptyLabel) + '</option>';
+    for (var i = 0; i < (list || []).length; i++) {
+      var v = String(list[i][valKey]);
+      h += '<option value="' + esc(v) + '"' + (cur != null && cur !== '' && String(cur) === v ? ' selected' : '') + '>' + esc(list[i][labelKey]) + '</option>';
+    }
+    return h;
+  }
+  // 나만의 OX 시트 — 과목이 바뀌면 단원·소단원 목록을, 단원이 바뀌면 소단원 목록을 그 자리에서 다시 채운다(입력 중인 문장 유지)
+  function myoxSheetSync(id) {
+    if (!S.sheet || S.sheet.kind !== 'myox-edit' || !S.sheet.data) return;
+    var d = S.sheet.data;
+    var qEl = document.getElementById('myoxQ'); if (qEl) d.q = qEl.value;
+    var eEl = document.getElementById('myoxE'); if (eEl) d.e = eEl.value;
+    var uEl = document.getElementById('myoxUnit'), cEl = document.getElementById('myoxConcept');
+    if (id === 'myoxSubject') {
+      var sEl = document.getElementById('myoxSubject');
+      d.si = (sEl && sEl.value !== '') ? parseInt(sEl.value, 10) : null;
+      d.subject = myoxSubjectName(d.si);
+      d.ui = null; d.unit = ''; d.cid = ''; d.concept = '';
+      if (uEl) uEl.innerHTML = myoxSelectOpts(myoxUnitList(d.si), '', '단원 선택', 'ui', 'name');
+      if (cEl) cEl.innerHTML = myoxSelectOpts([], '', '소단원(개념) 선택', 'id', 'name');
+    } else if (id === 'myoxUnit') {
+      d.ui = (uEl && uEl.value !== '') ? parseInt(uEl.value, 10) : null;
+      d.unit = myoxUnitName(d.si, d.ui);
+      d.cid = ''; d.concept = '';
+      if (cEl) cEl.innerHTML = myoxSelectOpts(myoxConceptList(d.si, d.ui), '', '소단원(개념) 선택', 'id', 'name');
+    } else if (id === 'myoxConcept') {
+      d.cid = (cEl && cEl.value) ? cEl.value : '';
+      d.concept = d.cid ? myoxConceptName(d.si, d.ui, d.cid) : '';
+    }
+  }
+  // [MYOX-END]
+
 
   // ───────────────────────────────────────────────────── 🎯 마스터 모드 (개념 단위 정복 · conceptId)
   //   · 문항에 conceptId·conceptName 이 있을 때만 동작한다(없는 과목·시험은 기존 동작 100% 그대로 — 하위 호환).
@@ -1005,6 +1115,14 @@
         if (parts[1] === 'weak') return mkRoute('listen', { weak: true }, '#/listen/weak');
         return mkRoute('listen', {}, '#/listen');
       case 'my': return mkRoute('my', {}, '#/my');
+      case 'myox': {
+        if (parts[1] === 'play' && parts[2]) {
+          var mpid = String(parts[2] || '');
+          try { mpid = decodeURIComponent(mpid); } catch (eMp) {}
+          if (mpid) return mkRoute('myoxPlay', { pid: mpid }, '#/myox/play/' + encodeURIComponent(mpid));
+        }
+        return mkRoute('myox', {}, '#/myox');
+      }
       case 'settings': return mkRoute('settings', {}, '#/settings');
       case 'plans': return mkRoute('plans', {}, '#/plans');
       case 'guide': return mkRoute('guide', {}, '#/guide');
@@ -1063,6 +1181,8 @@
       case 'wrong': return '#/';
       case 'listen': return '#/';
       case 'my': return '#/';
+      case 'myox': return '#/';
+      case 'myoxPlay': return '#/myox';
       case 'settings': return '#/';
       case 'plans': return '#/my';
       case 'guide': return '#/my';
@@ -1122,6 +1242,7 @@
     autoReadState.blocked = false;
     if (parsed.name !== 'welcome') markWelcomeSeen();
     if (parsed.name !== 'study') S.session = null;
+    if (parsed.name !== 'myoxPlay') S.myoxPlay = null;
     if (parsed.name === 'subject') {
       var r = subjectRoundOf(parsed.params.si);
       if (r) S.subjectsRound = r;
@@ -1190,10 +1311,29 @@
   //   나머지는 ★★★ 이상 후보를 점수(별점 → 최근성 → 해설 깊이) 순으로 뽑는다.
   // · 후보가 최소 커버(3문항, 작은 단원은 단원 크기만큼)보다 적거나 0개면
   //   그 단원에서 점수 순으로 보강해 모든 단원이 최소 1~3문항은 반드시 포함되게 한다(커버리지 100%).
-  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 3 };
+  var ESSENCE_DEFAULTS = { ratio: 0.30, minStars: 3, minCover: 3, version: 4 };
   var ESSENCE_CURRENT_YEAR = 2026; // 최근성 가중 기준 연도(최신 회차 2026)
 
-  function essenceOn() { return !!(S.settings && S.settings.essenceMode); }
+  // ── 🎯 3단 학습 모드 (2026-12-30 사장님 확정) ────────────────────────────────
+  //   all     = 전체 100% (기존 그대로)
+  //   essence = 🔥 엑기스 — 개념방(conceptId)당 최상 1문항: 기출 우선 → 난이도 hard(상) → medium(중) → easy(하),
+  //             같은 난이도 안에서는 ★★★ → 기출 회차 수 → 최신 회차(yr) → 명품해설(expLevel) → 완결 문장 · Q-length 적절
+  //   master  = 🎓 마스터 — 개념방당 기출 우선 · hard·medium·easy 각 난이도 최상 대표 1문항씩(최대 3문항):
+  //             각 난이도 안에서는 ★★★ → 기출 회차 수 → 최신 회차(yr) → 명품해설 → 음성 보유(aud) → 완결 문장 · Q-length 적절
+  //   · 기출이 아예 0개인 보충 전용 방은 자체 창작 보충(reserve_2nd_team)에서 최상 1문항 선정.
+  //   · 단순 랜덤 금지 — 모든 순위는 결정적이며 완전 동점이면 데이터 원래 순서를 지킨다.
+  //   · 기존 저장값(settings.essenceMode 불리언)과 100% 호환: studyMode 가 없으면 essenceMode 로 판정한다.
+  var STUDY_MODES = { all: 1, essence: 1, master: 1 };
+  var STUDY_DIFF_ORDER = ['hard', 'medium', 'easy'];
+  function studyMode() {
+    var sm = S.settings && S.settings.studyMode;
+    if (sm && STUDY_MODES[sm]) return sm;
+    return (S.settings && S.settings.essenceMode) ? 'essence' : 'all';
+  }
+  function essenceModeKey() { return studyMode() === 'master' ? 'master' : 'essence'; }
+  function studyModeTag() { return studyMode() === 'master' ? '🎓 마스터' : '🔥 엑기스'; }
+  function studyModeTagShort() { return studyMode() === 'master' ? '마스터' : '엑기스'; }
+  function essenceOn() { return studyMode() !== 'all'; }   // 압축 모드(엑기스 · 마스터) 켜짐
   function essenceRatio() { var v = Number(feats().essenceRatio); return (isFinite(v) && v > 0 && v <= 1) ? v : ESSENCE_DEFAULTS.ratio; }
   function essenceMinStars() { var v = Number(feats().essenceMinStars); return (isFinite(v) && v >= 1) ? Math.floor(v) : ESSENCE_DEFAULTS.minStars; }
   function essenceMinCover() { var v = Number(feats().essenceMinCover); return (isFinite(v) && v >= 1) ? Math.floor(v) : ESSENCE_DEFAULTS.minCover; }
@@ -1301,62 +1441,173 @@
     if (ya !== yb) return yb - ya;                                  // ④ 최근 출제 우선
     return a.i - b.i;                                               // ⑤ 원래 순서(결정적)
   }
-  // 단원 하나의 엑기스 선정 — 반환: [items...] (원래 데이터 순서 유지)
-  function essencePickUnit(items) {
-    items = items || [];
-    var n = items.length;
-    if (!n) return [];
-    var ratio = essenceRatio(), minStars = essenceMinStars(), minCover = essenceMinCover();
-    var cap = Math.max(1, Math.ceil(n * ratio));
-    var minN = Math.min(Math.max(1, minCover), n);
-    var target = Math.max(cap, minN);
-    var rev = [], cands = [], rest = [];
-    for (var i = 0; i < n; i++) {
-      var it = items[i];
-      if (essenceRevised(it)) rev.push({ it: it, i: i });             // ① 개정·신설 문항 최우선
-      else if (essenceStarCount(it) >= minStars) cands.push({ it: it, i: i });
-      else rest.push({ it: it, i: i });
-    }
-    rev.sort(essenceCmp); cands.sort(essenceCmp); rest.sort(essenceCmp);
-    var picked;
-    if (rev.length >= target) {
-      picked = rev.slice(0, target);                                 // 개정 문항만으로 상위 30%를 채움
-    } else {
-      picked = rev.slice();                                          // 개정 문항은 전부 우선 포함
-      var remain = target - picked.length;
-      var hi = [], mid = [];
-      cands.forEach(function (x) { (essenceStarCount(x.it) >= 4 ? hi : mid).push(x); });
-      var fill = hi.concat(mid);                                     // ★★★★ 이상 먼저 → ★★★ (최근성·깊이 점수순)
-      picked = picked.concat(fill.slice(0, remain));
-      if (picked.length < minN) {
-        picked = picked.concat(rest.slice(0, minN - picked.length)); // 부족분 보강(점수순 → 최소 커버 확보)
-      }
-    }
-    picked.sort(function (a, b) { return a.i - b.i; });
-    return picked.map(function (x) { return x.it; });
+  // ── 🎯 3단 학습 모드 선정 (2026-12-30 사장님 확정) ─────────────────────────────
+  //   · 난이도 서열: hard(상) > medium(중) > easy(하)
+  //   · 문항 비교 순위(앞이 우선 · 높을수록 좋음) — 기출 우선이 최우선 1차 키:
+  //       엑기스: 기출(isGichul) → 난이도(hard→medium→easy) → ★개수 → 기출 회차 수 → 최신 출제연도(yr) → 최신 회차번호 → 명품해설 → 완결 문장 → Q-length 적절
+  //       마스터: 기출(isGichul) → (상·중·하 각 난이도별) → ★개수 → 기출 회차 수 → 최신 출제연도(yr) → 최신 회차번호 → 명품해설 → 음성 보유(aud) → 완결 문장 → Q-length 적절
+  //   · 기출 = role === 'gichul_main' 또는 reserve_2nd_team 이 아닌 문항(1) · 자체 창작 보충 reserve_2nd_team = 0
+  //   · 기출이 아예 0개인 보충 전용 방(c06.t01 등)은 자동으로 자체 창작 보충에서 최상 1문항 선정.
+  //   · 완전 동점이면 데이터 원래 순서를 지킨다(결정적 · 랜덤 금지).
+  function pickStarN(it) {
+    var m = String((it && it.stars) || '').match(/★/g);
+    if (m) return m.length;
+    var s = Number(it && it.star);
+    return isFinite(s) ? s : 0;
   }
+  function pickRoundN(it) {
+    var x = examMetaOf(it);
+    var n = (x && isFinite(Number(x.n))) ? Number(x.n) : 0;
+    if (!n && it && isFinite(Number(it.conceptRoundCount))) n = Number(it.conceptRoundCount);
+    return n;
+  }
+  // 문항 자체의 출제연도(최신 회차) — freq 는 개념방 공통 회차 목록이라 쓰지 않고 문항 yr·roundName 에서 읽는다
+  function pickLatestYear(it) {
+    if (!it) return 0;
+    var m = String(it.yr == null ? '' : it.yr).match(/(?:19|20)\d{2}/);
+    if (m) return parseInt(m[0], 10);
+    var m2 = String(it.roundName || '').match(/(?:19|20)\d{2}/);
+    return m2 ? parseInt(m2[0], 10) : 0;
+  }
+  function pickRoundNo(it) {
+    if (!it) return 0;
+    var r = Number(it.round);
+    if (isFinite(r) && r > 0) return r;
+    var m = String(it.roundName || '').match(/제\s*(\d+)\s*차/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function pickPremium(it) { return /명품/.test(String((it && it.expLevel) || '')) ? 1 : 0; }
+  function pickHasAudio(it) { return (it && it.aud) ? 1 : 0; }
+  // 완결 문장 — 발문·선지 잔재(?, ①②…) 없이 문장 종결 어미/마침표로 끝나는 1:1 OX 평서문인가
+  function pickComplete(it) {
+    var q = String((it && it.q) || '').trim();
+    if (q.length < 8) return 0;
+    if (/[?？]/.test(q) || /[①②③④⑤]/.test(q)) return 0;
+    if (/[…·,]\s*(\([^)]*\))?$/.test(q)) return 0;
+    if (!/(다|요|함|음|됨|임|이다|한다|아니다|[.)])\s*(\([^)]*\))?$/.test(q)) return 0;
+    return 1;
+  }
+  // Q-length 적절 — 한 화면에 또렷하게 들어오는 12~140자를 최상, 141~200자 보통, 200자 초과·12자 미만 감점
+  function pickLenFit(it) {
+    var n = String((it && it.q) || '').length;
+    if (n < 12) return 0;
+    if (n <= 140) return 2;
+    if (n <= 200) return 1;
+    return 0;
+  }
+  // 기출 OX 중심 — role === 'gichul_main' 또는 reserve_2nd_team 이 아닌 기출 문항 = 1, 자체 창작 보충(reserve_2nd_team) = 0
+  function pickIsGichul(it) { return (it && it.role === 'reserve_2nd_team') ? 0 : 1; }
+  function pickRankVec(it, forMaster) {
+    return [pickIsGichul(it), pickStarN(it), pickRoundN(it), pickLatestYear(it), pickRoundNo(it), pickPremium(it),
+      forMaster ? pickHasAudio(it) : 0, pickComplete(it), pickLenFit(it)];
+  }
+  // a 가 b 보다 나은가 — true/false, 완전 동점이면 null(원래 순서 유지)
+  function pickBetterThan(a, b, forMaster) {
+    var ra = pickRankVec(a, forMaster), rb = pickRankVec(b, forMaster);
+    for (var k = 0; k < ra.length; k++) if (ra[k] !== rb[k]) return ra[k] > rb[k];
+    return null;
+  }
+  function pickBestInDiff(room, diff, forMaster) {
+    var best = null;
+    for (var i = 0; i < room.length; i++) {
+      var it = room[i].it;
+      if (!it || String(it.difficulty || '').toLowerCase() !== diff) continue;
+      if (best == null) { best = room[i]; continue; }
+      if (pickBetterThan(it, best.it, forMaster) === true) best = room[i];
+    }
+    return best;
+  }
+  function pickBestOverall(room, forMaster) {
+    var best = null;
+    for (var i = 0; i < room.length; i++) {
+      var it = room[i].it;
+      if (!it) continue;
+      if (best == null) { best = room[i]; continue; }
+      if (pickBetterThan(it, best.it, forMaster) === true) best = room[i];
+    }
+    return best;
+  }
+  // 방 안 기출(gichul_main) 문항만 — 기출이 0개인 보충 전용 방이면 빈 배열
+  function pickGichulOnly(room) {
+    var out = [];
+    for (var i = 0; i < room.length; i++) { if (room[i].it && pickIsGichul(room[i].it)) out.push(room[i]); }
+    return out;
+  }
+  // 🔥 엑기스 — 개념방당 딱 1문항: 기출 우선 → 방에 있는 가장 높은 난이도(hard → medium → easy) 안에서 최상 1문항
+  function pickRoomEssence(room) {
+    if (!room || !room.length) return [];
+    var g = pickGichulOnly(room);
+    var cand = g.length ? g : room;                  // 기출이 아예 0개인 보충 전용 방만 자체 창작 보충에서 선정
+    for (var d = 0; d < STUDY_DIFF_ORDER.length; d++) {
+      var p = pickBestInDiff(cand, STUDY_DIFF_ORDER[d], false);
+      if (p) return [p];
+    }
+    var fb = pickBestOverall(cand, false);           // 난이도 값이 없는 레거시 문항만 있는 방
+    return fb ? [fb] : [];
+  }
+  // 🎓 마스터 — 기출 우선 · 개념방당 hard·medium·easy 각 난이도 최상 대표 1문항씩(있는 난이도만 · 최대 3문항)
+  //   · 기출이 아예 0개인 보충 전용 방은 자체 창작 보충에서 최상 1문항
+  function pickRoomMaster(room) {
+    if (!room || !room.length) return [];
+    var g = pickGichulOnly(room);
+    if (!g.length) { var fb0 = pickBestOverall(room, true); return fb0 ? [fb0] : []; }
+    var out = [];
+    for (var d = 0; d < STUDY_DIFF_ORDER.length; d++) {
+      var p = pickBestInDiff(g, STUDY_DIFF_ORDER[d], true);
+      if (p) out.push(p);
+    }
+    if (!out.length) { var fb = pickBestOverall(g, true); if (fb) out.push(fb); }
+    return out;
+  }
+  function essenceRoomKey(it, ui, idx) { return (it && it.conceptId) ? String(it.conceptId) : ('__room_' + ui + '_' + idx); }
+  // 과목 하나 — 개념방(conceptId)마다 엑기스(1문항) · 마스터(최대 3문항)를 한 번에 선정해 두 모드 세트를 모두 저장한다.
   function buildSubjectEssence(si, pay) {
     if (!pay || !pay.units) return null;
-    var byId = {}, units = {}, total = 0, all = 0, ox = 0, calc = 0, short = 0;
+    var rooms = {}, roomIds = [], roomDiff = {};
     pay.units.forEach(function (u, ui) {
-      var items = u.items || [];
-      var picked = essencePickUnit(items);
-      var um = { total: picked.length, all: items.length, ox: 0, calc: 0, short: 0 };
-      picked.forEach(function (it) {
-        if (it && it.id != null) byId[it.id] = 1;
-        if (it && it.qt === 'ox') um.ox += 1; else if (it && it.qt === 'calc') um.calc += 1; else if (it && it.qt === 'short') um.short += 1;
+      (u.items || []).forEach(function (it, idx) {
+        if (!it) return;   // 표준 기준 — 난이도 필터 없이 전체 문항에서 개념방(conceptId)별로 선정
+        var cid = essenceRoomKey(it, ui, idx);
+        if (!rooms[cid]) { rooms[cid] = []; roomIds.push(cid); }
+        var dkc = String(it.difficulty || '').toLowerCase();
+        if (dkc === 'easy' || dkc === 'medium' || dkc === 'hard') roomDiff[cid] = true;
+        rooms[cid].push({ it: it, ui: ui, i: idx });
       });
-      units[ui] = um;
-      total += um.total; all += um.all; ox += um.ox; calc += um.calc; short += um.short;
     });
-    var info = { total: total, all: all, ox: ox, calc: calc, short: short, units: units };
-    S.essence.bySubject[si] = info;
-    S.essence.byId[si] = byId;
-    return info;
+    var sel = { essence: {}, master: {} };     // mode → { 문항 id: 단원 ui }
+    roomIds.forEach(function (cid) {
+      var room = rooms[cid];
+      pickRoomEssence(room).forEach(function (x) { sel.essence[x.it.id] = x.ui; });
+      pickRoomMaster(room).forEach(function (x) { sel.master[x.it.id] = x.ui; });
+    });
+    var diffRooms = 0;
+    roomIds.forEach(function (cid) { if (roomDiff[cid]) diffRooms += 1; });
+    if (!S.essence.byMode) S.essence.byMode = { essence: { bySubject: {}, byId: {} }, master: { bySubject: {}, byId: {} } };
+    ['essence', 'master'].forEach(function (mk) {
+      var picked = sel[mk];
+      var byId = {}, units = {}, total = 0, all = 0, ox = 0, calc = 0, short = 0;
+      pay.units.forEach(function (u, ui) {
+        var items = u.items || [];
+        var um = { total: 0, all: items.length, ox: 0, calc: 0, short: 0 };
+        items.forEach(function (it) {
+          if (!it || picked[it.id] !== ui) return;
+          byId[it.id] = 1;
+          um.total += 1;
+          if (it.qt === 'calc') um.calc += 1; else if (it.qt === 'short') um.short += 1; else um.ox += 1;
+        });
+        units[ui] = um;
+        total += um.total; all += um.all; ox += um.ox; calc += um.calc; short += um.short;
+      });
+      var bm = S.essence.byMode[mk];
+      if (!bm) { bm = S.essence.byMode[mk] = { bySubject: {}, byId: {} }; }
+      bm.bySubject[si] = { total: total, all: all, ox: ox, calc: calc, short: short, units: units, diffRooms: diffRooms };
+      bm.byId[si] = byId;
+    });
+    return S.essence.byMode.essence.bySubject[si];
   }
   function essenceSignature() {
     var meta = S.meta || {};
-    var sig = ['v' + ESSENCE_DEFAULTS.version, String(essenceRatio()), String(essenceMinStars()), String(essenceMinCover()), meta.examId || '', String(meta.total || 0)];
+    var sig = ['v' + ESSENCE_DEFAULTS.version + 'm3s', String(essenceRatio()), String(essenceMinStars()), String(essenceMinCover()), meta.examId || '', String(meta.total || 0)];
     (meta.subjects || []).forEach(function (su) {
       sig.push(su.si + ':' + (su.total || 0) + (su.allowShort ? 'S' : '-') + '[' + (su.units || []).map(function (u) { return u.total || 0; }).join(',') + ']');
     });
@@ -1368,14 +1619,28 @@
       var raw = localStorage.getItem(LS.essence);
       if (!raw) return false;
       var c = JSON.parse(raw);
-      if (!c || c.sig !== essenceSignature() || !c.bySubject) return false;
-      S.essence.ready = true;
-      S.essence.total = Number(c.total) || 0;
-      S.essence.bySubject = c.bySubject;
-      var covered = 0, unitsN = 0, minPer = null;
+      if (!c || c.sig !== essenceSignature() || !c.modes || !c.modes.essence || !c.modes.master) return false;
+      S.essence.byMode = c.modes;
+      finalizeEssenceSummary();
+      return true;
+    } catch (e) { return false; }
+  }
+  function saveEssenceCache() {
+    try {
+      if (!LS.essence || !S.essence.ready) return;
+      localStorage.setItem(LS.essence, JSON.stringify({ sig: essenceSignature(), modes: S.essence.byMode }));
+    } catch (e) { noteStoreFail(); }
+  }
+  function finalizeEssenceSummary() {
+    ['essence', 'master'].forEach(function (mk) {
+      var bm = S.essence.byMode[mk];
+      if (!bm) return;
+      var total = 0, covered = 0, unitsN = 0, minPer = null, diffRooms = 0;
       (S.meta.subjects || []).forEach(function (su) {
-        var bs = S.essence.bySubject[su.si];
+        var bs = bm.bySubject[su.si];
         if (!bs) return;
+        total += bs.total;
+        diffRooms += Number(bs.diffRooms) || 0;
         (su.units || []).forEach(function (u) {
           var um = bs.units && bs.units[u.ui];
           var cnt = um ? (Number(um.total) || 0) : 0;
@@ -1384,36 +1649,20 @@
           minPer = (minPer == null) ? cnt : Math.min(minPer, cnt);
         });
       });
-      S.essence.unitsTotal = unitsN;
-      S.essence.unitsCovered = covered;
-      S.essence.minPerUnit = (minPer == null) ? 0 : minPer;
-      return true;
-    } catch (e) { return false; }
-  }
-  function saveEssenceCache() {
-    try {
-      if (!LS.essence || !S.essence.ready) return;
-      localStorage.setItem(LS.essence, JSON.stringify({ sig: essenceSignature(), total: S.essence.total, bySubject: S.essence.bySubject }));
-    } catch (e) { noteStoreFail(); }
-  }
-  function finalizeEssenceSummary() {
-    var total = 0, covered = 0, unitsN = 0, minPer = null;
-    (S.meta.subjects || []).forEach(function (su) {
-      var bs = S.essence.bySubject[su.si];
-      if (!bs) return;
-      total += bs.total;
-      (su.units || []).forEach(function (u) {
-        var um = bs.units && bs.units[u.ui];
-        var cnt = um ? (Number(um.total) || 0) : 0;
-        unitsN += 1;
-        if (cnt >= 1) covered += 1;
-        minPer = (minPer == null) ? cnt : Math.min(minPer, cnt);
-      });
+      bm.total = total;
+      bm.unitsTotal = unitsN;
+      bm.unitsCovered = covered;
+      bm.minPerUnit = (minPer == null) ? 0 : minPer;
+      bm.diffRooms = diffRooms;
     });
-    S.essence.total = total;
-    S.essence.unitsTotal = unitsN;
-    S.essence.unitsCovered = covered;
-    S.essence.minPerUnit = (minPer == null) ? 0 : minPer;
+    // 기존 필드 호환 — 현재 모드(엑기스/마스터)를 S.essence 최상위에도 비춘다
+    var act = S.essence.byMode[essenceModeKey()];
+    if (act) {
+      S.essence.total = act.total || 0;
+      S.essence.unitsTotal = act.unitsTotal || 0;
+      S.essence.unitsCovered = act.unitsCovered || 0;
+      S.essence.minPerUnit = act.minPerUnit != null ? act.minPerUnit : 0;
+    }
     S.essence.ready = true;
   }
   function ensureEssenceReady() {
@@ -1425,7 +1674,11 @@
       return Promise.resolve(S.essence);
     }
     S.essence.loading = Promise.all(sis.map(function (si) { return ensureSubject(si); })).then(function () {
-      sis.forEach(function (si) { if (S.subjects[si] && !S.essence.bySubject[si]) buildSubjectEssence(si, S.subjects[si]); });
+      sis.forEach(function (si) {
+        if (!S.subjects[si]) return;
+        var bm = S.essence.byMode;
+        if (!bm || !bm.essence.bySubject[si] || !bm.master.bySubject[si]) buildSubjectEssence(si, S.subjects[si]);
+      });
       finalizeEssenceSummary();
       S.essence.loading = null;
       saveEssenceCache();
@@ -1438,38 +1691,65 @@
     });
     return S.essence.loading;
   }
-  // 유형 필터(OX·계산·단답) 반영 — 엑기스 선정은 그대로 두고, 화면에 세는 문항 수만 현재 켜 둔 유형으로 센다.
+  // 유형 필터(OX·계산·단답) 반영 — 선정은 그대로 두고, 화면에 세는 문항 수만 현재 켜 둔 유형으로 센다.
   function essenceCountsVisible(b) {
     if (!b) return 0;
     var t = typePrefs();
     return (t.ox ? (Number(b.ox) || 0) : 0) + (t.calc ? (Number(b.calc) || 0) : 0) + (t.short ? (Number(b.short) || 0) : 0);
   }
+  function essenceModeBucket(mk) {
+    return (S.essence && S.essence.byMode && S.essence.byMode[mk]) || null;
+  }
   function essenceSubjectCount(si) {
-    if (!S.essence || !S.essence.bySubject) return null;
-    var b = S.essence.bySubject[si];
+    var bm = essenceModeBucket(essenceModeKey());
+    if (!bm || !bm.bySubject) return null;
+    var b = bm.bySubject[si];
     return b ? essenceCountsVisible(b) : null;
   }
   function essenceVisibleTotal() {
     if (!S.essence || !S.essence.ready) return null;
+    var bm = essenceModeBucket(essenceModeKey());
+    if (!bm || !bm.bySubject) return null;
     var n = 0;
-    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var v = essenceSubjectCount(su.si); if (v != null) n += v; });
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var b = bm.bySubject[su.si]; if (b) n += essenceCountsVisible(b); });
+    return n;
+  }
+  function essenceModeTotal(mk) {
+    if (!S.essence || !S.essence.ready) return null;
+    var bm = essenceModeBucket(mk);
+    if (!bm || !bm.bySubject) return null;
+    var n = 0;
+    ((S.meta && S.meta.subjects) || []).forEach(function (su) { var b = bm.bySubject[su.si]; if (b) n += essenceCountsVisible(b); });
     return n;
   }
   function essenceUnitInfo(si, ui) {
-    var b = (S.essence && S.essence.bySubject) ? S.essence.bySubject[si] : null;
+    var bm = essenceModeBucket(essenceModeKey());
+    var b = (bm && bm.bySubject) ? bm.bySubject[si] : null;
     if (!b || !b.units) return null;
     return b.units[ui] || null;
   }
   function essenceUnitCount(si, ui) { var um = essenceUnitInfo(si, ui); return um ? essenceCountsVisible(um) : null; }
-  function isEssenceItem(si, it) { return !!(it && S.essence.byId[si] && S.essence.byId[si][it.id]); }
+  function isEssenceItem(si, it) {
+    var bm = essenceModeBucket(essenceModeKey());
+    return !!(it && bm && bm.byId && bm.byId[si] && bm.byId[si][it.id]);
+  }
   function filterEssenceEntries(entries) {
     return (entries || []).filter(function (e) { return isEssenceItem(e.si, e.it) && qtVisible(e.it.qt || 'ox', e.si); });
   }
+  function essenceSubjectModeCount(si, mk) {
+    // (2027-01-01) 지정한 모드(essence|master)의 그 과목 문항 수 — 과목 설정 시트의 엑기스·마스터 숫자용
+    var bm = essenceModeBucket(mk);
+    if (!bm || !bm.bySubject) return null;
+    var b = bm.bySubject[si];
+    return b ? essenceCountsVisible(b) : null;
+  }
   function essenceNumValue(kind, si, ui) {
-    // (2027-01-01) 과목 설정 시트는 si 를 함께 넘긴다 — 'all'·'total' 을 그 과목 기준으로 센다. si 가 없으면(홈·과목 목록) 앱 전체 값.
+    // (2027-01-01) 과목 설정 시트는 si 를 함께 넘긴다 — 'all'·'essTotal'·'masterTotal' 을 그 과목 기준으로 센다. si 가 없으면(홈·과목 목록) 앱 전체 값.
     var subj = (si != null && S.meta && S.meta.subjects) ? S.meta.subjects[si] : null;
     if (kind === 'all') return subj ? visibleSubjectTotal(subj) : visibleTotal();
     if (kind === 'total') return !S.essence.ready ? null : (subj ? essenceSubjectCount(si) : essenceVisibleTotal());
+    if (kind === 'essTotal') return subj ? essenceSubjectModeCount(si, 'essence') : essenceModeTotal('essence');
+    if (kind === 'masterTotal') return subj ? essenceSubjectModeCount(si, 'master') : essenceModeTotal('master');
     if (kind === 'subj') return essenceSubjectCount(si);
     if (kind === 'unit') return essenceUnitCount(si, ui);
     return null;
@@ -1479,9 +1759,21 @@
     return '<span class="ess-num" data-ess="' + kind + '"' + (si != null ? ' data-si="' + si + '"' : '') + (ui != null ? ' data-ui="' + ui + '"' : '') + '>' +
       (n == null ? (S.essence.failed ? '–' : '…') : fmt(n)) + '</span>';
   }
+  // 🧾 정직 안내 — 엑기스와 마스터 숫자가 같을 때 그 이유를 카드에 그대로 적는다 (2027-01-02 사장님 지시)
+  //   · 한 개념방에 난이도가 1종뿐(1회차 수록) → 마스터 = 엑기스 (같은 문항을 두 번 세지 않는다 · 중복 제거)
+  //   · 난이도 필드가 아직 없는 앱 → '난이도 구분 전'
+  function essenceHonestNote() {
+    if (!S.essence || !S.essence.ready || !S.essence.byMode) return '';
+    var en = essenceModeTotal('essence'), mn = essenceModeTotal('master');
+    if (en == null || mn == null || !en || mn !== en) return '';
+    var bm = essenceModeBucket('master');
+    var dr = bm ? (Number(bm.diffRooms) || 0) : 0;
+    return '🎓 마스터 ' + fmt(mn) + (dr ? ' = 1회차 수록 기준 · 한 개념당 난이도 1종' : ' = 난이도 구분 전 · 1회차 수록 기준') + '이라 엑기스와 같은 수예요';
+  }
   function refreshEssenceDom() {
     $all('[data-ess]').forEach(function (el) {
       var kind = el.getAttribute('data-ess');
+      if (kind === 'honest') { var ht = essenceHonestNote(); el.textContent = ht; el.style.display = ht ? '' : 'none'; return; }
       var si = parseInt(el.getAttribute('data-si'), 10), ui = parseInt(el.getAttribute('data-ui'), 10);
       var n = essenceNumValue(kind, si, ui);
       if (n == null) return;
@@ -1489,15 +1781,19 @@
     });
   }
   function essenceToggleHTML(compact, si) {
-    var on = essenceOn();
-    return '<section class="essence-box' + (on ? ' on' : '') + (compact ? ' compact' : '') + '" id="essenceBox" aria-label="출제 범위 모드">' +
-      '<div class="essence-toggle" role="group" aria-label="전체 문항 또는 엑기스 핵심 모드 고르기">' +
-        '<button type="button" class="ess-btn all' + (on ? '' : ' on') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (on ? 'false' : 'true') + '">전체 ' + essenceNumHTML('all', si) + '문항</button>' +
-        '<button type="button" class="ess-btn core' + (on ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (on ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('total', si) + '문항</button>' +
+    var mode = studyMode();
+    var on = mode !== 'all';
+    return '<section class="essence-box' + (on ? ' on' : '') + (mode === 'master' ? ' master' : '') + (compact ? ' compact' : '') + '" id="essenceBox" aria-label="출제 범위 모드">' +
+      '<div class="essence-toggle three" role="group" aria-label="전체 · 엑기스 · 마스터 3단 학습 모드 고르기">' +
+        '<button type="button" class="ess-btn all' + (mode === 'all' ? ' on' : '') + '" id="essToggleAll" data-act="essence-mode" data-v="all" aria-pressed="' + (mode === 'all' ? 'true' : 'false') + '">전체 ' + essenceNumHTML('all', si) + '</button>' +
+        '<button type="button" class="ess-btn core' + (mode === 'essence' ? ' on' : '') + '" id="essToggleCore" data-act="essence-mode" data-v="core" aria-pressed="' + (mode === 'essence' ? 'true' : 'false') + '">🔥 엑기스 ' + essenceNumHTML('essTotal', si) + '</button>' +
+        '<button type="button" class="ess-btn master' + (mode === 'master' ? ' on' : '') + '" id="essToggleMaster" data-act="essence-mode" data-v="master" aria-pressed="' + (mode === 'master' ? 'true' : 'false') + '">🎓 마스터 ' + essenceNumHTML('masterTotal', si) + '</button>' +
       '</div>' +
-      '<p class="essence-note" id="essenceNote">🔥 엑기스 핵심 = 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 · 단원별 상위 30%</p>' +
+      '<p class="essence-note" id="essenceNote"><span class="en-line">🔥 엑기스 = 한 개념당 핵심 1문항</span><span class="en-line">🎓 마스터 = 한 개념당 최대 3문항 (상·중·하 각 1, 없는 난이도 제외)</span><span class="en-line">📚 전체 = 100%</span><span class="en-line en-honest" id="essenceHonestNote" data-ess="honest"' + (essenceHonestNote() ? '' : ' style="display:none"') + '>' + esc(essenceHonestNote()) + '</span></p>' +
     '</section>';
   }
+
+
 
   // '단답형' 모드 버튼 이름 — 실제 주관식(단답)이 하나도 없고 계산형만 있으면 '계산형'으로 표기한다
   //   (실제 단답 0 · 계산 1,269 인 시험에서 '단답형 1,269' 라고 잘못 보이던 표기 수정 · 2026-12-26)
@@ -3897,7 +4193,7 @@
         if (ess && !entries.length) {
           // 0문항 단원 폴백 — 이 단원에는 엑기스 핵심 문항이 없다
           return newSession({
-            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round + ' · 🔥 엑기스 핵심',
+            key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: su.name + ' · ' + su.round + ' · ' + studyModeTag() + ' 핵심',
             queue: [], total: allEntries.length, essenceEmpty: true,
           });
         }
@@ -3905,7 +4201,7 @@
         if (startId) {
           for (var i = 0; i < entries.length; i++) if (entries[i].it.id === startId) { startIdx = i; break; }
         }
-        var subTxt = su.name + ' · ' + su.round + (ess ? ' · 🔥 엑기스 ' + entries.length + '문제' : '');
+        var subTxt = su.name + ' · ' + su.round + (ess ? ' · ' + studyModeTag() + ' ' + entries.length + '문제' : '');
         var sess = newSession({
           key: key, mode: 'unit', si: si, ui: ui, title: u.name, sub: subTxt,
           queue: entries.slice(startIdx), total: entries.length,
@@ -3929,7 +4225,7 @@
         }
         if (ess2 && !entries2.length) {
           return newSession({
-            key: key, mode: 'subject', si: si2, ui: null, title: su.name + ' 엑기스 핵심', sub: su.round + ' · 🔥 엑기스 핵심',
+            key: key, mode: 'subject', si: si2, ui: null, title: su.name + ' ' + studyModeTagShort() + ' 핵심', sub: su.round + ' · ' + studyModeTag() + ' 핵심',
             queue: [], total: allEntries2.length, essenceEmpty: true, essenceEmptySubject: true,
           });
         }
@@ -3946,8 +4242,8 @@
         if (rotIdx > 0) entries2 = entries2.slice(rotIdx).concat(entries2.slice(0, rotIdx));
         return newSession({
           key: key, mode: 'subject', si: si2, ui: null,
-          title: su.name + (ess2 ? ' 엑기스 핵심' : ' 전체'),
-          sub: su.round + (ess2 ? ' · 🔥 엑기스 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
+          title: su.name + (ess2 ? ' ' + studyModeTagShort() + ' 핵심' : ' 전체'),
+          sub: su.round + (ess2 ? ' · ' + studyModeTag() + ' 핵심 ' + entries2.length + '문제' : ' · 과목 전체 섞어 풀기'),
           queue: entries2, total: entries2.length,
           stats: { done: rotIdx, correct: 0, wrong: 0 },
         });
@@ -4020,7 +4316,7 @@
           return newSession({
             key: key, mode: 'quick', si: null, ui: null,
             title: '자투리 ' + featInt('quickMinutes', 5) + '분',
-            sub: (essenceOn() ? '🔥 엑기스 · ' : '') + '전 과목 랜덤 ' + picked.length + '문제',
+            sub: (essenceOn() ? studyModeTag() + ' · ' : '') + '전 과목 랜덤 ' + picked.length + '문제',
             queue: picked, total: picked.length, typeEmpty: !picked.length && typeHiddenIn(examCounts()), typeEmptyKind: 'quick',
           });
         });
@@ -4847,7 +5143,7 @@
           '<div class="subj-top"><span class="subj-name">' + esc(su.name) + '</span>' + ab + '</div>' +
           '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
             (essenceOn()
-              ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span>'
+              ? '<span class="ess-meta">' + studyModeTag() + ' ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span>'
               : '<span>' + fmt(subjTot) + '문항</span>') + '</div>' +
         '</button>' +
         // 🩺 #36529 — 성취도 바 탭 → 이 과목의 부족 단원·개념 쪽집게 진단 시트(2단계) · 카드 본문 탭은 기존대로 과목 상세
@@ -5026,7 +5322,7 @@
       typeFilterHTML(null) +
       '<div class="quick-start">' +
         '<button type="button" class="qs-card" id="quick5" data-act="go" data-href="#/study/quick">' +
-          '<span class="qs-ico">⏱️</span><span class="qs-title">자투리 ' + qMin + '분</span><span class="qs-sub">' + (essOn ? '엑기스 ' + qCount + '문제 랜덤 · 1탭 시작' : qCount + '문제 랜덤 · 1탭 시작') + '</span></button>' +
+          '<span class="qs-ico">⏱️</span><span class="qs-title">자투리 ' + qMin + '분</span><span class="qs-sub">' + (essOn ? studyModeTagShort() + ' ' + qCount + '문제 랜덤 · 1탭 시작' : qCount + '문제 랜덤 · 1탭 시작') + '</span></button>' +
         '<button type="button" class="qs-card wrong" id="wrongCard" data-act="go" data-href="#/wrong">' +
           '<span class="qs-ico">📕</span><span class="qs-title">오답 집중 복습</span><span class="qs-sub">' + (wc > 0 ? '오답 ' + wc + '문제 다시 풀기 →' : '아직 오답 없음') + '</span></button>' +
         '<button type="button" class="qs-card weak" id="weakCard" data-act="go" data-href="' + weakHref + '">' +
@@ -5035,9 +5331,15 @@
       reviewCardHTML() +
       trialCardHTML() +
       '<section class="section">' +
-        '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? '🔥 엑기스 ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
+        '<div class="section-head"><h2 class="section-title">내 과목 <small>' + meta.subjects.length + '과목 · ' + (essOn ? studyModeTag() + ' ' + essenceNumHTML('total') + '문항' : fmt(visibleTotal()) + '문항') + '</small></h2>' +
         '<button type="button" class="section-link" data-act="go" data-href="#/subjects">전체 보기 ›</button></div>' +
         '<div class="rounds-grid">' + roundNames().map(homeRoundBlock).join('') + '</div>' +
+        '<button type="button" class="myox-entry" id="homeMyoxBtn" data-act="myox-new" aria-label="나만의 OX 문제 만들기">' +
+          '<span class="myox-entry-ico" aria-hidden="true">✏️</span>' +
+          '<span class="myox-entry-body"><b>＋ 나만의 OX 문제 만들기</b><small>' + (myoxExamItems().length ? '내가 쓴 문제 ' + myoxExamItems().length + '개 · 이어서 쓰기' : '과목 → 단원 → 소단원 골라 넣는 직접 쓴 O/X · 이 기기에만 저장') + '</small></span>' +
+          '<span class="myox-entry-arrow" aria-hidden="true">›</span>' +
+        '</button>' +
+        '<button type="button" class="myox-home-link" id="homeMyoxListBtn" data-act="go" data-href="#/myox">내가 쓴 나만의 OX 보기 (' + fmt(myoxExamItems().length) + '개) ›</button>' +
       '</section>' +
       '<section class="section">' +
         '<button type="button" class="subj-cta" data-act="go" data-href="#/exam-info"><b>📅 시험 정보 · 합격 기준</b><span>' + esc(roundNames().map(function (r) { var p = (meta.passCriteria.rounds || {})[r]; return r + (p ? ' ' + p.type : ''); }).join(' · ')) + '</span><span class="chev" aria-hidden="true">›</span></button>' +
@@ -5096,7 +5398,7 @@
       var metaLine = su.total > 0
         ? '<div class="subj-meta"><span>' + su.units.length + '단원</span><span>·</span>' +
           (essOn
-            ? '<span class="ess-meta">🔥 엑기스 ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
+            ? '<span class="ess-meta">' + studyModeTag() + ' ' + essenceNumHTML('subj', su.si) + '문항</span><span>·</span><span>전체 ' + fmt(subjTot) + '문항</span><span>·</span>'
             : '<span>' + fmt(subjTot) + '문항</span><span>·</span>') +
           (cntTxt ? '<span>' + cntTxt + '</span>' : '') + '</div>'
         : '<div class="subj-meta"><span>문항 준비 중</span></div>';
@@ -5163,8 +5465,8 @@
         var bits;
         if (essOn) {
           var um = essenceUnitInfo(si, ui);
-          bits = ['🔥 엑기스 ' + essenceNumHTML('unit', si, ui) + '문항'];
-          if (um && um.total === 0) bits.push('엑기스 없음');
+          bits = [studyModeTag() + ' ' + essenceNumHTML('unit', si, ui) + '문항'];
+          if (um && um.total === 0) bits.push(studyModeTagShort() + ' 없음');
           bits.push('전체 ' + fmt(ut) + '문항');
         } else {
           bits = [fmt(ut) + '문항'];
@@ -5210,7 +5512,7 @@
       //   좌측 = 모드 한 줄 + 보조줄(전체·음성·패스) + 유형 배지 + 얇은 진행바, 우측 = 컴팩트 [바로 풀기 →] 나란히.
       summaryHTML = '<section class="subj-hero slim" data-tone="' + tone + '" id="subjectHero">' +
           '<div class="sh-main">' +
-            '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? '🔥 엑기스' : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span></div>' +
+            '<div class="sh-line"><span class="sh-mode" id="subjectSummary">' + (essOn ? studyModeTag() : '전체') + ' · ' + esc(typeNames) + ' ' + fmt(modeN) + '문항</span></div>' +
             '<div class="sh-sub" id="subjectSubSummary">전체 ' + fmt(visTotal) + '문항 · 🎧 음성 ' + fmt(visibleAudioSubject(su)) + ' · <span class="sh-pass">패스 ' + fmt(passed) + ' (' + pct + '%)</span></div>' +
             '<div class="type-line" id="subjectTypes">' + typeBadgesHTML(suCounts(su)) + '</div>' +
             '<div class="sum-bar ach-sum-bar" id="subjectAchBar" data-ach="' + (achSub ? 'ready' : 'loading') + '"' + (achFailS > 0 ? ' data-fail="' + achFailS + '"' : '') + ' role="button" tabindex="0" data-act="open-ach-diag-subject" data-si="' + si + '" aria-label="' + esc(su.name + ' 학업성취도 ' + achTxt + '% · 합격선 ' + achAll.passLine + '%' + (achFailS > 0 ? ' · 과락선 ' + achFailS + '%' : '') + ' — 눌러서 부족한 단원·개념 진단 보기') + '">' +
@@ -6102,14 +6404,14 @@
   function viewEssenceEmpty(s) {
     var isSubj = !!(s && s.essenceEmptySubject);
     var backHref = isSubj ? '#/subjects' : '#/subject/' + (s && s.si != null ? s.si : 0);
-    var title = isSubj ? '이 과목은 엑기스 문항이 없습니다' : '이 단원은 엑기스 문항이 없습니다';
+    var title = isSubj ? ('이 과목은 ' + studyModeTagShort() + ' 문항이 없습니다') : ('이 단원은 ' + studyModeTagShort() + ' 문항이 없습니다');
     var totalTxt = (s && s.total) ? '전체 문제로 보면 ' + fmt(s.total) + '문항을 풀 수 있어요.' : '전체 문제로 보면 모든 문항을 풀 수 있어요.';
     return '<div class="screen narrow study-screen">' +
-      topbar({ title: (s && s.title) || '문제 풀이', sub: '🔥 엑기스 핵심 모드', right: '<span class="essence-chip" id="studyEssenceChip">🔥 엑기스</span>' }) +
+      topbar({ title: (s && s.title) || '문제 풀이', sub: studyModeTag() + ' 핵심 모드', right: '<span class="essence-chip" id="studyEssenceChip">' + studyModeTag() + '</span>' }) +
       '<section class="card empty essence-empty" id="essenceEmpty">' +
         '<div class="empty-ico">🔥</div>' +
         '<b>' + title + '</b>' +
-        '<p>이 ' + (isSubj ? '과목' : '단원') + '에는 엑기스 핵심 기준(개정 최우선 · 최근 빈출 · 깊은 해설)에 맞는 문항이 없어요.<br>' + totalTxt + '</p>' +
+        '<p>이 ' + (isSubj ? '과목' : '단원') + '에는 ' + studyModeTagShort() + ' 선정 기준에 맞는 문항이 없어요.<br>' + totalTxt + '</p>' +
         '<div class="cta-row">' +
           '<button type="button" class="btn gold wide" id="essenceFallbackAll" data-act="essence-mode" data-v="all">전체 보기로 전환</button>' +
           '<button type="button" class="btn line wide" data-act="go" data-href="' + backHref + '">' + (isSubj ? '과목 보러 가기' : '단원 목록으로') + '</button>' +
@@ -6146,7 +6448,7 @@
   //   아래 줄: 단원 · 차수 · 🔥 엑기스 + n / total — 색만 CSS(.theme-dark 또는 .theme-light)에서 테마별로 다르다.
   //   (라이트도 같은 필 구조라 긴 '과목명 · 1차 · 🔥 엑기스'가 잘리지 않고 서브라인 한 줄로 정리된다)
   function studyHeaderHTML(s, essShow, curNo, total, theme) {
-    var chip = essShow ? '<span class="essence-chip" id="studyEssenceChip" title="개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선">🔥 엑기스</span>' : '';
+    var chip = essShow ? '<span class="essence-chip" id="studyEssenceChip" title="한 개념당 최상 대표 선정">' + studyModeTag() + '</span>' : '';
     var step = '<span class="stepcount" id="stepCount">' + curNo + ' / ' + total + '</span>';
     var su = (s.si != null && S.meta.subjects[s.si]) ? S.meta.subjects[s.si] : null;
     var examTxt = S.meta.name || '';
@@ -6907,6 +7209,11 @@
       reviewSummaryHTML() +
       accountCardHTML() +
       passCardHTML() +
+      '<button type="button" class="myox-entry" id="myMyoxBtn" data-act="myox-new" aria-label="나만의 OX 문제 만들기">' +
+        '<span class="myox-entry-ico" aria-hidden="true">✏️</span>' +
+        '<span class="myox-entry-body"><b>＋ 나만의 OX 문제 만들기</b><small>' + (myoxExamItems().length ? '내가 쓴 문제 ' + myoxExamItems().length + '개 · 이어서 쓰기' : '과목 → 단원 → 소단원 골라 넣는 직접 쓴 O/X') + '</small></span>' +
+        '<span class="myox-entry-arrow" aria-hidden="true">›</span>' +
+      '</button>' +
       '<div class="my-stats">' +
         '<div class="mystat pass"><b>' + fmt(passed) + '</b><span>' + passStreakGoal() + '번 맞혀 패스</span></div>' +
         '<div class="mystat study"><b>' + fmt(learning) + '</b><span>학습 중</span></div>' +
@@ -7545,6 +7852,176 @@
     } catch (e) {}
     return true;
   }
+  // ───────────────────────────────────────────────────── 화면: ✏️ 나만의 OX 문제 만들기 (직접 쓴 O/X 문제)
+  function viewMyox() {
+    var items = myoxExamItems().slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    var n = items.length;
+    var cards = items.map(function (x) {
+      var tries = Number(x.tries) || 0, okN = Number(x.ok) || 0;
+      var path = [x.unit, x.concept].filter(function (v) { return !!v; }).join(' › ');
+      return '<article class="card myox-card" data-id="' + esc(x.id) + '">' +
+        '<div class="myox-card-top"><span class="badge navy myox-subj">' + esc(x.subject || '공통') + '</span>' +
+          '<span class="myox-ans-badge ' + (x.a === 'X' ? 'x' : 'o') + '" title="정답">정답 ' + esc(x.a) + '</span>' +
+          (tries ? '<span class="myox-stat">푼 ' + tries + '번 · 맞힘 ' + okN + '</span>' : '<span class="myox-stat">아직 안 풀었어요</span>') +
+        '</div>' +
+        (path ? '<p class="myox-card-path">' + esc(path) + '</p>' : '') +
+        '<p class="myox-card-q">' + esc(x.q) + '</p>' +
+        (x.e ? '<p class="myox-card-e">💡 ' + esc(x.e) + '</p>' : '') +
+        '<div class="myox-card-actions">' +
+          '<button type="button" class="btn navy sm myox-play-btn" data-act="myox-play" data-id="' + esc(x.id) + '">▶ 풀기</button>' +
+          '<button type="button" class="btn line sm" data-act="myox-edit" data-id="' + esc(x.id) + '">✏️ 수정</button>' +
+          '<button type="button" class="btn soft sm" data-act="myox-delete" data-id="' + esc(x.id) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    var hero = '<section class="card myox-hero" id="myoxHero">' +
+      '<div class="myox-hero-top"><div><div class="myox-hero-num">' + fmt(n) + '</div><div class="myox-hero-lbl">내가 쓴 OX 문제</div></div>' +
+        '<button type="button" class="btn gold myox-new-btn" id="myoxNewBtn" data-act="myox-new">＋ 새 OX 쓰기</button></div>' +
+      '<p class="myox-hero-note">직접 쓴 문제는 이 기기에만 저장되고 내 화면에서만 보여요. 과목 → 단원 → 소단원(개념)을 골라 넣으면 그 단원에 모여요. 언제든 수정·삭제할 수 있어요.</p>' +
+      (n ? '<button type="button" class="btn line wide myox-playall-btn" id="myoxPlayAllBtn" data-act="myox-play" data-id="all">전체 ' + fmt(n) + '문제 한 번에 풀기 →</button>' : '') +
+    '</section>';
+    var body;
+    if (n) body = '<div class="myox-list" id="myoxList">' + cards + '</div>';
+    else body = '<section class="card empty myox-empty" id="myoxEmpty"><div class="empty-ico">✏️</div><b>아직 쓴 문제가 없어요</b>' +
+      '<p>헷갈리는 법 조문이나 내가 자주 틀리는 함정을<br>O/X 문장 하나로 적어 두면 바로 풀어 볼 수 있어요.</p>' +
+      '<div class="cta-row"><button type="button" class="btn gold wide" id="myoxEmptyNewBtn" data-act="myox-new">✏️ 첫 OX 문제 만들기</button></div></section>';
+    return '<div class="screen narrow myox-screen">' +
+      topbar({ title: '나만의 OX 문제 만들기', sub: n ? '내가 직접 쓴 문제 ' + fmt(n) + '개' : '직접 쓴 O/X 문제로 공부해요', gear: false }) +
+      hero + body +
+    '</div>';
+  }
+
+  // ✏️ 나만의 OX 풀기 — #/myox/play/{id} 또는 #/myox/play/all (전체)
+  function viewMyoxPlay(pid) {
+    var allItems = myoxExamItems();
+    var key = 'myoxplay:' + String(pid || '');
+    var wantIds;
+    if (pid === 'all') {
+      wantIds = allItems.slice().sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); }).map(function (x) { return x.id; });
+    } else {
+      var one = myoxById(pid);
+      wantIds = one ? [one.id] : [];
+    }
+    if (!S.myoxPlay || S.myoxPlay.key !== key) {
+      S.myoxPlay = { key: key, pid: pid, ids: wantIds.slice(), idx: 0, answered: false, picked: null, ok: null, correct: 0, wrong: 0 };
+    } else {
+      var alive = {};
+      allItems.forEach(function (x) { alive[x.id] = true; });
+      S.myoxPlay.ids = S.myoxPlay.ids.filter(function (id) { return alive[id]; });
+    }
+    var mp = S.myoxPlay;
+    if (!mp.ids.length) {
+      return '<div class="screen narrow myox-screen">' + topbar({ title: '나만의 OX', sub: '풀 문제', gear: false }) +
+        '<section class="card empty myox-empty" id="myoxPlayEmpty"><div class="empty-ico">✏️</div><b>풀 수 있는 문제가 없어요</b>' +
+        '<p>삭제되었거나 아직 쓰지 않은 문제예요.</p>' +
+        '<div class="cta-row"><button type="button" class="btn gold wide" data-act="go" data-href="#/myox">나만의 OX로</button></div></section></div>';
+    }
+    if (mp.idx >= mp.ids.length) {
+      var tried = mp.correct + mp.wrong;
+      var pct = tried ? Math.round(mp.correct / tried * 100) : 0;
+      return '<div class="screen narrow myox-screen">' + topbar({ title: '나만의 OX', sub: '풀이 완료', gear: false }) +
+        '<section class="card finish myox-finish" id="myoxFinish">' +
+          '<div class="finish-badge">🎉</div>' +
+          '<h2>나만의 OX 완료!</h2>' +
+          '<p>내가 쓴 문제 ' + fmt(tried) + '개를 모두 풀었어요.</p>' +
+          '<div class="finish-stats"><div class="stat-tile"><b>' + fmt(tried) + '</b><span>푼 문제</span></div>' +
+            '<div class="stat-tile emerald"><b>' + fmt(mp.correct) + '</b><span>정답</span></div>' +
+            '<div class="stat-tile coral"><b>' + fmt(mp.wrong) + '</b><span>오답</span></div></div>' +
+          '<div class="sum-bar" style="margin-bottom:16px"><div class="bar emerald"><i style="width:' + pct + '%"></i></div><span class="pct">정답률 ' + pct + '%</span></div>' +
+          '<div class="finish-actions">' +
+            '<button type="button" class="btn navy wide" id="myoxAgainBtn" data-act="myox-again">한 번 더 풀기</button>' +
+            '<button type="button" class="btn line wide" data-act="go" data-href="#/myox">나만의 OX 목록으로</button>' +
+            '<button type="button" class="btn line wide" data-act="go" data-href="#/">홈으로</button>' +
+          '</div>' +
+        '</section></div>';
+    }
+    var it = myoxById(mp.ids[mp.idx]);
+    if (!it) { mp.idx += 1; return viewMyoxPlay(pid); }
+    var total = mp.ids.length, curNo = mp.idx + 1;
+    var pctBar = Math.round(mp.idx / total * 100);
+    var pathTxt = [it.unit, it.concept].filter(function (v) { return !!v; }).join(' › ');
+    var oCls = '', xCls = '';
+    if (mp.answered) {
+      if (it.a === 'O') oCls = ' is-correct'; else xCls = ' is-correct';
+      if (!mp.ok) { if (it.a !== 'O') oCls = ' is-wrong'; if (it.a !== 'X') xCls = ' is-wrong'; }
+    }
+    var dis = mp.answered ? ' disabled' : '';
+    var answerArea;
+    if (mp.answered) {
+      answerArea = '<div class="myox-result ' + (mp.ok ? 'ok' : 'no') + '" id="myoxResult">' +
+        '<b>' + (mp.ok ? '✅ 정답이에요!' : '❌ 아쉬워요 — 정답은 ' + esc(it.a)) + '</b>' +
+        (mp.ok ? '' : '<span>내 답 ' + esc(mp.picked || '') + ' · 정답 ' + esc(it.a) + '</span>') +
+      '</div>' +
+      (it.e ? '<div class="myox-explain" id="myoxExplain"><b>💡 해설</b><p>' + esc(it.e) + '</p></div>' : '') +
+      '<div class="myox-play-actions">' +
+        '<button type="button" class="btn navy wide" id="myoxNextBtn" data-act="myox-next">' + (curNo < total ? '다음 문제 →' : '결과 보기 →') + '</button>' +
+        '<button type="button" class="btn line wide" data-act="go" data-href="#/myox">그만 풀기</button>' +
+      '</div>';
+    } else {
+      answerArea = '<div class="ox-row myox-oxrow">' +
+        '<button type="button" class="oxbtn ox-o" id="myoxOxO" data-act="myox-answer" data-v="O"' + dis + '><span class="oxmark">✓</span><span class="oxletter">O</span><span class="oxcap">맞다</span></button>' +
+        '<button type="button" class="oxbtn ox-x" id="myoxOxX" data-act="myox-answer" data-v="X"' + dis + '><span class="oxmark">✓</span><span class="oxletter">X</span><span class="oxcap">틀리다</span></button>' +
+      '</div>' +
+      '<div class="myox-player-actions myox-play-actions"><button type="button" class="btn line wide" data-act="go" data-href="#/myox">그만 풀기</button></div>';
+    }
+    return '<div class="screen narrow myox-screen myox-play-screen" id="myoxPlayScreen">' +
+      topbar({ title: '나만의 OX 풀기', sub: '직접 쓴 문제 · ' + (it.subject || '공통') + (it.concept ? ' · ' + it.concept : ''), gear: false }) +
+      '<div class="myox-play-head"><span class="stepcount" id="myoxStep">' + curNo + ' / ' + total + '</span>' +
+        '<div class="myox-play-bar"><i style="width:' + pctBar + '%"></i></div></div>' +
+      '<section class="card myox-play-card" id="myoxPlayCard">' +
+        '<div class="myox-card-top"><span class="badge navy myox-subj">' + esc(it.subject || '공통') + '</span><span class="badge gold">나만의 OX</span></div>' +
+        (pathTxt ? '<p class="myox-card-path">' + esc(pathTxt) + '</p>' : '') +
+        '<p class="myox-play-q">' + esc(it.q) + '</p>' +
+      '</section>' +
+      answerArea +
+    '</div>';
+  }
+
+  // ✏️ 나만의 OX 쓰기/수정 시트 — 과목 → 단원 → 소단원(개념) 3단계 선택
+  function myoxEditSheetHTML(mEd, mEid) {
+    mEd = mEd || {};
+    var curSi = (mEd.si == null) ? '' : String(mEd.si);
+    var curUi = (mEd.ui == null) ? '' : String(mEd.ui);
+    var curCid = mEd.cid || '';
+    var subList = (S.meta.subjects || []).map(function (su) { return { id: su.si, label: (su.round ? su.round + ' · ' : '') + su.name }; });
+    var subOpts = myoxSelectOpts(subList, curSi, '과목 선택 안 함(공통)', 'id', 'label');
+    var siN = curSi === '' ? null : parseInt(curSi, 10);
+    var uiN = curUi === '' ? null : parseInt(curUi, 10);
+    var unitOpts = myoxSelectOpts(myoxUnitList(siN), curUi, '단원 선택', 'ui', 'name');
+    var conOpts = myoxSelectOpts(myoxConceptList(siN, uiN), curCid, '소단원(개념) 선택', 'id', 'name');
+    return '<div class="sheet-grip"></div>' +
+      '<h3>✏️ ' + (mEid ? '나만의 OX 수정' : '나만의 OX 문제 만들기') + '</h3>' +
+      '<p class="sheet-sub">내가 직접 쓴 O/X 문제는 이 기기에만 저장돼요. 과목 → 단원 → 소단원(개념)을 골라 넣으면 그 단원에 모여요.</p>' +
+      '<div class="ask-field-label">과목</div>' +
+      '<select id="myoxSubject" class="af-input myox-select" data-allow-select aria-label="과목 선택">' + subOpts + '</select>' +
+      '<div class="ask-field-label">단원 <span class="myox-opt">(과목을 고르면 열려요)</span></div>' +
+      '<select id="myoxUnit" class="af-input myox-select" data-allow-select aria-label="단원 선택">' + unitOpts + '</select>' +
+      '<div class="ask-field-label">소단원(개념) <span class="myox-opt">(단원을 고르면 열려요)</span></div>' +
+      '<select id="myoxConcept" class="af-input myox-select" data-allow-select aria-label="소단원(개념) 선택">' + conOpts + '</select>' +
+      '<div class="ask-field-label">문제 문장 <span class="myox-req">(필수)</span></div>' +
+      '<textarea id="myoxQ" data-allow-select class="ask-textarea myox-textarea" rows="3" maxlength="400" placeholder="예: 헷갈리는 법 조문이나 자주 틀리는 함정을 O/X 문장 하나로 적어 보세요." aria-label="문제 문장">' + esc(mEd.q || '') + '</textarea>' +
+      '<div class="ask-field-label">정답</div>' +
+      '<div class="myox-ansrow" role="group" aria-label="정답 선택">' +
+        '<button type="button" class="myox-ansbtn o' + (mEd.a !== 'X' ? ' on' : '') + '" id="myoxAnsO" data-act="myox-ans" data-v="O" aria-pressed="' + (mEd.a !== 'X' ? 'true' : 'false') + '"><b>O</b><span>맞다</span></button>' +
+        '<button type="button" class="myox-ansbtn x' + (mEd.a === 'X' ? ' on' : '') + '" id="myoxAnsX" data-act="myox-ans" data-v="X" aria-pressed="' + (mEd.a === 'X' ? 'true' : 'false') + '"><b>X</b><span>틀리다</span></button>' +
+      '</div>' +
+      '<div class="ask-field-label">한 줄 해설 <span class="myox-opt">(선택)</span></div>' +
+      '<textarea id="myoxE" data-allow-select class="ask-textarea myox-textarea" rows="2" maxlength="300" placeholder="예: 왜 그런지 한 줄로 정리해 두면 복습할 때 좋아요." aria-label="한 줄 해설">' + esc(mEd.e || '') + '</textarea>' +
+      '<div class="sheet-actions">' +
+        '<button type="button" class="btn soft grow" data-act="close-sheet">취소</button>' +
+        '<button type="button" class="btn navy grow" id="myoxSaveBtn" data-act="myox-save">' + (mEid ? '수정 저장' : '저장') + '</button>' +
+      '</div>';
+  }
+  function myoxDelSheetHTML(q) {
+    return '<div class="sheet-grip"></div><h3>나만의 OX 삭제</h3>' +
+      '<p class="sheet-sub">이 문제를 삭제할까요? 되돌릴 수 없어요.</p>' +
+      '<div class="myox-del-q">' + esc(q || '') + '</div>' +
+      '<div class="sheet-actions">' +
+        '<button type="button" class="btn soft grow" data-act="close-sheet">취소</button>' +
+        '<button type="button" class="btn coral grow" id="myoxDelConfirmBtn" data-act="myox-delete-confirm">삭제</button>' +
+      '</div>';
+  }
+
   function viewSettings() {
     var st = S.settings;
     var fem = audioDisplay('female'), mal = audioDisplay('male');
@@ -8183,6 +8660,10 @@
           '<button type="button" class="ask-boardlink" id="askBlogBtn" data-act="ask-blog">블로그 질문 게시판 ›</button>' +
         '</div>' +
         '<p class="ask-note">질문 내용은 이 기기에도 저장돼 <b>내 학습 › 내가 남긴 질문</b>에서 확인할 수 있어요. <b>비공개로만 답변받기</b>는 질문·답변을 공개하지 않고, <b>공개 FAQ 허용(익명)</b>을 고른 질문만 이름 없이 블로그 공개 FAQ에 소개될 수 있어요.</p>';
+    } else if (k === 'myox-edit') {
+      inner = myoxEditSheetHTML(S.sheet.data || {}, S.sheet.editingId || '');
+    } else if (k === 'myox-del') {
+      inner = myoxDelSheetHTML((S.sheet && S.sheet.q) || '');
     } else if (k === 'achdiag') {
       // 🩺 성취도 2단계 부족 진단 시트 — 1단계(차수/전체 과목별) ↔ 2단계(과목 쪽집게: 소단원 › 개념 TOP 5 · 소단원 TOP 5)
       inner = S.sheet.level === 'subject' ? achDiagSubjectSheetHTML(S.sheet.si, S.sheet.fromRound) : achDiagRoundSheetHTML(S.sheet.round);
@@ -8224,6 +8705,8 @@
     else if (rt.name === 'wrong') chain = viewWrong(token);
     else if (rt.name === 'listen') chain = viewListen(token);
     else if (rt.name === 'my') chain = Promise.resolve(viewMy());
+    else if (rt.name === 'myox') chain = Promise.resolve(viewMyox());
+    else if (rt.name === 'myoxPlay') chain = Promise.resolve(viewMyoxPlay(rt.params.pid));
     else if (rt.name === 'settings') chain = Promise.resolve(viewSettings());
     else if (rt.name === 'plans') chain = Promise.resolve(viewPlans());
     else if (rt.name === 'guide') chain = Promise.resolve(viewGuide());
@@ -8238,6 +8721,7 @@
       if (token !== S.renderToken || html == null) return;
       document.body.dataset.screen = S.route.name;
       document.body.dataset.essence = essenceOn() ? 'on' : 'off';
+      document.body.dataset.studyMode = studyMode();
       document.body.dataset.studyTheme = (S.route.name === 'study') ? studyTheme() : '';
       applyAppTheme();   // 앱 전체 테마 — html·body.app-theme-* 항상 현재 S.settings.studyTheme 와 동기화
       app.innerHTML = html;
@@ -8342,18 +8826,23 @@
         break;
       }
       case 'essence-mode': {
-        // 📚 전체 ↔ 🔥 엑기스 핵심 (개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선) — settings.essenceMode 에 저장
-        var wantCore = el.getAttribute('data-v') === 'core';
-        if (!!S.settings.essenceMode === wantCore) break;
-        S.settings.essenceMode = wantCore;
+        // 📚 3단 학습 모드 — 전체(all) ↔ 🔥 엑기스(한 개념당 최상 1문항) ↔ 🎓 마스터(한 개념당 상·중·하 최상 대표 1문항씩 · 최대 3문항)
+        //   settings.studyMode 와 settings.essenceMode(하위 호환 불리언)를 함께 저장한다.
+        var mv = el.getAttribute('data-v');
+        var nextMode = mv === 'master' ? 'master' : mv === 'core' ? 'essence' : 'all';
+        if (studyMode() === nextMode) break;
+        S.settings.studyMode = nextMode;
+        S.settings.essenceMode = (nextMode !== 'all');
         saveSettings();
         if (S.route.name === 'study') {
           stopAudio(); stopVoice(); resetExplainState();
           S.playingKind = null; S.voiceMsg = '';
           S.session = null;
         }
-        if (wantCore) ensureEssenceReady();
-        toast(wantCore ? '🔥 엑기스 핵심 모드 — 개정 최우선 · 최근 빈출 · 전 단원 범위 커버 · 깊은 해설 우선 문항만 풀어요.' : '전체 문항 모드 — 모든 문항을 풀어요.');
+        if (nextMode !== 'all') ensureEssenceReady();
+        toast(nextMode === 'master' ? '🎓 마스터 대표 모드 — 한 개념당 기출 우선 상·중·하 최상 대표 1문항씩(최대 3문항)을 풀어요.'
+          : nextMode === 'essence' ? '🔥 엑기스 핵심 모드 — 한 개념당 기출 우선 최상 1문항씩 초압축으로 풀어요.'
+          : '전체 문항 모드 — 모든 문항을 풀어요.');
         render();
         break;
       }
@@ -8684,6 +9173,141 @@
         if (id && S.progress.wrong[id]) { delete S.progress.wrong[id]; saveProgress(); toast('오답노트에서 지웠어요.'); render(); }
         break;
       }
+      // ── ✏️ 나만의 OX 문제 만들기 (직접 쓰기 · 과목 → 단원 → 소단원 선택) ──────────
+      case 'myox-new': {
+        S.sheet = { kind: 'myox-edit', editingId: null, data: { si: null, subject: '', ui: null, unit: '', cid: '', concept: '', q: '', a: 'O', e: '' } };
+        renderSheet();
+        setTimeout(function () { var qa = document.getElementById('myoxQ'); if (qa) { try { qa.focus(); } catch (e) {} } }, 80);
+        break;
+      }
+      case 'myox-edit': {
+        var meId = el.getAttribute('data-id');
+        var meIt = myoxById(meId);
+        if (!meIt) { toast('수정할 문제를 찾지 못했어요.'); break; }
+        S.sheet = { kind: 'myox-edit', editingId: meId, data: {
+          si: (meIt.si == null ? null : meIt.si), subject: meIt.subject || '',
+          ui: (meIt.ui == null ? null : meIt.ui), unit: meIt.unit || '',
+          cid: meIt.cid || '', concept: meIt.concept || '',
+          q: meIt.q, a: meIt.a === 'X' ? 'X' : 'O', e: meIt.e || '' } };
+        renderSheet();
+        setTimeout(function () { var qa = document.getElementById('myoxQ'); if (qa) { try { qa.focus(); } catch (e) {} } }, 80);
+        break;
+      }
+      case 'myox-ans': {
+        if (!S.sheet || S.sheet.kind !== 'myox-edit') break;
+        var mq0 = document.getElementById('myoxQ'); if (mq0) S.sheet.data.q = mq0.value;
+        var me0 = document.getElementById('myoxE'); if (me0) S.sheet.data.e = me0.value;
+        var ms0 = document.getElementById('myoxSubject'); if (ms0) S.sheet.data.si = (ms0.value === '' ? null : parseInt(ms0.value, 10));
+        var mu0 = document.getElementById('myoxUnit'); if (mu0) S.sheet.data.ui = (mu0.value === '' ? null : parseInt(mu0.value, 10));
+        var mc0 = document.getElementById('myoxConcept'); if (mc0) S.sheet.data.cid = mc0.value || '';
+        S.sheet.data.subject = myoxSubjectName(S.sheet.data.si);
+        S.sheet.data.unit = myoxUnitName(S.sheet.data.si, S.sheet.data.ui);
+        S.sheet.data.concept = S.sheet.data.cid ? myoxConceptName(S.sheet.data.si, S.sheet.data.ui, S.sheet.data.cid) : '';
+        S.sheet.data.a = el.getAttribute('data-v') === 'X' ? 'X' : 'O';
+        renderSheet();
+        break;
+      }
+      case 'myox-save': {
+        if (!S.sheet || S.sheet.kind !== 'myox-edit') break;
+        var qElM = document.getElementById('myoxQ');
+        var eElM = document.getElementById('myoxE');
+        var subElM = document.getElementById('myoxSubject');
+        var uElM = document.getElementById('myoxUnit');
+        var cElM = document.getElementById('myoxConcept');
+        if (qElM) S.sheet.data.q = qElM.value;
+        if (eElM) S.sheet.data.e = eElM.value;
+        if (subElM) S.sheet.data.si = (subElM.value === '' ? null : parseInt(subElM.value, 10));
+        if (uElM) S.sheet.data.ui = (uElM.value === '' ? null : parseInt(uElM.value, 10));
+        if (cElM) S.sheet.data.cid = cElM.value || '';
+        if (S.sheet.data.si == null) { S.sheet.data.ui = null; S.sheet.data.cid = ''; }
+        if (S.sheet.data.ui == null) S.sheet.data.cid = '';
+        var mqTxt = String(S.sheet.data.q || '').replace(/\s+/g, ' ').trim();
+        if (!mqTxt) { toast('문제 문장을 먼저 적어 주세요.'); if (qElM) qElM.focus(); break; }
+        if (mqTxt.length > 400) { toast('문제 문장은 400자 이내로 적어 주세요.'); if (qElM) qElM.focus(); break; }
+        var meTxt = String(S.sheet.data.e || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+        var mA = S.sheet.data.a === 'X' ? 'X' : 'O';
+        var mSi = S.sheet.data.si, mUi = S.sheet.data.ui, mCid = S.sheet.data.cid || '';
+        var mSubj = myoxSubjectName(mSi), mUnit = myoxUnitName(mSi, mUi), mConcept = mCid ? myoxConceptName(mSi, mUi, mCid) : '';
+        var nowMs = Date.now();
+        if (S.sheet.editingId) {
+          var exIt = myoxById(S.sheet.editingId);
+          if (!exIt) { closeSheet(); toast('수정할 문제를 찾지 못했어요.'); render(); break; }
+          exIt.q = mqTxt; exIt.a = mA; exIt.e = meTxt;
+          exIt.si = mSi; exIt.subject = mSubj; exIt.ui = mUi; exIt.unit = mUnit; exIt.cid = mCid; exIt.concept = mConcept;
+          exIt.updatedAt = nowMs;
+          saveMyox();
+          closeSheet();
+          toast('나만의 OX를 수정했어요.');
+          render();
+        } else {
+          var nIt = { id: myoxNewId(), examId: myoxExamId(), si: mSi, subject: mSubj, ui: mUi, unit: mUnit, cid: mCid, concept: mConcept,
+            q: mqTxt, a: mA, e: meTxt, createdAt: nowMs, updatedAt: nowMs, tries: 0, ok: 0 };
+          S.myox.push(nIt);
+          saveMyox();
+          closeSheet();
+          toast('나만의 OX에 저장했어요 — 단원·소단원에 넣어 두었어요.');
+          if (S.route.name === 'myox') render(); else navigate('#/myox');
+        }
+        break;
+      }
+      case 'myox-delete': {
+        var mdId = el.getAttribute('data-id');
+        var mdIt = myoxById(mdId);
+        if (!mdIt) break;
+        S.sheet = { kind: 'myox-del', id: mdId, q: String(mdIt.q || '').slice(0, 120) };
+        renderSheet();
+        break;
+      }
+      case 'myox-delete-confirm': {
+        if (!S.sheet || S.sheet.kind !== 'myox-del') break;
+        var dcId = S.sheet.id;
+        var beforeN = (S.myox || []).length;
+        S.myox = (S.myox || []).filter(function (x) { return !(x && x.id === dcId); });
+        if (S.myox.length !== beforeN) saveMyox();
+        closeSheet();
+        toast('나만의 OX를 삭제했어요.');
+        render();
+        break;
+      }
+      case 'myox-play': {
+        var mpId = el.getAttribute('data-id') || 'all';
+        navigate('#/myox/play/' + encodeURIComponent(mpId));
+        break;
+      }
+      case 'myox-answer': {
+        var mps = S.myoxPlay;
+        if (!mps || mps.answered) break;
+        var mCur = myoxById(mps.ids[mps.idx]);
+        if (!mCur) break;
+        var mPick = el.getAttribute('data-v') === 'X' ? 'X' : 'O';
+        mps.picked = mPick;
+        mps.ok = (mPick === mCur.a);
+        mps.answered = true;
+        if (mps.ok) mps.correct = (Number(mps.correct) || 0) + 1; else mps.wrong = (Number(mps.wrong) || 0) + 1;
+        mCur.tries = (Number(mCur.tries) || 0) + 1;
+        if (mps.ok) mCur.ok = (Number(mCur.ok) || 0) + 1;
+        mCur.lastAt = Date.now();
+        saveMyox();
+        render();
+        break;
+      }
+      case 'myox-next': {
+        var mpn = S.myoxPlay;
+        if (!mpn) break;
+        mpn.idx = Math.min(mpn.ids.length, (Number(mpn.idx) || 0) + 1);
+        mpn.answered = false; mpn.picked = null; mpn.ok = null;
+        window.scrollTo(0, 0);
+        render();
+        break;
+      }
+      case 'myox-again': {
+        if (S.myoxPlay) {
+          S.myoxPlay.idx = 0; S.myoxPlay.answered = false; S.myoxPlay.picked = null; S.myoxPlay.ok = null;
+          S.myoxPlay.correct = 0; S.myoxPlay.wrong = 0;
+        }
+        render();
+        break;
+      }
       case 'open-listener': openSheet('listener'); break;
       case 'open-ask': openAsk(); break;
       case 'ask-type':
@@ -9006,6 +9630,7 @@
   document.addEventListener('change', function (ev) {
     var t = ev.target;
     if (!t || !t.getAttribute) return;
+    if (S.sheet && S.sheet.kind === 'myox-edit' && (t.id === 'myoxSubject' || t.id === 'myoxUnit' || t.id === 'myoxConcept')) { myoxSheetSync(t.id); return; }
     var k = t.getAttribute('data-chk');
     if (!k) return;
     if (S.route.name === 'auth') {
@@ -9030,6 +9655,10 @@
     if (!t) return;
     if (t.id === 'ansInput' && S.session) S.session.draft = t.value;
     if (t.id === 'askInput' && S.sheet && S.sheet.data) S.sheet.data.text = t.value;
+    if (S.sheet && S.sheet.kind === 'myox-edit' && S.sheet.data) {
+      if (t.id === 'myoxQ') S.sheet.data.q = t.value;
+      if (t.id === 'myoxE') S.sheet.data.e = t.value;
+    }
     if (t.id === 'fbText') S.fbUi.text = t.value;
     if (t.id === 'authEmail' && S.route.name === 'auth') S.authUi.email = t.value;
     if (t.id === 'authPw' && S.route.name === 'auth') S.authUi.pw = t.value;
@@ -9138,6 +9767,7 @@
       if (!S.ach || typeof S.ach !== 'object' || Array.isArray(S.ach)) S.ach = defaultAch();
       if (!S.ach.c || typeof S.ach.c !== 'object' || Array.isArray(S.ach.c)) S.ach.c = {};
       achSeedFromMastery();
+      S.myox = loadMyoxStore();
       if (!Array.isArray(S.questions)) S.questions = [];
       if (!S.progress.counts) S.progress.counts = {};
       if (!S.progress.where) S.progress.where = {};
@@ -9156,6 +9786,8 @@
       if (typeof S.settings.alarmLastDate !== 'string') S.settings.alarmLastDate = '';
       if (typeof S.settings.planCanceled !== 'boolean') S.settings.planCanceled = false;
       if (typeof S.settings.essenceMode !== 'boolean') S.settings.essenceMode = false;
+      if (!STUDY_MODES[S.settings.studyMode]) S.settings.studyMode = S.settings.essenceMode ? 'essence' : 'all';
+      S.settings.essenceMode = (S.settings.studyMode !== 'all');
       if (!studyThemeOption(S.settings.studyTheme)) S.settings.studyTheme = 'shorts';
       if (S.settings.orderMode !== 'seq' && S.settings.orderMode !== 'random') S.settings.orderMode = 'random';
       if (typeof S.settings.masterMode !== 'boolean') S.settings.masterMode = true;
@@ -9279,15 +9911,22 @@
     goalPace: function (v) { return goalPaceText(v); },
     essence: function () {
       var e = S.essence;
+      var mk = essenceModeKey();
+      var bm = (e.byMode && e.byMode[mk]) || {};
       return {
-        on: essenceOn(), ready: !!e.ready, failed: !!e.failed,
+        on: essenceOn(), ready: !!e.ready, failed: !!e.failed, mode: studyMode(),
         ratio: essenceRatio(), minStars: essenceMinStars(), minCover: essenceMinCover(),
-        total: e.ready ? e.total : null, all: (S.meta && S.meta.total) || 0,
-        unitsTotal: e.unitsTotal || 0, unitsCovered: e.unitsCovered || 0, minPerUnit: e.minPerUnit != null ? e.minPerUnit : null,
-        bySubject: e.bySubject || {},
+        total: e.ready ? (bm.total != null ? bm.total : null) : null, all: (S.meta && S.meta.total) || 0,
+        totals: { essence: essenceModeTotal('essence'), master: essenceModeTotal('master'), all: (S.meta && S.meta.total) || 0 },
+        honestNote: essenceHonestNote(),
+        unitsTotal: bm.unitsTotal || 0, unitsCovered: bm.unitsCovered || 0, minPerUnit: bm.minPerUnit != null ? bm.minPerUnit : null,
+        bySubject: bm.bySubject || {},
+        byId: bm.byId || {},
       };
     },
-    essenceIds: function (si) { return S.essence.byId[si] ? Object.keys(S.essence.byId[si]) : []; },
+    essenceIds: function (si) { var bm = essenceModeBucket(essenceModeKey()); return (bm && bm.byId[si]) ? Object.keys(bm.byId[si]) : []; },
+    myox: function () { return { items: myoxExamItems(), all: S.myox || [], play: S.myoxPlay }; },
+    myoxKeys: function () { return { myox: MYOX_KEY }; },
     subjectPay: function (si) { return S.subjects[si] || null; },
     shortAllowed: function (si) { return subjectAllowsShort(si); },
     types: function () {
@@ -9303,7 +9942,8 @@
     essenceScore: function (it) { return essenceScore(it); },
     essenceRevised: function (it) { return essenceRevised(it); },
     essenceRecency: function (it) { return essenceRecency(it); },
-    setEssence: function (on) { S.settings.essenceMode = !!on; saveSettings(); if (on) ensureEssenceReady(); render(); return S.settings.essenceMode; },
+    setEssence: function (on) { S.settings.studyMode = on ? 'essence' : 'all'; S.settings.essenceMode = !!on; saveSettings(); if (on) ensureEssenceReady(); render(); return S.settings.studyMode; },
+    setStudyMode: function (m) { S.settings.studyMode = (m === 'master' || m === 'essence') ? m : 'all'; S.settings.essenceMode = (S.settings.studyMode !== 'all'); saveSettings(); if (S.settings.essenceMode) ensureEssenceReady(); render(); return S.settings.studyMode; },
     checkAlarm: function () { return checkAlarm(); },
     jumpTo: function (id) {
       var s = S.session;
