@@ -2,24 +2,24 @@
  "examId": "gong_9_admin_sci",
  "order": 30,
  "name": "9급 행정학개론",
- "builtAt": "2027-01-02T19:54:15+09:00",
- "buildHash": "4e5c7aa7",
- "cacheName": "owl-frame-gong_9_admin_sci-4e5c7aa7",
- "total": 2060,
+ "builtAt": "2027-01-02T20:50:33+09:00",
+ "buildHash": "2307eac7",
+ "cacheName": "owl-frame-gong_9_admin_sci-2307eac7",
+ "total": 2508,
  "counts": {
-  "ox": 2060,
+  "ox": 2508,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2057,
+ "withAudio": 2505,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "행정학 총론·행정이론",
    "round": "필기",
-   "total": 333,
-   "withAudio": 333,
+   "total": 417,
+   "withAudio": 417,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "정책학",
    "round": "필기",
-   "total": 309,
-   "withAudio": 309,
+   "total": 397,
+   "withAudio": 397,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "조직론",
    "round": "필기",
-   "total": 391,
-   "withAudio": 390,
+   "total": 463,
+   "withAudio": 462,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "인사행정",
    "round": "필기",
-   "total": 294,
-   "withAudio": 294,
+   "total": 374,
+   "withAudio": 374,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -58,8 +58,8 @@
    "si": 4,
    "name": "재무행정",
    "round": "필기",
-   "total": 308,
-   "withAudio": 308,
+   "total": 380,
+   "withAudio": 380,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -68,8 +68,8 @@
    "si": 5,
    "name": "지방행정·행정환류·전자정부",
    "round": "필기",
-   "total": 425,
-   "withAudio": 423,
+   "total": 477,
+   "withAudio": 475,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -77,12 +77,12 @@
  ],
  "units": 11,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "2027-01-02 DOKDOK_230 9급 행정학개론 r4 누적 병합 — 라이브 gong_9_admin_sci(2,060행 · 인사혁신처 공개 기출 1,980 + 자체 창작 80) 유지 + 공개 복원본 r4 112문항 448행(2021~2026년 지방직·2026년 국가직) 추가 · 2026년 국가직 13문항 52행 중복 제외(기존 명품해설·음성 보존) · 개념방 111 유지(신규 0) · 새 448행 aud=gong_9_admin_sci_r4_20270102 · difficulty 원문 부재로 448행 비움",
  "difficulty": {
-  "total": 2060,
+  "total": 2508,
   "fromSource": 2060,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 448,
   "distribution": {
    "easy": 381,
    "medium": 1530,
@@ -93,17 +93,48 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_admin_sci/main/s0.json": "e486d99c1a9cff983b2ad2194eb765806a560a606fc1a382115d2a36b5dddc79",
-  "exams/gong_9_admin_sci/main/s1.json": "a599cc12b186310b837570f777b9dafb92989d8be13ac6d2777d701f75b367d3",
-  "exams/gong_9_admin_sci/main/s2.json": "e9c438cd48488a7da4db5a82b2f677f07c69e24aa28df5e4700f5990e6687178",
-  "exams/gong_9_admin_sci/main/s3.json": "51179c741769a80bfced631f5833c97e02f60d408385f70ba7a7ec9665ab255f",
-  "exams/gong_9_admin_sci/main/s4.json": "6fc0c3aa133bb7f15b98435354a7674521beda58f18e1a922783f5b0dbcc4be3",
-  "exams/gong_9_admin_sci/main/s5.json": "ead5fb188fdadc72e8919ca83649663089af73339c074a445c408b7adaa798bb",
-  "audio_index": "0099f1dd8a300559c5f1f5b2a46b1d21c4ae0be8e4f81b43804038b47fd534f6",
-  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
+  "app.js": "4d6bde2554a2c87e6255001fa8f5d224cbebd59f223cc74ecf8ad97d91c6ab29",
+  "data/ach-index.json": "260a1611c8b4dcc0668be75d369e927a0938423a4a6e5de72e8384a3498065d8",
+  "data/audio/index.json": "cda63e5b6b7959388db0637267526ee458e6b7c337bdbde6de6b0de809fe5f1c",
+  "data/exam.json": "40c24780834bec956e0bf774b3789885ccf41b650261a247a7df1acf6dd8aaa6",
+  "data/neighbors.json": "1b87b764448789725989f230daeef8a1a6c1adc8afae715437b4eec56ed78fbe",
+  "data/questions/s0.json": "2331794dc468259557c7656497599fc51fbdbffc97b9e0b09b7916b13c3bdd71",
+  "data/questions/s1.json": "d66e6956fbd5729be5d13aec60ddb11c9e7d716e398a801b470e2ca9b85a5870",
+  "data/questions/s2.json": "40d866bc18a1559613c5cde8ed2ff3666c48727ca25d496493ffc77711d845bd",
+  "data/questions/s3.json": "e68e4ee46eba222a9acf688b11a1b9b109e7d6928d7b1460b16676670065dcba",
+  "data/questions/s4.json": "a6c3f453685b252dfee2980826dbebbe404155378470149fbbc89dab5a0bfc07",
+  "data/questions/s5.json": "d8ca3c686a540b0b3390b8b7e5c0631653cea33ab6c69c340ffb5d5d6a58ea6e",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "47d9d490d43ebb5a8cafaa42802afd25fccf806573770f44cde0b34112504e83",
+  "manifest.webmanifest": "2c590c90bed6247db980f2177f336307ab3a1912775000d6efc04d122311a3a2",
+  "styles.css": "172aa7b46fdd01c46da9384eef9145646ef0228543b2aa86ea1963e9e85b9590",
+  "sw.js": "fff951ee8d637b50ba89f2a6fc24714c84a06e3c5d627cc868549496c099fd8d"
  },
  "iconMode": "copied",
- "files": 21,
- "distBytes": 9392471,
- "distMB": 8.96
+ "files": 22,
+ "distBytes": 10607067,
+ "distMB": 10.12,
+ "conceptRooms": 111,
+ "audio": {
+  "codes": [
+   "gong_9_admin_sci_v7",
+   "master_gong9_adminsci_20261230",
+   "master_gong9_adminsci_20261230_w2",
+   "qonly_gong9adm_20261230_w4",
+   "qonly_gong9adm_20261230_w5",
+   "qonly_gong9adm_20261230_w6",
+   "qonly_gong9adm_20261230_w7",
+   "mil_gong_rerecord_20270101",
+   "gong_9_admin_sci_r4_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main gong_9_admin_sci_r4_20270102 (2청크 × 여·남 4 m4a · DOKDOK_AUDIO_35 2,000 mp3 중 유지 448행 1,792 mp3)"
+  ]
+ }
 }
