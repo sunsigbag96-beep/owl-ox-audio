@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "examId": "nursing_exam",
+ "groups": [],
+ "items": {},
+ "stats": {
+  "examId": "nursing_exam",
+  "totalItems": 500,
+  "matchedItems": 0,
+  "matchedPct": 0.0,
+  "byGroup": []
+ }
+}

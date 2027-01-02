@@ -1,0 +1,101 @@
+{
+ "examId": "nursing_exam",
+ "order": 113,
+ "name": "간호사 국시",
+ "builtAt": "2027-01-02T19:12:06+09:00",
+ "buildHash": "67d33d75",
+ "cacheName": "owl-frame-nursing_exam-67d33d75",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "아동간호학",
+   "round": "2교시",
+   "total": 170,
+   "withAudio": 170,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 1,
+   "name": "지역사회간호학",
+   "round": "2교시",
+   "total": 155,
+   "withAudio": 155,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 2,
+   "name": "정신간호학",
+   "round": "2교시",
+   "total": 175,
+   "withAudio": 175,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  }
+ ],
+ "units": 3,
+ "conceptRooms": 100,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 간호사 국시(nursing_exam · 113호 · 2027-01-02) · 루트 표준 프레임 + nursing_exam 고유 3색 테마 · DOKDOK_226 500행(100문항 × 5선지 · 3과목 100개념 · 복원 정답) · DOKDOK_AUDIO_31 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 DOKDOK_226 500행에 difficulty 필드가 없어 지어내지 않고 비워 두었다(missing 500). 개념 100개마다 난이도 구분이 없어 마스터 == 엑기스 == 100이며 정직 안내(난이도 구분 전)를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "nursing_exam_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 98e4f28cef · nursing_exam_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "c88ea32ea7676c414fdad365a78f35e5109c88264ea97271c83ed3cab3a2f9c0",
+  "data/ach-index.json": "d53462d28cb56f3b38e59e7349dd1abd14c6d4489095414b28e89f7c4a8eeefd",
+  "data/audio/index.json": "fc4291f7ef6c999e827b18276821c566d2ad5e5fa7307fa6905f14279ae66804",
+  "data/exam.json": "f44c4595488fa606037b101db54bb4a7558f59f13aa273d350d22ba8c89649fd",
+  "data/neighbors.json": "5156b78ef1536048df68b511d73a5ce4c758e3ef5cab454b46bec176151b12d8",
+  "data/questions/s0.json": "a51f408d0fb248393ad46093055c25d53e24da32fe36717be48c65adaaade732",
+  "data/questions/s1.json": "2fcf69a3f0691ab342d2fb421915c07d8d19d16b22a7490ae9e8aee6389a49a1",
+  "data/questions/s2.json": "1cccd23376f5dde8a564c6de557e38752ad0763e0c1c73f3f39ae15437f163ca",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "0b6bbbaf22248614757ccb5188de77a0c48ae4c320ecc8cb0c1c96c35ea0a4f6",
+  "manifest.webmanifest": "b444a0c5c4f550e0ca8e08d6419d1d6d46cb34b4e238138bb723bf1b22216c4f",
+  "styles.css": "1ca3d3de77fbeea33d44417873810c8103982b4e323571a07a8df38296e5eafd",
+  "sw.js": "447d76d52a0ad03dee88a966e5097c08f2e7b42490028b61f607ad627cd5211e"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 3182859,
+ "distMB": 3.04
+}

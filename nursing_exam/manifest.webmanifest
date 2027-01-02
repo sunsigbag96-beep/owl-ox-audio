@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 간호사 국시 기출 OX 문제집",
+  "short_name": "간호사 국시 OX",
+  "description": "간호사 국시(국가시험) 2교시 3과목(아동간호학·지역사회간호학·정신간호학) 문제집. 2020년 제60회 간호사 국가시험 2교시 공개 기출 문제지의 5지선다 100문항(아동간호학 34·지역사회간호학 31·정신간호학 35, 제외 5문항)을 O/X 평서문 500행(100문항 × 5선지)으로 옮기고 3과목 100개념으로 매핑했어요. 자체 창작 문항 0건. 현행 간호사 국가시험은 8과목 295문항(1문제 1점·객관식 5지선다형)을 3교시 270분에 치르며, 전 과목 총점의 60% 이상(177점 이상)과 매 과목 40% 이상을 모두 충족하면 합격이에요. 2028년도 제68회부터는 출제범위·시험시간표가 2과목(간호학 총론·보건의약관계법규) 200문항 190분으로 바뀔 예정이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1219",
+  "theme_color": "#213A54",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
