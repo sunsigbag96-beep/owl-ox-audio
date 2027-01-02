@@ -116,7 +116,8 @@
    "tax1_master3e_20270101",
    "tax1_final3_20270101",
    "tax_agent_1_r3_20270102",
-   "tax_agent_1_lux_20270102"
+   "tax_agent_1_lux_20270102",
+   "tax_agent_1_lux2_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
