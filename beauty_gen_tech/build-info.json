@@ -1,0 +1,123 @@
+{
+ "examId": "beauty_gen_tech",
+ "order": 116,
+ "name": "미용사(일반)",
+ "builtAt": "2027-01-02T20:15:56+09:00",
+ "buildHash": "e65fb2f3",
+ "cacheName": "owl-frame-beauty_gen_tech-e65fb2f3",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "미용이론",
+   "round": "필기",
+   "total": 132,
+   "withAudio": 132,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 17
+  },
+  {
+   "si": 1,
+   "name": "공중보건학",
+   "round": "필기",
+   "total": 64,
+   "withAudio": 64,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 15
+  },
+  {
+   "si": 2,
+   "name": "소독학",
+   "round": "필기",
+   "total": 104,
+   "withAudio": 104,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 16
+  },
+  {
+   "si": 3,
+   "name": "피부학",
+   "round": "필기",
+   "total": 104,
+   "withAudio": 104,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 25
+  },
+  {
+   "si": 4,
+   "name": "공중위생법규",
+   "round": "필기",
+   "total": 96,
+   "withAudio": 96,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 16
+  }
+ ],
+ "units": 89,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 미용사(일반)(beauty_gen_tech · 116호 · 2027-01-02) · 루트 표준 프레임 + beauty_gen_tech 고유 3색 테마 · BANGGLE_198 500행(125문항 × 4선지 · 5과목 89단원 125개념 · 공개 기출 복원) · BANGGLE_AUDIO_23 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 168,
+   "medium": 252,
+   "hard": 80
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_198 500행에 difficulty 필드가 있어(easy 168·medium 252·hard 80) 그대로 반영했다. 개념 125개마다 난이도가 1종뿐이라 마스터 == 엑기스 == 125이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "beauty_gen_tech_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 81de837826 · beauty_gen_tech_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "263bae9f6a6517f9317484b7943c76d28ec69ccb17891579c339bb929f82204f",
+  "data/ach-index.json": "17a5a070b50b81938fcf713ac6b71aff64ac96ab1a2403c5e0339383132a7ab2",
+  "data/audio/index.json": "431aef79ce42646b1f81beb4e99c832df18c8033244c3272f38d3eabe375ff38",
+  "data/exam.json": "50208424a00a4325515f9556cfcda633b703ce487464eb1ddc5a75d7754fae21",
+  "data/neighbors.json": "9643f10f326ff57862c99e03fe216c2fd6e96daf8ee5a4facab12f5f7cbaff62",
+  "data/questions/s0.json": "8b56db716b16cf1982b34243f94b20e70767a8d48cde45a0334ba3e86246161d",
+  "data/questions/s1.json": "120655b7d19985872101d9c94f9737887ed6a50211a1928af9031095f1d0557e",
+  "data/questions/s2.json": "9a3d327e06116263f00dc2d078f32620d61c66ea495d7d9402e08f1cdc755282",
+  "data/questions/s3.json": "0ae337803212d981991a5bf064152725421aad22b0fecf5b0b9d5f7d379c0b16",
+  "data/questions/s4.json": "a20026188504a45e01031c5c4559cb3630cbeac42f2d57a52137e49680b8aec0",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "e288a79077a5b36d8f016d34abe8905057b7ac904ac18e098c19a029c5efa613",
+  "manifest.webmanifest": "99f36aa4d1bf10209122827d06b558423ab64e93381eb31e32dcefa33425f213",
+  "styles.css": "0e25a373a8e392844e3a96321592cf9f62511411ccec11d3dfe25b98db498bfe",
+  "sw.js": "188358efd5f97a4ca8bf3c1444a40b294d985c40f480556727fcdaf99decb37a"
+ },
+ "iconMode": "copied",
+ "files": 21,
+ "distBytes": 3015164,
+ "distMB": 2.88
+}
