@@ -2,16 +2,16 @@
  "examId": "nomusa1_intro",
  "order": 25,
  "name": "공인노무사 1차 입문",
- "builtAt": "2027-01-02T07:16:46+09:00",
- "buildHash": "305ed264",
- "cacheName": "owl-frame-nomusa1_intro-305ed264",
+ "builtAt": "2027-01-02T14:01:59+09:00",
+ "buildHash": "dd7c9f42",
+ "cacheName": "owl-frame-nomusa1_intro-dd7c9f42",
  "total": 6576,
  "counts": {
   "ox": 6576,
   "calc": 0,
   "short": 0
  },
- "withAudio": 6536,
+ "withAudio": 6538,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -39,7 +39,7 @@
    "name": "민법",
    "round": "1차",
    "total": 1282,
-   "withAudio": 1276,
+   "withAudio": 1278,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -77,7 +77,7 @@
  ],
  "units": 25,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "2027-01-02 제34회(2025) 100문항 500행 교체 — DOKDOK_194 r3 공개 기출 전사본(모두CBT·큐테스트·시험지)·BANGGLE_AUDIO_40 아나운서 음성 · 문장 정제·정답 불일치 3행 교정 · conceptId·빈출도·회차 유지 · aud=nomusa1_r3_34th_20270102 · withAudio 6,536→6,538",
  "difficulty": {
   "total": 6576,
   "fromSource": 6576,
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/nomusa1_intro/main/s0.json": "c49c70bc6538ae26f3b65027efec3bc0a444a5e5cc8f8082d610248e0a1a9f5e",
-  "exams/nomusa1_intro/main/s1.json": "582a00176b49050d76d6a718e47b4710cb34bbea603542453c3b5f7d937eba75",
-  "exams/nomusa1_intro/main/s2.json": "0cdd3cb8b1b8e429d80623efc6033adb10a3ddd52f6c338cafa7ec6bb25bc69c",
-  "exams/nomusa1_intro/main/s3.json": "f330f7641534b8e5b1f0bd751751f4f2bdd1a00f6fd1ccb15c2c9201990e9248",
-  "exams/nomusa1_intro/main/s4.json": "c4398b88690dfa6dcba508f75332b83385c55f8bc4231af96a7f6c4603eef780",
-  "exams/nomusa1_intro/main/s5.json": "231968d79dbdc0d1ab5cef73de2b9022eade81b321d3b72af3a8c0e65f39ce69",
-  "audio_index": "3704a2607e884bf8ed22f930a7af5d88bdc1701105c054706ed541319fa633d5",
+  "exams/nomusa1_intro/main/s0.json": "830c30286682d9d3a79b8353627076ee81b1159e8127fbc1bcdfbfc9efdb5fb7",
+  "exams/nomusa1_intro/main/s1.json": "9f40d251e405e74eb31dac2e028515a0516653533ef860031244dd273e48bdaa",
+  "exams/nomusa1_intro/main/s2.json": "932da4bd0deb079ba8c757afa2ac31434f93d88cf30b6dcdf753657ec755c01d",
+  "exams/nomusa1_intro/main/s3.json": "75bdd638982f773934bb15aeaf146df9e5e7afdf529cdc68544ac873b0d2258f",
+  "exams/nomusa1_intro/main/s4.json": "aa150fdf2439ae857572b4d4056137871fd205bc580f0df1c0f63e61957b7d97",
+  "exams/nomusa1_intro/main/s5.json": "7d6b28081fefa4d8e1b79cd48c0e0a9bbba979b7631ce8a30ed23519f2d04e18",
+  "audio_index": "6fd7193289b8064630e59953eb3052acb0f5d769005c75f0dee9d93ae78a4871",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 23885213,
- "distMB": 22.78
+ "distBytes": 23980267,
+ "distMB": 22.87
 }
