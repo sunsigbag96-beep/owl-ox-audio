@@ -1,0 +1,101 @@
+{
+ "examId": "tat_2",
+ "order": 94,
+ "name": "TAT 2급",
+ "builtAt": "2027-01-02T09:23:22+09:00",
+ "buildHash": "bba18f5a",
+ "cacheName": "owl-frame-tat_2-bba18f5a",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재무회계",
+   "round": "이론",
+   "total": 308,
+   "withAudio": 308,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 1,
+   "name": "부가가치세",
+   "round": "이론",
+   "total": 76,
+   "withAudio": 76,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 2,
+   "name": "소득세",
+   "round": "이론",
+   "total": 116,
+   "withAudio": 116,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  }
+ ],
+ "units": 3,
+ "conceptRooms": 123,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — TAT 2급(tat_2 · 94호 · 2027-01-02) · 루트 표준 프레임 + tat_2 고유 3색 테마 · MUSE1_51 500행 · SOONSIK_65 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 MUSE1_51 500행과 개념상세분류표 v2(123개념)에 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 500으로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 123(개념당 1문항)이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "tat_2_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main d070d2811b · tat_2_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "d0aca86e11bf108a787b10f916b6c27d097aa028f23f3a6077e39b864916a0c5",
+  "data/ach-index.json": "43138ce24f1cee797060d08cdc89f5d010c1c79fe40111fb6a64ac95b110e964",
+  "data/audio/index.json": "2c8504982fda0a192ec5196d712a5215c8d2a39d596f16dbe7daaeb8d03794b1",
+  "data/exam.json": "aab0cb2554ccd033a6ffb0a3b005e5f320519bc66c4a923ef8a390c7162f1118",
+  "data/neighbors.json": "b2a4939b9055a5a695e133d202e915fe92414875e1a4a7f595d48030a6d11fa1",
+  "data/questions/s0.json": "ee83c21f81f65d38b24350663aa225f39d08b01f80a6f29e7aec465019f04ea6",
+  "data/questions/s1.json": "e14d8bcc3c4e35a5f667152db8198c5558330ce572d1cc5bc2390ab3857f72f5",
+  "data/questions/s2.json": "e52948299a14ec6c60acce1802c5061a2ad30bd5e89f6586fd807a39d637b53d",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "94c4c40ac697fe8b4eca0e732e9b8a80babfadeb32a2863e52f9bda95b4db8bd",
+  "manifest.webmanifest": "3b377b3d75517d4ec5d782e3d27fd30d30d92d281f4aa42aabc1c6017bde7bb7",
+  "styles.css": "e46dbabe1ff33acdfdc9603d3b5b8017c02649be8a07bb2192a15039eeaa2278",
+  "sw.js": "a46eab2c6dd424bcf5e3c2ff99f72fe15bf9be0201dc496910c6a958613273b4"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 2947637,
+ "distMB": 2.81
+}

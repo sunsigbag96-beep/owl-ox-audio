@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 TAT 2급 기출 OX 문제집",
+  "short_name": "TAT2급 OX",
+  "description": "TAT 2급(세무정보처리) 이론 3과목(재무회계·부가가치세·소득세) 문제집. jkmedia에 공개된 TAT 2급 이론 기출 복원 2020-06-13~2021-12-12 10회차 150문항 중 현행 기준 충돌·중복·동일 개념의 이른 회차 25문항을 제외한 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 3과목 123개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 실무이론 30% + 실무수행 70% 동시진행(90분 · 더존 SmartA(iPlus) 또는 핑거 Pharos), 100점 만점에 시험과목 합계 70점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%). 이 앱은 실무이론만 담은 이론 전용 앱이에요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D0A19",
+  "theme_color": "#2D2154",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

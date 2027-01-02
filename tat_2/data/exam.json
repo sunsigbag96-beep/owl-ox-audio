@@ -1,0 +1,329 @@
+{
+ "schemaVersion": 1,
+ "examId": "tat_2",
+ "order": 94,
+ "name": "TAT 2급",
+ "nameLong": "TAT 2급 이론 기출 OX 500행(125문항 × 4선지 · 3과목 123개념 · 자체 창작 0) — 한국공인회계사회 AT자격시험 세무정보처리(TAT) 2급(국가공인)",
+ "shortName": "TAT2급 OX",
+ "appTitle": "부엉이 TAT 2급 기출 OX 문제집",
+ "appName": "부엉이 TAT 2급 기출 OX 문제집",
+ "description": "TAT 2급(세무정보처리) 이론 3과목(재무회계·부가가치세·소득세) 문제집. jkmedia에 공개된 TAT 2급 이론 기출 복원 2020-06-13~2021-12-12 10회차 150문항 중 현행 기준 충돌·중복·동일 개념의 이른 회차 25문항을 제외한 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 3과목 123개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 실무이론 30% + 실무수행 70% 동시진행(90분 · 더존 SmartA(iPlus) 또는 핑거 Pharos), 100점 만점에 시험과목 합계 70점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%). 이 앱은 실무이론만 담은 이론 전용 앱이에요.",
+ "brand": {
+  "sub": "이론 3과목 · 1:1 OX 500 · 123개념",
+  "mascotVariant": {
+   "id": "violet-tat2",
+   "label": "딥 미드나이트 바이올렛 TAT 2급 부엉이",
+   "concept": "세무정보처리 · 딥 미드나이트 바이올렛",
+   "prop": "building",
+   "deco": "roofkey"
+  }
+ },
+ "theme": {
+  "themeColor": "#2D2154",
+  "backgroundColor": "#0D0A19",
+  "primary": "#2D2154",
+  "primary2": "#2D2154",
+  "primary3": "#413765",
+  "primarySoft": "#E2E0E7",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(121, 113, 146, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(45, 33, 84, .12)",
+  "series": {
+   "badge": "94호 · TAT 2급",
+   "concept": "세무정보처리 · 딥 미드나이트 바이올렛",
+   "deco": "roofkey",
+   "decoLabel": "세무서·열쇠 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국공인회계사회 AT자격시험(at.kicpa.or.kr) TAT 2급 검정기준·출제범위·시험시간 확인(2027-01-02) — 실무이론 30%(재무회계·부가가치세·소득세) + 실무수행 70%(회계정보관리·부가가치세관리·근로소득관리) · 90분 · jkmedia 공개 기출 복원 2020-06-13~2021-12-12 10회차 125문항 4지선다 1:1 OX 500행 · 3과목 123개념 · 자체 창작 0 · 2027-01-02 조립",
+  "builtAt": "2027-01-02",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "이론",
+   "subjects": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국공인회계사회 AT자격시험(at.kicpa.or.kr) 「2027년 국가공인 AT자격시험일정」 확인(2027-01-02) — 2027년 제96~103회 8회 시행(전 회차 비대면) · 제96회 원서접수 2027-02-11~02-18 · 사전테스트 02-24~02-26 · 시험 2027-02-27(토) 10:00~11:30 · 합격자발표 2027-03-05(금) · 제97회 접수 04-01~04-08 · 시험 04-17 · 발표 04-23 · 제98회 접수 05-27~06-03 · 시험 06-12 · 발표 06-18 · 제99회 접수 07-01~07-08 · 시험 07-17 · 발표 07-23 · 제100회 접수 08-05~08-12 · 시험 08-21 · 발표 08-27 · 제101회 접수 09-30~10-07 · 시험 10-16 · 발표 10-22 · 제102회 접수 10-28~11-04 · 시험 11-13 · 발표 11-19 · 제103회 접수 12-02~12-09 · 시험 12-18 · 발표 12-24",
+  "caution": "원서접수는 한국공인회계사회 AT자격시험(at.kicpa.or.kr) 인터넷 접수로 받고, 시작일 0시부터 마지막 날 18시까지예요. 2027년은 제96~103회 8회 모두 비대면 온라인 시험(1인 1실 독립 공간)으로 치르고, 시험 3일 전부터 전날까지 사전테스트(수험표 확인)가 있어요. TAT 2급은 1교시(10:00~11:30)에 실무이론 30%와 실무수행 70%를 90분 동시 진행하고, 실무수행은 더존 SmartA(iPlus) 또는 핑거 Pharos(선택, 같은 기준·같은 난이도)로 응시해요. 합격기준은 100점 만점에 시험과목 합계 70점 이상이에요. 이 앱은 공개 기출 복원 2020-06-13~2021-12-12 10회차 125문항을 3과목 123개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0) 중 실무이론만 담은 이론 전용 앱이에요(실무수행 제외). 회차별 일정·변경 여부는 AT자격시험 공고에서 확인해 주세요.",
+  "sessions": {
+   "이론": {
+    "examDate": "2027-02-27",
+    "examDay": "토",
+    "regStart": "2027-02-11",
+    "regEnd": "2027-02-18",
+    "regLabel": "2.11~2.18",
+    "extraLabel": "제96회",
+    "announceDate": "2027-03-05",
+    "announceLabel": "3.5",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "한국공인회계사회 AT자격시험(at.kicpa.or.kr) TAT 2급 검정기준·합격결정기준 확인(2027-01-02) — 100점을 만점으로 하여 시험과목 합계 70점 이상(과목별 과락 기준 없음) · 실무이론 30% + 실무수행 70% 동시진행 · 시험시간 90분 · 응시자격 제한없음 · 응시료 39,000원 · 이 앱은 공개 기출 복원 125문항 4지선다 1:1 OX 500행(3과목 123개념 · 자체 창작 0) 중 실무이론만 담은 이론 전용 앱 — 합격선 70은 이 앱 범위 기준",
+  "rounds": {
+   "이론": {
+    "type": "절대평가",
+    "lines": [
+     "100점 만점에 시험과목 합계 70점 이상",
+     "과목별 과락(최저점) 기준 없음"
+    ],
+    "note": "TAT 2급은 실무이론 30%와 실무수행 70%를 90분 동안 동시에 치르고, 100점을 만점으로 하여 시험과목 합계 70점 이상이면 합격이에요. 실무이론은 재무회계·부가가치세·소득세(근로소득 원천징수), 실무수행은 회계정보관리·부가가치세관리·근로소득관리(더존 SmartA(iPlus) 또는 핑거 Pharos)예요. 이 앱은 이론(실무이론)만 담은 이론 전용 앱으로, 공개 기출 복원 125문항을 3과목 123개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 70은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 70,
+  "subjectFailLine": 0
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "tat_2_20270102"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·통계·분석 이론 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 TAT 2급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "TAT 2급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 TAT 2급 이론 3과목 500문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국공인회계사회 AT자격시험 TAT 2급(세무정보처리) · jkmedia 공개 기출 복원 2020-06-13~2021-12-12 10회차 125문항",
+  "sourceShort": "TAT 2급 이론 공개 기출 복원 2020-06-13~2021-12-12 10회차 125문항 4지선다 1:1 OX 500행(3과목 123개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 jkmedia에 공개된 TAT 2급 이론 기출 복원(2020-06-13·08-15·10-17·12-05, 2021-02-20·04-17·06-13·08-21·10-16·12-12 10회차 각 15문항 · 총 150문항) 중 현행 기준 충돌 HOLD 7문항·중복 1문항·동일 개념의 이른 회차 17문항을 제외한 125문항의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. TAT 2급은 공식 확정답안이 공개되지 않아 공개 복원본(jkmedia.com)을 기준으로 했으므로 실제 출제 원문·정답과 표현이 다를 수 있습니다. 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 함정/출처는 음성에서 제외합니다. 이 앱은 실무이론만 담았고 실무수행(더존 iPlus 등)은 다루지 않습니다. 한국공인회계사회와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재무회계",
+   "round": "이론",
+   "total": 308,
+   "counts": {
+    "ox": 308,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 308,
+   "audioCounts": {
+    "ox": 308,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 308,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 308,
+     "counts": {
+      "ox": 308,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 308,
+     "audioCounts": {
+      "ox": 308,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 308,
+     "oxWithAudio": 308,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "부가가치세",
+   "round": "이론",
+   "total": 76,
+   "counts": {
+    "ox": 76,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 76,
+   "audioCounts": {
+    "ox": 76,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 76,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 76,
+     "counts": {
+      "ox": 76,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 76,
+     "audioCounts": {
+      "ox": 76,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 76,
+     "oxWithAudio": 76,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "소득세",
+   "round": "이론",
+   "total": 116,
+   "counts": {
+    "ox": 116,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 116,
+   "audioCounts": {
+    "ox": 116,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 116,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 116,
+     "counts": {
+      "ox": 116,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 116,
+     "audioCounts": {
+      "ox": 116,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 116,
+     "oxWithAudio": 116,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
