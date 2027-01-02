@@ -5,7 +5,7 @@
  * 3) 2차 카드 음성(.m4a)은 precache 하지 않고 SW 를 우회시킨다(Range 스트리밍 · 부분 206 응답 캐시 사고 방지).
  *    원격 호스팅(아나운서 음성 CDN) 요청도 origin 이 달라 그대로 통과한다.
  */
-var CACHE = 'owl-frame-haengjeongsa_all-81fc8a40';
+var CACHE = 'owl-frame-haengjeongsa_all-c8557120';
 var CACHE_PREFIX = 'owl-frame-haengjeongsa_all-';
 var CORE = [
   './',
