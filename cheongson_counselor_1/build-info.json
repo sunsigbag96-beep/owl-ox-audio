@@ -2,9 +2,9 @@
  "examId": "cheongson_counselor_1",
  "order": 87,
  "name": "청소년상담사 1차",
- "builtAt": "2027-01-02T15:44:19+09:00",
- "buildHash": "ec01997b",
- "cacheName": "owl-frame-cheongson_counselor_1-ec01997b",
+ "builtAt": "2027-01-02T15:59:56+09:00",
+ "buildHash": "3f1da5f2",
+ "cacheName": "owl-frame-cheongson_counselor_1-3f1da5f2",
  "total": 19827,
  "counts": {
   "ox": 19827,

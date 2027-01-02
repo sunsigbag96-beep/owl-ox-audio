@@ -2,9 +2,9 @@
  "examId": "gamjeong_core",
  "order": 24,
  "name": "감정평가사 1차",
- "builtAt": "2027-01-02T15:44:19+09:00",
- "buildHash": "67b81757",
- "cacheName": "owl-frame-gamjeong_core-67b81757",
+ "builtAt": "2027-01-02T15:59:56+09:00",
+ "buildHash": "4c65b2f4",
+ "cacheName": "owl-frame-gamjeong_core-4c65b2f4",
  "total": 4398,
  "counts": {
   "ox": 4398,
