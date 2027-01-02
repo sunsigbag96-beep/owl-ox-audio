@@ -1,0 +1,111 @@
+{
+ "examId": "customs_1",
+ "order": 111,
+ "name": "관세사 1차",
+ "builtAt": "2027-01-02T16:30:55+09:00",
+ "buildHash": "7f3ea532",
+ "cacheName": "owl-frame-customs_1-7f3ea532",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "관세법개론",
+   "round": "1차",
+   "total": 136,
+   "withAudio": 136,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 32
+  },
+  {
+   "si": 1,
+   "name": "무역영어",
+   "round": "1차",
+   "total": 96,
+   "withAudio": 96,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 13
+  },
+  {
+   "si": 2,
+   "name": "내국소비세법",
+   "round": "1차",
+   "total": 144,
+   "withAudio": 144,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  },
+  {
+   "si": 3,
+   "name": "회계학",
+   "round": "1차",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 26
+  }
+ ],
+ "units": 76,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 관세사 1차(customs_1 · 111호 · 2027-01-02) · 루트 표준 프레임 + customs_1 고유 3색 테마 · DOKDOK_214 기출 500행 · BANGGLE_AUDIO_49 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "customs_1_r3_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 5588012902 · customs_1_r3_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "41facfc8301629d3611185312465ddf66ab6dc3c58653dc12e95812432ff9abc",
+  "data/ach-index.json": "72296a4628795c80b3d9d081e7316fb5f3821393e21d07a4be9ce1131b16d369",
+  "data/audio/index.json": "44900ba4cd875ac03b56b09e7635ddadec4ce6663823d011008f94395a359a64",
+  "data/exam.json": "23faedca603a2d9051c678f7b2c08be795d8eb336058c3e1934d4a348881e403",
+  "data/neighbors.json": "08e2fd061d074c0b64735b990dbf3a167be3067dd515a5cc7e485afe0ca3539c",
+  "data/questions/s0.json": "7c754ac85db5194af279252b45902773039ad8c10d4ef3c00658940624b985d3",
+  "data/questions/s1.json": "671944172d4190a72b9da129d2880aba0ff7d47f8a07ebc3737473da8b308f1c",
+  "data/questions/s2.json": "c3134b250f9dfcce1be9de7c36c64c74fb0eb505042027aeed0d7a09cd43ced5",
+  "data/questions/s3.json": "93178a7c8736efc9199abd82a90185d563bc424337fb7f1391ce69d246a721b1",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "47d1cfbbe64faf03974f2e58127f376f1ba5a2f71bd9f6f2e12acb19365aa19a",
+  "manifest.webmanifest": "60e8029bf559f54c24ce2e3df39e25a470f2d766bf40853216f0fc28bd4663b0",
+  "styles.css": "b7901eba42de157d1aff7ef13ee55232a9c2a1d95aa27bcf4e14f0e75222e262",
+  "sw.js": "8bdc27a6360e73349fbe3778e18b49e61efa49fbd74258d90d831308c9dff68c"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 3526187,
+ "distMB": 3.36
+}

@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 관세사 1차 기출 OX 문제집",
+  "short_name": "관세사 1차 OX",
+  "description": "관세사 1차 4과목(관세법개론·무역영어·내국소비세법·회계학) 문제집. 2024년 제41회 관세사 1차 공개 기출(공개본 위퀴즈·홍라이프) 125문항의 5지선다 선지 중 정답 선지를 포함한 4선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 76단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 1교시 관세법개론·무역영어(09:30~10:50), 2교시 내국소비세법·회계학(11:20~12:40), 과목당 40문항 5지 선택형, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0C0A19",
+  "theme_color": "#2A2154",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
