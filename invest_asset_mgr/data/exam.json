@@ -3,13 +3,13 @@
  "examId": "invest_asset_mgr",
  "order": 38,
  "name": "투자자산운용사",
- "nameLong": "투자자산운용사 필기 기출 OX 500행(125문항 × 4선지 · 3과목 42단원 120개념 · 자체 창작 0) — 한국금융투자협회 자격시험센터 투자자산운용사",
+ "nameLong": "투자자산운용사 필기 기출 OX 1,000행(250문항 × 4선지 · 3과목 42단원 120개념 · 자체 창작 0) — 한국금융투자협회 자격시험센터 투자자산운용사",
  "shortName": "투자운용사OX",
  "appTitle": "부엉이 투자자산운용사 기출 OX 문제집",
  "appName": "부엉이 투자자산운용사 기출 OX 문제집",
- "description": "투자자산운용사 필기 3과목(금융상품 및 세제·투자운용 및 전략Ⅱ 및 투자분석·직무윤리 및 법규/투자운용 및 전략Ⅰ 등) 문제집. 공개 기출 복원본 2021년 1회·2회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 3과목 42단원 120개념으로 매핑했어요. 자체 창작 문항 0건. 필기 3과목 100문항·120분, 과목별 정답비율 40% 이상·전체 70% 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "description": "투자자산운용사 필기 3과목(금융상품 및 세제·투자운용 및 전략Ⅱ 및 투자분석·직무윤리 및 법규/투자운용 및 전략Ⅰ 등) 문제집. 공개 기출 복원본 2021년 1회·2회 125문항과 2025년 42회·43회 125문항의 4지선다 선지를 O/X 평서문 1,000행(250문항 × 4선지)으로 옮기고 3과목 42단원 120개념으로 매핑했어요. 자체 창작 문항 0건. 필기 3과목 100문항·120분, 과목별 정답비율 40% 이상·전체 70% 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 1,000문항(100%). 2027-01-02 누적 추가: 2025년 42회(66문항)·43회(59문항) 125문항 × 4선지 = 500행 — quiz.dreaming-ryan.com 공개 기출 복원본 · 한국금융투자협회 공식 기출 비공개로 원본·정답표 미대조 · 문항 단위 중복 0문항 0행 · 누적 1,000행.",
  "brand": {
-  "sub": "필기 3과목 · 1:1 OX 500 · 120개념",
+  "sub": "필기 3과목 · 1:1 OX 1,000 · 120개념",
   "mascotVariant": {
    "id": "celadon-invest",
    "label": "딥 청자 인베스트 부엉이",
@@ -43,7 +43,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국금융투자협회 자격시험센터 투자자산운용사 시험개요·출제범위 확인(2026-12-28) · 2027년 현행 3과목 100문항(금융상품 및 세제 20·투자운용 및 전략Ⅱ 및 투자분석 30·직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50) · 공개 기출 복원본 2021년 1회·2회 125문항 4지선다 1:1 OX 500행 · 3과목 42단원 120개념 · 자체 창작 0 · 2027-01-02",
+  "lawAsOf": "한국금융투자협회 자격시험센터 투자자산운용사 시험개요·출제범위 확인(2026-12-28) · 2027년 현행 3과목 100문항(금융상품 및 세제 20·투자운용 및 전략Ⅱ 및 투자분석 30·직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50) · 공개 기출 복원본 2021년 1회·2회 125문항 + 2025년 42회·43회 125문항 4지선다 1:1 OX 1,000행 · 3과목 42단원 120개념 · 자체 창작 0 · 2027-01-02 r4 125문항(500행) 누적 추가",
   "builtAt": "2027-01-02",
   "allowShort": false
  },
@@ -59,7 +59,7 @@
  ],
  "schedule": {
   "basis": "한국금융투자협회 자격시험센터 2027년도 연간시험일정 확인(2026-12-28) — 투자자산운용사 연 4회(제48~51회) · 제48회 원서접수 2027-01-25~01-29 · 시험 2027-03-07(일) · 합격발표 2027-03-18(목) · 제49회 6.20 / 제50회 9.5 / 제51회 12.19",
-  "caution": "원서접수는 금융투자협회 자격시험센터(license.kofia.or.kr)에서만 받고, 접수는 월요일부터 금요일까지 5일간이에요. 시험 당일 입실 마감은 09:40이고 시험은 120분간 치러요. 투자자산운용사는 3과목 100문항(20·30·50문항)이고, 이 앱은 공개 기출 복원본 2021년 1회·2회 125문항을 3과목 42단원 120개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 고사장·변경 여부는 자격시험센터 공고에서 확인해 주세요.",
+  "caution": "원서접수는 금융투자협회 자격시험센터(license.kofia.or.kr)에서만 받고, 접수는 월요일부터 금요일까지 5일간이에요. 시험 당일 입실 마감은 09:40이고 시험은 120분간 치러요. 투자자산운용사는 3과목 100문항(20·30·50문항)이고, 이 앱은 공개 기출 복원본 2021년 1회·2회 125문항을 3과목 42단원 120개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 고사장·변경 여부는 자격시험센터 공고에서 확인해 주세요. 2027-01-02 r4 125문항(500행 · 2025년 42회·43회 · 공개 기출 복원본 quiz.dreaming-ryan.com)을 누적 추가했어요.",
   "sessions": {
    "필기": {
     "examDate": "2027-03-07",
@@ -76,7 +76,7 @@
   }
  },
  "passCriteria": {
-  "basis": "한국금융투자협회 자격시험센터 투자자산운용사 시험개요·2027년도 연간시험일정 확인(2026-12-28) — 필기 3과목 100문항·120분 객관식 4지선다(1과목 금융상품 및 세제 20 · 2과목 투자운용 및 전략Ⅱ 및 투자분석 30 · 3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50) · 과목별 정답비율 40% 이상(8·12·20문항) + 전체 정답비율 70% 이상 합격 · 이 앱은 공개 기출 복원본 2021년 1회·2회 125문항 4지선다 1:1 OX 500행(3과목 42단원 120개념 · 자체 창작 0) — 합격선 70·과락선 40은 이 앱 범위 기준",
+  "basis": "한국금융투자협회 자격시험센터 투자자산운용사 시험개요·2027년도 연간시험일정 확인(2026-12-28) — 필기 3과목 100문항·120분 객관식 4지선다(1과목 금융상품 및 세제 20 · 2과목 투자운용 및 전략Ⅱ 및 투자분석 30 · 3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50) · 과목별 정답비율 40% 이상(8·12·20문항) + 전체 정답비율 70% 이상 합격 · 이 앱은 공개 기출 복원본 2021년 1회·2회 125문항 + 2025년 42회·43회 125문항 4지선다 1:1 OX 1,000행(3과목 42단원 120개념 · 자체 창작 0) — 합격선 70·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -84,7 +84,7 @@
      "전체 정답비율 70% 이상",
      "과목별 정답비율 40% 이상 — 1과목 8·2과목 12·3과목 20문항 미만 과락"
     ],
-    "note": "투자자산운용사 필기는 1과목 금융상품 및 세제 20문항 + 2과목 투자운용 및 전략Ⅱ 및 투자분석 30문항 + 3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50문항 = 100문항 · 120분 객관식 4지선다예요. 과목별 정답비율 40% 이상(1과목 8·2과목 12·3과목 20문항)이면서 전체 정답비율 70% 이상이어야 합격이에요. 이 앱은 공개 기출 복원본 2021년 1회·2회 125문항을 3과목 42단원 120개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 70·과락선 40은 이 앱 범위 기준이에요."
+    "note": "투자자산운용사 필기는 1과목 금융상품 및 세제 20문항 + 2과목 투자운용 및 전략Ⅱ 및 투자분석 30문항 + 3과목 직무윤리 및 법규/투자운용 및 전략Ⅰ 등 50문항 = 100문항 · 120분 객관식 4지선다예요. 과목별 정답비율 40% 이상(1과목 8·2과목 12·3과목 20문항)이면서 전체 정답비율 70% 이상이어야 합격이에요. 이 앱은 공개 기출 복원본 2021년 1회·2회 125문항과 2025년 42회·43회 125문항을 3과목 42단원 120개념으로 매핑한 4지선다 1:1 OX 1,000행(250문항 × 4선지 · 자체 창작 0)이에요. 성취도 합격선 70·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 70,
@@ -94,7 +94,8 @@
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
    "invest_asset_mgr_v7",
-   "invest_asset_mgr_20270102"
+   "invest_asset_mgr_20270102",
+   "invest_asset_mgr_r4_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -181,39 +182,39 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국금융투자협회 자격시험센터 · 투자자산운용사 공개 기출 복원본 2021년 1회·2회 125문항(sqldpass.com)",
-  "sourceShort": "투자자산운용사 필기 공개 기출 복원본 2021년 1회·2회 125문항 4지선다 1:1 OX 500행(3과목 42단원 120개념 · 자체 창작 0)",
-  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 투자자산운용사 필기 공개 기출 복원본 2021년 1회(70문항)·2회(55문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 투자자산운용사는 한국금융투자협회가 기출문제를 공식 공개하지 않아 공식 원문·정답표 직접 대조는 불가능하며, 공개 복원본(sqldpass.com) 정답·해설과 전 문항을 대조했습니다. 복원본 기준이므로 실제 출제 원문·정답과 표현이 다를 수 있습니다. 출처는 각 문항의 회차·문번을 따릅니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 한국금융투자협회 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국금융투자협회 자격시험센터 · 투자자산운용사 공개 기출 복원본 2021년 1회·2회 125문항(sqldpass.com) + 2025년 42회·43회 125문항(quiz.dreaming-ryan.com)",
+  "sourceShort": "투자자산운용사 필기 공개 기출 복원본 2021년 1회·2회 + 2025년 42회·43회 250문항 4지선다 1:1 OX 1,000행(3과목 42단원 120개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 1,000행(250문항 × 4선지)은 투자자산운용사 필기 공개 기출 복원본 2021년 1회(70문항)·2회(55문항)와 2025년 42회(66문항)·43회(59문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 투자자산운용사는 한국금융투자협회가 기출문제를 공식 공개하지 않아 공식 원문·정답표 직접 대조는 불가능하며, 2021년 1회·2회는 공개 복원본(sqldpass.com), 2025년 42회·43회는 공개 복원본(quiz.dreaming-ryan.com) 정답·해설과 전 문항을 대조했습니다. 복원본 기준이므로 실제 출제 원문·정답과 표현이 다를 수 있습니다. 출처는 각 문항의 회차·문번을 따릅니다. 2027-01-02 누적 추가된 2025년 42회·43회 125문항(500행)은 라이브 기수록 2021년 1회·2회 125문항(500행)과 문항 단위로 대조해 같은 문항이 없음을 확인했습니다(중복 0문항 0행). 추가 500행의 해설 e에서 기계식 껍데기 문구 4종(옳지 않은 것을 고르는 문항·문장 변형 없이 그대로·부정형 반전에 주의·함정이 나옵니다)은 0건입니다. 해설은 선지별 3단(① 핵심·판정 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며(2025년 42회·43회분은 핵심·보충·함정/출처 3단), 아나운서 음성은 1,000문항/1,000문항(100%)에 들어 있습니다. 한국금융투자협회 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 500,
+ "total": 1000,
  "counts": {
-  "ox": 500,
+  "ox": 1000,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 1000,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "금융상품 및 세제",
    "round": "필기",
-   "total": 100,
+   "total": 188,
    "counts": {
-    "ox": 100,
+    "ox": 188,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 100,
+   "withAudio": 188,
    "audioCounts": {
-    "ox": 100,
+    "ox": 188,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 100,
+   "oxWithAudio": 188,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -221,44 +222,63 @@
     {
      "ui": 0,
      "name": "세제",
-     "total": 16,
+     "total": 24,
      "counts": {
-      "ox": 16,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 16,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 16,
-     "oxWithAudio": 16,
+     "ox": 24,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "금융상품",
-     "total": 16,
+     "total": 24,
      "counts": {
-      "ox": 16,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 16,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 16,
-     "oxWithAudio": 16,
+     "ox": 24,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "부동산",
+     "total": 44,
+     "counts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 44,
+     "audioCounts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 44,
+     "oxWithAudio": 44,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "원천징수",
      "total": 12,
      "counts": {
       "ox": 12,
@@ -273,25 +293,6 @@
      },
      "ox": 12,
      "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "원천징수",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
@@ -316,20 +317,20 @@
     {
      "ui": 5,
      "name": "증권거래세 납세의무자",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -354,20 +355,20 @@
     {
      "ui": 7,
      "name": "부과제척기간·소멸시효",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -392,58 +393,58 @@
     {
      "ui": 9,
      "name": "금융투자상품 분류",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 10,
      "name": "주식워런트증권",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 11,
      "name": "연금계좌·ISA 세제",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -506,20 +507,20 @@
     {
      "ui": 15,
      "name": "부동산 PF 신용보강",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -548,19 +549,19 @@
    "si": 1,
    "name": "투자운용 및 전략Ⅱ 및 투자분석",
    "round": "필기",
-   "total": 152,
+   "total": 332,
    "counts": {
-    "ox": 152,
+    "ox": 332,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 152,
+   "withAudio": 332,
    "audioCounts": {
-    "ox": 152,
+    "ox": 332,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 152,
+   "oxWithAudio": 332,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -587,39 +588,39 @@
     {
      "ui": 1,
      "name": "국제투자",
-     "total": 32,
+     "total": 64,
      "counts": {
-      "ox": 32,
+      "ox": 64,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 32,
+     "withAudio": 64,
      "audioCounts": {
-      "ox": 32,
+      "ox": 64,
       "calc": 0,
       "short": 0
      },
-     "ox": 32,
-     "oxWithAudio": 32,
+     "ox": 64,
+     "oxWithAudio": 64,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "산업분석",
-     "total": 8,
+     "total": 24,
      "counts": {
-      "ox": 8,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 8,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 8,
-     "oxWithAudio": 8,
+     "ox": 24,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
@@ -644,20 +645,20 @@
     {
      "ui": 4,
      "name": "기업분석",
-     "total": 12,
+     "total": 32,
      "counts": {
-      "ox": 12,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 12,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
@@ -682,25 +683,101 @@
     {
      "ui": 6,
      "name": "기술적분석",
-     "total": 4,
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "리스크관리",
+     "total": 80,
+     "counts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 80,
+     "audioCounts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 80,
+     "oxWithAudio": 80,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "부채담보부증권",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "헤지펀드 운용 전략",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "대안투자 특성",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "투자분석",
      "total": 36,
      "counts": {
       "ox": 36,
@@ -718,241 +795,8 @@
      "hiddenShort": 0
     },
     {
-     "ui": 8,
-     "name": "부채담보부증권",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "헤지펀드 운용 전략",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 10,
-     "name": "대안투자 특성",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 11,
-     "name": "투자분석",
-     "total": 20,
-     "counts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 20,
-     "audioCounts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 20,
-     "oxWithAudio": 20,
-     "hiddenShort": 0
-    },
-    {
      "ui": 12,
      "name": "기술적 분석",
-     "total": 8,
-     "counts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 8,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 2,
-   "name": "직무윤리 및 법규/투자운용 및 전략Ⅰ 등",
-   "round": "필기",
-   "total": 248,
-   "counts": {
-    "ox": 248,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 248,
-   "audioCounts": {
-    "ox": 248,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 248,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "자본시장법",
-     "total": 72,
-     "counts": {
-      "ox": 72,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 72,
-     "audioCounts": {
-      "ox": 72,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 72,
-     "oxWithAudio": 72,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "금융투자업규정",
-     "total": 12,
-     "counts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 12,
-     "audioCounts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 12,
-     "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "직무윤리",
-     "total": 12,
-     "counts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 12,
-     "audioCounts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 12,
-     "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "금융소비자보호법",
-     "total": 8,
-     "counts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 8,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "주식운용",
-     "total": 32,
-     "counts": {
-      "ox": 32,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 32,
-     "audioCounts": {
-      "ox": 32,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 32,
-     "oxWithAudio": 32,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "채권투자",
-     "total": 20,
-     "counts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 20,
-     "audioCounts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 20,
-     "oxWithAudio": 20,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "파생상품투자",
      "total": 24,
      "counts": {
       "ox": 24,
@@ -968,67 +812,53 @@
      "ox": 24,
      "oxWithAudio": 24,
      "hiddenShort": 0
-    },
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "직무윤리 및 법규/투자운용 및 전략Ⅰ 등",
+   "round": "필기",
+   "total": 480,
+   "counts": {
+    "ox": 480,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 480,
+   "audioCounts": {
+    "ox": 480,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 480,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
     {
-     "ui": 7,
-     "name": "투자성과평가",
-     "total": 12,
+     "ui": 0,
+     "name": "자본시장법",
+     "total": 124,
      "counts": {
-      "ox": 12,
+      "ox": 124,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 124,
      "audioCounts": {
-      "ox": 12,
+      "ox": 124,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 124,
+     "oxWithAudio": 124,
      "hiddenShort": 0
     },
     {
-     "ui": 8,
-     "name": "거시경제분석",
-     "total": 8,
-     "counts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 8,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 9,
-     "name": "포트폴리오관리",
-     "total": 20,
-     "counts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 20,
-     "audioCounts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 20,
-     "oxWithAudio": 20,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 10,
-     "name": "주식 운용",
+     "ui": 1,
+     "name": "금융투자업규정",
      "total": 16,
      "counts": {
       "ox": 16,
@@ -1046,22 +876,193 @@
      "hiddenShort": 0
     },
     {
+     "ui": 2,
+     "name": "직무윤리",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "금융소비자보호법",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "주식운용",
+     "total": 44,
+     "counts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 44,
+     "audioCounts": {
+      "ox": 44,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 44,
+     "oxWithAudio": 44,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "채권투자",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "파생상품투자",
+     "total": 56,
+     "counts": {
+      "ox": 56,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 56,
+     "audioCounts": {
+      "ox": 56,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 56,
+     "oxWithAudio": 56,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "투자성과평가",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "거시경제분석",
+     "total": 28,
+     "counts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 28,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "포트폴리오관리",
+     "total": 68,
+     "counts": {
+      "ox": 68,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 68,
+     "audioCounts": {
+      "ox": 68,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 68,
+     "oxWithAudio": 68,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "주식 운용",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
      "ui": 11,
      "name": "채권 운용",
-     "total": 12,
+     "total": 32,
      "counts": {
-      "ox": 12,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 12,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     }
    ],

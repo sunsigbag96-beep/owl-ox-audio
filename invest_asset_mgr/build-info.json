@@ -2,24 +2,24 @@
  "examId": "invest_asset_mgr",
  "order": 38,
  "name": "투자자산운용사",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "a62b81d0",
- "cacheName": "owl-frame-invest_asset_mgr-a62b81d0",
- "total": 500,
+ "builtAt": "2027-01-02T15:39:51+09:00",
+ "buildHash": "27154c15",
+ "cacheName": "owl-frame-invest_asset_mgr-27154c15",
+ "total": 1000,
  "counts": {
-  "ox": 500,
+  "ox": 1000,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 1000,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "금융상품 및 세제",
    "round": "필기",
-   "total": 100,
-   "withAudio": 100,
+   "total": 188,
+   "withAudio": 188,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 17
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "투자운용 및 전략Ⅱ 및 투자분석",
    "round": "필기",
-   "total": 152,
-   "withAudio": 152,
+   "total": 332,
+   "withAudio": 332,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 13
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "직무윤리 및 법규/투자운용 및 전략Ⅰ 등",
    "round": "필기",
-   "total": 248,
-   "withAudio": 248,
+   "total": 480,
+   "withAudio": 480,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 12
@@ -47,30 +47,31 @@
  ],
  "units": 42,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "r4 누적 병합 — BANGGLE_228 invest_mgr r4 500행(125문항 × 4선지 · 2025년 42회·43회) 전량 추가(라이브 2021년 1회·2회 125문항과 문항 단위 중복 0) (누적 1,000행 · 자체 창작 0) · aud invest_asset_mgr_r4_20270102 (BANGGLE_AUDIO_34 2,000 mp3 → 2청크×여·남 4 m4a) · withAudio 1,000/1,000 · concepts 120 유지(기존 개념방 66곳에 매핑 · 새 개념방 0) · app.js·styles.css 무변경",
  "difficulty": {
-  "total": 500,
-  "fromSource": 500,
+  "total": 1000,
+  "fromSource": 1000,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 88,
-   "medium": 332,
-   "hard": 80
+   "easy": 196,
+   "medium": 568,
+   "hard": 236
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/invest_asset_mgr/main/s0.json": "dec281f7d18cae76d442f22e69db5acd09738e6679c6fcdcaab5f54fa785be9d",
-  "exams/invest_asset_mgr/main/s1.json": "30814fc299ae92686abc55d777a265fea0e3ea4d63ac4fb86b9046d86282cde2",
-  "exams/invest_asset_mgr/main/s2.json": "1b79e8823903eb884f90eca7b12f7797a795b811958908f9bbbd903c41777170",
-  "audio_index": "a0b607e543133cbb2fec5d0e145f35e61c03b7d664132f3809aa2ceea9f10f01",
+  "exams/invest_asset_mgr/main/s0.json": "63dcdc40a79ace0c6b48887efc5da056c9e545baa6848df0eee05b473c9218f1",
+  "exams/invest_asset_mgr/main/s1.json": "5eda4d471444aecfe761f960fdf3a12febb27356798ddd0a6286df5473bac545",
+  "exams/invest_asset_mgr/main/s2.json": "340e312de8869e69aaf2e23b7e9dd0e4dd15409f794bd164b1bf8081f155f1f6",
+  "audio_index": "be14bc9b5ae52dc622548d5a5077cabf26adbad3792bd9bd16c8ba82d1e7066e",
   "catalog": "d2506e9d59dec8304f43ab7cd11c17ed4e98740bce920a464fe72d0952bb225e"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2864137,
- "distMB": 2.73
+ "distBytes": 3931892,
+ "distMB": 3.75,
+ "conceptRooms": 120
 }
