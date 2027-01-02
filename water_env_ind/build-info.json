@@ -1,0 +1,100 @@
+{
+ "examId": "water_env_ind",
+ "order": 110,
+ "name": "수질환경산업기사",
+ "builtAt": "2027-01-02T12:52:15+09:00",
+ "buildHash": "c70600cc",
+ "cacheName": "owl-frame-water_env_ind-c70600cc",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "수질오염개론",
+   "round": "필기",
+   "total": 168,
+   "withAudio": 168,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 38
+  },
+  {
+   "si": 1,
+   "name": "수질오염방지기술",
+   "round": "필기",
+   "total": 168,
+   "withAudio": 168,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 39
+  },
+  {
+   "si": 2,
+   "name": "수질오염공정시험기준",
+   "round": "필기",
+   "total": 164,
+   "withAudio": 164,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 40
+  }
+ ],
+ "units": 117,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 수질환경산업기사(water_env_ind · 110호 · 2027-01-02) · 루트 표준 프레임 + water_env_ind 고유 3색 테마 · BANGGLE_48 500행 · SOONSIK_75B 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 148,
+   "medium": 272,
+   "hard": 80
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "water_env_ind_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 7198c733e1 · water_env_ind_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "27b4290bf007dde0ea7d2fe78097149d284412bf03e0b2118080496d5cf581f1",
+  "data/ach-index.json": "d2192183350c9a9b7852611e505ce3abf313047d317b46ca57eee6404e2cd8e9",
+  "data/audio/index.json": "416823b89afe3331e26ff0a35cccd2e4abf6a29261b68045f62481fed1ee0685",
+  "data/exam.json": "51ff60bcb4f1e71f4c55296b88ebe2fbeaa9375a3a0ee601ab15cdf88d33b0c3",
+  "data/neighbors.json": "153eda0d26b4084b25e385fa4b89d605aec70c596924b540205af5b27dbaec87",
+  "data/questions/s0.json": "7707ffe0885e6777ebd36895f8974b55be2134a6f6194baa8ae53acef82819e8",
+  "data/questions/s1.json": "4d32a6aaf4b8b881259130ba025ce2d43d4ec8deb163854a02db6802c72e0b86",
+  "data/questions/s2.json": "0905c672f351304c68b97cd7b8001663d6a40a37d8ecdc4038b401c792746cb1",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "02257eb2c5a959f3e0d8fd4f9a7d0af4b750c65393e87c4cbf768976837057a0",
+  "manifest.webmanifest": "b4e62f13753f4853fd6c28e0db5d4cb11d4efde4d97b31d7dff4ccbc8c719050",
+  "styles.css": "cd9eb2f82e8dfc7265225a311727cde07724c99fa5bf96755d6a1334b6f4e7ce",
+  "sw.js": "7e3d020d371b2f95bd7ff36b90ddf7ce275a2a632e2b4bc7668d6bd012073b20"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 2849936,
+ "distMB": 2.72
+}

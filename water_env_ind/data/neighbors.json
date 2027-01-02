@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "examId": "water_env_ind",
+ "groups": [],
+ "items": {},
+ "stats": {
+  "examId": "water_env_ind",
+  "totalItems": 500,
+  "matchedItems": 0,
+  "matchedPct": 0.0,
+  "byGroup": []
+ }
+}
