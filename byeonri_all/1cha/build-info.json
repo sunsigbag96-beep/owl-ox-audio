@@ -2,24 +2,24 @@
  "examId": "patent_attorney_1",
  "order": 57,
  "name": "변리사 1차",
- "builtAt": "2027-01-02T07:16:41+09:00",
- "buildHash": "9fb14b12",
- "cacheName": "owl-frame-patent_attorney_1-9fb14b12",
- "total": 3789,
+ "builtAt": "2027-01-02T14:32:08+09:00",
+ "buildHash": "6a7158f6",
+ "cacheName": "owl-frame-patent_attorney_1-6a7158f6",
+ "total": 4149,
  "counts": {
-  "ox": 3789,
+  "ox": 4149,
   "calc": 0,
   "short": 0
  },
- "withAudio": 3778,
+ "withAudio": 4138,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "산업재산권법",
    "round": "1차",
-   "total": 1768,
-   "withAudio": 1768,
+   "total": 1912,
+   "withAudio": 1912,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "민법개론",
    "round": "1차",
-   "total": 1553,
-   "withAudio": 1552,
+   "total": 1673,
+   "withAudio": 1672,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "자연과학개론",
    "round": "1차",
-   "total": 468,
-   "withAudio": 458,
+   "total": 564,
+   "withAudio": 554,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -47,12 +47,13 @@
  ],
  "units": 18,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "r4 누적 병합 — DOKDOK_238 변리사 1차 r4 500행(125문항) 중 기존 라이브(byeonri_all/1cha) 수록분과 같은 문항 35문항(140행)을 중복 제외 → 제59회 89문항 + 제58회 신규 1문항 = 90문항 × 4선지 = 360행 추가 (누적 4,149행 · 4,029 기출 + 120 자체 창작) · aud patent1_r4_20270102 (DOKDOK_AUDIO_43 1,440 mp3 → 2청크×여·남 4 m4a) · withAudio 4,138/4,149 · concepts 219 유지(기존 개념방 73곳에 매핑 · 새 개념방 0) · app.js·styles.css 무변경",
+ "conceptRooms": 219,
  "difficulty": {
-  "total": 3789,
+  "total": 4149,
   "fromSource": 3789,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 360,
   "distribution": {
    "easy": 1151,
    "medium": 2284,
@@ -63,14 +64,14 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/patent_attorney_1/main/s0.json": "fb1674d8ef7703aaded63575f83a5cb9dcd10afecda2472d5fabece9de56f628",
-  "exams/patent_attorney_1/main/s1.json": "a44773d8f997690d103b37248823a480c86cea150a82dda929d1246c8c193785",
-  "exams/patent_attorney_1/main/s2.json": "bf5679db69de1abaa53eaf8bf005a182c003c1f48075086ae2d5b7033ee9190a",
-  "audio_index": "f2b881b0db063e1cbea0aa50d28f91d378f81d473fb367b390ae897ec51f9faa",
+  "exams/patent_attorney_1/main/s0.json": "85bec27848b83c9377ae9f20eec0a1d8df49fad2f00f5044bb9560fd666ee34e",
+  "exams/patent_attorney_1/main/s1.json": "731bb0e3b23fad9f93a5bd235fe5ce1cfe9fff541194c257751659e311ea9eb1",
+  "exams/patent_attorney_1/main/s2.json": "3a8413c79bf937e16097cca83b046805266e159e2b92269cc27acf0203e471ba",
+  "audio_index": "64765589254f67d36743a3b98622dcdee23be104e63d30c649d85338d9812cd1",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
- "files": 18,
- "distBytes": 16624137,
- "distMB": 15.85
+ "files": 17,
+ "distBytes": 17731109,
+ "distMB": 16.91
 }
