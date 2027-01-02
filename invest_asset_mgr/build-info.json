@@ -2,9 +2,9 @@
  "examId": "invest_asset_mgr",
  "order": 38,
  "name": "투자자산운용사",
- "builtAt": "2027-01-02T15:39:51+09:00",
- "buildHash": "27154c15",
- "cacheName": "owl-frame-invest_asset_mgr-27154c15",
+ "builtAt": "2027-01-02T15:54:44+09:00",
+ "buildHash": "499f81d9",
+ "cacheName": "owl-frame-invest_asset_mgr-499f81d9",
  "total": 1000,
  "counts": {
   "ox": 1000,
@@ -71,7 +71,7 @@
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 3931892,
+ "distBytes": 3934511,
  "distMB": 3.75,
  "conceptRooms": 120
 }
