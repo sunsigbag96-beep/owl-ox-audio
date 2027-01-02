@@ -2,24 +2,24 @@
  "examId": "fin_mgr",
  "order": 101,
  "name": "재경관리사",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "66449dc0",
- "cacheName": "owl-frame-fin_mgr-66449dc0",
- "total": 500,
+ "builtAt": "2027-01-02T17:11:04+09:00",
+ "buildHash": "a0d2b213",
+ "cacheName": "owl-frame-fin_mgr-a0d2b213",
+ "total": 984,
  "counts": {
-  "ox": 500,
+  "ox": 984,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 984,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "재무회계",
    "round": "필기",
-   "total": 180,
-   "withAudio": 180,
+   "total": 340,
+   "withAudio": 340,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "세무회계",
    "round": "필기",
-   "total": 160,
-   "withAudio": 160,
+   "total": 320,
+   "withAudio": 320,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "원가관리회계",
    "round": "필기",
-   "total": 160,
-   "withAudio": 160,
+   "total": 324,
+   "withAudio": 324,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -49,53 +49,55 @@
  "conceptRooms": 125,
  "parts": 0,
  "dataEmpty": false,
- "devNote": "신규 앱 조립 — 재경관리사(fin_mgr · 101호 · 2027-01-02) · 루트 표준 프레임 + fin_mgr 고유 3색 테마 · MUSE1_59 500행 · SOONSIK_72A 음성",
+ "devNote": "재경관리사(fin_mgr · 101호 · 2027-01-02) r4 누적 병합 — 기존 MUSE1_59 500행 유지 + BANGGLE_227 r4 121문항 484행(2024년 7·11·12월 · 같은 회차·번호 중복 0 · 다른 회차 같은 문제 4문항 16행 제외) · 누적 984행 · aud fin_mgr_r4_20270102(BANGGLE_AUDIO_33 1,936 mp3 → 3청크×여·남 6 m4a) 추가",
  "difficulty": {
-  "total": 500,
-  "fromSource": 0,
+  "total": 984,
+  "fromSource": 484,
   "fromMap": 0,
   "missing": 500,
   "distribution": {
-   "easy": 0,
-   "medium": 0,
+   "easy": 280,
+   "medium": 204,
    "hard": 0
   },
   "mapFile": null,
   "mapEntries": 0,
   "mapUnused": 0,
-  "mapNote": "원문 MUSE1_59 500행과 개념상세분류표 v2(125개념)에 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 500으로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 125(개념당 1문항)이며 정직 안내를 표시한다."
+  "mapNote": "기존 MUSE1_59 500행은 난이도 필드 없음(missing 500 · 유지). 새 r4 484행은 BANGGLE_227 원문 difficulty(easy 280·medium 204)를 그대로 전사(fromSource 484). 난이도가 있는 새 행만 마스터 2트랙·난이도 필터에 잡힌다."
  },
  "audio": {
   "codes": [
-   "fin_mgr_20270102"
+   "fin_mgr_20270102",
+   "fin_mgr_r4_20270102"
   ],
   "deployedToMain": true,
   "stagedFrom": [
-   "owl-ox-audio main 4bb08631c4 · fin_mgr_20270102/"
+   "owl-ox-audio main 4bb08631c4 · fin_mgr_20270102/",
+   "owl-ox-audio main 76b23d2ae9 · fin_mgr_r4_20270102/"
   ]
  },
  "sourceSnapshot": {
-  "app.js": "71d2a8f9f49363a3150aefdcfa4ad4155e0b3bfbaf2a054e057bbe71126f9cde",
+  "app.js": "ec4aca030f8509bc0d5d791e4f9915ae12709019dd71d7c7936aa09e4d31aa8e",
   "data/ach-index.json": "aea3309d8d15ec74bd43949738f5158030ac1cf8cbddda3fdee0524e1b68ed82",
-  "data/audio/index.json": "c7428965da3dc3f5243720544caa85d3ac301abc5ace9ae3a44797a965647f87",
-  "data/exam.json": "a9a6567fca9547e81f37d5ac0a19190df3036a3d37b317caa2d5afd3a61576dd",
-  "data/neighbors.json": "37497f26ef724fa798e5b748a45501c96c8de972a7f29c6b24899c56d1c50900",
-  "data/questions/s0.json": "f7a2c9b8e9028a1bd53f06ae5919fbc7889fa5c042f2e24541f8572e8bb6f102",
-  "data/questions/s1.json": "59cb07ca255ca101abfbe7c3f978cdec0cc26390129798bd7bf84baf96a257c9",
-  "data/questions/s2.json": "25c6462843b79eabedf7c2e4d958871ebc28324cda83fe39140e44750ae318de",
+  "data/audio/index.json": "1352e7baad057b9e0d638e567ed57bd70b086dc1800f0aa056955dc7bb95bf38",
+  "data/exam.json": "4a73108aff108e1594b7b531c66600627d27bb4a204c35ea2fe2b72b2c7187fe",
+  "data/neighbors.json": "94769fb5cf166eae331e45b26ec79ff24758dc671297fbe0432f6dcc363a2dd1",
+  "data/questions/s0.json": "d4ce640348c676b9983dfdfc496669371b3cc39a4b44dfa025b3ae83665e36f5",
+  "data/questions/s1.json": "d593338becbe8086d7ef4e6440a3cfd6ee2389ad897a54647b8f3c152457c9e4",
+  "data/questions/s2.json": "d74abe02b9d9c695f41cd53f07730e719df97eeea229894828794b86e2d47b0e",
   "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
   "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
   "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
   "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
   "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
   "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
-  "index.html": "83f0a39dfb62fb292fe0696f83d0cb16015e1d92fa36398716f4ffebda0d7eed",
-  "manifest.webmanifest": "18f5d2608c8dfa3078b4a7eb178fde2ac6a22d94894c261d4fc522f54bbde647",
-  "styles.css": "cf7f8a6f06ee1c446b2cd675ac7a0c99300b3b5bf7b4080b863e6c7292538b84",
-  "sw.js": "72943da495a3c215b4acd340412a21793270c9b844c6b4c25f1972007602c635"
+  "index.html": "87a783f41de9fa78b2fc78a8f788e12b1775346889794eba12ba153187cf3ede",
+  "manifest.webmanifest": "fab7d0c4dc2f7ac17d335b5b10f1808d597546af0675b730eea164c8a7dd537e",
+  "styles.css": "8e66f1602f9add746c0ca127370e57770dabbb5b3a235fce4e5c72ef3d6e8a34",
+  "sw.js": "9b29df356ae445572b70ce44ab84912e19112892782efc26a4a2fc219a4d7ac5"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 2957722,
- "distMB": 2.82
+ "distBytes": 4352834,
+ "distMB": 4.15
 }
