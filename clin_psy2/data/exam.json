@@ -1,0 +1,417 @@
+{
+ "schemaVersion": 1,
+ "examId": "clin_psy2",
+ "order": 105,
+ "name": "임상심리사 2급",
+ "nameLong": "임상심리사 2급 필기 기출 OX 500행(125문항 × 4선지 · 2025년 1회 100문항 + 2024년 1회 25문항 공개 복원본 125문항 · 5과목 29개념 · 자체 창작 0) — 보건복지부 소관·한국산업인력공단 시행 국가기술자격(서비스 분야 기사) · 필기 5과목 100문항(과목당 20문항 · 객관식 4지 택일형 · 2시간 30분) + 실기 임상실무 필답형 3시간",
+ "shortName": "임상심리사2급 OX",
+ "appTitle": "부엉이 임상심리사 2급 기출 OX 문제집",
+ "appName": "부엉이 임상심리사 2급 기출 OX 문제집",
+ "description": "임상심리사 2급 필기 5과목(심리학개론·이상심리학·심리검사·임상심리학·심리상담) 문제집. CBT 전환 이후 공식 원문·정답표가 공개되지 않아 모두CBT·silgi 공개 복원본(2025년 1회 100문항 + 2024년 1회 25문항)을 대조한 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 5과목 29개념으로 매핑했어요. 자체 창작 문항 0건. 필기 5과목 100문항(과목당 20문항 · 객관식 4지 택일형 · 2시간 30분)이고 과목당 40점 이상·전 과목 평균 60점 이상이면 합격, 실기는 임상실무 필답형 3시간 60점 이상이에요. 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "brand": {
+  "sub": "필기 5과목 · 1:1 OX 500 · 29개념",
+  "mascotVariant": {
+   "id": "rose-clin",
+   "label": "딥 로즈 플럼 임상심리사 2급 부엉이",
+   "concept": "심리·상담 · 딥 로즈 플럼",
+   "prop": "building",
+   "deco": "skyline"
+  }
+ },
+ "theme": {
+  "themeColor": "#54213B",
+  "backgroundColor": "#190A12",
+  "primary": "#54213B",
+  "primary2": "#54213B",
+  "primary3": "#65374E",
+  "primarySoft": "#E7E0E3",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(146, 113, 130, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(84, 33, 59, .12)",
+  "series": {
+   "badge": "105호 · 임상심리사 2급",
+   "concept": "심리·상담 · 딥 로즈 플럼",
+   "deco": "skyline",
+   "decoLabel": "심리·상담 도시 스카이라인 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "보건복지부 소관·한국산업인력공단 시행 국가기술자격 임상심리사 2급 — 고용노동부 공고 제2026-518호 「2027년도 국가기술자격 검정시행계획」(2026-11-23) 원문 확인 + 큐넷 시험정보·출제기준(2025.1.1~2027.12.31) 공개 안내 교차 확인(2027-01-02): 필기 5과목 100문항(심리학개론·이상심리학·심리검사·임상심리학·심리상담 각 20문항 · 객관식 4지 택일형 · 2시간 30분) + 실기 임상실무 필답형 3시간 ·  합격기준 필기 과목당 40점 이상·전 과목 평균 60점 이상 / 실기 60점 이상 · 모두CBT·silgi 공개 복원본 2025년 1회 100문항 + 2024년 1회 25문항 125문항 4지선다 1:1 OX 500행 · 5과목 29개념 · 자체 창작 0 · 2027-01-02 조립",
+  "builtAt": "2027-01-02",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "고용노동부 공고 제2026-518호 「2027년도 국가기술자격 검정시행계획」(2026-11-23, 붙임2 원문 확인 2027-01-02) — 임상심리사 2급은 정기 기사 제1·2·3회(연 3회) 시행. 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험 02-12~03-02(기간 중 지정일) · 필기 합격(예정)자 발표 03-10 · 응시자격 서류제출 02-12~03-19 · 실기 원서접수 03-22~03-25 · 실기시험 04-17~05-04 · 최종합격자 발표 1차 06-04·2차 06-11 (필답형 04-18) · 제2회 필기 접수 04-12~04-15 · 시험 05-07~05-26 · 발표 06-02 · 실기 접수 06-15~06-18 · 실기 07-10~07-28 · 최종발표 09-03·09-10 (필답형 07-10) · 제3회 필기 접수 07-20~07-23 · 시험 08-13~09-01 · 발표 09-08 · 실기 접수 09-21~09-24 · 실기 10-30~11-19 · 최종발표 12-24·12-31 (필답형 11-06 · 임상심리사 2급 2부 13:30)",
+  "caution": "원서접수는 큐넷(q-net.or.kr) 인터넷 접수로 받고 첫날 10:00부터 마감일 18:00까지예요. 필기시험은 회차별 기간(예: 제1회 2.12~3.2) 중 지정일·시험장에 응시하고, 합격하면 응시자격 서류(임상심리분야 실습수련 1년 또는 실무 2년 등 — 국가기술자격법 시행규칙 별표 11의4)를 정해진 기간에 내야 필기 합격이 확정돼요. 실기 임상실무는 필답형 3시간으로 회차별 지정일(제1회 4.18(일) · 제2회 7.10(토) · 제3회 11.6(토))에 전국 동시 시행돼요. 응시수수료는 필기 19,400원·실기 20,800원(2027년 기준 공개 안내). 이 앱은 모두CBT·silgi 공개 복원본 2025년 1회 100문항 + 2024년 1회 25문항을 5과목 29개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 회차별 일정·시험장은 큐넷 공지에서 다시 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-02-12",
+    "examDay": "금",
+    "regStart": "2027-01-18",
+    "regEnd": "2027-01-21",
+    "regLabel": "1.18~1.21",
+    "extraLabel": "제1회",
+    "announceDate": "2027-03-10",
+    "announceLabel": "3.10",
+    "announceTitle": "필기 합격(예정)자 발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격법 시행규칙 별표 17 · 큐넷 임상심리사2급 시험정보·출제기준(2025.1.1~2027.12.31) 공개 안내 교차 확인(2027-01-02) — 필기: 100점 만점에 과목당 40점 이상, 전 과목 평균 60점 이상 · 실기(임상실무 필답형 3시간): 100점 만점에 60점 이상 · 필기 5과목 100문항(과목당 20문항·문항당 5점) · 이 앱은 모두CBT·silgi 공개 복원본 125문항 4지선다 1:1 OX 500행(5과목 29개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "과목당 40점 이상 (과목당 20문항 · 문항당 5점)",
+     "전 과목 평균 60점 이상 (100점 만점)"
+    ],
+    "note": "임상심리사 2급 필기는 5과목 100문항(심리학개론·이상심리학·심리검사·임상심리학·심리상담 각 20문항, 객관식 4지 택일형, 2시간 30분)이고, 100점을 만점으로 하여 과목당 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요. 실기는 임상실무 필답형 3시간으로 100점 만점에 60점 이상이에요. 이 앱은 모두CBT·silgi 공개 복원본(2025년 1회 100문항 + 2024년 1회 25문항) 125문항을 5과목 29개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "clin_psy2_20270102"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·통계·분석 이론 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 임상심리사 2급 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "임상심리사 2급 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 임상심리사 2급 필기 5과목 500문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "보건복지부 소관·한국산업인력공단 시행 임상심리사 2급 국가기술자격 · 모두CBT·silgi 공개 복원본 2025년 1회 100문항 + 2024년 1회 25문항(공식 원문·정답표 미공개)",
+  "sourceShort": "임상심리사 2급 필기 공개 복원본 2025년 1회 100문항 + 2024년 1회 25문항 4지선다 1:1 OX 500행(5과목 29개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 임상심리사 2급 필기가 CBT로 전환된 뒤 공식 문제지·정답표가 공개되지 않아, 모두CBT(moducbt.com)·silgi(silgi.kr)에 공개된 복원본(2025년 1회 100문항 · 2024년 1회 25문항)을 대조해 125문항의 4지선다 선지를 선지별 O/X 평서문으로 옮긴 것입니다. 공식 정답표 대조는 아니며, 두 출처 모두에 있는 문항(83문항 · 332행)은 정답이 전부 일치했고 한 출처에만 있는 문항은 행의 reviewStatus(single_source_moducbt_only 96행 · single_source_silgi_only 72행)로 표시했습니다. 자체 창작 문항은 0건입니다. 2025년 1회 36·77·83·90번 조합형 4문항(16행)은 보기 ㄱ~ㅂ 정의를 q에 병합한 DOKDOK_20 정정본 기준입니다. 해설은 선지별 3단(판정 / 해설 / 정리)이고 정리(e[2])는 화면에만 표시하며 음성에서는 제외했습니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 원문 라이선스는 확인되지 않았고(licenseStatus 미확인 · commercialUse=false), 정식 유료 배포 전 권리 확인이 필요합니다. 보건복지부·한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "심리학개론",
+   "round": "필기",
+   "total": 160,
+   "counts": {
+    "ox": 160,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 160,
+   "audioCounts": {
+    "ox": 160,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 160,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 160,
+     "counts": {
+      "ox": 160,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 160,
+     "audioCounts": {
+      "ox": 160,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 160,
+     "oxWithAudio": 160,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "이상심리학",
+   "round": "필기",
+   "total": 92,
+   "counts": {
+    "ox": 92,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 92,
+   "audioCounts": {
+    "ox": 92,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 92,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 92,
+     "counts": {
+      "ox": 92,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 92,
+     "audioCounts": {
+      "ox": 92,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 92,
+     "oxWithAudio": 92,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "심리검사",
+   "round": "필기",
+   "total": 88,
+   "counts": {
+    "ox": 88,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 88,
+   "audioCounts": {
+    "ox": 88,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 88,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 88,
+     "counts": {
+      "ox": 88,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 88,
+     "audioCounts": {
+      "ox": 88,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 88,
+     "oxWithAudio": 88,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "임상심리학",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 80,
+     "counts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 80,
+     "audioCounts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 80,
+     "oxWithAudio": 80,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "심리상담",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 80,
+     "counts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 80,
+     "audioCounts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 80,
+     "oxWithAudio": 80,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

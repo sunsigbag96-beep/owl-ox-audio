@@ -1,0 +1,123 @@
+{
+ "examId": "clin_psy2",
+ "order": 105,
+ "name": "임상심리사 2급",
+ "builtAt": "2027-01-02T11:51:39+09:00",
+ "buildHash": "9d0ef422",
+ "cacheName": "owl-frame-clin_psy2-9d0ef422",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "심리학개론",
+   "round": "필기",
+   "total": 160,
+   "withAudio": 160,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 1,
+   "name": "이상심리학",
+   "round": "필기",
+   "total": 92,
+   "withAudio": 92,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 2,
+   "name": "심리검사",
+   "round": "필기",
+   "total": 88,
+   "withAudio": 88,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 3,
+   "name": "임상심리학",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 4,
+   "name": "심리상담",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  }
+ ],
+ "units": 5,
+ "conceptRooms": 29,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 임상심리사 2급(clin_psy2 · 105호 · 2027-01-02) · 루트 표준 프레임 + clin_psy2 고유 3색 테마 · DOKDOK_20 정정본 500행 · SOONSIK_73C 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 DOKDOK_20 500행과 개념상세분류표 v2(30개념 · 매핑 29개념)에 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 500으로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 29(개념당 핵심 1문항)이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "clin_psy2_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 05652b96af · clin_psy2_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "707dee7db45e5490c25ceb6b789709c1f4b5b01258ba1986939c11daa042bebb",
+  "data/ach-index.json": "62c9644c519995ec72f1cc0c67c5cd95e356c2d5f841f499aa0f6f0c776b8e0d",
+  "data/audio/index.json": "ffdde99e1b772b4643ef59b5e0ac847cce744d3bd762a81af9781f0b9f39a0b4",
+  "data/exam.json": "9aa65fd3b4b399b7c8666151de77b12ed877d25bd4719012ce3d3168806becf7",
+  "data/neighbors.json": "9e302ff8618b229a62e75360a93791b89a104f3d7e919656a66dd3a339615043",
+  "data/questions/s0.json": "a0d15af1644b075ad139132a0cc82ed0637ca5154e06913c3153fd96902b42d9",
+  "data/questions/s1.json": "f6fb50d45688399bab7fe0eb861428aae64676da1d6d7e71faff587d5ef95ef6",
+  "data/questions/s2.json": "8cab8611524683d51a4bae3a84aec21fa0eca3b299b61d7d7ea1c97a9775d7cf",
+  "data/questions/s3.json": "34eaed1805f3ed5afc4ec9ddf8b5e5541dc818a629cd124e9f305cb818fb753e",
+  "data/questions/s4.json": "46f18957b6d71b38e3bea2a25c7c2b2e71ffa7bb37ca5845f8ba06e3e244cdcf",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "cde53fba1819b2babb47d0ebd55b70bae729061a7767b3d97458d6f96fb885aa",
+  "manifest.webmanifest": "1c2cf749f238c8d31e88a48e985b380b65db47c48a0171c38f760eac39a1785b",
+  "styles.css": "9e4df010639e1d73a9809576f648cdb077689ae06860034346cc1fe72c07150d",
+  "sw.js": "5404c17900ecc9530abcd35c7b2782c2ad259e7c2bf83982be60009cd8ca9d10"
+ },
+ "iconMode": "copied",
+ "files": 21,
+ "distBytes": 2754652,
+ "distMB": 2.63
+}
