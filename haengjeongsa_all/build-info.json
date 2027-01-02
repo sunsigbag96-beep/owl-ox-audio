@@ -3,9 +3,9 @@
  "order": 1,
  "name": "행정사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-02T15:59:56+09:00",
- "buildHash": "e6bf5279",
- "cacheName": "owl-frame-haengjeongsa_all-e6bf5279",
+ "builtAt": "2027-01-02T16:17:52+09:00",
+ "buildHash": "81fc8a40",
+ "cacheName": "owl-frame-haengjeongsa_all-81fc8a40",
  "unified": {
   "tabs": [
    {

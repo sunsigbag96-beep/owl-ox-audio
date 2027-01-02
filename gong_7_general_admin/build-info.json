@@ -2,9 +2,9 @@
  "examId": "gong_7_general_admin",
  "order": 71,
  "name": "7급 행정직",
- "builtAt": "2027-01-02T15:59:56+09:00",
- "buildHash": "376d318f",
- "cacheName": "owl-frame-gong_7_general_admin-376d318f",
+ "builtAt": "2027-01-02T16:17:52+09:00",
+ "buildHash": "5f4971c1",
+ "cacheName": "owl-frame-gong_7_general_admin-5f4971c1",
  "total": 8878,
  "counts": {
   "ox": 8878,
