@@ -1,0 +1,100 @@
+{
+ "examId": "air_env_ind",
+ "order": 108,
+ "name": "대기환경산업기사",
+ "builtAt": "2027-01-02T12:31:08+09:00",
+ "buildHash": "6dc359f8",
+ "cacheName": "owl-frame-air_env_ind-6dc359f8",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "대기환경관리",
+   "round": "필기",
+   "total": 164,
+   "withAudio": 164,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 37
+  },
+  {
+   "si": 1,
+   "name": "대기오염공정시험기준",
+   "round": "필기",
+   "total": 168,
+   "withAudio": 168,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 33
+  },
+  {
+   "si": 2,
+   "name": "대기오염방지기술",
+   "round": "필기",
+   "total": 168,
+   "withAudio": 168,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 34
+  }
+ ],
+ "units": 104,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 대기환경산업기사(air_env_ind · 108호 · 2027-01-02) · 루트 표준 프레임 + air_env_ind 고유 3색 테마 · BANGGLE_47 500행 · SOONSIK_75A 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 208,
+   "medium": 260,
+   "hard": 32
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "air_env_ind_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main cdfac4b387 · air_env_ind_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "78e6dd51ce7d1a113dcaf9712c99ac340c39c13692452aaa32c4a47178d13292",
+  "data/ach-index.json": "2320e5765929bffc96ff6adc980bf7c5e768e9fc006c6d12c96c70874043d34d",
+  "data/audio/index.json": "188563591cf9ac248750a5fa338a5eae9eb7ab3fb069c04dd2f1c97561910ead",
+  "data/exam.json": "2b9e2581f8d89da6678de4b8118cdb35a13b56c1dcc611200186d43537b6c7d7",
+  "data/neighbors.json": "ab6106eac2b8bb5bf0315551382f0ed2a2a9141f1f10a9d4c0587aaaae8ccba7",
+  "data/questions/s0.json": "a715485f1e70bb02f7bd87c2e145f194fbebe0eb256ebe3a9c4c35e98ae48940",
+  "data/questions/s1.json": "0d1604c8b342b30d3dd98af21d13a652f669054d4243eb20b72a33a1d074ce24",
+  "data/questions/s2.json": "15575b94477717b986fb7c5a914c5496f6741f02ca289e16e0fad25997520661",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "48fe1b7093a4c5c9a1615b4aa36af1a3931754c4ba1896c0a2cd314ac25348fb",
+  "manifest.webmanifest": "3c630601290e7713e255f5c2a9ca5adac5b6dc9ef688d8b19912253aa36c8e48",
+  "styles.css": "152d40db4cc024bad1ed740576ec1434678d394e8df299271c4f4df939e2ecfb",
+  "sw.js": "d891b8519f229dcf7e7ff1b1a3f93a1af906a6db2aaa6bf82a3921805f2785c5"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 2891061,
+ "distMB": 2.76
+}
