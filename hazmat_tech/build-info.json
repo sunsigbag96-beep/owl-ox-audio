@@ -2,16 +2,16 @@
  "examId": "hazmat_tech",
  "order": 106,
  "name": "위험물기능사",
- "builtAt": "2027-01-02T19:52:35+09:00",
- "buildHash": "6c3dc19a",
- "cacheName": "owl-frame-hazmat_tech-6c3dc19a",
+ "builtAt": "2027-01-02T22:15:19+09:00",
+ "buildHash": "2fcfd44d",
+ "cacheName": "owl-frame-hazmat_tech-2fcfd44d",
  "total": 996,
  "counts": {
   "ox": 996,
   "calc": 0,
   "short": 0
  },
- "withAudio": 996,
+ "withAudio": 980,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "위험물의 성질 및 안전관리",
    "round": "필기",
    "total": 996,
-   "withAudio": 996,
+   "withAudio": 980,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 70
@@ -29,7 +29,7 @@
  "conceptRooms": 125,
  "parts": 0,
  "dataEmpty": false,
- "devNote": "위험물기능사(hazmat_tech · 106호 · 2027-01-02) r3 누적 병합 — 기존 BANGGLE_43 500행 유지 + BANGGLE_190 r3 124문항 496행(2023년 1회·2022년 3회·2021년 3회 · 같은 회차·번호 중복 0 · 다른 회차 같은 문제 1문항 4행 제외) · 누적 996행 · aud hazmat_tech_r3_20270102(BANGGLE_AUDIO_17 1,984 mp3 → 2청크×여·남 4 m4a) 추가 · concepts 125 유지(기존 개념방 72곳에 매핑 · 새 개념방 0 · 70단원 유지) · app.js·styles.css 무변경",
+ "devNote": "위험물기능사(hazmat_tech · 106호 · 2027-01-02) r3 누적 병합 — 기존 BANGGLE_43 500행 유지 + BANGGLE_190 r3 124문항 496행(2023년 1회·2022년 3회·2021년 3회 · 같은 회차·번호 중복 0 · 다른 회차 같은 문제 1문항 4행 제외) · 누적 996행 · aud hazmat_tech_r3_20270102(BANGGLE_AUDIO_17 1,984 mp3 → 2청크×여·남 4 m4a) 추가 · concepts 125 유지(기존 개념방 72곳에 매핑 · 새 개념방 0 · 70단원 유지) · app.js·styles.css 무변경 · 2027-01-02 P0 교정(BANGGLE_QA_89 PASS · MUSE1_449) 반영 — 재경 29행·위험물 16행의 문제·해설 수정 · 문제(q) 또는 해설(e)이 바뀐 16행은 기존 녹음 대본과 어긋나 aud 연결만 해제(오디오 파일·audio/index.json 무변경 · 재녹음 대상) · withAudio 996→980(98.4%)",
  "difficulty": {
   "total": 996,
   "fromSource": 996,
@@ -60,22 +60,22 @@
   "app.js": "7b234a06ec135f102a6a52e966e9af76e36ce22c00f8592b4194ad20d35ae197",
   "data/ach-index.json": "5fcb7e1aeb1bd40334294e4989fdcfe9546d5e066c18b3d31ab4fe60166b01bc",
   "data/audio/index.json": "166ee941fe609e314a81e3b1e4e231032d418d6a529dc01a3d6e513aa7daf511",
-  "data/exam.json": "78a5e9437d08b392f954d3fb7a916f887c2e7a9af0c92f842775ecf4c0eac26a",
+  "data/exam.json": "ad21273da38be97273b901ccc35ea31187fcea0a19b72a8f9d777b82a21610ce",
   "data/neighbors.json": "d9a71eab740582291687d066d2c1283ba76ed249e71168058ab21aba3949fd84",
-  "data/questions/s0.json": "afb2959c514df6cae2514f20e5447f4653b46585af8736e0edc315053cc92271",
+  "data/questions/s0.json": "81f86b6ac6d7eba0272804d7f1bcda59a0edfca73fe51695ca44642725aa606e",
   "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
   "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
   "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
   "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
   "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
   "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
-  "index.html": "420c066c85099181e9d8d9c1a12aef672a99b879429b17b6fd126ee820ce631c",
-  "manifest.webmanifest": "3c1763bec22cf1d9426c959087045c001ded3249a0fdab1d00cb172753c05479",
+  "index.html": "1b20babcf72352f7ad20770063ea6684398d3db738e330973ce5c2966dd62ce4",
+  "manifest.webmanifest": "442d97db2fd633cf9ea833727c3e8f5152bb3af1412f2f899520116c2ed28f27",
   "styles.css": "0b57d4ea0656dadd6db094aa5e4f416602e81785d1413a8642bb25d959ef7a8f",
-  "sw.js": "d2f8d991f3d9484b41a352d0e91bdd353acf250fe2c75a9908b14ca76119f56a"
+  "sw.js": "90219f748787eaa3294f853fbac0305bf5f42063f0ac51953483a0cf0e421698"
  },
  "iconMode": "copied",
  "files": 16,
- "distBytes": 3940637,
+ "distBytes": 3941423,
  "distMB": 3.76
 }

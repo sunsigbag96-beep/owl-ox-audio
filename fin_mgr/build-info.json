@@ -2,16 +2,16 @@
  "examId": "fin_mgr",
  "order": 101,
  "name": "재경관리사",
- "builtAt": "2027-01-02T17:11:04+09:00",
- "buildHash": "a0d2b213",
- "cacheName": "owl-frame-fin_mgr-a0d2b213",
+ "builtAt": "2027-01-02T22:15:19+09:00",
+ "buildHash": "f5bc24f0",
+ "cacheName": "owl-frame-fin_mgr-f5bc24f0",
  "total": 984,
  "counts": {
   "ox": 984,
   "calc": 0,
   "short": 0
  },
- "withAudio": 984,
+ "withAudio": 955,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "재무회계",
    "round": "필기",
    "total": 340,
-   "withAudio": 340,
+   "withAudio": 334,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -29,7 +29,7 @@
    "name": "세무회계",
    "round": "필기",
    "total": 320,
-   "withAudio": 320,
+   "withAudio": 307,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -39,7 +39,7 @@
    "name": "원가관리회계",
    "round": "필기",
    "total": 324,
-   "withAudio": 324,
+   "withAudio": 314,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -49,7 +49,7 @@
  "conceptRooms": 125,
  "parts": 0,
  "dataEmpty": false,
- "devNote": "재경관리사(fin_mgr · 101호 · 2027-01-02) r4 누적 병합 — 기존 MUSE1_59 500행 유지 + BANGGLE_227 r4 121문항 484행(2024년 7·11·12월 · 같은 회차·번호 중복 0 · 다른 회차 같은 문제 4문항 16행 제외) · 누적 984행 · aud fin_mgr_r4_20270102(BANGGLE_AUDIO_33 1,936 mp3 → 3청크×여·남 6 m4a) 추가",
+ "devNote": "재경관리사(fin_mgr · 101호 · 2027-01-02) r4 누적 병합 — 기존 MUSE1_59 500행 유지 + BANGGLE_227 r4 121문항 484행(2024년 7·11·12월 · 같은 회차·번호 중복 0 · 다른 회차 같은 문제 4문항 16행 제외) · 누적 984행 · aud fin_mgr_r4_20270102(BANGGLE_AUDIO_33 1,936 mp3 → 3청크×여·남 6 m4a) 추가 · 2027-01-02 P0 교정(BANGGLE_QA_89 PASS · MUSE1_449) 반영 — 재경 29행·위험물 16행의 문제·해설 수정 · 문제(q) 또는 해설(e)이 바뀐 29행은 기존 녹음 대본과 어긋나 aud 연결만 해제(오디오 파일·audio/index.json 무변경 · 재녹음 대상) · withAudio 984→955(97.1%)",
  "difficulty": {
   "total": 984,
   "fromSource": 484,
@@ -80,24 +80,24 @@
   "app.js": "ec4aca030f8509bc0d5d791e4f9915ae12709019dd71d7c7936aa09e4d31aa8e",
   "data/ach-index.json": "aea3309d8d15ec74bd43949738f5158030ac1cf8cbddda3fdee0524e1b68ed82",
   "data/audio/index.json": "1352e7baad057b9e0d638e567ed57bd70b086dc1800f0aa056955dc7bb95bf38",
-  "data/exam.json": "4a73108aff108e1594b7b531c66600627d27bb4a204c35ea2fe2b72b2c7187fe",
+  "data/exam.json": "068c5c2ca536f40c16369002b42439130e5c4cdd457e23f03124286c75aa915c",
   "data/neighbors.json": "94769fb5cf166eae331e45b26ec79ff24758dc671297fbe0432f6dcc363a2dd1",
-  "data/questions/s0.json": "d4ce640348c676b9983dfdfc496669371b3cc39a4b44dfa025b3ae83665e36f5",
-  "data/questions/s1.json": "d593338becbe8086d7ef4e6440a3cfd6ee2389ad897a54647b8f3c152457c9e4",
-  "data/questions/s2.json": "d74abe02b9d9c695f41cd53f07730e719df97eeea229894828794b86e2d47b0e",
+  "data/questions/s0.json": "8cc08e3950d769c006bf1e3b2cf8c2d2605fac279d3ab11c36d95db6bda20fe6",
+  "data/questions/s1.json": "db659104a8d76b4a556efdf5ea8712d6ae4487cfbeb7fd747a29aba600522e01",
+  "data/questions/s2.json": "28a2d9be00ad2b96480fa8f87a0d8e56e58a54c4faf50eecac310739443a8c36",
   "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
   "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
   "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
   "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
   "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
   "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
-  "index.html": "87a783f41de9fa78b2fc78a8f788e12b1775346889794eba12ba153187cf3ede",
-  "manifest.webmanifest": "fab7d0c4dc2f7ac17d335b5b10f1808d597546af0675b730eea164c8a7dd537e",
+  "index.html": "b56a923ab8af734d4f4e5f50be5b84e5c20688b54729685b796e6053a0ee9687",
+  "manifest.webmanifest": "baba5c138babae9708108122c79e001327874ad03ea7173f1552a3d29391823e",
   "styles.css": "8e66f1602f9add746c0ca127370e57770dabbb5b3a235fce4e5c72ef3d6e8a34",
-  "sw.js": "9b29df356ae445572b70ce44ab84912e19112892782efc26a4a2fc219a4d7ac5"
+  "sw.js": "1a86be6be7a725afdf99a4cd161e53e22b255397b7e6ca83247e3439a45e65ec"
  },
  "iconMode": "copied",
- "files": 19,
- "distBytes": 4352834,
+ "files": 18,
+ "distBytes": 4350990,
  "distMB": 4.15
 }
