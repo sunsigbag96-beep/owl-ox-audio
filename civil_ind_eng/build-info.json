@@ -1,0 +1,100 @@
+{
+ "examId": "civil_ind_eng",
+ "order": 95,
+ "name": "토목산업기사",
+ "builtAt": "2027-01-02T09:32:03+09:00",
+ "buildHash": "b60d0db3",
+ "cacheName": "owl-frame-civil_ind_eng-b60d0db3",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "구조설계",
+   "round": "필기",
+   "total": 168,
+   "withAudio": 168,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 32
+  },
+  {
+   "si": 1,
+   "name": "측량 및 토질",
+   "round": "필기",
+   "total": 168,
+   "withAudio": 168,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 32
+  },
+  {
+   "si": 2,
+   "name": "수자원설계",
+   "round": "필기",
+   "total": 164,
+   "withAudio": 164,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 26
+  }
+ ],
+ "units": 90,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 토목산업기사(civil_ind_eng · 95호 · 2027-01-02) · 루트 표준 프레임 + civil_ind_eng 고유 3색 테마 · BANGGLE_36 500행 · SOONSIK_70B 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 268,
+   "medium": 216,
+   "hard": 16
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "civil_ind_eng_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 81a939a1be · civil_ind_eng_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "e52d889073c2cb0fba83506bbe4fe511a1a431ac0faded9b52f04ce78e4a307b",
+  "data/ach-index.json": "47248c08156fefcdc689a59c650d2389961ce647a46d30e624d98b3949a51edc",
+  "data/audio/index.json": "f9ef1c58a0af802e838d6d5063f85d0175aeb37b582e33d4e219f0fab4a82e45",
+  "data/exam.json": "d386e71fe66a17ab87f4b1b671825086ded969ab3c15811b0b33d4f64999db89",
+  "data/neighbors.json": "56bd91dfb2d4f59da75bf9160c2f5306066539e8beb2017b6fb42eafe96152c1",
+  "data/questions/s0.json": "5fb14f5543117ecfd7d7b623f0a836c3069c89350b127bb2affcd3dcaee37937",
+  "data/questions/s1.json": "aa05d07ede3838c1ad6d3d335a17db1b2b6738a808844b10652da098169df9dd",
+  "data/questions/s2.json": "eabd4b13a6f269d204c0917fd752c059112ac514f400aed2dec57ae378a7b3b6",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "ba8ab6866f8f5e32bd845f8407d4292b05d90b29935e44cef22658fac72d5df4",
+  "manifest.webmanifest": "ea305f9e7185e6756fb39331b853f4cc9bb7fb40616c492e05e349cff4c3751c",
+  "styles.css": "f7f09bcceb88f4d69e1e8b92975ad7fd97e23f39019049e1a25d4efa3f0229cc",
+  "sw.js": "cf49d1bd64ec7d49167df737c8fc3b142996dfa86089e4bc6ab5c26d305a5f6a"
+ },
+ "iconMode": "copied",
+ "files": 19,
+ "distBytes": 2872874,
+ "distMB": 2.74
+}
