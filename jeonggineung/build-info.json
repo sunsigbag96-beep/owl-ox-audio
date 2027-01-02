@@ -2,75 +2,86 @@
  "examId": "jeonggineung",
  "order": 5,
  "name": "전기기능사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "352acda8",
- "cacheName": "owl-frame-jeonggineung-352acda8",
- "total": 671,
+ "builtAt": "2027-01-02T12:28:35+09:00",
+ "buildHash": "9dbc0051",
+ "cacheName": "owl-frame-jeonggineung-9dbc0051",
+ "total": 500,
  "counts": {
-  "ox": 656,
-  "calc": 15,
+  "ox": 500,
+  "calc": 0,
   "short": 0
  },
- "withAudio": 671,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "전기이론",
    "round": "필기",
-   "total": 192,
-   "withAudio": 192,
+   "total": 168,
+   "withAudio": 168,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 25
   },
   {
    "si": 1,
    "name": "전기기기",
    "round": "필기",
-   "total": 199,
-   "withAudio": 199,
+   "total": 168,
+   "withAudio": 168,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 6
+   "units": 17
   },
   {
    "si": 2,
    "name": "전기설비",
    "round": "필기",
-   "total": 280,
-   "withAudio": 280,
+   "total": 164,
+   "withAudio": 164,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 32
   }
  ],
- "units": 20,
+ "units": 74,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 671,
-  "fromSource": 30,
-  "fromMap": 641,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 299,
-   "medium": 298,
-   "hard": 74
+   "easy": 196,
+   "medium": 264,
+   "hard": 40
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jeonggineung.json",
-  "mapEntries": 641,
-  "mapUnused": 0
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_44 500행 difficulty(easy 196·medium 264·hard 40) 그대로. 개념 125개마다 난이도 1종뿐이라 마스터 == 엑기스 == 125 로 정직 안내 표시."
  },
  "sourceSnapshot": {
-  "exams/jeonggineung/main/s0.json": "a199f9169be181a29ba07031e4fa51f4ffc3f28ff0a5521f02a58ab28c3cd59a",
-  "exams/jeonggineung/main/s1.json": "a4f63e2b3a5217484592cb2a05139e3543a952ba08f600a4513ec1597153909b",
-  "exams/jeonggineung/main/s2.json": "b140bfba6c1f326b239752c3dcf24979567847be0e34f70842b9d2995a647c41",
-  "audio_index": "7525ff9d3e0ceec6b613545751b0e73b05eb39d2c50ac058645a4cea5d7022b2",
+  "exams/jeonggineung/main/s0.json": "0265ed025921404ed86e28026862d31b3ae32df1c7333e97e2bdf7e4de9a0b46",
+  "exams/jeonggineung/main/s1.json": "3b30982bfe3f82b0543789228a312a2fd7395b21939efa70611846b24cd7573b",
+  "exams/jeonggineung/main/s2.json": "9df5bcf8889a1e3c48e02ea54072f254c9e77b8f02497a4757c06afd4451afd7",
+  "audio_index": "9bddf5dd7810d259aebc58d5113d95110ad8e894575bb240c8da3ac79cf156a9",
   "catalog": "c5368e00bc39a1a860e631443603c3c1ff955821da6b3938edfc1195bc5b2fca"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2961585,
- "distMB": 2.82
+ "distBytes": 2903587,
+ "distMB": 2.77,
+ "conceptRooms": 125,
+ "audio": {
+  "codes": [
+   "elec_tech_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 539a7346a9 · elec_tech_20270102/"
+  ]
+ }
 }
