@@ -2,24 +2,24 @@
  "examId": "tax_agent_1",
  "order": 55,
  "name": "세무사 1차",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "cb118f22",
- "cacheName": "owl-frame-tax_agent_1-cb118f22",
- "total": 9905,
+ "builtAt": "2027-01-02T13:48:40+09:00",
+ "buildHash": "11e6af00",
+ "cacheName": "owl-frame-tax_agent_1-11e6af00",
+ "total": 9930,
  "counts": {
-  "ox": 9905,
+  "ox": 9930,
   "calc": 0,
   "short": 0
  },
- "withAudio": 9891,
+ "withAudio": 9916,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "재정학",
    "round": "1차",
-   "total": 1743,
-   "withAudio": 1736,
+   "total": 1768,
+   "withAudio": 1761,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -77,15 +77,16 @@
  ],
  "units": 27,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "r3 누적 병합 — DOKDOK_193 세무사 1차 r3 100문항(500행) 중 기존 라이브 제62회 수록분과 같은 회차·번호 중복 95문항(475행) 제외 → 재정학 5·24·25·26·28번 5문항 25행 추가 (누적 9,930행 · 9,810 기출 + 120 자체 창작) · aud tax_agent_1_r3_20270102 (BANGGLE_AUDIO_39 25행 100 mp3 → 1청크×여·남 2 m4a) · withAudio 9,916/9,930 · concepts 291 유지(기존 개념방 4곳에 매핑) · app.js·styles.css 무변경",
+ "conceptRooms": 291,
  "difficulty": {
-  "total": 9902,
-  "fromSource": 9902,
+  "total": 9930,
+  "fromSource": 9905,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 25,
   "distribution": {
-   "easy": 3115,
-   "medium": 6304,
+   "easy": 3117,
+   "medium": 6305,
    "hard": 483
   },
   "mapFile": "",
@@ -104,6 +105,6 @@
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 35800585,
+ "distBytes": 35800111,
  "distMB": 34.14
 }
