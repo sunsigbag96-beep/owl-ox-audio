@@ -2,9 +2,9 @@
  "examId": "gong_9_tax_4subj",
  "order": 75,
  "name": "9급 세무직",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "89f27379",
- "cacheName": "owl-frame-gong_9_tax_4subj-89f27379",
+ "builtAt": "2027-01-02T15:44:19+09:00",
+ "buildHash": "416b7f6d",
+ "cacheName": "owl-frame-gong_9_tax_4subj-416b7f6d",
  "total": 3379,
  "counts": {
   "ox": 3379,

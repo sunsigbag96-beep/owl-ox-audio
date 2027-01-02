@@ -3,9 +3,9 @@
  "order": 1,
  "name": "공인노무사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "e1541736",
- "cacheName": "owl-frame-nomusa_all-e1541736",
+ "builtAt": "2027-01-02T15:44:19+09:00",
+ "buildHash": "3185dbbe",
+ "cacheName": "owl-frame-nomusa_all-3185dbbe",
  "unified": {
   "tabs": [
    {
