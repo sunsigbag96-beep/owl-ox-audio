@@ -1,0 +1,79 @@
+{
+ "examId": "excavator_tech",
+ "order": 118,
+ "name": "롤러운전기능사",
+ "builtAt": "2027-01-02T21:23:12+09:00",
+ "buildHash": "afef30c9",
+ "cacheName": "owl-frame-excavator_tech-afef30c9",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "굴착기 조종, 점검 및 안전관리",
+   "round": "필기",
+   "total": 500,
+   "withAudio": 500,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 5,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 굴착기운전기능사(excavator_tech · 118호 · 2027-01-02) · 루트 표준 프레임 + excavator_tech 고유 3색 테마 · BANGGLE_186 500행 · BANGGLE_AUDIO_14 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 236,
+   "medium": 228,
+   "hard": 36
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_186 500행에 difficulty 필드가 있어(easy 236·medium 228·hard 36) 그대로 반영했다. 개념 125개마다 난이도가 1종뿐이라 마스터 == 엑기스 == 125이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "excavator_tech_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 04ea07dfb7 · excavator_tech_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "33c42bed026c9f25ca61a336b20bfed4cff009b426977b7eb5c31fe130bc0fd9",
+  "data/ach-index.json": "02f1d3070ab0eccca431a658ae01a49bb85ce79f94a2b37a37bc138444822787",
+  "data/audio/index.json": "8816fdc7e45c7aba8d51272e5aa952e16be05460867207a3545bae98ab9ab6ef",
+  "data/exam.json": "9357db605fdd05f6f277bbbf410a455605e0934a293e6dc9d18b17ba842a4b93",
+  "data/neighbors.json": "a49fbbf77d333ee2032cc35d99660724b0ad34f44a073102cd3db794a62c5a27",
+  "data/questions/s0.json": "4d982789b6f8a43bba136fc50e232065c53e80f8ba56efada83c79ed84abfb68",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "587da5c1e802a352a554aa942dd96c09e9174761016c545e64703689f1ec5bc1",
+  "manifest.webmanifest": "c460911d35c09023d9cd0c707d93709066728fd8ee9958c54c28ad3f6f698aec",
+  "styles.css": "094762eb6baeea8463de8d6ea08737269fdccbfc3bd346f8d43d1c6832a54715",
+  "sw.js": "0f86c5e5120809a208b406e28c42192b1f7b8fb74ce016c184728a1d1e1c4e20"
+ },
+ "iconMode": "copied",
+ "files": 17,
+ "distBytes": 2935296,
+ "distMB": 2.8
+}
