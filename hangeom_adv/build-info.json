@@ -2,24 +2,24 @@
  "examId": "hangeom_adv",
  "order": 15,
  "name": "한국사능력검정(심화)",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "f6dc7d09",
- "cacheName": "owl-frame-hangeom_adv-f6dc7d09",
- "total": 100,
+ "builtAt": "2027-01-02T19:12:08+09:00",
+ "buildHash": "7dbeaea9",
+ "cacheName": "owl-frame-hangeom_adv-7dbeaea9",
+ "total": 600,
  "counts": {
-  "ox": 100,
+  "ox": 600,
   "calc": 0,
   "short": 0
  },
- "withAudio": 100,
+ "withAudio": 600,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "일제강점기",
    "round": "심화",
-   "total": 16,
-   "withAudio": 16,
+   "total": 96,
+   "withAudio": 96,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "근대",
    "round": "심화",
-   "total": 16,
-   "withAudio": 16,
+   "total": 84,
+   "withAudio": 84,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "고려",
    "round": "심화",
-   "total": 17,
-   "withAudio": 17,
+   "total": 97,
+   "withAudio": 97,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "선사·고대",
    "round": "심화",
-   "total": 20,
-   "withAudio": 20,
+   "total": 132,
+   "withAudio": 132,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -58,8 +58,8 @@
    "si": 4,
    "name": "조선",
    "round": "심화",
-   "total": 21,
-   "withAudio": 21,
+   "total": 105,
+   "withAudio": 105,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -68,8 +68,8 @@
    "si": 5,
    "name": "현대",
    "round": "심화",
-   "total": 8,
-   "withAudio": 8,
+   "total": 80,
+   "withAudio": 80,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -78,8 +78,8 @@
    "si": 6,
    "name": "주제사·통합",
    "round": "심화",
-   "total": 2,
-   "withAudio": 2,
+   "total": 6,
+   "withAudio": 6,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
@@ -87,12 +87,12 @@
  ],
  "units": 29,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "2027-01-02 DOKDOK_227 한능검 심화 r6 누적 병합 — 라이브 hangeom_adv(100행 · 자체 창작 변형 v7.4 정예 · 7과목 29단원 98개념방) 유지 + 공개 기출 복원 r6 125문항 500행(제66~69회 심화) 추가 · 중복 0 · 개념방 98→223(HGA-R6-001~125 신규 125방) · 새 500행 aud=hangeom_adv_r6_20270102",
  "difficulty": {
-  "total": 100,
+  "total": 600,
   "fromSource": 0,
   "fromMap": 100,
-  "missing": 0,
+  "missing": 500,
   "distribution": {
    "easy": 54,
    "medium": 27,
@@ -103,18 +103,42 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/hangeom_adv/main/s0.json": "5ec157704b1270de5b90fb78f168159d780496852d6acfbc5b8954efb10b116e",
-  "exams/hangeom_adv/main/s1.json": "cabc197f680a93cf3264891cd575b2d450d38bcc049a556e08c6e38696924c64",
-  "exams/hangeom_adv/main/s2.json": "076ed59feb28b749cbab32fb647183c08bd365cb40ee588d40e4f423d1dc9c35",
-  "exams/hangeom_adv/main/s3.json": "010fe3cbd94477feda30f0f87259b314062e12f6b43ad72d26cc081c6982b46e",
-  "exams/hangeom_adv/main/s4.json": "904309819c29f47e43e74ed759bf0f44e9fcdcc43153252a2bb83439814edd83",
-  "exams/hangeom_adv/main/s5.json": "6b3414916cfb0ee13c96b4cdd859ac78ffa359300610bc3cfca165648a257b91",
-  "exams/hangeom_adv/main/s6.json": "1a3b604f70d770ce2939733bdaa85db2a62e6b613a67773b411beb614f1a679b",
-  "audio_index": "043cde1329cf3a818005b0204bdbe77bb36322fd8ebae558f4349b8bc59c3942",
-  "catalog": "463df8a6bf28cca48b36a5a7869bdaaface4ac1fb17817b293f58a6e09f7f38c"
+  "app.js": "159c37b35d404136cbc96903b76e4abf0d3fb6778c97653c5ff80380af1d1914",
+  "data/ach-index.json": "3dabdea35898842b6d6c30ddc4002e28b0f8ddda846d149610ed1a6fa50c14e2",
+  "data/audio/index.json": "d581a85098e5043d9a311f7781589a858cb2d4aa2d35d641102f043e5beb8ded",
+  "data/exam.json": "847974700fb0b33fa15c1b6e7b4c6bc98d72464fcb32b8b37148cecaad81c4b6",
+  "data/neighbors.json": "dab246fcf15599d536a4f5da21a37d98f987b5fabe7150eb55bfdc0cc4839201",
+  "data/questions/s0.json": "d6eacfb4f42dde4e148b29122377159555b18cd320fd70511a709b06059bbced",
+  "data/questions/s1.json": "0a1e95abd9f501a6f3b9a73a12d84eb893dd93afd78a96ea87021d8ff333d602",
+  "data/questions/s2.json": "effd66b11ba54bd5ed2eae83d2636ee5afe4b05413c3a9c97e3b6416ef0dc007",
+  "data/questions/s3.json": "5694ce765d62fdc107523fe842f47cf0a1d33509bd602a9ca4c9ceaa470dc6f9",
+  "data/questions/s4.json": "72210a0ef6e2d32fc6d02002b91e7d2a3b995510894c8cc35dca24e450f32b59",
+  "data/questions/s5.json": "40ba19b1a4e084f2bc8f586e946b22163d6d35cf4ca211620e8e16c33c1ad256",
+  "data/questions/s6.json": "d17f20853290336726c771acd2e1dc4c740e2fb509e866e2d5aa2600d3abd136",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "4ff21c6f18b5f623004004be4e6b4174af8996b9372813cd5d853a1ee2637a3f",
+  "manifest.webmanifest": "2d654cb0ebfee6bc62309d67db1d755c6501003c7015bd5eb924bacacd354975",
+  "styles.css": "9023f7daefe294fbb6d78870f83ca075124b05428e22b616cc730941deccc19d",
+  "sw.js": "e0c3869647862574bbc9cf01a8cffa03b3aa32c9e721939d08b64a95c76264b4"
  },
  "iconMode": "copied",
- "files": 22,
- "distBytes": 1966498,
- "distMB": 1.88
+ "files": 23,
+ "distBytes": 3322258,
+ "distMB": 3.17,
+ "conceptRooms": 223,
+ "audio": {
+  "codes": [
+   "hangeom_adv_v7",
+   "hangeom_adv_r6_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main hangeom_adv_r6_20270102 (2청크 × 여·남 4 m4a · DOKDOK_AUDIO_32 2,000 mp3)"
+  ]
+ }
 }
