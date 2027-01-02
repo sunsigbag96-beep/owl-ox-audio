@@ -1,0 +1,2523 @@
+{
+ "schemaVersion": 1,
+ "examId": "bread_tech",
+ "order": 114,
+ "name": "제빵기능사",
+ "nameLong": "제빵기능사 필기 추가 기출 OX 500행(125문항 × 4선지 · 제조이론·재료과학·영양학·식품위생학 4과목 117단원 125개념 · 2008년 4회 58문항·2008년 5회 7문항·2009년 4회 60문항 공개 기출 복원 125문항 · 자체 창작 0) — 한국산업인력공단(Q-Net) · 식품의약품안전처(종목코드 7893)",
+ "shortName": "제빵기능사 OX",
+ "appTitle": "부엉이 제빵기능사 기출 OX 문제집",
+ "appName": "부엉이 제빵기능사 기출 OX 문제집",
+ "description": "제빵기능사 필기 문제집. 공개 기출 복원본(comcbt.tistory.com·cbtestpro.kr) 2008년 4회 58문항·2008년 5회 7문항·2009년 4회 60문항(총 125문항)의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 제조이론·재료과학·영양학·식품위생학 4과목 117단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 현행 출제기준(2026.1.1~2027.12.31)의 필기는 단일 과목 「빵류 재료, 제조 및 위생관리」 60문항·60분 객관식 4지 택일형 CBT, 100점 만점 60점 이상 합격(과락 없음), 실기는 제빵 실무 작업형(2~4시간 정도)·100점 만점 60점 이상이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "brand": {
+  "sub": "필기 · 1:1 OX 500 · 125개념 (4과목 117단원)",
+  "mascotVariant": {
+   "id": "cocoa-breadtech",
+   "label": "딥 코코아 브라운 제빵기능사 부엉이",
+   "concept": "제과제빵·베이커리 · 딥 코코아 브라운",
+   "prop": "building",
+   "deco": "skyline"
+  }
+ },
+ "theme": {
+  "themeColor": "#543921",
+  "backgroundColor": "#19110A",
+  "primary": "#543921",
+  "primary2": "#543921",
+  "primary3": "#654C37",
+  "primarySoft": "#E7E4E0",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(146, 128, 113, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(84, 57, 33, .12)",
+  "series": {
+   "badge": "114호 · 제빵기능사",
+   "concept": "제과제빵·베이커리 · 딥 코코아 브라운",
+   "deco": "skyline",
+   "decoLabel": "제과제빵 베이커리 스카이라인 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국산업인력공단 Q-net(q-net.or.kr) 제빵기능사(종목코드 7893) 종목별 상세정보·수수료·출제기준(2026.1.1~2027.12.31) 확인(2027-01-02): 현행 필기 단일 과목 「빵류 재료, 제조 및 위생관리」 60문항·60분(객관식 4지 택일형 CBT) · 100점 만점 60점 이상(과락 없음) · 실기 제빵 실무 작업형(2~4시간 정도)·100점 만점 60점 이상 · 수수료 필기 14,500원·실기 33,000원 · 정기 기능사 회차 없이 2027년 상시 기능사(상시검정) 시행 · 공개 기출 복원본 comcbt.tistory.com·cbtestpro.kr 2008년 4회 58문항·2008년 5회 7문항·2009년 4회 60문항 125문항 4지선다 1:1 OX 500행 · 과목 체계(제조이론·재료과학·영양학·식품위생학 — 2020년 이전 출제기준 과목) 117단원 125개념 · 자체 창작 0 · 2027-01-02 조립",
+  "builtAt": "2027-01-02",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단 Q-net(q-net.or.kr) 제빵기능사(종목코드 7893) 종목별 상세정보·수수료 확인(2027-01-02) — 제빵기능사는 정기 기능사 회차 없이 2027년 상시 기능사(상시검정)로 시행 · 2027년 상시 기능사 1회 필기 접수 2027-01-05~01-06 · 필기시험 2027-01-11~01-15 · 실기 접수 2027-01-07~01-08 · 실기시험 2027-01-18~01-29 · 최종합격자 발표 2027-02-04 · 수수료 필기 14,500원·실기 33,000원 · 원서접수 첫날 10:00~마지막 날 18:00 · 회차별 접수·시험일은 시험장·종목마다 다르므로 큐넷 상시검정 공지 확인",
+  "caution": "원서접수는 한국산업인력공단 큐넷(q-net.or.kr) 상시검정 메뉴에서 회차·시험장별로 받고, 접수 첫날 10:00부터 마지막 날 18:00까지 선착순으로 마감돼요. 제빵기능사는 정기 기능사 회차 없이 전국 시험장별 상시검정으로 연중 시행해요. 시험장과 종목마다 시행 날짜가 다르니 회차별 접수일·시험일·잔여 좌석은 큐넷 공지에서 확인해 주세요. 현행(2026.1.1~2027.12.31 출제기준) 제빵기능사 필기는 빵류 재료, 제조 및 위생관리 단일 과목 60문항·60분 객관식 4지 택일형이고 100점 만점에 60점 이상(36문항·과락 없음)이면 합격이에요. 실기는 제빵 실무 작업형(2~4시간 정도)으로 100점 만점에 60점 이상이에요. 이 앱은 공개 기출 복원본 2008년 4회·2008년 5회·2009년 4회 125문항을 4과목(제조이론·재료과학·영양학·식품위생학 — 2020년 이전 출제기준 과목 체계) 117단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)으로 옮긴 필기 전용 앱이에요(실기 제외). 회차별 일정·시험 시각·변경 여부는 큐넷 공고에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": null,
+    "examDay": null,
+    "regStart": null,
+    "regEnd": null,
+    "regLabel": "상시 1회 1.5~1.6 · 회차별 큐넷 공고",
+    "extraLabel": "—",
+    "announceDate": null,
+    "announceLabel": "CBT 즉시 확인",
+    "announceTitle": "합격발표",
+    "status": "always",
+    "alwaysDay": "상시 검정",
+    "alwaysDate": "1.5~1.6 접수 · 1.11~1.15 시험"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격법 시행령 제20조① · 한국산업인력공단 Q-net(q-net.or.kr) 제빵기능사(종목코드 7893) 종목별 상세정보·출제기준(2026.1.1~2027.12.31) 확인(2027-01-02) — 필기: 빵류 재료, 제조 및 위생관리 1과목 60문항(객관식 4지 택일형·60분 CBT) · 100점 만점 60점 이상(60문항 중 36문항) · 단일 과목으로 과목별 과락 없음 · 실기: 제빵 실무 작업형(2~4시간 정도) 100점 만점 60점 이상 · 이 앱은 공개 기출 복원본 2008년 4회·2008년 5회·2009년 4회 125문항 4지선다 1:1 OX 500행(제조이론·재료과학·영양학·식품위생학 4과목 117단원 125개념 · 자체 창작 0) — 합격선 60은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가",
+    "lines": [
+     "100점 만점에 60점 이상(60문항 중 36문항)",
+     "단일 과목 · 과목별 과락 없음"
+    ],
+    "note": "제빵기능사 필기는 빵류 재료, 제조 및 위생관리 단일 과목 객관식 4지 택일형 60문항·60분 CBT이고, 과목을 나누지 않아 과락이 없으며 100점 만점에 60점 이상(36문항)이면 합격이에요. 실기는 제빵 실무 작업형(2~4시간 정도)으로 100점 만점에 60점 이상이에요. 이 앱은 공개 기출 복원본 2008년 4회·2008년 5회·2009년 4회 125문항을 2020년 이전 출제기준 과목 체계(제조이론·재료과학·영양학·식품위생학) 4과목 117단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "noFailCut": true,
+  "noFailNote": "필기 100점 만점 60점 이상(과락 없음)"
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "bread_tech_20270102"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·법령 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 제빵기능사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "제빵기능사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 제빵기능사 필기 500문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단 Q-net 제빵기능사(종목코드 7893) · 식품의약품안전처 · 공개 기출 복원본 comcbt.tistory.com·cbtestpro.kr 2008년 4회·2008년 5회·2009년 4회 125문항",
+  "sourceShort": "제빵기능사 필기 공개 기출 복원 2008년 4회 58문항·2008년 5회 7문항·2009년 4회 60문항 125문항 4지선다 1:1 OX 500행(4과목 117단원 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 제빵기능사 필기 공개 기출 복원본(comcbt.tistory.com 2008년 4회 58문항·2009년 4회 60문항 · cbtestpro.kr 2008년 5회 7문항, 총 125문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 기능사 필기는 CBT 문제은행 방식으로 공식 출제 원문·확정답안이 공개되지 않아 공개 복원본을 기준으로 했으며, 발문·선지·정답은 복원본 정답·해설과 전 문항 대조하고 계산 문항은 직접 검산했습니다(공식 확정답안 직접 대조 불가). 실제 출제 원문·정답과 표현이 다를 수 있습니다. HOLD 제외: 2008년 4회 23번(발문 목적 문구가 그림으로만 제시)·31번(그래프 의존·원문 오류 표기), 2008년 5회 1번(복원본 해설만으로 정답 선지 확정 불가), 2009년 5회 6~10번(복원본 정답 직접 대조 불가)은 수록하지 않았고, 같은 회차 9번은 125문항 한도로 미선정했습니다. 2009년 4회 12·13번은 선지 구성이 동일하게 표기되어 있고 13번에는 오류 신고 해설이 붙어 있으나 원문 정답 기준으로 변환했으며, 2009년 4회 52번 선지 \"30 ~ 10℃\"와 55번 오류 신고 해설도 원문 정답을 따랐습니다. 현행(2026.1.1~2027.12.31) 필기는 빵류 재료, 제조 및 위생관리 단일 과목 60문항 체계이지만, 이 앱은 공개 기출 회차(2008~2009년)의 과목 체계(제조이론·재료과학·영양학·식품위생학 4과목)를 그대로 유지해 라벨링했으므로 오래된 회차 특성상 현행 법령·기준 재대조를 권장합니다. 원문 500행의 검수 상태(reviewStatus)는 모두 pending(복원본 납품 시점 값)이며 앱은 원문 값을 그대로 보존했습니다. 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 함정/출처는 음성에서 제외합니다. 이 앱은 필기만 담았고 실기(제빵 실무)는 다루지 않습니다. 이전 제빵기능사 회차 자료(r2 — DOKDOK_77 2010년 1회·3회·2009-09-27)는 이번 범위 밖이라 넣지 않았습니다. 한국산업인력공단·식품의약품안전처와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "제조이론",
+   "round": "필기",
+   "total": 188,
+   "counts": {
+    "ox": 188,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 188,
+   "audioCounts": {
+    "ox": 188,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 188,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "크림법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "스펀지케이크 재료",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "쿠키 퍼짐",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "계란 기포성",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "파운드케이크 결함",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "초콜릿 케이크 배합 조정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "케이크 비중과 품질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "제품별 휴지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "도넛 글레이즈",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "커스터드푸딩 패닝",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "생크림 아이싱",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "반죽형 케이크 결함",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "패닝 간격",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "케이크 기공 결함",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "아이싱 작업 인원 계산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "발효 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "반죽 온도 조절",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "성형 공정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "재료 배합과 제품 결함",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "제품 저장과 노화",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "푸딩 제조",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "머랭",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "배합",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 23,
+     "name": "케이크 반죽 산도",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 24,
+     "name": "굽기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 25,
+     "name": "패닝",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 26,
+     "name": "팽창 방법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 27,
+     "name": "발효",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 28,
+     "name": "도넛 제조",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 29,
+     "name": "팬닝",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 30,
+     "name": "제빵법",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 31,
+     "name": "성형",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 32,
+     "name": "반죽 측정",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 33,
+     "name": "배합 계산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 34,
+     "name": "믹싱",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 35,
+     "name": "생산 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 36,
+     "name": "제품 평가",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 37,
+     "name": "노화",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 38,
+     "name": "냉동반죽",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 39,
+     "name": "포장",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 40,
+     "name": "팽창제",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 41,
+     "name": "유지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 42,
+     "name": "밀가루 단백질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 43,
+     "name": "당류",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "재료과학",
+   "round": "필기",
+   "total": 76,
+   "counts": {
+    "ox": 76,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 76,
+   "audioCounts": {
+    "ox": 76,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 76,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "믹싱과 반죽 온도",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "제품 냉각과 포장",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "제조 공정 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "굽기 중 팽창",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "냉동 제법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "발효와 가스 발생",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "원가 계산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "분할과 수율",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "빵의 분류",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "당류",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "초콜릿",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "계란",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "이스트",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "설탕의 기능",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "물의 경도",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "전분의 성질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "유제품 보관",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "우유 성분",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "영양학",
+   "round": "필기",
+   "total": 156,
+   "counts": {
+    "ox": 156,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 156,
+   "audioCounts": {
+    "ox": 156,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 156,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "당의 분류",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "유화제",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "유지의 기능",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "유제품 조성 계산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "계란의 조성",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "당과 발효",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "소금의 기능",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "이스트 푸드",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "글루텐 측정 계산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "안정제",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "아미노산",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "지방 섭취",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "아밀로그래프",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "전분 가수분해",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "섬유소",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "소화기관",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "무기질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "단백질 정량",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "탄수화물 분류",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "영양소 기능",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "지방산 분류",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "에너지 영양",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "소화 효소",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 23,
+     "name": "식품첨가물",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 24,
+     "name": "식중독균",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 25,
+     "name": "인수공통전염병",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 26,
+     "name": "부패 미생물",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 27,
+     "name": "식품 부패",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 28,
+     "name": "자연독",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 29,
+     "name": "세균성 식중독",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 30,
+     "name": "쿠키 재료",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 31,
+     "name": "아이싱 재료",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 32,
+     "name": "케이크 화학",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 33,
+     "name": "케이크 결함",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 34,
+     "name": "공장 시설 배치",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "식품위생학",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "부패",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "식중독",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "환경오염",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "경구전염병",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "식품 변질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "밀가루 개량제",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "노로바이러스",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "전염성 질병",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "미생물 성장 조절",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "발암성 물질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "파운드케이크 굽기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "젤라틴 전처리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "아이싱 재료",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "퍼프 페이스트리 휴지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "케이크 반죽 비중",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "케이크 믹싱법",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "파이 팽창 원리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "파이 반죽 휴지",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "설탕공예 당액",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "화이트 레이어 케이크 배합",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

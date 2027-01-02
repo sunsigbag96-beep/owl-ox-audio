@@ -1,0 +1,112 @@
+{
+ "examId": "bread_tech",
+ "order": 114,
+ "name": "제빵기능사",
+ "builtAt": "2027-01-02T19:37:03+09:00",
+ "buildHash": "535fb7be",
+ "cacheName": "owl-frame-bread_tech-535fb7be",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "제조이론",
+   "round": "필기",
+   "total": 188,
+   "withAudio": 188,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 44
+  },
+  {
+   "si": 1,
+   "name": "재료과학",
+   "round": "필기",
+   "total": 76,
+   "withAudio": 76,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 18
+  },
+  {
+   "si": 2,
+   "name": "영양학",
+   "round": "필기",
+   "total": 156,
+   "withAudio": 156,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 35
+  },
+  {
+   "si": 3,
+   "name": "식품위생학",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 20
+  }
+ ],
+ "units": 117,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 제빵기능사(bread_tech · 114호 · 2027-01-02) · 루트 표준 프레임 + bread_tech 고유 3색 테마 · BANGGLE_192 500행(125문항 × 4선지 · 4과목 117단원 125개념 · 공개 기출 복원) · BANGGLE_AUDIO_19 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 168,
+   "medium": 244,
+   "hard": 88
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_192 500행에 difficulty 필드가 있어(easy 168·medium 244·hard 88) 그대로 반영했다. 개념 125개마다 난이도가 1종뿐이라 마스터 == 엑기스 == 125이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "bread_tech_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 9ced48f8d1 · bread_tech_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "942b42ef92bea34c7f1d865c154d8fd1dec6e736f710aaa9311d4981ce556757",
+  "data/ach-index.json": "4a998a7af0d80294909fa375141840bc646d938f2e118f29734f740c213d0956",
+  "data/audio/index.json": "7eea9c60e4eeabf69dbe76a164a302bc027fddec86a76d781e7d636dbed1602a",
+  "data/exam.json": "9b40d2bfd5af29dac98aab847eda513dd4a0a6922364f2301d88cd2f5e51ae89",
+  "data/neighbors.json": "e8b161f96a88f5ba1c3160c761f055d576667f5fd05a5d34e666ed8a46f3f8d0",
+  "data/questions/s0.json": "f6e4850437c0bf6d96f0ac28ed9e881dfe689d2c161a27daf1251efcdc6ea61f",
+  "data/questions/s1.json": "5959cc20b534b5617e7c62b4b1f37410a3e43b62a35810cc3c45686417e25bc4",
+  "data/questions/s2.json": "4c144f46362cb28007feeefaaf7c2b8576bdc0c8cb1bd86eb5f9cb1a6c2043ac",
+  "data/questions/s3.json": "54b96abefccdeee0907448e0a2f3bf94a6ca2582d609e9643edff8004602bfb8",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "feebd87bcd4319168b62f446cee68f16794b0f4c2b753b5a0d92a0c0ed011a67",
+  "manifest.webmanifest": "ff2d86cb0ab9cb1a89d13df09f3d971893634c228926e115cc5bb1b5156e2847",
+  "styles.css": "5e21364eab8f516f9c6d4aae9ff47caece66c5b7f9bf836f7e52320c71c1c428",
+  "sw.js": "dcd56c733b6f879ee32d24f2608fbf43fbebc75aef178b92cb03489b6aee7a9f"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 2980021,
+ "distMB": 2.84
+}
