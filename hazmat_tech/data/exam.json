@@ -3,13 +3,13 @@
  "examId": "hazmat_tech",
  "order": 106,
  "name": "위험물기능사",
- "nameLong": "위험물기능사 필기 기출 OX 500행(125문항 × 4선지 · 위험물의 성질 및 안전관리 1과목 70단원 125개념 · 2025년 1·2·3회 공개 기출 복원 125문항 · 자체 창작 0) — 한국산업인력공단(Q-Net) · 소방청",
+ "nameLong": "위험물기능사 필기 기출 OX 996행(249문항 × 4선지 · 위험물의 성질 및 안전관리 1과목 70단원 125개념 · 2025년 1·2·3회 + 2023년 1회·2022년 3회·2021년 3회 공개 기출 복원 249문항 · 자체 창작 0) — 한국산업인력공단(Q-Net) · 소방청",
  "shortName": "위험물기능사 OX",
  "appTitle": "부엉이 위험물기능사 기출 OX 문제집",
  "appName": "부엉이 위험물기능사 기출 OX 문제집",
- "description": "위험물기능사 필기(위험물의 성질 및 안전관리 1과목) 문제집. moducbt에 공개된 위험물기능사 필기 기출 복원(2025년 1회 42문항·2회 42문항·3회 41문항, 총 125문항)의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 위험물의 성질 및 안전관리 1과목 70단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 2025.1.1~2029.12.31 출제기준의 단일 과목(위험물의 성질 및 안전관리) 60문항·60분 객관식 4지 택일형 CBT, 100점 만점 60점 이상 합격(과락 없음), 실기는 위험물 취급 실무 필답형 1시간 30분·60점 이상이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "description": "위험물기능사 필기(위험물의 성질 및 안전관리 1과목) 문제집. moducbt에 공개된 위험물기능사 필기 기출 복원(2025년 1회 42문항·2회 42문항·3회 41문항)과 moducbt 공개 기출 복원(2023년 1회 42문항·2022년 3회 42문항·2021년 3회 41문항 중 라이브 중복 1문항 제외 40문항), 총 249문항의 4지선다 선지를 O/X 평서문 996행(249문항 × 4선지)으로 옮기고 위험물의 성질 및 안전관리 1과목 70단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 2025.1.1~2029.12.31 출제기준의 단일 과목(위험물의 성질 및 안전관리) 60문항·60분 객관식 4지 택일형 CBT, 100점 만점 60점 이상 합격(과락 없음), 실기는 위험물 취급 실무 필답형 1시간 30분·60점 이상이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 996문항(100%).",
  "brand": {
-  "sub": "필기 1과목 · 1:1 OX 500 · 125개념",
+  "sub": "필기 1과목 · 1:1 OX 996 · 125개념",
   "mascotVariant": {
    "id": "petrol-hazmattech",
    "label": "딥 페트롤 블루 위험물기능사 부엉이",
@@ -43,7 +43,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국산업인력공단 Q-net(q-net.or.kr) 위험물기능사(종목코드 6697) 종목 상세정보·2027년 정기 기능사 시험일정·출제기준(2025.1.1~2029.12.31) 확인(2027-01-02): 현행 필기 위험물의 성질 및 안전관리 1과목 60문항(객관식 4지 택일형·60분 CBT), 100점 만점 60점 이상 · 실기 위험물 취급 실무 필답형 1시간 30분·100점 만점 60점 이상 · 2025년부터 구 과목명(화재예방과 소화방법·위험물의 화학적 성질 및 취급)이 단일 과목으로 통합 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항 4지선다 1:1 OX 500행 · 1과목 70단원 125개념 · 자체 창작 0 · 2027-01-02 조립",
+  "lawAsOf": "한국산업인력공단 Q-net(q-net.or.kr) 위험물기능사(종목코드 6697) 종목 상세정보·2027년 정기 기능사 시험일정·출제기준(2025.1.1~2029.12.31) 확인(2027-01-02): 현행 필기 위험물의 성질 및 안전관리 1과목 60문항(객관식 4지 택일형·60분 CBT), 100점 만점 60점 이상 · 실기 위험물 취급 실무 필답형 1시간 30분·100점 만점 60점 이상 · 2025년부터 구 과목명(화재예방과 소화방법·위험물의 화학적 성질 및 취급)이 단일 과목으로 통합 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항 + 2023년 1회·2022년 3회·2021년 3회 124문항 4지선다 1:1 OX 996행 · 1과목 70단원 125개념 · 자체 창작 0 · 2027-01-02 r3 124문항(496행) 누적 추가",
   "builtAt": "2027-01-02",
   "allowShort": false
  },
@@ -57,7 +57,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 Q-net(q-net.or.kr) 위험물기능사(6697) 2027년 정기 기능사 시험일정 확인(2027-01-02) — 2027년 정기 기능사 1~4회 · 1회 필기 원서접수 2027-01-05~01-08(빈자리접수 01-13~01-14) · 필기시험 01-19~01-23 · 필기합격(예정자) 발표 01-29 · 실기 원서접수 02-02~02-05 · 실기시험 03-13~03-31 · 최종합격자 발표 04-16 · 2회 접수 03-15~03-19 · 필기시험 04-03~04-08 · 발표 04-21 · 실기접수 04-26~04-29 · 실기시험 05-29~06-13 · 최종발표 07-02 · 3회 접수 06-07~06-10 · 필기시험 06-26~06-30 · 발표 07-07 · 실기접수 07-26~07-29 · 실기시험 08-28~09-17 · 최종발표 09-30 · 4회 접수 08-23~08-26 · 필기시험 09-21~09-25 · 발표 09-30 · 실기접수 10-05~10-08 · 실기시험 11-27~12-15 · 최종발표 12-31 · 수수료 필기 14,500원 · 실기 17,200원 · 원서접수 첫날 10:00~마지막 날 18:00 · 필기합격예정자·최종합격자 발표 09:00",
-  "caution": "원서접수는 한국산업인력공단 큐넷(q-net.or.kr) 인터넷 접수로 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 위험물기능사는 2027년 정기 기능사 1~4회로 치러지고, 필기는 회차별 기간(1회 1.19~1.23) 안에서 날짜·시험장을 골라 CBT로 응시해요. 현행(2025.1.1~2029.12.31 출제기준) 위험물기능사 필기는 위험물의 성질 및 안전관리 단일 과목 60문항·60분 객관식 4지 택일형이고 100점 만점에 60점 이상(36문항·과락 없음)이면 합격이에요. 실기는 위험물 취급 실무 필답형 1시간 30분·100점 만점 60점 이상이에요. 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항을 위험물의 성질 및 안전관리 1과목 70단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)으로 옮긴 필기 전용 앱이에요(실기 제외). 회차별 일정·시험 시각·변경 여부는 큐넷 공고에서 확인해 주세요.",
+  "caution": "원서접수는 한국산업인력공단 큐넷(q-net.or.kr) 인터넷 접수로 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 위험물기능사는 2027년 정기 기능사 1~4회로 치러지고, 필기는 회차별 기간(1회 1.19~1.23) 안에서 날짜·시험장을 골라 CBT로 응시해요. 현행(2025.1.1~2029.12.31 출제기준) 위험물기능사 필기는 위험물의 성질 및 안전관리 단일 과목 60문항·60분 객관식 4지 택일형이고 100점 만점에 60점 이상(36문항·과락 없음)이면 합격이에요. 실기는 위험물 취급 실무 필답형 1시간 30분·100점 만점 60점 이상이에요. 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항을 위험물의 성질 및 안전관리 1과목 70단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)으로 옮긴 필기 전용 앱이에요(실기 제외). 회차별 일정·시험 시각·변경 여부는 큐넷 공고에서 확인해 주세요. 2027-01-02 r3 124문항(496행 · 2023년 1회·2022년 3회·2021년 3회 · 공개 기출 복원본 moducbt.com)을 누적 추가했어요.",
   "sessions": {
    "필기": {
     "examDate": "2027-01-19",
@@ -74,7 +74,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격법 시행령 제20조① · 한국산업인력공단 Q-net(q-net.or.kr) 위험물기능사(6697) 종목 상세정보·출제기준(2025.1.1~2029.12.31) 확인(2027-01-02) — 필기: 위험물의 성질 및 안전관리 1과목 60문항(객관식 4지 택일형·60분 CBT) · 100점 만점 60점 이상(60문항 중 36문항) · 단일 과목으로 과목별 과락 없음 · 실기: 위험물 취급 실무 필답형(1시간 30분) 100점 만점 60점 이상 · 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항 4지선다 1:1 OX 500행(위험물의 성질 및 안전관리 1과목 70단원 125개념 · 자체 창작 0) — 합격선 60은 이 앱 범위 기준",
+  "basis": "국가기술자격법 시행령 제20조① · 한국산업인력공단 Q-net(q-net.or.kr) 위험물기능사(6697) 종목 상세정보·출제기준(2025.1.1~2029.12.31) 확인(2027-01-02) — 필기: 위험물의 성질 및 안전관리 1과목 60문항(객관식 4지 택일형·60분 CBT) · 100점 만점 60점 이상(60문항 중 36문항) · 단일 과목으로 과목별 과락 없음 · 실기: 위험물 취급 실무 필답형(1시간 30분) 100점 만점 60점 이상 · 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항 + 2023년 1회·2022년 3회·2021년 3회 124문항 4지선다 1:1 OX 996행(위험물의 성질 및 안전관리 1과목 70단원 125개념 · 자체 창작 0) — 합격선 60은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -82,7 +82,7 @@
      "100점 만점에 60점 이상(60문항 중 36문항)",
      "단일 과목 · 과목별 과락 없음"
     ],
-    "note": "위험물기능사 필기는 위험물의 성질 및 안전관리 단일 과목 객관식 4지 택일형 60문항·60분 CBT이고, 과목을 나누지 않아 과락이 없으며 100점 만점에 60점 이상(36문항)이면 합격이에요. 실기는 위험물 취급 실무 필답형(1시간 30분)으로 100점 만점 60점 이상이에요. 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항을 위험물의 성질 및 안전관리 1과목 70단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60은 이 앱 범위 기준이에요."
+    "note": "위험물기능사 필기는 위험물의 성질 및 안전관리 단일 과목 객관식 4지 택일형 60문항·60분 CBT이고, 과목을 나누지 않아 과락이 없으며 100점 만점에 60점 이상(36문항)이면 합격이에요. 실기는 위험물 취급 실무 필답형(1시간 30분)으로 100점 만점 60점 이상이에요. 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항과 2023년 1회·2022년 3회·2021년 3회 124문항을 위험물의 성질 및 안전관리 1과목 70단원 125개념으로 매핑한 4지선다 1:1 OX 996행(249문항 × 4선지 · 자체 창작 0)이에요. 성취도 합격선 60은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -92,7 +92,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "hazmat_tech_20270102"
+   "hazmat_tech_20270102",
+   "hazmat_tech_r3_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -140,7 +141,7 @@
     "price": "₩9,900",
     "period": "/1회",
     "badge": "추천",
-    "note": "한 번 결제로 위험물기능사 필기 500문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "note": "한 번 결제로 위험물기능사 필기 996문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
     "listPrice": "₩9,900",
     "discount": "1회 결제 · 자동결제 없음",
     "duration": "결제일부터 기간 제한 없이",
@@ -179,39 +180,39 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단 Q-net 위험물기능사(종목코드 6697) · 소방청 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항",
-  "sourceShort": "위험물기능사 필기 공개 기출 복원 2025년 1·2·3회 125문항 4지선다 1:1 OX 500행(위험물의 성질 및 안전관리 1과목 70단원 125개념 · 자체 창작 0)",
-  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 moducbt에 공개된 위험물기능사 필기 기출 복원(2025년 1회 42문항·2회 42문항·3회 41문항, 총 125문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 위험물기능사 필기는 CBT 문제은행 방식으로 공식 출제 원문·확정답안이 공개되지 않아 공개 복원본(moducbt.com)을 기준으로 했으며, 정답은 복원본 해설이 가리키는 선지로 확정해 전 문항 대조했으므로(공식 정답표 대조 없음) 실제 출제 원문·정답과 표현이 다를 수 있습니다. 원문 500행의 검수 상태(reviewStatus)는 모두 pending(복원본 납품 시점 값)이며 앱은 원문 값을 그대로 보존했습니다. 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 함정/출처는 음성에서 제외합니다. 이 앱은 필기(위험물의 성질 및 안전관리)만 담았고 실기(위험물 취급 실무 필답형)는 다루지 않습니다. 한국산업인력공단·소방청과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단 Q-net 위험물기능사(종목코드 6697) · 소방청 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항 + 2023년 1회·2022년 3회·2021년 3회 124문항",
+  "sourceShort": "위험물기능사 필기 공개 기출 복원 2025년 1·2·3회 125문항 + 2023년 1회·2022년 3회·2021년 3회 124문항 4지선다 1:1 OX 996행(위험물의 성질 및 안전관리 1과목 70단원 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 996행(249문항 × 4선지)은 위험물기능사 필기 공개 기출 복원본을 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 기존 500행(125문항)은 moducbt에 공개된 2025년 1회 42문항·2회 42문항·3회 41문항 복원본을 기준으로 했고, 2027-01-02 누적 추가된 496행(124문항)은 moducbt에 공개된 2023년 1회 42문항·2022년 3회 42문항·2021년 3회 41문항 복원본(BANGGLE_190)을 기준으로 했습니다. 위험물기능사 필기는 CBT 문제은행 방식으로 공식 출제 원문·확정답안이 공개되지 않아 공개 복원본(moducbt.com)을 기준으로 했으며, 정답은 복원본 해설이 가리키는 선지로 확정해 전 문항 대조했으므로(공식 정답표 대조 없음) 실제 출제 원문·정답과 표현이 다를 수 있습니다. 추가 124문항은 기존 라이브 125문항(2025년 1·2·3회)과 문항 단위로 대조해 같은 회차·번호 중복 0임을 확인했고, 다른 회차에 같은 문제가 재출제된 2022년 3회 34번 물분무소화설비(4행, 라이브 2025년 1회 39번과 선지 3/4 문자 유사도 0.80 이상·O/X 배열 동일)는 1문항 4행을 중복 제외했습니다. 추가 496행은 2021~2023년 시험 당시의 과목 구분이 아니라 2025년 개편된 현행 단일 과목명(위험물의 성질 및 안전관리)으로 매핑했고, 제5류 지정수량 등 2024년 개정(제1종 10kg·제2종 100kg)이 반영된 복원본 해설이 있습니다. 원문 996행의 검수 상태(reviewStatus)는 모두 pending(복원본 납품 시점 값)이며 앱은 원문 값을 그대로 보존했습니다. 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아(licenseStatus 미확인) 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 996문항/996문항(100%)에 들어 있습니다. 해설은 선지별 3단(기존 ① 판정·핵심 · ② 보충·비교 · ③ 함정·출처, 추가분 ① 핵심 · ② 보충 · ③ 함정/출처)으로 작성되어 있으며, 함정/출처는 음성에서 제외합니다. 추가 496행의 해설 e[2] 함정/출처 중 일부는 원문 발문 관점의 표현이 O/X 판정과 어긋나 보일 수 있으나 정답(O/X) 자체는 원문 그대로이며 음성은 e[2]를 읽지 않습니다. 이 앱은 필기(위험물의 성질 및 안전관리)만 담았고 실기(위험물 취급 실무 필답형)는 다루지 않습니다. 한국산업인력공단·소방청과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 500,
+ "total": 996,
  "counts": {
-  "ox": 500,
+  "ox": 996,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 996,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "위험물의 성질 및 안전관리",
    "round": "필기",
-   "total": 500,
+   "total": 996,
    "counts": {
-    "ox": 500,
+    "ox": 996,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 500,
+   "withAudio": 996,
    "audioCounts": {
-    "ox": 500,
+    "ox": 996,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 500,
+   "oxWithAudio": 996,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -219,20 +220,20 @@
     {
      "ui": 0,
      "name": "지하탱크저장소",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -276,58 +277,58 @@
     {
      "ui": 3,
      "name": "연소와 폭발",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "제3류 위험물",
-     "total": 20,
+     "total": 32,
      "counts": {
-      "ox": 20,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 32,
      "audioCounts": {
-      "ox": 20,
+      "ox": 32,
       "calc": 0,
       "short": 0
      },
-     "ox": 20,
-     "oxWithAudio": 20,
+     "ox": 32,
+     "oxWithAudio": 32,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "제5류 위험물",
-     "total": 24,
+     "total": 52,
      "counts": {
-      "ox": 24,
+      "ox": 52,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 24,
+     "withAudio": 52,
      "audioCounts": {
-      "ox": 24,
+      "ox": 52,
       "calc": 0,
       "short": 0
      },
-     "ox": 24,
-     "oxWithAudio": 24,
+     "ox": 52,
+     "oxWithAudio": 52,
      "hiddenShort": 0
     },
     {
@@ -352,39 +353,39 @@
     {
      "ui": 7,
      "name": "분말소화약제",
-     "total": 16,
+     "total": 28,
      "counts": {
-      "ox": 16,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 16,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "ox": 16,
-     "oxWithAudio": 16,
+     "ox": 28,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
      "ui": 8,
      "name": "제4류 위험물",
-     "total": 52,
+     "total": 76,
      "counts": {
-      "ox": 52,
+      "ox": 76,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 52,
+     "withAudio": 76,
      "audioCounts": {
-      "ox": 52,
+      "ox": 76,
       "calc": 0,
       "short": 0
      },
-     "ox": 52,
-     "oxWithAudio": 52,
+     "ox": 76,
+     "oxWithAudio": 76,
      "hiddenShort": 0
     },
     {
@@ -447,39 +448,39 @@
     {
      "ui": 12,
      "name": "운반용기",
-     "total": 12,
+     "total": 44,
      "counts": {
-      "ox": 12,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 44,
      "audioCounts": {
-      "ox": 12,
+      "ox": 44,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 44,
+     "oxWithAudio": 44,
      "hiddenShort": 0
     },
     {
      "ui": 13,
      "name": "강화액 소화약제",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -504,6 +505,44 @@
     {
      "ui": 15,
      "name": "지정수량",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "제1류 위험물",
+     "total": 96,
+     "counts": {
+      "ox": 96,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 96,
+     "audioCounts": {
+      "ox": 96,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 96,
+     "oxWithAudio": 96,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "동·식물유류",
      "total": 8,
      "counts": {
       "ox": 8,
@@ -521,8 +560,46 @@
      "hiddenShort": 0
     },
     {
-     "ui": 16,
-     "name": "제1류 위험물",
+     "ui": 18,
+     "name": "연소 계산",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "제조소 설비",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "위험물 분류",
      "total": 40,
      "counts": {
       "ox": 40,
@@ -537,82 +614,6 @@
      },
      "ox": 40,
      "oxWithAudio": 40,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 17,
-     "name": "동·식물유류",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 18,
-     "name": "연소 계산",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 19,
-     "name": "제조소 설비",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 20,
-     "name": "위험물 분류",
-     "total": 20,
-     "counts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 20,
-     "audioCounts": {
-      "ox": 20,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 20,
-     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
@@ -637,20 +638,20 @@
     {
      "ui": 22,
      "name": "물분무소화설비",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -694,20 +695,20 @@
     {
      "ui": 25,
      "name": "착화온도",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -770,20 +771,20 @@
     {
      "ui": 29,
      "name": "자동화재탐지설비",
-     "total": 4,
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
@@ -808,77 +809,77 @@
     {
      "ui": 31,
      "name": "알킬알루미늄 소화",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 32,
      "name": "금수성 물질",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 33,
      "name": "연소 형태",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 34,
      "name": "화학포소화기",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -922,20 +923,20 @@
     {
      "ui": 37,
      "name": "자연발화 방지",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -960,139 +961,6 @@
     {
      "ui": 39,
      "name": "금수성 물질 대책",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 40,
-     "name": "제5류 위험물 취급",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 41,
-     "name": "정전기 제거",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 42,
-     "name": "금속 화재",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 43,
-     "name": "이송취급소 기준",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 44,
-     "name": "옥내저장소 기준",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 45,
-     "name": "제3류 위험물 반응",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 46,
-     "name": "제2류 위험물",
      "total": 16,
      "counts": {
       "ox": 16,
@@ -1110,22 +978,155 @@
      "hiddenShort": 0
     },
     {
+     "ui": 40,
+     "name": "제5류 위험물 취급",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 41,
+     "name": "정전기 제거",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 42,
+     "name": "금속 화재",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 43,
+     "name": "이송취급소 기준",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 44,
+     "name": "옥내저장소 기준",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 45,
+     "name": "제3류 위험물 반응",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 46,
+     "name": "제2류 위험물",
+     "total": 40,
+     "counts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 40,
+     "audioCounts": {
+      "ox": 40,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 40,
+     "oxWithAudio": 40,
+     "hiddenShort": 0
+    },
+    {
      "ui": 47,
      "name": "탄화칼슘 취급",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -1150,20 +1151,20 @@
     {
      "ui": 49,
      "name": "제4류 위험물 정의",
-     "total": 8,
+     "total": 12,
      "counts": {
-      "ox": 8,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 8,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 8,
-     "oxWithAudio": 8,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -1207,58 +1208,58 @@
     {
      "ui": 52,
      "name": "특수인화물 분류",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 53,
      "name": "금수성 물질 소화설비",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 54,
      "name": "제6류 위험물",
-     "total": 16,
+     "total": 56,
      "counts": {
-      "ox": 16,
+      "ox": 56,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 56,
      "audioCounts": {
-      "ox": 16,
+      "ox": 56,
       "calc": 0,
       "short": 0
      },
-     "ox": 16,
-     "oxWithAudio": 16,
+     "ox": 56,
+     "oxWithAudio": 56,
      "hiddenShort": 0
     },
     {
@@ -1302,20 +1303,20 @@
     {
      "ui": 57,
      "name": "이동탱크저장소 기준",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -1340,44 +1341,101 @@
     {
      "ui": 59,
      "name": "옥외탱크저장소 기준",
-     "total": 4,
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 60,
      "name": "소화방법",
-     "total": 8,
+     "total": 20,
      "counts": {
-      "ox": 8,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 8,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 8,
-     "oxWithAudio": 8,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 61,
      "name": "연소이론",
+     "total": 28,
+     "counts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 28,
+     "audioCounts": {
+      "ox": 28,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 28,
+     "oxWithAudio": 28,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 62,
+     "name": "위험물 시설",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 63,
+     "name": "소화설비 적응성",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 64,
+     "name": "소화설비 설치기준",
      "total": 12,
      "counts": {
       "ox": 12,
@@ -1392,63 +1450,6 @@
      },
      "ox": 12,
      "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 62,
-     "name": "위험물 시설",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 63,
-     "name": "소화설비 적응성",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 64,
-     "name": "소화설비 설치기준",
-     "total": 8,
-     "counts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 8,
-     "audioCounts": {
-      "ox": 8,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 8,
-     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -1492,58 +1493,58 @@
     {
      "ui": 67,
      "name": "판매취급소",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 68,
      "name": "제2류·제3류 위험물",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 69,
      "name": "주유취급소",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     }
    ],

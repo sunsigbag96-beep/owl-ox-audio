@@ -2,24 +2,24 @@
  "examId": "hazmat_tech",
  "order": 106,
  "name": "위험물기능사",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "19ffc21d",
- "cacheName": "owl-frame-hazmat_tech-19ffc21d",
- "total": 500,
+ "builtAt": "2027-01-02T19:41:18+09:00",
+ "buildHash": "fd615fc4",
+ "cacheName": "owl-frame-hazmat_tech-fd615fc4",
+ "total": 996,
  "counts": {
-  "ox": 500,
+  "ox": 996,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 996,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "위험물의 성질 및 안전관리",
    "round": "필기",
-   "total": 500,
-   "withAudio": 500,
+   "total": 996,
+   "withAudio": 996,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 70
@@ -29,51 +29,53 @@
  "conceptRooms": 125,
  "parts": 0,
  "dataEmpty": false,
- "devNote": "신규 앱 조립 — 위험물기능사(hazmat_tech · 106호 · 2027-01-02) · 루트 표준 프레임 + hazmat_tech 고유 3색 테마 · BANGGLE_43 500행 · SOONSIK_74B 음성",
+ "devNote": "위험물기능사(hazmat_tech · 106호 · 2027-01-02) r3 누적 병합 — 기존 BANGGLE_43 500행 유지 + BANGGLE_190 r3 124문항 496행(2023년 1회·2022년 3회·2021년 3회 · 같은 회차·번호 중복 0 · 다른 회차 같은 문제 1문항 4행 제외) · 누적 996행 · aud hazmat_tech_r3_20270102(BANGGLE_AUDIO_17 1,984 mp3 → 2청크×여·남 4 m4a) 추가 · concepts 125 유지(기존 개념방 72곳에 매핑 · 새 개념방 0 · 70단원 유지) · app.js·styles.css 무변경",
  "difficulty": {
-  "total": 500,
-  "fromSource": 500,
+  "total": 996,
+  "fromSource": 996,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 188,
-   "medium": 264,
-   "hard": 48
+   "easy": 372,
+   "medium": 524,
+   "hard": 100
   },
-  "mapFile": null,
+  "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0,
-  "mapNote": "원문 BANGGLE_43 500행에 difficulty 필드가 있어(easy 188·medium 264·hard 48) 그대로 반영했다. 개념 125개마다 난이도가 1종뿐이라 마스터 == 엑기스 == 125이며 정직 안내를 표시한다."
+  "mapNote": "원문 BANGGLE_43 500행 difficulty(easy 188·medium 264·hard 48) + BANGGLE_190 r3 유지 496행 difficulty(easy 184·medium 260·hard 52) 그대로(fromSource 996 · 지어내지 않음). 개념방마다 이제 난이도가 여러 종일 수 있어 마스터 모드가 엑기스와 달라질 수 있음."
  },
  "audio": {
   "codes": [
-   "hazmat_tech_20270102"
+   "hazmat_tech_20270102",
+   "hazmat_tech_r3_20270102"
   ],
   "deployedToMain": true,
   "stagedFrom": [
-   "owl-ox-audio main 18a1bad188 · hazmat_tech_20270102/"
+   "owl-ox-audio main 18a1bad188 · hazmat_tech_20270102/",
+   "owl-ox-audio main 56fbaedb85 · hazmat_tech_r3_20270102/"
   ]
  },
  "sourceSnapshot": {
-  "app.js": "2b6c1881fe15ca12f28cb866b3dde8fd12406a20f06dcdca9de18308f528821d",
+  "app.js": "7b234a06ec135f102a6a52e966e9af76e36ce22c00f8592b4194ad20d35ae197",
   "data/ach-index.json": "5fcb7e1aeb1bd40334294e4989fdcfe9546d5e066c18b3d31ab4fe60166b01bc",
-  "data/audio/index.json": "8a99e296484f9cb2f02a0dde29fffaab2a6fc9dc69a3e9693baa89c19f38bfde",
-  "data/exam.json": "486a4a08cc211ba820bf7aa62b2ac6259e0bdfd20df4c82fe1a2ff94af31ccf2",
-  "data/neighbors.json": "89a82a55d1db300f261d5a785eec5e1b1436de7c4e74a7a9598ac47f7351f4a9",
-  "data/questions/s0.json": "59273c31c5141b8b96006b694da2dc42495995c213464933689067d0489c479d",
+  "data/audio/index.json": "166ee941fe609e314a81e3b1e4e231032d418d6a529dc01a3d6e513aa7daf511",
+  "data/exam.json": "db5ea27d52eeaa94ab95c3d2c4d5258d77aa360768b955bf84f922d19531ea26",
+  "data/neighbors.json": "d9a71eab740582291687d066d2c1283ba76ed249e71168058ab21aba3949fd84",
+  "data/questions/s0.json": "afb2959c514df6cae2514f20e5447f4653b46585af8736e0edc315053cc92271",
   "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
   "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
   "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
   "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
   "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
   "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
-  "index.html": "325582fd9303a26926198e639a8f83c132930d545bac7895a61056c3e925ef54",
-  "manifest.webmanifest": "696799db4190bfa2f1de8535f1c096692daeaf1a626f8679360cd4a372456542",
-  "styles.css": "fd5b7a31aad76d2bf5096e4485792442abf0cdb52a80a22d2ac45e360cc9a0a7",
-  "sw.js": "c282022cf440083320fc076a05b4fd078f5d73a6d210ffb5779bbd17471ca304"
+  "index.html": "b0ab90d74a4d2dbb8ae1780ced5ba2bb1c7a14e8c3c5d8fd5ac657eed3e350e2",
+  "manifest.webmanifest": "3c1763bec22cf1d9426c959087045c001ded3249a0fdab1d00cb172753c05479",
+  "styles.css": "0b57d4ea0656dadd6db094aa5e4f416602e81785d1413a8642bb25d959ef7a8f",
+  "sw.js": "453034849f5aa4c641aa3e97ce87142ae20744c54f75ec517747e9e070640ce2"
  },
  "iconMode": "copied",
- "files": 17,
- "distBytes": 2878632,
- "distMB": 2.75
+ "files": 16,
+ "distBytes": 3940428,
+ "distMB": 3.76
 }
