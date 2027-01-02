@@ -3,13 +3,13 @@
  "examId": "social_worker_1",
  "order": 70,
  "name": "사회복지사 1급",
- "nameLong": "사회복지사 1급 3교시 8과목 · 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30) — 한국산업인력공단(Q-Net) 제13~24회(2015~2026) 12개년",
+ "nameLong": "사회복지사 1급 3교시 8과목 · 1:1 OX 9,282문항(기출 9,252 + 자체 창작 30) — 한국산업인력공단(Q-Net) 제13~24회(2015~2026) 12개년 8,752문항 + 공개 복원본 제11회(2013) 500문항",
  "shortName": "사회복지사 1급 OX",
  "appTitle": "부엉이 사회복지사 1급 기출 OX 문제집",
  "appName": "부엉이 사회복지사 1급 기출 OX 문제집",
- "description": "사회복지사 1급 8과목(인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지실천기술론·지역사회복지론·사회복지정책론·사회복지행정론·사회복지법제론) Q-Net 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30)을 세부 개념 252개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 8767문항.",
+ "description": "사회복지사 1급 8과목(인간행동과 사회환경·사회복지조사론·사회복지실천론·사회복지실천기술론·지역사회복지론·사회복지정책론·사회복지행정론·사회복지법제론) Q-Net 공개 기출 제13~24회(2015~2026) 8,752문항 + 공개 복원본 제11회(2013) 500문항 + 자체 창작 30 = 5선지 1:1 OX 9,282문항을 세부 개념 252개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 9267문항.",
  "brand": {
-  "sub": "8과목 · 1:1 OX 8,782 · 252개념",
+  "sub": "8과목 · 1:1 OX 9,282 · 252개념",
   "mascotVariant": {
    "id": "lavender-welfare",
    "label": "딥 라벤더 복지 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "사회복지사업법 시행령 제3조(2026-12-28 확인) · 한국산업인력공단 공고 제2026-163호 2027년도 제25회 사회복지사 1급 국가시험 시행계획 공고 확인(2026-12-28) · Q-Net 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30)",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "사회복지사업법 시행령 제3조(2026-12-28 확인) · 한국산업인력공단 공고 제2026-163호 2027년도 제25회 사회복지사 1급 국가시험 시행계획 공고 확인(2026-12-28) · Q-Net 공개 기출 제13~24회(2015~2026) 8,752문항 + 공개 복원본 제11회(2013) 500문항 + 자체 창작 30 = 5선지 1:1 OX 9,282문항 · 2027-01-02 누적 병합",
+  "builtAt": "2027-01-02",
   "allowShort": false
  },
  "rounds": [
@@ -64,7 +64,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 공고 제2026-163호(2026-10-16) · 보건복지부 공고 제2026-790호 2027년도 제25회 사회복지사 1급 국가시험 시행계획 공고 · 큐넷 사회복지사 1급 확인(2026-12-28) — 정기 원서접수 2026-12-07~12-11 · 빈자리 접수 2027-01-07~01-08 · 시험 2027-01-16(토) · 합격예정자 발표 2027-02-17 · 최종합격자 발표 2027-03-24",
-  "caution": "2027년 제25회 사회복지사 1급 시험일은 2027-01-16(토)이고, 정기 원서접수(2026-12-07~12-11)는 마감됐으며 빈자리 추가접수는 2027-01-07~01-08에 열려요. 시험은 3교시 8과목 200문항·객관식 5지택일형이고, 이 앱은 Q-Net 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(8과목 43개 중단원·252개념 · 기출 8,752 + 자체 창작 30)을 담았어요. 다음 회차 일정은 큐넷 공고에서 확인해 주세요.",
+  "caution": "2027년 제25회 사회복지사 1급 시험일은 2027-01-16(토)이고, 정기 원서접수(2026-12-07~12-11)는 마감됐으며 빈자리 추가접수는 2027-01-07~01-08에 열려요. 시험은 3교시 8과목 200문항·객관식 5지택일형이고, 이 앱은 Q-Net 공개 기출 제13~24회(2015~2026) 8,752문항 + 공개 복원본 제11회(2013) 500문항 + 자체 창작 30 = 5선지 1:1 OX 9,282문항(8과목 43개 중단원·252개념 · 기출 9,252 + 자체 창작 30)을 담았어요. 다음 회차 일정은 큐넷 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-01-16",
@@ -81,7 +81,7 @@
   }
  },
  "passCriteria": {
-  "basis": "사회복지사업법 시행령 제3조 제5항 · 한국산업인력공단 큐넷 사회복지사 1급 합격(예정)자 결정기준 확인(2026-12-28) — 매 과목 4할 이상, 전 과목 총점의 6할 이상(총점 200점 중 120점 이상) · 과목별 사회복지기초 50점 중 20점·사회복지실천 75점 중 30점·사회복지정책과 제도 75점 중 30점 이상 · 이 앱은 1:1 OX 8,782문항(기출 8,752 + 자체 창작 30) — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "사회복지사업법 시행령 제3조 제5항 · 한국산업인력공단 큐넷 사회복지사 1급 합격(예정)자 결정기준 확인(2026-12-28) — 매 과목 4할 이상, 전 과목 총점의 6할 이상(총점 200점 중 120점 이상) · 과목별 사회복지기초 50점 중 20점·사회복지실천 75점 중 30점·사회복지정책과 제도 75점 중 30점 이상 · 이 앱은 1:1 OX 9,282문항(기출 9,252 + 자체 창작 30) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가 · 과락 40% (과목별)",
@@ -89,7 +89,7 @@
      "매 과목 40% 이상 (사회복지기초 50점 중 20점 · 사회복지실천 75점 중 30점 · 사회복지정책과 제도 75점 중 30점)",
      "전 과목 총점의 60% 이상 (200점 중 120점 이상)"
     ],
-    "note": "사회복지사 1급 국가시험은 3교시 8세부영역 200문항 객관식 5지택일형이에요(1교시 사회복지기초 50문항, 2교시 사회복지실천 75문항, 3교시 사회복지정책과 제도 75문항). 매 과목 40% 이상이면서 전 과목 총점의 60%(200점 중 120점) 이상을 득점해야 합격예정자가 돼요(사회복지사업법 시행령 제3조 제5항). 이 앱은 1:1 OX 8,782문항(8과목 43중단원 252개념 · 기출 8,752 + 자체 창작 30)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "사회복지사 1급 국가시험은 3교시 8세부영역 200문항 객관식 5지택일형이에요(1교시 사회복지기초 50문항, 2교시 사회복지실천 75문항, 3교시 사회복지정책과 제도 75문항). 매 과목 40% 이상이면서 전 과목 총점의 60%(200점 중 120점) 이상을 득점해야 합격예정자가 돼요(사회복지사업법 시행령 제3조 제5항). 이 앱은 1:1 OX 9,282문항(8과목 43중단원 252개념 · 기출 9,252 + 자체 창작 30)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -117,7 +117,8 @@
    "master_sw1_b2_20261230_w9",
    "master_sw1_b3_20261230_w9",
    "master_sw1_b4_20261230_w9",
-   "muse33_rerecord_20270101"
+   "muse33_rerecord_20270101",
+   "social_worker_1_r4_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -204,39 +205,40 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단(Q-Net) · 보건복지부",
-  "sourceShort": "Q-Net 사회복지사 1급 공개 기출 제13~24회(2015~2026) 5선지 1:1 OX 8,782문항(기출 8,752 + 자체 창작 변형 30)",
-  "sourceNotice": "이 앱의 1:1 OX 8,782문항은 한국산업인력공단 Q-Net에 공개된 사회복지사 1급 제13~24회(2015~2026) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 기존 자체 창작 변형 30문항도 그대로 보존되어 있습니다. 한국산업인력공단·보건복지부 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단(Q-Net) · 보건복지부 + 2013년 제11회 공개 복원 기출(jkmedia·comcbt)",
+  "sourceShort": "Q-Net 사회복지사 1급 공개 기출 제13~24회(2015~2026) 8,752문항 + 공개 복원본 제11회(2013) 500문항 + 자체 창작 변형 30 = 5선지 1:1 OX 9,282문항",
+  "sourceNotice": "이 앱의 1:1 OX 9,282문항은 한국산업인력공단 Q-Net에 공개된 사회복지사 1급 제13~24회(2015~2026) 기출문제 8,752문항을 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 기존 자체 창작 변형 30문항도 그대로 보존되어 있습니다. 2027-01-02에는 DOKDOK_225 사회복지사 1급 r4 125문항(500행: 2013년 제11회 공개 복원 기출 — 1교시 인간행동과 사회환경 16·사회복지조사론 15, 2교시 사회복지실천론 16·사회복지실천기술론 15·지역사회복지론 16, 3교시 사회복지정책론 16·사회복지행정론 15·사회복지법제론 16, 5지선다 문항마다 정답 선지를 포함한 4선지 OX)을 더했습니다. 이 500행은 공개 복원본(jkmedia 복원 원문 기준, 2교시 47문항은 comcbt 정답과 전수 대조, 1·3교시 78문항은 exambomb 복원본 표본 대조)의 정답을 기준으로 한 것으로 공식 정답표 원본을 대조하지 않았고, 독립 QA를 거치지 않았으며 원문 라이선스도 확인되지 않았습니다. 사례·지문 내용은 각 행 q에 병합되어 원문 전체와 다를 수 있고, 출제 당시(2013년) 법령·제도 기준 문항이 포함되어 현행 규정과 다를 수 있으며, 원문 그대로 옮겼으므로 내용을 고치지 않았습니다. 이 500행의 아나운서 음성(여성 선희 −5Hz · 남성 현수 −2Hz)은 문제(q)와 해설(e[0]+e[1] 핵심·보충)만 낭독하고 함정(e[2])은 읽지 않습니다. 한국산업인력공단·보건복지부 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다.",
+  "answerBasis": "정답 근거 — Q-Net 공개 기출 제13~24회(2015~2026) 8,752행: 공식 최종정답 대조. 2013년 제11회 공개 복원 기출 500행(125문항 × 4선지 · DOKDOK_225): 공식 정답표 원본 미대조(2교시 47문항 188행 = 복원본 2곳 jkmedia·comcbt 전수 일치 · 1·3교시 78문항 312행 = jkmedia 원문 + exambomb 표본 대조) · 독립 QA 미실시 · 라이선스 미확인. 자체 창작 30행(2026-12-28 검수 완료) 유지."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 8782,
+ "total": 9282,
  "counts": {
-  "ox": 8782,
+  "ox": 9282,
   "calc": 0,
   "short": 0
  },
- "withAudio": 8767,
+ "withAudio": 9267,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "인간행동과 사회환경",
    "round": "필기",
-   "total": 1265,
+   "total": 1329,
    "counts": {
-    "ox": 1265,
+    "ox": 1329,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1264,
+   "withAudio": 1328,
    "audioCounts": {
-    "ox": 1264,
+    "ox": 1328,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1264,
+   "oxWithAudio": 1328,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -244,115 +246,115 @@
     {
      "ui": 0,
      "name": "발달과 원리",
-     "total": 135,
+     "total": 139,
      "counts": {
-      "ox": 135,
+      "ox": 139,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 134,
+     "withAudio": 138,
      "audioCounts": {
-      "ox": 134,
+      "ox": 138,
       "calc": 0,
       "short": 0
      },
-     "ox": 135,
-     "oxWithAudio": 134,
+     "ox": 139,
+     "oxWithAudio": 138,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "정신역동이론",
-     "total": 189,
+     "total": 197,
      "counts": {
-      "ox": 189,
+      "ox": 197,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 189,
+     "withAudio": 197,
      "audioCounts": {
-      "ox": 189,
+      "ox": 197,
       "calc": 0,
       "short": 0
      },
-     "ox": 189,
-     "oxWithAudio": 189,
+     "ox": 197,
+     "oxWithAudio": 197,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "행동·학습이론",
-     "total": 103,
+     "total": 115,
      "counts": {
-      "ox": 103,
+      "ox": 115,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 103,
+     "withAudio": 115,
      "audioCounts": {
-      "ox": 103,
+      "ox": 115,
       "calc": 0,
       "short": 0
      },
-     "ox": 103,
-     "oxWithAudio": 103,
+     "ox": 115,
+     "oxWithAudio": 115,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "인지·인본주의",
-     "total": 199,
+     "total": 211,
      "counts": {
-      "ox": 199,
+      "ox": 211,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 199,
+     "withAudio": 211,
      "audioCounts": {
-      "ox": 199,
+      "ox": 211,
       "calc": 0,
       "short": 0
      },
-     "ox": 199,
-     "oxWithAudio": 199,
+     "ox": 211,
+     "oxWithAudio": 211,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "사회체계·생태",
-     "total": 241,
+     "total": 249,
      "counts": {
-      "ox": 241,
+      "ox": 249,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 241,
+     "withAudio": 249,
      "audioCounts": {
-      "ox": 241,
+      "ox": 249,
       "calc": 0,
       "short": 0
      },
-     "ox": 241,
-     "oxWithAudio": 241,
+     "ox": 249,
+     "oxWithAudio": 249,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "생애주기 발달",
-     "total": 398,
+     "total": 418,
      "counts": {
-      "ox": 398,
+      "ox": 418,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 398,
+     "withAudio": 418,
      "audioCounts": {
-      "ox": 398,
+      "ox": 418,
       "calc": 0,
       "short": 0
      },
-     "ox": 398,
-     "oxWithAudio": 398,
+     "ox": 418,
+     "oxWithAudio": 418,
      "hiddenShort": 0
     }
    ],
@@ -362,19 +364,19 @@
    "si": 1,
    "name": "사회복지조사론",
    "round": "필기",
-   "total": 1052,
+   "total": 1112,
    "counts": {
-    "ox": 1052,
+    "ox": 1112,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1052,
+   "withAudio": 1112,
    "audioCounts": {
-    "ox": 1052,
+    "ox": 1112,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1052,
+   "oxWithAudio": 1112,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -382,39 +384,39 @@
     {
      "ui": 0,
      "name": "과학과 조사",
-     "total": 317,
+     "total": 345,
      "counts": {
-      "ox": 317,
+      "ox": 345,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 317,
+     "withAudio": 345,
      "audioCounts": {
-      "ox": 317,
+      "ox": 345,
       "calc": 0,
       "short": 0
      },
-     "ox": 317,
-     "oxWithAudio": 317,
+     "ox": 345,
+     "oxWithAudio": 345,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "측정과 척도",
-     "total": 181,
+     "total": 197,
      "counts": {
-      "ox": 181,
+      "ox": 197,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 181,
+     "withAudio": 197,
      "audioCounts": {
-      "ox": 181,
+      "ox": 197,
       "calc": 0,
       "short": 0
      },
-     "ox": 181,
-     "oxWithAudio": 181,
+     "ox": 197,
+     "oxWithAudio": 197,
      "hiddenShort": 0
     },
     {
@@ -458,106 +460,6 @@
     {
      "ui": 4,
      "name": "자료수집·욕구",
-     "total": 175,
-     "counts": {
-      "ox": 175,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 175,
-     "audioCounts": {
-      "ox": 175,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 175,
-     "oxWithAudio": 175,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "질적연구방법",
-     "total": 99,
-     "counts": {
-      "ox": 99,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 99,
-     "audioCounts": {
-      "ox": 99,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 99,
-     "oxWithAudio": 99,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 2,
-   "name": "사회복지실천론",
-   "round": "필기",
-   "total": 985,
-   "counts": {
-    "ox": 985,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 985,
-   "audioCounts": {
-    "ox": 985,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 985,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "개념과 역사",
-     "total": 209,
-     "counts": {
-      "ox": 209,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 209,
-     "audioCounts": {
-      "ox": 209,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 209,
-     "oxWithAudio": 209,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "가치와 윤리",
-     "total": 92,
-     "counts": {
-      "ox": 92,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 92,
-     "audioCounts": {
-      "ox": 92,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 92,
-     "oxWithAudio": 92,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "통합적 접근",
      "total": 179,
      "counts": {
       "ox": 179,
@@ -575,60 +477,160 @@
      "hiddenShort": 0
     },
     {
+     "ui": 5,
+     "name": "질적연구방법",
+     "total": 111,
+     "counts": {
+      "ox": 111,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 111,
+     "audioCounts": {
+      "ox": 111,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 111,
+     "oxWithAudio": 111,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "사회복지실천론",
+   "round": "필기",
+   "total": 1049,
+   "counts": {
+    "ox": 1049,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1049,
+   "audioCounts": {
+    "ox": 1049,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1049,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "개념과 역사",
+     "total": 217,
+     "counts": {
+      "ox": 217,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 217,
+     "audioCounts": {
+      "ox": 217,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 217,
+     "oxWithAudio": 217,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "가치와 윤리",
+     "total": 100,
+     "counts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 100,
+     "audioCounts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 100,
+     "oxWithAudio": 100,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "통합적 접근",
+     "total": 183,
+     "counts": {
+      "ox": 183,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 183,
+     "audioCounts": {
+      "ox": 183,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 183,
+     "oxWithAudio": 183,
+     "hiddenShort": 0
+    },
+    {
      "ui": 3,
      "name": "관계론·면접",
-     "total": 293,
+     "total": 317,
      "counts": {
-      "ox": 293,
+      "ox": 317,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 293,
+     "withAudio": 317,
      "audioCounts": {
-      "ox": 293,
+      "ox": 317,
       "calc": 0,
       "short": 0
      },
-     "ox": 293,
-     "oxWithAudio": 293,
+     "ox": 317,
+     "oxWithAudio": 317,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "실천과정",
-     "total": 144,
+     "total": 160,
      "counts": {
-      "ox": 144,
+      "ox": 160,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 144,
+     "withAudio": 160,
      "audioCounts": {
-      "ox": 144,
+      "ox": 160,
       "calc": 0,
       "short": 0
      },
-     "ox": 144,
-     "oxWithAudio": 144,
+     "ox": 160,
+     "oxWithAudio": 160,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "사례관리",
-     "total": 68,
+     "total": 72,
      "counts": {
-      "ox": 68,
+      "ox": 72,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 68,
+     "withAudio": 72,
      "audioCounts": {
-      "ox": 68,
+      "ox": 72,
       "calc": 0,
       "short": 0
      },
-     "ox": 68,
-     "oxWithAudio": 68,
+     "ox": 72,
+     "oxWithAudio": 72,
      "hiddenShort": 0
     }
    ],
@@ -638,19 +640,19 @@
    "si": 3,
    "name": "사회복지실천기술론",
    "round": "필기",
-   "total": 1065,
+   "total": 1125,
    "counts": {
-    "ox": 1065,
+    "ox": 1125,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1051,
+   "withAudio": 1111,
    "audioCounts": {
-    "ox": 1051,
+    "ox": 1111,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1051,
+   "oxWithAudio": 1111,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -658,39 +660,39 @@
     {
      "ui": 0,
      "name": "주요 개입모델",
-     "total": 385,
+     "total": 409,
      "counts": {
-      "ox": 385,
+      "ox": 409,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 380,
+     "withAudio": 404,
      "audioCounts": {
-      "ox": 380,
+      "ox": 404,
       "calc": 0,
       "short": 0
      },
-     "ox": 385,
-     "oxWithAudio": 380,
+     "ox": 409,
+     "oxWithAudio": 404,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "해결중심모델",
-     "total": 62,
+     "total": 66,
      "counts": {
-      "ox": 62,
+      "ox": 66,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 53,
+     "withAudio": 57,
      "audioCounts": {
-      "ox": 53,
+      "ox": 57,
       "calc": 0,
       "short": 0
      },
-     "ox": 62,
-     "oxWithAudio": 53,
+     "ox": 66,
+     "oxWithAudio": 57,
      "hiddenShort": 0
     },
     {
@@ -715,39 +717,39 @@
     {
      "ui": 3,
      "name": "집단대상 실천",
-     "total": 288,
+     "total": 316,
      "counts": {
-      "ox": 288,
+      "ox": 316,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 288,
+     "withAudio": 316,
      "audioCounts": {
-      "ox": 288,
+      "ox": 316,
       "calc": 0,
       "short": 0
      },
-     "ox": 288,
-     "oxWithAudio": 288,
+     "ox": 316,
+     "oxWithAudio": 316,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "기록과 평가",
-     "total": 75,
+     "total": 79,
      "counts": {
-      "ox": 75,
+      "ox": 79,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 75,
+     "withAudio": 79,
      "audioCounts": {
-      "ox": 75,
+      "ox": 79,
       "calc": 0,
       "short": 0
      },
-     "ox": 75,
-     "oxWithAudio": 75,
+     "ox": 79,
+     "oxWithAudio": 79,
      "hiddenShort": 0
     }
    ],
@@ -757,19 +759,19 @@
    "si": 4,
    "name": "지역사회복지론",
    "round": "필기",
-   "total": 1022,
+   "total": 1086,
    "counts": {
-    "ox": 1022,
+    "ox": 1086,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1022,
+   "withAudio": 1086,
    "audioCounts": {
-    "ox": 1022,
+    "ox": 1086,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1022,
+   "oxWithAudio": 1086,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -777,96 +779,96 @@
     {
      "ui": 0,
      "name": "개념과 역사",
-     "total": 274,
+     "total": 286,
      "counts": {
-      "ox": 274,
+      "ox": 286,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 274,
+     "withAudio": 286,
      "audioCounts": {
-      "ox": 274,
+      "ox": 286,
       "calc": 0,
       "short": 0
      },
-     "ox": 274,
-     "oxWithAudio": 274,
+     "ox": 286,
+     "oxWithAudio": 286,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "이론과 모델",
-     "total": 219,
+     "total": 243,
      "counts": {
-      "ox": 219,
+      "ox": 243,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 219,
+     "withAudio": 243,
      "audioCounts": {
-      "ox": 219,
+      "ox": 243,
       "calc": 0,
       "short": 0
      },
-     "ox": 219,
-     "oxWithAudio": 219,
+     "ox": 243,
+     "oxWithAudio": 243,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "과정과 기술",
-     "total": 207,
+     "total": 223,
      "counts": {
-      "ox": 207,
+      "ox": 223,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 207,
+     "withAudio": 223,
      "audioCounts": {
-      "ox": 207,
+      "ox": 223,
       "calc": 0,
       "short": 0
      },
-     "ox": 207,
-     "oxWithAudio": 207,
+     "ox": 223,
+     "oxWithAudio": 223,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "추진체계·계획",
-     "total": 155,
+     "total": 159,
      "counts": {
-      "ox": 155,
+      "ox": 159,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 155,
+     "withAudio": 159,
      "audioCounts": {
-      "ox": 155,
+      "ox": 159,
       "calc": 0,
       "short": 0
      },
-     "ox": 155,
-     "oxWithAudio": 155,
+     "ox": 159,
+     "oxWithAudio": 159,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "민간자원·기관",
-     "total": 167,
+     "total": 175,
      "counts": {
-      "ox": 167,
+      "ox": 175,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 167,
+     "withAudio": 175,
      "audioCounts": {
-      "ox": 167,
+      "ox": 175,
       "calc": 0,
       "short": 0
      },
-     "ox": 167,
-     "oxWithAudio": 167,
+     "ox": 175,
+     "oxWithAudio": 175,
      "hiddenShort": 0
     }
    ],
@@ -876,19 +878,19 @@
    "si": 5,
    "name": "사회복지정책론",
    "round": "필기",
-   "total": 1097,
+   "total": 1161,
    "counts": {
-    "ox": 1097,
+    "ox": 1161,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1097,
+   "withAudio": 1161,
    "audioCounts": {
-    "ox": 1097,
+    "ox": 1161,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1097,
+   "oxWithAudio": 1161,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -896,82 +898,144 @@
     {
      "ui": 0,
      "name": "개념과 가치",
-     "total": 293,
+     "total": 297,
      "counts": {
-      "ox": 293,
+      "ox": 297,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 293,
+     "withAudio": 297,
      "audioCounts": {
-      "ox": 293,
+      "ox": 297,
       "calc": 0,
       "short": 0
      },
-     "ox": 293,
-     "oxWithAudio": 293,
+     "ox": 297,
+     "oxWithAudio": 297,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "복지국가·이념",
-     "total": 204,
+     "total": 232,
      "counts": {
-      "ox": 204,
+      "ox": 232,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 204,
+     "withAudio": 232,
      "audioCounts": {
-      "ox": 204,
+      "ox": 232,
       "calc": 0,
       "short": 0
      },
-     "ox": 204,
-     "oxWithAudio": 204,
+     "ox": 232,
+     "oxWithAudio": 232,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "정책형성과정",
-     "total": 63,
+     "total": 71,
      "counts": {
-      "ox": 63,
+      "ox": 71,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 63,
+     "withAudio": 71,
      "audioCounts": {
-      "ox": 63,
+      "ox": 71,
       "calc": 0,
       "short": 0
      },
-     "ox": 63,
-     "oxWithAudio": 63,
+     "ox": 71,
+     "oxWithAudio": 71,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "정책분석틀",
-     "total": 255,
+     "total": 271,
      "counts": {
-      "ox": 255,
+      "ox": 271,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 255,
+     "withAudio": 271,
      "audioCounts": {
-      "ox": 255,
+      "ox": 271,
       "calc": 0,
       "short": 0
      },
-     "ox": 255,
-     "oxWithAudio": 255,
+     "ox": 271,
+     "oxWithAudio": 271,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "사회보장론",
+     "total": 290,
+     "counts": {
+      "ox": 290,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 290,
+     "audioCounts": {
+      "ox": 290,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 290,
+     "oxWithAudio": 290,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 6,
+   "name": "사회복지행정론",
+   "round": "필기",
+   "total": 1208,
+   "counts": {
+    "ox": 1208,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1208,
+   "audioCounts": {
+    "ox": 1208,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1208,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "행정 개관·역사",
+     "total": 297,
+     "counts": {
+      "ox": 297,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 297,
+     "audioCounts": {
+      "ox": 297,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 297,
+     "oxWithAudio": 297,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "조직이론",
      "total": 282,
      "counts": {
       "ox": 282,
@@ -987,86 +1051,24 @@
      "ox": 282,
      "oxWithAudio": 282,
      "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 6,
-   "name": "사회복지행정론",
-   "round": "필기",
-   "total": 1148,
-   "counts": {
-    "ox": 1148,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 1148,
-   "audioCounts": {
-    "ox": 1148,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 1148,
-   "audioComplete": true,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "행정 개관·역사",
-     "total": 277,
-     "counts": {
-      "ox": 277,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 277,
-     "audioCounts": {
-      "ox": 277,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 277,
-     "oxWithAudio": 277,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "조직이론",
-     "total": 262,
-     "counts": {
-      "ox": 262,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 262,
-     "audioCounts": {
-      "ox": 262,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 262,
-     "oxWithAudio": 262,
-     "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "리더십·인사",
-     "total": 205,
+     "total": 217,
      "counts": {
-      "ox": 205,
+      "ox": 217,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 205,
+     "withAudio": 217,
      "audioCounts": {
-      "ox": 205,
+      "ox": 217,
       "calc": 0,
       "short": 0
      },
-     "ox": 205,
-     "oxWithAudio": 205,
+     "ox": 217,
+     "oxWithAudio": 217,
      "hiddenShort": 0
     },
     {
@@ -1091,20 +1093,20 @@
     {
      "ui": 4,
      "name": "기획·평가·전달",
-     "total": 172,
+     "total": 180,
      "counts": {
-      "ox": 172,
+      "ox": 180,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 172,
+     "withAudio": 180,
      "audioCounts": {
-      "ox": 172,
+      "ox": 180,
       "calc": 0,
       "short": 0
      },
-     "ox": 172,
-     "oxWithAudio": 172,
+     "ox": 180,
+     "oxWithAudio": 180,
      "hiddenShort": 0
     }
    ],
@@ -1114,19 +1116,19 @@
    "si": 7,
    "name": "사회복지법제론",
    "round": "필기",
-   "total": 1148,
+   "total": 1212,
    "counts": {
-    "ox": 1148,
+    "ox": 1212,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1148,
+   "withAudio": 1212,
    "audioCounts": {
-    "ox": 1148,
+    "ox": 1212,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1148,
+   "oxWithAudio": 1212,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1134,96 +1136,96 @@
     {
      "ui": 0,
      "name": "법제 개관·역사",
-     "total": 173,
+     "total": 189,
      "counts": {
-      "ox": 173,
+      "ox": 189,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 173,
+     "withAudio": 189,
      "audioCounts": {
-      "ox": 173,
+      "ox": 189,
       "calc": 0,
       "short": 0
      },
-     "ox": 173,
-     "oxWithAudio": 173,
+     "ox": 189,
+     "oxWithAudio": 189,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "일반법 체계",
-     "total": 372,
+     "total": 384,
      "counts": {
-      "ox": 372,
+      "ox": 384,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 372,
+     "withAudio": 384,
      "audioCounts": {
-      "ox": 372,
+      "ox": 384,
       "calc": 0,
       "short": 0
      },
-     "ox": 372,
-     "oxWithAudio": 372,
+     "ox": 384,
+     "oxWithAudio": 384,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "사회보험법",
-     "total": 199,
+     "total": 215,
      "counts": {
-      "ox": 199,
+      "ox": 215,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 199,
+     "withAudio": 215,
      "audioCounts": {
-      "ox": 199,
+      "ox": 215,
       "calc": 0,
       "short": 0
      },
-     "ox": 199,
-     "oxWithAudio": 199,
+     "ox": 215,
+     "oxWithAudio": 215,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "공공부조법",
-     "total": 175,
+     "total": 191,
      "counts": {
-      "ox": 175,
+      "ox": 191,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 175,
+     "withAudio": 191,
      "audioCounts": {
-      "ox": 175,
+      "ox": 191,
       "calc": 0,
       "short": 0
      },
-     "ox": 175,
-     "oxWithAudio": 175,
+     "ox": 191,
+     "oxWithAudio": 191,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "사회서비스법",
-     "total": 229,
+     "total": 233,
      "counts": {
-      "ox": 229,
+      "ox": 233,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 229,
+     "withAudio": 233,
      "audioCounts": {
-      "ox": 229,
+      "ox": 233,
       "calc": 0,
       "short": 0
      },
-     "ox": 229,
-     "oxWithAudio": 229,
+     "ox": 233,
+     "oxWithAudio": 233,
      "hiddenShort": 0
     }
    ],
