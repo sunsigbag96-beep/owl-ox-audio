@@ -2,16 +2,16 @@
  "examId": "jscriv_all",
  "order": 26,
  "name": "법무사 1차",
- "builtAt": "2027-01-02T18:17:31+09:00",
- "buildHash": "a29f6afd",
- "cacheName": "owl-frame-jscriv_all-a29f6afd",
+ "builtAt": "2027-01-02T18:26:37+09:00",
+ "buildHash": "8bc677b6",
+ "cacheName": "owl-frame-jscriv_all-8bc677b6",
  "total": 15675,
  "counts": {
   "ox": 15675,
   "calc": 0,
   "short": 0
  },
- "withAudio": 12518,
+ "withAudio": 14768,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -19,7 +19,7 @@
    "name": "헌법",
    "round": "1차",
    "total": 1612,
-   "withAudio": 1364,
+   "withAudio": 1612,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -29,7 +29,7 @@
    "name": "상법",
    "round": "1차",
    "total": 2401,
-   "withAudio": 1880,
+   "withAudio": 2401,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -39,7 +39,7 @@
    "name": "민법",
    "round": "1차",
    "total": 3284,
-   "withAudio": 2626,
+   "withAudio": 3201,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -69,7 +69,7 @@
    "name": "상업등기법 및 비송사건절차법",
    "round": "1차",
    "total": 1280,
-   "withAudio": 984,
+   "withAudio": 1229,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -79,7 +79,7 @@
    "name": "부동산등기법",
    "round": "1차",
    "total": 2154,
-   "withAudio": 1774,
+   "withAudio": 2154,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -89,7 +89,7 @@
    "name": "공탁법",
    "round": "1차",
    "total": 1402,
-   "withAudio": 1121,
+   "withAudio": 1402,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 4
@@ -157,8 +157,8 @@
  },
  "iconMode": "copied",
  "files": 24,
- "distBytes": 52829374,
- "distMB": 50.38,
+ "distBytes": 50785655,
+ "distMB": 48.43,
  "sourceCommit": "4978323fe",
  "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"
 }
