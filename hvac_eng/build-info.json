@@ -2,9 +2,9 @@
  "examId": "hvac_eng",
  "order": 28,
  "name": "공조냉동기계기사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "f8484bfe",
- "cacheName": "owl-frame-hvac_eng-f8484bfe",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "222e2207",
+ "cacheName": "owl-frame-hvac_eng-222e2207",
  "total": 110,
  "counts": {
   "ox": 110,

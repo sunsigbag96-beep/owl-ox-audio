@@ -2,9 +2,9 @@
  "examId": "gong_9_korean",
  "order": 35,
  "name": "9급 국어",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "bc522cb4",
- "cacheName": "owl-frame-gong_9_korean-bc522cb4",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "77afa005",
+ "cacheName": "owl-frame-gong_9_korean-77afa005",
  "total": 198,
  "counts": {
   "ox": 198,

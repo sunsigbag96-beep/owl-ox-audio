@@ -2,9 +2,9 @@
  "examId": "energy_mgmt_eng",
  "order": 44,
  "name": "에너지관리기사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "01d9b550",
- "cacheName": "owl-frame-energy_mgmt_eng-01d9b550",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "3af2fb77",
+ "cacheName": "owl-frame-energy_mgmt_eng-3af2fb77",
  "total": 80,
  "counts": {
   "ox": 80,

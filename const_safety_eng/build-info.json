@@ -2,9 +2,9 @@
  "examId": "const_safety_eng",
  "order": 61,
  "name": "건설안전기사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "d275f0d9",
- "cacheName": "owl-frame-const_safety_eng-d275f0d9",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "88f38c4e",
+ "cacheName": "owl-frame-const_safety_eng-88f38c4e",
  "total": 30,
  "counts": {
   "ox": 30,

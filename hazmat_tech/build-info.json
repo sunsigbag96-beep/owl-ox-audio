@@ -2,9 +2,9 @@
  "examId": "hazmat_tech",
  "order": 106,
  "name": "위험물기능사",
- "builtAt": "2027-01-02T11:59:07+09:00",
- "buildHash": "24478135",
- "cacheName": "owl-frame-hazmat_tech-24478135",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "e4495d1c",
+ "cacheName": "owl-frame-hazmat_tech-e4495d1c",
  "total": 500,
  "counts": {
   "ox": 500,

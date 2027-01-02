@@ -2,9 +2,9 @@
  "examId": "erp_info_hr_1",
  "order": 92,
  "name": "ERP정보관리사 인사 1급",
- "builtAt": "2027-01-02T06:31:30+09:00",
- "buildHash": "69915ac3",
- "cacheName": "owl-frame-erp_info_hr_1-69915ac3",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "4fd21dfb",
+ "cacheName": "owl-frame-erp_info_hr_1-4fd21dfb",
  "total": 462,
  "counts": {
   "ox": 462,

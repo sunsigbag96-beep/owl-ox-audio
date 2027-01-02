@@ -2,9 +2,9 @@
  "examId": "water_env_ind",
  "order": 110,
  "name": "수질환경산업기사",
- "builtAt": "2027-01-02T12:52:15+09:00",
- "buildHash": "c70600cc",
- "cacheName": "owl-frame-water_env_ind-c70600cc",
+ "builtAt": "2027-01-02T14:37:35+09:00",
+ "buildHash": "56ed3fe8",
+ "cacheName": "owl-frame-water_env_ind-56ed3fe8",
  "total": 500,
  "counts": {
   "ox": 500,

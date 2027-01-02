@@ -2,9 +2,9 @@
  "examId": "gas_eng",
  "order": 42,
  "name": "가스기사",
- "builtAt": "2027-01-02T10:06:10+09:00",
- "buildHash": "4b85559e",
- "cacheName": "owl-frame-gas_eng-4b85559e",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "f0b772b8",
+ "cacheName": "owl-frame-gas_eng-f0b772b8",
  "total": 500,
  "counts": {
   "ox": 500,

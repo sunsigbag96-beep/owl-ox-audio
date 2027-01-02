@@ -2,9 +2,9 @@
  "examId": "jscriv_1",
  "order": 26,
  "name": "법무사 1차",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "ff23ce10",
- "cacheName": "owl-frame-jscriv_1-ff23ce10",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "2ce43fcd",
+ "cacheName": "owl-frame-jscriv_1-2ce43fcd",
  "total": 15568,
  "counts": {
   "ox": 15568,

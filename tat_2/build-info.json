@@ -2,9 +2,9 @@
  "examId": "tat_2",
  "order": 94,
  "name": "TAT 2급",
- "builtAt": "2027-01-02T09:23:22+09:00",
- "buildHash": "bba18f5a",
- "cacheName": "owl-frame-tat_2-bba18f5a",
+ "builtAt": "2027-01-02T14:37:35+09:00",
+ "buildHash": "e03c1b11",
+ "cacheName": "owl-frame-tat_2-e03c1b11",
  "total": 500,
  "counts": {
   "ox": 500,

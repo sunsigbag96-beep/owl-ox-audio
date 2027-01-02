@@ -2,9 +2,9 @@
  "examId": "saneopanjeon",
  "order": 7,
  "name": "산업안전기사",
- "builtAt": "2027-01-02T07:09:30+09:00",
- "buildHash": "809737be",
- "cacheName": "owl-frame-saneopanjeon-809737be",
+ "builtAt": "2027-01-02T14:37:35+09:00",
+ "buildHash": "257ed3ef",
+ "cacheName": "owl-frame-saneopanjeon-257ed3ef",
  "total": 500,
  "counts": {
   "ox": 500,

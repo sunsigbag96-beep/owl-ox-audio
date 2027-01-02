@@ -2,9 +2,9 @@
  "examId": "jeonsanhoegye1",
  "order": 14,
  "name": "전산회계 1급",
- "builtAt": "2027-01-02T08:47:51+09:00",
- "buildHash": "958c64b3",
- "cacheName": "owl-frame-jeonsanhoegye1-958c64b3",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "9e4d34c2",
+ "cacheName": "owl-frame-jeonsanhoegye1-9e4d34c2",
  "total": 500,
  "counts": {
   "ox": 500,

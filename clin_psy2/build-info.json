@@ -2,9 +2,9 @@
  "examId": "clin_psy2",
  "order": 105,
  "name": "임상심리사 2급",
- "builtAt": "2027-01-02T11:51:39+09:00",
- "buildHash": "9d0ef422",
- "cacheName": "owl-frame-clin_psy2-9d0ef422",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "ec09354f",
+ "cacheName": "owl-frame-clin_psy2-ec09354f",
  "total": 500,
  "counts": {
   "ox": 500,

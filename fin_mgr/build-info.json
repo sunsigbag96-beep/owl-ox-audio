@@ -2,9 +2,9 @@
  "examId": "fin_mgr",
  "order": 101,
  "name": "재경관리사",
- "builtAt": "2027-01-02T10:49:18+09:00",
- "buildHash": "c3e43ffc",
- "cacheName": "owl-frame-fin_mgr-c3e43ffc",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "aeb23a06",
+ "cacheName": "owl-frame-fin_mgr-aeb23a06",
  "total": 500,
  "counts": {
   "ox": 500,

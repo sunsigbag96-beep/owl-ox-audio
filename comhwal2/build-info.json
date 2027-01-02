@@ -2,9 +2,9 @@
  "examId": "comhwal2",
  "order": 12,
  "name": "컴퓨터활용능력 2급",
- "builtAt": "2027-01-02T06:31:30+09:00",
- "buildHash": "573c542c",
- "cacheName": "owl-frame-comhwal2-573c542c",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "88a35d68",
+ "cacheName": "owl-frame-comhwal2-88a35d68",
  "total": 500,
  "counts": {
   "ox": 500,

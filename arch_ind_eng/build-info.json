@@ -2,9 +2,9 @@
  "examId": "arch_ind_eng",
  "order": 96,
  "name": "건축산업기사",
- "builtAt": "2027-01-02T09:34:01+09:00",
- "buildHash": "ec4fc810",
- "cacheName": "owl-frame-arch_ind_eng-ec4fc810",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "f894e0bf",
+ "cacheName": "owl-frame-arch_ind_eng-f894e0bf",
  "total": 500,
  "counts": {
   "ox": 500,

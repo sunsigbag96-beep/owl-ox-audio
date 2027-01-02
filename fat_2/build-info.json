@@ -2,9 +2,9 @@
  "examId": "fat_2",
  "order": 98,
  "name": "FAT 2급",
- "builtAt": "2027-01-02T13:21:34+09:00",
- "buildHash": "15c6d490",
- "cacheName": "owl-frame-fat_2-15c6d490",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "69ba565b",
+ "cacheName": "owl-frame-fat_2-69ba565b",
  "total": 864,
  "counts": {
   "ox": 864,

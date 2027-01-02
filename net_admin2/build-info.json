@@ -2,9 +2,9 @@
  "examId": "net_admin2",
  "order": 93,
  "name": "네트워크관리사 2급",
- "builtAt": "2027-01-02T07:45:08+09:00",
- "buildHash": "54808f03",
- "cacheName": "owl-frame-net_admin2-54808f03",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "31f6212f",
+ "cacheName": "owl-frame-net_admin2-31f6212f",
  "total": 500,
  "counts": {
   "ox": 500,

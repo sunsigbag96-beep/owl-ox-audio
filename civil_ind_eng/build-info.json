@@ -2,9 +2,9 @@
  "examId": "civil_ind_eng",
  "order": 95,
  "name": "토목산업기사",
- "builtAt": "2027-01-02T09:32:03+09:00",
- "buildHash": "b60d0db3",
- "cacheName": "owl-frame-civil_ind_eng-b60d0db3",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "fd97a352",
+ "cacheName": "owl-frame-civil_ind_eng-fd97a352",
  "total": 500,
  "counts": {
   "ox": 500,

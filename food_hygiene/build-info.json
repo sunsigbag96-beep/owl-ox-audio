@@ -2,9 +2,9 @@
  "examId": "food_hygiene",
  "order": 104,
  "name": "식품산업기사",
- "builtAt": "2027-01-02T11:34:05+09:00",
- "buildHash": "dea41eb7",
- "cacheName": "owl-frame-food_hygiene-dea41eb7",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "9c69934f",
+ "cacheName": "owl-frame-food_hygiene-9c69934f",
  "total": 500,
  "counts": {
   "ox": 500,

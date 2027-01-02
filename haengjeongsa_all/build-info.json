@@ -3,9 +3,9 @@
  "order": 1,
  "name": "행정사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-02T07:16:46+09:00",
- "buildHash": "402cca59",
- "cacheName": "owl-frame-haengjeongsa_all-402cca59",
+ "builtAt": "2027-01-02T14:36:56+09:00",
+ "buildHash": "54235767",
+ "cacheName": "owl-frame-haengjeongsa_all-54235767",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 2957,
     "source": "admin_scrivener",
-    "sourceBuildHash": "1b3af894",
+    "sourceBuildHash": "720538a1",
     "withAudio": 2949,
     "subjects": 3
    },
@@ -50,7 +50,7 @@
   "children": {
    "1cha": {
     "sw": "disabled (셸 SW가 캐시)",
-    "bytes": 10377952
+    "bytes": 10386425
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
@@ -64,7 +64,7 @@
  },
  "files": 754,
  "fileCount": 754,
- "distBytes": 236792186,
+ "distBytes": 236800659,
  "fileList": [
   "index.html",
   "manifest.webmanifest",

@@ -1254,6 +1254,7 @@
       if (r) S.subjectsRound = r;
     }
     if (S.listen) S.listen.token += 1;
+    listenAutoStart = (parsed.name === 'listen');
     resetExplainState();
     stopAudio();
     stopVoice();
@@ -1931,6 +1932,9 @@
     var stopped = false;
     if (S.route.name === 'study' && s && s.answered && S.playingKind === 'e' && (em === 'skip' || (em === 'wrong' && s.ok))) {
       stopAudio(); S.playingKind = null; resetExplainState(); stopped = true;
+    }
+    if (S.route.name === 'listen' && S.listen && S.listen.answered && S.listen.playing && em !== 'always') {
+      stopAudio(); stopVoice(); S.listen.playing = false; listenAfterExplain(S.listen, S.listen.token); stopped = true;
     }
     toast('해설 듣기 — ' + EXPLAIN_MODE_LABEL[em] + (stopped ? ' · 재생 중이던 해설을 멈췄어요' : ''));
     render();
@@ -4918,6 +4922,7 @@
     if (L.phase === 'e' && L.answered) {
       var it = L.items[L.idx].it;
       var my = ++L.token;
+      if (explainReadMode() !== 'always') { listenAfterExplain(L, my); return; }
       L.playing = true; render();
       playSegment(it, 'e').then(function (res) {
         if (S.listen !== L || my !== L.token) return;
@@ -4947,14 +4952,28 @@
     var ok = v === it.a;
     var my = ++L.token;
     stopVoice(); stopAudio();
-    L.answered = true; L.ok = ok; L.phase = 'e'; L.playing = true;
+    L.answered = true; L.ok = ok; L.phase = 'e';
     recordAnswer(e, ok, false, false);
+    // 🎧 강의모드 해설 분기 (2027-01-02 사장님 확정) — 설정이 '전체 해설(always)'이고 해설 음성이 있으면 명품해설까지 읽고 자동 다음 질문,
+    //   그 외(틀린 것만·끄기)이거나 해설 음성이 없으면 정답 안내 음원만 짧게 듣고 해설 없이 자동 다음 질문으로 넘어간다.
+    var infA = audioInfo(it);
+    var explOn = explainReadMode() === 'always' && !!(infA && infA.e);
+    L.playing = true;
     render();
-    playSegment(it, 'e').then(function (res) {
+    if (explOn) {
+      playSegment(it, 'e').then(function (res) {
+        if (S.listen !== L || my !== L.token) return;
+        L.playing = false;
+        if (res === 'done' || res === 'noexplain') { listenAfterExplain(L, my); return; }
+        render();
+      });
+      return;
+    }
+    playCommonAnswer(it).then(function (res) {
       if (S.listen !== L || my !== L.token) return;
       L.playing = false;
-      if (res === 'done') { listenAfterExplain(L, my); return; }
-      render();
+      if (res === 'stopped' || res === 'blocked') { render(); return; }
+      listenAfterExplain(L, my);
     });
   }
 
@@ -5005,12 +5024,19 @@
   function listenRepeatExplain(L, my) {
     var entry = L.items[L.idx];
     if (!entry) return;
+    var infR = audioInfo(entry.it);
+    if (explainReadMode() !== 'always' || !(infR && infR.e)) {
+      // 🎧 강의모드 '질문·답만' — 해설 없이 다음 반복/다음 문제로
+      L.playing = false;
+      listenAfterExplain(L, my);
+      return;
+    }
     L.phase = 'e'; L.playing = true;
     render();
     playSegment(entry.it, 'e').then(function (res) {
       if (S.listen !== L || my !== L.token) return;
       L.playing = false;
-      if (res === 'done') { listenAfterExplain(L, my); return; }
+      if (res === 'done' || res === 'noexplain') { listenAfterExplain(L, my); return; }
       render();
     });
   }
@@ -5339,6 +5365,7 @@
           '</button>' +
         '</div>' +
       '</section>' +
+      lectureModeHomeHTML() +
       killerRowHTML() +
       essenceToggleHTML(false) +
       typeFilterHTML(null) +
@@ -6467,7 +6494,7 @@
         '<button type="button" class="backbtn" data-act="back" aria-label="전단계로 돌아가기" title="전단계로"><span aria-hidden="true">←</span></button>' +
         '<div class="shorts-pills"><span class="sp-pill sp-exam">' + esc(examTxt) + '</span>' +
           (subjTxt ? '<span class="sp-pill sp-subj">' + esc(subjTxt) + '</span>' : '') + '</div>' +
-        '<div class="topbar-right">' + studyGearHTML() + '</div>' +
+        '<div class="topbar-right">' + studyTopLectureHTML(s) + studyGearHTML() + '</div>' +
       '</header>' +
       '<div class="shorts-subline">' +
         '<span class="shorts-subtxt">' + esc(subBits.join(' · ')) + (subBits.length && chip ? ' · ' : '') + chip + '</span>' + step +
@@ -6950,6 +6977,95 @@
   }
 
   // ───────────────────────────────────────────────────── 화면: 출퇴근 귀로만 모드
+  // 🎧 강의모드 (2027-01-02 사장님 확정) — 홈·학습 화면 상단 버튼 + 진입 즉시 연속 듣기 시작
+  //   · 흐름: 질문 낭독 → (음성/터치) 답하기 → 명품해설(설정 '전체 해설'일 때) → 자동 다음 질문
+  //   · 해설 듣기 설정(explainReadMode): 'always'(전체 해설)면 명품해설까지, 그 외(틀린 것만·끄기)면 정답 안내만 듣고 해설 없이 다음 질문으로
+  var listenAutoStart = false;
+
+  function lectureModeHomeHTML() {
+    var exAll = explainReadMode() === 'always';
+    return '<button type="button" class="lecture-home" id="homeLectureModeBtn" data-act="go" data-href="#/listen" aria-label="강의모드 — 질문 · 답하기 · 명품해설 · 자동 다음 질문으로 이어 듣기">' +
+      '<span class="lh-ico" aria-hidden="true">🎧</span>' +
+      '<span class="lh-body"><b>🎧 강의모드</b><span>' + (exAll ? '질문 → 답하기 → 명품해설 → 자동 다음' : '질문 → 답하기만 → 자동 다음 (해설 없음)') + '</span></span>' +
+      '<span class="lh-go" aria-hidden="true">시작 ›</span>' +
+    '</button>';
+  }
+
+  function studyTopLectureHTML(s) {
+    var si = (s && s.si != null) ? String(s.si) : '';
+    var ui = (s && s.ui != null) ? String(s.ui) : '';
+    return '<button type="button" class="lecture-top" id="studyLectureModeBtn" data-act="listen-here" data-si="' + si + '" data-ui="' + ui + '" aria-label="강의모드 — 지금 보는 과목·단원 그대로 질문 · 답하기 · 명품해설 이어 듣기" title="강의모드 — 지금 보는 과목·단원 그대로 이어 듣기">🎧 강의모드</button>';
+  }
+
+  // #/listen 으로 들어오면(버튼·링크·뒤로가기) 손대지 않고 바로 듣기 루프를 시작한다 — 한 번만 실행
+  function maybeStartListen() {
+    if (S.route.name !== 'listen' || !listenAutoStart) return;
+    listenAutoStart = false;
+    var L = S.listen;
+    if (!L || !L.items.length) return;
+    if (paywallBlocked()) return;
+    if (L.phase === 'idle' || (L.phase === 'wait' && !L.answered)) listenStart(L.idx || 0);
+  }
+
+  // 🎧 공통 정답 안내 아나운서 음원 — owl-ox-audio main common/common_answer_{o|x}_{f|m}.m4a (정답은 오입니다 / 정답은 엑스입니다)
+  //   · 강의모드 '질문·답만' 모드(또는 해설 음성이 없는 문항)에서 정답만 안내하고 다음 질문으로 넘어갈 때 재생한다.
+  //   · 지금 설정된 성우(gender) 그대로 — 여성 선희 _f · 남성 현수 _m
+  function lectureCommonAnswerUrl(it) {
+    var g = S.settings.gender === 'male' ? 'm' : 'f';
+    var v = (it && it.a === 'X') ? 'x' : 'o';
+    return S.audioBase + 'common/common_answer_' + v + '_' + g + '.m4a';
+  }
+  function playCommonAnswer(it) {
+    initAudio();
+    stopVoice();
+    var url = lectureCommonAnswerUrl(it);
+    var myToken = ++A.token;
+    try { A.el.pause(); } catch (e) {}
+    if (A.resolve) { var old = A.resolve; A.cur = null; A.resolve = null; old('stopped'); }
+    return new Promise(function (resolve) {
+      A.cur = { start: 0, end: 3600, kind: 'answer', url: url };
+      A.paused = false;
+      A.resolve = resolve;
+      var ensure = Promise.resolve();
+      if (A.el.dataset.src !== url) {
+        ensure = new Promise(function (res) {
+          var done = false;
+          function fin() { if (done) return; done = true; res(); }
+          function onMeta() {
+            A.el.removeEventListener('loadedmetadata', onMeta);
+            if (A.cur && A.cur.url === url) { var d = Number(A.el.duration); if (isFinite(d) && d > 0.1) A.cur.end = d; }
+            fin();
+          }
+          A.el.addEventListener('loadedmetadata', onMeta);
+          A.el.dataset.src = url;
+          A.el.src = url;
+          try { A.el.load(); } catch (e) {}
+          setTimeout(fin, 8000);
+        });
+      } else {
+        var d0 = Number(A.el.duration);
+        if (isFinite(d0) && d0 > 0.1) A.cur.end = d0;
+      }
+      ensure.then(function () {
+        if (myToken !== A.token) return;
+        try { A.el.currentTime = 0; } catch (e) {}
+        try { A.el.playbackRate = Number(S.settings.rate) || 1; } catch (e) {}
+        syncAudioProgress();
+        var p = null;
+        try { p = A.el.play(); } catch (e) { finishAudio('error'); return; }
+        if (p && p.then) p.then(function () { if (myToken === A.token && A.cur) armEndTimer(); }).catch(function () {});
+        if (p && p.catch) {
+          p.catch(function (err) {
+            if (myToken !== A.token) return;
+            var name = err && err.name;
+            finishAudio(name === 'NotAllowedError' ? 'blocked' : 'error');
+          });
+        }
+        armEndTimer();
+      });
+    });
+  }
+
   function listenStatusInfo(L) {
     if (!L.items.length) return { cls: '', text: '' };
     var it = L.items[L.idx].it;
@@ -6957,6 +7073,7 @@
     if (L.repeatDueAt) return { cls: 'live', text: '🔁 ' + ((L.repeatDelay || AUTO_NEXT_DELAY) / 1000).toFixed(1) + '초 뒤 이 문제를 다시 읽어 드려요…' };
     if (L.answered) {
       if (L.phase === 'rq') return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요' : '✗ 아쉬워요 — 정답은 ' + it.a) + ' · 🔁 문제를 다시 읽는 중…' };
+      if (explainReadMode() !== 'always') return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요 · ' : '✗ 아쉬워요 — 정답은 ' + it.a + ' · ') + '정답 안내만 듣고 다음 문제로 넘어가요…' };
       return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요 · ' : '✗ 아쉬워요 — 정답은 ' + it.a + ' · ') + '해설을 읽는 중…' };
     }
     if (L.phase === 'wait') {
@@ -6982,7 +7099,7 @@
       : '<button type="button" class="pickbtn" data-act="open-listener" aria-label="단원 선택">' + esc(pickLabel) + ' ▾</button>';
     if (!L.items.length) {
       return '<div class="listen-screen">' +
-        topbar({ title: L.weak ? '내 약점 10분 오디오북' : '귀로만 모드', sub: L.weak ? '약점 문항 오디오' : '아나운서 음성 O/X', right: pickRight }) +
+        topbar({ title: L.weak ? '내 약점 10분 오디오북' : '🎧 강의모드', sub: L.weak ? '약점 문항 오디오' : '아나운서 음성 O/X', right: pickRight }) +
         '<div class="listen-main"><div class="empty" style="color:#EAF1FB"><div class="empty-ico">🎧</div><b>' + (L.weak ? '지금은 약점 오디오북으로 모을 문항이 없어요' : '귀를 풀 O/X 음성이 아직 없어요') + '</b>' +
         '<p style="color:rgba(234,241,251,.6)">' + (L.weak ? '문제를 조금 풀면 자주 틀린·미마스터 문항을 여기에 모아 드려요.' : '아나운서 음성이 준비된 단원이 생기면 여기에서 들을 수 있어요.') + '</p></div>' +
         (L.weak ? '<button type="button" class="btn gold" data-act="go" data-href="#/">홈으로</button>' : (su && su.oxWithAudio > 0 ? '<button type="button" class="btn gold" data-act="open-listener">단원 선택하기</button>' : '')) +
@@ -7011,7 +7128,7 @@
     var vs = voiceStateInfo();
     var voiceLabel = '<button type="button" class="voice-state ' + (vs.on ? 'on' : 'off') + '" id="listenVoiceLabel" data-act="listen-mic" title="누르면 음성답하기를 켜고 바로 듣기 시작해요"><span class="vs-dot"></span>' + esc(vs.text) + '</button>';
     return '<div class="listen-screen">' +
-      topbar({ title: L.weak ? '내 약점 10분 오디오북' : '귀로만 모드', sub: L.weak ? ('자주 틀린·미마스터 문항 · 약 ' + Math.max(1, Math.round((Number(L.estSec) || 0) / 60)) + '분') : '아나운서 음성 O/X · 손대지 않고 이어 듣기', right: pickRight }) +
+      topbar({ title: L.weak ? '내 약점 10분 오디오북' : '🎧 강의모드', sub: L.weak ? ('자주 틀린·미마스터 문항 · 약 ' + Math.max(1, Math.round((Number(L.estSec) || 0) / 60)) + '분') : '아나운서 음성 O/X · 손대지 않고 이어 듣기', right: pickRight }) +
       '<main class="listen-main">' +
         '<div class="listen-count">문제 ' + (L.idx + 1) + ' / ' + L.items.length + '</div>' +
         '<div class="wave' + (isPlaying ? ' on' : '') + '" id="wave" aria-hidden="true">' + bars + '</div>' +
@@ -7035,7 +7152,12 @@
           '<div class="seg dark small" aria-label="목소리"><button type="button" class="' + (S.settings.gender === 'female' ? 'on' : '') + '" data-act="set-gender" data-v="female">' + esc(fem.name) + '</button><button type="button" class="' + (S.settings.gender === 'male' ? 'on' : '') + '" data-act="set-gender" data-v="male">' + esc(mal.name) + '</button></div>' +
           '<div class="seg dark small" aria-label="배속">' + rateBtns + '</div>' +
         '</div>' +
-        '<div class="lc-note">' + (L.weak ? esc(L.weakFallback ? '약점 기록이 아직 없어 빈출(★★★) 미풀이 문항으로 준비했어요.' : '자주 틀렸거나 아직 마스터하지 못한 문항만 모았어요.') : ('아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')))) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? '맞히면 해설 뒤 다음 문제로 자동으로 넘어가요.' : '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.') + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)</div>' +
+        '<div class="lc-explain" id="listenExplainRow" role="group" aria-label="강의모드 해설 듣기">' +
+          '<span class="lc-ex-label">해설</span>' +
+          '<button type="button" class="lc-ex-btn' + (explainReadMode() === 'always' ? ' on' : '') + '" id="listenExAlways" data-act="set-explain-mode" data-v="always" aria-pressed="' + (explainReadMode() === 'always' ? 'true' : 'false') + '">🎧 모든 해설</button>' +
+          '<button type="button" class="lc-ex-btn' + (explainReadMode() !== 'always' ? ' on' : '') + '" id="listenExAnswerOnly" data-act="set-explain-mode" data-v="skip" aria-pressed="' + (explainReadMode() !== 'always' ? 'true' : 'false') + '">질문·답만</button>' +
+        '</div>' +
+        '<div class="lc-note">' + (L.weak ? esc(L.weakFallback ? '약점 기록이 아직 없어 빈출(★★★) 미풀이 문항으로 준비했어요.' : '자주 틀렸거나 아직 마스터하지 못한 문항만 모았어요.') : ('아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')))) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? (explainReadMode() === 'always' ? '질문 → 답하기 → 명품해설 → 자동 다음 질문으로 이어져요.' : '질문 → 답하기 → 정답 안내만 듣고 다음 질문으로 넘어가요.') : (explainReadMode() === 'always' ? '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.' : '🔁 문제 반복 재생 — 질문·답만 확인하고 이 문제를 계속 다시 읽어 드려요.')) + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)</div>' +
       '</footer>' +
     '</div>';
   }
@@ -7233,7 +7355,7 @@
           '<div class="set-control"><div class="seg">' + segRate() + '</div></div></div>' +
         '<div class="set-row"><div class="set-label"><b>하루 목표 문항 수</b><span>홈의 오늘 목표 링에 반영돼요</span></div>' +
           '<div class="set-control"><div class="seg">' + segGoal() + '</div></div></div>' +
-        '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “참 / 거짓”으로 답해요</span></div>' +
+        '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>강의모드에서 “참 / 거짓”으로 답해요</span></div>' +
           '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
         '<div class="set-row" style="padding:0"><button type="button" class="set-link" data-act="go" data-href="#/guide">학습 안내 · 법령 기준 <span class="set-chev" aria-hidden="true">›</span></button></div>' +
       '</section>' +
@@ -8086,7 +8208,7 @@
         '<div class="set-control"><button type="button" class="toggle ' + (st.autoNext ? 'on' : '') + '" data-act="toggle-autonext" role="switch" aria-checked="' + (st.autoNext ? 'true' : 'false') + '" aria-label="문제 자동 넘김 / 문제 반복 재생"></button></div></div>' +
       '<div class="set-row" id="setExplainModeRow"><div class="set-label"><b>해설 듣기</b><span>전체 해설 · 틀린 것만 · 끄기 중 하나를 골라요 · 화면 해설 카드는 그대로 보여요</span></div>' +
         '<div class="set-control"><div class="ex-toggles set-explain-toggles" id="setExplainSeg" role="group" aria-label="해설 듣기">' + explainToggleHTML('set') + '</div></div></div>' +
-      '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>귀로만 모드에서 “참 / 거짓”으로 답해요</span></div>' +
+      '<div class="set-row"><div class="set-label"><b>음성 답하기</b><span>강의모드에서 “참 / 거짓”으로 답해요</span></div>' +
         '<div class="set-control"><button type="button" class="toggle ' + (st.voice ? 'on' : '') + '" data-act="toggle-voice" role="switch" aria-checked="' + (st.voice ? 'true' : 'false') + '" aria-label="음성 답하기"></button></div></div>' +
       '<div class="set-row goal-row"><div class="set-label"><b>하루 목표 문제 수</b><span>' + goalMin() + '~' + goalMax() + '문제 · 홈의 오늘 목표 링에 반영돼요</span></div>' +
         '<div class="set-control"><div class="seg goal-seg">' + segGoal() + '</div></div>' +
@@ -8746,6 +8868,7 @@
       if (screen && window.scrollY > 6) screen.classList.add('scrolled');
       if (S.route.name === 'study' || S.route.name === 'listen') requestWake(); else releaseWake();
       maybeAutoRead();
+      maybeStartListen();
     }).catch(function (err) {
       if (token !== S.renderToken) return;
       console.error(err);
@@ -9060,6 +9183,23 @@
         S.subjectsRound = el.getAttribute('data-v');
         render();
         break;
+      case 'listen-here': {
+        // 🎧 강의모드 — 지금 보는 과목·단원 컨텍스트 그대로 귀로 듣기 시작 (없거나 음성 없는 단원이면 그 과목 첫 음성 단원)
+        var lsi = parseInt(el.getAttribute('data-si'), 10);
+        var lui = parseInt(el.getAttribute('data-ui'), 10);
+        var lsu = (!isNaN(lsi) && S.meta.subjects[lsi]) ? S.meta.subjects[lsi] : null;
+        var lPick = null;
+        if (lsu) {
+          if (!isNaN(lui) && lsu.units && lsu.units[lui] && lsu.units[lui].oxWithAudio > 0) lPick = lsu.units[lui];
+          if (!lPick) { for (var li = 0; li < lsu.units.length; li++) if (lsu.units[li].oxWithAudio > 0) { lPick = lsu.units[li]; break; } }
+        }
+        if (lsu && lPick) {
+          stopAudio(); stopVoice(); S.listen = null;
+          S.settings.listenSi = lsi; S.settings.listenUi = lPick.ui; saveSettings();
+        }
+        navigate('#/listen');
+        break;
+      }
       case 'listen-subject': {
         var si0 = parseInt(el.getAttribute('data-si'), 10);
         var su0 = S.meta.subjects[si0];
