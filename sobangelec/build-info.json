@@ -2,86 +2,86 @@
  "examId": "sobangelec",
  "order": 6,
  "name": "소방설비기사(전기)",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "6fb33814",
- "cacheName": "owl-frame-sobangelec-6fb33814",
- "total": 4359,
+ "builtAt": "2027-01-02T08:59:48+09:00",
+ "buildHash": "211b3510",
+ "cacheName": "owl-frame-sobangelec-211b3510",
+ "total": 500,
  "counts": {
-  "ox": 3743,
-  "calc": 616,
+  "ox": 500,
+  "calc": 0,
   "short": 0
  },
- "withAudio": 4359,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "소방원론",
    "round": "필기",
-   "total": 912,
-   "withAudio": 912,
+   "total": 128,
+   "withAudio": 128,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 8
+   "units": 12
   },
   {
    "si": 1,
    "name": "소방전기일반",
    "round": "필기",
-   "total": 1815,
-   "withAudio": 1815,
+   "total": 124,
+   "withAudio": 124,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 4
+   "units": 19
   },
   {
    "si": 2,
    "name": "소방관계법규",
    "round": "필기",
-   "total": 900,
-   "withAudio": 900,
+   "total": 124,
+   "withAudio": 124,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 12
   },
   {
    "si": 3,
    "name": "소방전기시설의 구조 및 원리",
    "round": "필기",
-   "total": 732,
-   "withAudio": 732,
+   "total": 124,
+   "withAudio": 124,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 15
+   "units": 21
   }
  ],
- "units": 32,
+ "units": 64,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 4359,
-  "fromSource": 30,
-  "fromMap": 4329,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 1308,
-   "medium": 2178,
-   "hard": 873
+   "easy": 204,
+   "medium": 240,
+   "hard": 56
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/sobangelec.json",
-  "mapEntries": 4329,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/sobangelec/main/s0.json": "33fa26f63482a3b833dc86bbfe8cd37e042512f57149d78891244fcc40813901",
-  "exams/sobangelec/main/s1.json": "31b21fe1f6561b4fbb91ac93b38668323f866bb9508a2ba99fdf4342701557a7",
-  "exams/sobangelec/main/s2.json": "50effab58cab67c4c7234edcbb0d82f4615991d76878a30711a9365f5520c77b",
-  "exams/sobangelec/main/s3.json": "29ed5378275819dc7b96b44f33033b9ffeb5fbb15831dffb4b86163f765161b1",
-  "audio_index": "10b82ad611ac87fda15d2cae5f82b109d1bb9fbeb3bc0d3a27aefc1d2e72100c",
+  "exams/sobangelec/main/s0.json": "4851358f9b09327ad6ff445eb69a4142f9f8469ce24bd035a4ad9566bdc959ae",
+  "exams/sobangelec/main/s1.json": "df87641c6594475158de50ef26cd185bd5839630246ab7abbfe6658661a70ef6",
+  "exams/sobangelec/main/s2.json": "f7132b72c8e6cb29e183e55e8b5b64e86fd6119b343b0906f77326082d1e7376",
+  "exams/sobangelec/main/s3.json": "74a5a8fc695c3a23d2be4b3c9776a139b00713e47e623ea8398228752bc595a3",
+  "audio_index": "cfbcfad8f43d256c5f4de8efc1df2c9090728d917fc733e71e8de786d3bcd145",
   "catalog": "f41fb7222188b4738c388a4f7eb405c8caf7be88db2f4d2d3ebbd448520174bf"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 15337081,
- "distMB": 14.63
+ "distBytes": 3504820,
+ "distMB": 3.34
 }

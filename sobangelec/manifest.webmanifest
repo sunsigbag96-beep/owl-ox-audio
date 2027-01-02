@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 소방설비기사(전기) 기출 OX 문제집",
   "short_name": "소방설비기사전기OX",
-  "description": "출퇴근·자투리 시간에 누르고 답하며 익히는 소방설비기사(전기) 필기 4과목 O/X·계산. 3단 해설·오답노트·마스터 모드.",
+  "description": "소방설비기사(전기분야) 필기 4과목(소방원론·소방전기일반·소방관계법규·소방전기시설의 구조 및 원리) 문제집. 공개 기출 복원본 2024년 1회·2회·3회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 64단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#F4F6FA",
   "theme_color": "#6B3A1E",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
