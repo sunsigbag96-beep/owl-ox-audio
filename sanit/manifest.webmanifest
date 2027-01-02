@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 위생사 기출 OX 문제집",
+  "short_name": "위생사 OX",
+  "description": "위생사 필기 5과목(위생관계법령·환경위생학·위생곤충학·공중보건학·식품위생학) 문제집. 한국보건의료인국가시험원(국시원) 공개 2025년도 제47회 위생사 국가시험 필기 180문항 중 과목별로 골고루 선택한 125문항(1교시 80문항·2교시 45문항)의 5지선다 선지 중 4개를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 5과목 34개념으로 매핑했어요. 자체 창작 문항 0건. 필기 5과목 180문항(1교시 105문항·90분 · 2교시 75문항·65분 · 객관식 5지선다·문항당 1점) + 실기 40문항·40분, 필기는 각 과목 총점의 40% 이상·전 과목 총점의 60% 이상이면 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10190A",
+  "theme_color": "#355421",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

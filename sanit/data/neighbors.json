@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "examId": "sanit",
+ "groups": [],
+ "items": {},
+ "stats": {
+  "examId": "sanit",
+  "totalItems": 500,
+  "matchedItems": 0,
+  "matchedPct": 0.0,
+  "byGroup": []
+ }
+}

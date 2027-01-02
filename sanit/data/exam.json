@@ -1,0 +1,406 @@
+{
+ "schemaVersion": 1,
+ "examId": "sanit",
+ "order": 103,
+ "name": "위생사",
+ "nameLong": "위생사 필기 기출 OX 500행(125문항 × 4선지 · 2025년도 제47회 위생사 국가시험 필기 공개 기출 180문항 중 125문항 선택 · 5과목 34개념 · 자체 창작 0) — 보건복지부·한국보건의료인국가시험원(국시원) 위생사 국가시험 · 필기 5과목 180문항(1교시 105문항·90분 · 2교시 75문항·65분) + 실기 40문항·40분",
+ "shortName": "위생사 OX",
+ "appTitle": "부엉이 위생사 기출 OX 문제집",
+ "appName": "부엉이 위생사 기출 OX 문제집",
+ "description": "위생사 필기 5과목(위생관계법령·환경위생학·위생곤충학·공중보건학·식품위생학) 문제집. 한국보건의료인국가시험원(국시원) 공개 2025년도 제47회 위생사 국가시험 필기 180문항 중 과목별로 골고루 선택한 125문항(1교시 80문항·2교시 45문항)의 5지선다 선지 중 4개를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 5과목 34개념으로 매핑했어요. 자체 창작 문항 0건. 필기 5과목 180문항(1교시 105문항·90분 · 2교시 75문항·65분 · 객관식 5지선다·문항당 1점) + 실기 40문항·40분, 필기는 각 과목 총점의 40% 이상·전 과목 총점의 60% 이상이면 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "brand": {
+  "sub": "필기 5과목 · 1:1 OX 500 · 34개념",
+  "mascotVariant": {
+   "id": "moss-sanit",
+   "label": "딥 모스 그린 위생사 부엉이",
+   "concept": "위생·공중보건 · 딥 모스 그린",
+   "prop": "building",
+   "deco": "skyline"
+  }
+ },
+ "theme": {
+  "themeColor": "#355421",
+  "backgroundColor": "#10190A",
+  "primary": "#355421",
+  "primary2": "#355421",
+  "primary3": "#496537",
+  "primarySoft": "#E2E7E0",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(126, 146, 113, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(53, 84, 33, .12)",
+  "series": {
+   "badge": "103호 · 위생사",
+   "concept": "위생·공중보건 · 딥 모스 그린",
+   "deco": "skyline",
+   "decoLabel": "위생·공중보건 도시 스카이라인 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "보건복지부·한국보건의료인국가시험원(국시원) 위생사 국가시험 시험정보 확인(2027-01-02): 필기 5과목 180문항(1교시 위생관계법령 25·환경위생학 50·위생곤충학 30 = 105문항·90분 · 2교시 공중보건학 35·식품위생학 40 = 75문항·65분 · 객관식 5지선다·문항당 1점) + 실기 40문항·40분 · 2028년도 제50회부터 필기 155문항으로 변경(국시원 공고 제2026-130호) · 국시원 공개 2025년도 제47회 125문항 5지선다 선지별 1:1 OX 500행 · 5과목 34개념 · 자체 창작 0 · 2027-01-02 조립",
+  "builtAt": "2027-01-02",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국보건의료인국가시험원(국시원) 위생사 시험정보 확인(2027-01-02) — 위생사 국가시험은 연 1회 토요일 하루에 필기·실기를 시행. 2026년도 제48회: 원서접수 2026-08-25~09-01 · 시험 2026-11-21(토) · 합격자 발표 2026-12-09(수). 2027년도 제49회 시행계획은 2026-12-23 기준 공고 전(공중위생관리법 시행령 제6조의2①: 시험실시 90일 전까지 공고) — 2021~2026년 6회 모두 11월 셋째·넷째 토요일",
+  "caution": "원서접수는 국시원 홈페이지(kuksiwon.or.kr)에서만 받고, 응시수수료는 88,000원(2026년도 기준)이며 인터넷 접수는 시작일 09:00부터 마감일 18:00까지예요. 2027년도 제49회 일정은 아직 공고 전이라 시험 정보 화면에 \"일정 확인 중\"으로 표시돼요 — 공고가 나오면 국시원 시험정보에서 확인해 주세요. 2028년도 제50회부터는 필기가 180문항에서 155문항으로 줄어요(국시원 공고 제2026-130호) — 제49회까지는 현행 180문항이에요. 이 앱은 국시원 공개 2025년도 제47회 위생사 필기 180문항 중 과목별로 골고루 선택한 125문항을 5과목 34개념으로 매핑한 5지선다 1:1 OX 500행(자체 창작 0)을 담았어요.",
+  "sessions": {
+   "필기": {}
+  }
+ },
+ "passCriteria": {
+  "basis": "공중위생관리법 시행령 제6조의2③ · 한국보건의료인국가시험원(국시원) 위생사 시험정보 확인(2027-01-02) — 필기: 각 과목 총점의 40% 이상, 전 과목 총점의 60% 이상 득점 · 실기: 총점의 60% 이상 득점 · 필기 5과목 180문항(문항당 1점) 과목 만점: 위생관계법령 25·환경위생학 50·위생곤충학 30·공중보건학 35·식품위생학 40 · 이 앱은 국시원 공개 2025년도 제47회 125문항 5지선다 선지별 1:1 OX 500행(5과목 34개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "각 과목 총점의 40% 이상 (과목 만점: 위생관계법령 25·환경위생학 50·위생곤충학 30·공중보건학 35·식품위생학 40)",
+     "전 과목 총점의 60% 이상 (180점 만점 중 108점)"
+    ],
+    "note": "위생사 필기는 5과목 180문항(1교시 위생관계법령 25·환경위생학 50·위생곤충학 30 = 105문항·90분, 2교시 공중보건학 35·식품위생학 40 = 75문항·65분) 객관식 5지선다·문항당 1점이고, 각 과목 총점의 40% 이상이면서 전 과목 총점의 60% 이상이어야 합격이에요(공중위생관리법 시행령 제6조의2③). 실기는 40문항·40분으로 총점의 60% 이상이에요. 이 앱은 국시원 공개 2025년도 제47회 위생사 필기 180문항 중 과목별로 골고루 선택한 125문항을 5과목 34개념으로 매핑한 5지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "sanit_20270102"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·통계·분석 이론 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 위생사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "위생사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 위생사 필기 5과목 500문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "보건복지부·한국보건의료인국가시험원(국시원) 위생사 국가시험 · 2025년도 제47회 위생사 국가시험 필기 공개 기출문제 125문항(180문항 중 선택)",
+  "sourceShort": "위생사 필기 공개 기출 2025년도 제47회 125문항 5지선다 선지별 1:1 OX 500행(5과목 34개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 한국보건의료인국가시험원(국시원)이 공개한 2025년도 제47회 위생사 국가시험 필기 문제지·최종답안(1교시 105문항·2교시 75문항, 2025-11-22 시행)에서 과목별로 골고루 선택한 125문항(1교시 80문항·2교시 45문항)의 5지선다 선지 중 4개를 공식 최종답안과 대조해 선지별 O/X 평서문으로 옮긴 것입니다. 문항마다 정답 선지는 반드시 포함하고 비정답 선지 1개를 순환 제외했으며(제외 내역 125건은 원본 DOKDOK_02의 omittedChoices에 기록), 자체 창작 문항은 0건입니다. 500행 전부 DOKDOK_19 정정본(1교시 4번 긍정형 정정·q 조사 259행 교정·해설 3단 전면 재작성) 기준이고 정답은 공식 최종답안과 100% 대조했으며 정답 불변식 위반은 0건입니다. 해설은 선지별 3단(핵심 / 보충 / 함정)이고 함정은 화면에만 표시하며 음성에서는 제외했습니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 국시원 문제지는 저작권 보호 및 무단 복제·배포·(전자)출판을 금지하고 있어 원문 라이선스는 확인되지 않았고(licenseStatus 미확인 · commercialUse=false), 정식 유료 배포 전 권리 확인이 필요합니다. 보건복지부·한국보건의료인국가시험원과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "위생관계법령",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 100,
+     "counts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 100,
+     "audioCounts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 100,
+     "oxWithAudio": 100,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "환경위생학",
+   "round": "필기",
+   "total": 140,
+   "counts": {
+    "ox": 140,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 140,
+   "audioCounts": {
+    "ox": 140,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 140,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 140,
+     "counts": {
+      "ox": 140,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 140,
+     "audioCounts": {
+      "ox": 140,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 140,
+     "oxWithAudio": 140,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "위생곤충학",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 80,
+     "counts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 80,
+     "audioCounts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 80,
+     "oxWithAudio": 80,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "공중보건학",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 80,
+     "counts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 80,
+     "audioCounts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 80,
+     "oxWithAudio": 80,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "식품위생학",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 100,
+     "counts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 100,
+     "audioCounts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 100,
+     "oxWithAudio": 100,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
