@@ -1,0 +1,79 @@
+{
+ "examId": "hazmat_tech",
+ "order": 106,
+ "name": "위험물기능사",
+ "builtAt": "2027-01-02T11:59:07+09:00",
+ "buildHash": "24478135",
+ "cacheName": "owl-frame-hazmat_tech-24478135",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "위험물의 성질 및 안전관리",
+   "round": "필기",
+   "total": 500,
+   "withAudio": 500,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 70
+  }
+ ],
+ "units": 70,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 위험물기능사(hazmat_tech · 106호 · 2027-01-02) · 루트 표준 프레임 + hazmat_tech 고유 3색 테마 · BANGGLE_43 500행 · SOONSIK_74B 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 188,
+   "medium": 264,
+   "hard": 48
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_43 500행에 difficulty 필드가 있어(easy 188·medium 264·hard 48) 그대로 반영했다. 개념 125개마다 난이도가 1종뿐이라 마스터 == 엑기스 == 125이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "hazmat_tech_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 18a1bad188 · hazmat_tech_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "2b6c1881fe15ca12f28cb866b3dde8fd12406a20f06dcdca9de18308f528821d",
+  "data/ach-index.json": "5fcb7e1aeb1bd40334294e4989fdcfe9546d5e066c18b3d31ab4fe60166b01bc",
+  "data/audio/index.json": "8a99e296484f9cb2f02a0dde29fffaab2a6fc9dc69a3e9693baa89c19f38bfde",
+  "data/exam.json": "486a4a08cc211ba820bf7aa62b2ac6259e0bdfd20df4c82fe1a2ff94af31ccf2",
+  "data/neighbors.json": "89a82a55d1db300f261d5a785eec5e1b1436de7c4e74a7a9598ac47f7351f4a9",
+  "data/questions/s0.json": "59273c31c5141b8b96006b694da2dc42495995c213464933689067d0489c479d",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "325582fd9303a26926198e639a8f83c132930d545bac7895a61056c3e925ef54",
+  "manifest.webmanifest": "696799db4190bfa2f1de8535f1c096692daeaf1a626f8679360cd4a372456542",
+  "styles.css": "fd5b7a31aad76d2bf5096e4485792442abf0cdb52a80a22d2ac45e360cc9a0a7",
+  "sw.js": "c282022cf440083320fc076a05b4fd078f5d73a6d210ffb5779bbd17471ca304"
+ },
+ "iconMode": "copied",
+ "files": 17,
+ "distBytes": 2878632,
+ "distMB": 2.75
+}
