@@ -2,44 +2,44 @@
  "examId": "arch_eng",
  "order": 65,
  "name": "건축기사",
- "builtAt": "2027-01-02T06:25:37+09:00",
- "buildHash": "2efcd43b",
- "cacheName": "owl-frame-arch_eng-2efcd43b",
- "total": 500,
+ "builtAt": "2027-01-02T13:11:00+09:00",
+ "buildHash": "b2297bd0",
+ "cacheName": "owl-frame-arch_eng-b2297bd0",
+ "total": 976,
  "counts": {
-  "ox": 500,
+  "ox": 976,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 976,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "건축계획 및 설계",
    "round": "필기",
-   "total": 200,
-   "withAudio": 200,
+   "total": 320,
+   "withAudio": 320,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 36
+   "units": 39
   },
   {
    "si": 1,
    "name": "건축시공",
    "round": "필기",
-   "total": 100,
-   "withAudio": 100,
+   "total": 212,
+   "withAudio": 212,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 14
+   "units": 17
   },
   {
    "si": 2,
    "name": "건축구조",
    "round": "필기",
-   "total": 100,
-   "withAudio": 100,
+   "total": 224,
+   "withAudio": 224,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 5
@@ -48,21 +48,21 @@
    "si": 3,
    "name": "건축설비",
    "round": "필기",
-   "total": 100,
-   "withAudio": 100,
+   "total": 220,
+   "withAudio": 220,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 19
+   "units": 21
   }
  ],
- "units": 74,
+ "units": 82,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "r3 누적 병합 — 기존 2024년 500행 유지 + MUSE1_206 r3 중복 6문항 24행 제외 476행 추가 = 976행(244문항 · 82단원 244개념) · aud arch_eng_20270102(SOONSIK_153)",
  "difficulty": {
-  "total": 500,
+  "total": 976,
   "fromSource": 500,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 476,
   "distribution": {
    "easy": 124,
    "medium": 288,
@@ -70,18 +70,32 @@
   },
   "mapFile": "",
   "mapEntries": 0,
-  "mapUnused": 0
+  "mapUnused": 0,
+  "mapNote": "기존 2024년 500행 difficulty 원문 값(easy 124·medium 288·hard 88) 그대로 · r3 476행(119개념)은 원문에 difficulty 필드가 없어 지어내지 않고 비움(missing 476). 개념 244개마다 난이도 최대 1종 → 마스터 == 엑기스 == 244 정직 안내."
  },
  "sourceSnapshot": {
-  "exams/arch_eng/main/s0.json": "ce371e59ed9be4ff997724754fed22810240e2b869c1195480786d31ebc039f6",
-  "exams/arch_eng/main/s1.json": "5c8acce5aa194754b12efc93c5cc852cedc22f3d36a67cd8ed9310e64d0510c3",
-  "exams/arch_eng/main/s2.json": "4d7a3a8dfa6870ada01b52b2ed359ddbc8990febf3d033ac31c16f7aba8abe9b",
-  "exams/arch_eng/main/s3.json": "bdfa425b033fa4845119cad535da67e04237c58a6e6c5111031168fd94738416",
-  "audio_index": "3f7de72b9812969fb3fb6b5a70388e4fdee4bfe311bf696d3965f2faf325687c",
+  "exams/arch_eng/main/s0.json": "811ea2330f3028b7e1e13218cd4872a008bbeb09d31beb7d0e21ed57b3980407",
+  "exams/arch_eng/main/s1.json": "c455a19a32ef2a8e3159a2e3043e904b49b52a57e12cfe9c58f892eef3645148",
+  "exams/arch_eng/main/s2.json": "e5dc641bc0ea664d2aedd525e6968d8b7ca54cfa8a8a19b734e9cf8c8e03b980",
+  "exams/arch_eng/main/s3.json": "ca143821f0106090994d8ab67efc259b1db9bd5f83608462d4583431743523d6",
+  "audio_index": "0b408e6ae7f4502bd1d0ef3968eda82a5f8bd42f8a70c88ab0da7271651bace6",
+  "ach_index": "9f9577667180c032642fdf524e05275e408f058a6b5a3b5209c423545516d76f",
   "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 2702737,
- "distMB": 2.58
+ "distBytes": 3949313,
+ "distMB": 3.77,
+ "conceptRooms": 244,
+ "audio": {
+  "codes": [
+   "arch_eng_final20",
+   "arch_eng_20270101",
+   "arch_eng_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main · arch_eng_20270102/ (SOONSIK_153)"
+  ]
+ }
 }
