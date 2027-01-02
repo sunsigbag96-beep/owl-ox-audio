@@ -1,0 +1,112 @@
+{
+ "examId": "food_eng",
+ "order": 99,
+ "name": "식품기사",
+ "builtAt": "2027-01-02T10:41:11+09:00",
+ "buildHash": "6aa4a236",
+ "cacheName": "owl-frame-food_eng-6aa4a236",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "식품안전",
+   "round": "필기",
+   "total": 160,
+   "withAudio": 160,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 1,
+   "name": "식품화학",
+   "round": "필기",
+   "total": 160,
+   "withAudio": 160,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 2,
+   "name": "식품가공·공정공학",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 3,
+   "name": "식품미생물 및 생화학",
+   "round": "필기",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  }
+ ],
+ "units": 4,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 식품기사(food_eng · 99호 · 2027-01-02) · 루트 표준 프레임 + food_eng 고유 3색 테마 · MUSE1_56 500행 · SOONSIK_71B 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 MUSE1_56 500행과 개념상세분류표 v2(125개념)에 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 500으로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 125(개념당 1문항)이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "food_eng_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main bc5a83f3e4 · food_eng_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "5cb1c54eca3953e9d12eb6e5952be7b0c0939f4f32bd24de208de2d0e33af4df",
+  "data/ach-index.json": "6ba5f49bda0dbe4499f6c1c075610f34117992b909526724b7e7460fb62501c1",
+  "data/audio/index.json": "8d59a34c509290b4cf616637c1e14396f7f16e301c86a9c2afe67adcfcac6412",
+  "data/exam.json": "01a741d9a8c7eb887846fc6cf72df238b6a791c8f3c7b1a8bf5d9a99ca573b76",
+  "data/neighbors.json": "513611bca2b045f8f7e569ce0ca1e3ce3d8c592f8a10ba2e34bda5678d5691c2",
+  "data/questions/s0.json": "badb209adefdf038f8c4de9e4b808ead78591027096ed6a37847361342555231",
+  "data/questions/s1.json": "df692e5abaa82b812cfbc0c42a2dd45a1559c15fb84f0da5ae53496138eb1e69",
+  "data/questions/s2.json": "44c8e4a42b13bbf19c940d85284cbbb8d327576bfdbce54a80e5367ec0947a7f",
+  "data/questions/s3.json": "ad96e4ab6ff3ab1d8c5ec407572fc720700a0beaf12717bbbf2e4fb71440ef16",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "44ac7023c6023ad4bf5a01ba9669bf8952378cb79c27b63502ccd052a108a1a8",
+  "manifest.webmanifest": "26a15ddfa7968cc560ff25361b48d014a5cc89725ad0e946de3f593159dbdd3c",
+  "styles.css": "4d98d26de1c8530863959c1009bbc16fbe17404b7f112f29d7fed8e22d5d6325",
+  "sw.js": "2f735a7b4471471bf7b3c3e820277169aa0644f7ab746bc41e392ed233847ed5"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 2786801,
+ "distMB": 2.66
+}

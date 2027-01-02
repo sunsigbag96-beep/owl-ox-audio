@@ -1,0 +1,373 @@
+{
+ "schemaVersion": 1,
+ "examId": "food_eng",
+ "order": 99,
+ "name": "식품기사",
+ "nameLong": "식품기사 필기 기출 OX 500행(125문항 × 4선지 · 2025년 1회·2회 공개 기출 복원(silgi.kr) · 4과목 125개념 · 자체 창작 0) — 한국산업인력공단(Q-Net) 식품기사(2025년부터 식품안전기사) · 필기 4과목 80문항·120분",
+ "shortName": "식품기사 OX",
+ "appTitle": "부엉이 식품기사 기출 OX 문제집",
+ "appName": "부엉이 식품기사 기출 OX 문제집",
+ "description": "식품기사(2025년부터 식품안전기사로 개편) 필기 4과목(식품안전·식품화학·식품가공·공정공학·식품미생물 및 생화학) 문제집. silgi.kr에 공개된 식품기사 필기 기출 복원 2025년 1회 80문항·2025년 2회 45문항(41번 중복 제외 → 46번 대체) 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 125개념으로 매핑했어요. 자체 창작 문항 0건. 필기 4과목 80문항·120분(과목당 20문항), 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "brand": {
+  "sub": "필기 4과목 · 1:1 OX 500 · 125개념",
+  "mascotVariant": {
+   "id": "cinnamon-foodeng",
+   "label": "딥 시나몬 브라운 식품기사 부엉이",
+   "concept": "식품안전·식품화학 · 딥 시나몬 브라운",
+   "prop": "building",
+   "deco": "skyline"
+  }
+ },
+ "theme": {
+  "themeColor": "#543821",
+  "backgroundColor": "#19110A",
+  "primary": "#543821",
+  "primary2": "#543821",
+  "primary3": "#654B37",
+  "primarySoft": "#E7E4E0",
+  "accent": "#F6C945",
+  "accent2": "#FFDD6E",
+  "accentSoft": "#FFF6D6",
+  "accentInk": "#3D3010",
+  "heroGlow": "rgba(246,201,69,.36)",
+  "heroGlow2": "rgba(146, 128, 113, .32)",
+  "bodyGlow": "rgba(246,201,69,.14)",
+  "bodyGlow2": "rgba(84, 56, 33, .12)",
+  "series": {
+   "badge": "99호 · 식품기사",
+   "concept": "식품안전·식품화학 · 딥 시나몬 브라운",
+   "deco": "skyline",
+   "decoLabel": "식품 공장·연구소 스카이라인 데코"
+  }
+ },
+ "exam": {
+  "round": null,
+  "year": 2027,
+  "lawAsOf": "한국산업인력공단(Q-Net) 식품기사(2025년부터 식품안전기사) 필기 출제기준(2025.1.1~2027.12.31) 확인(2027-01-02): 2027년 현행 4과목 80문항·120분(식품안전·식품화학·식품가공·공정공학·식품미생물 및 생화학 각 20문항) · silgi.kr 공개 기출 복원 2025년 1회 80문항·2025년 2회 45문항 = 125문항 4지선다 1:1 OX 500행 · 4과목 125개념 · 자체 창작 0 · 2027-01-02 조립",
+  "builtAt": "2027-01-02",
+  "allowShort": false
+ },
+ "rounds": [
+  {
+   "name": "필기",
+   "subjects": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "schedule": {
+  "basis": "한국산업인력공단(Q-Net) 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27 · 고용노동부 공고 제2026-518호) 확인(2027-01-02) — 2027년 정기 기사 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험(CBT) 2027-02-12~03-02 · 필기 합격(예정)자 발표 2027-03-10 · 실기 원서접수 2027-03-22~03-25 · 실기시험 2027-04-17~05-04 · 최종 합격발표 1차 2027-06-04 / 2차 2027-06-11 · 연 3회(제1~3회)",
+  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 식품기사 필기는 2025년부터 식품안전기사로 개편되어 4과목 80문항·120분(식품안전·식품화학·식품가공·공정공학·식품미생물 및 생화학 각 20문항)이고, 출제기준 적용기간은 2025.1.1~2027.12.31이에요. 이 앱은 공개 기출 복원 2025년 1회 80문항·2025년 2회 45문항을 4과목 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 시험장과 변경 여부는 큐넷 공고에서 확인해 주세요.",
+  "sessions": {
+   "필기": {
+    "examDate": "2027-02-12",
+    "examDay": "금",
+    "regStart": "2027-01-18",
+    "regEnd": "2027-01-21",
+    "regLabel": "1.18~1.21",
+    "extraLabel": "제1회",
+    "announceDate": "2027-03-10",
+    "announceLabel": "3.10",
+    "announceTitle": "합격발표",
+    "status": "confirmed"
+   }
+  }
+ },
+ "passCriteria": {
+  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 식품기사(식품안전기사) 종목안내·출제기준(2025.1.1~2027.12.31 · 필기 4과목 80문항·120분) 확인(2027-01-02) — 필기: 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 이 앱은 공개 기출 복원 2025년 1회·2회 125문항 4지선다 1:1 OX 500행(4과목 125개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "rounds": {
+   "필기": {
+    "type": "절대평가 · 과락 40%",
+    "lines": [
+     "과목당 100점 만점 기준 · 매 과목 40점 이상",
+     "전 과목 평균 60점 이상"
+    ],
+    "note": "식품기사(2025년부터 식품안전기사) 필기는 4과목(식품안전·식품화학·식품가공·공정공학·식품미생물 및 생화학) 과목당 20문항 총 80문항·120분 객관식 4지 택일형이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 이 앱은 공개 기출 복원 2025년 1회 80문항·2025년 2회 45문항을 4과목 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+   }
+  },
+  "passLine": 60,
+  "subjectFailLine": 40
+ },
+ "audio": {
+  "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
+  "codes": [
+   "food_eng_20270102"
+  ],
+  "voices": {
+   "female": "ko-KR-SunHiNeural",
+   "male": "ko-KR-HyunsuMultilingualNeural"
+  },
+  "pitches": {
+   "female": "-5Hz",
+   "male": "-2Hz"
+  },
+  "display": {
+   "female": {
+    "name": "여성 선희",
+    "label": "여성 선희 −5Hz",
+    "short": "여"
+   },
+   "male": {
+    "name": "남성 현수",
+    "label": "남성 현수 −2Hz",
+    "short": "남"
+   }
+  }
+ },
+ "ask": {
+  "blogUrl": "https://license-ox.tistory.com/",
+  "types": [
+   "문제 이해 질문",
+   "출제기준·통계·분석 이론 오류 제보",
+   "기타"
+  ],
+  "tagFormat": "[시험: {exam}] / [과목: {subject}] / [단원: {unit}] / [문항ID: {itemId}] / [유형: {type}]",
+  "examChipNote": "지금은 식품기사 전용 질문함이에요. 다른 자격증·공무원 시험도 시험 종류를 골라 같은 질문함으로 보낼 수 있게 확장할 예정이에요."
+ },
+ "paywall": {
+  "enabled": false,
+  "freeDailyLimit": 5,
+  "headline": "식품기사 학습 플랜",
+  "pricingStatus": "출시 전 확정 예정 — 1회 결제 9,900원 기준(가격은 출시 전 최종 확정)",
+  "provider": null,
+  "checkoutBaseUrl": null,
+  "note": "출시 전 테스트 기간에는 모든 문항을 무료로 이용할 수 있고, 결제 연동(PG·스토어 인앱결제) 후 플랜이 열려요. 결제 가격은 출시 전에 확정해요.",
+  "plans": [
+   {
+    "id": "onetime",
+    "name": "1회 결제 이용권",
+    "price": "₩9,900",
+    "period": "/1회",
+    "badge": "추천",
+    "note": "한 번 결제로 식품기사 필기 4과목 500문항 모든 문항·모든 해설 무제한 · 자동결제 없음 · 아나운서 음성 포함",
+    "listPrice": "₩9,900",
+    "discount": "1회 결제 · 자동결제 없음",
+    "duration": "결제일부터 기간 제한 없이",
+    "autoRenew": false
+   }
+  ]
+ },
+ "features": {
+  "passStreak": 3,
+  "requeueMin": 3,
+  "requeueMax": 5,
+  "quickCount": 10,
+  "quickMinutes": 5,
+  "goalDefault": 20,
+  "goalOptions": [
+   10,
+   20,
+   30,
+   50,
+   100
+  ],
+  "rates": [
+   1.0,
+   1.2,
+   1.5
+  ],
+  "defaultRate": 1.0
+ },
+ "legal": {
+  "operatorName": "출시 전 입력 예정",
+  "ceoName": "출시 전 입력 예정",
+  "businessRegNo": "출시 전 입력 예정",
+  "mailOrderRegNo": "출시 전 입력 예정",
+  "address": "출시 전 입력 예정",
+  "supportEmail": "출시 전 입력 예정",
+  "supportPhone": "출시 전 입력 예정",
+  "privacyOfficer": "출시 전 입력 예정",
+  "effectiveDate": "출시 전 입력 예정",
+  "sourceOrg": "한국산업인력공단(Q-Net) 식품기사(식품안전기사) 필기 · silgi.kr 공개 기출 복원 2025년 1회·2회 125문항",
+  "sourceShort": "식품기사 필기 공개 기출 복원 2025년 1회·2회 125문항 4지선다 1:1 OX 500행(4과목 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 1:1 OX 500행(125문항 × 4선지)은 silgi.kr에 공개된 식품기사 필기 기출 복원 2025년 1회(1~80번 80문항)·2025년 2회(1~40·42~46번 45문항) 125문항의 4지선다 선지를 공개 정답과 대조해 선지별 O/X 평서문으로 옮긴 것입니다. 2025년 2회 41번은 1회 47번과 같은 문항이어서 제외하고 46번으로 대체했습니다. 자체 창작 문항은 0건입니다. 식품기사는 2025년부터 식품안전기사로 개편됐고 현행 출제기준(2025.1.1~2027.12.31)은 필기 4과목 80문항이며, 수록 회차(2025년 1회·2회)는 현행 기준 회차입니다. 공식 기출 원본(한국산업인력공단)과의 직접 대조는 하지 않았고 공개 복원본을 기준으로 했으며, 정답은 복원본 정답표와 전 문항 대조·계산 문항 검산을 거쳤습니다(정답 근거: 복원본정답). 원문 라이선스는 확인되지 않아(licenseStatus 미확인 · commercialUse=false) 정식 유료 배포 전 권리 확인이 필요합니다. 해설은 선지별 3단(판정·핵심 / 보충·비교 / 함정)이며 함정은 화면에만 표시하고 음성에서는 제외했습니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 한국산업인력공단과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+ },
+ "storeReviewUrl": "",
+ "dataEmpty": false,
+ "dataNote": "",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "식품안전",
+   "round": "필기",
+   "total": 160,
+   "counts": {
+    "ox": 160,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 160,
+   "audioCounts": {
+    "ox": 160,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 160,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 160,
+     "counts": {
+      "ox": 160,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 160,
+     "audioCounts": {
+      "ox": 160,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 160,
+     "oxWithAudio": 160,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "식품화학",
+   "round": "필기",
+   "total": 160,
+   "counts": {
+    "ox": 160,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 160,
+   "audioCounts": {
+    "ox": 160,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 160,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 160,
+     "counts": {
+      "ox": 160,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 160,
+     "audioCounts": {
+      "ox": 160,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 160,
+     "oxWithAudio": 160,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "식품가공·공정공학",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 100,
+     "counts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 100,
+     "audioCounts": {
+      "ox": 100,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 100,
+     "oxWithAudio": 100,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "식품미생물 및 생화학",
+   "round": "필기",
+   "total": 80,
+   "counts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 80,
+   "audioCounts": {
+    "ox": 80,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 80,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "전체 기출",
+     "total": 80,
+     "counts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 80,
+     "audioCounts": {
+      "ox": 80,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 80,
+     "oxWithAudio": 80,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

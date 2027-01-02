@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 식품기사 기출 OX 문제집",
+  "short_name": "식품기사 OX",
+  "description": "식품기사(2025년부터 식품안전기사로 개편) 필기 4과목(식품안전·식품화학·식품가공·공정공학·식품미생물 및 생화학) 문제집. silgi.kr에 공개된 식품기사 필기 기출 복원 2025년 1회 80문항·2025년 2회 45문항(41번 중복 제외 → 46번 대체) 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 125개념으로 매핑했어요. 자체 창작 문항 0건. 필기 4과목 80문항·120분(과목당 20문항), 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#19110A",
+  "theme_color": "#543821",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
