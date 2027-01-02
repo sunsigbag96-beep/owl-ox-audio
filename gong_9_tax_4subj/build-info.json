@@ -2,16 +2,16 @@
  "examId": "gong_9_tax_4subj",
  "order": 75,
  "name": "9급 세무직",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "b94cf858",
- "cacheName": "owl-frame-gong_9_tax_4subj-b94cf858",
- "total": 3267,
+ "builtAt": "2027-01-02T14:58:39+09:00",
+ "buildHash": "cffb4b32",
+ "cacheName": "owl-frame-gong_9_tax_4subj-cffb4b32",
+ "total": 3379,
  "counts": {
-  "ox": 3267,
+  "ox": 3379,
   "calc": 0,
   "short": 0
  },
- "withAudio": 3267,
+ "withAudio": 3379,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -29,8 +29,8 @@
    "si": 1,
    "name": "세법개론",
    "round": "필기",
-   "total": 1217,
-   "withAudio": 1217,
+   "total": 1289,
+   "withAudio": 1289,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7,
@@ -51,8 +51,8 @@
    "si": 3,
    "name": "지방세법",
    "round": "필기",
-   "total": 1081,
-   "withAudio": 1081,
+   "total": 1121,
+   "withAudio": 1121,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6,
@@ -63,12 +63,12 @@
  "conceptRooms": 89,
  "parts": 4,
  "dataEmpty": false,
- "devNote": "wave10 격리 조립 — 9급 세무직(gong_9_tax_4subj) · 2026-12-31 최신 폼 프레임 승계 · 배포 0",
+ "devNote": "2027-01-02 DOKDOK_206 9급 세무직 r3 누적 병합 — 라이브 gong_9_tax_4subj(3,267행 · 인사혁신처 공개 기출) 유지 + 공개 복원본 r3 미수록 28문항 112행 추가(중복 97문항 388행 제외)",
  "difficulty": {
-  "total": 3267,
+  "total": 3379,
   "fromSource": 3267,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 112,
   "distribution": {
    "easy": 735,
    "medium": 2414,
@@ -81,37 +81,39 @@
  "audio": {
   "codes": [
    "qonly_gong9tax4_20261230_w8",
-   "qonly_gong9tax4gap_20261231_w10"
+   "qonly_gong9tax4gap_20261231_w10",
+   "gong_9_tax_r3_20270102"
   ],
-  "deployedToMain": false,
+  "deployedToMain": true,
   "stagedFrom": [
    "/workspace/work/wave8-staged-20261230/qonly_gong9tax4_20261230_w8",
-   "/workspace/work/wave10-4apps-pkg-20261231/overlay/owl-ox-audio/qonly_gong9tax4gap_20261231_w10"
+   "/workspace/work/wave10-4apps-pkg-20261231/overlay/owl-ox-audio/qonly_gong9tax4gap_20261231_w10",
+   "owl-ox-audio main gong_9_tax_r3_20270102 (1청크 × 여·남, BANGGLE_AUDIO_41 유지분 448 mp3)"
   ]
  },
  "sourceSnapshot": {
-  "styles.css": "86c96afbafb8ce1f02eaf6e1350dc88cec5b6f1ecd3e8356f7bcc5b34b682a03",
-  "index.html": "b68b94fe4b715160768cadc0d3d88eee14cc4e6f1ebeab6963ff0bf79b8a1a4e",
-  "manifest.webmanifest": "3bd48c38f090c2b5fd0893f40bd05b60241181297ccb3b33f5ebbd0b8ef62183",
-  "sw.js": "c77778e51908fc558b68a36b287ddea9a08622f5813b7343498705b7896f4d8e",
-  "app.js": "4b567e77f4d2b4dc148f414208eab114fb6f8b8d727de052d50091eb22bd55b3",
-  "data/neighbors.json": "8caddd979d0bd2bf1185fc2d41bfb1acd5dcf588d9a2db6f212f4baf99f1c534",
-  "data/exam.json": "91428aa921ef2647e940b9b4d4096fff45d9fe220c05fc4fae79ff14a4bb99d0",
+  "app.js": "46f7902ce7d3fdfa0c6df71c75b68521b3178b35aa47ac6902ab9acb8502ab23",
   "data/ach-index.json": "e167835dbde5b7e0649222e6229033f4cbab44115db05897edfce7ce10c6a4ff",
+  "data/audio/index.json": "c3a59be4d0fc8e79715e23a29e9f09a27d83c5e90d0e6811664297a5e367b092",
+  "data/exam.json": "28aef0482ad87f70c203bc4630f574fedf733dd2ce17d82f824a9dc275e29047",
+  "data/neighbors.json": "aa21e3ec4aa3f804ae310d31c6d77d4dd03a417470e97719f95320baf7002b17",
   "data/questions/s0.json": "6d730aba54ef23859ca8b76a831cafd4d641b680f48faca3d06a89244c0e4f39",
+  "data/questions/s1.json": "bfe5d6da61db81e31c7f5de9117952a2b50d46ad95681824aaec8d3683ca800d",
   "data/questions/s2.json": "034cf880eb242d1a4c512aec00c781cda2317cde41dd9d735eb8608f8f4eb456",
-  "data/questions/s1.json": "88cd1ae12ee9dece101be7faebeffbf077cac7a8257baf2907b70cba48704a03",
-  "data/questions/s3.json": "1d4f1454282f978c9eef1f4e9a071eb2c10ec26c7846ceca9b294221e00cbf24",
-  "data/audio/index.json": "0e4aca1abad624ad1c38cecd46eae1f64af5a1f032863a234331b6fdabb06dbb",
+  "data/questions/s3.json": "8c2536f810eeb0a7d8908c461fd6b5f3876e8e3e5d5ade4ef9723b0b714b24a3",
   "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
   "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
   "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
   "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
-  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
-  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177"
+  "index.html": "68d74ccdcd286595e0949c4c60140849ccb474d1f8eee4ca2ce311dafd2a57f0",
+  "manifest.webmanifest": "bf9aec6c9f61ea5037058141ea2fa2ec02a1aa2fd57331d7dc7e85b842535e36",
+  "styles.css": "145cecf5ebaa6480c7b55429f0d937548fec6c16aaee67889432a57acb6ec7e6",
+  "sw.js": "a31dec84c7ada197fabb8bc3672006fecbf38a97daadc353564975f9a5ed522e"
  },
  "iconMode": "copied",
- "files": 21,
- "distBytes": 15323888,
- "distMB": 14.61
+ "files": 20,
+ "distBytes": 15832467,
+ "distMB": 15.1
 }
