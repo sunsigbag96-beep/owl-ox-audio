@@ -1,0 +1,90 @@
+{
+ "examId": "fat_1",
+ "order": 102,
+ "name": "FAT 1급",
+ "builtAt": "2027-01-02T11:12:56+09:00",
+ "buildHash": "ab1e8a1b",
+ "cacheName": "owl-frame-fat_1-ab1e8a1b",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "재무회계",
+   "round": "이론",
+   "total": 320,
+   "withAudio": 320,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 1,
+   "name": "부가가치세",
+   "round": "이론",
+   "total": 180,
+   "withAudio": 180,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  }
+ ],
+ "units": 2,
+ "conceptRooms": 112,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — FAT 1급(fat_1 · 102호 · 2027-01-02) · 루트 표준 프레임 + fat_1 고유 3색 테마 · MUSE1_65_fixed 500행 · SOONSIK_72C 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 MUSE1_65_fixed 500행과 개념상세분류표 v2(112개념)에 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 500으로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 112(개념당 1문항)이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "fat_1_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 6992da7483 · fat_1_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "1e3263c826991f8e2cc175b1cc3d8ce6d7a6e23852bf0642ae6383cb30304d91",
+  "data/ach-index.json": "8e5d679d70efe41eb138164358c9d5f2e6eee9dff8faa684e9b16e4013456c90",
+  "data/audio/index.json": "855d93806b76b3ddb082e33e0dd7f3908a4260e3654b573be3901c2cd71ddef9",
+  "data/exam.json": "c86987a9d263d93aa92e71ad17f5c42fd7da14e1bcc3a88861ff133af8211ac9",
+  "data/neighbors.json": "8efb02bc29acca097359a5b488ce48c6542b504c4a01804edc35ca5c1697ba3e",
+  "data/questions/s0.json": "88d8c5c0bf01821d2a04f6530c13be11b522bcbf22dd34a596d4234e84f1decc",
+  "data/questions/s1.json": "207caf3b465286f78caaa735b4609f9397c76660f60bd5a9a44874fa1361bb8a",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "70c5a9aec2be4270aa50391d079efa37770a571735b1cf72e1acd72bbf63201f",
+  "manifest.webmanifest": "ccd1b2442377dce4e16a0e052a6bf12562319bb322dd5b84b1432690fa41cc60",
+  "styles.css": "613902d839dae4457c82865f48b96306369d809423ed74b46e3cc0bacef91bc9",
+  "sw.js": "762476f58bada5dd667260411db861ebfe266b7f21294eef988180d0a9b48910"
+ },
+ "iconMode": "copied",
+ "files": 18,
+ "distBytes": 2879315,
+ "distMB": 2.75
+}
