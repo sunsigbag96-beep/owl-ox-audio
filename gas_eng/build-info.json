@@ -2,86 +2,86 @@
  "examId": "gas_eng",
  "order": 42,
  "name": "가스기사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "71ad5dd6",
- "cacheName": "owl-frame-gas_eng-71ad5dd6",
- "total": 80,
+ "builtAt": "2027-01-02T10:06:10+09:00",
+ "buildHash": "4b85559e",
+ "cacheName": "owl-frame-gas_eng-4b85559e",
+ "total": 500,
  "counts": {
-  "ox": 80,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "1과목 가스 법령 활용",
+   "name": "가스 법령 활용",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 128,
+   "withAudio": 128,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 23
   },
   {
    "si": 1,
-   "name": "2과목 가스사고 예방관리",
+   "name": "가스사고 예방관리",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 124,
+   "withAudio": 124,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 24
   },
   {
    "si": 2,
-   "name": "3과목 가스설비 관리",
+   "name": "가스설비 관리",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 124,
+   "withAudio": 124,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 8
   },
   {
    "si": 3,
-   "name": "4과목 가스 특성 활용",
+   "name": "가스 특성 활용",
    "round": "필기",
-   "total": 20,
-   "withAudio": 20,
+   "total": 124,
+   "withAudio": 124,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 5
+   "units": 10
   }
  ],
- "units": 20,
+ "units": 65,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 80,
-  "fromSource": 0,
-  "fromMap": 80,
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 20,
-   "medium": 30,
-   "hard": 30
+   "easy": 172,
+   "medium": 256,
+   "hard": 72
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/gas_eng.json",
-  "mapEntries": 80,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gas_eng/main/s0.json": "0a797eb34ee145af6426ac0b97aaf888db8fd01e513c754b05880f555eae4d16",
-  "exams/gas_eng/main/s1.json": "6cc0b560a594d26f200446e10f4f2fdae0eb6b4807af8ea92bdde4c808b28238",
-  "exams/gas_eng/main/s2.json": "fc0f60403accbb1bb661daee9b8acaf817b2a20f251e6ee6b63fe56a00f81be9",
-  "exams/gas_eng/main/s3.json": "0ee9b341fc71adf17a30e308c21c26ef50774196993e50aae15e5aa57d34ca3a",
-  "audio_index": "e6ffda9125c64c51485063165540d9b637aa5f4735ea6744847c0798f8ce6101",
+  "exams/gas_eng/main/s0.json": "b1e47f4cc54ac433c4533c91615fdf66bffa2be536b0b3a49558298a62701baf",
+  "exams/gas_eng/main/s1.json": "5e18c47107d81d384c822874831aa36dd1cc57179332bf6f30469a9f21431277",
+  "exams/gas_eng/main/s2.json": "04960cfec57a91faf149120c0a492752b151b6b120c5fef846f79ae82d0bbbe2",
+  "exams/gas_eng/main/s3.json": "7699faa409c212dc1219f5f2d0dae3d110243ba390c462120f1289d1177a9d7b",
+  "audio_index": "f80e5b48dbb64a7c91656dd38e6de3310ede0b93bf7c496f81a1b9be95ded7e5",
   "catalog": "4fcf2ed100fd05847cb8a0d9b8a0108f318f451778d1f168073612300bfa2747"
  },
  "iconMode": "copied",
  "files": 19,
- "distBytes": 1911633,
- "distMB": 1.82
+ "distBytes": 2820270,
+ "distMB": 2.69
 }

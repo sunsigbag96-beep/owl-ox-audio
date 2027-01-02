@@ -3,13 +3,13 @@
  "examId": "gas_eng",
  "order": 42,
  "name": "가스기사",
- "nameLong": "가스기사 필기 4과목 80문항(v7.1 정예) — 한국산업인력공단 큐넷 가스기사 시험 (2027 개편)",
+ "nameLong": "가스기사 필기 기출 OX 500행(125문항 × 4선지 · 4과목 65단원 125개념 · 자체 창작 0) — 한국산업인력공단(Q-Net) 가스기사 필기 (2027 개편 4과목 80문항·2시간)",
  "shortName": "가스기사OX",
  "appTitle": "부엉이 가스기사 기출 OX 문제집",
  "appName": "부엉이 가스기사 기출 OX 문제집",
- "description": "가스기사 필기 4과목(가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용) v7.1 정예 80문항을 O/X로 익히는 문제집. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·마스터 모드·아나운서 음성. 2027 개편 4과목 80문항 체계의 핵심 쟁점만 담은 v7.1 정예 범위 한정판이에요.",
+ "description": "가스기사 필기 4과목(가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용) 문제집. 공개 기출 복원본 2025년 1회·2회·3회 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 4과목 65단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 2027년 1월 1일부터 가스기사 필기는 4과목 80문항·2시간(과목당 20문항)으로 시행되며, 수록 기출은 2025년 공개 복원본(구 5과목 시행)을 현행 4과목으로 재분류해 매핑했어요. 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
  "brand": {
-  "sub": "필기 4과목 80문항 · v7.1 정예",
+  "sub": "필기 4과목 · 1:1 OX 500 · 125개념",
   "mascotVariant": {
    "id": "cobalt-gas",
    "label": "딥 코발트 가스 부엉이",
@@ -43,8 +43,8 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국산업인력공단 가스기사 출제기준(2027.1.1~2029.12.31 · 2027 개편 4과목 80문항·2시간 — 가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용) · 2026-12-28 현행 법령·KGS Code 기준 · 4과목 핵심 쟁점 v7.1 정예 80문항 범위 한정판 · 2026-12-28 확인",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국산업인력공단 가스기사 출제기준(2027.1.1~2029.12.31 · 2027 개편 4과목 80문항·2시간 — 가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용, 과목당 20문항) 확인(2027-01-02) · 공개 기출 복원본 2025년 1회·2회·3회 125문항 4지선다 1:1 OX 500행 · 4과목 65단원 125개념 · 자체 창작 0 · 수록 기출은 구 5과목 시행(2025년) 복원본을 현행 4과목으로 재분류 · 2027-01-02",
+  "builtAt": "2027-01-02",
   "allowShort": false
  },
  "rounds": [
@@ -60,7 +60,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27) · 큐넷 가스기사 시험일정 확인(2026-12-28) — 2027년 정기 기사 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험(CBT) 2027-02-12~03-02 · 필기 합격발표 2027-03-10 · 실기 원서접수 2027-03-22~03-25 · 실기시험 2027-04-17~05-04 · 최종 합격발표 1차 2027-06-04 / 2차 2027-06-11 · 연 3회(제1~3회) · 제3회 필답형 실기 2027-11-06(토) 1부(09:30)",
-  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 2027년 1월 1일부터 가스기사 필기는 4과목 80문항·2시간(가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용)으로 바뀌어요. 이 앱은 4과목 핵심 쟁점 v7.1 정예 80문항만 담은 범위 한정판이에요. 회차별 시험장·변경 여부는 큐넷 공고에서 확인해 주세요.",
+  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 2027년 1월 1일부터 가스기사 필기는 4과목 80문항·2시간(가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용)으로 바뀌어요. 이 앱은 2025년 공개 기출 복원본 125문항을 4과목 65단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)을 담았어요. 회차별 시험장·변경 여부는 큐넷 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-02-12",
@@ -77,7 +77,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 가스기사 종목안내 확인(2026-12-28) — 기사 필기: 과목당 100점 만점에 매 과목 40점 이상, 전 과목 평균 60점 이상 · 2027-01-01 시행 출제기준 4과목 80문항·2시간(과목당 20문항) · 이 앱은 4과목 핵심 쟁점 v7.1 정예 80문항만 담은 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 가스기사 종목안내 확인(2026-12-28) — 기사 필기: 과목당 100점 만점에 매 과목 40점 이상, 전 과목 평균 60점 이상 · 2027-01-01 시행 출제기준 4과목 80문항·2시간(과목당 20문항) · 이 앱은 2025년 공개 기출 복원본 125문항 4지선다 1:1 OX 500행(4과목 65단원 125개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -85,7 +85,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "가스기사 필기는 2027년 1월 1일부터 4과목(가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용) 과목당 20문항 총 80문항·2시간이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 실기는 가스 실무(복합형)예요. 이 앱은 4과목 핵심 쟁점 v7.1 정예 80문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "가스기사 필기는 2027년 1월 1일부터 4과목(가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용) 과목당 20문항 총 80문항·2시간이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 실기는 가스 실무(복합형)예요. 이 앱은 2025년 공개 기출 복원본 125문항을 4과목 65단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 수록 기출은 구 5과목 시행 당시(2025년 1회·2회·3회)의 공개 기출 복원본을 현행 4과목으로 재분류한 것이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -94,7 +94,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "gas_eng_v7"
+   "gas_eng_v7",
+   "gas_eng_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -181,46 +182,46 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceShort": "가스기사 출제기준(Q-Net · 2027 개편 4과목) 기반 자체 창작 변형 v7.1 정예 80문항",
-  "sourceNotice": "이 앱의 문항은 한국산업인력공단 가스기사 필기 출제기준(2027.1.1~2029.12.31 · 2027 개편 4과목 80문항·2시간 — 가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용)과 2026-12-28 현행 법령·KGS Code 기준을 바탕으로 직접 작성한 자체 창작 변형 v7.1 정예 80문항입니다. 실제 필기 4과목 80문항과 문항 수·과목 구성은 같지만 출제 범위 전체를 담은 완결판이 아니며, 기출문제의 복제가 아닙니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단(Q-Net) · 가스기사 공개 기출 복원본 2025년 1회·2회·3회 125문항(silgi.kr)",
+  "sourceShort": "가스기사 필기 공개 기출 복원본 2025년 1회·2회·3회 125문항 4지선다 1:1 OX 500행(4과목 65단원 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 가스기사 필기 공개 기출 복원본 2025년 1회(43문항)·2회(42문항)·3회(40문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 출처는 silgi.kr 공개 기출 복원본으로, CBT 문제은행 방식이라 공식 원문·확정답안과의 직접 대조는 불가능하며 복원본 정답표와 전 문항을 대조하고 계산 문항은 검산했습니다. 수록 기출은 2025년(구 5과목 시행) 공개 복원본을 2027년 개편 4과목(가스 법령 활용·가스사고 예방관리·가스설비 관리·가스 특성 활용)으로 재분류해 매핑한 것이며, 2027년 신설 수소 법령·수소용품 항목은 대응 기출이 없어 개념 방을 만들지 않았습니다. 원문 라이선스는 확인되지 않아 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)이고 함정·출처(e[2])는 음성에서 제외합니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 80,
+ "total": 500,
  "counts": {
-  "ox": 80,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 80,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "1과목 가스 법령 활용",
+   "name": "가스 법령 활용",
    "round": "필기",
-   "total": 20,
+   "total": 128,
    "counts": {
-    "ox": 20,
+    "ox": 128,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 128,
    "audioCounts": {
-    "ox": 20,
+    "ox": 128,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 128,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "고압가스안전관리법 활용",
+     "name": "용기 충전 기준",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -239,45 +240,45 @@
     },
     {
      "ui": 1,
-     "name": "도시가스사업법 활용",
-     "total": 4,
+     "name": "액화석유가스 사용시설",
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "수소법 활용",
-     "total": 4,
+     "name": "고압가스 운반 기준",
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "용기·특정설비 검사와 KGS 코드",
+     "name": "고압가스 제조시설 검사",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -296,7 +297,349 @@
     },
     {
      "ui": 4,
-     "name": "액화석유가스법 활용",
+     "name": "특정고압가스 사용시설",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "고압가스 냉동제조시설",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "고압가스 특정제조시설",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "가스 공급자 안전점검",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "고압가스 일반제조시설",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "고압가스 제조 기준",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "압축천연가스 충전시설",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "도시가스 공급시설",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "공기액화분리설비 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "안전성평가 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "액화석유가스 저장시설",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "도시가스시설 검사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "고압가스 설비 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "액화석유가스 조정기 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "고압가스용 안전밸브 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "의료용 가스 용기 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "고압가스 이송 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "액화가스 저장시설",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "액화석유가스 충전시설",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -318,47 +661,47 @@
   },
   {
    "si": 1,
-   "name": "2과목 가스사고 예방관리",
+   "name": "가스사고 예방관리",
    "round": "필기",
-   "total": 20,
+   "total": 124,
    "counts": {
-    "ox": 20,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 124,
    "audioCounts": {
-    "ox": 20,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 124,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "유체 정역학·동역학",
-     "total": 4,
+     "name": "압축성 유동",
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "연소계산",
+     "name": "유량 계산",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -377,26 +720,26 @@
     },
     {
      "ui": 2,
-     "name": "방식·비파괴검사·내진",
-     "total": 4,
+     "name": "점성",
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "폭발 방지",
+     "name": "관내 흐름 판정",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -415,7 +758,368 @@
     },
     {
      "ui": 4,
-     "name": "안전성 평가",
+     "name": "연소 형태",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "착화와 폭발",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "화염과 연소 현상",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "연소 계산",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "연소 현상",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "관로 에너지",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "베르누이와 에너지",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "경계층",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "열역학 과정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "연소 공기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "화재와 폭발 현상",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "열역학",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "열역학 기초",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "관내 층류",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "입자와 항력",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "유체 정역학",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "화재 현상",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 21,
+     "name": "폭굉",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 22,
+     "name": "불활성화",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 23,
+     "name": "가스 누출 거동",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -437,118 +1141,175 @@
   },
   {
    "si": 2,
-   "name": "3과목 가스설비 관리",
+   "name": "가스설비 관리",
    "round": "필기",
-   "total": 20,
+   "total": 124,
    "counts": {
-    "ox": 20,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 124,
    "audioCounts": {
-    "ox": 20,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 124,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "설비 유지관리",
-     "total": 4,
+     "name": "저온장치",
+     "total": 36,
      "counts": {
-      "ox": 4,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 36,
      "audioCounts": {
-      "ox": 4,
+      "ox": 36,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 36,
+     "oxWithAudio": 36,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "가스용 기기·수소용품",
-     "total": 4,
+     "name": "펌프",
+     "total": 28,
      "counts": {
-      "ox": 4,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 4,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 28,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "설계·시공관리",
-     "total": 4,
+     "name": "조정기",
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "압축기·펌프·저온장치",
-     "total": 4,
+     "name": "저장탱크",
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "정압기·압력조정기",
-     "total": 4,
+     "name": "밸브",
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "배관",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "압축기",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "기화기",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     }
    ],
@@ -556,85 +1317,123 @@
   },
   {
    "si": 3,
-   "name": "4과목 가스 특성 활용",
+   "name": "가스 특성 활용",
    "round": "필기",
-   "total": 20,
+   "total": 124,
    "counts": {
-    "ox": 20,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 20,
+   "withAudio": 124,
    "audioCounts": {
-    "ox": 20,
+    "ox": 124,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 20,
+   "oxWithAudio": 124,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "가스계측",
-     "total": 4,
+     "name": "온도 계측",
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "열역학 법칙",
-     "total": 4,
+     "name": "가스분석",
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "가스동력·냉동 사이클",
-     "total": 4,
+     "name": "유량 계측",
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "가스의 성질·품질",
+     "name": "가스미터",
+     "total": 32,
+     "counts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 32,
+     "audioCounts": {
+      "ox": 32,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 32,
+     "oxWithAudio": 32,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "압력 계측",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "가스검지",
      "total": 4,
      "counts": {
       "ox": 4,
@@ -652,8 +1451,65 @@
      "hiddenShort": 0
     },
     {
-     "ui": 4,
-     "name": "이상기체·상태식",
+     "ui": 6,
+     "name": "액면 계측",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "습도 계측",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "계측 기초",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "자동제어",
      "total": 4,
      "counts": {
       "ox": 4,
