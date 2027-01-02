@@ -2,16 +2,16 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "720538a1",
- "cacheName": "owl-frame-admin_scrivener-720538a1",
- "total": 2957,
+ "builtAt": "2027-01-02T14:58:26+09:00",
+ "buildHash": "dba38969",
+ "cacheName": "owl-frame-admin_scrivener-dba38969",
+ "total": 3221,
  "counts": {
-  "ox": 2957,
+  "ox": 3221,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2949,
+ "withAudio": 3213,
  "noAudioItems": 8,
  "hiddenShort": 0,
  "subjects": [
@@ -19,8 +19,8 @@
    "si": 0,
    "name": "민법(총칙)",
    "round": "1차",
-   "total": 986,
-   "withAudio": 985,
+   "total": 1078,
+   "withAudio": 1077,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -29,8 +29,8 @@
    "si": 1,
    "name": "행정법",
    "round": "1차",
-   "total": 1046,
-   "withAudio": 1043,
+   "total": 1134,
+   "withAudio": 1131,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 7
@@ -39,8 +39,8 @@
    "si": 2,
    "name": "행정학개론",
    "round": "1차",
-   "total": 925,
-   "withAudio": 921,
+   "total": 1009,
+   "withAudio": 1005,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -48,30 +48,31 @@
  ],
  "units": 20,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "r4 누적 병합 — DOKDOK_237 행정사 1차 r4 500행(125문항) 중 기존 라이브(haengjeongsa_all/1cha) 수록분과 같은 문항 59문항(236행 · 2023년 제11회 같은 과목·번호 56문항 + 조합형 3문항)을 중복 제외 → 2023년 제11회 신규 15문항 + 2026년 제14회 51문항 = 66문항 × 4선지 = 264행 추가 (누적 3,221행 · 3,141 기출 + 80 자체 창작 · 제14회 새 회차) · aud admin1_r4_20270102 (DOKDOK_AUDIO_42 1,056 mp3 → 2청크×여·남 4 m4a) · withAudio 3,213/3,221 · concepts 89 유지(기존 개념방 47곳에 매핑 · 새 개념방 0) · app.js·styles.css 무변경 · r4 원문에 difficulty 없음(264행 missing) · 공개 복원본 정답(공식 정답표 원본 미대조)",
+ "conceptRooms": 89,
  "difficulty": {
-  "total": 2957,
+  "total": 3221,
   "fromSource": 2957,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 264,
   "distribution": {
    "easy": 1049,
    "medium": 1745,
    "hard": 163
   },
-  "mapFile": "/workspace/work/owl-app-frame/config/difficulty/admin_scrivener.json",
-  "mapEntries": 80,
+  "mapFile": "",
+  "mapEntries": 0,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/admin_scrivener/main/s0.json": "f16578eec63e1b510b8730bb34dbb88cef8b4ef0e8e491daa894e5eef0c8d4e4",
-  "exams/admin_scrivener/main/s1.json": "fde25e19a0e4ec09a4139a22ddd2a4aec5747ba6992eebd523348c9b368d2035",
-  "exams/admin_scrivener/main/s2.json": "29cfa928d9c045cab133f6724d4397f2545981b85dc7e5ed2af8b99320586a36",
-  "audio_index": "7816c757602009eb2fdbf0de4d2e333d4804bd8ad7ec260ddca2a5a144f426f8",
+  "exams/admin_scrivener/main/s0.json": "3fb91cb161452c0221a15a09a7ca9850ae7b3c4bdffe3dd0c68ec5823e7f8c19",
+  "exams/admin_scrivener/main/s1.json": "73901a330716853e6ea73c86ccabcf00304d89413946f2e471231dc0bb5a84de",
+  "exams/admin_scrivener/main/s2.json": "37eccccd76c0e15125e78b18b227f8fa9f28c6751e84de63c255506f173e82f9",
+  "audio_index": "517175a7f7382b42ff7a07811caa4a1422a9ee1525bee0fac938074c16456331",
   "catalog": "82c21e1dccd1f3c3409c25fb74517eab31c52e10ff0defa4d2378a4a168b4af5"
  },
  "iconMode": "copied",
- "files": 18,
- "distBytes": 10341595,
- "distMB": 9.86
+ "files": 17,
+ "distBytes": 11304039,
+ "distMB": 10.78
 }

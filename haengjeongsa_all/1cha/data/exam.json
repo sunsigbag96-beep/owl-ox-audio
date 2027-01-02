@@ -3,13 +3,13 @@
  "examId": "admin_scrivener",
  "order": 27,
  "name": "행정사 1차 핵심",
- "nameLong": "행정사 1차 핵심 — 민법(총칙)·행정법·행정학개론 3과목 · 1:1 OX 2,957문항(기출 2,877 + 자체 창작 80)",
+ "nameLong": "행정사 1차 핵심 — 민법(총칙)·행정법·행정학개론 3과목 · 1:1 OX 3,221문항(Q-Net 기출 2,877 + r4 복원본 264 + 자체 창작 80)",
  "shortName": "행정사1차OX",
  "appTitle": "부엉이 행정사 1차 핵심 기출 OX 문제집",
  "appName": "부엉이 행정사 1차 핵심 기출 OX 문제집",
- "description": "행정사 1차 3과목(민법(총칙)·행정법·행정학개론) Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(기출 2,877 + 기존 자체 창작 80문항)을 세부 개념 89개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 2,949문항(8문항 준비 중).",
+ "description": "행정사 1차 3과목(민법(총칙)·행정법·행정학개론) Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,877문항 + 2027-01-02 누적 추가 r4 66문항(264행 · 2023년 제11회 신규 15문항 + 2026년 제14회 51문항 · 4선지 · 공개 복원본 · 한국산업인력공단 공식 정답표 원본 미대조) + 기존 자체 창작 80문항 = 총 3,221문항을 세부 개념 89개로 매핑한 문제집. 모든 문항이 발문 없는 1:1 OX 평서문. 3단 해설·오답노트·마스터 모드·빈출도 별표(★~★★★)·난이도·과목별 성취도·아나운서 음성 3,213문항(8문항 준비 중).",
  "brand": {
-  "sub": "1차 3과목 · 1:1 OX 2,957 · 89개념",
+  "sub": "1차 3과목 · 1:1 OX 3,221 · 89개념",
   "mascotVariant": {
    "id": "admin",
    "label": "딥 바이올렛 행정 부엉이",
@@ -43,7 +43,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "행정사법 시행령 별표 1(2026년 시행 기준 · 1차 민법(총칙)·행정법·행정학개론(지방자치행정 포함)) · 2026-12-28 현행 법령 기준 · Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(기출 2,877 + 자체 창작 80) · 3과목 89개념 · 2026-12-28 확인",
+  "lawAsOf": "행정사법 시행령 별표 1(2026년 시행 기준 · 1차 민법(총칙)·행정법·행정학개론(지방자치행정 포함)) · 2026-12-28 현행 법령 기준 · Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,877문항 + r4 공개 복원본 264행(2023년 제11회 신규 15문항 + 2026년 제14회 51문항 · 공식 정답표 원본 미대조) + 자체 창작 80 = 3,221문항 · 3과목 20중단원 89개념 · 2026-12-28 확인 · 2027-01-02 r4 누적 추가",
   "builtAt": "2026-12-29",
   "allowShort": false
  },
@@ -59,7 +59,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-08 재공고 · 2026-12-28 확인) — 2027년 제15회 행정사 · 1차 정기접수 2027-04-12~04-16(빈자리 접수 없음) · 1차 시험 2027-05-29(토) · 1차 합격자 발표 2027-06-30(수) · 2차 정기접수 2027-07-26~07-30 · 2차 시험 2027-10-02(토) · 최종 합격자 발표 2027-12-15(수) · 최종 일정·시험지역은 제15회 시행계획 공고에서 확정",
-  "caution": "2027년 제15회 행정사 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역·수험자 유의사항은 제15회 시행계획 공고와 큐넷에서 다시 확인해 주세요. 1차는 민법(총칙)·행정법·행정학개론 3과목 75문항 75분이고, 이 앱은 Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(3과목 20중단원 89개념 · 기출 2,877 + 자체 창작 80)을 담았어요.",
+  "caution": "2027년 제15회 행정사 일정은 한국산업인력공단 사전공고 기준이에요. 최종 일정·시험지역·수험자 유의사항은 제15회 시행계획 공고와 큐넷에서 다시 확인해 주세요. 1차는 민법(총칙)·행정법·행정학개론 3과목 75문항 75분이고, 이 앱은 Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,877문항 + r4 공개 복원본 264행(2023년 제11회 신규 15문항 + 2026년 제14회 51문항) + 자체 창작 80 = 3,221문항(3과목 20중단원 89개념)을 담았어요. 2027-01-02 r4 66문항(264행 · 제11회 15·제14회 51 · 공개 복원본)을 누적 추가했어요.",
   "sessions": {
    "1차": {
     "examDate": "2027-05-29",
@@ -76,7 +76,7 @@
   }
  },
  "passCriteria": {
-  "basis": "행정사법 시행령 제17조 제1항(제1차시험 합격자 결정) · 제9조 및 별표 1(시험과목) · 제8조(시험의 실시·공고) · 한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-08 재공고) · 큐넷(Q-net) 행정사 시험 안내(2026-12-28 확인) — 1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목, 과목당 25문항 총 75문항·75분(제14회 시행계획 기준) · 과목당 100점 만점에 모든 과목 40점 이상이면서 전 과목 평균 60점 이상이면 합격(절대평가) · 이 앱은 1:1 OX 2,957문항(기출 2,877 + 자체 창작 80 · 3과목 89개념) — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "행정사법 시행령 제17조 제1항(제1차시험 합격자 결정) · 제9조 및 별표 1(시험과목) · 제8조(시험의 실시·공고) · 한국산업인력공단 「2027년도 국가전문자격시험 시행일정 사전공고」(공고 제2026-192호, 2026-11-27 · 2026-12-08 재공고) · 큐넷(Q-net) 행정사 시험 안내(2026-12-28 확인) — 1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목, 과목당 25문항 총 75문항·75분(제14회 시행계획 기준) · 과목당 100점 만점에 모든 과목 40점 이상이면서 전 과목 평균 60점 이상이면 합격(절대평가) · 이 앱은 1:1 OX 3,221문항(Q-Net 기출 2,877 + r4 공개 복원본 264 + 자체 창작 80 · 3과목 89개념) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "1차": {
     "type": "절대평가",
@@ -84,7 +84,7 @@
      "각 과목 100점 만점 · 과목당 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "행정사 1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목 각 25문항 총 75문항 75분이고, 모든 과목 40점 이상이면서 전 과목 평균 60점 이상이면 합격이에요(행정사법 시행령 제17조 제1항). 이 앱은 Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(3과목 20중단원 89개념 · 기출 2,877 + 자체 창작 80)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "행정사 1차는 민법(총칙)·행정법·행정학개론(지방자치행정 포함) 3과목 각 25문항 총 75문항 75분이고, 모든 과목 40점 이상이면서 전 과목 평균 60점 이상이면 합격이에요(행정사법 시행령 제17조 제1항). 이 앱은 Q-Net 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,877문항 + r4 공개 복원본 264행(2023년 제11회 신규 15문항 + 2026년 제14회 51문항) + 자체 창작 80 = 3,221문항(3과목 20중단원 89개념)을 담았으며, 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -103,7 +103,8 @@
    "qonly_admin1_20261230_w5",
    "qonly_admin1_20261230_w6",
    "haengjeongsa_rerecord_20270101",
-   "muse33_rerecord_20270101"
+   "muse33_rerecord_20270101",
+   "admin1_r4_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -191,38 +192,38 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "행정안전부·한국산업인력공단(큐넷) · 행정사 1차 시험과목(행정사법 시행령 별표 1)",
-  "sourceShort": "Q-Net 행정사 1차 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,957문항(기출 2,877 + 자체 창작 변형 80)",
-  "sourceNotice": "이 앱의 기출 1:1 OX 2,877문항은 한국산업인력공단 Q-Net에 공개된 행정사 1차 제3~13회(2015~2025, 11회차) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 제14회(2026)는 원문 이미지 스캔으로, 복수정답 문항은 제외했습니다. (제8회(2020)는 원문 이미지 스캔을 OCR로 판독해 수록했습니다.) 기존 자체 창작 변형 80문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 행정안전부·한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+  "sourceShort": "Q-Net 행정사 1차 공개 기출 제3~13회(2015~2025, 11회차) 5선지 1:1 OX 2,877문항 + r4 공개 복원본 264행(2023년 제11회 15문항·2026년 제14회 51문항 · 4선지 · 공식 정답표 원본 미대조) + 자체 창작 변형 80 = 3,221문항",
+  "sourceNotice": "이 앱의 기출 1:1 OX 2,877문항은 한국산업인력공단 Q-Net에 공개된 행정사 1차 제3~13회(2015~2025, 11회차) 기출문제를 보기별로 대조해 O/X 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 제14회(2026)는 원래 Q-Net 원문 이미지 스캔으로 수록하지 않았으나, 2027-01-02 r4 로 공개 복원본(2026년 제14회 51문항)을 누적 추가했습니다. 복수정답 문항은 제외했습니다. (제8회(2020)는 원문 이미지 스캔을 OCR로 판독해 수록했습니다.) 기존 자체 창작 변형 80문항(아나운서 음성 포함)도 그대로 보존되어 있습니다. 행정안전부·한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다. 2027-01-02 누적 추가된 r4 66문항(264행 · 2023년 제11회 신규 15문항 + 2026년 제14회 51문항)은 공개 복원본(프리라이딩 2023/2026 · 2026 행정학개론 일부 문항은 위퀴즈·큐테스트·홍라이프 복원본으로 교차 확인) 표기 정답을 전사한 것으로, 한국산업인력공단 공식 문제지·정답표 원본 파일을 직접 대조하지 않았습니다(공개 복원본 정답 · 라이선스 미확인 · 문항당 4선지로 비정답 1선지 생략). r4 125문항 중 라이브 기수록분과 같은 문항 59문항(2023년 제11회 236행)은 중복 제외했습니다."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 2957,
+ "total": 3221,
  "counts": {
-  "ox": 2957,
+  "ox": 3221,
   "calc": 0,
   "short": 0
  },
- "withAudio": 2949,
+ "withAudio": 3213,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "민법(총칙)",
    "round": "1차",
-   "total": 986,
+   "total": 1078,
    "counts": {
-    "ox": 986,
+    "ox": 1078,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 985,
+   "withAudio": 1077,
    "audioCounts": {
-    "ox": 985,
+    "ox": 1077,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 985,
+   "oxWithAudio": 1077,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -230,96 +231,96 @@
     {
      "ui": 0,
      "name": "통칙",
-     "total": 69,
+     "total": 77,
      "counts": {
-      "ox": 69,
+      "ox": 77,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 69,
+     "withAudio": 77,
      "audioCounts": {
-      "ox": 69,
+      "ox": 77,
       "calc": 0,
       "short": 0
      },
-     "ox": 69,
-     "oxWithAudio": 69,
+     "ox": 77,
+     "oxWithAudio": 77,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "자연인",
-     "total": 104,
+     "total": 112,
      "counts": {
-      "ox": 104,
+      "ox": 112,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 104,
+     "withAudio": 112,
      "audioCounts": {
-      "ox": 104,
+      "ox": 112,
       "calc": 0,
       "short": 0
      },
-     "ox": 104,
-     "oxWithAudio": 104,
+     "ox": 112,
+     "oxWithAudio": 112,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "법인",
-     "total": 132,
+     "total": 144,
      "counts": {
-      "ox": 132,
+      "ox": 144,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 132,
+     "withAudio": 144,
      "audioCounts": {
-      "ox": 132,
+      "ox": 144,
       "calc": 0,
       "short": 0
      },
-     "ox": 132,
-     "oxWithAudio": 132,
+     "ox": 144,
+     "oxWithAudio": 144,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "물건",
-     "total": 47,
+     "total": 55,
      "counts": {
-      "ox": 47,
+      "ox": 55,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 47,
+     "withAudio": 55,
      "audioCounts": {
-      "ox": 47,
+      "ox": 55,
       "calc": 0,
       "short": 0
      },
-     "ox": 47,
-     "oxWithAudio": 47,
+     "ox": 55,
+     "oxWithAudio": 55,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "법률행위",
-     "total": 479,
+     "total": 531,
      "counts": {
-      "ox": 479,
+      "ox": 531,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 478,
+     "withAudio": 530,
      "audioCounts": {
-      "ox": 478,
+      "ox": 530,
       "calc": 0,
       "short": 0
      },
-     "ox": 479,
-     "oxWithAudio": 478,
+     "ox": 531,
+     "oxWithAudio": 530,
      "hiddenShort": 0
     },
     {
@@ -344,20 +345,20 @@
     {
      "ui": 6,
      "name": "소멸시효",
-     "total": 110,
+     "total": 114,
      "counts": {
-      "ox": 110,
+      "ox": 114,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 110,
+     "withAudio": 114,
      "audioCounts": {
-      "ox": 110,
+      "ox": 114,
       "calc": 0,
       "short": 0
      },
-     "ox": 110,
-     "oxWithAudio": 110,
+     "ox": 114,
+     "oxWithAudio": 114,
      "hiddenShort": 0
     }
    ],
@@ -367,19 +368,19 @@
    "si": 1,
    "name": "행정법",
    "round": "1차",
-   "total": 1046,
+   "total": 1134,
    "counts": {
-    "ox": 1046,
+    "ox": 1134,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 1043,
+   "withAudio": 1131,
    "audioCounts": {
-    "ox": 1043,
+    "ox": 1131,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 1043,
+   "oxWithAudio": 1131,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -387,201 +388,6 @@
     {
      "ui": 0,
      "name": "행정법 통칙",
-     "total": 105,
-     "counts": {
-      "ox": 105,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 105,
-     "audioCounts": {
-      "ox": 105,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 105,
-     "oxWithAudio": 105,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "행정작용법",
-     "total": 193,
-     "counts": {
-      "ox": 193,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 193,
-     "audioCounts": {
-      "ox": 193,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 193,
-     "oxWithAudio": 193,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "행정절차·정보공개",
-     "total": 122,
-     "counts": {
-      "ox": 122,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 122,
-     "audioCounts": {
-      "ox": 122,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 122,
-     "oxWithAudio": 122,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "실효성 확보수단",
-     "total": 94,
-     "counts": {
-      "ox": 94,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 94,
-     "audioCounts": {
-      "ox": 94,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 94,
-     "oxWithAudio": 94,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "행정상 손해전보",
-     "total": 90,
-     "counts": {
-      "ox": 90,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 90,
-     "audioCounts": {
-      "ox": 90,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 90,
-     "oxWithAudio": 90,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "행정쟁송",
-     "total": 170,
-     "counts": {
-      "ox": 170,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 170,
-     "audioCounts": {
-      "ox": 170,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 170,
-     "oxWithAudio": 170,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 6,
-     "name": "행정조직·공무원·특별행정",
-     "total": 272,
-     "counts": {
-      "ox": 272,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 269,
-     "audioCounts": {
-      "ox": 269,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 272,
-     "oxWithAudio": 269,
-     "hiddenShort": 0
-    }
-   ],
-   "parts": []
-  },
-  {
-   "si": 2,
-   "name": "행정학개론",
-   "round": "1차",
-   "total": 925,
-   "counts": {
-    "ox": 925,
-    "calc": 0,
-    "short": 0
-   },
-   "withAudio": 921,
-   "audioCounts": {
-    "ox": 921,
-    "calc": 0,
-    "short": 0
-   },
-   "oxWithAudio": 921,
-   "audioComplete": false,
-   "allowShort": false,
-   "hiddenShort": 0,
-   "units": [
-    {
-     "ui": 0,
-     "name": "행정학 기초",
-     "total": 199,
-     "counts": {
-      "ox": 199,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 199,
-     "audioCounts": {
-      "ox": 199,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 199,
-     "oxWithAudio": 199,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 1,
-     "name": "정책학",
-     "total": 126,
-     "counts": {
-      "ox": 126,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 126,
-     "audioCounts": {
-      "ox": 126,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 126,
-     "oxWithAudio": 126,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "조직이론",
      "total": 117,
      "counts": {
       "ox": 117,
@@ -599,60 +405,255 @@
      "hiddenShort": 0
     },
     {
+     "ui": 1,
+     "name": "행정작용법",
+     "total": 221,
+     "counts": {
+      "ox": 221,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 221,
+     "audioCounts": {
+      "ox": 221,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 221,
+     "oxWithAudio": 221,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "행정절차·정보공개",
+     "total": 130,
+     "counts": {
+      "ox": 130,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 130,
+     "audioCounts": {
+      "ox": 130,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 130,
+     "oxWithAudio": 130,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "실효성 확보수단",
+     "total": 102,
+     "counts": {
+      "ox": 102,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 102,
+     "audioCounts": {
+      "ox": 102,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 102,
+     "oxWithAudio": 102,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "행정상 손해전보",
+     "total": 98,
+     "counts": {
+      "ox": 98,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 98,
+     "audioCounts": {
+      "ox": 98,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 98,
+     "oxWithAudio": 98,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "행정쟁송",
+     "total": 182,
+     "counts": {
+      "ox": 182,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 182,
+     "audioCounts": {
+      "ox": 182,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 182,
+     "oxWithAudio": 182,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "행정조직·공무원·특별행정",
+     "total": 284,
+     "counts": {
+      "ox": 284,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 281,
+     "audioCounts": {
+      "ox": 281,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 284,
+     "oxWithAudio": 281,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "행정학개론",
+   "round": "1차",
+   "total": 1009,
+   "counts": {
+    "ox": 1009,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 1005,
+   "audioCounts": {
+    "ox": 1005,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 1005,
+   "audioComplete": false,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "행정학 기초",
+     "total": 223,
+     "counts": {
+      "ox": 223,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 223,
+     "audioCounts": {
+      "ox": 223,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 223,
+     "oxWithAudio": 223,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "정책학",
+     "total": 142,
+     "counts": {
+      "ox": 142,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 142,
+     "audioCounts": {
+      "ox": 142,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 142,
+     "oxWithAudio": 142,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "조직이론",
+     "total": 133,
+     "counts": {
+      "ox": 133,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 133,
+     "audioCounts": {
+      "ox": 133,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 133,
+     "oxWithAudio": 133,
+     "hiddenShort": 0
+    },
+    {
      "ui": 3,
      "name": "인사행정",
-     "total": 132,
+     "total": 148,
      "counts": {
-      "ox": 132,
+      "ox": 148,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 132,
+     "withAudio": 148,
      "audioCounts": {
-      "ox": 132,
+      "ox": 148,
       "calc": 0,
       "short": 0
      },
-     "ox": 132,
-     "oxWithAudio": 132,
+     "ox": 148,
+     "oxWithAudio": 148,
      "hiddenShort": 0
     },
     {
      "ui": 4,
      "name": "재무행정",
-     "total": 93,
+     "total": 97,
      "counts": {
-      "ox": 93,
+      "ox": 97,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 91,
+     "withAudio": 95,
      "audioCounts": {
-      "ox": 91,
+      "ox": 95,
       "calc": 0,
       "short": 0
      },
-     "ox": 93,
-     "oxWithAudio": 91,
+     "ox": 97,
+     "oxWithAudio": 95,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "행정환류·개혁·지방자치",
-     "total": 258,
+     "total": 266,
      "counts": {
-      "ox": 258,
+      "ox": 266,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 256,
+     "withAudio": 264,
      "audioCounts": {
-      "ox": 256,
+      "ox": 264,
       "calc": 0,
       "short": 0
      },
-     "ox": 258,
-     "oxWithAudio": 256,
+     "ox": 266,
+     "oxWithAudio": 264,
      "hiddenShort": 0
     }
    ],
