@@ -1,0 +1,79 @@
+{
+ "examId": "cook_west_tech",
+ "order": 115,
+ "name": "양식조리기능사",
+ "builtAt": "2027-01-02T20:06:45+09:00",
+ "buildHash": "eeb59a84",
+ "cacheName": "owl-frame-cook_west_tech-eeb59a84",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "양식 재료관리, 음식조리 및 위생관리",
+   "round": "필기",
+   "total": 500,
+   "withAudio": 500,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 5
+  }
+ ],
+ "units": 5,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 양식조리기능사(cook_west_tech · 115호 · 2027-01-02) · 루트 표준 프레임 + cook_west_tech 고유 3색 테마 · BANGGLE_194 500행(125문항 × 4선지 · 단일 과목 5단원 125개념 · 공개 기출 복원) · BANGGLE_AUDIO_21 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 196,
+   "medium": 288,
+   "hard": 16
+  },
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_194 500행에 difficulty 필드가 있어(easy 196·medium 288·hard 16) 그대로 반영했다. 개념 125개마다 난이도가 1종뿐이라 마스터 == 엑기스 == 125이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "cook_west_tech_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 763eba006a · cook_west_tech_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "5d5dfd00bb7e4765cca22202122b2edc1ea370e9e78a5dc2dd835657611f56e1",
+  "data/ach-index.json": "e1082155ed4c040699bc3298b1bb0c0d031dd185714d46749045603513dc1dc5",
+  "data/audio/index.json": "14c181aae2576427b5fb655e62fffd0fc8e6d71e67dbe424b2a4123984c66c26",
+  "data/exam.json": "25c4f282151e559d274ecae52e3d25101a51b826ca80019af151e48c568c1e33",
+  "data/neighbors.json": "03bdfe018801ae25dbe05bdd8426fa289e8b4fa7ed7853cbbe80643def38174a",
+  "data/questions/s0.json": "0177179449dee867aa0deccec3af029d3f731ed24a8d000159e80f776b9acc07",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "fbd007485d775c49d57926051dbb0c9ea57b7990ca9f94cf203b0f0132eb31f7",
+  "manifest.webmanifest": "aa9b9681c7c0a3b24698d924317f80ebcbc532e2ee23bd83b25522b44e1230d2",
+  "styles.css": "53b075fa87fdc9be74feafa1581c7e27aac20d3202fad2582d9cc5c6b92d1566",
+  "sw.js": "6cf432da7ee7237cfd57d72dfd21008fda314788610279f9d925b8e42c1a993e"
+ },
+ "iconMode": "copied",
+ "files": 17,
+ "distBytes": 2922242,
+ "distMB": 2.79
+}
