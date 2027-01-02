@@ -2,24 +2,24 @@
  "examId": "gong_9_korean",
  "order": 35,
  "name": "9급 국어",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "bde3c1c0",
- "cacheName": "owl-frame-gong_9_korean-bde3c1c0",
- "total": 198,
+ "builtAt": "2027-01-02T17:43:01+09:00",
+ "buildHash": "60b2bf85",
+ "cacheName": "owl-frame-gong_9_korean-60b2bf85",
+ "total": 698,
  "counts": {
-  "ox": 198,
+  "ox": 698,
   "calc": 0,
   "short": 0
  },
- "withAudio": 195,
+ "withAudio": 695,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "어문 규범과 어법",
    "round": "필기",
-   "total": 72,
-   "withAudio": 72,
+   "total": 180,
+   "withAudio": 180,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "어휘와 한자",
    "round": "필기",
-   "total": 57,
-   "withAudio": 57,
+   "total": 145,
+   "withAudio": 145,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "비문학 독해",
    "round": "필기",
-   "total": 41,
-   "withAudio": 38,
+   "total": 193,
+   "withAudio": 190,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -48,8 +48,8 @@
    "si": 3,
    "name": "문학",
    "round": "필기",
-   "total": 6,
-   "withAudio": 6,
+   "total": 114,
+   "withAudio": 114,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -58,8 +58,8 @@
    "si": 4,
    "name": "화법과 작문",
    "round": "필기",
-   "total": 22,
-   "withAudio": 22,
+   "total": 66,
+   "withAudio": 66,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 2
@@ -67,12 +67,12 @@
  ],
  "units": 11,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "2027-01-02 DOKDOK_228 9급 국어 r4 누적 병합 — 라이브 gong_9_korean(198행 · 인사혁신처 공개 기출 118 + 자체 창작 80) 유지 + 공개 복원본 r4 125문항 500행(2022~2024년 국가직·지방직·서울시) 추가 · 중복 0 · 개념방 25→34(신규 9방) · 새 500행 aud=gong_9_korean_r4_20270102",
  "difficulty": {
-  "total": 198,
+  "total": 698,
   "fromSource": 198,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 500,
   "distribution": {
    "easy": 79,
    "medium": 109,
@@ -83,16 +83,41 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/gong_9_korean/main/s0.json": "df6db1a2c0a86bf1ce6874072d5702de5724867f10a577f072315461e3565bf7",
-  "exams/gong_9_korean/main/s1.json": "98f92f3fe1d1bbf60870442e0930e873f08ebee441f5c3072062944bee026b99",
-  "exams/gong_9_korean/main/s2.json": "229665750a54f5d2ffcff5f6894e855dc230c7cd4c6727eb7efd2101c98ae466",
-  "exams/gong_9_korean/main/s3.json": "e79216ec64451d34cbfc56f5b8376888984d5b55b147b09e5c59d2fef2ee135b",
-  "exams/gong_9_korean/main/s4.json": "6a5add19564eaaa57378bb136342721dc5c01d62555cef7e8563a4a32483537c",
-  "audio_index": "1f469ded642d4665c76bc67858bc64f1e203803a12165f4a960b5ff0ebdd2d3a",
-  "catalog": "6459928bf2438171e19aeddf1837cecb1f301083ebe672111bf2de957a348875"
+  "app.js": "3965e890bbad671608960b117bbe1c20fa086ec0a4543052386229578f9ecbbf",
+  "data/ach-index.json": "6729639094117dadaeb38937cdb07857eb04a9d859520074d09088da0ab85eb4",
+  "data/audio/index.json": "a2005ebfe857d97366fa9e8281ca7906fcb2b5e36b001c59b8f14459f403da1b",
+  "data/exam.json": "6c5ccf426c37bad4d9218f322d9f011e4953390fc3cc56495e2d9578ddef957d",
+  "data/neighbors.json": "d0c8b05ba5cd8e7b794d5ab54773863652bfdd21ee667d9880ae2f7beb1637a6",
+  "data/questions/s0.json": "d29bf6f17c4130be647507e9dc7f1126a24f4b9b3753c484b9b95f132368955e",
+  "data/questions/s1.json": "ac2d43e1a3cae9fa97d0b14927635cd26466e0cd6732f0bd5400dbcb06d10814",
+  "data/questions/s2.json": "c43e6f9c2697e72737a5f78231e4d6d4dddca78fd31538d19aacf1cbcdb74dd9",
+  "data/questions/s3.json": "747540b1779fc75ff468ff5dd04780767394327b279ecd56a30e9451a7d47b68",
+  "data/questions/s4.json": "035ed5323d7ddb1f1ef2fbc83f81405571fb4c8aadf398b38cbf66a52c7a506e",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "2448718e8e096ffbe2059d953edea8fe9ce3ff9a521e182882e9283d99f4bc80",
+  "manifest.webmanifest": "8d8300d2b6a0725b43bec913c7de50fbd9e93a072d145910fc75874ded0dc831",
+  "styles.css": "eea759ef6f57c9c40928f78424d4eb04cd1464946036e00581b02ad9066207aa",
+  "sw.js": "0409ccbfd0e4f59281d674461efd3ec8ceef718d375f9d0ac4b3fec2666e6fa4"
  },
  "iconMode": "copied",
- "files": 20,
- "distBytes": 2394794,
- "distMB": 2.28
+ "files": 21,
+ "distBytes": 4079988,
+ "distMB": 3.89,
+ "conceptRooms": 34,
+ "audio": {
+  "codes": [
+   "gong_9_korean_v7",
+   "master_gong9_korean_20261230",
+   "gong_9_korean_r4_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main gong_9_korean_r4_20270102 (2청크 × 여·남 4 m4a · DOKDOK_AUDIO_33 2,000 mp3 중 유지 2,000)"
+  ]
+ }
 }
