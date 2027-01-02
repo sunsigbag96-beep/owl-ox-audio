@@ -129,7 +129,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "qonly_gong9chem_20261231_w10"
+   "qonly_gong9chem_20261231_w10",
+   "gong_9_chem_lux_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
