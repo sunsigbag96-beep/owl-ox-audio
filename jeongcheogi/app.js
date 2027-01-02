@@ -6076,6 +6076,7 @@
   function ddayChipHtml(roundName) {
     var sess = sessionOf(roundName);
     var has = sessHasDate(sess);
+    if (!sess && roundIndex(roundName) > 0) return '';
     return '<button type="button" class="dday-chip' + (has ? '' : ' tbd') + '" data-act="go" data-href="#/exam-info" aria-label="' + esc(roundName) + ' 시험 정보 보기">' +
       '<span class="dc-round">' + esc(roundName) + '</span>' +
       '<span class="dc-body">' + (has
@@ -6119,8 +6120,8 @@
         '</div>';
     }).join('');
     return '<div class="round-block">' +
-      '<div class="round-head"><span class="round-pill' + roundPillCls(round) + '">' + esc(round) + '</span><span class="round-name">' + esc(round) + ' 시험</span>' +
-      '<span class="round-date">' + (sessHasDate(d) ? dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate) : '일정 확인 중') + '</span></div>' +
+      '<div class="round-head"><span class="round-pill' + roundPillCls(round) + '">' + esc(round) + '</span><span class="round-name">' + (idx === 0 ? esc(round) + ' 시험' : '구 출제기준 기출') + '</span>' +
+      '<span class="round-date">' + (sessHasDate(d) ? dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate) : (idx === 0 ? '일정 확인 중' : '')) + '</span></div>' +
       '<div class="subj-list">' + rows + '</div></div>';
   }
 
@@ -6388,7 +6389,7 @@
     }
     var schedTxt = sessHasDate(d)
       ? roundObj.name + ' 시험일 ' + dateLabel(d.examDate) + ' (' + esc(d.examDay || '') + ') · ' + ddayText(d.examDate)
-      : roundObj.name + ' 시험일 · 일정 확인 중';
+      : (rounds.indexOf(roundObj) === 0 ? roundObj.name + ' 시험일 · 일정 확인 중' : roundObj.name + ' · 구 출제기준 5과목 공개 기출');
     return '<div class="screen narrow">' +
       topbar({ title: '과목', sub: S.meta.subjects.length + '과목 · ' + (diffOn() ? '난이도 ' + diffLabel(diffMode()) + ' · ' : '') + fmt(diffOn() ? diffExamPoolN(visibleTotal()) : visibleTotal()) + '문항 · 과목을 누르면 단원별로 골라 풀어요' }) +
       essenceToggleHTML(true) +
@@ -9402,6 +9403,8 @@
     var sch = S.meta.schedule || { sessions: {} };
     var pc = S.meta.passCriteria || { rounds: {} };
     var rnames = roundNames();
+    var schedRounds = rnames.filter(function (r) { return !!sessionOf(r); });
+    if (!schedRounds.length) schedRounds = rnames;
     function roundTitle() { return S.meta.exam.round ? '제' + S.meta.exam.round + '회(' + S.meta.exam.year + '년)' : (S.meta.exam.year + '년'); }
     function roundTag() { return S.meta.exam.round ? '제' + S.meta.exam.round + '회' : (S.meta.exam.year + '년'); }
     function dayCard(round, idx) {
@@ -9445,12 +9448,12 @@
       var v = s[labelKey];
       return '<td>' + (v ? rangeHtml(v) : '확인 중') + '</td>';
     }
-    var tableHead = '<tr><th>구분</th>' + rnames.map(function (r) { return '<th>' + esc(r) + '</th>'; }).join('') + '</tr>';
+    var tableHead = '<tr><th>구분</th>' + schedRounds.map(function (r) { return '<th>' + esc(r) + '</th>'; }).join('') + '</tr>';
     var tableRows =
-      '<tr><th>시험일</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'examDate'); }).join('') + '</tr>' +
-      '<tr><th>정기 접수</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'reg', 'regLabel'); }).join('') + '</tr>' +
-      '<tr><th>빈자리 접수</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'extra', 'extraLabel'); }).join('') + '</tr>' +
-      '<tr><th>합격 발표</th>' + rnames.map(function (r) { return schedCell(sessionOf(r), 'announce'); }).join('') + '</tr>';
+      '<tr><th>시험일</th>' + schedRounds.map(function (r) { return schedCell(sessionOf(r), 'examDate'); }).join('') + '</tr>' +
+      '<tr><th>정기 접수</th>' + schedRounds.map(function (r) { return schedCell(sessionOf(r), 'reg', 'regLabel'); }).join('') + '</tr>' +
+      '<tr><th>빈자리 접수</th>' + schedRounds.map(function (r) { return schedCell(sessionOf(r), 'extra', 'extraLabel'); }).join('') + '</tr>' +
+      '<tr><th>합격 발표</th>' + schedRounds.map(function (r) { return schedCell(sessionOf(r), 'announce'); }).join('') + '</tr>';
     var subjLinks = S.meta.rounds.map(function (r) {
       var subs = r.subjects.map(function (si) { return S.meta.subjects[si]; }).filter(Boolean);
       if (!subs.length) return '';
@@ -9464,7 +9467,7 @@
     var subTitle = (S.meta.exam.round ? '제' + S.meta.exam.round + '회 · ' : '') + S.meta.exam.year + '년 ' + S.meta.name;
     return '<div class="screen narrow">' +
       topbar({ title: '시험 정보', sub: subTitle }) +
-      '<div class="info-hero' + (rnames.length === 1 ? ' single' : '') + '">' + rnames.map(function (r, i) { return dayCard(r, i); }).join('') + '</div>' +
+      '<div class="info-hero' + (schedRounds.length === 1 ? ' single' : '') + '">' + schedRounds.map(function (r, i) { return dayCard(r, i); }).join('') + '</div>' +
       '<section class="card set-card" style="padding:6px 16px 8px;margin-top:12px">' +
         '<div class="set-row" style="border-bottom:1px solid var(--line);padding:12px 0 10px"><div class="set-label"><b>📅 ' + esc(roundTitle()) + ' 공식 일정</b><span>' + esc(sch.basis || '') + '</span></div></div>' +
         '<table class="sched-table"><thead>' + tableHead + '</thead><tbody>' + tableRows + '</tbody></table>' +

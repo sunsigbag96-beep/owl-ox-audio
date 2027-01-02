@@ -2,16 +2,16 @@
  "examId": "jeongcheogi",
  "order": 23,
  "name": "정보처리기사",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "9337810c",
- "cacheName": "owl-frame-jeongcheogi-9337810c",
- "total": 496,
+ "builtAt": "2027-01-02T21:06:27+09:00",
+ "buildHash": "d51396cc",
+ "cacheName": "owl-frame-jeongcheogi-d51396cc",
+ "total": 993,
  "counts": {
-  "ox": 496,
+  "ox": 993,
   "calc": 0,
   "short": 0
  },
- "withAudio": 496,
+ "withAudio": 993,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -53,16 +53,66 @@
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
+  },
+  {
+   "si": 4,
+   "name": "데이터베이스",
+   "round": "2018~2019 기출",
+   "total": 157,
+   "withAudio": 157,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 5,
+   "name": "전자계산기 구조",
+   "round": "2018~2019 기출",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 2
+  },
+  {
+   "si": 6,
+   "name": "운영체제",
+   "round": "2018~2019 기출",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 7,
+   "name": "소프트웨어 공학",
+   "round": "2018~2019 기출",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
+  },
+  {
+   "si": 8,
+   "name": "데이터 통신",
+   "round": "2018~2019 기출",
+   "total": 80,
+   "withAudio": 80,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 1
   }
  ],
- "units": 39,
+ "units": 46,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "2027-01-02 r5 누적 병합: MUSE1_266 정보처리기사 r5(DOKDOK_AUDIO_64 · 구 출제기준 2018~2019 5과목 데이터베이스·전자계산기 구조·운영체제·소프트웨어 공학·데이터 통신 · 2018년 3회 100문항 + 2019년 1회 1~25번 25문항 = 125문항 500행 중 기존 496행과 정규화 q 완전일치 3행(info_proc_eng_r5_016·064·432) 제외 497행 · 125개념 · 7단원(회차별 기출) · aud jeongcheogi_r5_20270102 · difficulty 원문 부재로 비움 · 공개 정답·해설 대조 · 공식 정답표 미대조 · 라이선스 미확인)을 새 과목 5개(둘째 라운드 \"2018~2019 기출\")로 누적 추가. 기존 496행·기존 오디오 3코드·styles.css·아이콘 무변경(현행 4과목 \"필기\" 라운드 그대로) · app.js 는 둘째 라운드 일정 표시 정리 최소 패치(일정 없는 라운드의 D-day 칩·시험일 카드·일정표 열 제외)만.",
  "difficulty": {
-  "total": 496,
+  "total": 993,
   "fromSource": 496,
   "fromMap": 0,
-  "missing": 0,
+  "missing": 497,
   "distribution": {
    "easy": 168,
    "medium": 308,
@@ -70,18 +120,25 @@
   },
   "mapFile": "",
   "mapEntries": 0,
-  "mapUnused": 0
+  "mapUnused": 0,
+  "note": "새 497행(구 출제기준 2018~2019)은 원문에 difficulty 필드가 없어 지어내지 않고 비워 두었습니다. 난이도 필터(하·중·상)는 기존 496행에만 적용됩니다."
  },
  "sourceSnapshot": {
   "exams/jeongcheogi/main/s0.json": "a1b8cfe0da4c064f92ad3031b354687ef724c35e27538429906e0390115bd4c4",
   "exams/jeongcheogi/main/s1.json": "e720a56455fbc262386c74150be10edb0b4318ac4aa4f209de1ef8d5219efb19",
   "exams/jeongcheogi/main/s2.json": "16c10800c21e930f158992f38ce659215ad86758fddf6cfc7337f3990cf16158",
   "exams/jeongcheogi/main/s3.json": "2ec9d84135755ce79ba1d73dc8ec36477361717ca39eec8c448c1b99fd99c131",
-  "audio_index": "64ecdfe88c2528748a01df88aab3cbe3e71c7bc6cdd8f91ae15a1db270d8a709",
+  "exams/jeongcheogi/main/s4.json": "aa97ac43b94aa46706f5c7e102759930c4e7ba33367f956fd2be4f2dce434d8e",
+  "exams/jeongcheogi/main/s5.json": "817fe8fbabaf263d61dd4b796e17e80be58644ff87feda062729ab310ae6b0b7",
+  "exams/jeongcheogi/main/s6.json": "51cf953aed2f43b5eb3117651cd2996d383b362349a47cc4a333bb620ae40421",
+  "exams/jeongcheogi/main/s7.json": "479d31753c4ee948ff4ab22d24dd56f1f59bfd91eb3393432c8ea3e551da8d9f",
+  "exams/jeongcheogi/main/s8.json": "12a263c6dff660c077c6341e95290c9db2f09aa2da3e7fd62a05f22599e1b153",
+  "audio_index": "7baf50b95ff5b84b90cca679e7eb51378900e208a66d77b9fa6aa5b78bd7b834",
   "catalog": "94bf87a8ab6c3fbef85fed89c5a5af6359c6c0a69cc63a82150171f1d8738402"
  },
  "iconMode": "copied",
- "files": 19,
- "distBytes": 2819160,
- "distMB": 2.69
+ "files": 24,
+ "distBytes": 4154676,
+ "distMB": 3.96,
+ "conceptRooms": 246
 }
