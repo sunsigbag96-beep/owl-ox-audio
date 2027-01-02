@@ -3,13 +3,13 @@
  "examId": "jeonggineung",
  "order": 5,
  "name": "전기기능사",
- "nameLong": "전기기능사 필기 기출 OX 500행(125문항 × 4선지 · 전기이론·전기기기·전기설비 3과목 74단원 125개념 · 2025년 1·2·3회 공개 기출 복원 125문항 · 자체 창작 0) — 한국산업인력공단(Q-Net) · 기후에너지환경부",
+ "nameLong": "전기기능사 필기 기출 OX 996행(249문항 × 4선지 · 전기이론·전기기기·전기설비 3과목 74단원 125개념 · 2025년 1·2·3회 + 2023년 1·2회·2026년 1회 공개 기출 복원 249문항 · 자체 창작 0) — 한국산업인력공단(Q-Net) · 기후에너지환경부",
  "shortName": "전기기능사OX",
  "appTitle": "부엉이 전기기능사 기출 OX 문제집",
  "appName": "부엉이 전기기능사 기출 OX 문제집",
- "description": "전기기능사 필기 3과목(전기이론·전기기기·전기설비) 문제집. moducbt에 공개된 전기기능사 필기 기출 복원(2025년 1회 41문항·2회 42문항·3회 42문항, 총 125문항)의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 3과목 74단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 2027.1.1~2029.12.31 출제기준의 3과목(전기이론·전기기기·전기설비) 60문항·1시간 객관식 4지 택일형 CBT, 100점 만점 60점 이상 합격(과목별 과락 없음), 실기는 전기설비작업 작업형(4시간 30분 정도)·100점 만점 60점 이상이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
+ "description": "전기기능사 필기 3과목(전기이론·전기기기·전기설비) 문제집. moducbt에 공개된 전기기능사 필기 기출 복원(2025년 1회 41문항·2회 42문항·3회 42문항)과 silgi.kr·다산에듀 공개본·sqldpass.com 공개 기출 복원(2023년 1회 42문항·2회 42문항·2026년 1회 41문항 중 라이브 중복 1문항 제외 40문항), 총 249문항의 4지선다 선지를 O/X 평서문 996행(249문항 × 4선지)으로 옮기고 3과목 74단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 2027.1.1~2029.12.31 출제기준의 3과목(전기이론·전기기기·전기설비) 60문항·1시간 객관식 4지 택일형 CBT, 100점 만점 60점 이상 합격(과목별 과락 없음), 실기는 전기설비작업 작업형(4시간 30분 정도)·100점 만점 60점 이상이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 996문항(100%).",
  "brand": {
-  "sub": "필기 3과목 · 1:1 OX 500 · 125개념",
+  "sub": "필기 3과목 · 1:1 OX 996 · 125개념",
   "mascotVariant": {
    "id": "electric",
    "label": "번개 회로 부엉이",
@@ -42,7 +42,7 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국산업인력공단 Q-net(q-net.or.kr) 전기기능사(종목코드 7780) 국가자격 종목별 상세정보·2027년 정기 기능사 시험일정·출제기준(2027.1.1~2029.12.31) 확인(2027-01-02): 현행 필기 전기이론·전기기기·전기설비 3과목 60문항(객관식 4지 택일형·1시간 CBT), 100점 만점 60점 이상 · 실기 전기설비작업 작업형(4시간 30분 정도)·100점 만점 60점 이상 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항 4지선다 1:1 OX 500행 · 3과목 74단원 125개념 · 자체 창작 0 · 2027-01-02 재구축",
+  "lawAsOf": "한국산업인력공단 Q-net(q-net.or.kr) 전기기능사(종목코드 7780) 국가자격 종목별 상세정보·2027년 정기 기능사 시험일정·출제기준(2027.1.1~2029.12.31) 확인(2027-01-02): 현행 필기 전기이론·전기기기·전기설비 3과목 60문항(객관식 4지 택일형·1시간 CBT), 100점 만점 60점 이상 · 실기 전기설비작업 작업형(4시간 30분 정도)·100점 만점 60점 이상 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항 + silgi.kr·다산에듀 공개본·sqldpass.com 공개 기출 복원 2023년 1·2회·2026년 1회 124문항 4지선다 1:1 OX 996행 · 3과목 74단원 125개념 · 자체 창작 0 · 2027-01-02 r3 124문항(496행) 누적 추가",
   "builtAt": "2027-01-02",
   "allowShort": false
  },
@@ -58,7 +58,7 @@
  ],
  "schedule": {
   "basis": "한국산업인력공단 Q-net(q-net.or.kr) 전기기능사(종목코드 7780) 2027년 정기 기능사 시험일정 확인(2027-01-02) — 2027년 정기 기능사 1~4회 · 1회 필기 원서접수 2027-01-05~01-08(빈자리접수 01-13~01-14) · 필기시험 01-19~01-23 · 필기합격(예정자) 발표 01-29 · 실기 원서접수 02-02~02-05 · 실기시험 03-13~03-31 · 최종합격자 발표 04-09 · 2회 접수 03-15~03-19 · 필기시험 04-03~04-08 · 발표 04-21 · 실기접수 04-26~04-29 · 실기시험 05-29~06-13 · 최종발표 06-25 · 3회 접수 06-07~06-10 · 필기시험 06-26~06-30 · 발표 07-07 · 실기접수 07-26~07-29 · 실기시험 08-28~09-17 · 최종발표 09-24 · 4회 접수 08-23~08-26 · 필기시험 09-21~09-25 · 발표 09-30 · 실기접수 10-05~10-08 · 실기시험 11-27~12-15 · 최종발표 12-24 · 수수료 필기 14,500원 · 실기 106,200원 · 원서접수 첫날 10:00~마지막 날 18:00 · 필기합격예정자·최종합격자 발표 09:00 · (산업수요 맞춤형 고교·특성화고 필기시험 면제자 검정은 일반인 응시 불가)",
-  "caution": "원서접수는 한국산업인력공단 큐넷(q-net.or.kr) 인터넷 접수로 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 전기기능사는 2027년 정기 기능사 1~4회로 치러지고, 필기는 회차별 기간(1회 1.19~1.23) 안에서 날짜·시험장을 골라 CBT로 응시해요. 현행(2027.1.1~2029.12.31 출제기준) 전기기능사 필기는 전기이론·전기기기·전기설비 3과목 60문항·1시간 객관식 4지 택일형이고 100점 만점에 60점 이상(과목별 과락 없음)이면 합격이에요. 실기는 전기설비작업 작업형(4시간 30분 정도)·100점 만점 60점 이상이에요. 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항을 전기이론·전기기기·전기설비 3과목 74단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)으로 옮긴 필기 전용 앱이에요(실기 제외). 회차별 일정·시험 시각·변경 여부는 큐넷 공고에서 확인해 주세요.",
+  "caution": "원서접수는 한국산업인력공단 큐넷(q-net.or.kr) 인터넷 접수로 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 전기기능사는 2027년 정기 기능사 1~4회로 치러지고, 필기는 회차별 기간(1회 1.19~1.23) 안에서 날짜·시험장을 골라 CBT로 응시해요. 현행(2027.1.1~2029.12.31 출제기준) 전기기능사 필기는 전기이론·전기기기·전기설비 3과목 60문항·1시간 객관식 4지 택일형이고 100점 만점에 60점 이상(과목별 과락 없음)이면 합격이에요. 실기는 전기설비작업 작업형(4시간 30분 정도)·100점 만점 60점 이상이에요. 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항을 전기이론·전기기기·전기설비 3과목 74단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)으로 옮긴 필기 전용 앱이에요(실기 제외). 회차별 일정·시험 시각·변경 여부는 큐넷 공고에서 확인해 주세요. 2027-01-02 r3 124문항(496행 · 2023년 1·2회·2026년 1회 · 공개 기출 복원본 silgi.kr·다산에듀 공개본·sqldpass.com)을 누적 추가했어요.",
   "sessions": {
    "필기": {
     "examDate": "2027-01-19",
@@ -75,7 +75,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격법 시행령 제20조① · 한국산업인력공단 Q-net(q-net.or.kr) 전기기능사(7780) 국가자격 종목별 상세정보·출제기준(2027.1.1~2029.12.31) 확인(2027-01-02) — 필기: 전기이론·전기기기·전기설비 3과목 60문항(객관식 4지 택일형·1시간 CBT) · 100점 만점 60점 이상 · 과목별 과락 없음 · 실기: 전기설비작업 작업형(4시간 30분 정도) 100점 만점 60점 이상 · 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항 4지선다 1:1 OX 500행(3과목 74단원 125개념 · 자체 창작 0) — 합격선 60은 이 앱 범위 기준",
+  "basis": "국가기술자격법 시행령 제20조① · 한국산업인력공단 Q-net(q-net.or.kr) 전기기능사(7780) 국가자격 종목별 상세정보·출제기준(2027.1.1~2029.12.31) 확인(2027-01-02) — 필기: 전기이론·전기기기·전기설비 3과목 60문항(객관식 4지 택일형·1시간 CBT) · 100점 만점 60점 이상 · 과목별 과락 없음 · 실기: 전기설비작업 작업형(4시간 30분 정도) 100점 만점 60점 이상 · 이 앱은 공개 기출 복원 2025년 1·2·3회 125문항 + 2023년 1·2회·2026년 1회 124문항 4지선다 1:1 OX 996행(3과목 74단원 125개념 · 자체 창작 0) — 합격선 60은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가",
@@ -83,7 +83,7 @@
      "100점 만점에 60점 이상(60문항 중 36문항)",
      "3과목 합산 · 과목별 과락 없음"
     ],
-    "note": "전기기능사 필기는 전기이론·전기기기·전기설비 3과목 60문항·1시간 객관식 4지 택일형 CBT이고, 과목별 과락 없이 100점 만점에 60점 이상(36문항)이면 합격이에요. 실기는 전기설비작업 작업형(4시간 30분 정도)으로 100점 만점 60점 이상이에요. 이 앱은 moducbt 공개 기출 복원 2025년 1·2·3회 125문항을 전기이론·전기기기·전기설비 3과목 74단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60은 이 앱 범위 기준이에요."
+    "note": "전기기능사 필기는 전기이론·전기기기·전기설비 3과목 60문항·1시간 객관식 4지 택일형 CBT이고, 과목별 과락 없이 100점 만점에 60점 이상(36문항)이면 합격이에요. 실기는 전기설비작업 작업형(4시간 30분 정도)으로 100점 만점 60점 이상이에요. 이 앱은 공개 기출 복원 2025년 1·2·3회 125문항과 2023년 1·2회·2026년 1회 124문항을 전기이론·전기기기·전기설비 3과목 74단원 125개념으로 매핑한 4지선다 1:1 OX 996행(249문항 × 4선지 · 자체 창작 0)이에요. 성취도 합격선 60은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -95,7 +95,8 @@
   "codes": [
    "jeonggineung",
    "elec_func_master",
-   "elec_tech_20270102"
+   "elec_tech_20270102",
+   "elec_tech_r3_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -207,39 +208,39 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단 Q-net 전기기능사(종목코드 7780) · 기후에너지환경부 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항",
-  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 moducbt에 공개된 전기기능사 필기 기출 복원(2025년 1회 41문항·2회 42문항·3회 42문항, 총 125문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 전기기능사 필기는 CBT 문제은행 방식으로 공식 출제 원문·확정답안이 공개되지 않아 공개 복원본(moducbt.com)을 기준으로 했으며, 정답은 복원본 해설이 가리키는 선지로 확정해 전 문항 대조하고 계산 문항은 직접 검산했으므로(공식 정답표 대조 없음) 실제 출제 원문·정답과 표현이 다를 수 있습니다. 2025년 1회 1번은 복수정답 처리 문항이라 제외했습니다. 원문 500행의 검수 상태(reviewStatus)는 모두 pending(복원본 납품 시점 값)이며 앱은 원문 값을 그대로 보존했습니다. 2027년 현행 출제기준(2027.1.1~2029.12.31 적용)을 반영했고, 세세항목에 새로 추가된 「유도전동기의 기동 및 운전 등에 관한 사항」에 해당하는 개념 6개에 isNew2027 표시를 했습니다(과목·문항 수는 이전 기준과 같음). 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 함정/출처는 음성에서 제외합니다. 이 앱은 필기(전기이론·전기기기·전기설비)만 담았고 실기(전기설비작업 작업형)는 다루지 않습니다. 이전 버전(자체 제작 462문항·기출 변형 179문항, 671행)은 이번 기출 500행 재구축에서 제외·백업했습니다. 한국산업인력공단·기후에너지환경부와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다.",
-  "sourceShort": "전기기능사 필기 공개 기출 복원 2025년 1·2·3회 125문항 4지선다 1:1 OX 500행(3과목 74단원 125개념 · 자체 창작 0)"
+  "sourceOrg": "한국산업인력공단 Q-net 전기기능사(종목코드 7780) · 기후에너지환경부 · moducbt 공개 기출 복원 2025년 1·2·3회 125문항 + silgi.kr·다산에듀 공개본·sqldpass.com 공개 기출 복원 2023년 1·2회·2026년 1회 124문항",
+  "sourceNotice": "이 앱의 OX 996행(249문항 × 4선지)은 전기기능사 필기 공개 기출 복원본을 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 기존 500행(125문항)은 moducbt에 공개된 2025년 1회 41문항·2회 42문항·3회 42문항 복원본을 기준으로 했고, 2027-01-02 누적 추가된 496행(124문항)은 silgi.kr(2023년 1회 42문항)·다산에듀 기출문제집 공개본(2023년 2회 42문항)·sqldpass.com(2026년 1회 41문항) 공개 기출 복원본을 기준으로 했습니다. 전기기능사 필기는 CBT 문제은행 방식으로 공식 출제 원문·확정답안이 공개되지 않아 공개 복원본을 기준으로 했으며, 정답은 복원본 해설이 가리키는 선지로 확정해 전 문항 대조하고 계산 문항은 직접 검산했으므로(공식 정답표 대조 없음) 실제 출제 원문·정답과 표현이 다를 수 있습니다. 2025년 1회 1번은 복수정답 처리 문항이라 제외했습니다. 추가 124문항은 기존 라이브 125문항(2025년 1·2·3회)과 문항 단위로 대조해 같은 문항이 없음을 확인했습니다(중복 0문항 0행 · 다만 2026년 1회 전기기기 28번은 라이브 2025년 3회 전기기기 33번과 같은 문제라 1문항 4행 제외). 원문 996행의 검수 상태(reviewStatus)는 모두 pending(복원본 납품 시점 값)이며 앱은 원문 값을 그대로 보존했습니다. 2027년 현행 출제기준(2027.1.1~2029.12.31 적용)을 반영했고, 세세항목에 새로 추가된 「유도전동기의 기동 및 운전 등에 관한 사항」에 해당하는 개념에 isNew2027 표시를 했습니다(기존 6개념 24행 + 추가 10개념 40행). 추가 496행의 해설 e[2] 함정/출처 중 2023년 2회 부정형 16행(4문항)은 원문 발문 관점의 ‘오답입니다/정답입니다’ 표현이 O/X 판정과 어긋나 보일 수 있으나 정답(O/X) 자체는 원문 그대로이며 음성은 e[2]를 읽지 않습니다. 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 996문항/996문항(100%)에 들어 있습니다. 해설은 선지별 3단(기존 ① 판정·핵심 · ② 보충·비교 · ③ 함정·출처, 추가분 ① 핵심 · ② 보충 · ③ 함정/출처)으로 작성되어 있으며, 함정/출처는 음성에서 제외합니다. 이 앱은 필기(전기이론·전기기기·전기설비)만 담았고 실기(전기설비작업 작업형)는 다루지 않습니다. 이전 버전(자체 제작 462문항·기출 변형 179문항, 671행)은 2027-01-02 기출 500행 재구축에서 제외·백업했습니다. 한국산업인력공단·기후에너지환경부와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다.",
+  "sourceShort": "전기기능사 필기 공개 기출 복원 2025년 1·2·3회 125문항 + 2023년 1·2회·2026년 1회 124문항 4지선다 1:1 OX 996행(3과목 74단원 125개념 · 자체 창작 0)"
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 500,
+ "total": 996,
  "counts": {
-  "ox": 500,
+  "ox": 996,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 996,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "전기이론",
    "round": "필기",
-   "total": 168,
+   "total": 336,
    "counts": {
-    "ox": 168,
+    "ox": 336,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 168,
+   "withAudio": 336,
    "audioCounts": {
-    "ox": 168,
+    "ox": 336,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 168,
+   "oxWithAudio": 336,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -266,58 +267,58 @@
     {
      "ui": 1,
      "name": "정전기",
-     "total": 12,
+     "total": 28,
      "counts": {
-      "ox": 12,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 12,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 28,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "비정현파",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "전자유도",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -342,39 +343,39 @@
     {
      "ui": 5,
      "name": "교류회로",
-     "total": 20,
+     "total": 24,
      "counts": {
-      "ox": 20,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 20,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 20,
-     "oxWithAudio": 20,
+     "ox": 24,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
      "ui": 6,
      "name": "정전기력",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -399,58 +400,58 @@
     {
      "ui": 8,
      "name": "정전용량",
-     "total": 8,
+     "total": 20,
      "counts": {
-      "ox": 8,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 8,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 8,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 8,
-     "oxWithAudio": 8,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 9,
      "name": "자기회로",
-     "total": 4,
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 10,
      "name": "교류전력",
-     "total": 12,
+     "total": 20,
      "counts": {
-      "ox": 12,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 12,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
@@ -475,6 +476,44 @@
     {
      "ui": 12,
      "name": "전지",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "직류회로",
+     "total": 48,
+     "counts": {
+      "ox": 48,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 48,
+     "audioCounts": {
+      "ox": 48,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 48,
+     "oxWithAudio": 48,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "3상 교류",
      "total": 8,
      "counts": {
       "ox": 8,
@@ -492,65 +531,65 @@
      "hiddenShort": 0
     },
     {
-     "ui": 13,
-     "name": "직류회로",
-     "total": 12,
-     "counts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 12,
-     "audioCounts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 12,
-     "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 14,
-     "name": "3상 교류",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
      "ui": 15,
      "name": "교류의 기초",
-     "total": 4,
+     "total": 20,
      "counts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 20,
      "audioCounts": {
-      "ox": 4,
+      "ox": 20,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 20,
+     "oxWithAudio": 20,
      "hiddenShort": 0
     },
     {
      "ui": 16,
      "name": "인덕턴스",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "전자기학",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "열전효과",
      "total": 12,
      "counts": {
       "ox": 12,
@@ -568,79 +607,41 @@
      "hiddenShort": 0
     },
     {
-     "ui": 17,
-     "name": "전자기학",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 18,
-     "name": "열전효과",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
      "ui": 19,
      "name": "비사인파",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 20,
      "name": "자기",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -665,20 +666,20 @@
     {
      "ui": 22,
      "name": "전기계측",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -726,19 +727,19 @@
    "si": 1,
    "name": "전기기기",
    "round": "필기",
-   "total": 168,
+   "total": 332,
    "counts": {
-    "ox": 168,
+    "ox": 332,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 168,
+   "withAudio": 332,
    "audioCounts": {
-    "ox": 168,
+    "ox": 332,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 168,
+   "oxWithAudio": 332,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -746,82 +747,25 @@
     {
      "ui": 0,
      "name": "동기전동기",
-     "total": 16,
+     "total": 28,
      "counts": {
-      "ox": 16,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 16,
+     "withAudio": 28,
      "audioCounts": {
-      "ox": 16,
+      "ox": 28,
       "calc": 0,
       "short": 0
      },
-     "ox": 16,
-     "oxWithAudio": 16,
+     "ox": 28,
+     "oxWithAudio": 28,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "동기조상기",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "직류기 구조",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "동기발전기",
-     "total": 40,
-     "counts": {
-      "ox": 40,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 40,
-     "audioCounts": {
-      "ox": 40,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 40,
-     "oxWithAudio": 40,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "정류회로",
      "total": 8,
      "counts": {
       "ox": 8,
@@ -839,8 +783,8 @@
      "hiddenShort": 0
     },
     {
-     "ui": 5,
-     "name": "변압기",
+     "ui": 2,
+     "name": "직류기 구조",
      "total": 16,
      "counts": {
       "ox": 16,
@@ -858,41 +802,98 @@
      "hiddenShort": 0
     },
     {
+     "ui": 3,
+     "name": "동기발전기",
+     "total": 60,
+     "counts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 60,
+     "audioCounts": {
+      "ox": 60,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 60,
+     "oxWithAudio": 60,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "정류회로",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "변압기",
+     "total": 36,
+     "counts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 36,
+     "audioCounts": {
+      "ox": 36,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 36,
+     "oxWithAudio": 36,
+     "hiddenShort": 0
+    },
+    {
      "ui": 6,
      "name": "전력용 반도체",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "직류전동기",
-     "total": 24,
+     "total": 48,
      "counts": {
-      "ox": 24,
+      "ox": 48,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 24,
+     "withAudio": 48,
      "audioCounts": {
-      "ox": 24,
+      "ox": 48,
       "calc": 0,
       "short": 0
      },
-     "ox": 24,
-     "oxWithAudio": 24,
+     "ox": 48,
+     "oxWithAudio": 48,
      "hiddenShort": 0
     },
     {
@@ -917,20 +918,20 @@
     {
      "ui": 9,
      "name": "특수전동기",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -955,58 +956,58 @@
     {
      "ui": 11,
      "name": "유도전동기",
-     "total": 20,
+     "total": 60,
      "counts": {
-      "ox": 20,
+      "ox": 60,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 20,
+     "withAudio": 60,
      "audioCounts": {
-      "ox": 20,
+      "ox": 60,
       "calc": 0,
       "short": 0
      },
-     "ox": 20,
-     "oxWithAudio": 20,
+     "ox": 60,
+     "oxWithAudio": 60,
      "hiddenShort": 0
     },
     {
      "ui": 12,
      "name": "변압기 보호",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 13,
      "name": "전력전자",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -1031,20 +1032,20 @@
     {
      "ui": 15,
      "name": "유도전동기 손실",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -1073,19 +1074,19 @@
    "si": 2,
    "name": "전기설비",
    "round": "필기",
-   "total": 164,
+   "total": 328,
    "counts": {
-    "ox": 164,
+    "ox": 328,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 164,
+   "withAudio": 328,
    "audioCounts": {
-    "ox": 164,
+    "ox": 328,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 164,
+   "oxWithAudio": 328,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1093,101 +1094,25 @@
     {
      "ui": 0,
      "name": "보호계전기",
-     "total": 4,
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "금속관공사",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 2,
-     "name": "특수장소 배선",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 3,
-     "name": "합성수지관공사",
-     "total": 12,
-     "counts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 12,
-     "audioCounts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 12,
-     "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 4,
-     "name": "조명",
-     "total": 12,
-     "counts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 12,
-     "audioCounts": {
-      "ox": 12,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 12,
-     "oxWithAudio": 12,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 5,
-     "name": "전선 접속",
      "total": 8,
      "counts": {
       "ox": 8,
@@ -1205,22 +1130,98 @@
      "hiddenShort": 0
     },
     {
+     "ui": 2,
+     "name": "특수장소 배선",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "합성수지관공사",
+     "total": 24,
+     "counts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 24,
+     "audioCounts": {
+      "ox": 24,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 24,
+     "oxWithAudio": 24,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "조명",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "전선 접속",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
      "ui": 6,
      "name": "간선",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -1302,20 +1303,20 @@
     {
      "ui": 11,
      "name": "접지",
-     "total": 12,
+     "total": 24,
      "counts": {
-      "ox": 12,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 12,
+     "withAudio": 24,
      "audioCounts": {
-      "ox": 12,
+      "ox": 24,
       "calc": 0,
       "short": 0
      },
-     "ox": 12,
-     "oxWithAudio": 12,
+     "ox": 24,
+     "oxWithAudio": 24,
      "hiddenShort": 0
     },
     {
@@ -1340,44 +1341,25 @@
     {
      "ui": 13,
      "name": "옥내배선",
-     "total": 4,
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 14,
      "name": "옥내배선 공사",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
-     "ui": 15,
-     "name": "금속관 공사",
      "total": 8,
      "counts": {
       "ox": 8,
@@ -1395,41 +1377,60 @@
      "hiddenShort": 0
     },
     {
+     "ui": 15,
+     "name": "금속관 공사",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
      "ui": 16,
      "name": "지중전선로",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 17,
      "name": "위험장소",
-     "total": 4,
+     "total": 8,
      "counts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 4,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
@@ -1454,20 +1455,20 @@
     {
      "ui": 19,
      "name": "전선",
-     "total": 4,
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
@@ -1530,6 +1531,25 @@
     {
      "ui": 23,
      "name": "옥내배선 접속",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 24,
+     "name": "간선 설계",
      "total": 8,
      "counts": {
       "ox": 8,
@@ -1547,98 +1567,79 @@
      "hiddenShort": 0
     },
     {
-     "ui": 24,
-     "name": "간선 설계",
-     "total": 4,
-     "counts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "withAudio": 4,
-     "audioCounts": {
-      "ox": 4,
-      "calc": 0,
-      "short": 0
-     },
-     "ox": 4,
-     "oxWithAudio": 4,
-     "hiddenShort": 0
-    },
-    {
      "ui": 25,
      "name": "가공전선로 지지물",
-     "total": 4,
+     "total": 16,
      "counts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 16,
      "audioCounts": {
-      "ox": 4,
+      "ox": 16,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 16,
+     "oxWithAudio": 16,
      "hiddenShort": 0
     },
     {
      "ui": 26,
      "name": "금속관공사 공구",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 27,
      "name": "과전류차단기",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
      "ui": 28,
      "name": "지선",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     },
     {
@@ -1682,20 +1683,20 @@
     {
      "ui": 31,
      "name": "가공인입선",
-     "total": 4,
+     "total": 12,
      "counts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 4,
+     "withAudio": 12,
      "audioCounts": {
-      "ox": 4,
+      "ox": 12,
       "calc": 0,
       "short": 0
      },
-     "ox": 4,
-     "oxWithAudio": 4,
+     "ox": 12,
+     "oxWithAudio": 12,
      "hiddenShort": 0
     }
    ],

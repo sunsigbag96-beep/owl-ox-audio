@@ -2,24 +2,24 @@
  "examId": "jeonggineung",
  "order": 5,
  "name": "전기기능사",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "60be60ab",
- "cacheName": "owl-frame-jeonggineung-60be60ab",
- "total": 500,
+ "builtAt": "2027-01-02T17:39:23+09:00",
+ "buildHash": "d9b626db",
+ "cacheName": "owl-frame-jeonggineung-d9b626db",
+ "total": 996,
  "counts": {
-  "ox": 500,
+  "ox": 996,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 996,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "전기이론",
    "round": "필기",
-   "total": 168,
-   "withAudio": 168,
+   "total": 336,
+   "withAudio": 336,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 25
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "전기기기",
    "round": "필기",
-   "total": 168,
-   "withAudio": 168,
+   "total": 332,
+   "withAudio": 332,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 17
@@ -38,8 +38,8 @@
    "si": 2,
    "name": "전기설비",
    "round": "필기",
-   "total": 164,
-   "withAudio": 164,
+   "total": 328,
+   "withAudio": 328,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 32
@@ -47,41 +47,45 @@
  ],
  "units": 74,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "전기기능사(jeonggineung · 5호 · 2027-01-02) r3 누적 병합 — 기존 BANGGLE_44 500행 유지 + BANGGLE_189 r3 124문항 496행(2023년 1·2회·2026년 1회 · 같은 회차·번호 중복 0 · 다른 회차 같은 문제 1문항 4행 제외) · 누적 996행 · aud elec_tech_r3_20270102(BANGGLE_AUDIO_16 1,984 mp3 → 2청크×여·남 4 m4a) 추가 · concepts 125 유지(기존 개념방 76곳에 매핑 · 새 개념방 0) · app.js·styles.css 무변경",
  "difficulty": {
-  "total": 500,
-  "fromSource": 500,
+  "total": 996,
+  "fromSource": 996,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 196,
-   "medium": 264,
-   "hard": 40
+   "easy": 444,
+   "medium": 488,
+   "hard": 64
   },
   "mapFile": "",
   "mapEntries": 0,
   "mapUnused": 0,
-  "mapNote": "원문 BANGGLE_44 500행 difficulty(easy 196·medium 264·hard 40) 그대로. 개념 125개마다 난이도 1종뿐이라 마스터 == 엑기스 == 125 로 정직 안내 표시."
+  "mapNote": "원문 BANGGLE_44 500행 difficulty(easy 196·medium 264·hard 40) + BANGGLE_189 r3 유지 496행 difficulty(easy 248·medium 224·hard 24) 그대로(fromSource 996 · 지어내지 않음). 개념방마다 이제 난이도가 여러 종일 수 있어 마스터 모드가 엑기스와 달라질 수 있음."
  },
  "sourceSnapshot": {
-  "exams/jeonggineung/main/s0.json": "0265ed025921404ed86e28026862d31b3ae32df1c7333e97e2bdf7e4de9a0b46",
-  "exams/jeonggineung/main/s1.json": "3b30982bfe3f82b0543789228a312a2fd7395b21939efa70611846b24cd7573b",
-  "exams/jeonggineung/main/s2.json": "9df5bcf8889a1e3c48e02ea54072f254c9e77b8f02497a4757c06afd4451afd7",
-  "audio_index": "9bddf5dd7810d259aebc58d5113d95110ad8e894575bb240c8da3ac79cf156a9",
+  "exams/jeonggineung/main/s0.json": "8cd6b3c71e0300e10fcd9302eb16f45e7619b502d75382a99805b1d1718a4a7f",
+  "exams/jeonggineung/main/s1.json": "04ccd88cef08bc95900fda7cc5c508e3bd3fdfb45de2ae3efffac9754a8ea9c4",
+  "exams/jeonggineung/main/s2.json": "25cbeb6368ccf693a93b91fd33f74f3c919eb66f3653c48ae619946eeee396d1",
+  "audio_index": "a2ff8cf718585fc999a83fb632c5b83bd038ffcb17e1780edf571dabe1a79913",
   "catalog": "c5368e00bc39a1a860e631443603c3c1ff955821da6b3938edfc1195bc5b2fca"
  },
  "iconMode": "copied",
  "files": 18,
- "distBytes": 2903587,
- "distMB": 2.77,
+ "distBytes": 3938545,
+ "distMB": 3.76,
  "conceptRooms": 125,
  "audio": {
   "codes": [
-   "elec_tech_20270102"
+   "jeonggineung",
+   "elec_func_master",
+   "elec_tech_20270102",
+   "elec_tech_r3_20270102"
   ],
   "deployedToMain": true,
   "stagedFrom": [
-   "owl-ox-audio main 539a7346a9 · elec_tech_20270102/"
+   "owl-ox-audio main 539a7346a9 · elec_tech_20270102/",
+   "owl-ox-audio main f7e14a549d · elec_tech_r3_20270102/"
   ]
  }
 }
