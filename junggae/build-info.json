@@ -2,24 +2,24 @@
  "examId": "junggae",
  "order": 2,
  "name": "공인중개사",
- "builtAt": "2027-01-02T07:16:28+09:00",
- "buildHash": "96535012",
- "cacheName": "owl-frame-junggae-96535012",
- "total": 16369,
+ "builtAt": "2027-01-02T13:59:41+09:00",
+ "buildHash": "6e8873c1",
+ "cacheName": "owl-frame-junggae-6e8873c1",
+ "total": 16429,
  "counts": {
-  "ox": 15772,
+  "ox": 15832,
   "calc": 597,
   "short": 0
  },
- "withAudio": 15448,
+ "withAudio": 15508,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "부동산학개론",
    "round": "1차",
-   "total": 2645,
-   "withAudio": 2438,
+   "total": 2700,
+   "withAudio": 2493,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 12
@@ -28,8 +28,8 @@
    "si": 1,
    "name": "민법 및 민사특별법",
    "round": "1차",
-   "total": 3120,
-   "withAudio": 2884,
+   "total": 3125,
+   "withAudio": 2889,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 8
@@ -79,13 +79,13 @@
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 16369,
-  "fromSource": 16369,
+  "total": 16429,
+  "fromSource": 16429,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
    "easy": 5176,
-   "medium": 8399,
+   "medium": 8459,
    "hard": 2794
   },
   "mapFile": "",
@@ -93,17 +93,17 @@
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/junggae/merged/s0.json": "97f28c1ece0fdc4f5f228943e9e610673b025584756c6c7dcb6c9826b9b2db4c",
-  "exams/junggae/merged/s1.json": "c8cb9089994421310c0f41287a17c3bf17f6c3c0562ac32d171f20900e203e65",
-  "exams/junggae/merged/s2.json": "6938f63e9c7dca71c34fd7a47b1e64565a113bc6650bf752924b5f5531f5fdce",
-  "exams/junggae/merged/s3.json": "83c95689bc69240407818cd91ebda04a2d3ac63f4a9363c999b41cae7ca97b0f",
-  "exams/junggae/merged/s4.json": "683a7b29240804499635989fcd64fd6e2f922ed05c18b69a267d7bbbef257d47",
-  "exams/junggae/merged/s5.json": "c592b43fba60bcad1d9cf7d99db8b01cd3b5342e6e11046d04a67b95b3b427bd",
-  "audio_index": "8a30f3ea9a87703a149d0df8263f20ef72994a874882f8cea95b51032116ca29",
+  "exams/junggae/merged/s0.json": "d411c5013789091c64a526cc3be88967b4bb737a4bf44847ad428ea8d610189e",
+  "exams/junggae/merged/s1.json": "ac213de8b6d39dbf562014681372cb23f708ed6abdaef7d4b262ffbfcf45f052",
+  "exams/junggae/merged/s2.json": "b042137f8eed076c1c618af4d39e196361f19209fa6c8c26d0b3e3e41e8eb39a",
+  "exams/junggae/merged/s3.json": "9609ef0b6e92724fbb3772f5371b84638968e6f3b318779cda4b5cba5dcf554d",
+  "exams/junggae/merged/s4.json": "8d46c0e0b5907316b2f3dcbb4e09d0515fc6feb0803f0c66be8d04796f7238b9",
+  "exams/junggae/merged/s5.json": "b36a2db90977ae8ffa085eba0679c9f3b03b628cd3f1d8e783a286ba44ab4320",
+  "audio_index": "b0f31aba03c3576dd645e57b408012e5f6775e4ae2660c2581c1e440bc969d35",
   "catalog": "12b10180b2846e156cde762965ca050d571558efa6985f75b8401475d7d22df4"
  },
  "iconMode": "copied",
  "files": 21,
- "distBytes": 52456829,
- "distMB": 50.03
+ "distBytes": 64055317,
+ "distMB": 61.09
 }

@@ -142,7 +142,8 @@
    "qonly_junggae_20261230_w6",
    "master_junggae_20261230_w6",
    "qonly_junggae_20261230_w7",
-   "qonly_junggae1_rerecord_20261231_w9"
+   "qonly_junggae1_rerecord_20261231_w9",
+   "realtor_1_r3_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -255,37 +256,37 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceNotice": "기출문제는 한국산업인력공단(Q-Net)에 공개된 기출문제를 보기별로 대조해 OX·계산·단답 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다."
+  "sourceNotice": "기출문제는 한국산업인력공단(Q-Net)에 공개된 기출문제를 보기별로 대조해 OX·계산·단답 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다. 또한 2027-01-02 누적 보완한 공인중개사 1차 12문항(60행 · BANGGLE_173 / 2021년 제32회 9문항 · 2020년 제31회 3문항)은 공개 기출 복원본(passcbt)을 선지별 OX로 옮긴 것으로, 박문각 가답안 A형 정답표와 대조했으나 공식 정답표 원본 대조·독립 QA 전이며 라이선스는 미확인입니다 (공인중개사 1차 누적 4,765행 · 1차·2차 6과목 누적 16,429행)."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 16369,
+ "total": 16429,
  "counts": {
-  "ox": 15772,
+  "ox": 15832,
   "calc": 597,
   "short": 0
  },
- "withAudio": 15448,
+ "withAudio": 15508,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "부동산학개론",
    "round": "1차",
-   "total": 2645,
+   "total": 2700,
    "counts": {
-    "ox": 2487,
+    "ox": 2542,
     "calc": 158,
     "short": 0
    },
-   "withAudio": 2438,
+   "withAudio": 2493,
    "audioCounts": {
-    "ox": 2280,
+    "ox": 2335,
     "calc": 158,
     "short": 0
    },
-   "oxWithAudio": 2280,
+   "oxWithAudio": 2335,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -312,39 +313,39 @@
     {
      "ui": 1,
      "name": "부동산경제론",
-     "total": 254,
+     "total": 279,
      "counts": {
-      "ox": 234,
+      "ox": 259,
       "calc": 20,
       "short": 0
      },
-     "withAudio": 231,
+     "withAudio": 256,
      "audioCounts": {
-      "ox": 211,
+      "ox": 236,
       "calc": 20,
       "short": 0
      },
-     "ox": 234,
-     "oxWithAudio": 211,
+     "ox": 259,
+     "oxWithAudio": 236,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "부동산시장론",
-     "total": 282,
+     "total": 287,
      "counts": {
-      "ox": 276,
+      "ox": 281,
       "calc": 6,
       "short": 0
      },
-     "withAudio": 266,
+     "withAudio": 271,
      "audioCounts": {
-      "ox": 260,
+      "ox": 265,
       "calc": 6,
       "short": 0
      },
-     "ox": 276,
-     "oxWithAudio": 260,
+     "ox": 281,
+     "oxWithAudio": 265,
      "hiddenShort": 0
     },
     {
@@ -407,39 +408,39 @@
     {
      "ui": 6,
      "name": "부동산개발·관리론",
-     "total": 240,
+     "total": 250,
      "counts": {
-      "ox": 238,
+      "ox": 248,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 225,
+     "withAudio": 235,
      "audioCounts": {
-      "ox": 223,
+      "ox": 233,
       "calc": 2,
       "short": 0
      },
-     "ox": 238,
-     "oxWithAudio": 223,
+     "ox": 248,
+     "oxWithAudio": 233,
      "hiddenShort": 0
     },
     {
      "ui": 7,
      "name": "감정평가론",
-     "total": 264,
+     "total": 269,
      "counts": {
-      "ox": 262,
+      "ox": 267,
       "calc": 2,
       "short": 0
      },
-     "withAudio": 227,
+     "withAudio": 232,
      "audioCounts": {
-      "ox": 225,
+      "ox": 230,
       "calc": 2,
       "short": 0
      },
-     "ox": 262,
-     "oxWithAudio": 225,
+     "ox": 267,
+     "oxWithAudio": 230,
      "hiddenShort": 0
     },
     {
@@ -464,39 +465,39 @@
     {
      "ui": 9,
      "name": "대출 계산",
-     "total": 94,
+     "total": 99,
      "counts": {
-      "ox": 71,
+      "ox": 76,
       "calc": 23,
       "short": 0
      },
-     "withAudio": 93,
+     "withAudio": 98,
      "audioCounts": {
-      "ox": 70,
+      "ox": 75,
       "calc": 23,
       "short": 0
      },
-     "ox": 71,
-     "oxWithAudio": 70,
+     "ox": 76,
+     "oxWithAudio": 75,
      "hiddenShort": 0
     },
     {
      "ui": 10,
      "name": "감정평가 계산",
-     "total": 129,
+     "total": 134,
      "counts": {
-      "ox": 98,
+      "ox": 103,
       "calc": 31,
       "short": 0
      },
-     "withAudio": 121,
+     "withAudio": 126,
      "audioCounts": {
-      "ox": 90,
+      "ox": 95,
       "calc": 31,
       "short": 0
      },
-     "ox": 98,
-     "oxWithAudio": 90,
+     "ox": 103,
+     "oxWithAudio": 95,
      "hiddenShort": 0
     },
     {
@@ -527,7 +528,7 @@
       0,
       1
      ],
-     "total": 506
+     "total": 531
     },
     {
      "name": "2파트",
@@ -536,7 +537,7 @@
       2,
       3
      ],
-     "total": 639
+     "total": 644
     },
     {
      "name": "3파트",
@@ -554,7 +555,7 @@
       6,
       7
      ],
-     "total": 504
+     "total": 519
     },
     {
      "name": "5파트",
@@ -565,7 +566,7 @@
       10,
       11
      ],
-     "total": 524
+     "total": 534
     }
    ]
   },
@@ -573,19 +574,19 @@
    "si": 1,
    "name": "민법 및 민사특별법",
    "round": "1차",
-   "total": 3120,
+   "total": 3125,
    "counts": {
-    "ox": 3088,
+    "ox": 3093,
     "calc": 32,
     "short": 0
    },
-   "withAudio": 2884,
+   "withAudio": 2889,
    "audioCounts": {
-    "ox": 2852,
+    "ox": 2857,
     "calc": 32,
     "short": 0
    },
-   "oxWithAudio": 2852,
+   "oxWithAudio": 2857,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -726,20 +727,20 @@
     {
      "ui": 7,
      "name": "민사특별법",
-     "total": 231,
+     "total": 236,
      "counts": {
-      "ox": 226,
+      "ox": 231,
       "calc": 5,
       "short": 0
      },
-     "withAudio": 220,
+     "withAudio": 225,
      "audioCounts": {
-      "ox": 215,
+      "ox": 220,
       "calc": 5,
       "short": 0
      },
-     "ox": 226,
-     "oxWithAudio": 215,
+     "ox": 231,
+     "oxWithAudio": 220,
      "hiddenShort": 0
     }
    ],
@@ -778,7 +779,7 @@
      "units": [
       7
      ],
-     "total": 231
+     "total": 236
     }
    ]
   },
