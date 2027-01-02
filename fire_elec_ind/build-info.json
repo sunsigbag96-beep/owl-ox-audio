@@ -1,0 +1,111 @@
+{
+ "examId": "fire_elec_ind",
+ "order": 97,
+ "name": "소방설비산업기사(전기)",
+ "builtAt": "2027-01-02T10:01:55+09:00",
+ "buildHash": "fb50fb10",
+ "cacheName": "owl-frame-fire_elec_ind-fb50fb10",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "소방원론",
+   "round": "필기",
+   "total": 128,
+   "withAudio": 128,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 25
+  },
+  {
+   "si": 1,
+   "name": "소방전기일반",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 12
+  },
+  {
+   "si": 2,
+   "name": "소방관계법규",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7
+  },
+  {
+   "si": 3,
+   "name": "소방전기시설의 구조 및 원리",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 11
+  }
+ ],
+ "units": 55,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 소방설비산업기사(전기)(fire_elec_ind · 97호 · 2027-01-02) · 루트 표준 프레임 + fire_elec_ind 고유 3색 테마 · BANGGLE_37 500행 · SOONSIK_70C 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 172,
+   "medium": 268,
+   "hard": 60
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "fire_elec_ind_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main ae043d3824 · fire_elec_ind_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "cf70ba0e099c10e011fda82e180bbbfb6861c0a36f052c7f62e01319970e0808",
+  "data/ach-index.json": "0518a4d6ab0d1edaec91fe282f215439d092996ee17bbf191631ebbe4789d91d",
+  "data/audio/index.json": "49e9e846e686024a1544c6a66d5195b9ad453a22de40a4e6e389b176267a2bf1",
+  "data/exam.json": "1f478385331cbc1aa186779e048279776ae65735dcc658440d612c3e215c6e51",
+  "data/neighbors.json": "c25ef785667b48570b0f0c21f1f6736178e1643a4cdee9ab1e867a5eabc6ab70",
+  "data/questions/s0.json": "cd9cb841e3b618149a1c2b6b9c91ccd25c1f8a8aa5398d050d480e2c4f5a6619",
+  "data/questions/s1.json": "960a2f01b4c0807ac216b32719a791ed0b3aec9f31975776748b330c5fc73753",
+  "data/questions/s2.json": "817779e054523bb49c299a30b9559efdcefb9feeb92d8a02ae6a076a24bad142",
+  "data/questions/s3.json": "e83b444d08cd82f4ed6012387f434cfb7668bf5b8f4f08ed94c5d28f49651d67",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "427d1584355ece3a5b9d04b1502698fb00b3873ab0eb67e43177d12887f45699",
+  "manifest.webmanifest": "c4aa076d49f67f5d6958d1aa51f9db426623f61efbc8b22e6eaa4a1356a10ead",
+  "styles.css": "5472e48a3ac39ba12660fecd8a4ec01f67fd0b6b71d643ef701a0aa5688f84a9",
+  "sw.js": "06ac7a4e873721113ca085ed8fec5dd1a7b729c8b8971f377e3125f4c5e32863"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 2839839,
+ "distMB": 2.71
+}
