@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "부엉이 9급 조경직 기출 OX 문제집",
+  "short_name": "9급조경직OX",
+  "description": "9급 조경직 조경학 기출 OX 문제집. 서울시 9급 조경학 공개 복원본(jkmedia CBT문제은행) 2015~2023년 8개 회차에서 이미지 보기 문항과 판정 불확실 문항을 제외하고 선별한 125문항의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고, 조경학 1과목 7개 영역 125개념(식재·수목 108·조경계획·설계 92·조경사 88·공원녹지 법규 80·조경재료·시공 68·생태·환경 32·유지관리·운영 32)으로 매핑했어요. 자체 창작 문항 0건. 정답은 공개 복원본을 직접 풀어 판정한 풀어판정 등급(공식 정답표 원본 미대조)이며, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★)·과목별 성취도·아나운서 음성 500문항(100%)을 담았어요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F190A",
+  "theme_color": "#325421",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

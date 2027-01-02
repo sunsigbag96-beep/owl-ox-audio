@@ -1,0 +1,75 @@
+{
+ "examId": "gong_9_land",
+ "order": 117,
+ "name": "9급 조경직",
+ "builtAt": "2027-01-02T20:32:50+09:00",
+ "buildHash": "d665e0ac",
+ "cacheName": "owl-frame-gong_9_land-d665e0ac",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "조경학",
+   "round": "필기",
+   "total": 500,
+   "withAudio": 500,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 7
+  }
+ ],
+ "units": 7,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 9급 조경직(gong_9_land · 117호 · 2027-01-02) · 루트 표준 프레임 + gong_9_land 고유 3색 테마 · DOKDOK_210 500행(125문항 × 4선지 · 조경학 1과목 영역 7단원 125개념 · 서울시 9급 조경학 공개 복원본 · 풀어판정 등급) · BANGGLE_AUDIO_45 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 0,
+  "fromMap": 0,
+  "missing": 500,
+  "distribution": {},
+  "mapFile": null,
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 DOKDOK_210 500행에 difficulty 필드가 없어 지어내지 않았다(원문 부재 → 난이도 필터는 레거시 fallback, 마스터 모드도 난이도 회전 없이 기존 선택 로직)."
+ },
+ "audio": {
+  "codes": [
+   "gong_9_land_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 9556dd6e6a · gong_9_land_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "81d405b9a72a99dfd61369cdeb8861ea52fc465e3c8bc5ff19edd13e7b9444b7",
+  "data/ach-index.json": "f8e756fbd32516707fc04b9f7450b405cd7cfb09671273b41bb874568c6c2533",
+  "data/audio/index.json": "a12fa03ce27bf7063142c0c28847afbdc3ed62d564aff92071d395fda5a49c87",
+  "data/exam.json": "880fbaad8c7c0fffe7cb62ae86b7123bb2b3fde9dcfb5b0331c8defdf1bab35f",
+  "data/neighbors.json": "95a6347e2e9682ec883b96538c0cf2350e485219b792b5a85992d033ca34cbb5",
+  "data/questions/s0.json": "ad7cd273480d831f6ba9f2a29ad5b7965f963c552b0ae36550171413cd12224f",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "a12ad4a35137a1438f02eaed0e9a6ee8fb265fe7dfebf48f57a5c609df20b284",
+  "manifest.webmanifest": "f7cb7d3799ca18f2da2e2c61e86b71408f178adfa9cf89e4304bba8e235fe338",
+  "styles.css": "e1aac1989e1c560325e2f867ec315e252c6ccd7d1b03016cd22749e45c02a368",
+  "sw.js": "cc2b97ae0b90bc592f1280ae08236aae3ba3357cdd24d860c698dc6125c8b70d"
+ },
+ "iconMode": "copied",
+ "files": 17,
+ "distBytes": 3238554,
+ "distMB": 3.09
+}
