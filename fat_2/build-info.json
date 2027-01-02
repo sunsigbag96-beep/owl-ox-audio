@@ -2,39 +2,39 @@
  "examId": "fat_2",
  "order": 98,
  "name": "FAT 2급",
- "builtAt": "2027-01-02T10:05:01+09:00",
- "buildHash": "e461b1fe",
- "cacheName": "owl-frame-fat_2-e461b1fe",
- "total": 500,
+ "builtAt": "2027-01-02T13:21:34+09:00",
+ "buildHash": "15c6d490",
+ "cacheName": "owl-frame-fat_2-15c6d490",
+ "total": 864,
  "counts": {
-  "ox": 500,
+  "ox": 864,
   "calc": 0,
   "short": 0
  },
- "withAudio": 500,
+ "withAudio": 864,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "재무회계",
    "round": "이론",
-   "total": 500,
-   "withAudio": 500,
+   "total": 864,
+   "withAudio": 864,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 1
   }
  ],
  "units": 1,
- "conceptRooms": 98,
+ "conceptRooms": 189,
  "parts": 0,
  "dataEmpty": false,
- "devNote": "신규 앱 조립 — FAT 2급(fat_2 · 98호 · 2027-01-02) · 루트 표준 프레임 + fat_2 고유 3색 테마 · MUSE1_54 500행 · SOONSIK_71A 음성",
+ "devNote": "r3 누적 병합 — FAT 2급(fat_2 · 98호 · 2027-01-02) · 기존 MUSE1_54 500행(MUSE1_54 · SOONSIK_71A fat_2_20270102) 유지 + MUSE1_215 r3 364행(중복 4문항 16행 제외 · SOONSIK_155 fat_2_r3_20270102) = 864행 · 189개념 · 루트 표준 프레임 + fat_2 고유 3색 테마 유지",
  "difficulty": {
-  "total": 500,
+  "total": 864,
   "fromSource": 0,
   "fromMap": 0,
-  "missing": 500,
+  "missing": 864,
   "distribution": {
    "easy": 0,
    "medium": 0,
@@ -43,37 +43,39 @@
   "mapFile": null,
   "mapEntries": 0,
   "mapUnused": 0,
-  "mapNote": "원문 MUSE1_54 500행과 개념상세분류표 v2(98개념)에 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 500으로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 98(개념당 1문항)이며 정직 안내를 표시한다."
+  "mapNote": "1차 MUSE1_54 500행과 r3 MUSE1_215 364행·개념상세분류표 어디에도 difficulty 필드가 없다 — 난이도를 지어내지 않고 missing 864로 정직 기록한다. 난이도가 없어 마스터 == 엑기스 == 189(개념당 1문항)이며 정직 안내를 표시한다."
  },
  "audio": {
   "codes": [
-   "fat_2_20270102"
+   "fat_2_20270102",
+   "fat_2_r3_20270102"
   ],
   "deployedToMain": true,
   "stagedFrom": [
-   "owl-ox-audio main 9475dc24a2 · fat_2_20270102/"
+   "owl-ox-audio main 9475dc24a2 · fat_2_20270102/",
+   "owl-ox-audio main 33101a2340 · fat_2_r3_20270102/"
   ]
  },
  "sourceSnapshot": {
   "app.js": "accae4e41f2866e35f8cd01d32835d22cce10ff2fd8f7716fb5d71c1cab89e61",
-  "data/ach-index.json": "9f006e2ff7edd906211de1a017d25de569618d4868b45fba4e46894faa09541a",
-  "data/audio/index.json": "d805f2d00f1b9c886e7c1f8bce323d9830754381e8357ff6e51704f0bbea8141",
-  "data/exam.json": "f33163282ed5daee40a7cc524c1140cc4af435ae89825ef83d1e462d9cdd9847",
-  "data/neighbors.json": "5172731177f1cb1d23758d9f9106de5d012d43382402d851da3ba81a63e44d72",
-  "data/questions/s0.json": "62cd510625d9a1fbcdb5625de7e3a7c58c82ca9113fac4b2d89ab332b842576a",
+  "data/ach-index.json": "b3ec6e4b1b57dc5f82cba17142de7718b958d63bdc5f3039b1bf54bbccb8bff1",
+  "data/audio/index.json": "61ef4263f493807edc5726db5dab80884601154f71f359bcc9ea50fa430915ee",
+  "data/exam.json": "8ed9c0017bf3f811df8148c7c6cdf49dae2c7df29fde1fe2a0eb978765836c1b",
+  "data/neighbors.json": "bc2861b15e83b2cc53f909c2cbf2f08ac3282d30e5abd1a0b078536cbc3ef577",
+  "data/questions/s0.json": "8240b99e186addc7602d39d8e8614052ed618d2ffc31297963c5091c2c6b55eb",
   "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
   "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
   "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
   "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
   "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
   "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
-  "index.html": "191255e7a0112a0017812bc9b8766036fbb8d95129c887665293febd435f921f",
-  "manifest.webmanifest": "b73d2c2c2dc28f37fceec3dbecceb9f4daed63b1bd6bd4a022dc7da812d53376",
+  "index.html": "75e82d1498ead1a1351715906cf3f2dbc2367030fa8e213134208d9ae8c7ba61",
+  "manifest.webmanifest": "703134879871f24ff688c6c9a425d5c61ae4d179856f1f7c180230b64298f264",
   "styles.css": "ca415ab178e556f9396bb0359acbe17b136723b7dc3425d40dbb1e2c9faac2b7",
-  "sw.js": "8f8e8d04db5c7c29ca1f6f9a7e20f2559e12da3ce92197ca66541c039b8c38f9"
+  "sw.js": "a87c7a1e4862243923c275ef3aa169c04da6487b3fbcd5c8983f09564548f4fd"
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 2796815,
- "distMB": 2.67
+ "distBytes": 3693560,
+ "distMB": 3.52
 }
