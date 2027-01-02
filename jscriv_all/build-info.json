@@ -2,16 +2,16 @@
  "examId": "jscriv_all",
  "order": 26,
  "name": "법무사 1차",
- "builtAt": "2027-01-02T19:00:47+09:00",
- "buildHash": "e16bfc7a",
- "cacheName": "owl-frame-jscriv_all-e16bfc7a",
+ "builtAt": "2027-01-02T21:56:33+09:00",
+ "buildHash": "b03330a3",
+ "cacheName": "owl-frame-jscriv_all-b03330a3",
  "total": 15675,
  "counts": {
   "ox": 15675,
   "calc": 0,
   "short": 0
  },
- "withAudio": 14768,
+ "withAudio": 15222,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -59,7 +59,7 @@
    "name": "민사집행법",
    "round": "1차",
    "total": 2828,
-   "withAudio": 2191,
+   "withAudio": 2594,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 6
@@ -69,7 +69,7 @@
    "name": "상업등기법 및 비송사건절차법",
    "round": "1차",
    "total": 1280,
-   "withAudio": 1229,
+   "withAudio": 1280,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 3
@@ -157,8 +157,8 @@
  },
  "iconMode": "copied",
  "files": 24,
- "distBytes": 50767172,
- "distMB": 48.42,
+ "distBytes": 50828631,
+ "distMB": 48.47,
  "sourceCommit": "4978323fe",
  "frameCommit": "89e4462ae6016a11bddcabc8eb5b8a2c9d43b234"
 }
