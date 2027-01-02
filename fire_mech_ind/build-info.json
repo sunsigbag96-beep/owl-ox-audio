@@ -1,0 +1,111 @@
+{
+ "examId": "fire_mech_ind",
+ "order": 107,
+ "name": "소방설비산업기사(기계)",
+ "builtAt": "2027-01-02T12:01:57+09:00",
+ "buildHash": "cb3b2101",
+ "cacheName": "owl-frame-fire_mech_ind-cb3b2101",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "소방원론",
+   "round": "필기",
+   "total": 128,
+   "withAudio": 128,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 19
+  },
+  {
+   "si": 1,
+   "name": "소방유체역학",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 22
+  },
+  {
+   "si": 2,
+   "name": "소방관계법규",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 18
+  },
+  {
+   "si": 3,
+   "name": "소방기계시설의 구조 및 원리",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 15
+  }
+ ],
+ "units": 74,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 소방설비산업기사(기계)(fire_mech_ind · 107호 · 2027-01-02) · 루트 표준 프레임 + fire_mech_ind 고유 3색 테마 · BANGGLE_42 500행 · SOONSIK_74A 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 200,
+   "medium": 264,
+   "hard": 36
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0
+ },
+ "audio": {
+  "codes": [
+   "fire_mech_ind_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 55acffbcec · fire_mech_ind_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "ff77d1172ff6f22956ec22cbb263c31bb80a2222f5aa4d11ce9ed0f18e01dcbd",
+  "data/ach-index.json": "32852a8a8a34244ece18bf0117b22d5a7d963d7eaa564a5bb78a962e94d9e761",
+  "data/audio/index.json": "b27036bc1bb4a50819d3aafc556d0ade2e05a5abd263dbdb0690421b0de15d07",
+  "data/exam.json": "aa8b682bcfcc9d0464bba251882b58e663e2a8a56d63e9016f17330a3eb144e1",
+  "data/neighbors.json": "864804ab8a07ae06d3380087ac2d8fc712a327b3758f241f407577dffb1485ec",
+  "data/questions/s0.json": "bac2c4dce6557cbaeed7b9ffa331dfebc065f4371a91419652d6a0f81eb9cc85",
+  "data/questions/s1.json": "89b014e31d848f206859d0c143d0fbd0e3f84471de3e74af36eb9e340d1404c3",
+  "data/questions/s2.json": "1f2ff99d3f8f83976e70bfc3ea1964c25c18de60c8e86f12f0a926713b522fc4",
+  "data/questions/s3.json": "53e432ea260556b850c32a9056716eb55d73045c8523032017a3605707121be2",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "7c93e249f2827ceb35978fadc0362e8651599284232feeb87b159fcbbfb3b993",
+  "manifest.webmanifest": "d2b6e0b442b04212fd7501b414f87e2d657e1d2b4cb38dcbd5783a33edbec369",
+  "styles.css": "20f903fdbb432887164d5720c83da877008a79c872ccff32b7b2dd63b564ff00",
+  "sw.js": "e25b7cdd343a106701ee807037bb78109491bebcd015b95885ca8e441bf44fd0"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 2847985,
+ "distMB": 2.72
+}
