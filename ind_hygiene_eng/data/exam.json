@@ -3,13 +3,13 @@
  "examId": "ind_hygiene_eng",
  "order": 66,
  "name": "산업위생관리기사",
- "nameLong": "산업위생관리기사 필기 30문항(핵심 10개념 정예) — 한국산업인력공단(Q-Net) · 국가기술자격",
+ "nameLong": "산업위생관리기사 필기 기출 OX 500행(125문항 × 4선지 · 산업위생학개론·작업위생 측정 및 평가·작업환경 관리대책·물리적 유해인자관리·산업독성학 5과목 90단원 125개념 · 2022년 1회 26문항·2022년 2회 99문항 공개 기출 복원 125문항 · 자체 창작 0) — 한국산업인력공단(Q-Net) · 고용노동부",
  "shortName": "산업위생관리기사 OX",
  "appTitle": "부엉이 산업위생관리기사 기출 OX 문제집",
  "appName": "부엉이 산업위생관리기사 기출 OX 문제집",
- "description": "산업위생관리기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 5과목 체계의 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+ "description": "산업위생관리기사 필기 5과목(산업위생학개론·작업위생 측정 및 평가·작업환경 관리대책·물리적 유해인자관리·산업독성학) 문제집. silgi.kr에 공개된 산업위생관리기사 필기 기출 복원(2022년 2회 99문항·2022년 1회 26문항, 총 125문항)의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 5과목 90단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 5과목 100문항·150분(과목당 20문항·30분) 객관식 4지 택일형 CBT, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 실기는 작업환경관리 실무 필답형 3시간·100점 만점 60점 이상이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
  "brand": {
-  "sub": "필기 10개념 30문항 · 정예",
+  "sub": "필기 5과목 · 1:1 OX 500 · 125개념",
   "mascotVariant": {
    "id": "forest-hygiene",
    "label": "딥 세이지 위생 부엉이",
@@ -43,21 +43,25 @@
  "exam": {
   "round": null,
   "year": 2027,
-  "lawAsOf": "한국산업인력공단(Q-Net) 산업위생관리기사 출제기준·시험과목(5과목 100문항·150분 — 산업위생학개론·작업환경측정 및 평가·작업환경관리대책·물리적 유해인자 관리·산업독성학) 확인(2026-12-28) · 10개념 핵심 정예 30문항 범위 한정판",
-  "builtAt": "2026-12-28",
+  "lawAsOf": "한국산업인력공단 Q-net(q-net.or.kr) 산업위생관리기사(종목코드 1472) 국가자격 종목별 상세정보·시험과목·2027년 시험일정 확인(2027-01-02): 필기 5과목(산업위생학개론·작업위생 측정 및 평가·작업환경 관리대책·물리적 유해인자관리·산업독성학) 100문항(과목당 20문항)·150분 객관식 4지 택일형, 과목당 40점 이상·전 과목 평균 60점 이상 · 실기 작업환경관리 실무 필답형 3시간·100점 만점 60점 이상 · silgi.kr 공개 기출 복원 2022년 1회 26문항·2회 99문항 125문항 4지선다 1:1 OX 500행 · 5과목 90단원 125개념 · 자체 창작 0 · 2027-01-02 재구축",
+  "builtAt": "2027-01-02",
   "allowShort": false
  },
  "rounds": [
   {
    "name": "필기",
    "subjects": [
-    0
+    0,
+    1,
+    2,
+    3,
+    4
    ]
   }
  ],
  "schedule": {
-  "basis": "한국산업인력공단(Q-Net) 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27) · 고용노동부 공고 제2026-518호 2027년도 국가기술자격 검정시행계획(2026-11-23) · 큐넷 시험일정 확인(2026-12-28) — 2027년 정기 기사 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험(CBT) 2027-02-12~03-02 · 필기 합격(예정)자 발표 2027-03-10 · 실기 원서접수 2027-03-22~03-25 · 실기시험 2027-04-17~05-04 · 최종 합격발표 1차 2027-06-04 / 2차 2027-06-11 · 연 3회(제1~3회)",
-  "caution": "원서접수는 큐넷(q-net.or.kr)에서만 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 치러요. 회차별 시험장·변경 여부·종목별 세부 시험일은 큐넷 공고에서 확인해 주세요. 이 앱은 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 산업위생관리기사는 2028년 1월 1일부터 과목명이 일부 개편될 예정이에요(2027년은 현행 5과목 명칭).",
+  "basis": "한국산업인력공단(Q-Net) 2027년도 국가기술자격검정 시행공고(공고 제2026-195호, 2026-11-27) · 고용노동부 공고 제2026-518호 2027년도 국가기술자격 검정시행계획(2026-11-23) · 큐넷 산업위생관리기사(종목코드 1472) 시험일정 확인(2026-12-28 · 2027-01-02 재확인) — 2027년 정기 기사 제1회 필기 원서접수 2027-01-18~01-21 · 필기시험(CBT) 2027-02-12~03-02 · 필기 합격(예정)자 발표 2027-03-10 · 실기 원서접수 2027-03-22~03-25 · 실기시험 2027-04-17~05-04 · 최종 합격발표 1차 2027-06-04 / 2차 2027-06-11 · 연 3회(제1~3회)",
+  "caution": "원서접수는 한국산업인력공단 큐넷(q-net.or.kr) 인터넷 접수로 받고, 접수 첫날 10:00부터 마지막 날 18:00까지예요. 산업위생관리기사는 2027년 정기 기사 1~3회로 치러지고, 제1회 필기시험은 2.12~3.2 기간 안에서 날짜·시험장을 골라 CBT로 응시해요. 현행 필기는 산업위생학개론·작업위생 측정 및 평가·작업환경 관리대책·물리적 유해인자관리·산업독성학 5과목 100문항·150분(과목당 20문항·30분) 객관식 4지 택일형이고, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상이면 합격이에요. 실기는 작업환경관리 실무 필답형 3시간·100점 만점 60점 이상이에요. 이 앱은 silgi.kr 공개 기출 복원 2022년 2회 99문항·2022년 1회 26문항(총 125문항)을 5과목 90단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)으로 옮긴 필기 전용 앱이에요(실기 제외). 회차별 일정·시험 시각·변경 여부는 큐넷 공고에서 확인해 주세요.",
   "sessions": {
    "필기": {
     "examDate": "2027-02-12",
@@ -74,7 +78,7 @@
   }
  },
  "passCriteria": {
-  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 큐넷 산업위생관리기사 시험과목 확인(2026-12-28) — 필기: 5과목 100문항(과목당 20문항)·150분, 과목당 100점 만점 매 과목 40점 이상, 전 과목 평균 60점 이상 · 실기: 작업환경관리 실무 필답형 3시간 100점 만점 60점 이상 · 이 앱은 핵심 10개념 30문항 범위 한정판 — 합격선 60·과락선 40은 이 앱 범위 기준",
+  "basis": "국가기술자격법 시행령 제20조② · 한국산업인력공단 Q-net(q-net.or.kr) 산업위생관리기사(종목코드 1472) 국가자격 종목별 상세정보·시험과목 확인(2027-01-02) — 필기: 5과목(산업위생학개론·작업위생 측정 및 평가·작업환경 관리대책·물리적 유해인자관리·산업독성학) 100문항(과목당 20문항)·150분(과목당 30분) 객관식 4지 택일형 · 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 · 실기: 작업환경관리 실무 필답형 3시간 100점 만점 60점 이상 · 이 앱은 silgi.kr 공개 기출 복원 2022년 1회 26문항·2회 99문항 125문항 4지선다 1:1 OX 500행(5과목 90단원 125개념 · 자체 창작 0) — 합격선 60·과락선 40은 이 앱 범위 기준",
   "rounds": {
    "필기": {
     "type": "절대평가 · 과락 40%",
@@ -82,7 +86,7 @@
      "과목당 100점 만점 기준 · 매 과목 40점 이상",
      "전 과목 평균 60점 이상"
     ],
-    "note": "산업위생관리기사 필기는 5과목(산업위생학개론·작업환경측정 및 평가·작업환경관리대책·물리적 유해인자 관리·산업독성학) 과목당 20문항 총 100문항·150분 객관식 4지 택일형이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 실기는 작업환경관리 실무 필답형 3시간이에요. 2028년 1월 1일부터 과목명이 일부 개편될 예정이에요. 이 앱은 5과목 핵심 쟁점 10개념 30문항만 담은 범위 한정판이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
+    "note": "산업위생관리기사 필기는 5과목(산업위생학개론·작업위생 측정 및 평가·작업환경 관리대책·물리적 유해인자관리·산업독성학) 과목당 20문항 총 100문항·150분 객관식 4지 택일형이고, 과목당 100점 만점에 매 과목 40점 이상이면서 전 과목 평균 60점 이상이어야 합격이에요(국가기술자격법 시행령 제20조②). 실기는 작업환경관리 실무 필답형 3시간이에요. 이 앱은 silgi.kr 공개 기출 복원 2022년 2회 99문항·2022년 1회 26문항(총 125문항)을 5과목 90단원 125개념으로 매핑한 4지선다 1:1 OX 500행(자체 창작 0)이에요. 성취도 합격선 60·과락선 40은 이 앱 범위 기준이에요."
    }
   },
   "passLine": 60,
@@ -91,7 +95,8 @@
  "audio": {
   "base": "https://raw.githubusercontent.com/sunsigbag96-beep/owl-ox-audio/main/",
   "codes": [
-   "ind_hygiene_eng_final20"
+   "ind_hygiene_eng_final20",
+   "ind_hygiene_eng_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -178,231 +183,1848 @@
   "supportPhone": "출시 전 입력 예정",
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
-  "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceShort": "062~071 final-20 산업위생관리기사 OX 마스터세트 기반 자체 창작 변형 30문항",
-  "sourceNotice": "이 앱의 문항은 한국산업인력공단 산업위생관리기사 필기 출제기준과 2026-12-28 현행 산업안전보건 법령·노출기준을 바탕으로 직접 작성한 자체 창작 변형 30문항입니다. 실제 필기 5과목 100문항의 출제 범위 전체를 담은 완결판이 아니며 기출문제의 복제가 아닙니다. 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다."
+  "sourceOrg": "한국산업인력공단 Q-net 산업위생관리기사(종목코드 1472) · 고용노동부 · silgi.kr 공개 기출 복원 2022년 1·2회 125문항",
+  "sourceShort": "산업위생관리기사 필기 공개 기출 복원 2022년 1회 26문항·2회 99문항 4지선다 1:1 OX 500행(5과목 90단원 125개념 · 자체 창작 0)",
+  "sourceNotice": "이 앱의 OX 500행(125문항 × 4선지)은 silgi.kr에 공개된 산업위생관리기사 필기 기출 복원(2022년 2회 99문항, 2022년 1회 26문항, 총 125문항)의 4지선다 선지를 O/X 형식으로 재구성한 것입니다. 자체 창작 문항은 0건입니다. 산업위생관리기사 필기는 CBT 문제은행 방식으로 공식 출제 원문·확정답안이 공개되지 않아 공개 복원본(silgi.kr)을 기준으로 했으며, 정답은 복원본 정답표와 전 문항 대조하고 계산 문항은 직접 검산했으므로(공식 정답표 원본 대조 없음 · 독립 QA 미실시) 실제 출제 원문·정답과 표현이 다를 수 있습니다. 2022년 2회 37번(여과지)은 이전 납품 BANGGLE_184(r3)의 2023년 1회 32번과 동일 반복 문항이라 제외하고, 같은 2과목인 2022년 1회 31번으로 대체했습니다. 원문 500행의 검수 상태(reviewStatus)는 모두 pending(복원본 납품 시점 값)이며 앱은 원문 값을 그대로 보존했습니다. 2022년 1회는 6~10·25~29·31·46~50·66~70·86~90번 26문항만 수록했고, 2022년 2회는 37번을 뺀 99문항을 수록했습니다. 출처는 각 문항의 회차·문번을 따르며, 원문 라이선스는 확인되지 않아 정식 유료 배포 전 권리 확인이 필요합니다. 아나운서 음성은 500문항/500문항(100%)에 들어 있습니다. 해설은 선지별 3단(① 판정·핵심 · ② 보충·비교 · ③ 함정·출처)으로 작성되어 있으며, 함정/출처는 음성에서 제외합니다. 이 앱은 필기(5과목)만 담았고 실기(작업환경관리 실무 필답형)는 다루지 않습니다. 이전 버전(자체 창작 변형 30행, 구 음성 코드 ind_hygiene_eng_final20)은 이번 기출 500행 재구축에서 제외·백업했습니다. 한국산업인력공단·고용노동부와 제휴·보증 관계가 없는 독자 학습 서비스이고 공식 기관의 앱이 아닙니다.",
+  "answerBasis": "정답 근거: silgi.kr 공개 기출 복원본의 정답표와 전 문항 대조(BANGGLE_229 자가점검 보고) · 계산 문항 직접 검산(BANGGLE_229 보고) · 공식 출제 원문·확정답안 대조 없음(CBT 문제은행) · 독립 QA 기록 없음 · 라이선스 미확인(reviewStatus pending) · 원문 500행의 q·a·e·exp 무변경 이식."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 30,
+ "total": 500,
  "counts": {
-  "ox": 30,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "산업위생관리기사 필기",
+   "name": "산업위생학개론",
    "round": "필기",
-   "total": 30,
+   "total": 100,
    "counts": {
-    "ox": 30,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "withAudio": 30,
+   "withAudio": 100,
    "audioCounts": {
-    "ox": 30,
+    "ox": 100,
     "calc": 0,
     "short": 0
    },
-   "oxWithAudio": 30,
+   "oxWithAudio": 100,
    "audioComplete": true,
    "allowShort": false,
    "hiddenShort": 0,
    "units": [
     {
      "ui": 0,
-     "name": "노출기준 TWA·STEL·C",
-     "total": 3,
+     "name": "보건관리자",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 1,
-     "name": "작업환경측정 주기",
-     "total": 3,
+     "name": "노출평가",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 2,
-     "name": "국소배기 후드와 제어속도",
-     "total": 3,
+     "name": "산업위생 윤리",
+     "total": 8,
      "counts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 8,
      "audioCounts": {
-      "ox": 3,
+      "ox": 8,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 8,
+     "oxWithAudio": 8,
      "hiddenShort": 0
     },
     {
      "ui": 3,
-     "name": "소음 노출기준과 합성",
-     "total": 3,
+     "name": "재해 통계",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 4,
-     "name": "분진과 호흡성 입자",
-     "total": 3,
+     "name": "산업 스트레스",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 5,
-     "name": "혼합물 노출 평가",
-     "total": 3,
+     "name": "소음 관리",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 6,
-     "name": "온열조건 WBGT",
-     "total": 3,
+     "name": "작업강도",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 7,
-     "name": "전체환기와 희석",
-     "total": 3,
+     "name": "근골격계질환",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 8,
-     "name": "호흡보호구 선정",
-     "total": 3,
+     "name": "적성검사",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     },
     {
      "ui": 9,
-     "name": "생물학적 모니터링과 특수건강진단",
-     "total": 3,
+     "name": "산업위생 활동",
+     "total": 4,
      "counts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "withAudio": 3,
+     "withAudio": 4,
      "audioCounts": {
-      "ox": 3,
+      "ox": 4,
       "calc": 0,
       "short": 0
      },
-     "ox": 3,
-     "oxWithAudio": 3,
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "사고예방",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "근육 대사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "재해 원인",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "직업성 질환",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "산업위생 역사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "산업피로",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "사무실 공기관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "노출기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 18,
+     "name": "물질안전보건자료",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 19,
+     "name": "직업병 연결",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 20,
+     "name": "건강진단",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 1,
+   "name": "작업위생 측정 및 평가",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "노출평가",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "기류 측정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "법령 용어",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "체내 흡수량",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "온열환경",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "시료채취",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "통계처리",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "소음 측정",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "예비조사",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "분석 용어",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "위해성 평가",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "노출 모니터링",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "표준가스 제조",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "기기분석",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "분진 측정",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "혼합물 노출",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "고열장해",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "복사선",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 2,
+   "name": "작업환경 관리대책",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "집진장치",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "공기 물성",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "국소배기",
+     "total": 20,
+     "counts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 20,
+     "audioCounts": {
+      "ox": 20,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 20,
+     "oxWithAudio": 20,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "진동 대책",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "여과집진",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "국소배기 설계",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "노출평가",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "호흡보호구",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "덕트 설계",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "입자 거동",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "전체환기",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "후드 형식",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "청력보호구",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "압력 단위",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "덕트 압력",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "후드 설계",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 3,
+   "name": "물리적 유해인자관리",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "방사선",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "산소결핍",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "유해광선",
+     "total": 16,
+     "counts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 16,
+     "audioCounts": {
+      "ox": 16,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 16,
+     "oxWithAudio": 16,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "체온조절",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "진동 대책",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "소음 장해",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "소음 기준",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "이상기압",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "고열 측정",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "작업환경 평가",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "한랭작업",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "계측기기",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "조명",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "소음 관리",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "소음 평가",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "진동 장해",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "밀폐공간",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    }
+   ],
+   "parts": []
+  },
+  {
+   "si": 4,
+   "name": "산업독성학",
+   "round": "필기",
+   "total": 100,
+   "counts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "withAudio": 100,
+   "audioCounts": {
+    "ox": 100,
+    "calc": 0,
+    "short": 0
+   },
+   "oxWithAudio": 100,
+   "audioComplete": true,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": [
+    {
+     "ui": 0,
+     "name": "생물학적 모니터링",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 1,
+     "name": "금속 독성",
+     "total": 12,
+     "counts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 12,
+     "audioCounts": {
+      "ox": 12,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 12,
+     "oxWithAudio": 12,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 2,
+     "name": "노출기준",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 3,
+     "name": "산업역학",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 4,
+     "name": "수은 중독",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 5,
+     "name": "진폐증",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 6,
+     "name": "입자상 물질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 7,
+     "name": "석면 질환",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 8,
+     "name": "독성동태",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 9,
+     "name": "독성 지표",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 10,
+     "name": "납 중독",
+     "total": 8,
+     "counts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 8,
+     "audioCounts": {
+      "ox": 8,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 8,
+     "oxWithAudio": 8,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 11,
+     "name": "자극성 가스",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 12,
+     "name": "발암물질",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 13,
+     "name": "피부 질환",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 14,
+     "name": "망간 중독",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 15,
+     "name": "생식독성",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 16,
+     "name": "금속 중독",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
+     "hiddenShort": 0
+    },
+    {
+     "ui": 17,
+     "name": "유기용제",
+     "total": 4,
+     "counts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "withAudio": 4,
+     "audioCounts": {
+      "ox": 4,
+      "calc": 0,
+      "short": 0
+     },
+     "ox": 4,
+     "oxWithAudio": 4,
      "hiddenShort": 0
     }
    ],

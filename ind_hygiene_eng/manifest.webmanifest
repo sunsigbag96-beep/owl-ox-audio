@@ -2,7 +2,7 @@
   "id": "./",
   "name": "부엉이 산업위생관리기사 기출 OX 문제집",
   "short_name": "산업위생관리기사 OX",
-  "description": "산업위생관리기사 필기 핵심 10개념 정예 30문항(개념당 하·중·상 3문항)을 O/X로 익히는 문제집. 과목별 40점 이상·평균 60점 이상 합격 기준, 3단 해설·오답노트·마스터 모드·아나운서 음성. 5과목 체계의 핵심 쟁점 10개념만 담은 범위 한정판이에요.",
+  "description": "산업위생관리기사 필기 5과목(산업위생학개론·작업위생 측정 및 평가·작업환경 관리대책·물리적 유해인자관리·산업독성학) 문제집. silgi.kr에 공개된 산업위생관리기사 필기 기출 복원(2022년 2회 99문항·2022년 1회 26문항, 총 125문항)의 4지선다 선지를 O/X 평서문 500행(125문항 × 4선지)으로 옮기고 5과목 90단원 125개념으로 매핑했어요. 자체 창작 문항 0건. 시험은 5과목 100문항·150분(과목당 20문항·30분) 객관식 4지 택일형 CBT, 과목당 100점 만점에 매 과목 40점 이상·전 과목 평균 60점 이상 합격, 실기는 작업환경관리 실무 필답형 3시간·100점 만점 60점 이상이고, 3단 해설·오답노트·나만의 OX(과목→단원→소단원 선택)·마스터 모드·빈출도 별표(★~★★★)·과목별 성취도·아나운서 음성 500문항(100%).",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,10 +11,27 @@
   "orientation": "portrait",
   "background_color": "#0E180B",
   "theme_color": "#2D5026",
-  "categories": ["education"],
+  "categories": [
+    "education"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

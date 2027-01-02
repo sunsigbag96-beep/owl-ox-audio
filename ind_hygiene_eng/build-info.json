@@ -2,53 +2,108 @@
  "examId": "ind_hygiene_eng",
  "order": 66,
  "name": "산업위생관리기사",
- "builtAt": "2027-01-02T07:22:27+09:00",
- "buildHash": "f3445942",
- "cacheName": "owl-frame-ind_hygiene_eng-f3445942",
- "total": 30,
+ "builtAt": "2027-01-02T14:27:49+09:00",
+ "buildHash": "30dbb09c",
+ "cacheName": "owl-frame-ind_hygiene_eng-30dbb09c",
+ "total": 500,
  "counts": {
-  "ox": 30,
+  "ox": 500,
   "calc": 0,
   "short": 0
  },
- "withAudio": 30,
+ "withAudio": 500,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
-   "name": "산업위생관리기사 필기",
+   "name": "산업위생학개론",
    "round": "필기",
-   "total": 30,
-   "withAudio": 30,
+   "total": 100,
+   "withAudio": 100,
    "allowShort": false,
    "hiddenShort": 0,
-   "units": 10
+   "units": 21
+  },
+  {
+   "si": 1,
+   "name": "작업위생 측정 및 평가",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 18
+  },
+  {
+   "si": 2,
+   "name": "작업환경 관리대책",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 16
+  },
+  {
+   "si": 3,
+   "name": "물리적 유해인자관리",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 17
+  },
+  {
+   "si": 4,
+   "name": "산업독성학",
+   "round": "필기",
+   "total": 100,
+   "withAudio": 100,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 18
   }
  ],
- "units": 10,
+ "units": 90,
  "dataEmpty": false,
  "devNote": "",
  "difficulty": {
-  "total": 30,
-  "fromSource": 30,
+  "total": 500,
+  "fromSource": 500,
   "fromMap": 0,
   "missing": 0,
   "distribution": {
-   "easy": 10,
-   "medium": 10,
-   "hard": 10
+   "easy": 140,
+   "medium": 292,
+   "hard": 68
   },
   "mapFile": "",
   "mapEntries": 0,
-  "mapUnused": 0
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_229 500행 difficulty(easy 140·medium 292·hard 68) 그대로. 개념 125개마다 난이도 1종뿐이라 마스터 == 엑기스 == 125 로 정직 안내 표시."
  },
  "sourceSnapshot": {
-  "exams/ind_hygiene_eng/main/s0.json": "a0551fef495726e3393b02cb70c4d509e399b7a90a1e0bc60d8b79ee0345b42e",
-  "audio_index": "5f45773985c577a8b4bf9985f109f54ad77631f5ca88ce77797a3b1947c02232",
+  "exams/ind_hygiene_eng/main/s0.json": "6210fb12b4b041bd2e67ac3672d2f2c9b13a751a90f1e748ea5d75cd7320f4a8",
+  "exams/ind_hygiene_eng/main/s1.json": "6c6f5e9b78861c13417072c1307cd57efc9fa03186e08580d878a18e314dc281",
+  "exams/ind_hygiene_eng/main/s2.json": "f06b48c566a2354f0fdf163a5ebb49c605ebb489eec89a9b55a951ddd3bc7caf",
+  "exams/ind_hygiene_eng/main/s3.json": "2bc87cddd15133917428822520ed42b32dffd4c776826fcde8fdc15bd71eac55",
+  "exams/ind_hygiene_eng/main/s4.json": "836947d7d50262c2b6b96bc5704addb5d6742f22e4dab077b2200ea57adeecc2",
+  "audio_index": "f36e67983e18ea90bd784573f50f4f0b199ea357dd77563bd4a9b939a627ca9d",
   "catalog": "0126798e35dd4584f1d9e7fc0874035827a578d7ee131355f2f5be49682f62ef"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1806824,
- "distMB": 1.72
+ "files": 20,
+ "distBytes": 2787548,
+ "distMB": 2.66,
+ "conceptRooms": 125,
+ "audio": {
+  "codes": [
+   "ind_hygiene_eng_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main 27728e0826 · ind_hygiene_eng_20270102/"
+  ]
+ }
 }
