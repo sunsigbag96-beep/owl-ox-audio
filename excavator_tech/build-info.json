@@ -1,8 +1,8 @@
 {
  "examId": "excavator_tech",
  "order": 118,
- "name": "롤러운전기능사",
- "builtAt": "2027-01-02T21:23:12+09:00",
+ "name": "굴착기운전기능사",
+ "builtAt": "2027-01-02T21:38:17+09:00",
  "buildHash": "afef30c9",
  "cacheName": "owl-frame-excavator_tech-afef30c9",
  "total": 500,
@@ -74,6 +74,6 @@
  },
  "iconMode": "copied",
  "files": 17,
- "distBytes": 2935296,
+ "distBytes": 2935299,
  "distMB": 2.8
 }
