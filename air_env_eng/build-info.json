@@ -2,9 +2,9 @@
  "examId": "air_env_eng",
  "order": 62,
  "name": "대기환경기사",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "905fd579",
- "cacheName": "owl-frame-air_env_eng-905fd579",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "b08d9b97",
+ "cacheName": "owl-frame-air_env_eng-b08d9b97",
  "total": 30,
  "counts": {
   "ox": 30,

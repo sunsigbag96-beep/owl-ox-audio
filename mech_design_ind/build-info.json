@@ -2,9 +2,9 @@
  "examId": "mech_design_ind",
  "order": 100,
  "name": "기계설계산업기사",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "b8b3bc95",
- "cacheName": "owl-frame-mech_design_ind-b8b3bc95",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "bbef5a5a",
+ "cacheName": "owl-frame-mech_design_ind-bbef5a5a",
  "total": 500,
  "counts": {
   "ox": 500,

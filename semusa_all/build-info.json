@@ -3,9 +3,9 @@
  "order": 1,
  "name": "세무사 1·2차",
  "kind": "unified-1cha-2cha",
- "builtAt": "2027-01-02T14:37:35+09:00",
- "buildHash": "04ea8fed",
- "cacheName": "owl-frame-semusa_all-04ea8fed",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "a20ea42f",
+ "cacheName": "owl-frame-semusa_all-a20ea42f",
  "unified": {
   "tabs": [
    {
@@ -13,7 +13,7 @@
     "label": "1차 OX",
     "count": 9902,
     "source": "tax_agent_1",
-    "sourceBuildHash": "22a6db2d",
+    "sourceBuildHash": "5864f6d2",
     "withAudio": 9886,
     "subjects": 6
    },
@@ -49,7 +49,7 @@
   "children": {
    "1cha": {
     "sw": "disabled (셸 SW가 캐시)",
-    "bytes": 35907616
+    "bytes": 35910235
    },
    "2cha": {
     "sw": "disabled + index.html SW등록 차단 스텁",
@@ -63,7 +63,7 @@
  },
  "files": 1591,
  "fileCount": 1591,
- "distBytes": 999825046,
+ "distBytes": 999827665,
  "fileList": [
   "index.html",
   "manifest.webmanifest",

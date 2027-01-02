@@ -2,9 +2,9 @@
  "examId": "food_eng",
  "order": 99,
  "name": "식품기사",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "1a598c6e",
- "cacheName": "owl-frame-food_eng-1a598c6e",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "d33aacc3",
+ "cacheName": "owl-frame-food_eng-d33aacc3",
  "total": 500,
  "counts": {
   "ox": 500,

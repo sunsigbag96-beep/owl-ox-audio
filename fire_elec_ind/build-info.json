@@ -2,9 +2,9 @@
  "examId": "fire_elec_ind",
  "order": 97,
  "name": "소방설비산업기사(전기)",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "c83b8ebc",
- "cacheName": "owl-frame-fire_elec_ind-c83b8ebc",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "adb1026f",
+ "cacheName": "owl-frame-fire_elec_ind-adb1026f",
  "total": 500,
  "counts": {
   "ox": 500,

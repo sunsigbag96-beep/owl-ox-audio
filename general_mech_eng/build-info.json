@@ -2,9 +2,9 @@
  "examId": "general_mech_eng",
  "order": 40,
  "name": "일반기계기사",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "d5776d10",
- "cacheName": "owl-frame-general_mech_eng-d5776d10",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "acc51406",
+ "cacheName": "owl-frame-general_mech_eng-acc51406",
  "total": 80,
  "counts": {
   "ox": 80,

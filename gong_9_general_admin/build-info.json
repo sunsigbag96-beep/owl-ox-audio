@@ -2,9 +2,9 @@
  "examId": "gong_9_general_admin",
  "order": 29,
  "name": "9급 행정직",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "0117b989",
- "cacheName": "owl-frame-gong_9_general_admin-0117b989",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "face2fcc",
+ "cacheName": "owl-frame-gong_9_general_admin-face2fcc",
  "total": 5865,
  "counts": {
   "ox": 5865,

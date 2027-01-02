@@ -2,9 +2,9 @@
  "examId": "judicial_scrivener",
  "order": 26,
  "name": "법무사 1차 핵심",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "da503d11",
- "cacheName": "owl-frame-judicial_scrivener-da503d11",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "1d320c8f",
+ "cacheName": "owl-frame-judicial_scrivener-1d320c8f",
  "total": 15327,
  "counts": {
   "ox": 15327,

@@ -2,9 +2,9 @@
  "examId": "security_instructor",
  "order": 69,
  "name": "경비지도사",
- "builtAt": "2027-01-02T14:37:35+09:00",
- "buildHash": "d91cd9a2",
- "cacheName": "owl-frame-security_instructor-d91cd9a2",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "b6ddb837",
+ "cacheName": "owl-frame-security_instructor-b6ddb837",
  "total": 2029,
  "counts": {
   "ox": 2029,

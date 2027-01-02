@@ -2,9 +2,9 @@
  "examId": "sanit",
  "order": 103,
  "name": "위생사",
- "builtAt": "2027-01-02T14:37:35+09:00",
- "buildHash": "b0e2aa83",
- "cacheName": "owl-frame-sanit-b0e2aa83",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "1110e15b",
+ "cacheName": "owl-frame-sanit-1110e15b",
  "total": 500,
  "counts": {
   "ox": 500,

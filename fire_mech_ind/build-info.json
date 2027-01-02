@@ -2,9 +2,9 @@
  "examId": "fire_mech_ind",
  "order": 107,
  "name": "소방설비산업기사(기계)",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "1bd06e0c",
- "cacheName": "owl-frame-fire_mech_ind-1bd06e0c",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "33e2dcda",
+ "cacheName": "owl-frame-fire_mech_ind-33e2dcda",
  "total": 500,
  "counts": {
   "ox": 500,

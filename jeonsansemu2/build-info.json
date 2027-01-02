@@ -2,9 +2,9 @@
  "examId": "jeonsansemu2",
  "order": 21,
  "name": "전산세무 2급",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "f520897e",
- "cacheName": "owl-frame-jeonsansemu2-f520897e",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "28959a2e",
+ "cacheName": "owl-frame-jeonsansemu2-28959a2e",
  "total": 500,
  "counts": {
   "ox": 500,

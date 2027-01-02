@@ -2,9 +2,9 @@
  "examId": "word_proc",
  "order": 50,
  "name": "워드프로세서",
- "builtAt": "2027-01-02T14:32:55+09:00",
- "buildHash": "ca694a27",
- "cacheName": "owl-frame-word_proc-ca694a27",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "117da4b4",
+ "cacheName": "owl-frame-word_proc-117da4b4",
  "total": 500,
  "counts": {
   "ox": 500,

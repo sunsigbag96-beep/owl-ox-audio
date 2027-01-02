@@ -2063,6 +2063,22 @@
     var m = S.settings && S.settings.explainReadMode;
     return (m === 'wrong' || m === 'skip') ? m : 'always';
   }
+  // 🎧 강의모드 해설 분기 기준 (2027-01-02 사장님 확정) — 오답 기록 = 오답노트(S.progress.wrong)에 아직 남아 있는 문항
+  //   · 이전 풀이에서 틀렸고 아직 회복되지 않은 문항(연속 정답 목표 달성·오답노트 다시 풀기 정답으로 지워지기 전)만 '오답 기록 있음'
+  //   · 답을 기록하기 전 상태로 판정한다 — 안 풀었던 문제가 이번에 틀려도 이번 바퀴는 '질문·답만'(뛰어넘기와 동일), 다음 바퀴부터 해설
+  function isWrongHistory(it) {
+    return !!(it && it.id && S.progress && S.progress.wrong && S.progress.wrong[it.id]);
+  }
+  // always(전체 해설)=모든 문항 · wrong(틀린 것만)=오답 기록이 있는 문항만 · skip(질문·답만)=해설 없음
+  function listenExplainWanted(mode, it, wrongHist) {
+    if (mode === 'always') return true;
+    if (mode === 'wrong') return (wrongHist !== undefined && wrongHist !== null) ? !!wrongHist : isWrongHistory(it);
+    return false;
+  }
+  function listenItemExplainOn(it, wrongHist) {
+    var inf = audioInfo(it);
+    return listenExplainWanted(explainReadMode(), it, wrongHist) && !!(inf && inf.e);
+  }
   // 토글 2개의 현재 상태·라벨·다음 전환값을 한 곳에서 계산 (오디오 바·설정 행 공용)
   function explainToggleInfo(mode) {
     var m = (mode === 'wrong' || mode === 'skip') ? mode : 'always';
@@ -2112,7 +2128,8 @@
     if (S.route.name === 'study' && s && s.answered && S.playingKind === 'e' && (em === 'skip' || (em === 'wrong' && s.ok))) {
       stopAudio(); S.playingKind = null; resetExplainState(); stopped = true;
     }
-    if (S.route.name === 'listen' && S.listen && S.listen.answered && S.listen.playing && em !== 'always') {
+    if (S.route.name === 'listen' && S.listen && S.listen.answered && S.listen.playing && S.listen.phase === 'e'
+        && !listenExplainWanted(em, S.listen.items[S.listen.idx] && S.listen.items[S.listen.idx].it, S.listen.wrongHist)) {
       stopAudio(); stopVoice(); S.listen.playing = false; listenAfterExplain(S.listen, S.listen.token); stopped = true;
     }
     toast('해설 듣기 — ' + EXPLAIN_MODE_LABEL[em] + (stopped ? ' · 재생 중이던 해설을 멈췄어요' : ''));
@@ -5148,7 +5165,7 @@
     if (L.phase === 'e' && L.answered) {
       var it = L.items[L.idx].it;
       var my = ++L.token;
-      if (explainReadMode() !== 'always') { listenAfterExplain(L, my); return; }
+      if (!listenItemExplainOn(it, L.wrongHist)) { listenAfterExplain(L, my); return; }
       L.playing = true; render();
       playSegment(it, 'e').then(function (res) {
         if (S.listen !== L || my !== L.token) return;
@@ -5179,11 +5196,13 @@
     var my = ++L.token;
     stopVoice(); stopAudio();
     L.answered = true; L.ok = ok; L.phase = 'e';
+    var wasWrong = isWrongHistory(it);   // 이번 답을 기록하기 전 오답 기록 — 방금 틀린 문제는 다음 바퀴부터 해설
+    L.wrongHist = wasWrong;
     recordAnswer(e, ok, false, false);
-    // 🎧 강의모드 해설 분기 (2027-01-02 사장님 확정) — 설정이 '전체 해설(always)'이고 해설 음성이 있으면 명품해설까지 읽고 자동 다음 질문,
-    //   그 외(틀린 것만·끄기)이거나 해설 음성이 없으면 정답 안내 음원만 짧게 듣고 해설 없이 자동 다음 질문으로 넘어간다.
+    // 🎧 강의모드 해설 분기 (2027-01-02 사장님 확정) — always(전체 해설)=모든 문항 · wrong(틀린 것만)=오답 기록이 있는 문항만 명품해설(e)을 읽고 자동 다음 질문,
+    //   skip(질문·답만)이거나 해설 음성이 없으면 정답 안내 음원만 짧게 듣고 해설 없이 자동 다음 질문으로 넘어간다.
     var infA = audioInfo(it);
-    var explOn = explainReadMode() === 'always' && !!(infA && infA.e);
+    var explOn = listenExplainWanted(explainReadMode(), it, wasWrong) && !!(infA && infA.e);
     L.playing = true;
     render();
     if (explOn) {
@@ -5251,8 +5270,8 @@
     var entry = L.items[L.idx];
     if (!entry) return;
     var infR = audioInfo(entry.it);
-    if (explainReadMode() !== 'always' || !(infR && infR.e)) {
-      // 🎧 강의모드 '질문·답만' — 해설 없이 다음 반복/다음 문제로
+    if (!listenExplainWanted(explainReadMode(), entry.it, L.wrongHist) || !(infR && infR.e)) {
+      // 🎧 강의모드 해설 없음(질문·답만, 또는 틀린 것만인데 오답 기록이 없는 문항) — 해설 없이 다음 반복/다음 문제로
       L.playing = false;
       listenAfterExplain(L, my);
       return;
@@ -7921,15 +7940,31 @@
 
   // ───────────────────────────────────────────────────── 화면: 출퇴근 귀로만 모드
   // 🎧 강의모드 (2027-01-02 사장님 확정) — 홈·학습 화면 상단 버튼 + 진입 즉시 연속 듣기 시작
-  //   · 흐름: 질문 낭독 → (음성/터치) 답하기 → 명품해설(설정 '전체 해설'일 때) → 자동 다음 질문
-  //   · 해설 듣기 설정(explainReadMode): 'always'(전체 해설)면 명품해설까지, 그 외(틀린 것만·끄기)면 정답 안내만 듣고 해설 없이 다음 질문으로
+  //   · 흐름: 질문 낭독 → (음성/터치) 답하기 → (모드에 따라) 명품해설 또는 정답 안내만 → 자동 다음 질문
+  //   · 해설 듣기 설정(explainReadMode): 'always'(전체 해설)=모든 문항 명품해설 · 'wrong'(틀린 것만)=오답 기록이 있는 문항만 명품해설 · 'skip'(질문·답만)=정답 안내만 → 자동 다음 질문
   var listenAutoStart = false;
 
+  // 강의모드 하단 안내 — 현재 해설 모드(3단)에 맞는 흐름 문구
+  function listenFlowNoteHTML() {
+    var m = explainReadMode();
+    if (S.settings.autoNext) {
+      if (m === 'always') return '질문 → 답하기 → 명품해설 → 자동 다음 질문으로 이어져요.';
+      if (m === 'wrong') return '질문 → 답하기 → 오답 기록이 있는 문제만 명품해설 → 자동 다음 질문으로 이어져요.';
+      return '질문 → 답하기 → 정답 안내만 듣고 다음 질문으로 넘어가요.';
+    }
+    if (m === 'always') return '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.';
+    if (m === 'wrong') return '🔁 문제 반복 재생 — 오답 기록이 있는 문제만 해설을 읽고 이 문제를 계속 다시 읽어 드려요.';
+    return '🔁 문제 반복 재생 — 질문·답만 확인하고 이 문제를 계속 다시 읽어 드려요.';
+  }
+
   function lectureModeHomeHTML() {
-    var exAll = explainReadMode() === 'always';
+    var ex = explainReadMode();
+    var exSub = ex === 'always' ? '질문 → 답하기 → 명품해설 → 자동 다음'
+      : ex === 'wrong' ? '질문 → 답하기 → 틀린 문제만 명품해설 → 자동 다음'
+      : '질문 → 답하기만 → 자동 다음 (해설 없음)';
     return '<button type="button" class="lecture-home" id="homeLectureModeBtn" data-act="go" data-href="#/listen" aria-label="강의모드 — 질문 · 답하기 · 명품해설 · 자동 다음 질문으로 이어 듣기">' +
       '<span class="lh-ico" aria-hidden="true">🎧</span>' +
-      '<span class="lh-body"><b>🎧 강의모드</b><span>' + (exAll ? '질문 → 답하기 → 명품해설 → 자동 다음' : '질문 → 답하기만 → 자동 다음 (해설 없음)') + '</span></span>' +
+      '<span class="lh-body"><b>🎧 강의모드</b><span>' + exSub + '</span></span>' +
       '<span class="lh-go" aria-hidden="true">시작 ›</span>' +
     '</button>';
   }
@@ -7957,7 +7992,7 @@
     if (L.repeatDueAt) return { cls: 'live', text: '🔁 ' + ((L.repeatDelay || AUTO_NEXT_DELAY) / 1000).toFixed(1) + '초 뒤 이 문제를 다시 읽어 드려요…' };
     if (L.answered) {
       if (L.phase === 'rq') return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요' : '✗ 아쉬워요 — 정답은 ' + it.a) + ' · 🔁 문제를 다시 읽는 중…' };
-      if (explainReadMode() !== 'always') return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요 · ' : '✗ 아쉬워요 — 정답은 ' + it.a + ' · ') + '정답 안내만 듣고 다음 문제로 넘어가요…' };
+      if (!listenItemExplainOn(it, L.wrongHist)) return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요 · ' : '✗ 아쉬워요 — 정답은 ' + it.a + ' · ') + '정답 안내만 듣고 다음 문제로 넘어가요…' };
       return { cls: L.ok ? 'ok' : 'no', text: (L.ok ? '✓ 정답이에요 · ' : '✗ 아쉬워요 — 정답은 ' + it.a + ' · ') + '해설을 읽는 중…' };
     }
     if (L.phase === 'wait') {
@@ -8039,9 +8074,10 @@
         '<div class="lc-explain" id="listenExplainRow" role="group" aria-label="강의모드 해설 듣기">' +
           '<span class="lc-ex-label">해설</span>' +
           '<button type="button" class="lc-ex-btn' + (explainReadMode() === 'always' ? ' on' : '') + '" id="listenExAlways" data-act="set-explain-mode" data-v="always" aria-pressed="' + (explainReadMode() === 'always' ? 'true' : 'false') + '">🎧 모든 해설</button>' +
-          '<button type="button" class="lc-ex-btn' + (explainReadMode() !== 'always' ? ' on' : '') + '" id="listenExAnswerOnly" data-act="set-explain-mode" data-v="skip" aria-pressed="' + (explainReadMode() !== 'always' ? 'true' : 'false') + '">질문·답만</button>' +
+          '<button type="button" class="lc-ex-btn' + (explainReadMode() === 'wrong' ? ' on' : '') + '" id="listenExWrong" data-act="set-explain-mode" data-v="wrong" aria-pressed="' + (explainReadMode() === 'wrong' ? 'true' : 'false') + '">틀린 것만</button>' +
+          '<button type="button" class="lc-ex-btn' + (explainReadMode() === 'skip' ? ' on' : '') + '" id="listenExAnswerOnly" data-act="set-explain-mode" data-v="skip" aria-pressed="' + (explainReadMode() === 'skip' ? 'true' : 'false') + '">질문·답만</button>' +
         '</div>' +
-        '<div class="lc-note">' + (L.weak ? esc(L.weakFallback ? '약점 기록이 아직 없어 빈출(★★★) 미풀이 문항으로 준비했어요.' : '자주 틀렸거나 아직 마스터하지 못한 문항만 모았어요.') : ('아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')))) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + (S.settings.autoNext ? (explainReadMode() === 'always' ? '질문 → 답하기 → 명품해설 → 자동 다음 질문으로 이어져요.' : '질문 → 답하기 → 정답 안내만 듣고 다음 질문으로 넘어가요.') : (explainReadMode() === 'always' ? '🔁 문제 반복 재생 — 해설 뒤 다음 문제로 넘어가지 않고 이 문제를 계속 다시 읽어 드려요.' : '🔁 문제 반복 재생 — 질문·답만 확인하고 이 문제를 계속 다시 읽어 드려요.')) + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)</div>' +
+        '<div class="lc-note">' + (L.weak ? esc(L.weakFallback ? '약점 기록이 아직 없어 빈출(★★★) 미풀이 문항으로 준비했어요.' : '자주 틀렸거나 아직 마스터하지 못한 문항만 모았어요.') : ('아나운서 음성 · ' + esc((su ? su.name : '') + (un ? ' ' + un.name : '')))) + ' — 문제를 다 들으면 말로 답해 주세요.<br>' + listenFlowNoteHTML() + '<br>🎤 다시 듣기: “다시”·“한번 더” / 답변: “참”·“거짓” (또는 “맞다”·“틀리다”)</div>' +
       '</footer>' +
     '</div>';
   }

@@ -2,9 +2,9 @@
  "examId": "fire2",
  "order": 11,
  "name": "소방안전관리자 2급",
- "builtAt": "2027-01-02T14:36:56+09:00",
- "buildHash": "a08a0008",
- "cacheName": "owl-frame-fire2-a08a0008",
+ "builtAt": "2027-01-02T15:35:46+09:00",
+ "buildHash": "b38a9afd",
+ "cacheName": "owl-frame-fire2-b38a9afd",
  "total": 3512,
  "counts": {
   "ox": 3196,
