@@ -2,24 +2,24 @@
  "examId": "jigyecha",
  "order": 16,
  "name": "지게차운전기능사",
- "builtAt": "2027-01-02T15:35:46+09:00",
- "buildHash": "9e222ef7",
- "cacheName": "owl-frame-jigyecha-9e222ef7",
- "total": 100,
+ "builtAt": "2027-01-02T19:38:07+09:00",
+ "buildHash": "02c7a6b6",
+ "cacheName": "owl-frame-jigyecha-02c7a6b6",
+ "total": 600,
  "counts": {
-  "ox": 100,
+  "ox": 600,
   "calc": 0,
   "short": 0
  },
- "withAudio": 100,
+ "withAudio": 600,
  "hiddenShort": 0,
  "subjects": [
   {
    "si": 0,
    "name": "지게차 주행·화물적재·운반·하역·안전관리",
    "round": "필기",
-   "total": 100,
-   "withAudio": 100,
+   "total": 600,
+   "withAudio": 600,
    "allowShort": false,
    "hiddenShort": 0,
    "units": 16
@@ -27,28 +27,41 @@
  ],
  "units": 16,
  "dataEmpty": false,
- "devNote": "",
+ "devNote": "2027-01-02 BANGGLE_185 지게차운전기능사 필기 r3 누적 병합 — 라이브 jigyecha(100행 · 자체 창작 변형 v7.5 정예 · 1과목 16단원 85개념방) 유지 + 공개 기출 복원 r3 125문항 500행(2009년 1·2·4·5회) 추가 · 중복 0 · 개념방 85→210(JIG-R3-001~125 신규 125방) · 새 500행 aud=jigyecha_r3_20270102",
  "difficulty": {
-  "total": 100,
-  "fromSource": 0,
+  "total": 600,
+  "fromSource": 500,
   "fromMap": 100,
   "missing": 0,
   "distribution": {
-   "easy": 28,
-   "medium": 48,
-   "hard": 24
+   "easy": 252,
+   "medium": 276,
+   "hard": 72
   },
   "mapFile": "/workspace/work/owl-app-frame/config/difficulty/jigyecha.json",
   "mapEntries": 100,
   "mapUnused": 0
  },
  "sourceSnapshot": {
-  "exams/jigyecha/main/s0.json": "9222f753db906be17c8f7f5eb39d05d4c18b2fb9841185ab71c2ba65be1b8884",
-  "audio_index": "f3805f5d7109dfa9bee0f6916b253f9376da6305ae7be5994e48d47db2febe7b",
-  "catalog": "d95831ab74c072713f02a85814fad8b43595e03648a369f47ab2b20523f2e83b"
+  "data/exam.json": "172f28b1bcb33aebbeef3150d5932b9b6b340f448add16b290dd27ee6a0e979c",
+  "data/ach-index.json": "7dd9fa83210f0f49b497b5a5a743b15a43afd4b2cc30cb5bc77380fc7dbc9b4d",
+  "data/audio/index.json": "ee62058b3256ef88ba2aec75ef08bcbb8b99c2526fb63419455eed364bf2d2d7",
+  "data/neighbors.json": "f79817a249c2a294b5224ab64769a2fb69f75b8c81571f637c1fff71e48e4a90",
+  "data/questions/s0.json": "4178932da4cc0f35e834c0ee513313eea93d05b7ec3f7861d510cc5da3107467"
  },
  "iconMode": "copied",
- "files": 16,
- "distBytes": 1957084,
- "distMB": 1.87
+ "files": 17,
+ "distBytes": 3191104,
+ "distMB": 3.04,
+ "conceptRooms": 210,
+ "audio": {
+  "codes": [
+   "jigyecha_v7",
+   "jigyecha_r3_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main jigyecha_r3_20270102 (2청크 × 여·남 4 m4a · BANGGLE_AUDIO_13 2,000 mp3)"
+  ]
+ }
 }
