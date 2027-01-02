@@ -1,0 +1,112 @@
+{
+ "examId": "energy_ind",
+ "order": 109,
+ "name": "에너지관리산업기사",
+ "builtAt": "2027-01-02T12:42:47+09:00",
+ "buildHash": "83304e42",
+ "cacheName": "owl-frame-energy_ind-83304e42",
+ "total": 500,
+ "counts": {
+  "ox": 500,
+  "calc": 0,
+  "short": 0
+ },
+ "withAudio": 500,
+ "hiddenShort": 0,
+ "subjects": [
+  {
+   "si": 0,
+   "name": "열 및 연소설비",
+   "round": "필기",
+   "total": 128,
+   "withAudio": 128,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 31
+  },
+  {
+   "si": 1,
+   "name": "열설비설치",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 21
+  },
+  {
+   "si": 2,
+   "name": "열설비운전",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 17
+  },
+  {
+   "si": 3,
+   "name": "열설비안전관리 및 검사기준",
+   "round": "필기",
+   "total": 124,
+   "withAudio": 124,
+   "allowShort": false,
+   "hiddenShort": 0,
+   "units": 28
+  }
+ ],
+ "units": 97,
+ "conceptRooms": 125,
+ "parts": 0,
+ "dataEmpty": false,
+ "devNote": "신규 앱 조립 — 에너지관리산업기사(energy_ind · 109호 · 2027-01-02) · 루트 표준 프레임 + energy_ind 고유 3색 테마 · BANGGLE_45(fixed) 500행 · SOONSIK_74D 음성",
+ "difficulty": {
+  "total": 500,
+  "fromSource": 500,
+  "fromMap": 0,
+  "missing": 0,
+  "distribution": {
+   "easy": 208,
+   "medium": 248,
+   "hard": 44
+  },
+  "mapFile": "",
+  "mapEntries": 0,
+  "mapUnused": 0,
+  "mapNote": "원문 BANGGLE_45(fixed) 500행에 difficulty 필드가 있어(easy 208·medium 248·hard 44) 그대로 반영했다. 개념 125개마다 난이도가 1종뿐이라 마스터 == 엑기스 == 125이며 정직 안내를 표시한다."
+ },
+ "audio": {
+  "codes": [
+   "energy_ind_20270102"
+  ],
+  "deployedToMain": true,
+  "stagedFrom": [
+   "owl-ox-audio main e938e32361 · energy_ind_20270102/"
+  ]
+ },
+ "sourceSnapshot": {
+  "app.js": "540043a583572328f19352b4bbaf21e5e50ed4f49e535012748d014c775bc5c0",
+  "data/ach-index.json": "37a120fb4a7c00764760db5ac7161383d36940501e8f13258c358f2502986d49",
+  "data/audio/index.json": "43351f353a06bf57f4380c4c8705e016198727ed67935ad4c6cb7f31f92b833e",
+  "data/exam.json": "54011d99febfa3738d5eb4c4878748d494af2f4396c773213e05f5cb4ddf946a",
+  "data/neighbors.json": "832c36f776831317798d8742cdc672b3fb2fdae909cfc3c7243faa0407b70998",
+  "data/questions/s0.json": "94f449d4704ae924d0829512aa7ffbbdeb2b8390be144d9e2a09b5dee534772d",
+  "data/questions/s1.json": "0042cfe98f4f27d0450848a63c27e5bf5bec75b153ded96f11ff4e62224c6a43",
+  "data/questions/s2.json": "3291938ddf040e148e5754c7c01a88784d01ba6cbbc0431f84efd7b6d8c20a15",
+  "data/questions/s3.json": "7a84fed6d0c03e1ab81cd7b14205a29ff85f2c23e64de10b2b8f2387f53a3977",
+  "icons/favicon-64.png": "73c6eac013a060874c902e1e76bf75956968bf45b0c2cfdfe24300ba0d8bd21f",
+  "icons/icon-180.png": "0d59e5235bf9d7ef9d59ded63c4462ced80973f3a8990b61683ad6aab2f6afb3",
+  "icons/icon-192.png": "1554ffc54326d12a0e28577073a40244ad3dda6a0148045728259740a7d6f177",
+  "icons/icon-512.png": "3ceb7d8c48c9b339c81b14cece7a7cdbdf78223bf12f11260f4360a96e110fea",
+  "icons/icon-maskable-512.png": "6ae87492243dad9daaf5e847bd18699d373576767dcb055a5d639c3ad2996237",
+  "icons/welcome-banner.webp": "658c3249cd50f8ba611e7e1465266bdf2a81b3b61b60539443c021e34ae60a93",
+  "index.html": "01ae6cb0f917c07700211876ab628dced11cb9c3fd77a6c66e51f3100b983f1e",
+  "manifest.webmanifest": "70c3be94700f55747713e31cfa152f76a77b926f3a235574e41b1da54ce9f9e1",
+  "styles.css": "169f18bed1f4c692fa881bea845e5cdef02a9e25d5127073eac1d0f7d7c073a5",
+  "sw.js": "7c45c98bd59af076a42cf295df0b191bec06dc71f5805f6e38f0fe212ca30b3f"
+ },
+ "iconMode": "copied",
+ "files": 20,
+ "distBytes": 2826147,
+ "distMB": 2.7
+}
