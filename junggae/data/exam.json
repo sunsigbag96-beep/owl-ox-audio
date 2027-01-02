@@ -144,7 +144,8 @@
    "qonly_junggae_20261230_w7",
    "qonly_junggae1_rerecord_20261231_w9",
    "realtor_1_r3_20270102",
-   "realtor_2_r4_20270102"
+   "realtor_2_r4_20270102",
+   "realtor_2_r3_20270102"
   ],
   "voices": {
    "female": "ko-KR-SunHiNeural",
@@ -257,18 +258,18 @@
   "privacyOfficer": "출시 전 입력 예정",
   "effectiveDate": "출시 전 입력 예정",
   "sourceOrg": "한국산업인력공단(Q-Net)",
-  "sourceNotice": "기출문제는 한국산업인력공단(Q-Net)에 공개된 기출문제를 보기별로 대조해 OX·계산·단답 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다. 또한 2027-01-02 누적 보완한 공인중개사 1차 12문항(60행 · BANGGLE_173 / 2021년 제32회 9문항 · 2020년 제31회 3문항)은 공개 기출 복원본(passcbt)을 선지별 OX로 옮긴 것으로, 박문각 가답안 A형 정답표와 대조했으나 공식 정답표 원본 대조·독립 QA 전이며 라이선스는 미확인입니다 (공인중개사 1차 누적 4,765행 · 1차·2차 6과목 누적 16,429행). 또한 2027-01-02 누적 보완한 공인중개사 2차 9문항(45행 · BANGGLE_226 / 2020년 제31회 2차 중개사법 23·24번 · 공법 56·61번 · 공시법령 2·9·10·12번 · 세법 35번)은 공개 기출 복원본(passbank)을 선지별 OX로 옮긴 것으로, 공식 정답표 원본 대조·독립 QA·라이선스 확인은 하지 않았습니다 (공인중개사 2차 누적 10,649행 · 1차·2차 6과목 누적 16,474행)."
+  "sourceNotice": "기출문제는 한국산업인력공단(Q-Net)에 공개된 기출문제를 보기별로 대조해 OX·계산·단답 형식으로 재구성했으며, 공공저작물은 공공누리 제1유형(출처표시) 조건에 따라 출처를 표시합니다. 이 앱은 한국산업인력공단 등 공식 기관과 제휴·보증 관계가 없는 독자 학습 서비스이며 공식 기관의 앱이 아닙니다. 또한 2027-01-02 누적 보완한 공인중개사 1차 12문항(60행 · BANGGLE_173 / 2021년 제32회 9문항 · 2020년 제31회 3문항)은 공개 기출 복원본(passcbt)을 선지별 OX로 옮긴 것으로, 박문각 가답안 A형 정답표와 대조했으나 공식 정답표 원본 대조·독립 QA 전이며 라이선스는 미확인입니다 (공인중개사 1차 누적 4,765행 · 1차·2차 6과목 누적 16,429행). 또한 2027-01-02 누적 보완한 공인중개사 2차 9문항(45행 · BANGGLE_226 / 2020년 제31회 2차 중개사법 23·24번 · 공법 56·61번 · 공시법령 2·9·10·12번 · 세법 35번)은 공개 기출 복원본(passbank)을 선지별 OX로 옮긴 것으로, 공식 정답표 원본 대조·독립 QA·라이선스 확인은 하지 않았습니다 (공인중개사 2차 누적 10,649행 · 1차·2차 6과목 누적 16,474행). 또한 2027-01-02 누적 보완한 공인중개사 2차 13문항(65행 · BANGGLE_174 / 2022년 제33회 2차 중개사법 7·11·22·25번 · 공법 50·52·58·61·73번 · 공시법령 2·3·10번 · 세법 32번)은 공개 기출 복원본(passbank)을 선지별 OX로 옮긴 것으로, 공식 정답표 원본 대조·독립 QA·라이선스 확인은 하지 않았습니다 (공인중개사 2차 누적 10,714행 · 1차·2차 6과목 누적 16,539행)."
  },
  "storeReviewUrl": "",
  "dataEmpty": false,
  "dataNote": "",
- "total": 16474,
+ "total": 16539,
  "counts": {
-  "ox": 15877,
+  "ox": 15942,
   "calc": 597,
   "short": 0
  },
- "withAudio": 15553,
+ "withAudio": 15618,
  "hiddenShort": 0,
  "subjects": [
   {
@@ -788,19 +789,19 @@
    "si": 2,
    "name": "공인중개사법령 및 중개실무",
    "round": "2차",
-   "total": 3706,
+   "total": 3726,
    "counts": {
-    "ox": 3532,
+    "ox": 3552,
     "calc": 174,
     "short": 0
    },
-   "withAudio": 3613,
+   "withAudio": 3633,
    "audioCounts": {
-    "ox": 3439,
+    "ox": 3459,
     "calc": 174,
     "short": 0
    },
-   "oxWithAudio": 3439,
+   "oxWithAudio": 3459,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -884,39 +885,39 @@
     {
      "ui": 4,
      "name": "금지행위·손해배상·행정처분",
-     "total": 417,
+     "total": 422,
      "counts": {
-      "ox": 392,
+      "ox": 397,
       "calc": 25,
       "short": 0
      },
-     "withAudio": 405,
+     "withAudio": 410,
      "audioCounts": {
-      "ox": 380,
+      "ox": 385,
       "calc": 25,
       "short": 0
      },
-     "ox": 392,
-     "oxWithAudio": 380,
+     "ox": 397,
+     "oxWithAudio": 385,
      "hiddenShort": 0
     },
     {
      "ui": 5,
      "name": "거래신고·토지거래허가·외국인 취득신고",
-     "total": 594,
+     "total": 609,
      "counts": {
+      "ox": 586,
+      "calc": 23,
+      "short": 0
+     },
+     "withAudio": 594,
+     "audioCounts": {
       "ox": 571,
       "calc": 23,
       "short": 0
      },
-     "withAudio": 579,
-     "audioCounts": {
-      "ox": 556,
-      "calc": 23,
-      "short": 0
-     },
-     "ox": 571,
-     "oxWithAudio": 556,
+     "ox": 586,
+     "oxWithAudio": 571,
      "hiddenShort": 0
     }
    ],
@@ -946,7 +947,7 @@
       4,
       5
      ],
-     "total": 1011
+     "total": 1031
     }
    ]
   },
@@ -954,19 +955,19 @@
    "si": 3,
    "name": "부동산공법",
    "round": "2차",
-   "total": 3395,
+   "total": 3420,
    "counts": {
-    "ox": 3309,
+    "ox": 3334,
     "calc": 86,
     "short": 0
    },
-   "withAudio": 3142,
+   "withAudio": 3167,
    "audioCounts": {
-    "ox": 3056,
+    "ox": 3081,
     "calc": 86,
     "short": 0
    },
-   "oxWithAudio": 3056,
+   "oxWithAudio": 3081,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -974,77 +975,77 @@
     {
      "ui": 0,
      "name": "국토계획법",
-     "total": 1064,
+     "total": 1074,
      "counts": {
-      "ox": 1039,
+      "ox": 1049,
       "calc": 25,
       "short": 0
      },
-     "withAudio": 987,
+     "withAudio": 997,
      "audioCounts": {
-      "ox": 962,
+      "ox": 972,
       "calc": 25,
       "short": 0
      },
-     "ox": 1039,
-     "oxWithAudio": 962,
+     "ox": 1049,
+     "oxWithAudio": 972,
      "hiddenShort": 0
     },
     {
      "ui": 1,
      "name": "도시개발법",
-     "total": 554,
+     "total": 559,
      "counts": {
-      "ox": 538,
+      "ox": 543,
       "calc": 16,
       "short": 0
      },
-     "withAudio": 522,
+     "withAudio": 527,
      "audioCounts": {
-      "ox": 506,
+      "ox": 511,
       "calc": 16,
       "short": 0
      },
-     "ox": 538,
-     "oxWithAudio": 506,
+     "ox": 543,
+     "oxWithAudio": 511,
      "hiddenShort": 0
     },
     {
      "ui": 2,
      "name": "도시정비법",
-     "total": 508,
+     "total": 513,
      "counts": {
-      "ox": 496,
+      "ox": 501,
       "calc": 12,
       "short": 0
      },
-     "withAudio": 471,
+     "withAudio": 476,
      "audioCounts": {
-      "ox": 459,
+      "ox": 464,
       "calc": 12,
       "short": 0
      },
-     "ox": 496,
-     "oxWithAudio": 459,
+     "ox": 501,
+     "oxWithAudio": 464,
      "hiddenShort": 0
     },
     {
      "ui": 3,
      "name": "건축법",
-     "total": 510,
+     "total": 515,
      "counts": {
-      "ox": 491,
+      "ox": 496,
       "calc": 19,
       "short": 0
      },
-     "withAudio": 476,
+     "withAudio": 481,
      "audioCounts": {
-      "ox": 457,
+      "ox": 462,
       "calc": 19,
       "short": 0
      },
-     "ox": 491,
-     "oxWithAudio": 457,
+     "ox": 496,
+     "oxWithAudio": 462,
      "hiddenShort": 0
     },
     {
@@ -1094,7 +1095,7 @@
       0,
       1
      ],
-     "total": 1618
+     "total": 1633
     },
     {
      "name": "2파트",
@@ -1103,7 +1104,7 @@
       2,
       3
      ],
-     "total": 1018
+     "total": 1028
     },
     {
      "name": "3파트",
@@ -1120,19 +1121,19 @@
    "si": 4,
    "name": "부동산공시법령",
    "round": "2차",
-   "total": 2091,
+   "total": 2106,
    "counts": {
-    "ox": 2063,
+    "ox": 2078,
     "calc": 28,
     "short": 0
    },
-   "withAudio": 2030,
+   "withAudio": 2045,
    "audioCounts": {
-    "ox": 2002,
+    "ox": 2017,
     "calc": 28,
     "short": 0
    },
-   "oxWithAudio": 2002,
+   "oxWithAudio": 2017,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1140,20 +1141,20 @@
     {
      "ui": 0,
      "name": "공간정보관리법(지적)",
-     "total": 985,
+     "total": 1000,
      "counts": {
-      "ox": 963,
+      "ox": 978,
       "calc": 22,
       "short": 0
      },
-     "withAudio": 961,
+     "withAudio": 976,
      "audioCounts": {
-      "ox": 939,
+      "ox": 954,
       "calc": 22,
       "short": 0
      },
-     "ox": 963,
-     "oxWithAudio": 939,
+     "ox": 978,
+     "oxWithAudio": 954,
      "hiddenShort": 0
     },
     {
@@ -1184,7 +1185,7 @@
       0,
       1
      ],
-     "total": 2091
+     "total": 2106
     }
    ]
   },
@@ -1192,19 +1193,19 @@
    "si": 5,
    "name": "부동산세법",
    "round": "2차",
-   "total": 1457,
+   "total": 1462,
    "counts": {
-    "ox": 1338,
+    "ox": 1343,
     "calc": 119,
     "short": 0
    },
-   "withAudio": 1386,
+   "withAudio": 1391,
    "audioCounts": {
-    "ox": 1267,
+    "ox": 1272,
     "calc": 119,
     "short": 0
    },
-   "oxWithAudio": 1267,
+   "oxWithAudio": 1272,
    "audioComplete": false,
    "allowShort": false,
    "hiddenShort": 0,
@@ -1250,20 +1251,20 @@
     {
      "ui": 2,
      "name": "양도소득세",
-     "total": 504,
+     "total": 509,
      "counts": {
-      "ox": 456,
+      "ox": 461,
       "calc": 48,
       "short": 0
      },
-     "withAudio": 488,
+     "withAudio": 493,
      "audioCounts": {
-      "ox": 440,
+      "ox": 445,
       "calc": 48,
       "short": 0
      },
-     "ox": 456,
-     "oxWithAudio": 440,
+     "ox": 461,
+     "oxWithAudio": 445,
      "hiddenShort": 0
     },
     {
@@ -1302,7 +1303,7 @@
      "units": [
       2
      ],
-     "total": 504
+     "total": 509
     },
     {
      "name": "3파트",
